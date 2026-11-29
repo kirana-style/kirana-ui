@@ -43,10 +43,10 @@ import {
   pointConfig,
   seriesColors,
   pointValue,
-} from "../../../lib/chart"
+} from "../../../lib/chart-helpers"
 import { chart as styles } from "../../../styles/chart.styles"
 
-export * from "../../../lib/chart"
+export * from "../../../lib/chart-helpers"
 
 type Theme = "light" | "dark"
 
