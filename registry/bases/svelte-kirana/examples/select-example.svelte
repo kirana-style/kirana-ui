@@ -257,8 +257,15 @@
         <SelectTrigger size="sm">
           <SelectValue>
             {#snippet children({ items })}
-              <IconPlaceholder {...((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]).icon} />
-              {((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]).label}
+              {@const selected = (items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]}
+              {#if selected.icon.lucide === "ChartLineIcon"}
+                <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+              {:else if selected.icon.lucide === "ChartBarIcon"}
+                <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+              {:else if selected.icon.lucide === "ChartPieIcon"}
+                <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+              {/if}
+              {selected.label}
             {/snippet}
           </SelectValue>
         </SelectTrigger>
@@ -266,7 +273,13 @@
           <SelectGroup>
             {#each selectWithIconsItems as item (item.label)}
               <SelectItem value={item.value}>
-                <IconPlaceholder {...item.icon} />
+                {#if item.icon.lucide === "ChartLineIcon"}
+                  <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                {:else if item.icon.lucide === "ChartBarIcon"}
+                  <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                {:else if item.icon.lucide === "ChartPieIcon"}
+                  <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                {/if}
                 {item.label}
               </SelectItem>
             {/each}
@@ -277,8 +290,15 @@
         <SelectTrigger size="default">
           <SelectValue>
             {#snippet children({ items })}
-              <IconPlaceholder {...((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]).icon} />
-              {((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]).label}
+              {@const selected = (items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]}
+              {#if selected.icon.lucide === "ChartLineIcon"}
+                <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+              {:else if selected.icon.lucide === "ChartBarIcon"}
+                <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+              {:else if selected.icon.lucide === "ChartPieIcon"}
+                <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+              {/if}
+              {selected.label}
             {/snippet}
           </SelectValue>
         </SelectTrigger>
@@ -286,7 +306,13 @@
           <SelectGroup>
             {#each selectWithIconsItems as item (item.label)}
               <SelectItem value={item.value}>
-                <IconPlaceholder {...item.icon} />
+                {#if item.icon.lucide === "ChartLineIcon"}
+                  <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                {:else if item.icon.lucide === "ChartBarIcon"}
+                  <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                {:else if item.icon.lucide === "ChartPieIcon"}
+                  <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                {/if}
                 {item.label}
               </SelectItem>
             {/each}

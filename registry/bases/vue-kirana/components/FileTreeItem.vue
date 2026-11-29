@@ -35,9 +35,18 @@ const { folderIcon = "FolderIcon", fileIcon = "FileIcon" } = defineProps<{
           :sx="fileTree.chevron"
         />
         <IconPlaceholder
+          v-if="folderIcon === 'Folder01Icon'"
           lucide="FolderIcon"
           tabler="IconFolder"
-          :hugeicons="folderIcon"
+          hugeicons="Folder01Icon"
+          phosphor="FolderIcon"
+          remixicon="RiFolderLine"
+        />
+        <IconPlaceholder
+          v-else
+          lucide="FolderIcon"
+          tabler="IconFolder"
+          hugeicons="FolderIcon"
           phosphor="FolderIcon"
           remixicon="RiFolderLine"
         />
@@ -58,9 +67,18 @@ const { folderIcon = "FolderIcon", fileIcon = "FileIcon" } = defineProps<{
   </Collapsible>
   <Button v-else variant="link" size="sm" :sx="fileTree.file">
     <IconPlaceholder
+      v-if="fileIcon === 'File01Icon'"
       lucide="FileIcon"
       tabler="IconFile"
-      :hugeicons="fileIcon"
+      hugeicons="File01Icon"
+      phosphor="FileIcon"
+      remixicon="RiFileLine"
+    />
+    <IconPlaceholder
+      v-else
+      lucide="FileIcon"
+      tabler="IconFile"
+      hugeicons="FileIcon"
       phosphor="FileIcon"
       remixicon="RiFileLine"
     />

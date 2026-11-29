@@ -80,7 +80,32 @@ const { isMobile } = useSidebar()
       <SidebarMenuItem v-for="item in projects" :key="item.name">
         <SidebarMenuButton as-child>
           <a :href="item.url">
-            <IconPlaceholder v-if="item.icon" v-bind="item.icon" />
+            <template v-if="item.icon">
+              <IconPlaceholder
+                v-if="item.icon.lucide === 'FrameIcon'"
+                lucide="FrameIcon"
+                tabler="IconFrame"
+                hugeicons="CropIcon"
+                phosphor="CropIcon"
+                remixicon="RiCropLine"
+              />
+              <IconPlaceholder
+                v-else-if="item.icon.lucide === 'PieChartIcon'"
+                lucide="PieChartIcon"
+                tabler="IconChartPie"
+                hugeicons="PieChartIcon"
+                phosphor="ChartPieIcon"
+                remixicon="RiPieChartLine"
+              />
+              <IconPlaceholder
+                v-else-if="item.icon.lucide === 'MapIcon'"
+                lucide="MapIcon"
+                tabler="IconMap"
+                hugeicons="MapsIcon"
+                phosphor="MapTrifoldIcon"
+                remixicon="RiMapLine"
+              />
+            </template>
             <span>
               {{ item.name }}
             </span>

@@ -91,7 +91,43 @@ const EVENTS = [
   <div :sx="page.example">
     <Timeline aria-label="Release" :sx="styles.timeline">
       <TimelineItem v-for="event in EVENTS" :key="event.title">
-        <TimelineMarker><IconPlaceholder v-bind="event.icon" /></TimelineMarker>
+        <TimelineMarker
+          ><IconPlaceholder
+            v-if="event.icon.lucide === 'GitBranchIcon'"
+            lucide="GitBranchIcon"
+            tabler="IconGitBranch"
+            hugeicons="GitBranchIcon"
+            phosphor="GitBranchIcon"
+            remixicon="RiGitBranchLine" />
+          <IconPlaceholder
+            v-else-if="event.icon.lucide === 'GitCommitHorizontalIcon'"
+            lucide="GitCommitHorizontalIcon"
+            tabler="IconGitCommit"
+            hugeicons="GitCommitIcon"
+            phosphor="GitCommitIcon"
+            remixicon="RiGitCommitLine" />
+          <IconPlaceholder
+            v-else-if="event.icon.lucide === 'GitForkIcon'"
+            lucide="GitForkIcon"
+            tabler="IconGitFork"
+            hugeicons="GitForkIcon"
+            phosphor="GitForkIcon"
+            remixicon="RiGitForkLine" />
+          <IconPlaceholder
+            v-else-if="event.icon.lucide === 'TagIcon'"
+            lucide="TagIcon"
+            tabler="IconTag"
+            hugeicons="Tag01Icon"
+            phosphor="TagIcon"
+            remixicon="RiPriceTag3Line" />
+          <IconPlaceholder
+            v-else-if="event.icon.lucide === 'ServerIcon'"
+            lucide="ServerIcon"
+            tabler="IconServer"
+            hugeicons="ServerStackIcon"
+            phosphor="HardDrivesIcon"
+            remixicon="RiHardDriveLine"
+        /></TimelineMarker>
         <TimelineContent>
           <TimelineTitle>{{ event.title }}</TimelineTitle>
           <TimelineDescription>{{ event.description }}</TimelineDescription>

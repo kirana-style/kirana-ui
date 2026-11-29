@@ -64,6 +64,11 @@ export function generate(
      * base (`OPEN.aria`), keeps the target's alone. Every member is written when it is not given.
      */
     keep?: (value: string) => boolean
+    /**
+     * Whether a `css()` handle is written, by its path (`combobox.contentArk`): one written for
+     * another base's markup is left out (`handles.ts`). Every handle is written when it is not given.
+     */
+    keepHandle?: (path: string) => boolean
     imports: (module: CoreModule) => string
     header: string
     /** The style module being written (`field.styles.ts`); its relations are its own to declare. */
@@ -240,7 +245,10 @@ export function generate(
     path: string,
     indent: string
   ): string | undefined {
-    if (isStyle(entry)) return style(entry, path, indent)
+    if (isStyle(entry))
+      return options.keepHandle && !options.keepHandle(path)
+        ? undefined
+        : style(entry, path, indent)
     if (isRecipe(entry)) return recipeCode(entry, path, indent)
     if (typeof entry === "string" || typeof entry === "number")
       return leaf(entry)

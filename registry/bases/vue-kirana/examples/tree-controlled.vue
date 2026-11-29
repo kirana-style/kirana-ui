@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { css } from "@kirana-style/core"
 import { defineComponent, h, ref } from "vue"
-import type { PropType, VNode } from "vue"
+import type { PropType, SlotsType, VNode } from "vue"
 
 import IconPlaceholder from "../../../icons/IconPlaceholder.vue"
 import { containerSize, space } from "../../../core/scales"
@@ -58,13 +58,17 @@ function branches(nodes: Node[], parent = ""): string[] {
   )
 }
 
-/** Each node under `nodes`, a branch drawing its children in its group. */
+/**
+ * Each node under `nodes`, a branch drawing its children in its group; the `folder` and `file`
+ * slots draw each node's icon.
+ */
 const Nodes = defineComponent({
   props: {
     nodes: { type: Array as PropType<Node[]>, required: true },
     parent: { type: String, default: "" },
   },
-  setup(props): () => VNode[] {
+  slots: Object as SlotsType<{ folder?: () => VNode[]; file?: () => VNode[] }>,
+  setup(props, { slots }): () => VNode[] {
     return () =>
       props.nodes.map((node) => {
         const value = `${props.parent}${node.name}`
@@ -73,26 +77,16 @@ const Nodes = defineComponent({
           { key: value, value, branch: Boolean(node.children) },
           () => [
             h(TreeItemContent, null, () => [
-              node.children
-                ? h(IconPlaceholder, {
-                    lucide: "FolderIcon",
-                    tabler: "IconFolder",
-                    hugeicons: "FolderIcon",
-                    phosphor: "FolderIcon",
-                    remixicon: "RiFolderLine",
-                  })
-                : h(IconPlaceholder, {
-                    lucide: "FileTextIcon",
-                    tabler: "IconFileText",
-                    hugeicons: "FileIcon",
-                    phosphor: "FileTextIcon",
-                    remixicon: "RiFileTextLine",
-                  }),
+              node.children ? slots.folder?.() : slots.file?.(),
               h(TreeItemText, null, () => node.name),
             ]),
             node.children
               ? h(TreeGroup, null, () =>
-                  h(Nodes, { nodes: node.children!, parent: `${value}/` })
+                  h(
+                    Nodes,
+                    { nodes: node.children!, parent: `${value}/` },
+                    slots
+                  )
                 )
               : null,
           ]
@@ -116,7 +110,26 @@ const expanded = ref<string[]>(["Guides"])
         </Button>
       </div>
       <Tree v-model:expandedValue="expanded" aria-label="Documentation">
-        <Nodes :nodes="DOCS" />
+        <Nodes :nodes="DOCS">
+          <template #folder>
+            <IconPlaceholder
+              lucide="FolderIcon"
+              tabler="IconFolder"
+              hugeicons="FolderIcon"
+              phosphor="FolderIcon"
+              remixicon="RiFolderLine"
+            />
+          </template>
+          <template #file>
+            <IconPlaceholder
+              lucide="FileTextIcon"
+              tabler="IconFileText"
+              hugeicons="FileIcon"
+              phosphor="FileTextIcon"
+              remixicon="RiFileTextLine"
+            />
+          </template>
+        </Nodes>
       </Tree>
     </div>
   </div>

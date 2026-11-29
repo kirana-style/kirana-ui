@@ -25,6 +25,7 @@ import {
   pnpmWorkspace,
   workspaceLayer,
 } from "./monorepo.ts"
+import type { PackedManager } from "./monorepo.ts"
 import { ignored, toolingLayer, vitePlusOptions } from "./tooling.ts"
 import { VITE_PLUS_VITE } from "./versions.ts"
 
@@ -118,7 +119,7 @@ function appFiles(
   skeleton: Skeleton,
   versions: Versions,
   prefix: string,
-  manager?: "pnpm"
+  manager?: PackedManager
 ): Map<string, string> {
   const app = APPS[skeleton.template]
   const alone = skeleton.monorepo === "none"
@@ -210,7 +211,7 @@ function appFiles(
 export function composeProject(
   skeleton: Skeleton,
   versions: Versions,
-  options: { manager?: "pnpm" } = {}
+  options: { manager?: PackedManager } = {}
 ): Map<string, string> {
   const app = APPS[skeleton.template]
   const prefix = skeleton.monorepo === "none" ? "" : `apps/${PROJECT.app}/`
@@ -230,3 +231,4 @@ export function composeProject(
 }
 
 export { packedManagers, skeletonId }
+export type { PackedManager }

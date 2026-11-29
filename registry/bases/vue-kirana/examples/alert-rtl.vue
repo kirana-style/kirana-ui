@@ -87,7 +87,22 @@ const { dir, t, locale } = useTranslation(translations, "ar")
     <div :sx="page.example">
       <div :sx="styles.div" :dir="dir">
         <Alert v-for="(alert, index) in alerts" :key="index">
-          <IconPlaceholder v-bind="alert.icon" />
+          <IconPlaceholder
+            v-if="alert.icon.lucide === 'CheckCircle2Icon'"
+            lucide="CheckCircle2Icon"
+            tabler="IconCircleCheckFilled"
+            hugeicons="CheckmarkCircle02Icon"
+            phosphor="CheckCircleIcon"
+            remixicon="RiCheckboxCircleLine"
+          />
+          <IconPlaceholder
+            v-else-if="alert.icon.lucide === 'InfoIcon'"
+            lucide="InfoIcon"
+            tabler="IconInfoCircle"
+            hugeicons="AlertCircleIcon"
+            phosphor="InfoIcon"
+            remixicon="RiInformationLine"
+          />
           <AlertTitle>{{ t[alert.titleKey] }}</AlertTitle>
           <AlertDescription>{{ t[alert.descriptionKey] }}</AlertDescription>
         </Alert>

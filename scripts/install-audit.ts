@@ -26,7 +26,7 @@ export type AuditChoices = {
 }
 
 export type Finding = {
-  /** The rule's name: `icons`, `base`, `framework`, `states`, `unused`, `comments`, `tooling`, `leftover`, `choices`. */
+  /** The rule's name: `icons`, `base`, `framework`, `states`, `unused`, `comments`, `tooling`, `leftover`, `choices`, `handles`. */
   rule: string
   file: string
   detail: string
@@ -306,6 +306,30 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
       )
     if (/@workspace\/registry|registry\/(core|styles|bases)\//.test(text))
       add("leftover", file, "names a path of the registry's own repository")
+    // A handle written for one headless library's markup (`contentArk`) that no file reads. Its
+    // own rule, not enforced: a flattened build is per base, not per framework and base (KF-151,
+    // for the release that keys builds by both), so a base keeps what any of its frameworks reads.
+    if (file.endsWith(".styles.ts")) {
+      const unread = [
+        ...text.matchAll(
+          /^\s*(?:export const )?(\w+(?:Ark|Reka|Bits|Aria|Uisdk|Kirana|Ng|Base))\s*[:=]\s*(?:\/\*[^*]*\*\/\s*)?css\(/gm
+        ),
+      ]
+        .map((match) => match[1]!)
+        .filter(
+          (name) =>
+            ![...texts].some(
+              ([other, code]) =>
+                other !== file && new RegExp(`\\b${name}\\b`).test(code)
+            )
+        )
+      if (unread.length)
+        add(
+          "handles",
+          file,
+          `${unread.length} handle(s) written for another base's markup that no file reads: ${unread.join(", ")}`
+        )
+    }
   }
   // What the skeleton carried for the installer, which `init --template` should have used up.
   for (const file of files) {
@@ -780,6 +804,37 @@ export function choicesAsAsked(root: string, asked: AskedChoices): Finding[] {
       join(root, "pnpm-workspace.yaml"),
       `pnpm's workspace file; the project was started with ${asked.runner}`
     )
+
+  // A README's commands in the runner that started the project: a workspace's tells the reader
+  // how to run its scripts and add a component. `vpx` runs pnpm, so a project started with `vp`
+  // may name either, as may a project on Vite+ whatever started it.
+  const spellings: Record<string, RegExp> = {
+    npm: /(?:^|[\s`(])(?:npm (?:run|install|exec)|npx) \S/m,
+    pnpm: /(?:^|[\s`(])pnpm (?:exec|dlx|run|install|dev|build|lint|format|typecheck)\b/m,
+    yarn: /(?:^|[\s`(])yarn (?:dlx|run|install|kirana-style|dev|build|lint|format|typecheck)\b/m,
+    bun: /(?:^|[\s`(])(?:bunx|bun (?:run|install)) \S/m,
+    vp: /(?:^|[\s`(])(?:vpx|vp (?:run|check|install|lint|fmt)) \S/m,
+    deno: /(?:^|[\s`(])deno (?:run|task|install) \S/m,
+  }
+  const vitePlus =
+    asked.runner === "vp" ||
+    asked.monorepo === "vite-plus" ||
+    asked.tooling === "vite-plus"
+  const spoken = vitePlus ? [asked.runner, "vp", "pnpm"] : [asked.runner]
+  for (const file of files.filter((path) =>
+    /^readme\.md$/i.test(basename(path))
+  )) {
+    const text = readFileSync(file, "utf8")
+    for (const [runner, pattern] of Object.entries(spellings)) {
+      if (spoken.includes(runner)) continue
+      const found = pattern.exec(text)
+      if (found)
+        add(
+          file,
+          `names ${runner}'s command ("${found[0].trim()}…"); the project was started with ${asked.runner}`
+        )
+    }
+  }
 
   // The framework: its runtime in the app and the components' package, no other's anywhere.
   const runtime = FRAMEWORK_RUNTIME[asked.framework]

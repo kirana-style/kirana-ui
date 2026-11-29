@@ -7,6 +7,9 @@
  * type-checks on its own; `init` writes its `kirana.config.ts`, the components and the lockfile.
  * The tooling's configuration sits at the root, over `apps/*` and `packages/*` alike.
  */
+import { installLines } from "@workspace/docs-core/package-managers.ts"
+import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
+
 import type { AppSkeleton, Dependency } from "./app.ts"
 import type { Framework, Monorepo, Runtime, Tooling } from "./catalog.ts"
 import { PROJECT, TEMPLATE_RUNTIMES, WORKSPACE } from "./catalog.ts"
@@ -96,7 +99,12 @@ const UI_PACKAGE: Record<
       allowImportingTsExtensions: true,
       types: ["@kirana-style/core/vue"],
     },
-    include: ["src/**/*.ts", "src/**/*.vue"],
+    // A component's stylesheet import (`vue-sonner/style.css`), which the app's bundler reads and
+    // the package's checker needs declared; the app has it from `vite/client`.
+    files: {
+      "env.d.ts": `declare module "*.css"\n`,
+    },
+    include: ["env.d.ts", "src/**/*.ts", "src/**/*.vue"],
   },
   svelte: {
     dependencies: ["svelte"],
@@ -228,17 +236,33 @@ function uiPackage(
   }
 }
 
+/** A package manager a project has an archive of its own for (`packedManagers`). */
+export type PackedManager = "pnpm" | "yarn" | "bun"
+
 /**
- * The package managers a project is packed apart for. pnpm alone reads `pnpm-workspace.yaml`:
- * a Turborepo's packages, and for every project the setting that lets an install finish where a
- * package has a build script nobody approved (esbuild, lmdb, sharp …), which pnpm 11 and later
- * stop at. So pnpm's archive has the file and the one for npm, Yarn and Bun has not. A Vite+
- * monorepo runs on pnpm whatever starts it (`vp`), and keeps the file in its one archive.
+ * The package managers a project is packed apart for, `undefined` being the archive for every
+ * other (npm's). pnpm alone reads `pnpm-workspace.yaml`: a Turborepo's packages, and for every
+ * project the setting that lets an install finish where a package has a build script nobody
+ * approved (esbuild, lmdb, sharp …), which pnpm 11 and later stop at. So pnpm's archive has the
+ * file and the others have not. A Turborepo's README tells the reader how to run its scripts and
+ * add a component in the package manager that started it, so Yarn and Bun have an archive each
+ * too: `init` writes the running manager into `package.json` alone (KF-153). A Vite+ monorepo
+ * runs on pnpm whatever starts it (`vp`), and keeps the file in its one archive.
  */
 export function packedManagers(
   monorepo: Monorepo
-): readonly ("pnpm" | undefined)[] {
-  return monorepo === "vite-plus" ? [undefined] : [undefined, "pnpm"]
+): readonly (PackedManager | undefined)[] {
+  if (monorepo === "vite-plus") return [undefined]
+  if (monorepo === "turbo") return [undefined, "pnpm", "yarn", "bun"]
+  return [undefined, "pnpm"]
+}
+
+/** How a package manager runs one of the project's scripts: `npm run dev`, `pnpm dev` … */
+const SCRIPT_RUNNERS: Record<"npm" | PackedManager, string> = {
+  npm: "npm run",
+  pnpm: "pnpm",
+  yarn: "yarn",
+  bun: "bun run",
 }
 
 /**
@@ -262,7 +286,7 @@ export function workspaceLayer(
   tooling: Tooling,
   app: AppSkeleton,
   versions: { kirana: string; vitePlus: string },
-  manager?: "pnpm"
+  manager?: PackedManager
 ): Record<string, string> {
   if (monorepo === "none") return {}
   const ignores = ignored(app)
@@ -281,7 +305,10 @@ export function workspaceLayer(
   }
   // `init --template` reads which folder it goes on in from the root.
   const template = { "kirana-template": { project: `apps/${PROJECT.app}` } }
-  const add = `cd apps/${PROJECT.app} && ${tooling === "vite-plus" ? "vpx" : "npx"} kirana-style ui add button`
+  // The reader's own package manager: Vite+'s `vpx` in a Vite+ monorepo, the archive's otherwise.
+  const runner: PackageManager =
+    monorepo === "vite-plus" ? "vp" : (manager ?? "npm")
+  const add = `cd apps/${PROJECT.app} && ${installLines(runner, { exec: "kirana-style ui add button" })[0]}`
   const about = `The app is \`apps/${PROJECT.app}\`; the components live in \`${WORKSPACE.uiPath}\` (\`${WORKSPACE.ui}\`), which the app imports as \`${WORKSPACE.ui}/components/button\`. Add components from the app: \`${add}\`.`
   if (monorepo === "turbo") {
     // The tooling's configuration at the root reads every package; turbo runs the rest.
@@ -326,11 +353,7 @@ export function workspaceLayer(
 A Turborepo workspace with a Kirana app. From the root:
 
 \`\`\`sh
-npm run dev
-npm run build
-npm run lint
-npm run format
-npm run typecheck
+${["dev", "build", "lint", "format", "typecheck"].map((script) => `${SCRIPT_RUNNERS[manager ?? "npm"]} ${script}`).join("\n")}
 \`\`\`
 
 ${about}

@@ -446,7 +446,38 @@ const activeTeam = ref(data.teams[0])
               <SidebarMenuItem>
                 <CollapsibleTrigger as-child>
                   <SidebarMenuButton :tooltip="item.title">
-                    <IconPlaceholder v-bind="item.icon" />
+                    <IconPlaceholder
+                      v-if="item.icon.lucide === 'TerminalSquareIcon'"
+                      lucide="TerminalSquareIcon"
+                      tabler="IconTerminal2"
+                      hugeicons="ComputerTerminalIcon"
+                      phosphor="TerminalIcon"
+                      remixicon="RiTerminalBoxLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'BotIcon'"
+                      lucide="BotIcon"
+                      tabler="IconRobot"
+                      hugeicons="RoboticIcon"
+                      phosphor="RobotIcon"
+                      remixicon="RiRobotLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'BookOpen'"
+                      lucide="BookOpen"
+                      tabler="IconBook"
+                      hugeicons="BookOpen02Icon"
+                      phosphor="BookOpenIcon"
+                      remixicon="RiBookOpenLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'Settings2Icon'"
+                      lucide="Settings2Icon"
+                      tabler="IconSettings"
+                      hugeicons="Settings05Icon"
+                      phosphor="GearIcon"
+                      remixicon="RiSettingsLine"
+                    />
                     <span>
                       {{ item.title }}
                     </span>
@@ -484,7 +515,30 @@ const activeTeam = ref(data.teams[0])
             <SidebarMenuItem v-for="item in data.projects" :key="item.name">
               <SidebarMenuButton as-child>
                 <a :href="item.url">
-                  <IconPlaceholder v-bind="item.icon" />
+                  <IconPlaceholder
+                    v-if="item.icon.lucide === 'FrameIcon'"
+                    lucide="FrameIcon"
+                    tabler="IconFrame"
+                    hugeicons="CropIcon"
+                    phosphor="CropIcon"
+                    remixicon="RiCropLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'PieChartIcon'"
+                    lucide="PieChartIcon"
+                    tabler="IconChartPie"
+                    hugeicons="PieChartIcon"
+                    phosphor="ChartPieIcon"
+                    remixicon="RiPieChartLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'MapIcon'"
+                    lucide="MapIcon"
+                    tabler="IconMap"
+                    hugeicons="MapsIcon"
+                    phosphor="MapTrifoldIcon"
+                    remixicon="RiMapLine"
+                  />
                   {{ item.name }}
                 </a>
               </SidebarMenuButton>

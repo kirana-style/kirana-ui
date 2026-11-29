@@ -1,6 +1,6 @@
 /** One entry of `collapsible-file-tree`'s tree: a folder that opens on its entries, or a file. */
 import { props as styleProps } from "@kirana-style/core"
-import { For } from "solid-js"
+import { For, Show } from "solid-js"
 
 import { Button } from "../ui/button"
 import { fileTree } from "../../../styles/file-tree.styles"
@@ -45,13 +45,26 @@ export function FileTreeItem(props: {
               remixicon="RiArrowRightSLine"
               {...styleProps(fileTree.chevron)}
             />
-            <IconPlaceholder
-              lucide="FolderIcon"
-              tabler="IconFolder"
-              hugeicons={merged.folderIcon}
-              phosphor="FolderIcon"
-              remixicon="RiFolderLine"
-            />
+            <Show
+              when={merged.folderIcon === "Folder01Icon"}
+              fallback={
+                <IconPlaceholder
+                  lucide="FolderIcon"
+                  tabler="IconFolder"
+                  hugeicons="FolderIcon"
+                  phosphor="FolderIcon"
+                  remixicon="RiFolderLine"
+                />
+              }
+            >
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="Folder01Icon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              />
+            </Show>
             {item().name}
           </Button>
         )}
@@ -72,13 +85,26 @@ export function FileTreeItem(props: {
     </Collapsible>
   ) : (
     <Button variant="link" size="sm" sx={fileTree.file}>
-      <IconPlaceholder
-        lucide="FileIcon"
-        tabler="IconFile"
-        hugeicons={merged.fileIcon}
-        phosphor="FileIcon"
-        remixicon="RiFileLine"
-      />
+      <Show
+        when={merged.fileIcon === "File01Icon"}
+        fallback={
+          <IconPlaceholder
+            lucide="FileIcon"
+            tabler="IconFile"
+            hugeicons="FileIcon"
+            phosphor="FileIcon"
+            remixicon="RiFileLine"
+          />
+        }
+      >
+        <IconPlaceholder
+          lucide="FileIcon"
+          tabler="IconFile"
+          hugeicons="File01Icon"
+          phosphor="FileIcon"
+          remixicon="RiFileLine"
+        />
+      </Show>
       <span>{item().name}</span>
     </Button>
   )

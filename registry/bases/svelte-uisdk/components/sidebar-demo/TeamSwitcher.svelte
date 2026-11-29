@@ -146,7 +146,13 @@
             <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.teamSwitcherSidebarMenuButton}>
               <div sx={styles.teamSwitcherDiv}>
                 {#if activeTeam.logo}
-                  <IconPlaceholder {...activeTeam.logo} />
+                  {#if activeTeam.logo.lucide === "GalleryVerticalEndIcon"}
+                    <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" />
+                  {:else if activeTeam.logo.lucide === "AudioWaveformIcon"}
+                    <IconPlaceholder lucide="AudioWaveformIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                  {:else if activeTeam.logo.lucide === "CommandIcon"}
+                    <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                  {/if}
                 {/if}
               </div>
               <div sx={styles.teamSwitcherDiv2}>
@@ -170,7 +176,13 @@
               <DropdownMenuItem onclick={() => (activeTeam = team)} sx={styles.teamSwitcherDropdownMenuItem}>
                 <div sx={styles.teamSwitcherDiv3}>
                   {#if team.logo}
-                    <IconPlaceholder {...team.logo} />
+                    {#if team.logo.lucide === "GalleryVerticalEndIcon"}
+                      <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" />
+                    {:else if team.logo.lucide === "AudioWaveformIcon"}
+                      <IconPlaceholder lucide="AudioWaveformIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                    {:else if team.logo.lucide === "CommandIcon"}
+                      <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                    {/if}
                   {/if}
                 </div>
                 {team.name}

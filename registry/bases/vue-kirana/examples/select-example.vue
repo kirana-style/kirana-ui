@@ -260,7 +260,37 @@ const selectInDialogItems = [
           <SelectTrigger size="sm">
             <SelectValue v-slot="{ items }">
               <IconPlaceholder
-                v-bind="(items[0] ?? selectWithIconsItems[0]).icon"
+                v-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartLineIcon'
+                "
+                lucide="ChartLineIcon"
+                tabler="IconChartLine"
+                hugeicons="Chart03Icon"
+                phosphor="ChartLineIcon"
+                remixicon="RiLineChartLine"
+              />
+              <IconPlaceholder
+                v-else-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartBarIcon'
+                "
+                lucide="ChartBarIcon"
+                tabler="IconChartBar"
+                hugeicons="Chart03Icon"
+                phosphor="ChartBarIcon"
+                remixicon="RiBarChartLine"
+              />
+              <IconPlaceholder
+                v-else-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartPieIcon'
+                "
+                lucide="ChartPieIcon"
+                tabler="IconChartPie"
+                hugeicons="Chart03Icon"
+                phosphor="ChartPieIcon"
+                remixicon="RiPieChartLine"
               />
               {{ (items[0] ?? selectWithIconsItems[0]).label }}
             </SelectValue>
@@ -272,7 +302,30 @@ const selectInDialogItems = [
                 :key="item.label"
                 :value="item.value"
               >
-                <IconPlaceholder v-bind="item.icon" />
+                <IconPlaceholder
+                  v-if="item.icon.lucide === 'ChartLineIcon'"
+                  lucide="ChartLineIcon"
+                  tabler="IconChartLine"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartLineIcon"
+                  remixicon="RiLineChartLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'ChartBarIcon'"
+                  lucide="ChartBarIcon"
+                  tabler="IconChartBar"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartBarIcon"
+                  remixicon="RiBarChartLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'ChartPieIcon'"
+                  lucide="ChartPieIcon"
+                  tabler="IconChartPie"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartPieIcon"
+                  remixicon="RiPieChartLine"
+                />
                 {{ item.label }}
               </SelectItem>
             </SelectGroup>
@@ -282,7 +335,37 @@ const selectInDialogItems = [
           <SelectTrigger size="default">
             <SelectValue v-slot="{ items }">
               <IconPlaceholder
-                v-bind="(items[0] ?? selectWithIconsItems[0]).icon"
+                v-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartLineIcon'
+                "
+                lucide="ChartLineIcon"
+                tabler="IconChartLine"
+                hugeicons="Chart03Icon"
+                phosphor="ChartLineIcon"
+                remixicon="RiLineChartLine"
+              />
+              <IconPlaceholder
+                v-else-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartBarIcon'
+                "
+                lucide="ChartBarIcon"
+                tabler="IconChartBar"
+                hugeicons="Chart03Icon"
+                phosphor="ChartBarIcon"
+                remixicon="RiBarChartLine"
+              />
+              <IconPlaceholder
+                v-else-if="
+                  (items[0] ?? selectWithIconsItems[0]).icon.lucide ===
+                  'ChartPieIcon'
+                "
+                lucide="ChartPieIcon"
+                tabler="IconChartPie"
+                hugeicons="Chart03Icon"
+                phosphor="ChartPieIcon"
+                remixicon="RiPieChartLine"
               />
               {{ (items[0] ?? selectWithIconsItems[0]).label }}
             </SelectValue>
@@ -294,7 +377,30 @@ const selectInDialogItems = [
                 :key="item.label"
                 :value="item.value"
               >
-                <IconPlaceholder v-bind="item.icon" />
+                <IconPlaceholder
+                  v-if="item.icon.lucide === 'ChartLineIcon'"
+                  lucide="ChartLineIcon"
+                  tabler="IconChartLine"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartLineIcon"
+                  remixicon="RiLineChartLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'ChartBarIcon'"
+                  lucide="ChartBarIcon"
+                  tabler="IconChartBar"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartBarIcon"
+                  remixicon="RiBarChartLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'ChartPieIcon'"
+                  lucide="ChartPieIcon"
+                  tabler="IconChartPie"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartPieIcon"
+                  remixicon="RiPieChartLine"
+                />
                 {{ item.label }}
               </SelectItem>
             </SelectGroup>

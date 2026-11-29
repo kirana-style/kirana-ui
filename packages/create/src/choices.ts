@@ -10,12 +10,20 @@ import {
   BASE_RUNTIMES,
   FRAMEWORK_BASES,
   MONOREPOS,
+  RUNNERS,
   TEMPLATES,
   TEMPLATE_RUNTIMES,
   TOOLINGS,
   frameworkOf,
 } from "./catalog.ts"
-import type { Base, Framework, Monorepo, Template, Tooling } from "./catalog.ts"
+import type {
+  Base,
+  Framework,
+  Monorepo,
+  Runner,
+  Template,
+  Tooling,
+} from "./catalog.ts"
 
 export type ProjectChoices = {
   framework: Framework
@@ -105,6 +113,21 @@ export function toolingsFor(
         !CHECKER_READS_VITE_CONFIG.includes(template)
       : true
   )
+}
+
+/**
+ * The runners Get Code writes the command for: Vite+ alone for a project Vite+ checks, whose `vpx`
+ * runs pnpm. A Turborepo is not offered on Deno: its root names the package manager running `init`
+ * (`"packageManager": "{packageManager}"`, which turbo resolves the workspace from), and Kirana's
+ * installer knows npm, pnpm, Yarn and Bun alone, so under Deno it stops there (KF-150).
+ */
+export function runnersFor(
+  choices: Pick<ProjectChoices, "monorepo" | "tooling">
+): readonly Runner[] {
+  if (choices.tooling === "vite-plus") return ["vp"]
+  if (choices.monorepo === "turbo")
+    return RUNNERS.filter((runner) => runner !== "deno")
+  return RUNNERS
 }
 
 export const DEFAULT_CHOICES: ProjectChoices = {

@@ -92,7 +92,30 @@ const items: Item[] = [
             <img :src="item.src" :alt="item.name" />
           </AttachmentMedia>
           <AttachmentMedia v-else-if="item.icon">
-            <IconPlaceholder v-bind="item.icon" />
+            <IconPlaceholder
+              v-if="item.icon.lucide === 'FileTextIcon'"
+              lucide="FileTextIcon"
+              tabler="IconFileText"
+              hugeicons="FileIcon"
+              phosphor="FileTextIcon"
+              remixicon="RiFileTextLine"
+            />
+            <IconPlaceholder
+              v-else-if="item.icon.lucide === 'TableIcon'"
+              lucide="TableIcon"
+              tabler="IconTable"
+              hugeicons="TableIcon"
+              phosphor="TableIcon"
+              remixicon="RiTableLine"
+            />
+            <IconPlaceholder
+              v-else-if="item.icon.lucide === 'FileCodeIcon'"
+              lucide="FileCodeIcon"
+              tabler="IconFileCode"
+              hugeicons="File01Icon"
+              phosphor="FileCodeIcon"
+              remixicon="RiFileCodeLine"
+            />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>{{ item.name }}</AttachmentTitle>

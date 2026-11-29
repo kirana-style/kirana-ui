@@ -308,12 +308,13 @@ const targetOf = (installed: string) =>
 
 /**
  * One combination's items. `contentOf` gives a file's content for the combination (the style
- * modules flattened); `versions` each package's version range.
+ * modules flattened), or `undefined` for a file the combination does not ship (a palette module);
+ * `versions` each package's version range.
  */
 export function buildCombination(
   registry: string,
   combination: Combination,
-  contentOf: (source: string) => string,
+  contentOf: (source: string) => string | undefined,
   versions: Versions
 ) {
   const built = new Map<Item, BuiltFile[]>()
@@ -323,16 +324,18 @@ export function buildCombination(
     if (!sources) continue
     built.set(
       item,
-      sources.map((source) => ({
-        source,
-        installed: installedPath(source),
-        content: rewriteImports(
-          registry,
-          source,
-          contentOf(source),
-          combination
-        ),
-      }))
+      sources.flatMap((source) => {
+        const content = contentOf(source)
+        return content === undefined
+          ? []
+          : [
+              {
+                source,
+                installed: installedPath(source),
+                content: rewriteImports(registry, source, content, combination),
+              },
+            ]
+      })
     )
   }
 

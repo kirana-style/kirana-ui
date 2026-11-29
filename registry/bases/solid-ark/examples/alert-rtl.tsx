@@ -1,4 +1,4 @@
-import { For } from "solid-js"
+import { For, Match, Switch as Choose } from "solid-js"
 import { DirectionProvider } from "../ui/direction"
 import { IconPlaceholder } from "../ui/icon-placeholder"
 import { useTranslation } from "../components/language-selector"
@@ -89,7 +89,26 @@ export default function AlertRtl() {
           <For each={alerts}>
             {(alert) => (
               <Alert>
-                <IconPlaceholder {...alert.icon} />
+                <Choose>
+                  <Match when={alert.icon.lucide === "CheckCircle2Icon"}>
+                    <IconPlaceholder
+                      lucide="CheckCircle2Icon"
+                      tabler="IconCircleCheckFilled"
+                      hugeicons="CheckmarkCircle02Icon"
+                      phosphor="CheckCircleIcon"
+                      remixicon="RiCheckboxCircleLine"
+                    />
+                  </Match>
+                  <Match when={alert.icon.lucide === "InfoIcon"}>
+                    <IconPlaceholder
+                      lucide="InfoIcon"
+                      tabler="IconInfoCircle"
+                      hugeicons="AlertCircleIcon"
+                      phosphor="InfoIcon"
+                      remixicon="RiInformationLine"
+                    />
+                  </Match>
+                </Choose>
                 <AlertTitle>{translation.t[alert.titleKey]}</AlertTitle>
                 <AlertDescription>
                   {translation.t[alert.descriptionKey]}

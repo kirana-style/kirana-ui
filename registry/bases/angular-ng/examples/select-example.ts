@@ -290,29 +290,41 @@ const selectInDialogItems = [
           <ng-container kuiSelect [items]="selectWithIconsItems">
             <button kuiSelectTrigger size="sm">
               <span kuiSelectValue #value="kuiSelectValue">
-                <svg
-                  iconPlaceholder
-                  [lucide]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .lucide
-                  "
-                  [tabler]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .tabler
-                  "
-                  [hugeicons]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .hugeicons
-                  "
-                  [phosphor]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .phosphor
-                  "
-                  [remixicon]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .remixicon
-                  "
-                ></svg>
+                @switch (
+                  ($any(value.selected()) ?? selectWithIconsItems[0]).icon
+                    .lucide
+                ) {
+                  @case ("ChartLineIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartLineIcon"
+                      tabler="IconChartLine"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartLineIcon"
+                      remixicon="RiLineChartLine"
+                    ></svg>
+                  }
+                  @case ("ChartBarIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartBarIcon"
+                      tabler="IconChartBar"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartBarIcon"
+                      remixicon="RiBarChartLine"
+                    ></svg>
+                  }
+                  @case ("ChartPieIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartPieIcon"
+                      tabler="IconChartPie"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartPieIcon"
+                      remixicon="RiPieChartLine"
+                    ></svg>
+                  }
+                }
                 {{ ($any(value.selected()) ?? selectWithIconsItems[0]).label }}
               </span>
             </button>
@@ -320,14 +332,38 @@ const selectInDialogItems = [
               <div kuiSelectGroup>
                 @for (item of selectWithIconsItems; track item.label) {
                   <div kuiSelectItem [value]="item.value">
-                    <svg
-                      iconPlaceholder
-                      [lucide]="item.icon.lucide"
-                      [tabler]="item.icon.tabler"
-                      [hugeicons]="item.icon.hugeicons"
-                      [phosphor]="item.icon.phosphor"
-                      [remixicon]="item.icon.remixicon"
-                    ></svg>
+                    @switch (item.icon.lucide) {
+                      @case ("ChartLineIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartLineIcon"
+                          tabler="IconChartLine"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartLineIcon"
+                          remixicon="RiLineChartLine"
+                        ></svg>
+                      }
+                      @case ("ChartBarIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartBarIcon"
+                          tabler="IconChartBar"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartBarIcon"
+                          remixicon="RiBarChartLine"
+                        ></svg>
+                      }
+                      @case ("ChartPieIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartPieIcon"
+                          tabler="IconChartPie"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartPieIcon"
+                          remixicon="RiPieChartLine"
+                        ></svg>
+                      }
+                    }
                     {{ item.label }}
                   </div>
                 }
@@ -337,29 +373,41 @@ const selectInDialogItems = [
           <ng-container kuiSelect [items]="selectWithIconsItems">
             <button kuiSelectTrigger size="default">
               <span kuiSelectValue #value="kuiSelectValue">
-                <svg
-                  iconPlaceholder
-                  [lucide]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .lucide
-                  "
-                  [tabler]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .tabler
-                  "
-                  [hugeicons]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .hugeicons
-                  "
-                  [phosphor]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .phosphor
-                  "
-                  [remixicon]="
-                    ($any(value.selected()) ?? selectWithIconsItems[0]).icon
-                      .remixicon
-                  "
-                ></svg>
+                @switch (
+                  ($any(value.selected()) ?? selectWithIconsItems[0]).icon
+                    .lucide
+                ) {
+                  @case ("ChartLineIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartLineIcon"
+                      tabler="IconChartLine"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartLineIcon"
+                      remixicon="RiLineChartLine"
+                    ></svg>
+                  }
+                  @case ("ChartBarIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartBarIcon"
+                      tabler="IconChartBar"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartBarIcon"
+                      remixicon="RiBarChartLine"
+                    ></svg>
+                  }
+                  @case ("ChartPieIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="ChartPieIcon"
+                      tabler="IconChartPie"
+                      hugeicons="Chart03Icon"
+                      phosphor="ChartPieIcon"
+                      remixicon="RiPieChartLine"
+                    ></svg>
+                  }
+                }
                 {{ ($any(value.selected()) ?? selectWithIconsItems[0]).label }}
               </span>
             </button>
@@ -367,14 +415,38 @@ const selectInDialogItems = [
               <div kuiSelectGroup>
                 @for (item of selectWithIconsItems; track item.label) {
                   <div kuiSelectItem [value]="item.value">
-                    <svg
-                      iconPlaceholder
-                      [lucide]="item.icon.lucide"
-                      [tabler]="item.icon.tabler"
-                      [hugeicons]="item.icon.hugeicons"
-                      [phosphor]="item.icon.phosphor"
-                      [remixicon]="item.icon.remixicon"
-                    ></svg>
+                    @switch (item.icon.lucide) {
+                      @case ("ChartLineIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartLineIcon"
+                          tabler="IconChartLine"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartLineIcon"
+                          remixicon="RiLineChartLine"
+                        ></svg>
+                      }
+                      @case ("ChartBarIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartBarIcon"
+                          tabler="IconChartBar"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartBarIcon"
+                          remixicon="RiBarChartLine"
+                        ></svg>
+                      }
+                      @case ("ChartPieIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartPieIcon"
+                          tabler="IconChartPie"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartPieIcon"
+                          remixicon="RiPieChartLine"
+                        ></svg>
+                      }
+                    }
                     {{ item.label }}
                   </div>
                 }

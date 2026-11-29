@@ -1186,6 +1186,13 @@ the build, and so does an installed import from `config.ts` that cannot be writt
 function). Only `ui init --all-designs` installs the whole `kirana.ts` and `states.ts`, because
 its style modules travel as written, with every base's keys.
 
+The export for shadcn/ui's CLI (`/r/shadcn/<combination>/`) holds the same files as
+`kirana-style ui` installs without a preset. Each combination is one base and one style, so its
+`kirana.ts` and `config.ts` are that base's; each colour module has every value's colours written
+in, since shadcn/ui's CLI has no preset and the design's colours are chosen at run time by the
+attribute on `<html>`. The builder fails if an exported file imports from `config.ts` a name the
+written `config.ts` leaves out.
+
 ### Style modules
 
 A style module is flattened to the project's style and base, its exported constants included: an
@@ -1194,6 +1201,15 @@ keeps only the member of the project's base (on Kirana UI Primitives, Base UI's)
 its own base's member (`OPEN.ark` on Ark UI, `OPEN.uisdk` on ui-sdk), never another base's: that
 member is gone once installed. A part, example, block or demo imports only its own base's headless
 library. One exception: React Aria's Drawer is Base UI's, as in shadcn/ui's React Aria copy.
+
+A handle written for one headless library's markup is named for it (`contentArk`, `listAria`,
+`groupKirana`, `contentInnerBase`) and is installed only on a base whose files read it
+(`packages/builder/src/handles.ts`). Several bases may read one (Reka UI's and Bits UI's
+collapsible parts read `trace.contentArk`), so the builder looks at what the files installed on
+the base read, on every framework the base has, not at the name. Every other handle is installed
+on every base. So a part reads such a handle by its export and name (`combobox.contentArk`), and a
+new handle for one library's markup ends in that library's name: named otherwise, every base
+installs it.
 
 ### Icons
 
@@ -1208,6 +1224,11 @@ inline. A placeholder never takes its names at run time: no spread, no `v-bind` 
 | -------------------------------------------- | -------------------------------------------------------- |
 | Data chooses the icon                        | A placeholder per icon, picked by the data's Lucide name |
 | A component's config takes an icon (a chart) | A component that draws it; on Angular an `<ng-template>` |
+
+This holds wherever a placeholder is written: a part, a block, a chart, an example, a demo, an
+example's own component. The placeholder is picked with the framework's own branch: a `v-if` chain
+in Vue, `Switch` and `Match` in Solid, `{#if}` in Svelte, `@switch` in Angular; in React the data
+may hold the placeholder itself.
 
 The builder resolves every file with Kirana's resolver for every library and fails on a
 placeholder it cannot resolve. A file whose placeholders all resolve does not depend on the
@@ -1228,6 +1249,10 @@ placeholder it cannot resolve. A file whose placeholders all resolve does not de
 | `states`, `framework` | Another library's state keys, a list of every framework or base                      |
 | `unused`, `leftover`  | A file nothing imports, something the template carried for the installer             |
 
+`choices` also reads every README: a command in another runner's spelling is a finding. One rule
+reports without failing the install: `handles`, a handle named for a library that no installed
+file names, which a base keeps when another framework on that base reads it.
+
 `bun scripts/install-smoke.ts --audit --all --icons hugeicons <combination>` installs one project
 with every item, reads it and builds nothing.
 
@@ -1246,8 +1271,11 @@ Yarn on a single app and on a Turborepo.
 | `… --audit`                                       | Reads each project, builds nothing                               |
 | `bun scripts/install-matrix.ts --summary <files>` | A table per option value, and any two values giving one project  |
 
-A skeleton is packed once for npm, Yarn and Bun and once for pnpm, whose archive alone has
-`pnpm-workspace.yaml`. The `install matrix` workflow runs the whole list weekly, with builds, in
+A single app is packed once for npm, Yarn and Bun and once for pnpm, whose archive alone has
+`pnpm-workspace.yaml`. A Turborepo is packed once per package manager (npm, pnpm, Yarn, Bun),
+since its README gives the root scripts and the line that adds a component in the reader's own
+commands. Get Code offers a runner for a skeleton through `runnersFor`
+(`packages/create/src/choices.ts`): `vp` alone on Vite+, and no Deno on a Turborepo. The `install matrix` workflow runs the whole list weekly, with builds, in
 16 shards; it is not a required check.
 
 ## Tasks and their cache

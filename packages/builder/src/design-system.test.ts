@@ -49,6 +49,18 @@ describe("markup written without states.ts", () => {
     )
   })
 
+  it("reads the source's relative import too, which the shadcn export rewrites after", () => {
+    const source = block.replace(
+      "@/registry/lib/kirana/states",
+      "../../../../core/states"
+    )
+    const problems: string[] = []
+    const base = withoutStates("page.tsx", source, "base", problems)
+    expect(base).not.toContain("core/states")
+    expect(base).toContain(`'[data-orientation="vertical"]': space[4]`)
+    expect(problems).toEqual([])
+  })
+
   it("reports a read it cannot write, since a project has no states.ts", () => {
     const problems: string[] = []
     withoutStates(

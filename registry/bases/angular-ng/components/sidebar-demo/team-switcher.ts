@@ -148,14 +148,38 @@ const styles = {
             >
               <div [sx]="styles.teamSwitcherDiv">
                 @if (activeTeam().logo) {
-                  <svg
-                    iconPlaceholder
-                    [lucide]="activeTeam().logo.lucide"
-                    [tabler]="activeTeam().logo.tabler"
-                    [hugeicons]="activeTeam().logo.hugeicons"
-                    [phosphor]="activeTeam().logo.phosphor"
-                    [remixicon]="activeTeam().logo.remixicon"
-                  ></svg>
+                  @switch (activeTeam().logo.lucide) {
+                    @case ("GalleryVerticalEndIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="GalleryVerticalEndIcon"
+                        tabler="IconLayoutRows"
+                        hugeicons="LayoutBottomIcon"
+                        phosphor="RowsIcon"
+                        remixicon="RiGalleryLine"
+                      ></svg>
+                    }
+                    @case ("AudioWaveformIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="AudioWaveformIcon"
+                        tabler="IconWaveSine"
+                        hugeicons="AudioWave01Icon"
+                        phosphor="WaveformIcon"
+                        remixicon="RiPulseLine"
+                      ></svg>
+                    }
+                    @case ("CommandIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="CommandIcon"
+                        tabler="IconInnerShadowTop"
+                        hugeicons="CommandIcon"
+                        phosphor="CommandIcon"
+                        remixicon="RiCommandLine"
+                      ></svg>
+                    }
+                  }
                 }
               </div>
               <div [sx]="styles.teamSwitcherDiv2">
@@ -198,14 +222,38 @@ const styles = {
                   >
                     <div [sx]="styles.teamSwitcherDiv3">
                       @if (team.logo) {
-                        <svg
-                          iconPlaceholder
-                          [lucide]="team.logo.lucide"
-                          [tabler]="team.logo.tabler"
-                          [hugeicons]="team.logo.hugeicons"
-                          [phosphor]="team.logo.phosphor"
-                          [remixicon]="team.logo.remixicon"
-                        ></svg>
+                        @switch (team.logo.lucide) {
+                          @case ("GalleryVerticalEndIcon") {
+                            <svg
+                              iconPlaceholder
+                              lucide="GalleryVerticalEndIcon"
+                              tabler="IconLayoutRows"
+                              hugeicons="LayoutBottomIcon"
+                              phosphor="RowsIcon"
+                              remixicon="RiGalleryLine"
+                            ></svg>
+                          }
+                          @case ("AudioWaveformIcon") {
+                            <svg
+                              iconPlaceholder
+                              lucide="AudioWaveformIcon"
+                              tabler="IconWaveSine"
+                              hugeicons="AudioWave01Icon"
+                              phosphor="WaveformIcon"
+                              remixicon="RiPulseLine"
+                            ></svg>
+                          }
+                          @case ("CommandIcon") {
+                            <svg
+                              iconPlaceholder
+                              lucide="CommandIcon"
+                              tabler="IconInnerShadowTop"
+                              hugeicons="CommandIcon"
+                              phosphor="CommandIcon"
+                              remixicon="RiCommandLine"
+                            ></svg>
+                          }
+                        }
                       }
                     </div>
                     {{ team.name }}

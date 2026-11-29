@@ -52,14 +52,25 @@ export type FileTreeEntry =
               remixicon="RiArrowRightSLine"
               [sx]="styles.chevron"
             ></svg>
-            <svg
-              iconPlaceholder
-              lucide="FolderIcon"
-              tabler="IconFolder"
-              [hugeicons]="folderIcon()"
-              phosphor="FolderIcon"
-              remixicon="RiFolderLine"
-            ></svg>
+            @if (folderIcon() === "Folder01Icon") {
+              <svg
+                iconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="Folder01Icon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              ></svg>
+            } @else {
+              <svg
+                iconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              ></svg>
+            }
             {{ item.name }}
           </button>
           <div kuiCollapsibleContent [sx]="styles.content">
@@ -74,14 +85,25 @@ export type FileTreeEntry =
         </div>
       } @else {
         <button kuiButton variant="link" size="sm" [sx]="styles.file">
-          <svg
-            iconPlaceholder
-            lucide="FileIcon"
-            tabler="IconFile"
-            [hugeicons]="fileIcon()"
-            phosphor="FileIcon"
-            remixicon="RiFileLine"
-          ></svg>
+          @if (fileIcon() === "File01Icon") {
+            <svg
+              iconPlaceholder
+              lucide="FileIcon"
+              tabler="IconFile"
+              hugeicons="File01Icon"
+              phosphor="FileIcon"
+              remixicon="RiFileLine"
+            ></svg>
+          } @else {
+            <svg
+              iconPlaceholder
+              lucide="FileIcon"
+              tabler="IconFile"
+              hugeicons="FileIcon"
+              phosphor="FileIcon"
+              remixicon="RiFileLine"
+            ></svg>
+          }
           <span>{{ item.name }}</span>
         </button>
       }

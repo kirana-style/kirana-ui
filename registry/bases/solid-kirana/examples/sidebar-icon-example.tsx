@@ -1,4 +1,4 @@
-import { For, createSignal } from "solid-js"
+import { For, createSignal, Match, Switch as Choose } from "solid-js"
 import { css, props as styleProps } from "@kirana-style/core"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import { Button } from "../ui/button"
@@ -447,7 +447,48 @@ export default function SidebarIconExample() {
                       <CollapsibleTrigger
                         asChild={(props) => (
                           <SidebarMenuButton {...props()} tooltip={item.title}>
-                            <IconPlaceholder {...item.icon} />
+                            <Choose>
+                              <Match
+                                when={item.icon.lucide === "TerminalSquareIcon"}
+                              >
+                                <IconPlaceholder
+                                  lucide="TerminalSquareIcon"
+                                  tabler="IconTerminal2"
+                                  hugeicons="ComputerTerminalIcon"
+                                  phosphor="TerminalIcon"
+                                  remixicon="RiTerminalBoxLine"
+                                />
+                              </Match>
+                              <Match when={item.icon.lucide === "BotIcon"}>
+                                <IconPlaceholder
+                                  lucide="BotIcon"
+                                  tabler="IconRobot"
+                                  hugeicons="RoboticIcon"
+                                  phosphor="RobotIcon"
+                                  remixicon="RiRobotLine"
+                                />
+                              </Match>
+                              <Match when={item.icon.lucide === "BookOpen"}>
+                                <IconPlaceholder
+                                  lucide="BookOpen"
+                                  tabler="IconBook"
+                                  hugeicons="BookOpen02Icon"
+                                  phosphor="BookOpenIcon"
+                                  remixicon="RiBookOpenLine"
+                                />
+                              </Match>
+                              <Match
+                                when={item.icon.lucide === "Settings2Icon"}
+                              >
+                                <IconPlaceholder
+                                  lucide="Settings2Icon"
+                                  tabler="IconSettings"
+                                  hugeicons="Settings05Icon"
+                                  phosphor="GearIcon"
+                                  remixicon="RiSettingsLine"
+                                />
+                              </Match>
+                            </Choose>
                             <span>{item.title}</span>
                             <IconPlaceholder
                               lucide="ChevronRightIcon"
@@ -492,7 +533,36 @@ export default function SidebarIconExample() {
                     <SidebarMenuButton
                       asChild={(props) => (
                         <a {...props()} href={item.url}>
-                          <IconPlaceholder {...item.icon} /> {item.name}
+                          <Choose>
+                            <Match when={item.icon.lucide === "FrameIcon"}>
+                              <IconPlaceholder
+                                lucide="FrameIcon"
+                                tabler="IconFrame"
+                                hugeicons="CropIcon"
+                                phosphor="CropIcon"
+                                remixicon="RiCropLine"
+                              />
+                            </Match>
+                            <Match when={item.icon.lucide === "PieChartIcon"}>
+                              <IconPlaceholder
+                                lucide="PieChartIcon"
+                                tabler="IconChartPie"
+                                hugeicons="PieChartIcon"
+                                phosphor="ChartPieIcon"
+                                remixicon="RiPieChartLine"
+                              />
+                            </Match>
+                            <Match when={item.icon.lucide === "MapIcon"}>
+                              <IconPlaceholder
+                                lucide="MapIcon"
+                                tabler="IconMap"
+                                hugeicons="MapsIcon"
+                                phosphor="MapTrifoldIcon"
+                                remixicon="RiMapLine"
+                              />
+                            </Match>
+                          </Choose>{" "}
+                          {item.name}
                         </a>
                       )}
                     />

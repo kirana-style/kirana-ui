@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { css } from "@kirana-style/core"
-import { h } from "vue"
 
 import IconPlaceholder from "../../../icons/IconPlaceholder.vue"
 import { containerSize } from "../../../core/scales"
@@ -16,18 +15,6 @@ import {
 const styles = {
   tree: css({ maxWidth: containerSize.xs }),
 }
-
-const Mailbox = ({ label }: { label: string }) =>
-  h(TreeItemContent, null, () => [
-    h(IconPlaceholder, {
-      lucide: "FolderIcon",
-      tabler: "IconFolder",
-      hugeicons: "FolderIcon",
-      phosphor: "FolderIcon",
-      remixicon: "RiFolderLine",
-    }),
-    h(TreeItemText, null, () => label),
-  ])
 </script>
 
 <template>
@@ -39,26 +26,80 @@ const Mailbox = ({ label }: { label: string }) =>
       :sx="styles.tree"
     >
       <TreeItem value="inbox" branch>
-        <Mailbox label="Inbox" />
+        <TreeItemContent>
+          <IconPlaceholder
+            lucide="FolderIcon"
+            tabler="IconFolder"
+            hugeicons="FolderIcon"
+            phosphor="FolderIcon"
+            remixicon="RiFolderLine"
+          />
+          <TreeItemText>Inbox</TreeItemText>
+        </TreeItemContent>
         <TreeGroup>
           <TreeItem value="inbox/receipts">
-            <Mailbox label="Receipts" />
+            <TreeItemContent>
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              />
+              <TreeItemText>Receipts</TreeItemText>
+            </TreeItemContent>
           </TreeItem>
           <TreeItem value="inbox/travel">
-            <Mailbox label="Travel" />
+            <TreeItemContent>
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              />
+              <TreeItemText>Travel</TreeItemText>
+            </TreeItemContent>
           </TreeItem>
         </TreeGroup>
       </TreeItem>
       <TreeItem value="archive" branch disabled>
-        <Mailbox label="Archive (syncing)" />
+        <TreeItemContent>
+          <IconPlaceholder
+            lucide="FolderIcon"
+            tabler="IconFolder"
+            hugeicons="FolderIcon"
+            phosphor="FolderIcon"
+            remixicon="RiFolderLine"
+          />
+          <TreeItemText>Archive (syncing)</TreeItemText>
+        </TreeItemContent>
         <TreeGroup>
           <TreeItem value="archive/2025">
-            <Mailbox label="2025" />
+            <TreeItemContent>
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+              />
+              <TreeItemText>2025</TreeItemText>
+            </TreeItemContent>
           </TreeItem>
         </TreeGroup>
       </TreeItem>
       <TreeItem value="sent">
-        <Mailbox label="Sent" />
+        <TreeItemContent>
+          <IconPlaceholder
+            lucide="FolderIcon"
+            tabler="IconFolder"
+            hugeicons="FolderIcon"
+            phosphor="FolderIcon"
+            remixicon="RiFolderLine"
+          />
+          <TreeItemText>Sent</TreeItemText>
+        </TreeItemContent>
       </TreeItem>
     </Tree>
   </div>

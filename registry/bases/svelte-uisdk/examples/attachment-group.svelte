@@ -94,7 +94,13 @@
             </AttachmentMedia>
           {:else if item.icon}
             <AttachmentMedia>
-              <IconPlaceholder {...item.icon} />
+              {#if item.icon.lucide === "FileTextIcon"}
+                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+              {:else if item.icon.lucide === "TableIcon"}
+                <IconPlaceholder lucide="TableIcon" tabler="IconTable" hugeicons="TableIcon" phosphor="TableIcon" remixicon="RiTableLine" />
+              {:else if item.icon.lucide === "FileCodeIcon"}
+                <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+              {/if}
             </AttachmentMedia>
           {/if}
           <AttachmentContent>

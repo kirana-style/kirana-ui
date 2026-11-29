@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js"
+import { For, Show, Match, Switch as Choose } from "solid-js"
 import {
   Collapsible,
   CollapsibleContent,
@@ -265,7 +265,83 @@ export default function SidebarInsetExample() {
                             isActive={item.isActive}
                             asChild={(innerProps) => (
                               <a {...innerProps()} href={item.url}>
-                                <IconPlaceholder {...item.icon} />
+                                <Choose>
+                                  <Match when={item.icon.lucide === "HomeIcon"}>
+                                    <IconPlaceholder
+                                      lucide="HomeIcon"
+                                      tabler="IconHome"
+                                      hugeicons="Home01Icon"
+                                      phosphor="HouseIcon"
+                                      remixicon="RiHomeLine"
+                                    />
+                                  </Match>
+                                  <Match
+                                    when={item.icon.lucide === "ChartLineIcon"}
+                                  >
+                                    <IconPlaceholder
+                                      lucide="ChartLineIcon"
+                                      tabler="IconChartLine"
+                                      hugeicons="ChartIcon"
+                                      phosphor="ChartLineIcon"
+                                      remixicon="RiLineChartLine"
+                                    />
+                                  </Match>
+                                  <Match
+                                    when={
+                                      item.icon.lucide === "ShoppingBagIcon"
+                                    }
+                                  >
+                                    <IconPlaceholder
+                                      lucide="ShoppingBagIcon"
+                                      tabler="IconShoppingBag"
+                                      hugeicons="ShoppingBag01Icon"
+                                      phosphor="BagIcon"
+                                      remixicon="RiShoppingBagLine"
+                                    />
+                                  </Match>
+                                  <Match
+                                    when={
+                                      item.icon.lucide === "ShoppingCartIcon"
+                                    }
+                                  >
+                                    <IconPlaceholder
+                                      lucide="ShoppingCartIcon"
+                                      tabler="IconShoppingCart"
+                                      hugeicons="ShoppingCart01Icon"
+                                      phosphor="ShoppingCartIcon"
+                                      remixicon="RiShoppingCartLine"
+                                    />
+                                  </Match>
+                                  <Match when={item.icon.lucide === "FileIcon"}>
+                                    <IconPlaceholder
+                                      lucide="FileIcon"
+                                      tabler="IconFile"
+                                      hugeicons="File01Icon"
+                                      phosphor="FileIcon"
+                                      remixicon="RiFileLine"
+                                    />
+                                  </Match>
+                                  <Match when={item.icon.lucide === "UserIcon"}>
+                                    <IconPlaceholder
+                                      lucide="UserIcon"
+                                      tabler="IconUser"
+                                      hugeicons="UserIcon"
+                                      phosphor="UserIcon"
+                                      remixicon="RiUserLine"
+                                    />
+                                  </Match>
+                                  <Match
+                                    when={item.icon.lucide === "Settings2Icon"}
+                                  >
+                                    <IconPlaceholder
+                                      lucide="Settings2Icon"
+                                      tabler="IconSettings"
+                                      hugeicons="Settings05Icon"
+                                      phosphor="GearIcon"
+                                      remixicon="RiSettingsLine"
+                                    />
+                                  </Match>
+                                </Choose>
                                 <span>{item.title}</span>
                               </a>
                             )}
@@ -329,7 +405,26 @@ export default function SidebarInsetExample() {
                         size="sm"
                         asChild={(props) => (
                           <a {...props()} href={item.url}>
-                            <IconPlaceholder {...item.icon} />
+                            <Choose>
+                              <Match when={item.icon.lucide === "LifeBuoy"}>
+                                <IconPlaceholder
+                                  lucide="LifeBuoy"
+                                  tabler="IconLifebuoy"
+                                  hugeicons="ChartRingIcon"
+                                  phosphor="LifebuoyIcon"
+                                  remixicon="RiLifebuoyLine"
+                                />
+                              </Match>
+                              <Match when={item.icon.lucide === "Send"}>
+                                <IconPlaceholder
+                                  lucide="Send"
+                                  tabler="IconSend"
+                                  hugeicons="SentIcon"
+                                  phosphor="PaperPlaneTiltIcon"
+                                  remixicon="RiSendPlaneLine"
+                                />
+                              </Match>
+                            </Choose>
                             <span>{item.title}</span>
                           </a>
                         )}

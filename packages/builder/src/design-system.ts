@@ -233,8 +233,9 @@ export function configModule(imported: Imported, problems: string[]): string {
   return `${lines.join("\n\n")}\n`
 }
 
+/** An import of `states.ts`: as Kirana's items name it, or as the registry's source does (the shadcn export rewrites after). */
 const STATES_IMPORT =
-  /^[ \t]*import\s*\{([^}]*)\}\s*from\s*["']@\/registry\/lib\/kirana\/states["'];?[ \t]*\r?\n/m
+  /^[ \t]*import\s*\{([^}]*)\}\s*from\s*["'](?:@\/registry\/lib\/kirana|(?:\.\.\/)+core)\/states["'];?[ \t]*\r?\n/m
 
 /** Each key `base` writes for a state, as a flattened module keeps it (`flatten.ts`'s classifier). */
 export function keysFor(state: Record<string, unknown>, base: Base): string[] {

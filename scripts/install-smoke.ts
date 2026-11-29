@@ -52,7 +52,11 @@ import {
   WORKSPACE,
 } from "../packages/create/src/catalog"
 import type { Framework, Runner } from "../packages/create/src/catalog"
-import { parseSkeletonId, skeletonId } from "../packages/create/src/choices"
+import {
+  parseSkeletonId,
+  runnersFor,
+  skeletonId,
+} from "../packages/create/src/choices"
 import {
   REGISTRY_PACKAGE,
   commandLines,
@@ -461,6 +465,13 @@ function parse(asked: string) {
   if (unknown.length) {
     console.error(
       `install: neither an icon library nor a runner: ${unknown.join(", ")}`
+    )
+    process.exit(2)
+  }
+  // A runner Get Code does not offer for the skeleton (Deno on a Turborepo) is no entry.
+  if (runner && !runnersFor(skeleton).includes(runner)) {
+    console.error(
+      `install: Get Code does not offer ${runner} for ${skeletonId(skeleton)}`
     )
     process.exit(2)
   }

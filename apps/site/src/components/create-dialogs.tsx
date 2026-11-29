@@ -51,6 +51,7 @@ import {
   checkerReadsViteConfig,
   monoreposFor,
   resolveChoices,
+  runnersFor,
   templatesFor,
   toolingsFor,
 } from "@workspace/create/choices.ts"
@@ -527,7 +528,7 @@ function Switch({
 
 /**
  * The commands for each runner, one line per step, with a copy button and a full-width Copy
- * Command. `runners` are the tabs offered: a Vite+ project is locked to `vp`.
+ * Command. `runners` are the tabs offered (`runnersFor`): a Vite+ project is locked to `vp`.
  */
 function Command({
   steps,
@@ -617,8 +618,7 @@ export function GetCodeDialog({
   const templatesOffered = templatesFor(system.framework, choices.base)
   const monorepos = monoreposFor(choices.template)
   const toolings = toolingsFor(choices.template, choices.monorepo)
-  const runners: readonly Runner[] =
-    choices.tooling === "vite-plus" ? ["vp"] : RUNNERS
+  const runners = runnersFor(choices)
   return (
     <Dialog>
       <DialogTrigger render={trigger}>Get Code</DialogTrigger>
@@ -869,6 +869,7 @@ export function CopyPromptDialog({
         <div sx={styles.footer}>
           <Command
             text={(runner) => agentPrompt(choices, design, runner)}
+            runners={runnersFor(choices)}
             label="Copy Prompt"
           />
         </div>

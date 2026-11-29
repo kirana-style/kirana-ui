@@ -19,13 +19,13 @@ import { join } from "node:path"
 import {
   FRAMEWORKS,
   FRAMEWORK_BASES,
-  RUNNERS,
   TEMPLATES,
 } from "../packages/create/src/catalog"
 import type { Framework, Runner } from "../packages/create/src/catalog"
 import {
   basesFor,
   everySkeleton,
+  runnersFor,
   skeletonId,
 } from "../packages/create/src/choices"
 import { ICON_LIBRARIES, STYLES } from "../registry/core/config"
@@ -50,7 +50,10 @@ export type Entry = {
   part: "skeleton" | "icons" | "runner"
 }
 
-/** The runners the install test runs: Deno is offered too, and not installed where it runs. */
+/**
+ * The runners the install test runs: Deno is offered too (on a single app; `runnersFor`), and not
+ * installed where it runs.
+ */
 export const RUNNABLE: readonly Runner[] = ["bun", "npm", "pnpm", "yarn", "vp"]
 
 export function entryName(
@@ -135,7 +138,10 @@ export function matrix(): Entry[] {
   }
   for (const monorepo of ["none", "turbo"] as const)
     for (const runner of RUNNABLE.filter(
-      (name) => name !== "bun" && name !== "vp"
+      (name) =>
+        name !== "bun" &&
+        name !== "vp" &&
+        runnersFor({ monorepo, tooling: "eslint" }).includes(name)
     )) {
       const skeleton = skeletonId({
         template: "vite-react",
@@ -389,12 +395,20 @@ if (import.meta.main) {
       sum + basesFor(skeleton.framework, skeleton.template).length,
     0
   )
+  // Each pair with the runners Get Code offers its skeleton (`runnersFor`).
+  const withRunners = everySkeleton().reduce(
+    (sum, skeleton) =>
+      sum +
+      basesFor(skeleton.framework, skeleton.template).length *
+        runnersFor(skeleton).length,
+    0
+  )
   const parts = { skeleton: 0, icons: 0, runner: 0 }
   for (const entry of entries) parts[entry.part]++
   console.log(`skeletons packed: ${skeletons.length}`)
   console.log(`skeleton and base pairs Get Code allows: ${pairs}`)
   console.log(
-    `with every style (${STYLES.length}) and icon library (${ICON_LIBRARIES.length}): ${pairs * STYLES.length * ICON_LIBRARIES.length}, times ${RUNNERS.length} runners`
+    `with every style (${STYLES.length}) and icon library (${ICON_LIBRARIES.length}): ${pairs * STYLES.length * ICON_LIBRARIES.length}, with the runners offered: ${withRunners * STYLES.length * ICON_LIBRARIES.length}`
   )
   console.log(
     `entries: ${entries.length} (${parts.skeleton} skeletons, ${parts.icons} icon runs, ${parts.runner} runner runs)`

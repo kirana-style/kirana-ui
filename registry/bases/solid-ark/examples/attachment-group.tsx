@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js"
+import { For, Show, Match, Switch as Choose } from "solid-js"
 import { IconPlaceholder } from "../ui/icon-placeholder"
 import { css } from "@kirana-style/core"
 import {
@@ -98,7 +98,35 @@ export default function AttachmentGroupExample() {
                   <Show when={item.icon}>
                     {(icon) => (
                       <AttachmentMedia>
-                        <IconPlaceholder {...icon()} />
+                        <Choose>
+                          <Match when={icon().lucide === "FileTextIcon"}>
+                            <IconPlaceholder
+                              lucide="FileTextIcon"
+                              tabler="IconFileText"
+                              hugeicons="FileIcon"
+                              phosphor="FileTextIcon"
+                              remixicon="RiFileTextLine"
+                            />
+                          </Match>
+                          <Match when={icon().lucide === "TableIcon"}>
+                            <IconPlaceholder
+                              lucide="TableIcon"
+                              tabler="IconTable"
+                              hugeicons="TableIcon"
+                              phosphor="TableIcon"
+                              remixicon="RiTableLine"
+                            />
+                          </Match>
+                          <Match when={icon().lucide === "FileCodeIcon"}>
+                            <IconPlaceholder
+                              lucide="FileCodeIcon"
+                              tabler="IconFileCode"
+                              hugeicons="File01Icon"
+                              phosphor="FileCodeIcon"
+                              remixicon="RiFileCodeLine"
+                            />
+                          </Match>
+                        </Choose>
                       </AttachmentMedia>
                     )}
                   </Show>

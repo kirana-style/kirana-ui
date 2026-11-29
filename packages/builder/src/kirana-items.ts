@@ -171,6 +171,7 @@ function designSystemFiles(
   problems: string[]
 ) {
   const colours = colourModules(registry, shared)
+  const config = configModule(imported, problems)
   const files = shared
     .filter(
       (file) =>
@@ -178,7 +179,7 @@ function designSystemFiles(
     )
     .map((file) =>
       file.source === "core/config.ts"
-        ? { ...file, content: configModule(imported, problems) }
+        ? { ...file, content: config }
         : (colours.all.get(file.source) ?? file)
     )
   const styles = shared.filter((file) => ALL_DESIGNS_ONLY.has(file.source))
@@ -198,11 +199,35 @@ function designSystemFiles(
   const builds = Object.fromEntries(
     AXES.style.map((style) => [style, Object.fromEntries(perBase)])
   )
-  return {
-    files: files.map(kiranaFile),
-    styles: styles.map(kiranaFile),
-    flattened: { axis: "style", builds, axes: colours.builds },
+  const installed: InstalledDesignSystem = {
+    contentOf: (source, base) => {
+      if (NOT_INSTALLED.has(source) || source === "core/states.ts")
+        return undefined
+      if (source === "core/kirana.ts") return perBase.get(base)?.[0]?.content
+      if (source === "core/config.ts") return config
+      return colours.all.get(source)?.content ?? null
+    },
+    imported,
   }
+  return {
+    item: {
+      files: files.map(kiranaFile),
+      styles: styles.map(kiranaFile),
+      flattened: { axis: "style", builds, axes: colours.builds },
+    },
+    installed,
+  }
+}
+
+/**
+ * The design system's files as a project on one base installs them without a preset, for an
+ * installer that cannot choose per project (the shadcn/ui export): `contentOf` gives a file's
+ * content as the `kirana` item installs it, `undefined` for one it never installs (`states.ts`, a
+ * palette module), `null` for one it installs as written. `imported` is what `config.ts` holds.
+ */
+export type InstalledDesignSystem = {
+  contentOf: (source: string, base: Base) => string | null | undefined
+  imported: Imported
 }
 
 export type KiranaItem = {
@@ -393,6 +418,7 @@ export function buildKiranaRegistry(
     }
 
   const items: KiranaItem[] = []
+  let designSystem: InstalledDesignSystem | undefined
   for (const [item, bases] of perBase) {
     const all = [...bases.values()]
     // Style modules travel as written; a stylesheet beside them (the reset) is a plain file.
@@ -483,7 +509,7 @@ export function buildKiranaRegistry(
       }
 
     const axes = axesOf(styles.map((file) => file.content).join("\n"))
-    const design =
+    const built =
       kindOf(item) === "design-system"
         ? designSystemFiles(
             registry,
@@ -493,6 +519,8 @@ export function buildKiranaRegistry(
             problems
           )
         : undefined
+    if (built) designSystem = built.installed
+    const design = built?.item
 
     // The style modules flattened for each style and each base the item has (D-110), from the
     // modules the builder flattened and checked for the shadcn export, imports written as an
@@ -595,5 +623,6 @@ export function buildKiranaRegistry(
         : {}),
     })),
   }
-  return { items, index, problems }
+  if (!designSystem) throw new Error("the registry has no design system item")
+  return { items, index, problems, designSystem }
 }
