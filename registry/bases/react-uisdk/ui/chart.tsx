@@ -24,7 +24,7 @@ import {
   seriesColors,
   pointValue,
   measureWhenLaidOut,
-} from "../../../lib/chart"
+} from "../../../lib/chart-helpers"
 import type { Sx } from "../../../lib/sx"
 import { chart as styles } from "../../../styles/chart.styles"
 
@@ -360,5 +360,5 @@ export {
   hiddenAxis,
   niceTicks,
   radialBands,
-} from "../../../lib/chart"
+} from "../../../lib/chart-helpers"
 export { ChartContainer, ChartTooltipContent, ChartLegendContent, useChart }

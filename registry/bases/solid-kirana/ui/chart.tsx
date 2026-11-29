@@ -1,7 +1,7 @@
 /**
  * The chart, its series colours and its tooltip, on TanStack Charts' Solid `Chart`, as React's on
  * its React one: the same definitions and config. The helpers that need no framework are
- * `lib/chart.ts`, re-exported here.
+ * `lib/chart-helpers.ts`, re-exported here.
  */
 import {
   For,
@@ -30,10 +30,10 @@ import {
   pointConfig,
   seriesColors,
   pointValue,
-} from "../../../lib/chart"
+} from "../../../lib/chart-helpers"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
-export * from "../../../lib/chart"
+export * from "../../../lib/chart-helpers"
 
 type Theme = "light" | "dark"
 

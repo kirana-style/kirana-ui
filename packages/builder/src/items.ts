@@ -604,7 +604,7 @@ const ALL_ITEMS: Item[] = [
       "Charts on TanStack Charts, each series in one of the design's chart colours.",
       ["react", "vue"]
     ),
-    // The helpers no framework needs (`lib/chart.ts`) come with each framework's container.
+    // The helpers no framework needs (`lib/chart-helpers.ts`) come with each framework's container.
     files: (combination) =>
       react(combination) ||
       combination.framework === "vue" ||
@@ -612,7 +612,7 @@ const ALL_ITEMS: Item[] = [
         ? [
             markupOf("chart", combination),
             "styles/chart.styles.ts",
-            "lib/chart.ts",
+            "lib/chart-helpers.ts",
             // TanStack Charts' Solid adapter is Solid 1's; Solid 2's is the registry's (LF-032).
             ...(solid2(combination) ? ["lib/solid2/charts.tsx"] : []),
           ]

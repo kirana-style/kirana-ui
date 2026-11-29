@@ -377,6 +377,23 @@ export function buildCombination(
         content: file.content,
       })),
     }
+    // shadcn/ui's CLI rewrites an import of an item's lib file to the item's ui file of the same
+    // name, which then imports itself (LF-047): no item holds both.
+    const stemOf = (path: string) =>
+      path.slice(path.lastIndexOf("/") + 1).replace(/\.\w+$/, "")
+    const parts = new Set(
+      files
+        .filter((file) => file.installed.startsWith("ui/"))
+        .map((file) => stemOf(file.installed))
+    )
+    for (const file of files)
+      if (
+        file.installed.startsWith("lib/") &&
+        parts.has(stemOf(file.installed))
+      )
+        problems.push(
+          `${combination.id}/${item.name}: ${file.installed} has the name of one of the item's ui files, which shadcn/ui's CLI imports in its place.`
+        )
     const parsed = registryItemSchema.safeParse(json)
     if (!parsed.success)
       problems.push(`${combination.id}/${item.name}: ${parsed.error.message}`)

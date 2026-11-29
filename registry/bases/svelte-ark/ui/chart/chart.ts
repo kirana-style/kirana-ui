@@ -1,11 +1,11 @@
 /**
  * Svelte's chart config and the keys its parts read; the helpers that need no framework are
- * `lib/chart.ts`, re-exported here.
+ * `lib/chart-helpers.ts`, re-exported here.
  */
 import type { ChartPoint } from "@tanstack/charts"
 import type { Component } from "svelte"
 
-export * from "../../../../lib/chart"
+export * from "../../../../lib/chart-helpers"
 
 type Theme = "light" | "dark"
 
