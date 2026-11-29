@@ -262,7 +262,21 @@
                   <SidebarMenuButton isActive={item.isActive}>
                     {#snippet asChild(props)}
                       <a {...props()} href={item.url}>
-                        <IconPlaceholder {...item.icon} />
+                        {#if item.icon.lucide === "HomeIcon"}
+                          <IconPlaceholder lucide="HomeIcon" tabler="IconHome" hugeicons="Home01Icon" phosphor="HouseIcon" remixicon="RiHomeLine" />
+                        {:else if item.icon.lucide === "ChartLineIcon"}
+                          <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="ChartIcon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                        {:else if item.icon.lucide === "ShoppingBagIcon"}
+                          <IconPlaceholder lucide="ShoppingBagIcon" tabler="IconShoppingBag" hugeicons="ShoppingBag01Icon" phosphor="BagIcon" remixicon="RiShoppingBagLine" />
+                        {:else if item.icon.lucide === "ShoppingCartIcon"}
+                          <IconPlaceholder lucide="ShoppingCartIcon" tabler="IconShoppingCart" hugeicons="ShoppingCart01Icon" phosphor="ShoppingCartIcon" remixicon="RiShoppingCartLine" />
+                        {:else if item.icon.lucide === "FileIcon"}
+                          <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="File01Icon" phosphor="FileIcon" remixicon="RiFileLine" />
+                        {:else if item.icon.lucide === "UserIcon"}
+                          <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+                        {:else if item.icon.lucide === "Settings2Icon"}
+                          <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                        {/if}
                         <span>
                           {item.title}
                         </span>
@@ -310,7 +324,11 @@
                 <SidebarMenuButton size="sm">
                   {#snippet asChild(props)}
                     <a {...props()} href={item.url}>
-                      <IconPlaceholder {...item.icon} />
+                      {#if item.icon.lucide === "LifeBuoy"}
+                        <IconPlaceholder lucide="LifeBuoy" tabler="IconLifebuoy" hugeicons="ChartRingIcon" phosphor="LifebuoyIcon" remixicon="RiLifebuoyLine" />
+                      {:else if item.icon.lucide === "Send"}
+                        <IconPlaceholder lucide="Send" tabler="IconSend" hugeicons="SentIcon" phosphor="PaperPlaneTiltIcon" remixicon="RiSendPlaneLine" />
+                      {/if}
                       <span>
                         {item.title}
                       </span>

@@ -65,6 +65,22 @@ for (const skeleton of skeletons) {
     archives++
   }
 }
+/** A skeleton's archives apart, by package manager (`files` in the schema), if it has any. */
+const filesOf = (skeleton: (typeof skeletons)[number]) => {
+  const apart = packedManagers(skeleton.monorepo).filter(
+    (manager) => manager !== undefined
+  )
+  return apart.length
+    ? {
+        files: Object.fromEntries(
+          apart.map((manager) => [
+            manager,
+            archiveOf(skeletonId(skeleton), manager),
+          ])
+        ),
+      }
+    : {}
+}
 /** A skeleton's title, as the dialog names its parts. */
 const titleOf = (skeleton: (typeof skeletons)[number]) =>
   [
@@ -85,14 +101,7 @@ writeFileSync(
         name: skeletonId(skeleton),
         title: titleOf(skeleton),
         file: archiveOf(skeletonId(skeleton)),
-        ...Object.fromEntries(
-          packedManagers(skeleton.monorepo)
-            .filter((manager) => manager !== undefined)
-            .map((manager) => [
-              "files",
-              { [manager]: archiveOf(skeletonId(skeleton), manager) },
-            ])
-        ),
+        ...filesOf(skeleton),
         meta: { ...skeleton, versions },
       })),
     },

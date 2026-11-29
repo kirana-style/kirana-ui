@@ -62,7 +62,40 @@ const { items } = defineProps<{
         <SidebarMenuItem>
           <CollapsibleTrigger as-child>
             <SidebarMenuButton :tooltip="item.title">
-              <IconPlaceholder v-if="item.icon" v-bind="item.icon" />
+              <template v-if="item.icon">
+                <IconPlaceholder
+                  v-if="item.icon.lucide === 'TerminalSquareIcon'"
+                  lucide="TerminalSquareIcon"
+                  tabler="IconTerminal2"
+                  hugeicons="ComputerTerminalIcon"
+                  phosphor="TerminalIcon"
+                  remixicon="RiTerminalBoxLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'BotIcon'"
+                  lucide="BotIcon"
+                  tabler="IconRobot"
+                  hugeicons="RoboticIcon"
+                  phosphor="RobotIcon"
+                  remixicon="RiRobotLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'BookOpenIcon'"
+                  lucide="BookOpenIcon"
+                  tabler="IconBook"
+                  hugeicons="BookOpen02Icon"
+                  phosphor="BookOpenIcon"
+                  remixicon="RiBookOpenLine"
+                />
+                <IconPlaceholder
+                  v-else-if="item.icon.lucide === 'Settings2Icon'"
+                  lucide="Settings2Icon"
+                  tabler="IconSettings"
+                  hugeicons="Settings05Icon"
+                  phosphor="GearIcon"
+                  remixicon="RiSettingsLine"
+                />
+              </template>
               <span>
                 {{ item.title }}
               </span>

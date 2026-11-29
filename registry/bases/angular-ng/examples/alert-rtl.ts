@@ -96,14 +96,28 @@ const alerts = [
         <div [sx]="styles.div" [attr.dir]="dir()">
           @for (alert of alerts; track $index) {
             <div kuiAlert>
-              <svg
-                iconPlaceholder
-                [lucide]="alert.icon.lucide"
-                [tabler]="alert.icon.tabler"
-                [hugeicons]="alert.icon.hugeicons"
-                [phosphor]="alert.icon.phosphor"
-                [remixicon]="alert.icon.remixicon"
-              ></svg>
+              @switch (alert.icon.lucide) {
+                @case ("CheckCircle2Icon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="CheckCircle2Icon"
+                    tabler="IconCircleCheckFilled"
+                    hugeicons="CheckmarkCircle02Icon"
+                    phosphor="CheckCircleIcon"
+                    remixicon="RiCheckboxCircleLine"
+                  ></svg>
+                }
+                @case ("InfoIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="InfoIcon"
+                    tabler="IconInfoCircle"
+                    hugeicons="AlertCircleIcon"
+                    phosphor="InfoIcon"
+                    remixicon="RiInformationLine"
+                  ></svg>
+                }
+              }
               <div kuiAlertTitle>{{ t()[alert.titleKey] }}</div>
               <div kuiAlertDescription>{{ t()[alert.descriptionKey] }}</div>
             </div>

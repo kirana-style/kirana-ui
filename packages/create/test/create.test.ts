@@ -10,11 +10,12 @@ import {
   isResolved,
   parseSkeletonId,
   resolveChoices,
+  runnersFor,
   skeletonId,
   templatesFor,
 } from "../src/choices.ts"
 import { commandLines, projectSteps } from "../src/commands.ts"
-import { composeProject } from "../src/compose.ts"
+import { composeProject, packedManagers } from "../src/compose.ts"
 import { AGENTS_NOTE, agentPrompt } from "../src/prompt.ts"
 import { tar, untar } from "../src/tar.ts"
 
@@ -342,6 +343,50 @@ describe("compose", () => {
     }
   })
 
+  it("writes a workspace's README in the package manager that started it", () => {
+    const skeleton = {
+      template: "vite-vue",
+      monorepo: "turbo",
+      tooling: "oxlint",
+    } as const
+    // npm's archive serves every manager without one of its own.
+    expect(packedManagers("turbo")).toEqual([undefined, "pnpm", "yarn", "bun"])
+    const spelled = {
+      npm: ["npm run dev", "npx kirana-style ui add button"],
+      pnpm: ["pnpm dev", "pnpm exec kirana-style ui add button"],
+      yarn: ["yarn dev", "yarn kirana-style ui add button"],
+      bun: ["bun run dev", "bunx kirana-style ui add button"],
+    }
+    const npm = composeProject(skeleton, versions)
+    for (const manager of packedManagers("turbo")) {
+      const files = composeProject(skeleton, versions, { manager })
+      const readme = files.get("README.md")!
+      for (const [name, lines] of Object.entries(spelled))
+        for (const line of lines)
+          expect(readme.includes(line), `${manager}: ${line}`).toBe(
+            name === (manager ?? "npm")
+          )
+      // Only the README and pnpm's workspace file differ between the archives.
+      const differ = [...files.keys()].filter(
+        (path) => files.get(path) !== npm.get(path)
+      )
+      expect(differ).toEqual(
+        manager === undefined
+          ? []
+          : manager === "pnpm"
+            ? ["pnpm-workspace.yaml", "README.md"]
+            : ["README.md"]
+      )
+    }
+    // A Vite+ monorepo's one archive is Vite+'s own.
+    const vitePlus = composeProject(
+      { template: "vite-vue", monorepo: "vite-plus", tooling: "vite-plus" },
+      versions
+    ).get("README.md")!
+    expect(vitePlus).toContain("vpx kirana-style ui add button")
+    expect(vitePlus).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
+  })
+
   it("composes every skeleton deterministically", () => {
     for (const skeleton of everySkeleton()) {
       const once = composeProject(skeleton, versions)
@@ -441,6 +486,22 @@ describe("commands", () => {
     )
     expect(workspace).toContain("my-app/apps/web")
     expect(workspace).toContain("packages/ui")
+  })
+
+  it("offers the runners a skeleton can start with", () => {
+    expect(runnersFor({ monorepo: "none", tooling: "eslint" })).toContain(
+      "deno"
+    )
+    // A Turborepo's root names the running package manager, which Kirana cannot read under Deno.
+    const turbo = runnersFor({ monorepo: "turbo", tooling: "biome" })
+    expect(turbo).not.toContain("deno")
+    expect(turbo).toEqual(["npm", "pnpm", "yarn", "bun", "vp"])
+    expect(runnersFor({ monorepo: "vite-plus", tooling: "vite-plus" })).toEqual(
+      ["vp"]
+    )
+    expect(runnersFor({ monorepo: "none", tooling: "vite-plus" })).toEqual([
+      "vp",
+    ])
   })
 
   it("offers every template of the catalog a skeleton", () => {

@@ -11,7 +11,8 @@
  *   (`compose.ts`), and validated against shadcn/ui's schema; written for React's combinations
  *   alone, which its CLI installs (the other frameworks install with `kirana-style ui`, and the
  *   Worker serves at most 20,000 static files): `<out>/shadcn/<combination>/<item>.json`,
- *   `<out>/shadcn/<combination>/registry.json` and `<out>/shadcn/index.json`;
+ *   `<out>/shadcn/<combination>/registry.json` and `<out>/shadcn/index.json`; its design system the
+ *   files Kirana's `kirana` item installs on the combination's base without a preset;
  * - for A2UI, the components an agent may compose a screen from (`registry/a2ui/manifest.ts`):
  *   `<out>/a2ui/manifest.json` and the A2UI v1.0 catalog `<out>/a2ui/catalog.json` (`a2ui.ts`).
  */
@@ -48,8 +49,11 @@ import {
   keepsConstant,
 } from "./flatten"
 import { generate } from "./generate"
+import { keepsHandle, perBaseRead } from "./handles"
 import { UNEXPORTED_BASES } from "../../../registry/core/config"
 import { COMBINATIONS, FRAMEWORK_BASES, ITEMS } from "./items"
+import { importsFrom, withoutStates } from "./design-system"
+import type { Imported } from "./design-system"
 import { buildKiranaRegistry } from "./kirana-items"
 import { checkDependencyFrameworks, checkKiranaItems } from "./kirana-check"
 import { split } from "./markers"
@@ -206,10 +210,18 @@ try {
   for (const combination of COMBINATIONS) {
     const classify = classifier(combination)
     for (const [module, exports] of modules) {
+      const read = perBaseRead(
+        REGISTRY,
+        combination.base,
+        COMBINATIONS,
+        ITEMS,
+        handlesOf(exports).keys()
+      )
       const code = generate(exports, names, {
         flatten: (handle) => flattenHandle(handle, classify),
         flattenRecipe: (handle) => flattenRecipe(handle, classify),
         keep: (value) => keepsConstant(value, classify),
+        keepHandle: (path) => keepsHandle(path, read),
         imports: (core) => `@/registry/${combination.id}/lib/kirana/${core}`,
         module,
         // Installed beside each other in `ui/`.
@@ -251,22 +263,86 @@ try {
 }
 
 const versions = versionsFrom(ROOT)
+
+// Kirana's format: one item for every framework and base, at the registry's root.
+const workspace = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))
+const kirana = workspace.workspaces.catalog["@kirana-style/compiler"] as string
+const registryVersion = JSON.parse(
+  readFileSync(join(REGISTRY, "package.json"), "utf8")
+).version as string
+const own = buildKiranaRegistry(
+  REGISTRY,
+  versions,
+  registryVersion,
+  kirana,
+  (combination, module) => flattened.get(`${combination.id}/${module}`)
+)
+problems.push(...own.problems)
+mkdirSync(values.out!, { recursive: true })
+for (const item of own.items)
+  writeFileSync(
+    join(values.out!, `${item.name}.json`),
+    `${JSON.stringify(item, null, 2)}\n`
+  )
+writeFileSync(
+  join(values.out!, "index.json"),
+  `${JSON.stringify(own.index, null, 2)}\n`
+)
+problems.push(
+  ...checkKiranaItems([
+    ["index", own.index],
+    ...own.items.map((item) => [item.name, item] as const),
+  ])
+)
+problems.push(
+  ...checkDependencyFrameworks(
+    own.items,
+    FRAMEWORK_BASES.map(({ framework, base }) => [framework, base] as const)
+  )
+)
+
 let itemCount = 0
 const index: { combinations: object[] } = { combinations: [] }
 for (const combination of COMBINATIONS) {
-  // As it ships: without the comments written for whoever maintains the registry.
+  // As it ships: without the comments written for whoever maintains the registry. The design
+  // system's files as Kirana's `kirana` item installs them on the combination's base, without a
+  // preset (shadcn/ui's CLI has none): `kirana.ts` for the base, `config.ts` with what the installed
+  // files read, every colour written into its entries, no `states.ts` and no palette module; markup
+  // reading a state through `when()` with the base's keys.
   const contentOf = (source: string) => {
+    const designed = own.designSystem.contentOf(source, combination.base)
+    if (designed !== null) return designed
     const module = /^styles\/(.+\.styles\.ts)$/.exec(source)?.[1]
-    return asShipped(
+    const content = asShipped(
       source,
       module
         ? flattened.get(`${combination.id}/${module}`)!
         : readFileSync(join(REGISTRY, source), "utf8"),
       problems
     )
+    return /^(core|styles)\//.test(source)
+      ? content
+      : withoutStates(source, content, combination.base, problems)
   }
   const built = buildCombination(REGISTRY, combination, contentOf, versions)
   problems.push(...built.problems)
+  // `config.ts` is written for Kirana's items: it must hold what the combination's files read.
+  const reads: Imported = { values: new Set(), types: new Set() }
+  for (const item of built.items)
+    for (const file of item.files)
+      importsFrom(
+        file.content,
+        (specifier) =>
+          specifier === `@/registry/${combination.id}/lib/kirana/config` ||
+          (file.target.startsWith("@lib/kirana/") && specifier === "./config"),
+        reads
+      )
+  for (const kind of ["values", "types"] as const)
+    for (const name of reads[kind])
+      if (!own.designSystem.imported[kind].has(name))
+        problems.push(
+          `${combination.id}: an installed file imports ${name} from config.ts, which the design system's config.ts leaves out`
+        )
   itemCount += built.items.length
   // Built and checked for every combination; written for React's, which shadcn/ui's CLI installs,
   // but for the bases it leaves out (`UNEXPORTED_BASES`).
@@ -295,42 +371,6 @@ for (const combination of COMBINATIONS) {
 writeFileSync(
   join(values.out!, "shadcn", "index.json"),
   `${JSON.stringify(index, null, 2)}\n`
-)
-
-// Kirana's format: one item for every framework and base, at the registry's root.
-const workspace = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))
-const kirana = workspace.workspaces.catalog["@kirana-style/compiler"] as string
-const registryVersion = JSON.parse(
-  readFileSync(join(REGISTRY, "package.json"), "utf8")
-).version as string
-const own = buildKiranaRegistry(
-  REGISTRY,
-  versions,
-  registryVersion,
-  kirana,
-  (combination, module) => flattened.get(`${combination.id}/${module}`)
-)
-problems.push(...own.problems)
-for (const item of own.items)
-  writeFileSync(
-    join(values.out!, `${item.name}.json`),
-    `${JSON.stringify(item, null, 2)}\n`
-  )
-writeFileSync(
-  join(values.out!, "index.json"),
-  `${JSON.stringify(own.index, null, 2)}\n`
-)
-problems.push(
-  ...checkKiranaItems([
-    ["index", own.index],
-    ...own.items.map((item) => [item.name, item] as const),
-  ])
-)
-problems.push(
-  ...checkDependencyFrameworks(
-    own.items,
-    FRAMEWORK_BASES.map(({ framework, base }) => [framework, base] as const)
-  )
 )
 
 // Each docs demo's code, for every framework and base that has it.

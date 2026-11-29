@@ -263,7 +263,62 @@ const data = {
               <SidebarMenuItem>
                 <SidebarMenuButton :is-active="item.isActive" as-child>
                   <a :href="item.url">
-                    <IconPlaceholder v-bind="item.icon" />
+                    <IconPlaceholder
+                      v-if="item.icon.lucide === 'HomeIcon'"
+                      lucide="HomeIcon"
+                      tabler="IconHome"
+                      hugeicons="Home01Icon"
+                      phosphor="HouseIcon"
+                      remixicon="RiHomeLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'ChartLineIcon'"
+                      lucide="ChartLineIcon"
+                      tabler="IconChartLine"
+                      hugeicons="ChartIcon"
+                      phosphor="ChartLineIcon"
+                      remixicon="RiLineChartLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'ShoppingBagIcon'"
+                      lucide="ShoppingBagIcon"
+                      tabler="IconShoppingBag"
+                      hugeicons="ShoppingBag01Icon"
+                      phosphor="BagIcon"
+                      remixicon="RiShoppingBagLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'ShoppingCartIcon'"
+                      lucide="ShoppingCartIcon"
+                      tabler="IconShoppingCart"
+                      hugeicons="ShoppingCart01Icon"
+                      phosphor="ShoppingCartIcon"
+                      remixicon="RiShoppingCartLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'FileIcon'"
+                      lucide="FileIcon"
+                      tabler="IconFile"
+                      hugeicons="File01Icon"
+                      phosphor="FileIcon"
+                      remixicon="RiFileLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'UserIcon'"
+                      lucide="UserIcon"
+                      tabler="IconUser"
+                      hugeicons="UserIcon"
+                      phosphor="UserIcon"
+                      remixicon="RiUserLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'Settings2Icon'"
+                      lucide="Settings2Icon"
+                      tabler="IconSettings"
+                      hugeicons="Settings05Icon"
+                      phosphor="GearIcon"
+                      remixicon="RiSettingsLine"
+                    />
                     <span>
                       {{ item.title }}
                     </span>
@@ -310,7 +365,22 @@ const data = {
               >
                 <SidebarMenuButton size="sm" as-child>
                   <a :href="item.url">
-                    <IconPlaceholder v-bind="item.icon" />
+                    <IconPlaceholder
+                      v-if="item.icon.lucide === 'LifeBuoy'"
+                      lucide="LifeBuoy"
+                      tabler="IconLifebuoy"
+                      hugeicons="ChartRingIcon"
+                      phosphor="LifebuoyIcon"
+                      remixicon="RiLifebuoyLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'Send'"
+                      lucide="Send"
+                      tabler="IconSend"
+                      hugeicons="SentIcon"
+                      phosphor="PaperPlaneTiltIcon"
+                      remixicon="RiSendPlaneLine"
+                    />
                     <span>
                       {{ item.title }}
                     </span>

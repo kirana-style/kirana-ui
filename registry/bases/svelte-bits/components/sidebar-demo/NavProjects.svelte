@@ -94,7 +94,13 @@
           {#snippet asChild(props)}
             <a {...props()} href={item.url}>
               {#if item.icon}
-                <IconPlaceholder {...item.icon} />
+                {#if item.icon.lucide === "FrameIcon"}
+                  <IconPlaceholder lucide="FrameIcon" tabler="IconFrame" hugeicons="CropIcon" phosphor="CropIcon" remixicon="RiCropLine" />
+                {:else if item.icon.lucide === "PieChartIcon"}
+                  <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                {:else if item.icon.lucide === "MapIcon"}
+                  <IconPlaceholder lucide="MapIcon" tabler="IconMap" hugeicons="MapsIcon" phosphor="MapTrifoldIcon" remixicon="RiMapLine" />
+                {/if}
               {/if}
               <span>
                 {item.name}

@@ -1,4 +1,4 @@
-import { For } from "solid-js"
+import { For, Match, Switch as Choose } from "solid-js"
 import { IconPlaceholder } from "../ui/icon-placeholder"
 import { css } from "@kirana-style/core"
 import { space, spacing } from "../../../core/scales"
@@ -260,13 +260,59 @@ export default function SelectExample() {
               <SelectValue>
                 {({ items }) => (
                   <>
-                    <IconPlaceholder
-                      {...(
-                        (items[0] as
-                          | (typeof selectWithIconsItems)[number]
-                          | undefined) ?? selectWithIconsItems[0]
-                      ).icon}
-                    />{" "}
+                    <Choose>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartLineIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartLineIcon"
+                          tabler="IconChartLine"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartLineIcon"
+                          remixicon="RiLineChartLine"
+                        />
+                      </Match>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartBarIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartBarIcon"
+                          tabler="IconChartBar"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartBarIcon"
+                          remixicon="RiBarChartLine"
+                        />
+                      </Match>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartPieIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartPieIcon"
+                          tabler="IconChartPie"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartPieIcon"
+                          remixicon="RiPieChartLine"
+                        />
+                      </Match>
+                    </Choose>{" "}
                     {
                       (
                         (items[0] as
@@ -283,7 +329,36 @@ export default function SelectExample() {
                 <For each={selectWithIconsItems}>
                   {(item) => (
                     <SelectItem value={item.value}>
-                      <IconPlaceholder {...item.icon} /> {item.label}
+                      <Choose>
+                        <Match when={item.icon.lucide === "ChartLineIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartLineIcon"
+                            tabler="IconChartLine"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartLineIcon"
+                            remixicon="RiLineChartLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "ChartBarIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartBarIcon"
+                            tabler="IconChartBar"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartBarIcon"
+                            remixicon="RiBarChartLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "ChartPieIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartPieIcon"
+                            tabler="IconChartPie"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartPieIcon"
+                            remixicon="RiPieChartLine"
+                          />
+                        </Match>
+                      </Choose>{" "}
+                      {item.label}
                     </SelectItem>
                   )}
                 </For>
@@ -295,13 +370,59 @@ export default function SelectExample() {
               <SelectValue>
                 {({ items }) => (
                   <>
-                    <IconPlaceholder
-                      {...(
-                        (items[0] as
-                          | (typeof selectWithIconsItems)[number]
-                          | undefined) ?? selectWithIconsItems[0]
-                      ).icon}
-                    />{" "}
+                    <Choose>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartLineIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartLineIcon"
+                          tabler="IconChartLine"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartLineIcon"
+                          remixicon="RiLineChartLine"
+                        />
+                      </Match>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartBarIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartBarIcon"
+                          tabler="IconChartBar"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartBarIcon"
+                          remixicon="RiBarChartLine"
+                        />
+                      </Match>
+                      <Match
+                        when={
+                          (
+                            (items[0] as
+                              | (typeof selectWithIconsItems)[number]
+                              | undefined) ?? selectWithIconsItems[0]
+                          ).icon.lucide === "ChartPieIcon"
+                        }
+                      >
+                        <IconPlaceholder
+                          lucide="ChartPieIcon"
+                          tabler="IconChartPie"
+                          hugeicons="Chart03Icon"
+                          phosphor="ChartPieIcon"
+                          remixicon="RiPieChartLine"
+                        />
+                      </Match>
+                    </Choose>{" "}
                     {
                       (
                         (items[0] as
@@ -318,7 +439,36 @@ export default function SelectExample() {
                 <For each={selectWithIconsItems}>
                   {(item) => (
                     <SelectItem value={item.value}>
-                      <IconPlaceholder {...item.icon} /> {item.label}
+                      <Choose>
+                        <Match when={item.icon.lucide === "ChartLineIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartLineIcon"
+                            tabler="IconChartLine"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartLineIcon"
+                            remixicon="RiLineChartLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "ChartBarIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartBarIcon"
+                            tabler="IconChartBar"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartBarIcon"
+                            remixicon="RiBarChartLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "ChartPieIcon"}>
+                          <IconPlaceholder
+                            lucide="ChartPieIcon"
+                            tabler="IconChartPie"
+                            hugeicons="Chart03Icon"
+                            phosphor="ChartPieIcon"
+                            remixicon="RiPieChartLine"
+                          />
+                        </Match>
+                      </Choose>{" "}
+                      {item.label}
                     </SelectItem>
                   )}
                 </For>

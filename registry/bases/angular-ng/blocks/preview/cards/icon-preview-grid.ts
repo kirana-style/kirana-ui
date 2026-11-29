@@ -1,6 +1,5 @@
 import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
-import type { IconLibrary } from "../../../../../core/config"
 import { css, select } from "@kirana-style/core"
 import { axes } from "../../../../../core/axes"
 import { radius, theme } from "../../../../../core/tokens"
@@ -31,121 +30,6 @@ const styles = {
   }),
 }
 
-const PREVIEW_ICONS = [
-  {
-    lucide: "CopyIcon",
-    tabler: "IconCopy",
-    hugeicons: "Copy01Icon",
-    phosphor: "CopyIcon",
-    remixicon: "RiFileCopyLine",
-  },
-  {
-    lucide: "CircleAlertIcon",
-    tabler: "IconExclamationCircle",
-    hugeicons: "AlertCircleIcon",
-    phosphor: "WarningCircleIcon",
-    remixicon: "RiErrorWarningLine",
-  },
-  {
-    lucide: "TrashIcon",
-    tabler: "IconTrash",
-    hugeicons: "Delete02Icon",
-    phosphor: "TrashIcon",
-    remixicon: "RiDeleteBinLine",
-  },
-  {
-    lucide: "ShareIcon",
-    tabler: "IconShare",
-    hugeicons: "Share03Icon",
-    phosphor: "ShareIcon",
-    remixicon: "RiShareLine",
-  },
-  {
-    lucide: "ShoppingBagIcon",
-    tabler: "IconShoppingBag",
-    hugeicons: "ShoppingBag01Icon",
-    phosphor: "BagIcon",
-    remixicon: "RiShoppingBagLine",
-  },
-  {
-    lucide: "MoreHorizontalIcon",
-    tabler: "IconDots",
-    hugeicons: "MoreHorizontalCircle01Icon",
-    phosphor: "DotsThreeIcon",
-    remixicon: "RiMoreLine",
-  },
-  {
-    lucide: "Loader2Icon",
-    tabler: "IconLoader",
-    hugeicons: "Loading03Icon",
-    phosphor: "SpinnerIcon",
-    remixicon: "RiLoaderLine",
-  },
-  {
-    lucide: "PlusIcon",
-    tabler: "IconPlus",
-    hugeicons: "PlusSignIcon",
-    phosphor: "PlusIcon",
-    remixicon: "RiAddLine",
-  },
-  {
-    lucide: "MinusIcon",
-    tabler: "IconMinus",
-    hugeicons: "MinusSignIcon",
-    phosphor: "MinusIcon",
-    remixicon: "RiSubtractLine",
-  },
-  {
-    lucide: "ArrowLeftIcon",
-    tabler: "IconArrowLeft",
-    hugeicons: "ArrowLeft02Icon",
-    phosphor: "ArrowLeftIcon",
-    remixicon: "RiArrowLeftLine",
-  },
-  {
-    lucide: "ArrowRightIcon",
-    tabler: "IconArrowRight",
-    hugeicons: "ArrowRight02Icon",
-    phosphor: "ArrowRightIcon",
-    remixicon: "RiArrowRightLine",
-  },
-  {
-    lucide: "CheckIcon",
-    tabler: "IconCheck",
-    hugeicons: "Tick02Icon",
-    phosphor: "CheckIcon",
-    remixicon: "RiCheckLine",
-  },
-  {
-    lucide: "ChevronDownIcon",
-    tabler: "IconChevronDown",
-    hugeicons: "ArrowDown01Icon",
-    phosphor: "CaretDownIcon",
-    remixicon: "RiArrowDownSLine",
-  },
-  {
-    lucide: "ChevronRightIcon",
-    tabler: "IconChevronRight",
-    hugeicons: "ArrowRight01Icon",
-    phosphor: "CaretRightIcon",
-    remixicon: "RiArrowRightSLine",
-  },
-  {
-    lucide: "SearchIcon",
-    tabler: "IconSearch",
-    hugeicons: "Search01Icon",
-    phosphor: "MagnifyingGlassIcon",
-    remixicon: "RiSearchLine",
-  },
-  {
-    lucide: "SettingsIcon",
-    tabler: "IconSettings",
-    hugeicons: "Settings01Icon",
-    phosphor: "GearIcon",
-    remixicon: "RiSettingsLine",
-  },
-] satisfies Record<IconLibrary, string>[]
-
 @Component({
   selector: "kui-icon-preview-grid",
   imports: [Card, CardContent, IconPlaceholder, SxDirective],
@@ -154,18 +38,166 @@ const PREVIEW_ICONS = [
     <div kuiCard>
       <div kuiCardContent>
         <div [sx]="styles.div">
-          @for (icon of PREVIEW_ICONS; track index; let index = $index) {
-            <div [sx]="styles.div2">
-              <svg
-                iconPlaceholder
-                [lucide]="icon.lucide"
-                [tabler]="icon.tabler"
-                [hugeicons]="icon.hugeicons"
-                [phosphor]="icon.phosphor"
-                [remixicon]="icon.remixicon"
-              ></svg>
-            </div>
-          }
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="CircleAlertIcon"
+              tabler="IconExclamationCircle"
+              hugeicons="AlertCircleIcon"
+              phosphor="WarningCircleIcon"
+              remixicon="RiErrorWarningLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="TrashIcon"
+              tabler="IconTrash"
+              hugeicons="Delete02Icon"
+              phosphor="TrashIcon"
+              remixicon="RiDeleteBinLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ShareIcon"
+              tabler="IconShare"
+              hugeicons="Share03Icon"
+              phosphor="ShareIcon"
+              remixicon="RiShareLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ShoppingBagIcon"
+              tabler="IconShoppingBag"
+              hugeicons="ShoppingBag01Icon"
+              phosphor="BagIcon"
+              remixicon="RiShoppingBagLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="MoreHorizontalIcon"
+              tabler="IconDots"
+              hugeicons="MoreHorizontalCircle01Icon"
+              phosphor="DotsThreeIcon"
+              remixicon="RiMoreLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="Loader2Icon"
+              tabler="IconLoader"
+              hugeicons="Loading03Icon"
+              phosphor="SpinnerIcon"
+              remixicon="RiLoaderLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="PlusIcon"
+              tabler="IconPlus"
+              hugeicons="PlusSignIcon"
+              phosphor="PlusIcon"
+              remixicon="RiAddLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="MinusIcon"
+              tabler="IconMinus"
+              hugeicons="MinusSignIcon"
+              phosphor="MinusIcon"
+              remixicon="RiSubtractLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ArrowLeftIcon"
+              tabler="IconArrowLeft"
+              hugeicons="ArrowLeft02Icon"
+              phosphor="ArrowLeftIcon"
+              remixicon="RiArrowLeftLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ArrowRightIcon"
+              tabler="IconArrowRight"
+              hugeicons="ArrowRight02Icon"
+              phosphor="ArrowRightIcon"
+              remixicon="RiArrowRightLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="CheckIcon"
+              tabler="IconCheck"
+              hugeicons="Tick02Icon"
+              phosphor="CheckIcon"
+              remixicon="RiCheckLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="SearchIcon"
+              tabler="IconSearch"
+              hugeicons="Search01Icon"
+              phosphor="MagnifyingGlassIcon"
+              remixicon="RiSearchLine"
+            ></svg>
+          </div>
+          <div [sx]="styles.div2">
+            <svg
+              iconPlaceholder
+              lucide="SettingsIcon"
+              tabler="IconSettings"
+              hugeicons="Settings01Icon"
+              phosphor="GearIcon"
+              remixicon="RiSettingsLine"
+            ></svg>
+          </div>
         </div>
       </div>
     </div>
@@ -173,5 +205,4 @@ const PREVIEW_ICONS = [
 })
 export class IconPreviewGrid {
   protected readonly styles = styles
-  protected readonly PREVIEW_ICONS = PREVIEW_ICONS
 }

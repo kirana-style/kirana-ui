@@ -290,14 +290,78 @@ const data = {
                     [isActive]="item.isActive"
                     [attr.href]="item.url"
                   >
-                    <svg
-                      iconPlaceholder
-                      [lucide]="item.icon.lucide"
-                      [tabler]="item.icon.tabler"
-                      [hugeicons]="item.icon.hugeicons"
-                      [phosphor]="item.icon.phosphor"
-                      [remixicon]="item.icon.remixicon"
-                    ></svg>
+                    @switch (item.icon.lucide) {
+                      @case ("HomeIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="HomeIcon"
+                          tabler="IconHome"
+                          hugeicons="Home01Icon"
+                          phosphor="HouseIcon"
+                          remixicon="RiHomeLine"
+                        ></svg>
+                      }
+                      @case ("ChartLineIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ChartLineIcon"
+                          tabler="IconChartLine"
+                          hugeicons="ChartIcon"
+                          phosphor="ChartLineIcon"
+                          remixicon="RiLineChartLine"
+                        ></svg>
+                      }
+                      @case ("ShoppingBagIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ShoppingBagIcon"
+                          tabler="IconShoppingBag"
+                          hugeicons="ShoppingBag01Icon"
+                          phosphor="BagIcon"
+                          remixicon="RiShoppingBagLine"
+                        ></svg>
+                      }
+                      @case ("ShoppingCartIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="ShoppingCartIcon"
+                          tabler="IconShoppingCart"
+                          hugeicons="ShoppingCart01Icon"
+                          phosphor="ShoppingCartIcon"
+                          remixicon="RiShoppingCartLine"
+                        ></svg>
+                      }
+                      @case ("FileIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="FileIcon"
+                          tabler="IconFile"
+                          hugeicons="File01Icon"
+                          phosphor="FileIcon"
+                          remixicon="RiFileLine"
+                        ></svg>
+                      }
+                      @case ("UserIcon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="UserIcon"
+                          tabler="IconUser"
+                          hugeicons="UserIcon"
+                          phosphor="UserIcon"
+                          remixicon="RiUserLine"
+                        ></svg>
+                      }
+                      @case ("Settings2Icon") {
+                        <svg
+                          iconPlaceholder
+                          lucide="Settings2Icon"
+                          tabler="IconSettings"
+                          hugeicons="Settings05Icon"
+                          phosphor="GearIcon"
+                          remixicon="RiSettingsLine"
+                        ></svg>
+                      }
+                    }
                     <span>{{ item.title }}</span>
                   </a>
                   @if (item.items?.length) {
@@ -340,14 +404,28 @@ const data = {
                 @for (item of data.navSecondary; track item.title) {
                   <li kuiSidebarMenuItem>
                     <a kuiSidebarMenuButton size="sm" [attr.href]="item.url">
-                      <svg
-                        iconPlaceholder
-                        [lucide]="item.icon.lucide"
-                        [tabler]="item.icon.tabler"
-                        [hugeicons]="item.icon.hugeicons"
-                        [phosphor]="item.icon.phosphor"
-                        [remixicon]="item.icon.remixicon"
-                      ></svg>
+                      @switch (item.icon.lucide) {
+                        @case ("LifeBuoy") {
+                          <svg
+                            iconPlaceholder
+                            lucide="LifeBuoy"
+                            tabler="IconLifebuoy"
+                            hugeicons="ChartRingIcon"
+                            phosphor="LifebuoyIcon"
+                            remixicon="RiLifebuoyLine"
+                          ></svg>
+                        }
+                        @case ("Send") {
+                          <svg
+                            iconPlaceholder
+                            lucide="Send"
+                            tabler="IconSend"
+                            hugeicons="SentIcon"
+                            phosphor="PaperPlaneTiltIcon"
+                            remixicon="RiSendPlaneLine"
+                          ></svg>
+                        }
+                      }
                       <span>{{ item.title }}</span>
                     </a>
                   </li>

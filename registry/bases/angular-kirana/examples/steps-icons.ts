@@ -77,16 +77,40 @@ const STEPS: { title: string; content: string; icon: IconNames }[] = [
           @for (each of steps; track each.title; let index = $index) {
             <div kuiStepsItem [index]="index">
               <button kuiStepsTrigger>
-                <span kuiStepsIndicator
-                  ><svg
-                    iconPlaceholder
-                    [lucide]="each.icon.lucide"
-                    [tabler]="each.icon.tabler"
-                    [hugeicons]="each.icon.hugeicons"
-                    [phosphor]="each.icon.phosphor"
-                    [remixicon]="each.icon.remixicon"
-                  ></svg
-                ></span>
+                <span kuiStepsIndicator>
+                  @switch (each.icon.lucide) {
+                    @case ("UserIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="UserIcon"
+                        tabler="IconUser"
+                        hugeicons="UserIcon"
+                        phosphor="UserIcon"
+                        remixicon="RiUserLine"
+                      ></svg>
+                    }
+                    @case ("CreditCardIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="CreditCardIcon"
+                        tabler="IconCreditCard"
+                        hugeicons="CreditCardIcon"
+                        phosphor="CreditCardIcon"
+                        remixicon="RiBankCardLine"
+                      ></svg>
+                    }
+                    @case ("MailIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="MailIcon"
+                        tabler="IconMail"
+                        hugeicons="Mail01Icon"
+                        phosphor="EnvelopeIcon"
+                        remixicon="RiMailLine"
+                      ></svg>
+                    }
+                  }
+                </span>
                 <span kuiStepsTitle>{{ each.title }}</span>
               </button>
             </div>

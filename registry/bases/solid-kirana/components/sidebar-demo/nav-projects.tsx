@@ -1,4 +1,4 @@
-import { For, Show, omit } from "solid-js"
+import { For, Show, omit, Match, Switch as Choose } from "solid-js"
 import { css, props as styleProps } from "@kirana-style/core"
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 import {
@@ -93,7 +93,35 @@ export function NavProjects(props: {
                 asChild={(childProps) => (
                   <a {...childProps()} href={item.url}>
                     <Show when={item.icon}>
-                      <IconPlaceholder {...item.icon} />
+                      <Choose>
+                        <Match when={item.icon.lucide === "FrameIcon"}>
+                          <IconPlaceholder
+                            lucide="FrameIcon"
+                            tabler="IconFrame"
+                            hugeicons="CropIcon"
+                            phosphor="CropIcon"
+                            remixicon="RiCropLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "PieChartIcon"}>
+                          <IconPlaceholder
+                            lucide="PieChartIcon"
+                            tabler="IconChartPie"
+                            hugeicons="PieChartIcon"
+                            phosphor="ChartPieIcon"
+                            remixicon="RiPieChartLine"
+                          />
+                        </Match>
+                        <Match when={item.icon.lucide === "MapIcon"}>
+                          <IconPlaceholder
+                            lucide="MapIcon"
+                            tabler="IconMap"
+                            hugeicons="MapsIcon"
+                            phosphor="MapTrifoldIcon"
+                            remixicon="RiMapLine"
+                          />
+                        </Match>
+                      </Choose>
                     </Show>
                     <span>{item.name}</span>
                   </a>

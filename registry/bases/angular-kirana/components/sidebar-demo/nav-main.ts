@@ -65,14 +65,48 @@ const styles = {
                 [tooltip]="item.title"
               >
                 @if (item.icon) {
-                  <svg
-                    iconPlaceholder
-                    [lucide]="item.icon.lucide"
-                    [tabler]="item.icon.tabler"
-                    [hugeicons]="item.icon.hugeicons"
-                    [phosphor]="item.icon.phosphor"
-                    [remixicon]="item.icon.remixicon"
-                  ></svg>
+                  @switch (item.icon.lucide) {
+                    @case ("TerminalSquareIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="TerminalSquareIcon"
+                        tabler="IconTerminal2"
+                        hugeicons="ComputerTerminalIcon"
+                        phosphor="TerminalIcon"
+                        remixicon="RiTerminalBoxLine"
+                      ></svg>
+                    }
+                    @case ("BotIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="BotIcon"
+                        tabler="IconRobot"
+                        hugeicons="RoboticIcon"
+                        phosphor="RobotIcon"
+                        remixicon="RiRobotLine"
+                      ></svg>
+                    }
+                    @case ("BookOpenIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="BookOpenIcon"
+                        tabler="IconBook"
+                        hugeicons="BookOpen02Icon"
+                        phosphor="BookOpenIcon"
+                        remixicon="RiBookOpenLine"
+                      ></svg>
+                    }
+                    @case ("Settings2Icon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="Settings2Icon"
+                        tabler="IconSettings"
+                        hugeicons="Settings05Icon"
+                        phosphor="GearIcon"
+                        remixicon="RiSettingsLine"
+                      ></svg>
+                    }
+                  }
                 }
                 <span>{{ item.title }}</span>
                 <svg

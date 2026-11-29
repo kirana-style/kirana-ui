@@ -17,10 +17,12 @@ and the install check agree and a new option is one entry.
 
 `scripts/templates.ts` (`vp run templates`) packs every skeleton into `apps/site/dist/client/r/templates/`
 with `index.json` in Kirana's registry-templates schema (a Turborepo's root names `{packageManager}`,
-which `init` fills; a workspace root's `kirana-template.project` names the app). A skeleton is packed
-twice (`packedManagers`): `<id>.tgz` for npm, Yarn and Bun, and `<id>.pnpm.tgz`, which the index's
-`files.pnpm` names and `init` takes under pnpm, with `pnpm-workspace.yaml` (a Turborepo's packages,
-and `strictDepBuilds: false`, so an install with an unapproved build script finishes); a Vite+
+which `init` fills; a workspace root's `kirana-template.project` names the app). A single app is
+packed twice (`packedManagers`): `<id>.tgz` for npm, Yarn and Bun, and `<id>.pnpm.tgz`, which the
+index's `files.pnpm` names and `init` takes under pnpm, with `pnpm-workspace.yaml` (a Turborepo's
+packages, and `strictDepBuilds: false`, so an install with an unapproved build script finishes); a
+Turborepo once per package manager (`<id>.tgz` for npm, then `.pnpm`, `.yarn` and `.bun`), since its
+README gives its commands in the reader's own; a Vite+
 monorepo, on pnpm whatever starts it, is packed once with the file; `scripts/install-smoke.ts`
 (`vp run install`) runs Get Code's command against them, then `add` and the skeleton's `format`, `lint`,
 `typecheck` and `build` scripts.

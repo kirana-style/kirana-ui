@@ -421,7 +421,64 @@ const { isMobile } = useSidebar()
             <SidebarMenuItem>
               <CollapsibleTrigger as-child>
                 <SidebarMenuButton :tooltip="item.title">
-                  <IconPlaceholder v-if="item.icon" v-bind="item.icon" />
+                  <template v-if="item.icon">
+                    <IconPlaceholder
+                      v-if="item.icon.lucide === 'TerminalSquareIcon'"
+                      lucide="TerminalSquareIcon"
+                      tabler="IconTerminal2"
+                      hugeicons="ComputerTerminalIcon"
+                      phosphor="TerminalIcon"
+                      remixicon="RiTerminalBoxLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'BotIcon'"
+                      lucide="BotIcon"
+                      tabler="IconRobot"
+                      hugeicons="RoboticIcon"
+                      phosphor="RobotIcon"
+                      remixicon="RiRobotLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'BookOpenIcon'"
+                      lucide="BookOpenIcon"
+                      tabler="IconBook"
+                      hugeicons="BookOpen02Icon"
+                      phosphor="BookOpenIcon"
+                      remixicon="RiBookOpenLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'Settings2Icon'"
+                      lucide="Settings2Icon"
+                      tabler="IconSettings"
+                      hugeicons="Settings05Icon"
+                      phosphor="GearIcon"
+                      remixicon="RiSettingsLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'FrameIcon'"
+                      lucide="FrameIcon"
+                      tabler="IconFrame"
+                      hugeicons="CropIcon"
+                      phosphor="CropIcon"
+                      remixicon="RiCropLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'PieChartIcon'"
+                      lucide="PieChartIcon"
+                      tabler="IconChartPie"
+                      hugeicons="PieChartIcon"
+                      phosphor="ChartPieIcon"
+                      remixicon="RiPieChartLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="item.icon.lucide === 'MapIcon'"
+                      lucide="MapIcon"
+                      tabler="IconMap"
+                      hugeicons="MapsIcon"
+                      phosphor="MapTrifoldIcon"
+                      remixicon="RiMapLine"
+                    />
+                  </template>
                   <span>
                     {{ item.title }}
                   </span>
@@ -463,7 +520,64 @@ const { isMobile } = useSidebar()
           <SidebarMenuItem v-for="item in projects" :key="item.name">
             <SidebarMenuButton as-child>
               <a :href="item.url">
-                <IconPlaceholder v-if="item.icon" v-bind="item.icon" />
+                <template v-if="item.icon">
+                  <IconPlaceholder
+                    v-if="item.icon.lucide === 'TerminalSquareIcon'"
+                    lucide="TerminalSquareIcon"
+                    tabler="IconTerminal2"
+                    hugeicons="ComputerTerminalIcon"
+                    phosphor="TerminalIcon"
+                    remixicon="RiTerminalBoxLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'BotIcon'"
+                    lucide="BotIcon"
+                    tabler="IconRobot"
+                    hugeicons="RoboticIcon"
+                    phosphor="RobotIcon"
+                    remixicon="RiRobotLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'BookOpenIcon'"
+                    lucide="BookOpenIcon"
+                    tabler="IconBook"
+                    hugeicons="BookOpen02Icon"
+                    phosphor="BookOpenIcon"
+                    remixicon="RiBookOpenLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'Settings2Icon'"
+                    lucide="Settings2Icon"
+                    tabler="IconSettings"
+                    hugeicons="Settings05Icon"
+                    phosphor="GearIcon"
+                    remixicon="RiSettingsLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'FrameIcon'"
+                    lucide="FrameIcon"
+                    tabler="IconFrame"
+                    hugeicons="CropIcon"
+                    phosphor="CropIcon"
+                    remixicon="RiCropLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'PieChartIcon'"
+                    lucide="PieChartIcon"
+                    tabler="IconChartPie"
+                    hugeicons="PieChartIcon"
+                    phosphor="ChartPieIcon"
+                    remixicon="RiPieChartLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="item.icon.lucide === 'MapIcon'"
+                    lucide="MapIcon"
+                    tabler="IconMap"
+                    hugeicons="MapsIcon"
+                    phosphor="MapTrifoldIcon"
+                    remixicon="RiMapLine"
+                  />
+                </template>
                 <span>
                   {{ item.name }}
                 </span>

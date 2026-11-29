@@ -1,4 +1,11 @@
-import { For, Show, createSignal, untrack } from "solid-js"
+import {
+  For,
+  Show,
+  createSignal,
+  untrack,
+  Match,
+  Switch as Choose,
+} from "solid-js"
 import { css, props as styleProps } from "@kirana-style/core"
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 import {
@@ -152,7 +159,46 @@ export function TeamSwitcher(props: {
                 >
                   <div sx={styles.teamSwitcherDiv}>
                     <Show when={activeTeam().logo}>
-                      <IconPlaceholder {...activeTeam().logo} />
+                      <Choose>
+                        <Match
+                          when={
+                            activeTeam().logo.lucide ===
+                            "GalleryVerticalEndIcon"
+                          }
+                        >
+                          <IconPlaceholder
+                            lucide="GalleryVerticalEndIcon"
+                            tabler="IconLayoutRows"
+                            hugeicons="LayoutBottomIcon"
+                            phosphor="RowsIcon"
+                            remixicon="RiGalleryLine"
+                          />
+                        </Match>
+                        <Match
+                          when={
+                            activeTeam().logo.lucide === "AudioWaveformIcon"
+                          }
+                        >
+                          <IconPlaceholder
+                            lucide="AudioWaveformIcon"
+                            tabler="IconWaveSine"
+                            hugeicons="AudioWave01Icon"
+                            phosphor="WaveformIcon"
+                            remixicon="RiPulseLine"
+                          />
+                        </Match>
+                        <Match
+                          when={activeTeam().logo.lucide === "CommandIcon"}
+                        >
+                          <IconPlaceholder
+                            lucide="CommandIcon"
+                            tabler="IconInnerShadowTop"
+                            hugeicons="CommandIcon"
+                            phosphor="CommandIcon"
+                            remixicon="RiCommandLine"
+                          />
+                        </Match>
+                      </Choose>
                     </Show>
                   </div>
                   <div sx={styles.teamSwitcherDiv2}>
@@ -192,7 +238,41 @@ export function TeamSwitcher(props: {
                     >
                       <div sx={styles.teamSwitcherDiv3}>
                         <Show when={team.logo}>
-                          <IconPlaceholder {...team.logo} />
+                          <Choose>
+                            <Match
+                              when={
+                                team.logo.lucide === "GalleryVerticalEndIcon"
+                              }
+                            >
+                              <IconPlaceholder
+                                lucide="GalleryVerticalEndIcon"
+                                tabler="IconLayoutRows"
+                                hugeicons="LayoutBottomIcon"
+                                phosphor="RowsIcon"
+                                remixicon="RiGalleryLine"
+                              />
+                            </Match>
+                            <Match
+                              when={team.logo.lucide === "AudioWaveformIcon"}
+                            >
+                              <IconPlaceholder
+                                lucide="AudioWaveformIcon"
+                                tabler="IconWaveSine"
+                                hugeicons="AudioWave01Icon"
+                                phosphor="WaveformIcon"
+                                remixicon="RiPulseLine"
+                              />
+                            </Match>
+                            <Match when={team.logo.lucide === "CommandIcon"}>
+                              <IconPlaceholder
+                                lucide="CommandIcon"
+                                tabler="IconInnerShadowTop"
+                                hugeicons="CommandIcon"
+                                phosphor="CommandIcon"
+                                remixicon="RiCommandLine"
+                              />
+                            </Match>
+                          </Choose>
                         </Show>
                       </div>{" "}
                       {team.name}{" "}

@@ -111,16 +111,60 @@ const EVENTS: {
       <ol kuiTimeline aria-label="Release" [sx]="styles.timeline">
         @for (event of events; track event.title) {
           <li kuiTimelineItem>
-            <span kuiTimelineMarker
-              ><svg
-                iconPlaceholder
-                [lucide]="event.icon.lucide"
-                [tabler]="event.icon.tabler"
-                [hugeicons]="event.icon.hugeicons"
-                [phosphor]="event.icon.phosphor"
-                [remixicon]="event.icon.remixicon"
-              ></svg
-            ></span>
+            <span kuiTimelineMarker>
+              @switch (event.icon.lucide) {
+                @case ("GitBranchIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="GitBranchIcon"
+                    tabler="IconGitBranch"
+                    hugeicons="GitBranchIcon"
+                    phosphor="GitBranchIcon"
+                    remixicon="RiGitBranchLine"
+                  ></svg>
+                }
+                @case ("GitCommitHorizontalIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="GitCommitHorizontalIcon"
+                    tabler="IconGitCommit"
+                    hugeicons="GitCommitIcon"
+                    phosphor="GitCommitIcon"
+                    remixicon="RiGitCommitLine"
+                  ></svg>
+                }
+                @case ("GitForkIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="GitForkIcon"
+                    tabler="IconGitFork"
+                    hugeicons="GitForkIcon"
+                    phosphor="GitForkIcon"
+                    remixicon="RiGitForkLine"
+                  ></svg>
+                }
+                @case ("TagIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="TagIcon"
+                    tabler="IconTag"
+                    hugeicons="Tag01Icon"
+                    phosphor="TagIcon"
+                    remixicon="RiPriceTag3Line"
+                  ></svg>
+                }
+                @case ("ServerIcon") {
+                  <svg
+                    iconPlaceholder
+                    lucide="ServerIcon"
+                    tabler="IconServer"
+                    hugeicons="ServerStackIcon"
+                    phosphor="HardDrivesIcon"
+                    remixicon="RiHardDriveLine"
+                  ></svg>
+                }
+              }
+            </span>
             <div kuiTimelineContent>
               <div kuiTimelineTitle>{{ event.title }}</div>
               <p kuiTimelineDescription>{{ event.description }}</p>

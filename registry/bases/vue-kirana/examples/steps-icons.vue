@@ -68,7 +68,27 @@ const STEPS = [
         >
           <StepsTrigger>
             <StepsIndicator
-              ><IconPlaceholder v-bind="each.icon"
+              ><IconPlaceholder
+                v-if="each.icon.lucide === 'UserIcon'"
+                lucide="UserIcon"
+                tabler="IconUser"
+                hugeicons="UserIcon"
+                phosphor="UserIcon"
+                remixicon="RiUserLine" />
+              <IconPlaceholder
+                v-else-if="each.icon.lucide === 'CreditCardIcon'"
+                lucide="CreditCardIcon"
+                tabler="IconCreditCard"
+                hugeicons="CreditCardIcon"
+                phosphor="CreditCardIcon"
+                remixicon="RiBankCardLine" />
+              <IconPlaceholder
+                v-else-if="each.icon.lucide === 'MailIcon'"
+                lucide="MailIcon"
+                tabler="IconMail"
+                hugeicons="Mail01Icon"
+                phosphor="EnvelopeIcon"
+                remixicon="RiMailLine"
             /></StepsIndicator>
             <StepsTitle>{{ each.title }}</StepsTitle>
           </StepsTrigger>

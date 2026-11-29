@@ -1,4 +1,4 @@
-import { For, Show, splitProps } from "solid-js"
+import { For, Show, splitProps, Match, Switch as Choose } from "solid-js"
 import { css, props as styleProps } from "@kirana-style/core"
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 import {
@@ -67,7 +67,48 @@ export function NavMain(props: {
                   asChild={(childProps) => (
                     <SidebarMenuButton {...childProps()} tooltip={item.title}>
                       <Show when={item.icon}>
-                        {(icon) => <IconPlaceholder {...icon()} />}
+                        {(icon) => (
+                          <Choose>
+                            <Match
+                              when={icon().lucide === "TerminalSquareIcon"}
+                            >
+                              <IconPlaceholder
+                                lucide="TerminalSquareIcon"
+                                tabler="IconTerminal2"
+                                hugeicons="ComputerTerminalIcon"
+                                phosphor="TerminalIcon"
+                                remixicon="RiTerminalBoxLine"
+                              />
+                            </Match>
+                            <Match when={icon().lucide === "BotIcon"}>
+                              <IconPlaceholder
+                                lucide="BotIcon"
+                                tabler="IconRobot"
+                                hugeicons="RoboticIcon"
+                                phosphor="RobotIcon"
+                                remixicon="RiRobotLine"
+                              />
+                            </Match>
+                            <Match when={icon().lucide === "BookOpenIcon"}>
+                              <IconPlaceholder
+                                lucide="BookOpenIcon"
+                                tabler="IconBook"
+                                hugeicons="BookOpen02Icon"
+                                phosphor="BookOpenIcon"
+                                remixicon="RiBookOpenLine"
+                              />
+                            </Match>
+                            <Match when={icon().lucide === "Settings2Icon"}>
+                              <IconPlaceholder
+                                lucide="Settings2Icon"
+                                tabler="IconSettings"
+                                hugeicons="Settings05Icon"
+                                phosphor="GearIcon"
+                                remixicon="RiSettingsLine"
+                              />
+                            </Match>
+                          </Choose>
+                        )}
                       </Show>
                       <span>{item.title}</span>
                       <IconPlaceholder

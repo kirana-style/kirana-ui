@@ -109,14 +109,38 @@ const items: Item[] = [
                 </div>
               } @else if (item.icon) {
                 <div kuiAttachmentMedia>
-                  <svg
-                    iconPlaceholder
-                    [lucide]="item.icon.lucide"
-                    [tabler]="item.icon.tabler"
-                    [hugeicons]="item.icon.hugeicons"
-                    [phosphor]="item.icon.phosphor"
-                    [remixicon]="item.icon.remixicon"
-                  ></svg>
+                  @switch (item.icon.lucide) {
+                    @case ("FileTextIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="FileTextIcon"
+                        tabler="IconFileText"
+                        hugeicons="FileIcon"
+                        phosphor="FileTextIcon"
+                        remixicon="RiFileTextLine"
+                      ></svg>
+                    }
+                    @case ("TableIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="TableIcon"
+                        tabler="IconTable"
+                        hugeicons="TableIcon"
+                        phosphor="TableIcon"
+                        remixicon="RiTableLine"
+                      ></svg>
+                    }
+                    @case ("FileCodeIcon") {
+                      <svg
+                        iconPlaceholder
+                        lucide="FileCodeIcon"
+                        tabler="IconFileCode"
+                        hugeicons="File01Icon"
+                        phosphor="FileCodeIcon"
+                        remixicon="RiFileCodeLine"
+                      ></svg>
+                    }
+                  }
                 </div>
               }
               <div kuiAttachmentContent>

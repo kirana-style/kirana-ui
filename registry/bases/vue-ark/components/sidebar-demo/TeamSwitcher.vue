@@ -145,10 +145,32 @@ const activeTeam = ref(teams[0])
               :sx="styles.teamSwitcherSidebarMenuButton"
             >
               <div :sx="styles.teamSwitcherDiv">
-                <IconPlaceholder
-                  v-if="activeTeam.logo"
-                  v-bind="activeTeam.logo"
-                />
+                <template v-if="activeTeam.logo">
+                  <IconPlaceholder
+                    v-if="activeTeam.logo.lucide === 'GalleryVerticalEndIcon'"
+                    lucide="GalleryVerticalEndIcon"
+                    tabler="IconLayoutRows"
+                    hugeicons="LayoutBottomIcon"
+                    phosphor="RowsIcon"
+                    remixicon="RiGalleryLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="activeTeam.logo.lucide === 'AudioWaveformIcon'"
+                    lucide="AudioWaveformIcon"
+                    tabler="IconWaveSine"
+                    hugeicons="AudioWave01Icon"
+                    phosphor="WaveformIcon"
+                    remixicon="RiPulseLine"
+                  />
+                  <IconPlaceholder
+                    v-else-if="activeTeam.logo.lucide === 'CommandIcon'"
+                    lucide="CommandIcon"
+                    tabler="IconInnerShadowTop"
+                    hugeicons="CommandIcon"
+                    phosphor="CommandIcon"
+                    remixicon="RiCommandLine"
+                  />
+                </template>
               </div>
               <div :sx="styles.teamSwitcherDiv2">
                 <span :sx="styles.teamSwitcherSpan">
@@ -185,7 +207,32 @@ const activeTeam = ref(teams[0])
                 :sx="styles.teamSwitcherDropdownMenuItem"
               >
                 <div :sx="styles.teamSwitcherDiv3">
-                  <IconPlaceholder v-if="team.logo" v-bind="team.logo" />
+                  <template v-if="team.logo">
+                    <IconPlaceholder
+                      v-if="team.logo.lucide === 'GalleryVerticalEndIcon'"
+                      lucide="GalleryVerticalEndIcon"
+                      tabler="IconLayoutRows"
+                      hugeicons="LayoutBottomIcon"
+                      phosphor="RowsIcon"
+                      remixicon="RiGalleryLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="team.logo.lucide === 'AudioWaveformIcon'"
+                      lucide="AudioWaveformIcon"
+                      tabler="IconWaveSine"
+                      hugeicons="AudioWave01Icon"
+                      phosphor="WaveformIcon"
+                      remixicon="RiPulseLine"
+                    />
+                    <IconPlaceholder
+                      v-else-if="team.logo.lucide === 'CommandIcon'"
+                      lucide="CommandIcon"
+                      tabler="IconInnerShadowTop"
+                      hugeicons="CommandIcon"
+                      phosphor="CommandIcon"
+                      remixicon="RiCommandLine"
+                    />
+                  </template>
                 </div>
                 {{ team.name }}
                 <DropdownMenuShortcut> ⌘{{ index + 1 }} </DropdownMenuShortcut>

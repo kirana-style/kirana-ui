@@ -84,14 +84,38 @@ const styles = {
           <li kuiSidebarMenuItem>
             <a kuiSidebarMenuButton [attr.href]="item.url">
               @if (item.icon) {
-                <svg
-                  iconPlaceholder
-                  [lucide]="item.icon.lucide"
-                  [tabler]="item.icon.tabler"
-                  [hugeicons]="item.icon.hugeicons"
-                  [phosphor]="item.icon.phosphor"
-                  [remixicon]="item.icon.remixicon"
-                ></svg>
+                @switch (item.icon.lucide) {
+                  @case ("FrameIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="FrameIcon"
+                      tabler="IconFrame"
+                      hugeicons="CropIcon"
+                      phosphor="CropIcon"
+                      remixicon="RiCropLine"
+                    ></svg>
+                  }
+                  @case ("PieChartIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="PieChartIcon"
+                      tabler="IconChartPie"
+                      hugeicons="PieChartIcon"
+                      phosphor="ChartPieIcon"
+                      remixicon="RiPieChartLine"
+                    ></svg>
+                  }
+                  @case ("MapIcon") {
+                    <svg
+                      iconPlaceholder
+                      lucide="MapIcon"
+                      tabler="IconMap"
+                      hugeicons="MapsIcon"
+                      phosphor="MapTrifoldIcon"
+                      remixicon="RiMapLine"
+                    ></svg>
+                  }
+                }
               }
               <span>{{ item.name }}</span>
             </a>

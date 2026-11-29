@@ -37,7 +37,11 @@
       {#snippet asChild(props)}
         <Button {...props()} class={props().class} style={props().style} variant="ghost" size="sm" sx={fileTree.folder}>
           <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={fileTree.chevron} />
-          <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons={folderIcon} phosphor="FolderIcon" remixicon="RiFolderLine" />
+          {#if folderIcon === "Folder01Icon"}
+            <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="Folder01Icon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+          {:else}
+            <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+          {/if}
           {item.name}
         </Button>
       {/snippet}
@@ -52,7 +56,11 @@
   </Collapsible>
 {:else}
   <Button variant="link" size="sm" sx={fileTree.file}>
-    <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons={fileIcon} phosphor="FileIcon" remixicon="RiFileLine" />
+    {#if fileIcon === "File01Icon"}
+      <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="File01Icon" phosphor="FileIcon" remixicon="RiFileLine" />
+    {:else}
+      <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
+    {/if}
     <span>
       {item.name}
     </span>

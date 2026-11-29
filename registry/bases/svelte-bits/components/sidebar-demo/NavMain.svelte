@@ -70,7 +70,15 @@
             {#snippet asChild(props)}
               <SidebarMenuButton {...props()} tooltip={item.title}>
                 {#if item.icon}
-                  <IconPlaceholder {...item.icon} />
+                  {#if item.icon.lucide === "TerminalSquareIcon"}
+                    <IconPlaceholder lucide="TerminalSquareIcon" tabler="IconTerminal2" hugeicons="ComputerTerminalIcon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                  {:else if item.icon.lucide === "BotIcon"}
+                    <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+                  {:else if item.icon.lucide === "BookOpenIcon"}
+                    <IconPlaceholder lucide="BookOpenIcon" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                  {:else if item.icon.lucide === "Settings2Icon"}
+                    <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                  {/if}
                 {/if}
                 <span>
                   {item.title}
