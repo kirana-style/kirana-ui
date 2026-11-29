@@ -28,9 +28,12 @@ updates:
       - dependency-name: "vue-tsc"
         versions: [">=3.3.0"]
       # Solid's majors are chosen per base, not per release: Ark UI's base and its preview run
-      # Solid 1, the ui-sdk and Kirana UI bases Solid 2 in an app of their own.
+      # Solid 1, the ui-sdk and Kirana UI bases Solid 2 in an app of their own. An update gives a
+      # package one version in every workspace, so it moved the Solid 2 app back to Solid 1 and
+      # the Solid 1 catalog to a toast that needs Solid 2: both are bumped by hand, each major
+      # where it is pinned.
       - dependency-name: "solid-js"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: "solid-sonner"
     groups:
       # Every Kirana package at one version, the one scripts/use-kirana.ts pins.
       kirana:
