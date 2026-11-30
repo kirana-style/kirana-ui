@@ -1,5 +1,11 @@
 import { useState } from "react"
-import { REGEXP_ONLY_DIGITS } from "input-otp"
+import {
+  REGEXP_ONLY_DIGITS,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "../ui/input-otp"
 
 import { Example, ExampleWrapper } from "../components/example"
 import { Badge } from "../ui/badge"
@@ -15,12 +21,6 @@ import {
   FieldTitle,
 } from "../ui/field"
 import { Input } from "../ui/input"
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "../ui/input-otp"
 import {
   NativeSelect,
   NativeSelectOptGroup,

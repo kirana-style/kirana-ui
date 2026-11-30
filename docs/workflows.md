@@ -912,6 +912,9 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   wrote them), the toast (Base UI's manager over `createToaster`), the input
   OTP's one input over the cells. cmdk's attributes go through a spread
   (`{...{ "cmdk-item": "" }}`), which Svelte's types allow on a component.
+  Resizable is the primitives' too, each panel's content in a box that fills it
+  (`resizable.panelContentKirana`, on every Kirana UI base), and Input and
+  Separator are on the primitives' on every framework.
 - **Solid on Kirana UI Primitives** is written from the Ark UI base, one file
   per component, on Solid 2 (`@kirana-ui/solid` needs it: the base is in the
   Solid 2 app, as ui-sdk's below, and its examples, blocks and charts are that

@@ -432,7 +432,11 @@ component Ark UI carries on Svelte. **React's fourth base is Kirana UI
 Primitives** (`registry/bases/react-kirana`, at `/preview/react/kirana/`), the
 family's own headless library (`@kirana-ui/react`), with all 64 components and
 every example, block and chart React's Base UI base has; each part takes its
-Base UI twin's props. The
+Base UI twin's props. Where upstream uses a widget of its own and the primitives
+have the component, the part is on the primitive with the widget's props (Command
+for cmdk, Input OTP for `input-otp`, Resizable for `react-resizable-panels`); the
+carousel stays on Embla, Sonner on its library and the Message Scroller on
+shadcn/ui's, whose examples use what the primitives do not have yet. The
 primitives write Base UI's attribute names, so a project installed for `kirana`
 keeps Base UI's state keys and needs no keys of its own. **Vue's fourth base is Kirana UI
 Primitives too** (`registry/bases/vue-kirana`, at `/preview/vue/kirana/`, on

@@ -34,6 +34,12 @@ keywords:
 
 Input OTP is built on top of [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz).
 
+<!-- ::start:only react/kirana -->
+
+On Kirana UI it is built on Kirana UI's [One-Time Code](/docs/primitives/components/otp) instead, with that package's props.
+
+<!-- ::end:only -->
+
 ## Installation
 
 <!-- ::installation name="input-otp" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
@@ -198,6 +204,12 @@ import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
   ...
 </InputOTP>
 ```
+
+<!-- ::start:only react/kirana -->
+
+On Kirana UI the patterns come with the component: `import { REGEXP_ONLY_DIGITS_AND_CHARS } from "@/components/ui/input-otp"`.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="input-otp-pattern" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
 

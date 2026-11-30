@@ -18,6 +18,6 @@ const own = computed(() => sizes?.(id) ?? {})
     :max-size="own.maxSize"
     :sx="resizable.panelKirana"
   >
-    <slot />
+    <div :sx="resizable.panelContentKirana"><slot /></div>
   </Resizable.Panel>
 </template>

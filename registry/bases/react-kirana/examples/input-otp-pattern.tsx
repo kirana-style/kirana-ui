@@ -1,9 +1,13 @@
 import { css } from "@kirana-style/core"
 
-import { REGEXP_ONLY_DIGITS } from "input-otp"
+import {
+  REGEXP_ONLY_DIGITS,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "../ui/input-otp"
 
 import { Field, FieldLabel } from "../ui/field"
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp"
 import { page } from "../../../styles/page.styles"
 
 const styles = {

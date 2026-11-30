@@ -73,7 +73,7 @@ function ResizablePanel(props: {
       {...rest}
       {...styleProps(local.class, resizable.panelKirana, local.sx)}
     >
-      {local.children}
+      <div sx={resizable.panelContentKirana}>{local.children}</div>
     </Resizable.Panel>
   )
 }

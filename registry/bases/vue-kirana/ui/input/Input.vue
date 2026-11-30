@@ -1,20 +1,22 @@
 <script setup lang="ts">
+import { Input as InputPrimitive } from "@kirana-ui/vue/input"
 import { useSx } from "@kirana-style/core/vue"
 
 import { input } from "../../../../styles/input.styles"
 
 defineOptions({ inheritAttrs: false })
 
-// `v-model`, as on a native one; the value is bound only when the caller keeps one.
+// `v-model`, as on a native one; the primitive binds the value only while the caller keeps one.
 const model = defineModel<string>()
 const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <input
+  <InputPrimitive
     data-slot="input"
-    v-bind="model === undefined ? attrs : { ...attrs, value: model }"
-    @input="model = ($event.target as HTMLInputElement).value"
+    v-bind="attrs"
+    :model-value="model"
+    @update:model-value="model = $event"
     :sx="[input, sx]"
   />
 </template>

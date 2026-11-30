@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Separator as SeparatorPrimitive } from "@kirana-ui/vue/separator"
 import { useSx } from "@kirana-style/core/vue"
 
 import { separator } from "../../../../styles/separator.styles"
@@ -12,11 +13,9 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <div
+  <SeparatorPrimitive
     data-slot="separator"
-    role="separator"
-    :aria-orientation="orientation"
-    :data-orientation="orientation"
+    :orientation="orientation"
     v-bind="attrs"
     :sx="[separator, sx]"
   />

@@ -36,6 +36,12 @@ The `Resizable` component is built on top of
 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) by
 [bvaughn](https://github.com/bvaughn).
 
+<!-- ::start:only react/kirana -->
+
+On Kirana UI it is built on Kirana UI's [Resizable](/docs/primitives/components/resizable) instead. A panel's `defaultSize`, `minSize` and `maxSize` are percentages (`"25%"`); a group takes `defaultLayout` and `onLayoutChange` by panel id.
+
+<!-- ::end:only -->
+
 ## Installation
 
 <!-- ::installation name="resizable" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
