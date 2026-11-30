@@ -115,7 +115,7 @@ const headingText = computed(() =>
           v-if="$slots.row"
           name="row"
           :value="row.raw"
-          :name="row.name"
+          v-bind="{ name: row.name }"
           :point="row.point"
           :index="row.index"
           :datum="row.point.datum"

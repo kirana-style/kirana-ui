@@ -2,9 +2,10 @@
  * The whole of what Get Code offers, as install-test entries: every skeleton the site packs
  * (`r/templates/index.json`, which must be `everySkeleton()`'s list), each with one of the bases
  * its template runs, one of the styles and one of the icon libraries, turned in order so every
- * value of each meets every framework; then every icon library on one skeleton per framework, and
+ * value of each meets every framework; then every icon library on one skeleton per framework,
  * every runner Get Code writes the command for on a single app and on a Turborepo (the two places
- * the running package manager decides what is written).
+ * the running package manager decides what is written), and Yarn on a Turborepo once per other
+ * framework.
  *
  *   bun scripts/install-matrix.ts                  # the numbers, and the entries one per line
  *   bun scripts/install-matrix.ts --list           # the entries alone, for `install-smoke.ts`
@@ -158,6 +159,27 @@ export function matrix(): Entry[] {
         tooling: "eslint",
         icons: "lucide" as IconLibrary,
         runner,
+        part: "runner" as const,
+      }
+      entries.push({ ...entry, name: entryName(entry) })
+    }
+  // Yarn on a Turborepo once per other framework, Angular on both its templates: a workspace's
+  // app is written per framework (its tsconfig, its build), and Yarn's is the archive with a
+  // linker setting of its own.
+  for (const framework of FRAMEWORKS.filter((name) => name !== "react"))
+    for (const template of framework === "angular"
+      ? TEMPLATES[framework]
+      : TEMPLATES[framework].slice(0, 1)) {
+      const choice = { template, monorepo: "turbo", tooling: "eslint" } as const
+      if (!runnersFor(choice).includes("yarn")) continue
+      const entry = {
+        framework,
+        base: basesFor(framework, template)[0]!,
+        style: "nova",
+        skeleton: skeletonId(choice),
+        ...choice,
+        icons: "lucide" as IconLibrary,
+        runner: "yarn" as Runner,
         part: "runner" as const,
       }
       entries.push({ ...entry, name: entryName(entry) })

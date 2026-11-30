@@ -15,10 +15,13 @@
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
+
+  /** An empty line still takes its row. */
+  const NEWLINE = "\n"
 </script>
 
 <span data-slot="code-block-line" data-variant={variant} {...rest} class={className} sx={codeBlock.line}
   ><span data-slot="code-block-line-content" sx={codeBlock.lineContent}
-    >{#if children}{@render children()}{:else}{"\n"}{/if}</span
+    >{#if children}{@render children()}{:else}{NEWLINE}{/if}</span
   ></span
 >

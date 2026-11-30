@@ -65,6 +65,7 @@ export const VERSIONS = {
   "eslint-plugin-react-hooks": "^7.1.1",
   "eslint-plugin-react-refresh": "^0.5.7",
   "eslint-plugin-vue": "^10.12.0",
+  "vue-eslint-parser": "^10.4.2",
   "eslint-plugin-svelte": "^3.24.1",
   "eslint-plugin-solid": "^0.19.0",
   "angular-eslint": "^22.6.0",

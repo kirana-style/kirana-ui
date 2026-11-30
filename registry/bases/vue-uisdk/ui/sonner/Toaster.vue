@@ -4,7 +4,7 @@ import { Toaster as Sonner } from "vue-sonner"
 import "vue-sonner/style.css"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
-import { theme } from "../../../../core/tokens"
+import { theme as tokens } from "../../../../core/tokens"
 import { sonner } from "../../../../styles/sonner.styles"
 
 defineOptions({ inheritAttrs: false })
@@ -24,9 +24,9 @@ const { sx, attrs } = useSx()
     :theme="mode"
     :sx="[sonner.toaster, sx]"
     :style="{
-      '--normal-bg': theme.popover,
-      '--normal-text': theme.popoverForeground,
-      '--normal-border': theme.border,
+      '--normal-bg': tokens.popover,
+      '--normal-text': tokens.popoverForeground,
+      '--normal-border': tokens.border,
       '--border-radius': 'var(--sonner-radius)',
     }"
     v-bind="attrs"
