@@ -5,6 +5,7 @@ import { describe, expect, it } from "vite-plus/test"
 import { generate } from "./generate"
 import { isPerBase, keepsHandle, perBaseRead } from "./handles"
 import { COMBINATIONS, ITEMS } from "./items"
+import type { Framework } from "./items"
 import type { RecipeHandle, StyleHandle } from "./kirana-stub"
 import { css } from "./kirana-stub"
 
@@ -64,9 +65,9 @@ describe("a module's per-base handles, flattened", () => {
       expect(code).toContain(name)
   })
 
-  it("follow the files each base installs on any framework, not the name alone", () => {
-    const on = (base: string) =>
-      perBaseRead(REGISTRY, base, COMBINATIONS, ITEMS, [
+  it("follow the files a framework installs on a base, not the name alone", () => {
+    const on = (framework: Framework, base: string) =>
+      perBaseRead(REGISTRY, framework, base, COMBINATIONS, ITEMS, [
         "combobox.content",
         "combobox.contentArk",
         "combobox.contentReka",
@@ -74,7 +75,7 @@ describe("a module's per-base handles, flattened", () => {
         "trace.contentArk",
         "accordion.contentBase",
       ])
-    const reka = on("reka")
+    const reka = on("vue", "reka")
     expect(reka.has("combobox.contentReka")).toBe(true)
     // Reka UI's collapsible renders as Ark UI's does.
     expect(reka.has("trace.contentArk")).toBe(true)
@@ -82,8 +83,10 @@ describe("a module's per-base handles, flattened", () => {
     expect(reka.has("accordion.contentBase")).toBe(false)
     // Only per-base handles are looked for.
     expect(reka.has("combobox.content")).toBe(false)
-    const base = on("base")
+    const base = on("react", "base")
     expect(base.has("accordion.contentBase")).toBe(true)
     expect(base.has("combobox.contentArk")).toBe(false)
+    // A base no framework has reads nothing.
+    expect(on("react", "reka").size).toBe(0)
   })
 })

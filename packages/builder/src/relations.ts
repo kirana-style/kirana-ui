@@ -7,8 +7,8 @@
  * anchors of a relation no file installed on the base reads, and its declaration where nothing names it.
  *
  * A project installs its items one at a time, so what reads a relation is any file any item installs
- * on the base, on every framework the base has (the builds are keyed by style and base, KF-151, for
- * Kirana 0.4.4), not what one project holds: the style modules, flattened to the style, and the markup.
+ * on the framework's base (the builds are keyed by both), not what one project holds: the style
+ * modules, flattened to the style, and the markup.
  * Markup is read by name, as `handles.ts` reads it, and kept on the safe side: a file that names a
  * relation other than to anchor it reads it. A constant a module writes reads its relation wherever
  * the module is installed, whoever imports it.
@@ -24,7 +24,7 @@ import type { Base } from "./flatten"
 import { isRelation } from "./generate"
 import type { Names } from "./generate"
 import { keepsHandle, perBaseRead, sourcesFor } from "./handles"
-import type { Combination, Item } from "./items"
+import type { Combination, Framework, Item } from "./items"
 import type { RecipeHandle } from "./kirana-stub"
 import { split } from "./markers"
 
@@ -101,17 +101,18 @@ export type Relations = {
   /** Every style module, evaluated, by its file name. */
   modules: ReadonlyMap<string, Exports>
   names: Names
-  /** The style modules an item installs on a base, on any framework. */
-  shipped: (base: Base) => ReadonlySet<string>
+  /** The style modules an item installs on a framework's base. */
+  shipped: (framework: Framework, base: Base) => ReadonlySet<string>
 }
 
 /**
  * The relations the markup installed on a base reads, and those it names at all (an anchor
  * included), which a flattened module must keep declaring.
  */
-function markupOn(context: Relations, base: Base) {
+function markupOn(context: Relations, framework: Framework, base: Base) {
   const texts = sourcesFor(
     context.registry,
+    framework,
     base,
     context.combinations,
     context.items
@@ -134,14 +135,20 @@ function markupOn(context: Relations, base: Base) {
  * The relations the style modules installed on a base read once flattened to a style, and those
  * the rest of what they write reads.
  */
-function modulesOn(context: Relations, style: string, base: Base) {
+function modulesOn(
+  context: Relations,
+  style: string,
+  framework: Framework,
+  base: Base
+) {
   const classify = classifier({ style, base })
   const reads = new Set<string>()
-  for (const module of context.shipped(base)) {
+  for (const module of context.shipped(framework, base)) {
     const exports = context.modules.get(module)!
     const handles = handlesOf(exports)
     const read = perBaseRead(
       context.registry,
+      framework,
       base,
       context.combinations,
       context.items,
@@ -167,10 +174,11 @@ function modulesOn(context: Relations, style: string, base: Base) {
 export function unreadRelations(
   context: Relations,
   style: string,
+  framework: Framework,
   base: Base
 ): { relations: Set<string>; declarations: Set<string> } {
-  const markup = markupOn(context, base)
-  const read = modulesOn(context, style, base)
+  const markup = markupOn(context, framework, base)
+  const read = modulesOn(context, style, framework, base)
   for (const relation of markup.reads) read.add(relation)
   const exportedElsewhere = new Set<string>()
   for (const [module, exports] of context.modules)

@@ -127,6 +127,7 @@ const unread = (style: string, base: Base) =>
       shipped: () => new Set(MODULES.keys()),
     },
     style,
+    base === "ark" ? "vue" : "react",
     base
   )
 
@@ -212,6 +213,7 @@ describe("relations nothing installed on a base reads", () => {
           shipped: () => new Set(MODULES.keys()),
         },
         "nova",
+        "vue",
         "ark"
       )
       expect(relations.has("b")).toBe(true)

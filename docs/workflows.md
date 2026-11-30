@@ -1229,9 +1229,10 @@ library. One exception: React Aria's Drawer is Base UI's, as in shadcn/ui's Reac
 A handle written for one headless library's markup is named for it (`contentArk`, `listAria`,
 `groupKirana`, `contentInnerBase`) and is installed only on a base whose files read it
 (`packages/builder/src/handles.ts`). Several bases may read one (Reka UI's and Bits UI's
-collapsible parts read `trace.contentArk`), so the builder looks at what the files installed on
-the base read, on every framework the base has, not at the name. Every other handle is installed
-on every base. So a part reads such a handle by its export and name (`combobox.contentArk`), and a
+collapsible parts read `trace.contentArk`), so the builder looks at what the files one framework
+installs on the base read, not at the name: an item's builds are keyed by base, and a framework
+whose module differs has a key of its own (`vue/kirana`), which its projects take first. Every
+other handle is installed on every base. So a part reads such a handle by its export and name (`combobox.contentArk`), and a
 new handle for one library's markup ends in that library's name: named otherwise, every base
 installs it.
 
@@ -1297,9 +1298,9 @@ placeholder it cannot resolve. A file whose placeholders all resolve does not de
 | `states`, `framework` | Another library's state keys, a list of every framework or base                      |
 | `unused`, `leftover`  | A file nothing imports, something the template carried for the installer             |
 
-`choices` also reads every README: a command in another runner's spelling is a finding. One rule
-reports without failing the install: `handles`, a handle named for a library that no installed
-file names, which a base keeps when another framework on that base reads it.
+`choices` also reads every README: a command in another runner's spelling is a finding, and so
+is a `{run}` or `{exec}` that `init` left unwritten. `handles` is a handle named for a library
+that no installed file names.
 
 `bun scripts/install-smoke.ts --audit --all --icons hugeicons <combination>` installs one project
 with every item, reads it and builds nothing.
@@ -1320,13 +1321,12 @@ Yarn on a single app and on a Turborepo, and Yarn on a Turborepo once more per o
 | `… --audit`                                       | Reads each project, builds nothing                               |
 | `bun scripts/install-matrix.ts --summary <files>` | A table per option value, and any two values giving one project  |
 
-A single app is packed once for npm, Yarn and Bun and once for pnpm, whose archive alone has
-`pnpm-workspace.yaml`. A Turborepo is packed once per package manager (npm, pnpm, Yarn, Bun),
-since its README gives the root scripts and the line that adds a component in the reader's own
-commands. Every skeleton Get Code offers Yarn on has a Yarn archive (`<id>.yarn.tgz`), whose
-`.yarnrc.yml` sets `nodeLinker: node-modules`: Kirana's compiler resolves a package only in
-`node_modules`, and under Yarn's default, Plug'n'Play, a token imported from a package compiles as
-a run-time value and a breakpoint used as a condition key fails the check. The audit's `choices`
+A skeleton is packed once for npm and Bun and once for pnpm, whose archive alone has
+`pnpm-workspace.yaml`. A Turborepo's README names the root scripts and the line that adds a
+component as `{run} dev` and `{exec} kirana-style ui add button`, which `init` writes in the
+commands of the package manager that starts the project. Every skeleton Get Code offers Yarn on has a Yarn archive (`<id>.yarn.tgz`), whose
+`.yarnrc.yml` sets `nodeLinker: node-modules`: Kirana's compiler reads Yarn's default, Plug'n'Play,
+since 0.4.4, but the skeletons are not tested on it yet. The audit's `choices`
 rule reports a Yarn project without the setting, and Yarn's files in a project another runner
 started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
 app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`

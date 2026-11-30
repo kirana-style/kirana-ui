@@ -86,16 +86,6 @@ export function defineAppConfig(options = {}) {
       // `light-dark()` in plain stylesheets into `--lightningcss-light/dark` switches that nothing
       // sets, and every colour written there would vanish in production only.
       cssTarget: ["chrome123", "safari17.5", "firefox120"],
-      rolldownOptions: {
-        treeshake: {
-          // A compiled style module keeps what its styles were written from as bare reads
-          // (`Base.Dialog.Popup.open;`), which a bundler keeps in case a getter has an effect, and
-          // with them every state vocabulary in each page's JavaScript. Nothing here reads a
-          // property for its effect. A workaround for KF-146: remove it, and `when`'s mark in
-          // `registry/core/states.ts`, with the Kirana release that drops those reads itself.
-          propertyReadSideEffects: /** @type {false} */ (false),
-        },
-      },
     },
   }))
 }

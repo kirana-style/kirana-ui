@@ -57,17 +57,12 @@ const CHILD_OF_HORIZONTAL = fieldScope.parent(HORIZONTAL)
 const inDisabledField = fieldScope.within('[data-disabled="true"]')
 
 /**
- * A field's child while the field holds a FieldContent (`has-[>[data-slot=field-content]]:`),
- * said of the child: the FieldContent is one of its siblings, after it or before it. A `:has()`
- * nested under the target would say the same of the field, but reads as the target's own state.
+ * `mt-px` in a horizontal field (a responsive one from `md`) holding a FieldContent. Under a
+ * child's target, `&` says the state is the field's own.
  */
-const NEXT_TO_CONTENT =
-  ':is(:has(~ [data-slot="field-content"]), [data-slot="field-content"] ~ *)'
-
-/** `mt-px` in a horizontal field (a responsive one from `md`). */
 const BESIDE_CONTENT = {
-  [HORIZONTAL]: "1px",
-  [RESPONSIVE]: { [GROUP_MD]: "1px" },
+  [HORIZONTAL]: { [`&${HAS_CONTENT}`]: "1px" },
+  [RESPONSIVE]: { [GROUP_MD]: { [`&${HAS_CONTENT}`]: "1px" } },
 }
 
 /** A choice card's edge in the styles whose chosen card keeps it: the ring while focused. */
@@ -195,12 +190,8 @@ export const field = {
     // `has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px`: beside a
     // FieldContent, a checkbox or radio sits level with the first line. React Aria's are labels,
     // which upstream's `role` does not reach, nor Ark UI's box, the control inside its label.
-    [select.child(`[role="checkbox"]${NEXT_TO_CONTENT}`)]: {
-      marginTop: BESIDE_CONTENT,
-    },
-    [select.child(`[role="radio"]${NEXT_TO_CONTENT}`)]: {
-      marginTop: BESIDE_CONTENT,
-    },
+    [select.child('[role="checkbox"]')]: { marginTop: BESIDE_CONTENT },
+    [select.child('[role="radio"]')]: { marginTop: BESIDE_CONTENT },
     // `*:w-full`. The conditions are the field's: a target's own state goes in its selector.
     [select.child(":not([hidden])")]: {
       width: {

@@ -214,27 +214,34 @@ const relations: Relations = {
   items: ITEMS,
   modules,
   names,
-  shipped: (base) =>
+  shipped: (framework, base) =>
     new Set(
-      COMBINATIONS.filter((combination) => combination.base === base).flatMap(
-        (combination) => [...shipped.get(combination.id)!]
-      )
+      COMBINATIONS.filter(
+        (combination) =>
+          combination.framework === framework && combination.base === base
+      ).flatMap((combination) => [...shipped.get(combination.id)!])
     ),
 }
 const unread = new Map<string, ReturnType<typeof unreadRelations>>()
 try {
   for (const combination of COMBINATIONS) {
     const classify = classifier(combination)
-    // One answer per style and base, as the builds are keyed.
-    const key = `${combination.base}-${combination.style}`
+    // One answer per framework, base and style, as the builds are keyed.
+    const key = combination.id
     if (!unread.has(key))
       unread.set(
         key,
-        unreadRelations(relations, combination.style, combination.base)
+        unreadRelations(
+          relations,
+          combination.style,
+          combination.framework,
+          combination.base
+        )
       )
     for (const [module, exports] of modules) {
       const read = perBaseRead(
         REGISTRY,
+        combination.framework,
         combination.base,
         COMBINATIONS,
         ITEMS,

@@ -46,45 +46,45 @@ and at-rules nest **inside a property value**. Only pseudo-_elements_ and
 `select.*` targets are top-level keys. A condition written at the top level is the
 `unknown-condition` error.
 
-| Tailwind                             | Here                                                                                                           |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `bg-red-500`                         | `backgroundColor: color.red500`                                                                                |
-| `bg-primary`                         | `backgroundColor: theme.primary`                                                                               |
-| `bg-primary/80`                      | `backgroundColor: alpha.primary80`                                                                             |
-| `p-4`, `gap-2`                       | `padding: spacing[4]`, `gap: spacing[2]`                                                                       |
-| `rounded-lg`                         | `borderRadius: radius.lg`                                                                                      |
-| `text-sm`                            | `fontSize: fontSize.sm` **and** `lineHeight: lineHeight.sm`                                                    |
-| `p-4 md:p-6 lg:p-12`                 | `padding: { base: spacing[4], [breakpoint.md]: spacing[6], [breakpoint.lg]: spacing[12] }`                     |
-| `dark:bg-card`                       | nothing — the token is `light-dark()`; if structural, a `surface.*` token                                      |
-| `bg-muted dark:bg-background` once   | `` `light-dark(${theme.muted}, ${theme.background})` `` inline, or a `surface.*` token if it repeats           |
-| `hover:`, `disabled:`                | `{ base: x, ":hover": y }`                                                                                     |
-| `data-[state=open]:`                 | `{ base: x, '[data-state="open"]': y }`                                                                        |
-| `aria-invalid:`                      | `{ base: x, '[aria-invalid="true"]': y }`                                                                      |
-| `aria-haspopup:active:`              | `{ '[aria-haspopup]:active': y }` — a compound key is one condition set                                        |
-| `placeholder:`                       | `"::placeholder": { … }` as a top-level key                                                                    |
-| `group-data-[state=open]:`           | `[fooMarker.within('[data-state="open"]')]`, anchor on the group                                               |
-| `peer-disabled:`                     | `[fooMarker.after(":disabled")]`, anchor on the earlier sibling                                                |
-| `has-[:focus-visible]:`              | `":has(:focus-visible)"`, no relation                                                                          |
-| `group-has-[:disabled]/field:`       | `[fieldMarker.within(":has(:disabled)")]`                                                                      |
-| `in-data-[slot=x]:`                  | `[xMarker.within('[data-slot="x"]')]`                                                                          |
-| `@container/name` + `@md/name:`      | `containerName` + `'@container name (min-width: …)'`                                                           |
-| `[&_svg]:size-4` in a parent         | `ctx.iconSize` read by `Icon`; in the registry, `...controlIcons` on the control (any `svg` inside, sized)     |
-| `*:[a]:hover:text-x`                 | `[select.child("a:hover")]: { color: x }`; under `select.child("a")`, `:hover` is the parent's                 |
-| `style-vega:h-9`                     | `height: { base: …, [axes.style.vega]: space[9] }` in a registry style module                                  |
-| `data-open:`, `data-entering:`       | `...when(overlay.starting, x)` in the registry: every base's key (`core/states.ts`)                            |
-| `animate-in fade-in-0`               | transitions against `data-starting-style`                                                                      |
-| `animate-spin`                       | `animationName` of a `keyframes()` in the style module (`spinner.styles.ts`)                                   |
-| `ring-3`                             | `boxShadow: \`0 0 0 ${ring.width} …\``                                                                         |
-| `transition-colors`                  | longhands + `duration[150]` + `easing.inOut`                                                                   |
-| `transition-all` on a moved element  | name the property you animate — `translate`, not `transform`. What that costs in fidelity: `docs/workflows.md` |
-| `sr-only`                            | `visuallyHidden` (`styles/visually-hidden.styles.ts`)                                                          |
-| `no-scrollbar`                       | `scrollbarWidth: "none"` + `"::-webkit-scrollbar"`                                                             |
-| `line-clamp-2`                       | the four `-webkit-box` properties                                                                              |
-| `className={cn(a, b)}` on an element | `sx={[a, b]}`                                                                                                  |
-| `className` on a Base UI part        | `{...styleProps(a, b, sx)}`                                                                                    |
-| `cva(…)`                             | Kirana's `recipe()` in the style module, with compound variants and slots                                      |
-| `!important`                         | nothing — reorder the `sx` array, or nest the condition that must win                                          |
-| `[class*='size-']`                   | nothing — class names are hashed. Use an explicit prop                                                         |
+| Tailwind                             | Here                                                                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `bg-red-500`                         | `backgroundColor: color.red500`                                                                                                      |
+| `bg-primary`                         | `backgroundColor: theme.primary`                                                                                                     |
+| `bg-primary/80`                      | `backgroundColor: alpha.primary80`                                                                                                   |
+| `p-4`, `gap-2`                       | `padding: spacing[4]`, `gap: spacing[2]`                                                                                             |
+| `rounded-lg`                         | `borderRadius: radius.lg`                                                                                                            |
+| `text-sm`                            | `fontSize: fontSize.sm` **and** `lineHeight: lineHeight.sm`                                                                          |
+| `p-4 md:p-6 lg:p-12`                 | `padding: { base: spacing[4], [breakpoint.md]: spacing[6], [breakpoint.lg]: spacing[12] }`                                           |
+| `dark:bg-card`                       | nothing — the token is `light-dark()`; if structural, a `surface.*` token                                                            |
+| `bg-muted dark:bg-background` once   | `` `light-dark(${theme.muted}, ${theme.background})` `` inline, or a `surface.*` token if it repeats                                 |
+| `hover:`, `disabled:`                | `{ base: x, ":hover": y }`                                                                                                           |
+| `data-[state=open]:`                 | `{ base: x, '[data-state="open"]': y }`                                                                                              |
+| `aria-invalid:`                      | `{ base: x, '[aria-invalid="true"]': y }`                                                                                            |
+| `aria-haspopup:active:`              | `{ '[aria-haspopup]:active': y }` — a compound key is one condition set                                                              |
+| `placeholder:`                       | `"::placeholder": { … }` as a top-level key                                                                                          |
+| `group-data-[state=open]:`           | `[fooMarker.within('[data-state="open"]')]`, anchor on the group                                                                     |
+| `peer-disabled:`                     | `[fooMarker.after(":disabled")]`, anchor on the earlier sibling                                                                      |
+| `has-[:focus-visible]:`              | `":has(:focus-visible)"`, no relation                                                                                                |
+| `group-has-[:disabled]/field:`       | `[fieldMarker.within(":has(:disabled)")]`                                                                                            |
+| `in-data-[slot=x]:`                  | `[xMarker.within('[data-slot="x"]')]`                                                                                                |
+| `@container/name` + `@md/name:`      | `containerName` + `'@container name (min-width: …)'`                                                                                 |
+| `[&_svg]:size-4` in a parent         | `ctx.iconSize` read by `Icon`; in the registry, `...controlIcons` on the control (any `svg` inside, sized)                           |
+| `*:[a]:hover:text-x`                 | `[select.child("a:hover")]: { color: x }`; under `select.child("a")`, `:hover` is the parent's, written `&:hover` when that is meant |
+| `style-vega:h-9`                     | `height: { base: …, [axes.style.vega]: space[9] }` in a registry style module                                                        |
+| `data-open:`, `data-entering:`       | `...when(overlay.starting, x)` in the registry: every base's key (`core/states.ts`)                                                  |
+| `animate-in fade-in-0`               | transitions against `data-starting-style`                                                                                            |
+| `animate-spin`                       | `animationName` of a `keyframes()` in the style module (`spinner.styles.ts`)                                                         |
+| `ring-3`                             | `boxShadow: \`0 0 0 ${ring.width} …\``                                                                                               |
+| `transition-colors`                  | longhands + `duration[150]` + `easing.inOut`                                                                                         |
+| `transition-all` on a moved element  | name the property you animate — `translate`, not `transform`. What that costs in fidelity: `docs/workflows.md`                       |
+| `sr-only`                            | `visuallyHidden` (`styles/visually-hidden.styles.ts`)                                                                                |
+| `no-scrollbar`                       | `scrollbarWidth: "none"` + `"::-webkit-scrollbar"`                                                                                   |
+| `line-clamp-2`                       | the four `-webkit-box` properties                                                                                                    |
+| `className={cn(a, b)}` on an element | `sx={[a, b]}`                                                                                                                        |
+| `className` on a Base UI part        | `{...styleProps(a, b, sx)}`                                                                                                          |
+| `cva(…)`                             | Kirana's `recipe()` in the style module, with compound variants and slots                                                            |
+| `!important`                         | nothing — reorder the `sx` array, or nest the condition that must win                                                                |
+| `[class*='size-']`                   | nothing — class names are hashed. Use an explicit prop                                                                               |
 
 ### Defaults worth memorising
 

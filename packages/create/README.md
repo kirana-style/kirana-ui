@@ -16,14 +16,13 @@ and the install check agree and a new option is one entry.
 | `versions.ts` | every package range the skeletons name, in one table                                                                                                                                                                                                                                             |
 
 `scripts/templates.ts` (`vp run templates`) packs every skeleton into `apps/site/dist/client/r/templates/`
-with `index.json` in Kirana's registry-templates schema (a Turborepo's root names `{packageManager}`,
-which `init` fills; a workspace root's `kirana-template.project` names the app). Each archive is
+with `index.json` in Kirana's registry-templates schema (a Turborepo's root names `{packageManager}`
+and its README `{run}` and `{exec}`, which `init` fills with the package manager that starts the
+project; a workspace root's `kirana-template.project` names the app). Each archive is
 for a package manager (`packedManagers`), which `init` takes by the index's `files`: `<id>.tgz` for
-npm (and Bun on a single app); `<id>.pnpm.tgz` with `pnpm-workspace.yaml` (a Turborepo's packages,
+npm and Bun; `<id>.pnpm.tgz` with `pnpm-workspace.yaml` (a Turborepo's packages,
 and `strictDepBuilds: false`, so an install with an unapproved build script finishes);
-`<id>.yarn.tgz` with `.yarnrc.yml`, which installs into `node_modules` (Kirana's compiler does not
-resolve through Yarn's Plug'n'Play, where every token from a package compiles as a runtime value);
-and on a Turborepo `<id>.bun.tgz`, since its README gives its commands in the reader's own. A
+and `<id>.yarn.tgz` with `.yarnrc.yml`, which installs into `node_modules`. A
 project Vite+ checks has no Yarn archive (Get Code runs it with `vp`), and a Vite+
 monorepo, on pnpm whatever starts it, is packed once with the file; `scripts/install-smoke.ts`
 (`vp run install`) runs Get Code's command against them, then `add` and the skeleton's `format`, `lint`,
