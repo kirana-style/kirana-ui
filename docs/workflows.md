@@ -851,9 +851,11 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   (`{ ...props, ... }`), not as separate bindings after `v-bind`. A part's own `<slot />`
   arrives as a fragment, read through; a child that names its own slot keeps
   it (a sidebar's menu button inside a tooltip trigger stays
-  `sidebar-menu-button`). When that child is a component, ui-sdk's ref is
-  handed the component's first element: Vue gives a ref on a component its
-  instance, which ui-sdk would take for the element. `Element` gives the parts on Ark's factory (Button, Badge, Item …) an
+  `sidebar-menu-button`). When that child is a component, the vnode hooks
+  ui-sdk binds a part with are handed the component's first element, and the
+  child sits under a node of its own: a component's `el` is an anchor when
+  its root is a fragment (a template comment before the root makes one in
+  development), which ui-sdk would skip or take for the element. `Element` gives the parts on Ark's factory (Button, Badge, Item …) an
   `as-child` element; `popupContainer()`, `sideOf()` and
   `endScrollAnimations()` are React's. The input OTP and the resizable are
   ui-sdk's own (Vue has no `input-otp` or `react-resizable-panels`): the

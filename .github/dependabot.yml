@@ -36,16 +36,16 @@ updates:
       - dependency-name: "solid-js"
       - dependency-name: "@solidjs/web"
       - dependency-name: "solid-sonner"
+      # ui-sdk's packages at one version: each adapter peers on its own release of `@ui-sdk/core`,
+      # and its betas change their API, so one moved alone breaks the others. A group did not
+      # hold them (each package arrived in a pull request of its own, and Solid's pins are per
+      # app): they are bumped by hand, all at once.
+      - dependency-name: "@ui-sdk/*"
     groups:
       # Every Kirana package at one version, the one scripts/use-kirana.ts pins.
       kirana:
         patterns:
           - "@kirana-style/*"
           - "kirana-style"
-      # ui-sdk's packages at one version: each adapter peers on its own release of `@ui-sdk/core`,
-      # and its betas change their API, so one moved alone breaks the others.
-      ui-sdk:
-        patterns:
-          - "@ui-sdk/*"
       minor-and-patch:
         update-types: [minor, patch]
