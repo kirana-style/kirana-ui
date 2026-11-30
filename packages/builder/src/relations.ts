@@ -88,7 +88,8 @@ function writtenReads(
   for (const value of Object.values(exports)) walk(value)
 }
 
-const word = (name: string) => new RegExp(`\\b${name.replace(/\$/g, "\\$")}\\b`)
+const word = (name: string) =>
+  new RegExp(`\\b${name.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}\\b`)
 
 /** A file's text without its named imports, which name a relation without reading it. */
 const IMPORTS = /\bimport\s+(?:type\s+)?\{[^}]*\}\s*from\s*["'][^"']*["']/g
