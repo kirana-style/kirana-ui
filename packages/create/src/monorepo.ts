@@ -244,18 +244,33 @@ export type PackedManager = "pnpm" | "yarn" | "bun"
  * other (npm's). pnpm alone reads `pnpm-workspace.yaml`: a Turborepo's packages, and for every
  * project the setting that lets an install finish where a package has a build script nobody
  * approved (esbuild, lmdb, sharp …), which pnpm 11 and later stop at. So pnpm's archive has the
- * file and the others have not. A Turborepo's README tells the reader how to run its scripts and
- * add a component in the package manager that started it, so Yarn and Bun have an archive each
- * too: `init` writes the running manager into `package.json` alone (KF-153). A Vite+ monorepo
- * runs on pnpm whatever starts it (`vp`), and keeps the file in its one archive.
+ * file and the others have not. Yarn's archive has `.yarnrc.yml` (`YARNRC`), for every project Get
+ * Code offers Yarn on (`runnersFor`: not one Vite+ checks, which runs on pnpm). A Turborepo's
+ * README tells the reader how to run its scripts and add a component in the package manager that
+ * started it, so Bun has an archive too: `init` writes the running manager into `package.json`
+ * alone (KF-153). A Vite+ monorepo runs on pnpm whatever starts it (`vp`), and keeps the file in
+ * its one archive.
  */
-export function packedManagers(
+export function packedManagers(skeleton: {
   monorepo: Monorepo
-): readonly (PackedManager | undefined)[] {
-  if (monorepo === "vite-plus") return [undefined]
-  if (monorepo === "turbo") return [undefined, "pnpm", "yarn", "bun"]
-  return [undefined, "pnpm"]
+  tooling: Tooling
+}): readonly (PackedManager | undefined)[] {
+  if (skeleton.monorepo === "vite-plus") return [undefined]
+  if (skeleton.tooling === "vite-plus") return [undefined, "pnpm"]
+  if (skeleton.monorepo === "turbo") return [undefined, "pnpm", "yarn", "bun"]
+  return [undefined, "pnpm", "yarn"]
 }
+
+/**
+ * `.yarnrc.yml`: packages installed into `node_modules`, not Yarn's default Plug'n'Play, which
+ * leaves no `node_modules` for Kirana's compiler to resolve a module in, so every token imported
+ * from a package (`@kirana-style/preset-scales`) compiles as a runtime value and a condition key
+ * from one fails the build (KF-157; remove once Kirana's compiler resolves through Plug'n'Play).
+ */
+export const YARNRC = `# Packages go in node_modules, where Kirana's compiler reads them; Yarn's default, Plug'n'Play,
+# has none.
+nodeLinker: node-modules
+`
 
 /** How a package manager runs one of the project's scripts: `npm run dev`, `pnpm dev` … */
 const SCRIPT_RUNNERS: Record<"npm" | PackedManager, string> = {

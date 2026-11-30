@@ -55,7 +55,7 @@ const archiveOf = (id: string, manager?: string) =>
 let archives = 0
 for (const skeleton of skeletons) {
   const id = skeletonId(skeleton)
-  for (const manager of packedManagers(skeleton.monorepo)) {
+  for (const manager of packedManagers(skeleton)) {
     const archive = gzipSync(
       tar(composeProject(skeleton, versions, { manager }), id),
       { level: 9 }
@@ -67,7 +67,7 @@ for (const skeleton of skeletons) {
 }
 /** A skeleton's archives apart, by package manager (`files` in the schema), if it has any. */
 const filesOf = (skeleton: (typeof skeletons)[number]) => {
-  const apart = packedManagers(skeleton.monorepo).filter(
+  const apart = packedManagers(skeleton).filter(
     (manager) => manager !== undefined
   )
   return apart.length

@@ -26,8 +26,11 @@ import { controlIcons } from "./control"
 
 const { vega, lyra, maia, mira, luma, rhea, sera } = axes.style
 
-/** A toggle, read by what is inside it (`group/toggle`): its icon, filled while it is pressed. */
-export const toggleScope = relation("toggle")
+/**
+ * A toggle, read by what is inside it (`group/toggle`): its icon, filled while it is pressed.
+ * Optional, since the reader is the caller's own content.
+ */
+export const toggleScope = relation("toggle", { optional: true })
 
 /** Inside a pressed toggle: Base UI's `aria-pressed`, React Aria's `data-selected`. */
 export const IN_PRESSED_TOGGLE = toggleScope.within('[aria-pressed="true"]')

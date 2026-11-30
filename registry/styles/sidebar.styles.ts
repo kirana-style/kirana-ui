@@ -46,8 +46,8 @@ const { nova, vega, lyra, maia, mira, luma, rhea, sera } = axes.style
 
 /** The desktop sidebar (`group peer`). */
 export const sidebarScope = relation("sidebar")
-/** The provider's wrapper (`group/sidebar-wrapper`). */
-export const sidebarWrapper = relation("sidebar-wrapper")
+/** The provider's wrapper (`group/sidebar-wrapper`). Optional: a page or a block reads it. */
+export const sidebarWrapper = relation("sidebar-wrapper", { optional: true })
 /** A menu row (`group/menu-item`). */
 export const sidebarMenuItem = relation("sidebar-menu-item")
 /** A menu row's button (`peer/menu-button`). */

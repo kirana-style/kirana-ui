@@ -24,15 +24,16 @@ export const isPerBase = (path: string) => PER_BASE.test(path.split(".").pop()!)
 /** A file's text without its comments, which may name a handle they do not read. */
 const texts = new Map<string, string>()
 const textOf = (registry: string, file: string) => {
-  if (!texts.has(file))
+  const path = join(registry, file)
+  if (!texts.has(path))
     texts.set(
-      file,
-      readFileSync(join(registry, file), "utf8")
+      path,
+      readFileSync(path, "utf8")
         // After a space or a line's start alone: `accept="image/*"` opens none.
         .replace(/(^|\s)\/\*[\s\S]*?\*\//gm, "$1")
         .replace(/^\s*\/\/.*$/gm, "")
     )
-  return texts.get(file)!
+  return texts.get(path)!
 }
 
 /**
@@ -40,13 +41,14 @@ const textOf = (registry: string, file: string) => {
  * the design system's (`core/`), which read no handle.
  */
 const installed = new Map<string, string[]>()
-function sourcesFor(
+export function sourcesFor(
   registry: string,
   base: string,
   combinations: readonly Combination[],
   items: readonly Item[]
 ) {
-  if (!installed.has(base)) {
+  const key = `${registry}\0${base}`
+  if (!installed.has(key)) {
     const files = new Set<string>()
     const seen = new Set<string>()
     for (const combination of combinations) {
@@ -57,11 +59,11 @@ function sourcesFor(
           if (!/^(styles|core)\//.test(file)) files.add(file)
     }
     installed.set(
-      base,
+      key,
       [...files].map((file) => textOf(registry, file))
     )
   }
-  return installed.get(base)!
+  return installed.get(key)!
 }
 
 /**
