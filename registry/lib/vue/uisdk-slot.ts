@@ -15,7 +15,7 @@ import {
   mergeProps,
   Text,
 } from "vue"
-import type { Component, PropType, VNode, VNodeRef } from "vue"
+import type { Component, PropType, VNode } from "vue"
 
 /**
  * The first element among a slot's nodes, as Ark UI's `as-child` takes it: a slot passed on (a
@@ -35,13 +35,18 @@ function firstElement(nodes: VNode[]): VNode | undefined {
 
 /**
  * A component's first element: its `$el` when it is one, else the first after its anchor (a
- * fragment's). The DOM's `Element`, which this module's `Element` component shadows.
+ * fragment's, which a template comment before the root makes of it in development). A node is
+ * read the same way. The DOM's `Element`, which this module's `Element` component shadows.
  */
 export function elementOf(target: unknown): globalThis.Element | null {
   const isElement = (node: unknown): node is globalThis.Element =>
     node instanceof globalThis.Element
-  if (target === null || isElement(target)) return target
-  let node = (target as { $el?: Node | null }).$el ?? null
+  if (target === null || target === undefined || isElement(target))
+    return target ?? null
+  let node =
+    target instanceof Node
+      ? target
+      : ((target as { $el?: Node | null }).$el ?? null)
   while (node && !isElement(node)) node = node.nextSibling
   return node
 }
@@ -66,20 +71,50 @@ function withChildren(node: VNode, extra: VNode[]): VNode {
 }
 
 type Ref = (target: unknown) => void
-const elementRefs = new WeakMap<Ref, Ref>()
+type Hook = (vnode: { el: unknown }) => void
+type Hooks = {
+  onVnodeMounted?: Hook
+  onVnodeUpdated?: Hook
+  onVnodeUnmounted?: Hook
+}
+const elementHooks = new WeakMap<Hook, Hooks>()
 /**
- * ui-sdk's ref, given the element of a component child: Vue hands a ref on a component its instance,
- * which ui-sdk reads as the element (LF-026). One wrapper per ref, so Vue does not detach and
- * reattach it on every render.
+ * ui-sdk's vnode hooks, given the element of a component child. ui-sdk binds a part to the node
+ * its `render` slot returns through these hooks, reading the vnode's `el`: a component's is its
+ * element only when its root is one, and an anchor when it is a fragment, which ui-sdk skips,
+ * leaving the part with no element (LF-048). One set per part, so Vue keeps the same hooks.
  */
-function toElementRef(ref: Ref): Ref {
-  let wrapped = elementRefs.get(ref)
+function toElementHooks(own: Hooks): Hooks {
+  const mounted = own.onVnodeMounted
+  if (typeof mounted !== "function") return {}
+  let wrapped = elementHooks.get(mounted)
   if (!wrapped) {
-    wrapped = (target) => ref(elementOf(target))
-    elementRefs.set(ref, wrapped)
+    let bound: globalThis.Element | null = null
+    const bind = (hook?: Hook) => (vnode: { el: unknown }) => {
+      bound = elementOf(vnode.el)
+      hook?.({ el: bound })
+    }
+    wrapped = {
+      onVnodeMounted: bind(mounted),
+      onVnodeUpdated: bind(own.onVnodeUpdated),
+      // The anchor has left the document by now: the element it was bound to.
+      onVnodeUnmounted: () => {
+        own.onVnodeUnmounted?.({ el: bound })
+        bound = null
+      },
+    }
+    elementHooks.set(mounted, wrapped)
   }
   return wrapped
 }
+
+/**
+ * A component child under a node of its own, which carries no `data-slot`: ui-sdk also sets its
+ * ref on the returned node named as its part, and a ref on a component is its instance, whose
+ * `$el` it reads as the element (LF-026, LF-048). The hooks above bind it instead.
+ */
+const Child = (_: unknown, { slots }: { slots: { default?: () => VNode[] } }) =>
+  slots.default?.()[0]
 
 export const UisdkPart = defineComponent({
   name: "UisdkPart",
@@ -106,21 +141,9 @@ export const UisdkPart = defineComponent({
     },
   },
   setup(props, { attrs, slots }) {
-    // ui-sdk's ref with `element` told too: one wrapper per ref, so Vue does not reattach it.
-    const told = new WeakMap<Ref, Ref>()
-    const telling = (ref: unknown): VNodeRef | undefined => {
-      if (!props.element || typeof ref !== "function")
-        return ref as VNodeRef | undefined
-      let wrapped = told.get(ref as Ref)
-      if (!wrapped) {
-        wrapped = (target) => {
-          ;(ref as Ref)(target)
-          props.element?.(elementOf(target))
-        }
-        told.set(ref as Ref, wrapped)
-      }
-      return wrapped
-    }
+    // `element` told through a ref of the wrapper's own, which ui-sdk's is merged with.
+    const tell: Ref = (target) => props.element?.(elementOf(target))
+    const telling = () => (props.element ? tell : undefined)
     return () => {
       const slot =
         typeof attrs["data-slot"] === "string"
@@ -140,24 +163,26 @@ export const UisdkPart = defineComponent({
             // A child that names its own slot keeps it, as its props win on Base UI's part.
             if (child) {
               const component = typeof child.type !== "string"
-              const ref =
-                component && typeof own.ref === "function"
-                  ? toElementRef(own.ref as Ref)
-                  : own.ref
-              const merged = mergeProps(own, {
-                ref: telling(ref),
-                "data-slot": child.props?.["data-slot"] ?? slot,
-              })
+              const merged = mergeProps(
+                component ? { ...own, ...toElementHooks(own as Hooks) } : own,
+                {
+                  ref: telling(),
+                  "data-slot": child.props?.["data-slot"] ?? slot,
+                }
+              )
               // The `after` slot goes inside the child, after its own children, as the part's
               // children go inside Base UI's `render` element (a combobox trigger's chevron).
-              return slots.after
+              const node = slots.after
                 ? withChildren(cloneVNode(child, merged), slots.after())
                 : cloneVNode(child, merged)
+              return component
+                ? h(Child, null, { default: () => [node] })
+                : node
             }
           }
           return h(
             props.tag,
-            { ...own, ref: telling(own.ref), "data-slot": slot },
+            { ...own, ref: telling(), "data-slot": slot },
             h(children)
           )
         },
