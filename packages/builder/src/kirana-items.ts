@@ -526,6 +526,9 @@ export function buildKiranaRegistry(
     // modules the builder flattened and checked for the shadcn export, imports written as an
     // installed project names them. None when one of its modules is not flattened (a helper).
     const builds: Record<string, Record<string, KiranaFile[]>> = {}
+    // A file's code whatever its line breaks: an import is wrapped by the length of the
+    // combination's name, which is no difference.
+    const codeOf = (file: KiranaFile) => file.content.replace(/[\s,]/g, "")
     for (const combination of COMBINATIONS) {
       if (listsBases && !bases.has(baseKey(combination))) continue
       const files = styles.map((file) => {
@@ -542,8 +545,14 @@ export function buildKiranaRegistry(
             })
       })
       if (styles.length === 0 || files.includes(undefined)) continue
-      ;(builds[combination.style] ??= {})[combination.base] =
-        files as KiranaFile[]
+      // The base's key holds the first framework's files, and a framework whose markup reads
+      // other handles has a key of its own (`react/kirana`), which its projects take first.
+      const build = (builds[combination.style] ??= {})
+      const first = build[combination.base]
+      if (!first) build[combination.base] = files as KiranaFile[]
+      else if (files.some((file, at) => codeOf(file!) !== codeOf(first[at]!)))
+        build[`${combination.framework}/${combination.base}`] =
+          files as KiranaFile[]
     }
     items.push({
       $schema: KIRANA_ITEM,

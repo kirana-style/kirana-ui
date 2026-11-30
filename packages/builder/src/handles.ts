@@ -7,13 +7,13 @@
  * per-base handle none of them reads is left out of the flattened module. Every other handle is
  * kept, read or not, so a project's API is the same on every base.
  *
- * A registry item's flattened builds are keyed by style and base alone, not by framework, so a
- * base's files are those of every framework on it (KF-151, for Kirana 0.4.4).
+ * A registry item's flattened builds are keyed by framework and base, so the files are those one
+ * framework installs on the base.
  */
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-import type { Combination, Item } from "./items"
+import type { Combination, Framework, Item } from "./items"
 import { sourcesOf } from "./registry"
 
 /** A handle's last name ends in a base's name (`contentArk`, `groupUisdk`, `contentInnerBase`). */
@@ -37,22 +37,28 @@ const textOf = (registry: string, file: string) => {
 }
 
 /**
- * The text of every file the items install on a base, on any framework, but the style modules and
- * the design system's (`core/`), which read no handle.
+ * The text of every file the items install on a framework's base, but the style modules and the
+ * design system's (`core/`), which read no handle.
  */
 const installed = new Map<string, string[]>()
 export function sourcesFor(
   registry: string,
+  framework: Framework,
   base: string,
   combinations: readonly Combination[],
   items: readonly Item[]
 ) {
-  const key = `${registry}\0${base}`
+  const key = `${registry}\0${framework}\0${base}`
   if (!installed.has(key)) {
     const files = new Set<string>()
     const seen = new Set<string>()
     for (const combination of combinations) {
-      if (combination.base !== base || seen.has(combination.bases)) continue
+      if (
+        combination.base !== base ||
+        combination.framework !== framework ||
+        seen.has(combination.bases)
+      )
+        continue
       seen.add(combination.bases)
       for (const item of items)
         for (const file of sourcesOf(registry, item, combination) ?? [])
@@ -67,18 +73,19 @@ export function sourcesFor(
 }
 
 /**
- * The per-base handles (`combobox.contentArk`) that the files installed on `base` read: a file reads
+ * The per-base handles (`combobox.contentArk`) that the files a framework installs on `base` read: a file reads
  * one when it names the handle's export (`combobox`) and its last name (`contentArk`), however it
  * reaches it (`combobox.contentArk`, a destructured or aliased object).
  */
 export function perBaseRead(
   registry: string,
+  framework: Framework,
   base: string,
   combinations: readonly Combination[],
   items: readonly Item[],
   paths: Iterable<string>
 ): Set<string> {
-  const sources = sourcesFor(registry, base, combinations, items)
+  const sources = sourcesFor(registry, framework, base, combinations, items)
   const word = (name: string) => new RegExp(`\\b${name}\\b`)
   const read = new Set<string>()
   for (const path of paths) {

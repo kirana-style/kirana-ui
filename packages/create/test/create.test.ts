@@ -343,42 +343,35 @@ describe("compose", () => {
     }
   })
 
-  it("writes a workspace's README in the package manager that started it", () => {
+  // What each package manager's archive has that npm's has not.
+  const SETTINGS = {
+    npm: [],
+    pnpm: ["pnpm-workspace.yaml"],
+    yarn: [".yarnrc.yml"],
+  }
+  const PACKED = [undefined, "pnpm", "yarn"]
+
+  it("writes a workspace's README for the package manager that starts it", () => {
     const skeleton = {
       template: "vite-vue",
       monorepo: "turbo",
       tooling: "oxlint",
     } as const
     // npm's archive serves every manager without one of its own.
-    expect(packedManagers(skeleton)).toEqual([undefined, "pnpm", "yarn", "bun"])
-    const spelled = {
-      npm: ["npm run dev", "npx kirana-style ui add button"],
-      pnpm: ["pnpm dev", "pnpm exec kirana-style ui add button"],
-      yarn: ["yarn dev", "yarn kirana-style ui add button"],
-      bun: ["bun run dev", "bunx kirana-style ui add button"],
-    }
+    expect(packedManagers(skeleton)).toEqual(PACKED)
     const npm = composeProject(skeleton, versions)
     for (const manager of packedManagers(skeleton)) {
       const files = composeProject(skeleton, versions, { manager })
       const readme = files.get("README.md")!
-      for (const [name, lines] of Object.entries(spelled))
-        for (const line of lines)
-          expect(readme.includes(line), `${manager}: ${line}`).toBe(
-            name === (manager ?? "npm")
-          )
-      // Only the README and each manager's own settings differ between the archives.
+      // `init` writes the running manager's commands in place of these.
+      expect(readme).toContain("{run} dev")
+      expect(readme).toContain("{exec} kirana-style ui add button")
+      expect(readme).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
+      // Only each manager's own settings differ between the archives.
       const differ = [...files.keys()].filter(
         (path) => files.get(path) !== npm.get(path)
       )
-      expect(differ).toEqual(
-        manager === undefined
-          ? []
-          : manager === "pnpm"
-            ? ["pnpm-workspace.yaml", "README.md"]
-            : manager === "yarn"
-              ? [".yarnrc.yml", "README.md"]
-              : ["README.md"]
-      )
+      expect(differ).toEqual(SETTINGS[manager ?? "npm"])
     }
     // A Vite+ monorepo's one archive is Vite+'s own.
     const vitePlus = composeProject(
@@ -390,8 +383,8 @@ describe("compose", () => {
   })
 
   it("packs a Yarn archive installing into node_modules wherever Get Code offers Yarn", () => {
-    // Kirana's compiler resolves a module in node_modules alone, which Yarn's default linker,
-    // Plug'n'Play, does not write (KF-157): a project started with Yarn sets the linker.
+    // No project is tested on Yarn's default linker, Plug'n'Play, yet (KF-157): a project
+    // started with Yarn sets the linker.
     for (const skeleton of everySkeleton()) {
       const id = skeletonId(skeleton)
       const managers = packedManagers(skeleton)
