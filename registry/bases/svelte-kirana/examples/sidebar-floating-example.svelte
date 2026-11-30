@@ -292,7 +292,7 @@
                 <DropdownMenuTrigger>
                   {#snippet asChild(props)}
                     <SidebarMenuButton {...props()} class={props().class} style={props().style} sx={styles.sidebarMenuButton}>
-                      {item.title}{" "}
+                      {item.title}
                       <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.iconPlaceholder} />
                     </SidebarMenuButton>
                   {/snippet}

@@ -10,7 +10,7 @@
   let {
     index,
     class: className,
-    children,
+    children: _children,
     ...rest
   }: {
    index: number 

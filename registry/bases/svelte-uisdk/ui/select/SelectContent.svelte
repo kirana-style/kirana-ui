@@ -20,7 +20,7 @@
     sideOffset = 4,
     align = "center",
     alignOffset = 0,
-    alignItemWithTrigger,
+    alignItemWithTrigger: _alignItemWithTrigger,
     class: className,
     children,
     ...rest

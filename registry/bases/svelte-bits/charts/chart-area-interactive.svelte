@@ -203,10 +203,10 @@
 
   function chartFor(range: string) {
     const days = RANGES.find((entry) => entry.value === range)?.days ?? 90
-    const start = new Date("2024-06-30")
-    start.setUTCDate(start.getUTCDate() - days)
+    // In milliseconds: a Date changed in place is one Svelte asks to be reactive.
+    const start = Date.parse("2024-06-30") - days * 86_400_000
     const layers = chartData
-      .filter((row) => new Date(row.date) >= start)
+      .filter((row) => Date.parse(row.date) >= start)
       .flatMap((row) => {
         let base = 0
         return SERIES.map((series) => {

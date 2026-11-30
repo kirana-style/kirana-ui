@@ -1,5 +1,5 @@
-import { ArrowDownFromLineIcon } from "../components/chart-radar-icons/arrow-down-from-line-icon"
-import { ArrowUpFromLineIcon } from "../components/chart-radar-icons/arrow-up-from-line-icon"
+import { ArrowDownFromLineGlyph } from "../components/chart-radar-icons/arrow-down-from-line-icon"
+import { ArrowUpFromLineGlyph } from "../components/chart-radar-icons/arrow-up-from-line-icon"
 import { css, props as styleProps } from "@kirana-style/core"
 import { defineChart } from "@tanstack/charts"
 import { decorative } from "@tanstack/charts/mark/decorative"
@@ -82,12 +82,12 @@ export default function ChartRadarIcons() {
     desktop: {
       label: "Desktop",
       color: theme.chart1,
-      icon: ArrowDownFromLineIcon,
+      icon: ArrowDownFromLineGlyph,
     },
     mobile: {
       label: "Mobile",
       color: theme.chart2,
-      icon: ArrowUpFromLineIcon,
+      icon: ArrowUpFromLineGlyph,
     },
   } satisfies ChartConfig
 

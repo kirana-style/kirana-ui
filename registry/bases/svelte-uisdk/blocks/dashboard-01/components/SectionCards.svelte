@@ -233,7 +233,7 @@
     </CardHeader>
     <CardFooter sx={styles.cardFooter}>
       <div sx={styles.div2}>
-        Trending up this month{" "}
+        Trending up this month
         <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder} />
       </div>
       <div sx={styles.div3}>
@@ -258,7 +258,7 @@
     </CardHeader>
     <CardFooter sx={styles.cardFooter2}>
       <div sx={styles.div4}>
-        Down 20% this period{" "}
+        Down 20% this period
         <IconPlaceholder lucide="TrendingDownIcon" tabler="IconTrendingDown" hugeicons="ChartDownIcon" phosphor="TrendDownIcon" remixicon="RiArrowDownLine" sx={styles.iconPlaceholder2} />
       </div>
       <div sx={styles.div5}>
@@ -283,7 +283,7 @@
     </CardHeader>
     <CardFooter sx={styles.cardFooter3}>
       <div sx={styles.div6}>
-        Strong user retention{" "}
+        Strong user retention
         <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder3} />
       </div>
       <div sx={styles.div7}>
@@ -308,7 +308,7 @@
     </CardHeader>
     <CardFooter sx={styles.cardFooter4}>
       <div sx={styles.div8}>
-        Steady performance increase{" "}
+        Steady performance increase
         <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder4} />
       </div>
       <div sx={styles.div9}>

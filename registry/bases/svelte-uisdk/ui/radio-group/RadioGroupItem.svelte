@@ -10,7 +10,7 @@
   let {
     value,
     class: className,
-    children,
+    children: _children,
     ...rest
   }: {
    value: string 

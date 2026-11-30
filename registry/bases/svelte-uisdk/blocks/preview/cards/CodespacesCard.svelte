@@ -296,7 +296,7 @@
         </Empty>
         <Separator sx={styles.separator2} />
         <div sx={styles.div}>
-          Codespace usage for this repository is paid for by{" "}
+          Codespace usage for this repository is paid for by
           <span sx={styles.span}>
             shadcn
           </span>
@@ -389,7 +389,7 @@
                   <InputGroupInput id="cli-command" defaultValue="gh repo clone shadcn-ui/ui" readonly />
                 </InputGroup>
                 <FieldDescription>
-                  Work fast with our official CLI.{" "}
+                  Work fast with our official CLI.
                   <a href="#learn-more">
                     Learn more
                   </a>

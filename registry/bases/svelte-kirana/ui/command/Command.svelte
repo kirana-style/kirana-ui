@@ -26,12 +26,13 @@
     [attribute: string]: unknown
   } = $props()
 
-  const selects = new Set<{ value: () => string; select: () => void }>()
+  // A list, not a Set: nothing drawn reads it, and Svelte asks a Set to be its reactive one.
+  const selects: { value: () => string; select: () => void }[] = []
   setCommand({
     register(value, select) {
       const entry = { value, select }
-      selects.add(entry)
-      return () => selects.delete(entry)
+      selects.push(entry)
+      return () => void selects.splice(selects.indexOf(entry), 1)
     },
   })
   const chosen = (value: string) => {

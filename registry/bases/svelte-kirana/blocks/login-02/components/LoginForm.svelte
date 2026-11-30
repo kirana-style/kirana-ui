@@ -115,7 +115,7 @@
         Login with GitHub
       </Button>
       <FieldDescription sx={styles.fieldDescription}>
-        Don't have an account?{" "}
+        Don't have an account?
         <a href="#" sx={styles.a2}>
           Sign up
         </a>

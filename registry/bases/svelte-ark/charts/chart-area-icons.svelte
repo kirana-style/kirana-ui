@@ -1,6 +1,6 @@
 <script lang="ts">
-  import TrendingDownIcon from "../components/chart-area-icons/TrendingDownIcon.svelte"
-  import TrendingUpIcon from "../components/chart-area-icons/TrendingUpIcon.svelte"
+  import TrendingDownGlyph from "../components/chart-area-icons/TrendingDownIcon.svelte"
+  import TrendingUpGlyph from "../components/chart-area-icons/TrendingUpIcon.svelte"
   import { css } from "@kirana-style/core"
   import { areaY, defineChart, dot, lineY, whenFocused } from "@tanstack/charts"
   import { decorative } from "@tanstack/charts/mark/decorative"
@@ -64,12 +64,12 @@
     desktop: {
       label: "Desktop",
       color: theme.chart1,
-      icon: TrendingDownIcon,
+      icon: TrendingDownGlyph,
     },
     mobile: {
       label: "Mobile",
       color: theme.chart2,
-      icon: TrendingUpIcon,
+      icon: TrendingUpGlyph,
     },
   } satisfies ChartConfig
 
@@ -188,7 +188,7 @@
     <div sx={styles.footer}>
       <div sx={styles.lines}>
         <div sx={styles.trend}>
-          Trending up by 5.2% this month{" "}
+          Trending up by 5.2% this month
           <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
         </div>
         <div sx={styles.note}>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
   import { AlertDialogClose } from "@ui-sdk/svelte/alert-dialog"
@@ -19,6 +20,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={AlertDialogClose} slotName="alert-dialog-close" tag="button" asChild={asChild} {...rest}>
+<UisdkPart part={AlertDialogClose} slotName="alert-dialog-close" tag="button" asChild={asChild} {...rest} sx={className as Sx}>
   {@render children?.()}
 </UisdkPart>

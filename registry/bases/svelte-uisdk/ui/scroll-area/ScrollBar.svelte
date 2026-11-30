@@ -10,7 +10,7 @@
   let {
     orientation = "vertical",
     class: className,
-    children,
+    children: _children,
     ...rest
   }: {
     orientation?: "vertical" | "horizontal"

@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function FootprintsIcon() {
+export function FootprintsGlyph() {
   return (
     <IconPlaceholder
       lucide="FootprintsIcon"

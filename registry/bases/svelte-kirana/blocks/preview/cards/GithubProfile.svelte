@@ -67,7 +67,7 @@
             </NativeSelectOption>
           </NativeSelect>
           <FieldDescription>
-            You can manage verified email addresses in your{" "}
+            You can manage verified email addresses in your
             <a href="#email-settings">
               email settings
             </a>

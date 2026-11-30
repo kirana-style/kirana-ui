@@ -33,9 +33,7 @@
      given the value and its entries as Svelte's Ark UI parts give them. -->
 {#if render}
   <Select.Value data-slot="select-value" placeholder={placeholder ?? context?.placeholder} {...rest} sx={[select.value, className as Sx]}>
-    {#snippet children()}
-      {@render render({ value, items })}
-    {/snippet}
+    {@render render({ value, items })}
   </Select.Value>
 {:else}
   <Select.Value data-slot="select-value" placeholder={placeholder ?? context?.placeholder} {...rest} sx={[select.value, className as Sx]} />

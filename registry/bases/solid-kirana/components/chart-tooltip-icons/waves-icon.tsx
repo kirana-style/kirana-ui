@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function WavesIcon() {
+export function WavesGlyph() {
   return (
     <IconPlaceholder
       lucide="WavesIcon"

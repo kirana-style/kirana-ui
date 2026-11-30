@@ -92,7 +92,7 @@
       <SidebarGroupLabel sx={styles.sidebarGroupLabel}>
         {#snippet asChild(props)}
           <CollapsibleTrigger {...props()}>
-            {calendar.name}{" "}
+            {calendar.name}
             <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
           </CollapsibleTrigger>
         {/snippet}

@@ -120,13 +120,13 @@
         Outline
       </TabsTrigger>
       <TabsTrigger value="past-performance">
-        Past Performance{" "}
+        Past Performance
         <Badge variant="secondary" sx={styles.tabBadge}>
           3
         </Badge>
       </TabsTrigger>
       <TabsTrigger value="key-personnel">
-        Key Personnel{" "}
+        Key Personnel
         <Badge variant="secondary" sx={styles.tabBadge}>
           2
         </Badge>
@@ -203,7 +203,7 @@
     </div>
     <div sx={styles.dataTableDiv4}>
       <div sx={styles.dataTableDiv5}>
-        {table.getFilteredSelectedRowModel().rows.length} of{" "}{table.getFilteredRowModel().rows.length} row(s) selected.
+        {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>
       <div sx={styles.div6}>
         <div sx={styles.div7}>
@@ -226,7 +226,7 @@
           </Select>
         </div>
         <div sx={styles.div8}>
-          Page {pagination.pageIndex + 1} of{" "}{table.getPageCount()}
+          Page {pagination.pageIndex + 1} of {table.getPageCount()}
         </div>
         <div sx={styles.div9}>
           <Button variant="outline" sx={styles.dataTableButton} onclick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}>

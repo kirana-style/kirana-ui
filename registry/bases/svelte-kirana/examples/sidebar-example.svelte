@@ -295,7 +295,7 @@
             <DropdownMenuContent>
               {#each data.versions as version (version)}
                 <DropdownMenuItem onSelect={() => (selectedVersion = version)}>
-                  v{version}{" "}
+                  v{version}
                   {#if version === selectedVersion}
                     <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.iconPlaceholder} />
                   {/if}

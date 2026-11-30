@@ -325,7 +325,7 @@
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
             <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
-              {t.columns}{" "}
+              {t.columns}
               <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
             </Button>
           {/snippet}
@@ -440,7 +440,7 @@
     </div>
     <div sx={styles.div8}>
       <div sx={styles.div9}>
-        {table.getFilteredSelectedRowModel().rows.length} {t.rowsSelected}{" "}{table.getFilteredRowModel().rows.length} {t.rowsSelectedSuffix}
+        {table.getFilteredSelectedRowModel().rows.length} {t.rowsSelected} {table.getFilteredRowModel().rows.length} {t.rowsSelectedSuffix}
       </div>
       <div sx={styles.div10}>
         <Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>

@@ -116,7 +116,7 @@
       </InputGroupAddon>
     </InputGroup>
     <div sx={styles.div}>
-      Your post will be published on{" "}
+      Your post will be published on
       <span sx={styles.span2}>
         {formatDate(date)}
       </span>

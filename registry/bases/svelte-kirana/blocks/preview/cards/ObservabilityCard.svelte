@@ -58,7 +58,7 @@
   </CardHeader>
   <CardFooter>
     <Button>
-      Create Query{" "}
+      Create Query
       <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" data-icon="inline-end" />
     </Button>
     <Badge variant="secondary" sx={styles.badge}>

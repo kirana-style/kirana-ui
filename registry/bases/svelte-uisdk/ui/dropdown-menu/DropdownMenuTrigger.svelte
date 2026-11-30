@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
   import { MenuTrigger } from "@ui-sdk/svelte/menu"
@@ -19,6 +20,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={MenuTrigger} slotName="dropdown-menu-trigger" tag="button" asChild={asChild} {...rest}>
+<UisdkPart part={MenuTrigger} slotName="dropdown-menu-trigger" tag="button" asChild={asChild} {...rest} sx={className as Sx}>
   {@render children?.()}
 </UisdkPart>

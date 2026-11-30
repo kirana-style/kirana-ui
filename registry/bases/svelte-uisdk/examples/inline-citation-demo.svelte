@@ -61,13 +61,13 @@
     <p>
       Wrap a slow part of the page in a Suspense boundary and React sends the fallback first. When the data resolves, the finished HTML streams into the same response and replaces the fallback, with no extra request from the browser.
       <Citation source={sources.suspense} />
-      {" "}Server Components help here, because their code never ships to the browser.
+      Server Components help here, because their code never ships to the browser.
       <Citation source={sources.serverComponents} />
     </p>
     <p>
-      A loading.tsx file does the same for a whole route segment.{" "}
+      A loading.tsx file does the same for a whole route segment.
       <Citation source={sources.loading} />
-      It all runs over chunked transfer encoding, so there is nothing extra to set up.{" "}
+      It all runs over chunked transfer encoding, so there is nothing extra to set up.
       <Citation source={sources.chunked} />
     </p>
   </div>

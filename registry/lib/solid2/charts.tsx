@@ -172,6 +172,8 @@ export function Chart<
           ref={(node) => (surface = node)}
           class="ts-chart-surface"
           style="width:100%;height:100%"
+          // The chart's own markup, from TanStack Charts' adapter: nothing a visitor wrote.
+          // eslint-disable-next-line solid/no-innerhtml
           innerHTML={prerendered}
         />
       </div>
