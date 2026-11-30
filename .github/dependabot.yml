@@ -31,8 +31,10 @@ updates:
       # Solid 1, the ui-sdk and Kirana UI bases Solid 2 in an app of their own. An update gives a
       # package one version in every workspace, so it moved the Solid 2 app back to Solid 1 and
       # the Solid 1 catalog to a toast that needs Solid 2: both are bumped by hand, each major
-      # where it is pinned.
+      # where it is pinned. `@solidjs/web` is released with `solid-js` and asks for its version,
+      # so it moves with it, by hand too.
       - dependency-name: "solid-js"
+      - dependency-name: "@solidjs/web"
       - dependency-name: "solid-sonner"
     groups:
       # Every Kirana package at one version, the one scripts/use-kirana.ts pins.
