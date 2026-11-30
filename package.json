@@ -136,7 +136,7 @@
       "@ui-sdk/core": "0.1.0-beta.17",
       "@ui-sdk/react": "0.1.0-beta.17",
       "@ui-sdk/svelte": "0.1.0-beta.17",
-      "@ui-sdk/vue": "0.1.0-beta.17",
+      "@ui-sdk/vue": "0.1.0-beta.18",
       "@vitejs/plugin-vue": "^6.0.11",
       "@vitest/browser-playwright": "5.1.2",
       "ai": "^7.0.177",
