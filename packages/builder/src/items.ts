@@ -400,10 +400,19 @@ const ALL_ITEMS: Item[] = [
         : combination.framework === "svelte" && combination.base === "kirana"
           ? ["lib/svelte/as-child.ts"]
           : solid2(combination)
-            ? // An element of the design system's own takes Ark UI's `asChild` here too; and a
-              // part's defaults on Solid 2, which hold while a prop is `undefined`.
-              ["lib/solid2/element.tsx", "lib/solid2/with-defaults.ts"]
+            ? // An element of the design system's own takes Ark UI's `asChild` here too.
+              ["lib/solid2/element.tsx"]
             : undefined,
+  },
+  {
+    name: "with-defaults",
+    type: "registry:lib",
+    title: "With defaults",
+    description:
+      "A part's default props on Solid 2, which hold while a prop is passed as undefined.",
+    // An item of its own: a part with no defaults (Button) installs without it.
+    files: (combination) =>
+      solid2(combination) ? ["lib/solid2/with-defaults.ts"] : undefined,
   },
   {
     name: "control",

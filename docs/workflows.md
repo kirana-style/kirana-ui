@@ -1281,8 +1281,9 @@ with every item, reads it and builds nothing.
 
 `bun scripts/install-matrix.ts --list` lists what Get Code offers as install entries: every
 skeleton the site packs, each with a base, a style and an icon library turned in order so every
-value meets every framework, every icon library on one skeleton per framework, and npm, pnpm and
-Yarn on a single app and on a Turborepo.
+value meets every framework, every icon library on one skeleton per framework, npm, pnpm and
+Yarn on a single app and on a Turborepo, and Yarn on a Turborepo once more per other framework
+(Angular on both its templates).
 
 | Command                                           | What it does                                                     |
 | ------------------------------------------------- | ---------------------------------------------------------------- |

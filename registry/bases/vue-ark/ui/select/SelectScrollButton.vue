@@ -24,7 +24,7 @@ const STEP = 15
 let frame = 0
 function scroll() {
   if (!list) return
-  list.scrollTop += direction === "up" ? -STEP : STEP
+  list.scrollBy(0, direction === "up" ? -STEP : STEP)
   frame = requestAnimationFrame(scroll)
 }
 const stop = () => cancelAnimationFrame(frame)

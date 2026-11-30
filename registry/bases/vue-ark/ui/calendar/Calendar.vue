@@ -256,12 +256,12 @@ const monthName = (month: number) => {
                 :sx="calendar.month"
               >
                 <template
-                  v-for="offset in [
+                  v-for="(offset, at) in [
                     index === 1
                       ? { weeks: api.weeks, visibleRange: api.visibleRange }
                       : api.getOffset({ months: index - 1 }),
                   ]"
-                  :key="index"
+                  :key="at"
                 >
                   <div :sx="calendar.monthCaption">
                     <div

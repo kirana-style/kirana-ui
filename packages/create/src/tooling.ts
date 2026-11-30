@@ -150,7 +150,7 @@ export default defineConfig([
   },
   // The registry's components keep shadcn/ui's names (Button.vue, Card.vue) and their own layout.
   {
-    files: ["**/components/ui/**/*.vue"],
+    files: ["**/components/**/*.vue"],
     rules: {
       "vue/multi-word-component-names": "off",
       "vue/max-attributes-per-line": "off",
@@ -252,7 +252,8 @@ function eslintPackages(framework: Framework): Dependency[] {
   ]
   const byFramework: Record<Framework, Dependency[]> = {
     react: ["eslint-plugin-react-hooks", "eslint-plugin-react-refresh"],
-    vue: ["eslint-plugin-vue"],
+    // The plugin's parser is its peer, which Yarn does not install unasked.
+    vue: ["eslint-plugin-vue", "vue-eslint-parser"],
     svelte: ["eslint-plugin-svelte", "prettier-plugin-svelte"],
     solid: ["eslint-plugin-solid"],
     angular: ["angular-eslint"],
