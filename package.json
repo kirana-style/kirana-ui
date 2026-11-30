@@ -41,7 +41,7 @@
       "@ai-sdk/react": "^4.0.186",
       "@ai-sdk/svelte": "5.0.181",
       "@ai-sdk/vue": "4.0.181",
-      "@analogjs/vite-plugin-angular": "^2.9.8",
+      "@analogjs/vite-plugin-angular": "^3.0.0",
       "@angular/build": "^22.2.7",
       "@angular/cdk": "^22.2.7",
       "@angular/common": "^22.2.6",
