@@ -50,6 +50,8 @@ import {
 } from "./flatten"
 import { generate } from "./generate"
 import { keepsHandle, perBaseRead } from "./handles"
+import { unreadRelations, unresolvedImports } from "./relations"
+import type { Relations } from "./relations"
 import { UNEXPORTED_BASES } from "../../../registry/core/config"
 import { COMBINATIONS, FRAMEWORK_BASES, ITEMS } from "./items"
 import { importsFrom, withoutStates } from "./design-system"
@@ -206,9 +208,30 @@ if (session) {
 const flattened = new Map<string, string>()
 const dist = join(REGISTRY, ".flat", "install")
 const written: string[] = []
+const relations: Relations = {
+  registry: REGISTRY,
+  combinations: COMBINATIONS,
+  items: ITEMS,
+  modules,
+  names,
+  shipped: (base) =>
+    new Set(
+      COMBINATIONS.filter((combination) => combination.base === base).flatMap(
+        (combination) => [...shipped.get(combination.id)!]
+      )
+    ),
+}
+const unread = new Map<string, ReturnType<typeof unreadRelations>>()
 try {
   for (const combination of COMBINATIONS) {
     const classify = classifier(combination)
+    // One answer per style and base, as the builds are keyed.
+    const key = `${combination.base}-${combination.style}`
+    if (!unread.has(key))
+      unread.set(
+        key,
+        unreadRelations(relations, combination.style, combination.base)
+      )
     for (const [module, exports] of modules) {
       const read = perBaseRead(
         REGISTRY,
@@ -222,6 +245,7 @@ try {
         flattenRecipe: (handle) => flattenRecipe(handle, classify),
         keep: (value) => keepsConstant(value, classify),
         keepHandle: (path) => keepsHandle(path, read),
+        unread: unread.get(key),
         imports: (core) => `@/registry/${combination.id}/lib/kirana/${core}`,
         module,
         // Installed beside each other in `ui/`.
@@ -258,6 +282,14 @@ try {
       )
     }
   }
+  for (const combination of COMBINATIONS)
+    problems.push(
+      ...unresolvedImports(
+        combination.id,
+        shipped.get(combination.id)!,
+        (module) => flattened.get(`${combination.id}/${module}`)!
+      )
+    )
 } finally {
   clean(REGISTRY)
 }

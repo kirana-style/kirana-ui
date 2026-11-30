@@ -72,9 +72,11 @@ export default class Home {
   protected readonly styles = styles
 }
 `,
+    // No `outDir`: with one, TypeScript 6 takes the app's folder for `rootDir` and refuses a
+    // workspace's `packages/ui` (TS6059); the checker emits nothing, the build has its own.
     "tsconfig.app.json": `{
   "extends": "./tsconfig.json",
-  "compilerOptions": { "outDir": "./out-tsc/app", "types": [] },
+  "compilerOptions": { "types": [] },
   "files": ["src/main.ts"],
   "include": ["src/**/*.d.ts", "src/app/pages/**/*.page.ts"]
 }

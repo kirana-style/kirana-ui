@@ -1211,6 +1211,27 @@ on every base. So a part reads such a handle by its export and name (`combobox.c
 new handle for one library's markup ends in that library's name: named otherwise, every base
 installs it.
 
+A relation is installed only where something can read it (`packages/builder/src/relations.ts`).
+Flattening can leave a relation's reads out: a handle for another base's markup
+(`slider.thumbAria`), or an entry under another style (Mira's reads of `nativeSelectScope`). The
+builder then leaves out its anchors, and its declaration when nothing else names it. It looks at
+every file any item installs on the base, on every framework the base has, not at what one project
+holds, so a relation another item reads stays anchored. Reads count in handles, in exported
+constants, in style objects other modules spread, and in markup that names the relation. The build
+fails if a flattened module imports a name another flattened module no longer exports.
+
+`kirana-style ui add` compiles what it installs and passes the compiler's notes on to the reader,
+so a style module is written to raise none of its own:
+
+| Note                     | Write                                                                                                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `relation-unused`        | `relation(name, { optional: true })` when the reader is code the project may never install: the caller's content (`toggleScope`), a page or a block (`sidebarWrapper`)             |
+| `select-state-on-parent` | The parent's state said of the child, inside the target: a field holding a FieldContent is the child's `:is(:has(~ [data-slot="field-content"]), [data-slot="field-content"] ~ *)` |
+
+The infos still printed are notes on the intended use of an API: `dynamic-variant` on a recipe
+called with a prop, `dynamic-bridged` on a prop written into a token, `token-namespace-shared` on
+the radius group.
+
 ### Icons
 
 Every framework's markup writes each icon as the placeholder with every library's name on it
@@ -1274,7 +1295,13 @@ Yarn on a single app and on a Turborepo.
 A single app is packed once for npm, Yarn and Bun and once for pnpm, whose archive alone has
 `pnpm-workspace.yaml`. A Turborepo is packed once per package manager (npm, pnpm, Yarn, Bun),
 since its README gives the root scripts and the line that adds a component in the reader's own
-commands. Get Code offers a runner for a skeleton through `runnersFor`
+commands. Every skeleton Get Code offers Yarn on has a Yarn archive (`<id>.yarn.tgz`), whose
+`.yarnrc.yml` sets `nodeLinker: node-modules`: Kirana's compiler resolves a package only in
+`node_modules`, and under Yarn's default, Plug'n'Play, a token imported from a package compiles as
+a run-time value and a breakpoint used as a condition key fails the check. The audit's `choices`
+rule reports a Yarn project without the setting, and Yarn's files in a project another runner
+started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
+app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`
 (`packages/create/src/choices.ts`): `vp` alone on Vite+, and no Deno on a Turborepo. The `install matrix` workflow runs the whole list weekly, with builds, in
 16 shards; it is not a required check.
 

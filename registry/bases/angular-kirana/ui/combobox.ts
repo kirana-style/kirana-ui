@@ -494,9 +494,9 @@ class ComboboxCollection {
       const all = items()
       untracked(() => {
         container.clear()
-        all.forEach((item, index) =>
+        all.forEach((item, index) => {
           container.createEmbeddedView(template, { $implicit: item, index })
-        )
+        })
       })
     })
   }

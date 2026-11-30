@@ -804,6 +804,33 @@ export function choicesAsAsked(root: string, asked: AskedChoices): Finding[] {
       join(root, "pnpm-workspace.yaml"),
       `pnpm's workspace file; the project was started with ${asked.runner}`
     )
+  // Yarn installs into node_modules, where Kirana's compiler resolves modules; under Plug'n'Play,
+  // Yarn's default, every token from a package compiles as a runtime value (KF-157). No other
+  // runner leaves Yarn's settings.
+  const yarnrc = join(root, ".yarnrc.yml")
+  if (managerOf === "yarn") {
+    if (
+      !existsSync(yarnrc) ||
+      !/^nodeLinker:\s*["']?node-modules["']?\s*$/m.test(
+        readFileSync(yarnrc, "utf8")
+      )
+    )
+      add(
+        yarnrc,
+        "does not set nodeLinker: node-modules; Kirana's compiler cannot resolve a package under Plug'n'Play"
+      )
+    if (existsSync(join(root, ".pnp.cjs")))
+      add(
+        join(root, ".pnp.cjs"),
+        "Yarn installed with Plug'n'Play; Kirana's compiler cannot resolve a package there"
+      )
+  } else
+    for (const name of [".yarnrc.yml", ".pnp.cjs"])
+      if (existsSync(join(root, name)))
+        add(
+          join(root, name),
+          `Yarn's file; the project was started with ${asked.runner}`
+        )
 
   // A README's commands in the runner that started the project: a workspace's tells the reader
   // how to run its scripts and add a component. `vpx` runs pnpm, so a project started with `vp`

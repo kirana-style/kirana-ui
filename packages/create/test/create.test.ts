@@ -350,7 +350,7 @@ describe("compose", () => {
       tooling: "oxlint",
     } as const
     // npm's archive serves every manager without one of its own.
-    expect(packedManagers("turbo")).toEqual([undefined, "pnpm", "yarn", "bun"])
+    expect(packedManagers(skeleton)).toEqual([undefined, "pnpm", "yarn", "bun"])
     const spelled = {
       npm: ["npm run dev", "npx kirana-style ui add button"],
       pnpm: ["pnpm dev", "pnpm exec kirana-style ui add button"],
@@ -358,7 +358,7 @@ describe("compose", () => {
       bun: ["bun run dev", "bunx kirana-style ui add button"],
     }
     const npm = composeProject(skeleton, versions)
-    for (const manager of packedManagers("turbo")) {
+    for (const manager of packedManagers(skeleton)) {
       const files = composeProject(skeleton, versions, { manager })
       const readme = files.get("README.md")!
       for (const [name, lines] of Object.entries(spelled))
@@ -366,7 +366,7 @@ describe("compose", () => {
           expect(readme.includes(line), `${manager}: ${line}`).toBe(
             name === (manager ?? "npm")
           )
-      // Only the README and pnpm's workspace file differ between the archives.
+      // Only the README and each manager's own settings differ between the archives.
       const differ = [...files.keys()].filter(
         (path) => files.get(path) !== npm.get(path)
       )
@@ -375,7 +375,9 @@ describe("compose", () => {
           ? []
           : manager === "pnpm"
             ? ["pnpm-workspace.yaml", "README.md"]
-            : ["README.md"]
+            : manager === "yarn"
+              ? [".yarnrc.yml", "README.md"]
+              : ["README.md"]
       )
     }
     // A Vite+ monorepo's one archive is Vite+'s own.
@@ -385,6 +387,40 @@ describe("compose", () => {
     ).get("README.md")!
     expect(vitePlus).toContain("vpx kirana-style ui add button")
     expect(vitePlus).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
+  })
+
+  it("packs a Yarn archive installing into node_modules wherever Get Code offers Yarn", () => {
+    // Kirana's compiler resolves a module in node_modules alone, which Yarn's default linker,
+    // Plug'n'Play, does not write (KF-157): a project started with Yarn sets the linker.
+    for (const skeleton of everySkeleton()) {
+      const id = skeletonId(skeleton)
+      const managers = packedManagers(skeleton)
+      expect(managers.includes("yarn"), id).toBe(
+        runnersFor(skeleton).includes("yarn")
+      )
+      for (const manager of managers) {
+        const yarnrc = composeProject(skeleton, versions, { manager }).get(
+          ".yarnrc.yml"
+        )
+        if (manager === "yarn")
+          expect(yarnrc, id).toMatch(/^nodeLinker: node-modules$/m)
+        else expect(yarnrc, `${id} ${manager ?? "npm"}`).toBeUndefined()
+      }
+    }
+  })
+
+  it("type-checks a workspace's app with the components' package outside it", () => {
+    // An `outDir` without a `rootDir` makes TypeScript 6 take the app's folder for the root, and
+    // refuse every file of `packages/ui` the app imports (TS6059).
+    for (const skeleton of everySkeleton().filter(
+      (entry) => entry.monorepo !== "none"
+    ))
+      for (const [path, content] of composeProject(skeleton, versions))
+        if (/^apps\/web\/tsconfig[^/]*\.json$/.test(path))
+          expect(
+            /"outDir"/.test(content) && !/"rootDir"/.test(content),
+            `${skeletonId(skeleton)}: ${path}`
+          ).toBe(false)
   })
 
   it("composes every skeleton deterministically", () => {

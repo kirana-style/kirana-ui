@@ -24,6 +24,7 @@ import {
   packedManagers,
   pnpmWorkspace,
   workspaceLayer,
+  YARNRC,
 } from "./monorepo.ts"
 import type { PackedManager } from "./monorepo.ts"
 import { ignored, toolingLayer, vitePlusOptions } from "./tooling.ts"
@@ -226,6 +227,7 @@ export function composeProject(
         options.manager
       )
     ),
+    ...(options.manager === "yarn" ? [[".yarnrc.yml", YARNRC] as const] : []),
   ])
   return new Map([...files].sort(([a], [b]) => a.localeCompare(b)))
 }

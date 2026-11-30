@@ -38,7 +38,7 @@ const isStyle = (value: unknown): value is StyleHandle =>
   isObject(value) && value.kind === "style"
 const isRecipe = (value: unknown): value is RecipeHandle =>
   isObject(value) && value.kind === "recipe"
-const isRelation = (
+export const isRelation = (
   value: unknown
 ): value is { name: string; optional?: boolean } =>
   isObject(value) &&
@@ -79,6 +79,15 @@ export function generate(
      * own relations are imported too (the check's modules, beside their sources).
      */
     relationsFrom: (module: string) => { specifier: string; own: boolean }
+    /**
+     * Relations no file installed on the project's base reads (`relations.ts`): their anchors are
+     * left out, and so is the declaration of each in `declarations` that the module no longer names.
+     * Every anchor and declaration is written when it is not given.
+     */
+    unread?: {
+      relations: ReadonlySet<string>
+      declarations: ReadonlySet<string>
+    }
   }
 ): Generated {
   const used = {
@@ -103,7 +112,10 @@ export function generate(
     if (!used.core.has(module)) used.core.set(module, new Set())
     used.core.get(module)!.add(name)
   }
+  /** The relations the module's handles and constants name, which its declarations must keep. */
+  const named = new Set<string>()
   const relationName = (relation: string) => {
+    named.add(relation)
     const declared = names.relations.get(relation)
     if (!declared)
       throw new Error(`No registry module exports the relation "${relation}".`)
@@ -228,7 +240,16 @@ export function generate(
     const css = kirana("css")
     const flat = options.flatten(handle)
     const merged = flat.styles.reduce(mergeStyles, {} as StyleObject)
-    const anchors = flat.anchors.map((anchor) => `${leaf(anchor)}, `).join("")
+    const anchors = flat.anchors
+      .filter((anchor) => {
+        const marker = only(anchor)
+        return !(
+          marker?.kind === "anchor" &&
+          options.unread?.relations.has(marker.relation)
+        )
+      })
+      .map((anchor) => `${leaf(anchor)}, `)
+      .join("")
     return `/*@site ${path}*/${css}(${anchors}${object(merged, indent)})`
   }
 
@@ -271,8 +292,23 @@ export function generate(
     return undefined
   }
 
-  const body: string[] = []
+  // A block is a function while it waits for the whole body to say which relations it names.
+  const body: (string | (() => string | undefined))[] = []
   for (const [name, entry] of Object.entries(exports)) {
+    if (isRelation(entry) && options.unread?.declarations.has(entry.name)) {
+      const relation = entry.name
+      const declared = names.relations.get(relation)
+      // Its own declaration, written only if a handle or a constant of the module still names it.
+      if (options.module && declared?.module === options.module) {
+        const optional = entry.optional ? ", { optional: true }" : ""
+        body.push(() =>
+          named.has(relation)
+            ? `export const ${name} = ${kirana("relation")}(${quote(relation)}${optional})`
+            : undefined
+        )
+        continue
+      }
+    }
     if (isRelation(entry)) {
       const from = options.module
         ? options.relationsFrom(options.module)
@@ -301,6 +337,11 @@ export function generate(
     if (code !== undefined) body.push(`export const ${name} = ${code}`)
   }
 
+  // Resolved before the imports are written: a kept declaration imports `relation`.
+  const resolved = body.flatMap((block) => {
+    const code = typeof block === "string" ? block : block()
+    return code === undefined ? [] : [code]
+  })
   const head: string[] = options.header ? [options.header] : []
   const kiranaImports = [...used.kirana]
     .sort()
@@ -342,7 +383,7 @@ export function generate(
     ...head,
     "",
     ...(declarations.length ? [...declarations, ""] : []),
-    ...body.flatMap((block) => [block, ""]),
+    ...resolved.flatMap((block) => [block, ""]),
   ]
     .join("\n")
     .split("\n")
