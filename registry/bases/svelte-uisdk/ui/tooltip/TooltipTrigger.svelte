@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
   import { TooltipTrigger } from "@ui-sdk/svelte/tooltip"
@@ -19,6 +20,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={TooltipTrigger} slotName="tooltip-trigger" tag="button" asChild={asChild} type="button" {...rest}>
+<UisdkPart part={TooltipTrigger} slotName="tooltip-trigger" tag="button" asChild={asChild} type="button" {...rest} sx={className as Sx}>
   {@render children?.()}
 </UisdkPart>

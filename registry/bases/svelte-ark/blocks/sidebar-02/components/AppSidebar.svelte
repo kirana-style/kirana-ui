@@ -221,7 +221,7 @@
           <SidebarGroupLabel sx={styles.sidebarGroupLabel}>
             {#snippet asChild(props)}
               <CollapsibleTrigger {...props()}>
-                {item.title}{" "}
+                {item.title}
                 <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
               </CollapsibleTrigger>
             {/snippet}

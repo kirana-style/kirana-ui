@@ -1,5 +1,5 @@
-import { FootprintsIcon } from "../components/chart-tooltip-icons/footprints-icon"
-import { WavesIcon } from "../components/chart-tooltip-icons/waves-icon"
+import { FootprintsGlyph } from "../components/chart-tooltip-icons/footprints-icon"
+import { WavesGlyph } from "../components/chart-tooltip-icons/waves-icon"
 import { barY, defineChart, stack } from "@tanstack/charts"
 import { scaleBand } from "@tanstack/charts/scales/band"
 import { scaleLinear } from "@tanstack/charts/scales/linear"
@@ -34,12 +34,12 @@ export default function ChartTooltipIcons() {
     running: {
       label: "Running",
       color: theme.chart1,
-      icon: FootprintsIcon,
+      icon: FootprintsGlyph,
     },
     swimming: {
       label: "Swimming",
       color: theme.chart2,
-      icon: WavesIcon,
+      icon: WavesGlyph,
     },
   } satisfies ChartConfig
 

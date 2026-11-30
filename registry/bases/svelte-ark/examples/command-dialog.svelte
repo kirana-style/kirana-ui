@@ -66,7 +66,7 @@
 
 <div sx={page.example}>
   <p sx={styles.mutedSm}>
-    Press{" "}
+    Press
     <kbd sx={styles.kbd}>
       <span sx={styles.textXs}>
         ⌘

@@ -128,7 +128,7 @@
     <a href="#">
       Terms of Service
     </a>
-    {" "}and
+    and
     <a href="#">
       Privacy Policy
     </a>

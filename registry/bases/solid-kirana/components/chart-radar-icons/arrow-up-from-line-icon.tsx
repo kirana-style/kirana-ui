@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function ArrowUpFromLineIcon() {
+export function ArrowUpFromLineGlyph() {
   return (
     <IconPlaceholder
       lucide="ArrowUpFromLineIcon"

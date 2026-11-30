@@ -1170,6 +1170,28 @@ as an ordinary comment.
 The builder holds the result to the source: both are transpiled and must come out the same, or
 the build fails and names the file. The docs' code panels and both installers get the same text.
 
+### The project's linter
+
+An installed file passes the ESLint configuration its skeleton comes with, so a source is written
+as that configuration's recommended rules ask:
+
+| Rule                                 | Write                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| `svelte/no-useless-mustaches`        | A space as a space, never `{" "}`; a newline through a constant                       |
+| `svelte/prefer-svelte-reactivity`    | No `Date`, `Set` or `Map` changed in place: a timestamp, a list                       |
+| `svelte/no-useless-children-snippet` | A component's content as its children, not a `children` snippet                       |
+| `@typescript-eslint/no-unused-vars`  | A prop taken out of the rest and not read is renamed with `_` (`children: _children`) |
+| `vue/no-deprecated-filter`           | No union type in a template's binding: the cast in a function of the script           |
+| `no-useless-assignment`              | No first value that every path replaces                                               |
+| `solid/no-innerhtml`                 | A directive on the line, with the reason, where the markup is the library's own       |
+
+A part that takes `class` out of its rest passes it on as `sx`; taken out and dropped, a
+caller's styles are lost and the linter says only that a name is unused.
+
+To lint every item of a base as a project does, keep an audited install and run its script:
+`KEEP=1 bun scripts/install-smoke.ts --audit --all <combination>@<skeleton>--none--eslint`, then
+`bun run format` and `bun run lint` in the folder it names.
+
 ### The design system files
 
 The design system item, `kirana`, is written for the project, not copied from `registry/core/`
@@ -1241,7 +1263,10 @@ Every framework's markup writes each icon as the placeholder with every library'
 `<svg iconPlaceholder …>`), and `kirana-style ui` replaces it with the design's library: its own
 package where the library has one for the framework, otherwise that one library's SVG written
 inline. A placeholder never takes its names at run time: no spread, no `v-bind` object, no
-`h(IconPlaceholder, …)`, no bound Angular names.
+`h(IconPlaceholder, …)`, no bound Angular names. The installed file imports the icon by the name
+the placeholder gives, so nothing else in the file has that name: a component that draws an icon
+for a chart's config is `TrendingUpGlyph`, never `TrendingUpIcon`, Lucide's own
+(`packages/builder/src/icon-names.test.ts` holds it).
 
 | Where                                        | Write                                                    |
 | -------------------------------------------- | -------------------------------------------------------- |

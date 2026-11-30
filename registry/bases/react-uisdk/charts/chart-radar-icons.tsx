@@ -77,7 +77,7 @@ const chartData = [
 ]
 
 /** The series' icon, for the legend. */
-function ArrowDownFromLineIcon() {
+function ArrowDownFromLineGlyph() {
   return (
     <IconPlaceholder
       lucide="ArrowDownFromLineIcon"
@@ -90,7 +90,7 @@ function ArrowDownFromLineIcon() {
 }
 
 /** The series' icon, for the legend. */
-function ArrowUpFromLineIcon() {
+function ArrowUpFromLineGlyph() {
   return (
     <IconPlaceholder
       lucide="ArrowUpFromLineIcon"
@@ -106,12 +106,12 @@ const chartConfig = {
   desktop: {
     label: "Desktop",
     color: theme.chart1,
-    icon: ArrowDownFromLineIcon,
+    icon: ArrowDownFromLineGlyph,
   },
   mobile: {
     label: "Mobile",
     color: theme.chart2,
-    icon: ArrowUpFromLineIcon,
+    icon: ArrowUpFromLineGlyph,
   },
 } satisfies ChartConfig
 

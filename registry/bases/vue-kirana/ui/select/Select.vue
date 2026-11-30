@@ -47,6 +47,9 @@ const labels = computed(() =>
 )
 const list = (value: string | string[] | null | undefined) =>
   value == null ? value : Array.isArray(value) ? value : [value]
+// One value, as the single select takes it: cast here, since ESLint reads a union type in the
+// template as a filter.
+const single = <Value>(value: Value) => value as Exclude<Value, string[]>
 </script>
 
 <template>
@@ -66,8 +69,8 @@ const list = (value: string | string[] | null | undefined) =>
   <Select.Root
     v-else
     :items="labels"
-    :default-value="defaultValue as string | undefined"
-    :value="modelValue as string | null | undefined"
+    :default-value="single(defaultValue)"
+    :value="single(modelValue)"
     v-bind="$attrs"
     @value-change="
       (value: unknown) => emit('update:modelValue', value as string | null)

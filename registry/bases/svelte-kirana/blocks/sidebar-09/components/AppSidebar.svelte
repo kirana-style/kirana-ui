@@ -468,7 +468,7 @@
                   <span>
                     {mail.name}
                   </span>
-                  {" "}
+                  
                   <span sx={styles.span3}>
                     {mail.date}
                   </span>

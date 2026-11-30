@@ -7,7 +7,7 @@
 
   let {
     class: className,
-    children,
+    children: _children,
     ...rest
   }: {
     class?: ClassValue | null

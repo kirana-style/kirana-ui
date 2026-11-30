@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function TrendingDownIcon() {
+export function TrendingDownGlyph() {
   return (
     <IconPlaceholder
       lucide="TrendingDownIcon"

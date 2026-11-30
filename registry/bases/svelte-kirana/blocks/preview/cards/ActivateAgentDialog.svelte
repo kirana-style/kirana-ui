@@ -107,11 +107,11 @@
       Ship faster & safer with Vercel Agent
     </CardTitle>
     <CardDescription>
-      Your use is subject to Vercel's{" "}
+      Your use is subject to Vercel's
       <a href="#">
         Public Beta Agreement
       </a>
-      and{" "}
+      and
       <a href="#">
         AI Product Terms
       </a>

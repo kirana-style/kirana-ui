@@ -62,7 +62,7 @@ const chartData = [
 ]
 
 /** The series' icon, for the tooltip. */
-function ActivityIcon() {
+function ActivityGlyph() {
   return (
     <IconPlaceholder
       lucide="ActivityIcon"
@@ -78,7 +78,7 @@ const chartConfig = {
   desktop: {
     label: "Desktop",
     color: theme.chart1,
-    icon: ActivityIcon,
+    icon: ActivityGlyph,
   },
 } satisfies ChartConfig
 

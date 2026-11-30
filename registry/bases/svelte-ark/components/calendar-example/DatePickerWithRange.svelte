@@ -49,7 +49,7 @@
             <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarBlankIcon" remixicon="RiCalendarLine" data-icon="inline-start" />
             {#if date?.from}
               {#if date.to}
-                {format(date.from, "LLL dd, y")} -{" "}{format(date.to, "LLL dd, y")}
+                {format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
               {:else}
                 {format(date.from, "LLL dd, y")}
               {/if}

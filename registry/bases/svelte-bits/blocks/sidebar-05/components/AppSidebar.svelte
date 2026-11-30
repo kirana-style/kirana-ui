@@ -249,7 +249,7 @@
               <SidebarMenuButton>
                 {#snippet asChild(props)}
                   <CollapsibleTrigger {...props()}>
-                    {item.title}{" "}
+                    {item.title}
                     <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.iconPlaceholder2} />
                     <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" sx={styles.iconPlaceholder3} />
                   </CollapsibleTrigger>

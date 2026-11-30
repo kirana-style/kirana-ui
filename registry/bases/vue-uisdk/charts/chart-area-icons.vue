@@ -9,8 +9,8 @@ import { curveNatural } from "d3-shape"
 import { fontWeight, space } from "../../../core/scales"
 import { theme } from "../../../core/tokens"
 import IconPlaceholder from "../../../icons/IconPlaceholder.vue"
-import TrendingDownIcon from "../components/chart-area-icons/TrendingDownIcon.vue"
-import TrendingUpIcon from "../components/chart-area-icons/TrendingUpIcon.vue"
+import TrendingDownGlyph from "../components/chart-area-icons/TrendingDownIcon.vue"
+import TrendingUpGlyph from "../components/chart-area-icons/TrendingUpIcon.vue"
 import {
   Card,
   CardContent,
@@ -63,12 +63,12 @@ const chartConfig = {
   desktop: {
     label: "Desktop",
     color: theme.chart1,
-    icon: TrendingDownIcon,
+    icon: TrendingDownGlyph,
   },
   mobile: {
     label: "Mobile",
     color: theme.chart2,
-    icon: TrendingUpIcon,
+    icon: TrendingUpGlyph,
   },
 } satisfies ChartConfig
 

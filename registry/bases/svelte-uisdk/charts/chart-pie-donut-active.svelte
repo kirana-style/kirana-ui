@@ -146,7 +146,7 @@
   </CardContent>
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
-      Trending up by 5.2% this month{" "}
+      Trending up by 5.2% this month
       <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
     </div>
     <div sx={styles.note}>

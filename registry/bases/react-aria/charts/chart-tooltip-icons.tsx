@@ -39,7 +39,7 @@ const chartData = [
 ]
 
 /** Running's icon, in the tooltip in place of its indicator. */
-function FootprintsIcon() {
+function FootprintsGlyph() {
   return (
     <IconPlaceholder
       lucide="FootprintsIcon"
@@ -52,7 +52,7 @@ function FootprintsIcon() {
 }
 
 /** Swimming's icon. */
-function WavesIcon() {
+function WavesGlyph() {
   return (
     <IconPlaceholder
       lucide="WavesIcon"
@@ -68,12 +68,12 @@ const chartConfig = {
   running: {
     label: "Running",
     color: theme.chart1,
-    icon: FootprintsIcon,
+    icon: FootprintsGlyph,
   },
   swimming: {
     label: "Swimming",
     color: theme.chart2,
-    icon: WavesIcon,
+    icon: WavesGlyph,
   },
 } satisfies ChartConfig
 

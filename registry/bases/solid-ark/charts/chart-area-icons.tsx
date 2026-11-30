@@ -1,5 +1,5 @@
-import { TrendingDownIcon } from "../components/chart-area-icons/trending-down-icon"
-import { TrendingUpIcon } from "../components/chart-area-icons/trending-up-icon"
+import { TrendingDownGlyph } from "../components/chart-area-icons/trending-down-icon"
+import { TrendingUpGlyph } from "../components/chart-area-icons/trending-up-icon"
 import { css, props as styleProps } from "@kirana-style/core"
 import { areaY, defineChart, dot, lineY, whenFocused } from "@tanstack/charts"
 import { decorative } from "@tanstack/charts/mark/decorative"
@@ -63,12 +63,12 @@ export default function ChartAreaIcons() {
     desktop: {
       label: "Desktop",
       color: theme.chart1,
-      icon: TrendingDownIcon,
+      icon: TrendingDownGlyph,
     },
     mobile: {
       label: "Mobile",
       color: theme.chart2,
-      icon: TrendingUpIcon,
+      icon: TrendingUpGlyph,
     },
   } satisfies ChartConfig
 

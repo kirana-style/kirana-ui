@@ -1,4 +1,4 @@
-import { ActivityIcon } from "../components/chart-area-step/activity-icon"
+import { ActivityGlyph } from "../components/chart-area-step/activity-icon"
 import { css, props as styleProps } from "@kirana-style/core"
 import { areaY, defineChart, dot, lineY, whenFocused } from "@tanstack/charts"
 import { d3Curve } from "@tanstack/charts/d3/shape"
@@ -60,7 +60,7 @@ export default function ChartAreaStep() {
     desktop: {
       label: "Desktop",
       color: theme.chart1,
-      icon: ActivityIcon,
+      icon: ActivityGlyph,
     },
   } satisfies ChartConfig
 

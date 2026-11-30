@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function ActivityIcon() {
+export function ActivityGlyph() {
   return (
     <IconPlaceholder
       lucide="ActivityIcon"

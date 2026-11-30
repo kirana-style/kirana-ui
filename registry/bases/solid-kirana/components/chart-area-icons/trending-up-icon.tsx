@@ -1,6 +1,6 @@
 import { IconPlaceholder } from "../../ui/icon-placeholder"
 
-export function TrendingUpIcon() {
+export function TrendingUpGlyph() {
   return (
     <IconPlaceholder
       lucide="TrendingUpIcon"
