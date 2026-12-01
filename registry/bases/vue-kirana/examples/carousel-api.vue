@@ -50,7 +50,7 @@ const styles = {
   }),
 }
 
-// The selected slide and the count, read from Embla whenever it selects one.
+// The selected slide and the count, read from the api whenever it selects one.
 const current = ref(0)
 const count = ref(0)
 function setApi(api: CarouselApi) {

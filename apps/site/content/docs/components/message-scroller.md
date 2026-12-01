@@ -2,13 +2,24 @@
 title: Message Scroller
 description: A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
 section: components
-variants: [react/kirana, react/base, react/aria, react/uisdk]
-keywords: [message-scroller, chat, component, base, aria]
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    svelte/kirana,
+    solid/kirana,
+    angular/kirana,
+  ]
+keywords:
+  [message-scroller, chat, component, base, aria, vue, svelte, solid, angular]
 ---
 
 # Message Scroller
 
-<!-- ::preview item="message-scroller-demo" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-demo" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 ## What Makes a Great Streaming Chat Experience
 
@@ -62,9 +73,11 @@ markdown.
 
 ## Installation
 
-<!-- ::installation name="message-scroller" combinations="react/kirana,react/base,react/aria,react/uisdk" -->
+<!-- ::installation name="message-scroller" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx
 import { Message } from "@/components/ui/message"
@@ -109,6 +122,171 @@ container.
   </MessageScrollerProvider>
 </div>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+```vue
+<script setup lang="ts">
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+</script>
+
+<template>
+  <MessageScrollerProvider>
+    <MessageScroller>
+      <MessageScrollerViewport>
+        <MessageScrollerContent>
+          <MessageScrollerItem
+            v-for="message in messages"
+            :key="message.id"
+            :message-id="message.id"
+            :scroll-anchor="message.role === 'user'"
+          >
+            <Message />
+          </MessageScrollerItem>
+        </MessageScrollerContent>
+      </MessageScrollerViewport>
+      <MessageScrollerButton />
+    </MessageScroller>
+  </MessageScrollerProvider>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana -->
+
+```svelte
+<script lang="ts">
+  import { Message } from "$lib/components/ui/message"
+  import {
+    MessageScroller,
+    MessageScrollerButton,
+    MessageScrollerContent,
+    MessageScrollerItem,
+    MessageScrollerProvider,
+    MessageScrollerViewport,
+  } from "$lib/components/ui/message-scroller"
+</script>
+
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {#each messages as message (message.id)}
+          <MessageScrollerItem
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            <Message />
+          </MessageScrollerItem>
+        {/each}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana -->
+
+```tsx
+import { For } from "solid-js"
+
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+
+;<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        <For each={messages()}>
+          {(message) => (
+            <MessageScrollerItem
+              messageId={message.id}
+              scrollAnchor={message.role === "user"}
+            >
+              <Message />
+            </MessageScrollerItem>
+          )}
+        </For>
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+```ts
+import { Component } from "@angular/core"
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+
+@Component({
+  selector: "app-example",
+  imports: [
+    Message,
+    MessageScroller,
+    MessageScrollerButton,
+    MessageScrollerContent,
+    MessageScrollerItem,
+    MessageScrollerProvider,
+    MessageScrollerViewport,
+  ],
+  template: `
+    <ng-container kuiMessageScrollerProvider>
+      <div kuiMessageScroller>
+        <div kuiMessageScrollerViewport>
+          <div kuiMessageScrollerContent>
+            @for (message of messages; track message.id) {
+              <div
+                kuiMessageScrollerItem
+                [messageId]="message.id"
+                [scrollAnchor]="message.role === 'user'"
+              >
+                <div kuiMessage></div>
+              </div>
+            }
+          </div>
+        </div>
+        <button kuiMessageScrollerButton></button>
+      </div>
+    </ng-container>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:only -->
 
 ## Composition
 
@@ -171,7 +349,7 @@ viewport.
 
 In the following example, the user's message is anchored. When you send a new message, the viewport anchors it near the top and appends the assistant reply below it. Toggle the anchor to the assistant's message to see the difference.
 
-<!-- ::preview item="message-scroller-anchoring" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-anchoring" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" -->
 
 ### Group Chat
 
@@ -190,7 +368,7 @@ a message.
 </MessageScrollerItem>
 ```
 
-<!-- ::preview item="message-scroller-group-chat" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-group-chat" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" -->
 
 ### Keeping Context Visible
 
@@ -208,7 +386,7 @@ conversation restarted on a blank page.
 
 Adjust the peek amount in the example below to see how it affects the conversation.
 
-<!-- ::preview item="message-scroller-previous-context" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-previous-context" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 ### Following the Live Edge
 
@@ -229,7 +407,7 @@ follow-output takes over from the anchor.
 </MessageScrollerProvider>
 ```
 
-<!-- ::preview item="message-scroller-streaming" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-streaming" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Calling `scrollToEnd`, or pressing `MessageScrollerButton`, re-engages
 follow-output when `autoScroll` is enabled, so a reader who scrolled away can
@@ -254,7 +432,7 @@ the conversation from the bottom edge.
 </MessageScrollerProvider>
 ```
 
-<!-- ::preview item="message-scroller-opening-position" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" code="false" -->
+<!-- ::preview item="message-scroller-opening-position" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" code="false" -->
 
 `"last-anchor"` is keyed on `scrollAnchor`, not message role. If no anchor
 exists, or the last anchored turn already fits in the viewport, it falls back to
@@ -313,7 +491,7 @@ same place while history loads above them.
 
 This is enabled by default through `preserveScrollOnPrepend`.
 
-<!-- ::preview item="message-scroller-load-history" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-load-history" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Use stable `messageId` values for message rows. That gives the scroller a
 specific row to preserve instead of guessing from whichever pixel happens to sit
@@ -333,7 +511,7 @@ its final position so it feels like it rises from the live edge of the viewport.
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 ```
 
-<!-- ::preview item="message-scroller-animation" height="688" combinations="react/base,react/aria,react/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-animation" height="688" combinations="react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Avoid animating height, margin, or padding for row entrances; those changes can
 fight the scroller's positioning work. If the reader prefers reduced motion,
@@ -355,7 +533,7 @@ import { useMessageScroller } from "@/components/ui/message-scroller"
 const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
 ```
 
-<!-- ::preview item="message-scroller-commands" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-commands" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
 `scrollToMessage` targets the `messageId` on `MessageScrollerItem`, so rows that
 need to be addressable should have stable ids. `scrollToMessage` returns `false`
@@ -380,7 +558,7 @@ import { useMessageScrollerVisibility } from "@/components/ui/message-scroller"
 const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()
 ```
 
-<!-- ::preview item="message-scroller-visibility" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-visibility" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
 `currentAnchorId` answers "where am I" by reporting the current anchored turn,
 and it stays set after that anchor scrolls above the viewport. `visibleMessageIds`
@@ -406,7 +584,7 @@ import { useMessageScrollerScrollable } from "@/components/ui/message-scroller"
 const { start, end } = useMessageScrollerScrollable()
 ```
 
-<!-- ::preview item="message-scroller-scrollable" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-scrollable" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" -->
 
 ## Performance
 
@@ -525,14 +703,72 @@ so inactive scroll controls do not create extra focus stops.
 
 ## Unstyled
 
+<!-- ::start:only react/base,react/aria,react/uisdk -->
+
 The behavior in `MessageScroller` comes from the `@shadcn/react` package. To use
 it directly with your own markup and styles, see
 Message Scroller under @shadcn/react.
 
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+On Kirana UI, on every framework, the behavior comes from Kirana Primitives'
+[Message Scroller](/docs/primitives/components/message-scroller)
+(`@kirana-ui/<framework>/message-scroller`). The parts keep the
+props and hooks written on this page, and hand them to the primitive:
+
+| Kirana UI part's prop                                                          | The primitive's                                                     |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `MessageScrollerProvider`'s `autoScroll` (off by default)                      | the root's `follow`                                                 |
+| `defaultScrollPosition` (`"start"`, `"end"`, `"last-anchor"`)                  | the root's `initial` (`"top"`, `"bottom"`, `"last-anchor"`)         |
+| `scrollEdgeThreshold` (8 by default), `scrollPreviousItemPeek`, `scrollMargin` | the root's `threshold`, `peek`, `scrollMargin`                      |
+| `MessageScrollerViewport`'s `preserveScrollOnPrepend`                          | the root's `keepPlace`                                              |
+| `MessageScrollerItem`'s `messageId` and `scrollAnchor`                         | the item's `value` and `anchor`                                     |
+| `MessageScrollerButton`'s `direction` (`"end"`, `"start"`)                     | the button's `direction` (`"bottom"`, `"top"`)                      |
+| `useMessageScroller()`'s `scrollToMessage`, `scrollToStart`, `scrollToEnd`     | the root's actions, `scrollToItem`, `scrollToTop`, `scrollToBottom` |
+
+Where it differs from the other bases:
+
+- The scroll options of `scrollToMessage`, `scrollToStart` and `scrollToEnd`
+  (`align`, `behavior`, `scrollMargin`) and the button's `behavior` are taken and
+  not used: a message is brought to the top of the view, less the provider's
+  `scrollMargin`.
+- `scrollToMessage` returns `false` for an id that is not in the page; it does
+  not wait for the row.
+- `useMessageScrollerVisibility` is measured by the part, from the rows' boxes
+  against the viewport, while something reads it.
+- The root and the viewport write `data-at-top`, `data-at-bottom` and
+  `data-has-overflow-y`, in place of `data-scrollable`; there is no
+  `data-pending-scroll` and no `data-autoscrolling`. The viewport is
+  `role="log"` with `tabindex="0"`. Every row writes `data-message-id` and
+  `data-scroll-anchor`.
+- The button writes `data-active` and `data-direction`: on React as above
+  (`"true"` or `"false"`, `end` or `start`), on the other frameworks as the
+  primitive does (present or absent, `bottom` or `top`).
+
+The hooks keep their names on every framework: on Vue they are composables
+returning refs, on Svelte and Solid they return objects whose fields are read
+where they are used (destructured, they stop updating), and on Angular they are
+functions called where `inject` works, returning signals.
+
+<!-- ::end:only -->
+
 ## API Reference
+
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 The props, data attributes, and hooks for every part are documented on the
 @shadcn/react Message Scroller page.
 They are identical for the styled component and the unstyled parts.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+The props, data attributes and hooks are those above. The parts they are built on
+are Kirana Primitives' [Message Scroller](/docs/primitives/components/message-scroller).
+
+<!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

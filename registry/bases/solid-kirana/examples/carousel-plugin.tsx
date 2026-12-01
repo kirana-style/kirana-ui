@@ -1,4 +1,3 @@
-import Autoplay from "embla-carousel-autoplay"
 import { For } from "solid-js"
 import { css } from "@kirana-style/core"
 import { Card, CardContent } from "../ui/card"
@@ -41,20 +40,13 @@ export default function CarouselPlugin() {
     }),
   }
 
-  // One Autoplay for the carousel's life, created once.
-  const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
-
+  // This base's carousel plays by itself and waits while the pointer is over it: Embla's
+  // Autoplay plugin, its `stop` on entering and `reset` on leaving, are its `autoplay`.
   return (
     <div sx={page.example}>
       <Carousel
-        plugins={[plugin]}
+        autoplay={{ delay: 2000, stopOnInteraction: true }}
         sx={styles.frame10}
-        onMouseEnter={() => {
-          plugin.stop()
-        }}
-        onMouseLeave={() => {
-          plugin.reset()
-        }}
       >
         <CarouselContent>
           <For each={Array.from({ length: 5 })}>

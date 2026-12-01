@@ -1,62 +1,97 @@
 <script setup lang="ts">
+import { Carousel as CarouselPrimitive } from "@kirana-ui/vue/carousel"
+import type { CarouselActions } from "@kirana-ui/vue"
 import { useSx } from "@kirana-style/core/vue"
-import emblaCarouselVue from "embla-carousel-vue"
-import { computed, onUnmounted, provide, ref, watch } from "vue"
+import { computed, defineComponent, onMounted, provide, ref, watch } from "vue"
+import type { PropType } from "vue"
 
 import { carousel } from "../../../../styles/carousel.styles"
-import { CAROUSEL } from "./context"
-import type { CarouselApi } from "./context"
-
-type CarouselParameters = Parameters<typeof emblaCarouselVue>
-type CarouselOptions =
-  NonNullable<CarouselParameters[0]> extends infer O
-    ? O extends { value: infer V }
-      ? V
-      : O
-    : never
-type CarouselPlugin = CarouselApi["plugins"] extends () => infer P
-  ? P[keyof P]
-  : never
+import { CAROUSEL, createCarouselApi } from "./context"
+import type { CarouselApi, CarouselSnapshot } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
+/**
+ * The carousel, which scrolls natively: the slides snap in the content's scroll box, and a mouse
+ * drags it. `opts` takes `align`, `loop` and `direction`; `autoplay` plays it by itself; `setApi`
+ * is given a `CarouselApi` built from the root's state and actions.
+ */
 const props = withDefaults(
   defineProps<{
-    opts?: CarouselOptions
-    plugins?: CarouselPlugin[]
+    opts?: {
+      /**
+       * `start` only: the carousel goes to a slide by putting it at the start of the view, and a
+       * slide snapped `center` or `end` is scrolled back (PF-114).
+       */
+      align?: "start"
+      loop?: boolean
+      /** The page's direction for the carousel, written as its root's `dir`. */
+      direction?: "ltr" | "rtl"
+    }
+    /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
+    autoplay?:
+      | boolean
+      | number
+      | { delay?: number; stopOnInteraction?: boolean }
     orientation?: "horizontal" | "vertical"
     setApi?: (api: CarouselApi) => void
   }>(),
-  { orientation: "horizontal" }
+  { orientation: "horizontal", autoplay: undefined }
 )
 const { sx, attrs } = useSx()
 
-const [carouselRef, api] = emblaCarouselVue(
-  computed(() => ({
-    ...props.opts,
-    axis: props.orientation === "horizontal" ? "x" : "y",
-  })),
-  computed(() => props.plugins ?? [])
+const actions: { current: CarouselActions | null } = { current: null }
+const loop = computed(() => props.opts?.loop ?? false)
+// The root's state as last drawn, read by the api's methods when they are called.
+let snapshot: CarouselSnapshot = {
+  index: 0,
+  count: 0,
+  atStart: true,
+  atEnd: true,
+}
+const { api, emit } = createCarouselApi(
+  () => snapshot,
+  () => loop.value,
+  actions
 )
 
-// Whether the arrows can move, read from Embla whenever it selects a slide or reinitialises.
 const canScrollPrev = ref(false)
 const canScrollNext = ref(false)
-function read(embla: CarouselApi) {
-  canScrollPrev.value = embla.canScrollPrev()
-  canScrollNext.value = embla.canScrollNext()
+// The api's snapshot and the arrows' state, and its listeners told of a new slide or a new count.
+function onState(state: CarouselSnapshot) {
+  const previous = snapshot
+  snapshot = state
+  canScrollPrev.value = api.canScrollPrev()
+  canScrollNext.value = api.canScrollNext()
+  if (previous.count !== state.count) emit("reInit")
+  if (previous.index !== state.index) emit("select")
 }
-watch(api, (embla, _, onCleanup) => {
-  if (!embla) return
-  read(embla)
-  embla.on("reInit", read).on("select", read)
-  props.setApi?.(embla)
-  onCleanup(() => embla.off("reInit", read).off("select", read))
-})
-onUnmounted(() => api.value?.off("reInit", read).off("select", read))
+watch(loop, () => onState(snapshot))
 
-const scrollPrev = () => api.value?.scrollPrev()
-const scrollNext = () => api.value?.scrollNext()
+/** Hands the root's state, as drawn, to the carousel. */
+const CarouselSync = defineComponent({
+  props: {
+    state: { type: Object as PropType<CarouselSnapshot>, required: true },
+  },
+  setup(sync) {
+    watch(
+      () => ({
+        index: sync.state.index,
+        count: sync.state.count,
+        atStart: sync.state.atStart,
+        atEnd: sync.state.atEnd,
+      }),
+      (state) => onState(state),
+      { immediate: true }
+    )
+    return () => null
+  },
+})
+
+onMounted(() => props.setApi?.(api))
+
+const scrollPrev = () => actions.current?.goToPrevious()
+const scrollNext = () => actions.current?.goToNext()
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "ArrowLeft") {
@@ -69,13 +104,8 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 provide(CAROUSEL, {
-  carouselRef,
   api,
-  orientation: computed(
-    () =>
-      props.orientation ||
-      (props.opts?.axis === "y" ? "vertical" : "horizontal")
-  ),
+  orientation: computed(() => props.orientation),
   scrollPrev,
   scrollNext,
   canScrollPrev,
@@ -84,14 +114,21 @@ provide(CAROUSEL, {
 </script>
 
 <template>
-  <div
+  <CarouselPrimitive.Root
+    v-slot="{ state }"
+    :orientation="orientation"
+    :loop="loop"
+    :autoplay="autoplay"
+    :actions-ref="actions"
     role="region"
     aria-roledescription="carousel"
     data-slot="carousel"
+    :dir="opts?.direction"
     v-bind="attrs"
     :sx="[carousel.root, sx]"
     @keydown.capture="onKeydown"
   >
     <slot />
-  </div>
+    <CarouselSync :state="state" />
+  </CarouselPrimitive.Root>
 </template>

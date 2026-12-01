@@ -1,0 +1,224 @@
+<script lang="ts">
+  import { Chat } from "@ai-sdk/svelte"
+  import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
+  import { createChat, getMessageText } from "../../../lib/ai"
+  import { Example, ExampleWrapper } from "../components/example"
+  import { Bubble, BubbleContent } from "../ui/bubble"
+  import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+  } from "../ui/card"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupTextarea,
+  } from "../ui/input-group"
+  import { Marker, MarkerContent, MarkerIcon } from "../ui/marker"
+  import { Message, MessageContent } from "../ui/message"
+  import {
+    MessageScroller,
+    MessageScrollerButton,
+    MessageScrollerContent,
+    MessageScrollerItem,
+    MessageScrollerProvider,
+    MessageScrollerViewport,
+  } from "../ui/message-scroller"
+  import { Spinner } from "../ui/spinner"
+  import { css } from "@kirana-style/core"
+  import { example } from "../../../styles/example.styles"
+  import { visuallyHidden } from "../../../styles/visually-hidden.styles"
+  import { space } from "../../../core/scales"
+  import { cardCtx } from "../../../core/context"
+
+  const styles = {
+    example: css({
+      alignSelf: "flex-start",
+    }),
+    card: css({
+      height: { "*": null, base: "35rem" },
+    }),
+    cardContent: css({
+      minHeight: { "*": null, base: space["0"] },
+      flex: "1 1 0%",
+      overflow: { "*": null, base: "hidden" },
+      padding: { "*": null, base: space["0"] },
+    }),
+    content: css({
+      padding: { "*": null, base: cardCtx.spacing },
+    }),
+    bubbleContent: css({
+      whiteSpace: { "*": null, base: "pre-wrap" },
+    }),
+    form: css({
+      width: "100%",
+    }),
+    textarea: css({
+      height: { "*": null, base: space[10] },
+      minHeight: { "*": null, base: space[10] },
+      overflowY: { "*": null, base: "auto" },
+    }),
+    addon: css({
+      padding: { "*": null, base: space[2] },
+    }),
+    send: css({
+      marginLeft: { "*": null, base: "auto" },
+      display: { '[data-hidden="true"]': "none" },
+    }),
+  }
+
+  const chat = createChat()
+    .user("Hello there!")
+    .sleep(2000)
+    .assistant("Hey, how's it going?")
+    .user(
+      `I'm prototyping an AI chat surface for our product docs.
+
+Can you sketch a sensible component breakdown and call out anything I'd regret baking into v1?`
+    )
+    .sleep(2000)
+    .assistant(
+      `## Recommended layout
+
+Treat the chat as three layers so scrolling and the composer never fight each other:
+
+| Layer | Responsibility |
+| --- | --- |
+| **Shell** | Card or page frame, title, status indicator |
+| **Transcript** | \`overflow-y-auto\` message list |
+| **Composer** | Input group, send, stop |
+
+### Message rendering
+
+- **User messages**: right-aligned, muted background, \`max-w-[80%]\`.
+- **Assistant messages**: full width within the column; use \`whitespace-pre-wrap\` for text.
+
+### Suggested component split
+
+\`\`\`tsx
+  <ChatCard>
+    <ChatHeader status={status} />
+    <ChatTranscript messages={messages} />
+    <ChatComposer onSubmit={sendMessage} onStop={stop} />
+  </ChatCard>
+  \`\`\`
+
+### v1 pitfalls to avoid
+
+1. **Inlining transport logic in the UI** — keep scripted/demo transport beside your example, not inside shared components.
+2. **Fixed transcript height without \`overflow-hidden\`** — parent must clip, child must scroll, or the composer jumps.
+3. **Not giving the scroller a ref or auto-scroll flag** — long replies should stay pinned to the bottom unless the user scrolls up.
+
+### Practical next step
+
+Start with plain \`whitespace-pre-wrap\` text to validate spacing and scroll behavior. Once the transcript feels right, you can swap assistant text rendering to a richer renderer if you need it.
+
+Want me to walk through auto-scroll vs. manual scroll-to-bottom next?`
+    )
+    .user(
+      "What about message spacing when one reply is short and the next is really long?"
+    )
+    .sleep(2000)
+    .assistant(
+      `Good question. The scroll container should own vertical rhythm, not individual bubbles.
+
+Use a consistent \`gap\` on the message list (something like \`gap-4\` or \`gap-6\`) so short and long messages sit on the same grid. For assistant replies that span many paragraphs, keep everything in one bubble rather than splitting on every line break — otherwise the transcript feels choppy when you're skimming.
+
+When a long reply streams in, pin the viewport to the bottom with \`MessageScroller autoScroll\` until the user scrolls up. If they've scrolled away, show a scroll-to-bottom affordance instead of yanking them back mid-read.
+
+That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins can wait until you've validated that the base scroll + composer layout holds up on real devices.`
+    )
+    .user("Thanks, that helps.")
+    .sleep(1000)
+    .assistant(
+      "Happy to help — send another message when you're ready to keep stepping through the demo."
+    )
+
+  const initialMessages = chat.get(0)
+  const transport = chat.transport({
+    delayMs: 10,
+  })
+
+  const conversation = new Chat({
+    messages: initialMessages,
+    transport,
+  })
+  const nextMessage = $derived.by(() => chat.next(conversation.messages))
+  const isBusy = $derived(
+    conversation.status === "submitted" || conversation.status === "streaming"
+  )
+
+  function handleFormSubmit(event: SubmitEvent) {
+    event.preventDefault()
+    if (!nextMessage || isBusy) return
+    void conversation.sendMessage(nextMessage)
+  }
+</script>
+
+<ExampleWrapper>
+  <Example title="Chat" containerSx={styles.example}>
+    <Card sx={[styles.card, example.row]}>
+      <CardHeader>
+        <CardTitle>How can I help you today?</CardTitle>
+        <CardDescription>Status: {conversation.status}</CardDescription>
+      </CardHeader>
+      <CardContent sx={styles.cardContent}>
+        <MessageScrollerProvider>
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent sx={styles.content}>
+                {#each conversation.messages as message (message.id)}
+                  <MessageScrollerItem messageId={message.id} scrollAnchor={message.role === "user"}>
+                    <Message align={message.role === "user" ? "end" : "start"}>
+                      <MessageContent>
+                        {#each message.parts as part, index (`${message.id}-${index}`)}
+                          {#if part.type === "text"}
+                            <Bubble variant={message.role === "user" ? "default" : "muted"}>
+                              <BubbleContent sx={styles.bubbleContent}>{part.text}</BubbleContent>
+                            </Bubble>
+                          {/if}
+                        {/each}
+                      </MessageContent>
+                    </Message>
+                  </MessageScrollerItem>
+                {/each}
+                {#if conversation.status === "submitted"}
+                  <MessageScrollerItem scrollAnchor={false}>
+                    <Marker role="status">
+                      <MarkerIcon>
+                        <Spinner />
+                      </MarkerIcon>
+                      <MarkerContent>Thinking...</MarkerContent>
+                    </Marker>
+                  </MessageScrollerItem>
+                {/if}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </CardContent>
+      <CardFooter>
+        <form id="chat-form" sx={styles.form} onsubmit={handleFormSubmit}>
+          <InputGroup>
+            <InputGroupTextarea placeholder="Ask me anything..." sx={styles.textarea} value={isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""} readonly />
+            <InputGroupAddon align="block-end" sx={styles.addon}>
+              <InputGroupButton variant="default" size="icon-sm" type="submit" disabled={!nextMessage || isBusy} sx={styles.send} data-hidden={String(isBusy)}>
+                <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+                <span sx={visuallyHidden}>Send</span>
+              </InputGroupButton>
+              <InputGroupButton size="icon-sm" type="button" data-hidden={String(!isBusy)} sx={styles.send} onclick={() => conversation.stop()}>
+                <IconPlaceholder lucide="StopCircleIcon" tabler="IconPlayerStop" hugeicons="StopCircleIcon" phosphor="StopCircleIcon" remixicon="RiStopCircleLine" />
+                <span sx={visuallyHidden}>Stop</span>
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
+        </form>
+      </CardFooter>
+    </Card>
+  </Example>
+</ExampleWrapper>

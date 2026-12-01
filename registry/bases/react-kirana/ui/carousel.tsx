@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
+import type { CarouselActions, CarouselAutoplay } from "@kirana-ui/react"
+import { Carousel as CarouselPrimitive } from "@kirana-ui/react/carousel"
 import { props as styleProps } from "@kirana-style/core"
-import useEmblaCarousel from "embla-carousel-react"
-import type { UseEmblaCarouselType } from "embla-carousel-react"
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
@@ -11,21 +11,53 @@ import type { Sx } from "../../../lib/sx"
 import { carousel } from "../../../styles/carousel.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
-type CarouselApi = UseEmblaCarouselType[1]
-type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
-type CarouselOptions = UseCarouselParameters[0]
-type CarouselPlugin = UseCarouselParameters[1]
+/**
+ * The carousel on Kirana Primitives' (`@kirana-ui/react/carousel`), which scrolls natively: the slides snap in the content's scroll
+ * box, and a mouse drags it. Its `opts` are Embla's that the primitive has: `align`, `loop` and
+ * `direction`; `autoplay` takes the place of Embla's Autoplay plugin; `setApi` is given a
+ * `CarouselApi` built from the root's state and actions, with the methods of Embla's that the
+ * examples use.
+ */
+type CarouselOptions = {
+  /**
+   * `start` only: the primitive goes to a slide by putting it at the start of the view, and a slide
+   * snapped `center` or `end` is scrolled back (PF-114). Embla's default `center` is the same at
+   * rest, and differs while stepping through slides narrower than the view.
+   */
+  align?: "start"
+  loop?: boolean
+  /** The page's direction for the carousel, written as its root's `dir`. */
+  direction?: "ltr" | "rtl"
+}
+
+type CarouselEvent = "select" | "reInit"
+type CarouselListener = (api: CarouselApi) => void
+
+type CarouselApi = {
+  /** The slide at the start of the view, from 0. */
+  selectedScrollSnap: () => number
+  /** One entry per slide, its index. */
+  scrollSnapList: () => number[]
+  canScrollPrev: () => boolean
+  canScrollNext: () => boolean
+  scrollPrev: () => void
+  scrollNext: () => void
+  scrollTo: (index: number) => void
+  /** `select` when another slide is reached, `reInit` when the slides are counted again. */
+  on: (event: CarouselEvent, listener: CarouselListener) => CarouselApi
+  off: (event: CarouselEvent, listener: CarouselListener) => CarouselApi
+}
 
 type CarouselProps = {
   opts?: CarouselOptions
-  plugins?: CarouselPlugin
+  /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
+  autoplay?: boolean | number | CarouselAutoplay
   orientation?: "horizontal" | "vertical"
   setApi?: (api: CarouselApi) => void
 }
 
 type CarouselContextProps = {
-  carouselRef: ReturnType<typeof useEmblaCarousel>[0]
-  api: ReturnType<typeof useEmblaCarousel>[1]
+  api: CarouselApi
   scrollPrev: () => void
   scrollNext: () => void
   canScrollPrev: boolean
@@ -44,54 +76,100 @@ function useCarousel() {
   return context
 }
 
+type CarouselSnapshot = {
+  index: number
+  count: number
+  atStart: boolean
+  atEnd: boolean
+}
+
+/** Hands the root's state, as drawn, to the carousel once the page has it. */
+function CarouselSync({
+  state,
+  onState,
+}: {
+  state: CarouselSnapshot
+  onState: (state: CarouselSnapshot) => void
+}) {
+  React.useLayoutEffect(() => {
+    onState(state)
+  })
+  return null
+}
+
 function Carousel({
   orientation = "horizontal",
   opts,
+  autoplay,
   setApi,
-  plugins,
   sx,
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
   CarouselProps & { sx?: Sx }) {
-  const [carouselRef, api] = useEmblaCarousel(
-    {
-      ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
-    },
-    plugins
+  const actions = React.useRef<CarouselActions | null>(null)
+  const loop = opts?.loop ?? false
+  // The root's state as last drawn, read by the api's methods when they are called.
+  const snapshot = React.useRef<CarouselSnapshot>({
+    index: 0,
+    count: 0,
+    atStart: true,
+    atEnd: true,
+  })
+  const listeners = React.useRef(
+    new Map<CarouselEvent, Set<CarouselListener>>()
   )
-  // Whether the arrows can move, read from Embla whenever it selects a slide or reinitialises.
-  const subscribe = React.useCallback(
-    (onChange: () => void) => {
-      if (!api) return () => {}
-      api.on("reInit", onChange)
-      api.on("select", onChange)
-      return () => {
-        api.off("reInit", onChange)
-        api.off("select", onChange)
-      }
+
+  const api = React.useMemo<CarouselApi>(() => {
+    const self: CarouselApi = {
+      selectedScrollSnap: () => snapshot.current.index,
+      scrollSnapList: () =>
+        Array.from({ length: snapshot.current.count }, (_, index) => index),
+      canScrollPrev: () =>
+        loop ? snapshot.current.count > 1 : !snapshot.current.atStart,
+      canScrollNext: () =>
+        loop ? snapshot.current.count > 1 : !snapshot.current.atEnd,
+      scrollPrev: () => actions.current?.goToPrevious(),
+      scrollNext: () => actions.current?.goToNext(),
+      scrollTo: (index) => actions.current?.goTo(index),
+      on: (event, listener) => {
+        const set = listeners.current.get(event) ?? new Set()
+        set.add(listener)
+        listeners.current.set(event, set)
+        return self
+      },
+      off: (event, listener) => {
+        listeners.current.get(event)?.delete(listener)
+        return self
+      },
+    }
+    return self
+  }, [loop])
+
+  const emit = React.useCallback(
+    (event: CarouselEvent) => {
+      for (const listener of listeners.current.get(event) ?? []) listener(api)
     },
     [api]
   )
-  const canScrollPrev = React.useSyncExternalStore(
-    subscribe,
-    () => api?.canScrollPrev() ?? false,
-    () => false
-  )
-  const canScrollNext = React.useSyncExternalStore(
-    subscribe,
-    () => api?.canScrollNext() ?? false,
-    () => false
+  // The api's snapshot, and its listeners told of a new slide or a new count.
+  const onState = React.useCallback(
+    (state: CarouselSnapshot) => {
+      const previous = snapshot.current
+      snapshot.current = state
+      if (previous.count !== state.count) emit("reInit")
+      if (previous.index !== state.index) emit("select")
+    },
+    [emit]
   )
 
   const scrollPrev = React.useCallback(() => {
-    api?.scrollPrev()
-  }, [api])
+    actions.current?.goToPrevious()
+  }, [])
 
   const scrollNext = React.useCallback(() => {
-    api?.scrollNext()
-  }, [api])
+    actions.current?.goToNext()
+  }, [])
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -107,35 +185,52 @@ function Carousel({
   )
 
   React.useEffect(() => {
-    if (!api || !setApi) return
+    if (!setApi) return
     setApi(api)
   }, [api, setApi])
 
   return (
-    <CarouselContext.Provider
-      value={{
-        carouselRef,
-        api: api,
-        opts,
-        orientation:
-          orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
-        scrollPrev,
-        scrollNext,
-        canScrollPrev,
-        canScrollNext,
+    <CarouselPrimitive.Root
+      orientation={orientation}
+      loop={loop}
+      autoplay={autoplay}
+      actionsRef={actions}
+      onKeyDownCapture={handleKeyDown}
+      role="region"
+      aria-roledescription="carousel"
+      data-slot="carousel"
+      dir={opts?.direction}
+      {...props}
+      {...styleProps(carousel.root, sx)}
+      render={(rootProps, state) => {
+        const canScroll = loop && state.count > 1
+        return (
+          <CarouselContext.Provider
+            value={{
+              api,
+              opts,
+              autoplay,
+              orientation,
+              scrollPrev,
+              scrollNext,
+              canScrollPrev: canScroll || !state.atStart,
+              canScrollNext: canScroll || !state.atEnd,
+            }}
+          >
+            <div {...rootProps}>{children}</div>
+            <CarouselSync
+              state={{
+                index: state.index,
+                count: state.count,
+                atStart: state.atStart,
+                atEnd: state.atEnd,
+              }}
+              onState={onState}
+            />
+          </CarouselContext.Provider>
+        )
       }}
-    >
-      <div
-        onKeyDownCapture={handleKeyDown}
-        role="region"
-        aria-roledescription="carousel"
-        data-slot="carousel"
-        {...props}
-        sx={[carousel.root, sx]}
-      >
-        {children}
-      </div>
-    </CarouselContext.Provider>
+    />
   )
 }
 
@@ -143,18 +238,18 @@ function CarouselContent({
   sx,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
-  const { carouselRef, orientation } = useCarousel()
+  const { orientation } = useCarousel()
 
   return (
-    <div ref={carouselRef} sx={carousel.viewport} data-slot="carousel-content">
-      <div
+    <div sx={carousel.viewport} data-slot="carousel-content">
+      <CarouselPrimitive.Viewport
         {...props}
-        sx={[
+        {...styleProps(
           orientation === "horizontal"
-            ? carousel.content
-            : carousel.contentVertical,
-          sx,
-        ]}
+            ? [carousel.content, carousel.scrollerKirana]
+            : [carousel.contentVertical, carousel.scrollerVerticalKirana],
+          sx
+        )}
       />
     </div>
   )
@@ -167,15 +262,16 @@ function CarouselItem({
   const { orientation } = useCarousel()
 
   return (
-    <div
+    <CarouselPrimitive.Item
       role="group"
       aria-roledescription="slide"
       data-slot="carousel-item"
       {...props}
-      sx={[
+      {...styleProps(
         orientation === "horizontal" ? carousel.item : carousel.itemVertical,
-        sx,
-      ]}
+        carousel.itemKirana,
+        sx
+      )}
     />
   )
 }
@@ -186,22 +282,24 @@ function CarouselPrevious({
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+  const { orientation } = useCarousel()
 
   return (
-    <Button
-      data-slot="carousel-previous"
-      variant={variant}
-      size={size}
-      sx={[
-        orientation === "horizontal"
-          ? carousel.previous
-          : carousel.previousVertical,
-        sx,
-      ]}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
+    <CarouselPrimitive.Previous
       {...props}
+      render={
+        <Button
+          data-slot="carousel-previous"
+          variant={variant}
+          size={size}
+          sx={[
+            orientation === "horizontal"
+              ? carousel.previous
+              : carousel.previousVertical,
+            sx,
+          ]}
+        />
+      }
     >
       <IconPlaceholder
         lucide="ChevronLeftIcon"
@@ -212,7 +310,7 @@ function CarouselPrevious({
         {...styleProps(carousel.flip)}
       />
       <span sx={visuallyHidden}>Previous slide</span>
-    </Button>
+    </CarouselPrimitive.Previous>
   )
 }
 
@@ -222,20 +320,24 @@ function CarouselNext({
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollNext, canScrollNext } = useCarousel()
+  const { orientation } = useCarousel()
 
   return (
-    <Button
-      data-slot="carousel-next"
-      variant={variant}
-      size={size}
-      sx={[
-        orientation === "horizontal" ? carousel.next : carousel.nextVertical,
-        sx,
-      ]}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
+    <CarouselPrimitive.Next
       {...props}
+      render={
+        <Button
+          data-slot="carousel-next"
+          variant={variant}
+          size={size}
+          sx={[
+            orientation === "horizontal"
+              ? carousel.next
+              : carousel.nextVertical,
+            sx,
+          ]}
+        />
+      }
     >
       <IconPlaceholder
         lucide="ChevronRightIcon"
@@ -246,7 +348,7 @@ function CarouselNext({
         {...styleProps(carousel.flip)}
       />
       <span sx={visuallyHidden}>Next slide</span>
-    </Button>
+    </CarouselPrimitive.Next>
   )
 }
 

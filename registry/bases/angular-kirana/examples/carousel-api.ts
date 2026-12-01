@@ -96,7 +96,7 @@ const styles = {
 })
 export default class CarouselApiExample {
   protected readonly styles = styles
-  // The selected slide and the count, read from Embla whenever it selects one.
+  // The selected slide and the count, read from the carousel whenever it selects one.
   protected readonly current = signal(0)
   protected readonly count = signal(0)
 

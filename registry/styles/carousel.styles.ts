@@ -91,4 +91,34 @@ export const carousel = {
   }),
   // `cn-rtl-flip`: the chevrons point the other way in a right-to-left page.
   flip: css({ rotate: { ":dir(rtl)": "180deg" } }),
+  // The carousel on Kirana Primitives scrolls natively: the part `content` and `contentVertical` style (the
+  // flex row with its negative margin, Embla's container) is the element that scrolls, `viewport`
+  // still clipping its first slide's gutter, so the slides measure as Embla's. A step glides unless
+  // the reader asks for less motion. No scrollbar.
+  scrollerKirana: css({
+    overflowX: "auto",
+    overflowY: "hidden",
+    scrollSnapType: "x mandatory",
+    overscrollBehaviorX: "contain",
+    scrollBehavior: {
+      base: "smooth",
+      "@media (prefers-reduced-motion: reduce)": "auto",
+    },
+    scrollbarWidth: "none",
+    "::-webkit-scrollbar": { display: "none" },
+  }),
+  scrollerVerticalKirana: css({
+    overflowX: "hidden",
+    overflowY: "auto",
+    scrollSnapType: "y mandatory",
+    overscrollBehaviorY: "contain",
+    scrollBehavior: {
+      base: "smooth",
+      "@media (prefers-reduced-motion: reduce)": "auto",
+    },
+    scrollbarWidth: "none",
+    "::-webkit-scrollbar": { display: "none" },
+  }),
+  // A slide snaps at the start of the view, where the primitive puts the slide it goes to (PF-114).
+  itemKirana: css({ scrollSnapAlign: "start" }),
 }

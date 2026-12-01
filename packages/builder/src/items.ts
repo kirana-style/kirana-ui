@@ -1016,11 +1016,22 @@ const ALL_ITEMS: Item[] = [
     "Displays a message in a conversation, with optional avatar, header, footer, and alignment.",
     ["react", "vue"]
   ),
-  component(
-    "message-scroller",
-    "Message Scroller",
-    "A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.",
-    ["react"]
+  // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana UI), and on the other
+  // frameworks' Kirana UI bases alone: Ark UI, Reka UI, Bits UI, ui-sdk and ng-primitives have no
+  // message scroller.
+  ((item) => ({
+    ...item,
+    files: (combination: Combination) =>
+      react(combination) || combination.base === "kirana"
+        ? item.files(combination)
+        : undefined,
+  }))(
+    component(
+      "message-scroller",
+      "Message Scroller",
+      "A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.",
+      ALL
+    )
   ),
   component(
     "questionnaire",

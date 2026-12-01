@@ -44,7 +44,101 @@ keywords:
 
 ## About
 
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/) library.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana -->
+
+The carousel component is built on Kirana Primitives' Carousel (`@kirana-ui/react/carousel`), which
+scrolls natively: the content is the scroll box, each slide snaps at its start, a mouse drags it, and
+the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
+types in place of Embla's:
+
+| Prop          | What it takes                                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
+| `setApi`      | Called with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`                  |
+
+The left and right arrow keys go back and on a slide while focus is inside the carousel.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana -->
+
+The carousel component is built on Kirana Primitives' Carousel (`@kirana-ui/solid/carousel`), which
+scrolls natively: the content is the scroll box, each slide snaps at its start, a mouse drags it, and
+the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
+types in place of Embla's:
+
+| Prop          | What it takes                                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
+| `setApi`      | Called once with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`             |
+
+The left and right arrow keys go back and on a slide while focus is inside the carousel.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The carousel component is built on Kirana Primitives' Carousel (`KpCarousel` and its parts from
+`@kirana-ui/angular`, which `kuiCarousel` and its parts host), which scrolls natively: the content
+is the scroll box, each slide snaps at its start, a mouse drags it, and the scrollbar is hidden. It
+takes the same directives and inputs as the other variant, with its own types in place of Embla's:
+
+| Input or output | What it takes                                                                                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[opts]`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`)     |
+| `[autoplay]`    | In place of `[plugins]`: present (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                      |
+| `[orientation]` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                            |
+| `(setApi)`      | Emits a `CarouselApi` once the carousel is drawn: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"` |
+
+The left and right arrow keys go back and on a slide while focus is inside the carousel.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+The carousel component is built on Kirana Primitives' Carousel (`@kirana-ui/vue/carousel`), which
+scrolls natively: the content is the scroll box, each slide snaps at its start, a mouse drags it, and
+the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
+types in place of Embla's:
+
+| Prop          | What it takes                                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:opts`       | `align` (`'start'` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`'ltr'` or `'rtl'`, written as the root's `dir`) |
+| `:autoplay`   | In place of `:plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                    |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
+| `:set-api`    | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`     |
+
+The left and right arrow keys go back and on a slide while focus is inside the carousel.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana -->
+
+The carousel component is built on Kirana Primitives' Carousel (`@kirana-ui/svelte/carousel`),
+which scrolls natively: the content is the scroll box, each slide snaps at its start, a mouse drags
+it, and the scrollbar is hidden. It takes the same parts and props as the other variants, with its
+own types in place of Embla's:
+
+| Prop          | What it takes                                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
+| `setApi`      | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`     |
+
+The left and right arrow keys go back and on a slide while focus is inside the carousel.
+
+<!-- ::end:only -->
 
 ## Installation
 
@@ -564,7 +658,23 @@ See the [Embla Carousel docs](https://www.embla-carousel.com/api/events/) for mo
 
 You can use the `plugins` prop to add plugins to the carousel.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana -->
+
+This variant has no `plugins`: it plays by itself with `autoplay`.
+
+```tsx
+export function Example() {
+  return (
+    <Carousel autoplay={{ delay: 2000, stopOnInteraction: true }}>
+      // ...
+    </Carousel>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 ```ts
 import Autoplay from "embla-carousel-autoplay"
@@ -586,7 +696,21 @@ export function Example() {
 
 <!-- ::end:only -->
 
-<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+<!-- ::start:only vue/kirana -->
+
+This variant has no `:plugins`: it plays by itself with `:autoplay`.
+
+```vue
+<template>
+  <Carousel :autoplay="{ delay: 2000, stopOnInteraction: true }">
+    <!-- ... -->
+  </Carousel>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark,vue/reka,vue/uisdk -->
 
 ```vue
 <script setup lang="ts">
@@ -604,7 +728,19 @@ const plugin = Autoplay({ delay: 2000 })
 
 <!-- ::end:only -->
 
-<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+<!-- ::start:only svelte/kirana -->
+
+This variant has no `plugins`: it plays by itself with `autoplay`.
+
+```svelte
+<Carousel autoplay={{ delay: 2000, stopOnInteraction: true }}>
+  <!-- ... -->
+</Carousel>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark,svelte/bits,svelte/uisdk -->
 
 ```svelte
 <script lang="ts">
@@ -620,7 +756,31 @@ const plugin = Autoplay({ delay: 2000 })
 
 <!-- ::end:only -->
 
-<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+<!-- ::start:only solid/kirana -->
+
+This variant has no `plugins`: it plays by itself with `autoplay`.
+
+```tsx
+export function Example() {
+  return <Carousel autoplay={{ delay: 2000, stopOnInteraction: true }} />
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+This variant has no `[plugins]`: it plays by itself with `[autoplay]`.
+
+```html
+<div kuiCarousel [autoplay]="{ delay: 2000, stopOnInteraction: true }">
+  <!-- ... -->
+</div>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark,solid/uisdk -->
 
 ```tsx
 import Autoplay from "embla-carousel-autoplay"
@@ -648,7 +808,7 @@ See the [Embla Carousel docs](https://www.embla-carousel.com/api/) for more info
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only angular/kirana,angular/ng -->
+<!-- ::start:only angular/ng -->
 
 Angular's is on Embla's core (`embla-carousel`), as React's is on its binding: `opts`, `plugins`, `orientation`, and `setApi`, which gives the Embla instance.
 

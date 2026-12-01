@@ -1,24 +1,41 @@
 <script lang="ts">
-  import type { EmblaOptionsType, EmblaPluginType } from "embla-carousel"
-  import { onDestroy, setContext } from "svelte"
+  import type { Sx } from "@kirana-style/core"
+  import type { CarouselActions, CarouselAutoplay, CarouselState } from "@kirana-ui/svelte"
+  import { Carousel as CarouselPrimitive } from "@kirana-ui/svelte/carousel"
+  import { onMount, setContext } from "svelte"
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
 
   import { carousel } from "../../../../styles/carousel.styles"
-  import { CAROUSEL } from "./context"
-  import type { CarouselApi, CarouselContext } from "./context"
+  import { CAROUSEL, createCarouselApi } from "./context"
+  import type { CarouselApi, CarouselContext, CarouselSnapshot } from "./context"
 
+  /**
+   * The carousel, which scrolls natively: the slides snap in the content's scroll box, and a mouse
+   * drags it. `opts` takes `align`, `loop` and `direction`; `autoplay` plays it by itself; `setApi`
+   * is given a `CarouselApi` built from the root's state and actions.
+   */
   let {
     opts,
-    plugins,
+    autoplay,
     orientation = "horizontal",
     setApi,
     class: className,
     children,
     ...rest
   }: {
-    opts?: EmblaOptionsType
-    plugins?: EmblaPluginType[]
+    opts?: {
+      /**
+       * `start` only: the carousel goes to a slide by putting it at the start of the view, and a
+       * slide snapped `center` or `end` is scrolled back (PF-114).
+       */
+      align?: "start"
+      loop?: boolean
+      /** The page's direction for the carousel, written as its root's `dir`. */
+      direction?: "ltr" | "rtl"
+    }
+    /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
+    autoplay?: boolean | number | CarouselAutoplay
     orientation?: "horizontal" | "vertical"
     setApi?: (api: CarouselApi) => void
     class?: ClassValue | null
@@ -26,25 +43,52 @@
     [attribute: string]: unknown
   } = $props()
 
-  // Whether the arrows can move, read from Embla whenever it selects a slide or reinitialises.
-  let api = $state<CarouselApi>()
+  const actions: { current: CarouselActions | null } = { current: null }
+  const loop = $derived(opts?.loop ?? false)
+  // The root's state as last drawn, read by the api's methods when they are called.
+  let snapshot: CarouselSnapshot = { index: 0, count: 0, atStart: true, atEnd: true }
+  const { api, emit } = createCarouselApi(
+    () => snapshot,
+    () => loop,
+    actions
+  )
+
   let canScrollPrev = $state(false)
   let canScrollNext = $state(false)
-  function read(embla: CarouselApi) {
-    canScrollPrev = embla.canScrollPrev()
-    canScrollNext = embla.canScrollNext()
+  // The api's snapshot and the arrows' state, and its listeners told of a new slide or a new count.
+  function onState(state: CarouselSnapshot) {
+    const previous = snapshot
+    snapshot = state
+    canScrollPrev = api.canScrollPrev()
+    canScrollNext = api.canScrollNext()
+    if (previous.count !== state.count) emit("reInit")
+    if (previous.index !== state.index) emit("select")
   }
-  onDestroy(() => api?.off("reInit", read).off("select", read))
+  // The arrows again when `loop` changes.
+  $effect(() => {
+    canScrollPrev = api.canScrollPrev()
+    canScrollNext = api.canScrollNext()
+  })
+
+  /** Hands the root's state, as drawn, to the carousel, again whenever it changes. */
+  const sync = (state: CarouselState) => () => {
+    onState({
+      index: state.index,
+      count: state.count,
+      atStart: state.atStart,
+      atEnd: state.atEnd,
+    })
+  }
+
+  onMount(() => setApi?.(api))
+
+  const scrollPrev = () => actions.current?.goToPrevious()
+  const scrollNext = () => actions.current?.goToNext()
 
   setContext<CarouselContext>(CAROUSEL, {
+    api,
     get orientation() {
       return orientation
-    },
-    get options() {
-      return { ...opts, axis: (orientation === "horizontal" ? "x" : "y") as "x" | "y" }
-    },
-    get plugins() {
-      return plugins ?? []
     },
     get canScrollPrev() {
       return canScrollPrev
@@ -52,34 +96,37 @@
     get canScrollNext() {
       return canScrollNext
     },
-    init(embla) {
-      api = embla
-      read(embla)
-      embla.on("reInit", read).on("select", read)
-      setApi?.(embla)
-    },
-    scrollPrev: () => api?.scrollPrev(),
-    scrollNext: () => api?.scrollNext(),
+    scrollPrev,
+    scrollNext,
   })
 
   function onkeydown(event: KeyboardEvent) {
     if (event.key === "ArrowLeft") {
       event.preventDefault()
-      api?.scrollPrev()
+      scrollPrev()
     } else if (event.key === "ArrowRight") {
       event.preventDefault()
-      api?.scrollNext()
+      scrollNext()
     }
   }
 </script>
 
-<div
+<CarouselPrimitive.Root
+  {orientation}
+  {loop}
+  {autoplay}
+  actionsRef={actions}
   role="region"
   aria-roledescription="carousel"
   data-slot="carousel"
+  dir={opts?.direction}
   {...rest}
-  class={className} sx={carousel.root}
+  sx={[carousel.root, className as Sx]}
   onkeydowncapture={onkeydown}
 >
-  {@render children?.()}
-</div>
+  {#snippet child({ props, state })}
+    <div {...props} {@attach sync(state)}>
+      {@render children?.()}
+    </div>
+  {/snippet}
+</CarouselPrimitive.Root>

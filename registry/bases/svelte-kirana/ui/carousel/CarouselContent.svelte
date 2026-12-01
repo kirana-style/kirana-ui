@@ -1,5 +1,6 @@
 <script lang="ts">
-  import emblaCarouselSvelte from "embla-carousel-svelte"
+  import type { Sx } from "@kirana-style/core"
+  import { Carousel as CarouselPrimitive } from "@kirana-ui/svelte/carousel"
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
 
@@ -19,17 +20,17 @@
   const context = useCarousel()
 </script>
 
-<!-- The viewport Embla moves: its action, with the carousel's options and plugins. -->
-<div
-  use:emblaCarouselSvelte={{ options: context.options, plugins: context.plugins }}
-  onemblaInit={(event) => context.init(event.detail)}
-  sx={carousel.viewport}
-  data-slot="carousel-content"
->
-  <div
+<!-- The clipping box, and inside it the view that scrolls. -->
+<div sx={carousel.viewport} data-slot="carousel-content">
+  <CarouselPrimitive.Viewport
     {...rest}
-    class={className} sx={context.orientation === "horizontal" ? carousel.content : carousel.contentVertical}
+    sx={[
+      context.orientation === "horizontal"
+        ? [carousel.content, carousel.scrollerKirana]
+        : [carousel.contentVertical, carousel.scrollerVerticalKirana],
+      className as Sx,
+    ]}
   >
     {@render children?.()}
-  </div>
+  </CarouselPrimitive.Viewport>
 </div>

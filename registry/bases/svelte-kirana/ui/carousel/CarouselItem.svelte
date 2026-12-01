@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Sx } from "@kirana-style/core"
+  import { Carousel as CarouselPrimitive } from "@kirana-ui/svelte/carousel"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
 
@@ -18,6 +20,6 @@
   const context = useCarousel()
 </script>
 
-<div role="group" aria-roledescription="slide" data-slot="carousel-item" {...rest} class={className} sx={context.orientation === 'horizontal' ? carousel.item : carousel.itemVertical}>
+<CarouselPrimitive.Item role="group" aria-roledescription="slide" data-slot="carousel-item" {...rest} sx={[context.orientation === 'horizontal' ? carousel.item : carousel.itemVertical, carousel.itemKirana, className as Sx]}>
   {@render children?.()}
-</div>
+</CarouselPrimitive.Item>

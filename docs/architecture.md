@@ -434,24 +434,28 @@ family's own headless library (`@kirana-ui/react`), with all 64 components and
 every example, block and chart React's Base UI base has; each part takes its
 Base UI twin's props. Where upstream uses a widget of its own and the primitives
 have the component, the part is on the primitive with the widget's props (Command
-for cmdk, Input OTP for `input-otp`, Resizable for `react-resizable-panels`); the
-carousel stays on Embla, Sonner on its library and the Message Scroller on
-shadcn/ui's, whose examples use what the primitives do not have yet. The
+for cmdk, Input OTP for `input-otp`, Resizable for `react-resizable-panels`,
+Carousel for Embla, scrolling natively, its `plugins` the primitive's
+`autoplay` and its `align` `start` alone, Message Scroller for shadcn/ui's,
+keeping its provider, hooks and props); Sonner stays on its library. The
 primitives write Base UI's attribute names, so a project installed for `kirana`
 keeps Base UI's state keys and needs no keys of its own. **Vue's fourth base is Kirana UI
 Primitives too** (`registry/bases/vue-kirana`, at `/preview/vue/kirana/`, on
-`@kirana-ui/vue`), with all of Vue's 61 components: its parts take their Ark UI twins' props
+`@kirana-ui/vue`), with all of Vue's 61 components and the Message Scroller, which only the
+Kirana UI bases have beside React's: its parts take their Ark UI twins' props
 (`v-model`, `default-value`, `checked-change` given `{ checked }`), the plain
 components are Vue's own, and the ones on Reka UI's `Primitive` take the
 primitives' (`@kirana-ui/vue/primitive`), with the same `as` and `as-child`. **Svelte's fourth base is Kirana UI Primitives as
 well** (`registry/bases/svelte-kirana`, at `/preview/svelte/kirana/`, on
-`@kirana-ui/svelte`), with all 61 of Svelte's components, the toast among them,
+`@kirana-ui/svelte`), with all 61 of Svelte's components and the Message Scroller, the toast among them,
 which its Bits UI twin lacks: its parts take the Ark UI twin's props, as the Bits
-UI base's do. **Solid's second base
+UI base's do. On both, the carousel is the primitives' Carousel, as on React's,
+with `autoplay` in place of `plugins`. **Solid's second base
 is Kirana UI Primitives** (`registry/bases/solid-kirana`, at
 `/preview/solid/kirana/`, on `@kirana-ui/solid`), with all 61 of Solid's
-components: its parts take the Ark UI twin's props, Ark's `asChild` becoming a
-part's `render`. It runs on **Solid 2**, which `@kirana-ui/solid` needs, in the
+components and the Message Scroller: its parts take the Ark UI twin's props, Ark's `asChild` becoming a
+part's `render`, and its carousel is the primitives' Carousel, as on React's, with `autoplay` in
+place of `plugins`. It runs on **Solid 2**, which `@kirana-ui/solid` needs, in the
 app that ui-sdk's base is in (below). Every Kirana UI base draws the calendar with the primitives' own
 Calendar (several days, several months, the month held by the caller), as
 react-day-picker's markup and attributes, so `calendar.styles.ts` serves them
@@ -461,7 +465,8 @@ second base is Kirana UI Primitives too** (`registry/bases/angular-kirana`, at
 keeps its selector, inputs and outputs and takes its primitive as a host
 directive, since the primitives' selectors are the registry's (`kuiDialog` …);
 a content part draws the primitives' structural portal in its template around
-the caller's children. **Solid's third base is ui-sdk**
+the caller's children, and its Message Scroller is the primitives' too. Its carousel is the primitives' Carousel too, `[autoplay]` in place of
+`[plugins]`, and `(setApi)` emits the same api object as React's. **Solid's third base is ui-sdk**
 (`registry/bases/solid-uisdk`, at `/preview/solid/uisdk/`), on **Solid 2**:
 ui-sdk's Solid adapter needs Solid 2, as Kirana UI Primitives' does, and Ark
 UI's runs on Solid 1. So the two build in an app of their own
