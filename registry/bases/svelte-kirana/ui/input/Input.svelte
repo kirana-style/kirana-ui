@@ -21,7 +21,7 @@
 
 <Input
   data-slot="input"
-  {...rest as Record<string, unknown>}
+  {...rest}
   value={value === undefined || value === null ? undefined : String(value)}
   onValueChange={(next: string) => (value = next)}
   sx={[input, className as Sx]}

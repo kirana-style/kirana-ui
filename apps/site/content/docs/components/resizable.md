@@ -32,13 +32,23 @@ keywords:
 
 ## About
 
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 The `Resizable` component is built on top of
 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) by
 [bvaughn](https://github.com/bvaughn).
 
+<!-- ::end:only -->
+
 <!-- ::start:only react/kirana -->
 
-On Kirana UI it is built on Kirana UI's [Resizable](/docs/primitives/components/resizable) instead. A panel's `defaultSize`, `minSize` and `maxSize` are percentages (`"25%"`); a group takes `defaultLayout` and `onLayoutChange` by panel id.
+The `Resizable` component is built on Kirana UI's [Resizable](/docs/primitives/components/resizable). A panel's `defaultSize`, `minSize` and `maxSize` are shares of the group (`"25%"`) or lengths (`"200px"`), and a panel can be `collapsible`; a group takes `defaultLayout` and `onLayoutChange` by panel id.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+The resizable is built on Kirana UI's [Resizable](/docs/primitives/components/resizable).
 
 <!-- ::end:only -->
 
@@ -176,11 +186,21 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See Kirana UI's [Resizable](/docs/primitives/components/resizable) for the parts it is built on.
+
+<!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only angular/kirana,angular/ng -->
+<!-- ::start:only angular/ng -->
 
 Angular's is the registry's own, drawing `react-resizable-panels`' markup: the group's `orientation` and `layoutChange` (every panel's size, in percent), each panel's `defaultSize`, `minSize` and `maxSize`, and the handle's `withHandle`.
 
