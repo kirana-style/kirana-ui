@@ -1,6 +1,9 @@
-import { REGEXP_ONLY_DIGITS } from "input-otp"
-
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp"
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  REGEXP_ONLY_DIGITS,
+} from "../ui/input-otp"
 import { page } from "../../../styles/page.styles"
 
 export default function InputOTPFourDigits() {

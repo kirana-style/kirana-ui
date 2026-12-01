@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
-  import { PaneGroup } from "paneforge"
-  import { setContext } from "svelte"
+  import { Resizable } from "@kirana-ui/svelte/resizable"
+  import { getContext, setContext } from "svelte"
   import type { Snippet } from "svelte"
 
   import { resizable } from "../../../../styles/resizable.styles"
@@ -10,9 +10,9 @@
   import type { PanelEntry, PanelsContext } from "./context"
 
   /**
-   * paneforge's group. The panels are named on the group (`panels`, `defaultSize`), as on the Ark
-   * UI parts, where paneforge sizes each pane: each pane reads its own entry by its id.
-   * `onResize` gets the sizes as `details.size`, the Ark UI parts' shape.
+   * Kirana UI's resizable group, with Svelte's Ark UI parts' props: the panels by id (`panels`,
+   * each with its limits) and their shares in order (`defaultSize`), which each panel reads by its
+   * id. `onResize` gets the sizes as `details.size`, the Ark UI parts' shape.
    */
   let {
     panels,
@@ -32,18 +32,25 @@
     [attribute: string]: unknown
   } = $props()
 
+  // Inside another group's panel: the outer group's panels are there to find.
+  const nested = getContext<PanelsContext | undefined>(PANELS) !== undefined
   setContext<PanelsContext>(PANELS, {
     panels: () => panels,
     defaultSize: () => defaultSize,
   })
 </script>
 
-<PaneGroup
+<Resizable.Group
   data-slot="resizable-panel-group"
-  direction={orientation}
-  onLayoutChange={(layout: number[]) => onResize?.({ size: layout })}
+  {orientation}
+  onSizesChange={(sizes: number[]) => onResize?.({ size: sizes })}
   {...rest}
-  sx={[resizable.group, className as Sx]}
+  sx={[
+    resizable.group,
+    resizable.groupKirana,
+    nested && resizable.groupNestedKirana,
+    className as Sx,
+  ]}
 >
   {@render children?.()}
-</PaneGroup>
+</Resizable.Group>

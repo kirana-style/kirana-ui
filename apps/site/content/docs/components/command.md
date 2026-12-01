@@ -44,7 +44,13 @@ keywords:
 
 ## About
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana -->
+
+The `<Command />` component is built on Kirana UI's [Command](/docs/primitives/components/command), and takes cmdk's props: `shouldFilter`, `filter`, an item's `value`, `keywords` and `onSelect`. It has no controlled highlighted item and no `forceMount`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/uisdk -->
 
 The `<Command />` component uses the [`cmdk`](https://github.com/dip/cmdk) component by [Dip](https://www.dip.org/).
 
@@ -323,7 +329,13 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana -->
+
+See Kirana UI's [Command](/docs/primitives/components/command) for the parts it is built on.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/uisdk -->
 
 See the [cmdk](https://github.com/dip/cmdk) documentation for more information.
 

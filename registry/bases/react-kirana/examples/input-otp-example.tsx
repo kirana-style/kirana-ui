@@ -3,7 +3,14 @@ import { css } from "@kirana-style/core"
 import { axes } from "../../../core/axes"
 
 import * as React from "react"
-import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
+import {
+  REGEXP_ONLY_DIGITS,
+  REGEXP_ONLY_DIGITS_AND_CHARS,
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "../ui/input-otp"
 
 import { Example, ExampleWrapper } from "../components/example"
 import { Button } from "../ui/button"
@@ -16,12 +23,6 @@ import {
   CardTitle,
 } from "../ui/card"
 import { Field, FieldDescription, FieldError, FieldLabel } from "../ui/field"
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "../ui/input-otp"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import {
   containerSize,

@@ -34,6 +34,14 @@ export const resizable = {
   // A group inside another's panel shrinks with it, as react-resizable-panels' does.
   groupNestedKirana: css({ minWidth: 0, minHeight: 0 }),
   panelKirana: css({ display: "flex", maxWidth: "100%", maxHeight: "100%" }),
+  // What React's panel holds, in a box that fills it and scrolls, as react-resizable-panels wraps
+  // a panel's children: a block inside takes the panel's whole width.
+  panelContentKirana: css({
+    flexGrow: 1,
+    maxWidth: "100%",
+    maxHeight: "100%",
+    overflow: "auto",
+  }),
   handleKirana: css({ flexShrink: 0 }),
   // cn-resizable-handle
   handle: css({

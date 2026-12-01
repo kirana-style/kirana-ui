@@ -1,7 +1,7 @@
 import { css } from "@kirana-style/core"
 
 import * as React from "react"
-import type { Layout } from "react-resizable-panels"
+import type { Layout } from "../ui/resizable"
 
 import { Example, ExampleWrapper } from "../components/example"
 import {

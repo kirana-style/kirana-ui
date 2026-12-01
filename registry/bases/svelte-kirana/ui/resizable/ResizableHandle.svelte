@@ -1,17 +1,16 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
-  import { PaneResizer } from "paneforge"
+  import { Resizable } from "@kirana-ui/svelte/resizable"
 
   import { resizable } from "../../../../styles/resizable.styles"
 
   /**
-   * paneforge's resizer, a div that never shrinks, as react-resizable-panels' handle (its inline
-   * `flex-shrink`). `id` names the two panels it sits between on the Ark UI parts (`"a:b"`);
-   * paneforge finds them from the handle's place, so it is the element's own id here.
+   * Kirana UI's handle, which never shrinks. `id` names the two panels it sits between on the Ark
+   * UI parts (`"a:b"`); Kirana UI's handle knows them by its place, so it is declared and left out.
    */
   let {
-    id,
+    id: _id,
     withHandle = false,
     class: className,
     ...rest
@@ -23,14 +22,12 @@
   } = $props()
 </script>
 
-<PaneResizer
+<Resizable.Handle
   data-slot="resizable-handle"
-  {id}
-  style="flex-shrink: 0"
   {...rest}
-  sx={[resizable.handle, className as Sx]}
+  sx={[resizable.handle, resizable.handleKirana, className as Sx]}
 >
   {#if withHandle}
     <div sx={resizable.grip}></div>
   {/if}
-</PaneResizer>
+</Resizable.Handle>
