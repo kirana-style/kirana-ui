@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Carousel as CarouselPrimitive } from "@kirana-ui/vue/carousel"
 import { useSx } from "@kirana-style/core/vue"
 
 import { carousel } from "../../../../styles/carousel.styles"
@@ -11,16 +12,17 @@ const { orientation } = useCarousel()
 </script>
 
 <template>
-  <div
+  <CarouselPrimitive.Item
     role="group"
     aria-roledescription="slide"
     data-slot="carousel-item"
     v-bind="attrs"
     :sx="[
       orientation === 'horizontal' ? carousel.item : carousel.itemVertical,
+      carousel.itemKirana,
       sx,
     ]"
   >
     <slot />
-  </div>
+  </CarouselPrimitive.Item>
 </template>

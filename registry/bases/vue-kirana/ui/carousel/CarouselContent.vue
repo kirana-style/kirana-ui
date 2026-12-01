@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Carousel as CarouselPrimitive } from "@kirana-ui/vue/carousel"
 import { useSx } from "@kirana-style/core/vue"
 
 import { carousel } from "../../../../styles/carousel.styles"
@@ -7,25 +8,21 @@ import { useCarousel } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const { sx, attrs } = useSx()
-const { carouselRef, orientation } = useCarousel()
+const { orientation } = useCarousel()
 </script>
 
 <template>
-  <div
-    :ref="(el) => (carouselRef = el as HTMLElement | undefined)"
-    :sx="carousel.viewport"
-    data-slot="carousel-content"
-  >
-    <div
+  <div :sx="carousel.viewport" data-slot="carousel-content">
+    <CarouselPrimitive.Viewport
       v-bind="attrs"
       :sx="[
         orientation === 'horizontal'
-          ? carousel.content
-          : carousel.contentVertical,
+          ? [carousel.content, carousel.scrollerKirana]
+          : [carousel.contentVertical, carousel.scrollerVerticalKirana],
         sx,
       ]"
     >
       <slot />
-    </div>
+    </CarouselPrimitive.Viewport>
   </div>
 </template>

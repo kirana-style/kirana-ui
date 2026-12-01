@@ -2,8 +2,17 @@
 title: Chat
 description: The thread. Message Scroller keeps your place while the reply streams.
 section: ai-elements
-variants: [react/kirana, react/base, react/aria, react/uisdk]
-keywords: [chat, ai elements, agent, chat]
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    svelte/kirana,
+    solid/kirana,
+  ]
+keywords: [chat, ai elements, agent, chat, vue, svelte, solid]
 ---
 
 # Chat

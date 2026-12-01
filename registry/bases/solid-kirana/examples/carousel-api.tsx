@@ -50,7 +50,7 @@ export default function CarouselApiExample() {
     }),
   }
 
-  // The selected slide and the count, read from Embla whenever it selects one.
+  // The selected slide and the count, read from the carousel whenever it selects one.
   const [current, setCurrent] = createSignal(0)
   const [count, setCount] = createSignal(0)
   function setApi(api: CarouselApi) {

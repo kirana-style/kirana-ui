@@ -1,7 +1,6 @@
 import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
-import Autoplay from "embla-carousel-autoplay"
 import {
   breakpoint,
   containerSize,
@@ -41,9 +40,6 @@ const styles = {
   }),
 }
 
-// One Autoplay for the carousel's life, created once.
-const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
-
 @Component({
   selector: "carousel-plugin",
   imports: [
@@ -58,13 +54,7 @@ const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
   ],
   template: `
     <div [sx]="page.example">
-      <div
-        kuiCarousel
-        [plugins]="[plugin]"
-        [sx]="styles.frame10"
-        (mouseenter)="plugin.stop()"
-        (mouseleave)="plugin.reset()"
-      >
+      <div kuiCarousel [autoplay]="autoplay" [sx]="styles.frame10">
         <div kuiCarouselContent>
           @for (
             _ of Array.from({ length: 5 });
@@ -90,7 +80,9 @@ const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
 })
 export default class CarouselPlugin {
   protected readonly styles = styles
-  protected readonly plugin = plugin
+  // This base's carousel plays by itself and waits while the pointer is over it: Embla's
+  // Autoplay plugin, its `stop` on entering and `reset` on leaving, are its `autoplay`.
+  protected readonly autoplay = { delay: 2000, stopOnInteraction: true }
   protected readonly page = page
   protected readonly Array = Array
 }

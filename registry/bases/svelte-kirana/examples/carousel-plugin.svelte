@@ -1,6 +1,5 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
-  import Autoplay from "embla-carousel-autoplay"
   import { Card, CardContent } from "../ui/card"
   import {
     Carousel,
@@ -39,13 +38,12 @@
       fontWeight: fontWeight.semibold,
     }),
   }
-
-  // One Autoplay for the carousel's life, created once.
-  const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
 </script>
 
 <div sx={page.example}>
-  <Carousel plugins={[plugin]} sx={styles.frame10} onmouseenter={() => { plugin.stop() }} onmouseleave={() => { plugin.reset() }}>
+  <!-- It plays by itself and waits while the pointer is over it, as Embla's Autoplay plugin,
+  stopped on entering and reset on leaving, does. -->
+  <Carousel autoplay={{ delay: 2000, stopOnInteraction: true }} sx={styles.frame10}>
     <CarouselContent>
       {#each Array.from({ length: 5 }) as _, index (index)}
         <CarouselItem>

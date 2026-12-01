@@ -4,7 +4,8 @@
  * `cn-message-scroller*` rules of its style files (MIT). Only the content's gap differs by style.
  *
  * The scroll button is a Button the part renders, sliding in from the edge it scrolls to while
- * there is more to scroll (`data-active`).
+ * there is more to scroll (`data-active`). On the Kirana UI bases it is over Kirana Primitives'
+ * message scroller.
  */
 import { css, select } from "@kirana-style/core"
 
@@ -15,20 +16,39 @@ import { scrollFadeB } from "./scroll-fade.styles"
 
 const { vega, maia, luma, rhea, sera } = axes.style
 
-const ACTIVE = '[data-active="true"]'
-const IDLE = '[data-active="false"]'
-const AT_END = '[data-direction="end"]'
-const AT_START = '[data-direction="start"]'
+/*
+ * The button's state: shadcn/ui's library writes `data-active="true"|"false"` and
+ * `data-direction="end"|"start"` (as React's Kirana UI part does too, over its primitive), and
+ * Kirana Primitives' button writes `data-active` present (`""`) or absent and
+ * `data-direction="bottom"|"top"`, which the other frameworks' Kirana UI parts leave as they are.
+ * `@kirana-style/states/kirana-ui` does not name these yet (KF-161), so they are written out here,
+ * one key per value so that Kirana sees which exclude each other: idle is the base value, active
+ * each vocabulary's key over it, and a direction each vocabulary's key.
+ */
+const ON = '[data-active="true"]'
+const ON_KIRANA = '[data-active=""]'
+const END = '[data-direction="end"]'
+const END_KIRANA = '[data-direction="bottom"]'
+const START = '[data-direction="start"]'
+const START_KIRANA = '[data-direction="top"]'
 
 /**
  * Its slide: centred on the scroller, off its edge while idle, and pressed in 1px as Button is
  * (`active:translate-y-px`, which Tailwind composes with the centring and Kirana would not: the
  * Button's own pressed `translate` would drop the `-50%`, and the button jump sideways).
  */
+const shown = (x: string) => ({ base: `${x} 0`, ":active": `${x} 1px` })
+const off = (x: string, edge: string) => ({
+  base: `${x} ${edge}`,
+  [ON]: shown(x),
+  [ON_KIRANA]: shown(x),
+})
 const slide = (x: string) => ({
   base: `${x} 0`,
-  ":active": `${x} 1px`,
-  [IDLE]: { [AT_END]: `${x} 100%`, [AT_START]: `${x} -100%` },
+  [END]: off(x, "100%"),
+  [END_KIRANA]: off(x, "100%"),
+  [START]: off(x, "-100%"),
+  [START_KIRANA]: off(x, "-100%"),
 })
 
 export const messageScroller = {
@@ -83,11 +103,11 @@ export const messageScroller = {
     position: "absolute",
     insetInlineStart: "50%",
     translate: { "*": null, ...slide("-50%"), ":dir(rtl)": slide("50%") },
-    scale: { [IDLE]: "0.95", [ACTIVE]: "1" },
-    opacity: { [IDLE]: 0, [ACTIVE]: 1 },
-    pointerEvents: { [IDLE]: "none" },
-    bottom: { [AT_END]: space[4] },
-    top: { [AT_START]: space[4] },
+    scale: { base: "0.95", [ON]: "1", [ON_KIRANA]: "1" },
+    opacity: { base: 0, [ON]: 1, [ON_KIRANA]: 1 },
+    pointerEvents: { base: "none", [ON]: "auto", [ON_KIRANA]: "auto" },
+    bottom: { [END]: space[4], [END_KIRANA]: space[4] },
+    top: { [START]: space[4], [START_KIRANA]: space[4] },
     borderColor: { "*": null, base: theme.border },
     backgroundColor: {
       "*": null,
@@ -96,13 +116,21 @@ export const messageScroller = {
     },
     color: { "*": null, base: theme.foreground, ":hover": theme.foreground },
     transitionProperty: { "*": null, base: "translate, scale, opacity" },
-    transitionDuration: { "*": null, base: duration[200], [IDLE]: "400ms" },
+    transitionDuration: {
+      "*": null,
+      base: "400ms",
+      [ON]: duration[200],
+      [ON_KIRANA]: duration[200],
+    },
     transitionTimingFunction: {
       "*": null,
-      [IDLE]: "cubic-bezier(0.7, 0, 0.84, 0)",
-      [ACTIVE]: "cubic-bezier(0.23, 1, 0.32, 1)",
+      base: "cubic-bezier(0.7, 0, 0.84, 0)",
+      [ON]: "cubic-bezier(0.23, 1, 0.32, 1)",
+      [ON_KIRANA]: "cubic-bezier(0.23, 1, 0.32, 1)",
     },
     // `data-[direction=start]:[&_svg]:rotate-180`: the arrow points up.
-    [select.descendant("svg")]: { rotate: { [AT_START]: "180deg" } },
+    [select.descendant("svg")]: {
+      rotate: { [START]: "180deg", [START_KIRANA]: "180deg" },
+    },
   }),
 }

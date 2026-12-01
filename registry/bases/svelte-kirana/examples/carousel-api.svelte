@@ -49,7 +49,7 @@
     }),
   }
 
-  // The selected slide and the count, read from Embla whenever it selects one.
+  // The selected slide and the count, read from the api whenever it selects one.
   let current = $state(0)
   let count = $state(0)
   function setApi(api: CarouselApi) {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
+  import { Carousel as CarouselPrimitive } from "@kirana-ui/svelte/carousel"
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import type { button } from "../../../../styles/button.styles"
@@ -25,11 +26,13 @@
   const context = useCarousel()
 </script>
 
-<Button data-slot="carousel-previous" variant={variant} size={size} sx={[context.orientation === 'horizontal'
-        ? carousel.previous
-        : carousel.previousVertical, className as Sx]} disabled={!context.canScrollPrev} {...rest} onclick={context.scrollPrev}>
-  <IconPlaceholder lucide="ChevronLeftIcon" tabler="IconChevronLeft" hugeicons="ArrowLeft01Icon" phosphor="CaretLeftIcon" remixicon="RiArrowLeftSLine" sx={carousel.flip} />
-  <span sx={visuallyHidden}>
-    Previous slide
-  </span>
-</Button>
+<CarouselPrimitive.Previous {...rest}>
+  {#snippet child({ props })}
+    <Button {...props} data-slot="carousel-previous" {variant} {size} sx={[context.orientation === "horizontal" ? carousel.previous : carousel.previousVertical, className as Sx]}>
+      <IconPlaceholder lucide="ChevronLeftIcon" tabler="IconChevronLeft" hugeicons="ArrowLeft01Icon" phosphor="CaretLeftIcon" remixicon="RiArrowLeftSLine" sx={carousel.flip} />
+      <span sx={visuallyHidden}>
+        Previous slide
+      </span>
+    </Button>
+  {/snippet}
+</CarouselPrimitive.Previous>

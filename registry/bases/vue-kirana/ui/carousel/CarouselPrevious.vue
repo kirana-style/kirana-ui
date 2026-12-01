@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Carousel as CarouselPrimitive } from "@kirana-ui/vue/carousel"
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
@@ -17,32 +18,31 @@ const { variant = "outline", size = "icon-sm" } = defineProps<{
   size?: ButtonVariants["size"]
 }>()
 const { sx, attrs } = useSx()
-const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+const { orientation } = useCarousel()
 </script>
 
 <template>
-  <Button
-    data-slot="carousel-previous"
-    :variant="variant"
-    :size="size"
-    :sx="[
-      orientation === 'horizontal'
-        ? carousel.previous
-        : carousel.previousVertical,
-      sx,
-    ]"
-    :disabled="!canScrollPrev"
-    v-bind="attrs"
-    @click="scrollPrev"
-  >
-    <IconPlaceholder
-      lucide="ChevronLeftIcon"
-      tabler="IconChevronLeft"
-      hugeicons="ArrowLeft01Icon"
-      phosphor="CaretLeftIcon"
-      remixicon="RiArrowLeftSLine"
-      :sx="carousel.flip"
-    />
-    <span :sx="visuallyHidden">Previous slide</span>
-  </Button>
+  <CarouselPrimitive.Previous v-bind="attrs" as-child>
+    <Button
+      data-slot="carousel-previous"
+      :variant="variant"
+      :size="size"
+      :sx="[
+        orientation === 'horizontal'
+          ? carousel.previous
+          : carousel.previousVertical,
+        sx,
+      ]"
+    >
+      <IconPlaceholder
+        lucide="ChevronLeftIcon"
+        tabler="IconChevronLeft"
+        hugeicons="ArrowLeft01Icon"
+        phosphor="CaretLeftIcon"
+        remixicon="RiArrowLeftSLine"
+        :sx="carousel.flip"
+      />
+      <span :sx="visuallyHidden">Previous slide</span>
+    </Button>
+  </CarouselPrimitive.Previous>
 </template>
