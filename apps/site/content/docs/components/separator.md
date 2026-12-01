@@ -85,3 +85,9 @@ See the [Base UI Separator](https://base-ui.com/react/components/separator#api-r
 See the [React Aria Separator](https://react-aria.adobe.com/Separator#api) documentation.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana -->
+
+See the primitives' [Separator](/docs/primitives/components/separator) page.
+
+<!-- ::end:only -->
