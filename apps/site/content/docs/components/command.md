@@ -46,7 +46,13 @@ keywords:
 
 <!-- ::start:only react/kirana -->
 
-The `<Command />` component is built on Kirana UI's [Command](/docs/primitives/components/command), and takes cmdk's props: `shouldFilter`, `filter`, an item's `value`, `keywords` and `onSelect`. It has no controlled highlighted item and no `forceMount`.
+The `<Command />` component is built on Kirana UI's [Command](/docs/primitives/components/command), and takes cmdk's props: `shouldFilter`, `filter`, an item's `value`, `keywords` and `onSelect`. `highlightedValue` holds the highlighted item, and `alwaysRender` keeps an item or a group whatever is typed.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+The command is built on Kirana UI's [Command](/docs/primitives/components/command).
 
 <!-- ::end:only -->
 
@@ -329,7 +335,7 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 See Kirana UI's [Command](/docs/primitives/components/command) for the parts it is built on.
 
@@ -377,7 +383,7 @@ See the [Ark UI Listbox](https://ark-ui.com/solid/docs/components/listbox#api-re
 
 <!-- ::end:only -->
 
-<!-- ::start:only angular/kirana,angular/ng -->
+<!-- ::start:only angular/ng -->
 
 Angular's is the registry's own, as cmdk's: `<div kuiCommand>` holding `<div kuiCommandInput placeholder="…">` and `<div kuiCommandList>`, each item `<div kuiCommandItem (select)="…">` matched by its `value` (its text when not given) and `keywords`. `shouldFilter` false leaves the filtering to you. `<kui-command-dialog [(open)]>` holds the command's state itself, so its input and list go straight inside it.
 

@@ -32,11 +32,15 @@ keywords:
 
 ## About
 
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 Input OTP is built on top of [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz).
 
-<!-- ::start:only react/kirana -->
+<!-- ::end:only -->
 
-On Kirana UI it is built on Kirana UI's [One-Time Code](/docs/primitives/components/otp) instead, with that package's props.
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+Input OTP is built on Kirana UI's [One-Time Code](/docs/primitives/components/otp).
 
 <!-- ::end:only -->
 
@@ -261,11 +265,21 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 See the [input-otp](https://input-otp.rodz.dev) documentation for more information.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See Kirana UI's [One-Time Code](/docs/primitives/components/otp) for the parts it is built on.
+
+<!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only angular/kirana,angular/ng -->
+<!-- ::start:only angular/ng -->
 
 Angular's is the registry's own, drawn as the `input-otp` package React's is built on draws it (one input over the slots): `maxLength`, `[(value)]` or `defaultValue`, `type` (`numeric`, `alphanumeric`, `alphabetic`), `disabled`, and `complete` once every slot is filled.
 

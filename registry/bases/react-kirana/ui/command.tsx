@@ -20,12 +20,8 @@ import { InputGroup, InputGroupAddon } from "./input-group"
 
 type Props<P> = Omit<P, "className"> & { sx?: Sx }
 
-/**
- * What a Command hands its parts: where each item's `onSelect` is heard, by the value the menu is
- * told, and the input's own text and change, which the root holds.
- */
+/** What a Command hands its input: the input's own text and change, which the root holds. */
 type CommandContextValue = {
-  register: (id: string, select: () => void) => () => void
   setInputValue: (value: string | undefined) => void
   setInputChange: (change: ((search: string) => void) | undefined) => void
 }
@@ -43,7 +39,6 @@ function Command({
   label,
   inputValue,
   onInputValueChange,
-  onSelect,
   sx,
   ...props
 }: Props<Omit<React.ComponentProps<typeof CommandPrimitive.Root>, "filter">> & {
@@ -54,19 +49,12 @@ function Command({
   /** The menu's accessible name. */
   label?: string
 }) {
-  const selects = React.useRef(new Map<string, () => void>())
   const inputChange = React.useRef<((search: string) => void) | undefined>(
     undefined
   )
   const [ownInputValue, setInputValue] = React.useState<string>()
   const context = React.useMemo<CommandContextValue>(
     () => ({
-      register(id, select) {
-        selects.current.set(id, select)
-        return () => {
-          selects.current.delete(id)
-        }
-      },
       setInputValue,
       setInputChange(change) {
         inputChange.current = change
@@ -92,10 +80,6 @@ function Command({
         onInputValueChange={(value, details) => {
           onInputValueChange?.(value, details)
           inputChange.current?.(value)
-        }}
-        onSelect={(value, details) => {
-          selects.current.get(value)?.()
-          onSelect?.(value, details)
         }}
         {...props}
         {...styleProps(command.root, sx)}
@@ -263,7 +247,6 @@ function CommandSeparator({
 function CommandItem({
   value,
   onSelect,
-  ref,
   sx,
   children,
   ...props
@@ -278,37 +261,13 @@ function CommandItem({
   /** Heard when it is chosen: pressed, or Enter while it is highlighted. */
   onSelect?: (value: string) => void
 }) {
-  const context = React.useContext(CommandContext)
-  // The menu is told this id, so a chosen item is found whatever its text.
-  const id = React.useId()
-  const element = React.useRef<HTMLDivElement | null>(null)
-  const latest = React.useRef({ value, onSelect })
-  React.useLayoutEffect(() => {
-    latest.current = { value, onSelect }
-  })
-  React.useEffect(
-    () =>
-      context?.register(id, () => {
-        const own = latest.current
-        own.onSelect?.(own.value ?? element.current?.textContent?.trim() ?? "")
-      }),
-    [context, id]
-  )
-  const setRef = React.useCallback(
-    (node: HTMLDivElement | null) => {
-      element.current = node
-      if (typeof ref === "function") ref(node)
-      else if (ref) ref.current = node
-    },
-    [ref]
-  )
   return (
     <CommandPrimitive.Item
-      ref={setRef}
       data-slot="command-item"
       cmdk-item=""
-      value={id}
+      value={value}
       label={value}
+      onSelect={onSelect ? (chosen) => onSelect(chosen) : undefined}
       {...props}
       {...styleProps(command.item, sx)}
     >
