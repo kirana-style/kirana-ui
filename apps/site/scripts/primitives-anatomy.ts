@@ -113,11 +113,16 @@ function tidy(snippet: string, indent: number): string {
  * Without the id the fixture gives its component, which only its tests read: a page that draws
  * the component twice would have one id on two elements. The component makes its own.
  */
-const ownId = (snippet: string) =>
-  snippet.replace(
-    /^(<[\w.-]+(?:\s+[\w-]+)?)\s+(?:id|kui-id|\[kpId\])="[^"]*"/,
-    "$1"
+function ownId(snippet: string) {
+  const { end } = startTagEnd(snippet, 0)
+  return (
+    snippet
+      .slice(0, end)
+      .replace(/\s+(?:id|kui-id|\[kpId\])="[^"]*"/, "")
+      // A tag left with one attribute on a line of its own goes back on one line.
+      .replace(/^(<[\w.-]+)\n\s+([^\n]+)$/, "$1 $2") + snippet.slice(end)
   )
+}
 
 function find(
   framework: Framework,
@@ -167,9 +172,16 @@ for (const { name, first } of components()) {
     solid: find("solid", jsx),
     angular: find("angular", [
       ...(id ? [new RegExp(`\\skp${name}\\s[^>]*\\[kpId\\]="'${id}'"`)] : []),
-      ...["", "Root", "Group", "Viewport", "Textarea", "Trigger"].map(
-        (suffix) => directive(suffix)
-      ),
+      // The part the other frameworks begin with comes first: a toast's viewport, not its root.
+      ...[
+        ...(tag.includes(".") ? [tag.slice(tag.indexOf(".") + 1)] : []),
+        "",
+        "Root",
+        "Group",
+        "Viewport",
+        "Textarea",
+        "Trigger",
+      ].map((suffix) => directive(suffix)),
     ]),
     web: find("web", [
       ...(id ? [new RegExp(`<kui-${kebab(name)}\\s[^>]*kui-id="${id}"`)] : []),

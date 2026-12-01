@@ -12,15 +12,15 @@ keywords:
 Every component here is made the same way: a controller in plain TypeScript that holds the
 behaviour, and a few lines per framework that draw its parts. The building blocks are public.
 
-| Entry                         | What it holds                                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `@kirana-ui/core`             | The signals, `bindable`, `details`, `flag`, `mergeProps`, `bind`                                               |
-| `@kirana-ui/core/authoring`   | The behaviours: presence, popups, placement, lists, roving focus, typeahead, forms, geometry, direction        |
-| `@kirana-ui/react/runtime`    | What a part's component is made with; `vue`, `svelte` and `solid` have the same entry, Angular's is its one    |
-| `@kirana-ui/web/runtime`      | `defineElement`, for a custom element of your own                                                              |
-| `@kirana-ui/react/use-render` | `useRender` and `mergeProps`, for an element of your own that takes `render`                                   |
-| `@kirana-ui/vue/primitive`    | `Primitive`, the same for Vue; `@kirana-ui/solid/primitive` and `@kirana-ui/svelte/primitive` add `mergeProps` |
-| `@kirana-ui/core/testing`     | The checks, also `@kirana-ui/react/testing` and each adapter's: see [Testing](/docs/primitives/testing)        |
+| Entry                         | What it holds                                                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@kirana-ui/core`             | The signals, `bindable`, `details`, `flag`, `mergeProps`, `bind`                                                                                                                                             |
+| `@kirana-ui/core/authoring`   | The behaviours: presence, popups, placement, lists, roving focus, typeahead, forms, geometry, direction                                                                                                      |
+| `@kirana-ui/react/runtime`    | What a part's component is made with; `vue`, `svelte` and `solid` have the same entry (Vue's adds `BOOLEAN_ATTRIBUTE` and `booleanAttribute`, for a prop named as a boolean attribute), Angular's is its one |
+| `@kirana-ui/web/runtime`      | `defineElement`, for a custom element of your own                                                                                                                                                            |
+| `@kirana-ui/react/use-render` | `useRender` and `mergeProps`, for an element of your own that takes `render`                                                                                                                                 |
+| `@kirana-ui/vue/primitive`    | `Primitive`, the same for Vue; `@kirana-ui/solid/primitive` and `@kirana-ui/svelte/primitive` add `mergeProps`                                                                                               |
+| `@kirana-ui/core/testing`     | The checks, also `@kirana-ui/react/testing` and each adapter's: see [Testing](/docs/primitives/testing)                                                                                                      |
 
 ## A design system on the primitives
 

@@ -39,7 +39,7 @@ const DESCRIPTIONS: Record<string, string> = {
     "A button, or another element that acts as one, that can stay focusable while disabled.",
   Calendar: "A month of days to choose from: one day, or a first and a last.",
   Carousel:
-    "Slides that scroll one at a time, with buttons and the arrow keys.",
+    "Slides that scroll one at a time, with buttons, the arrow keys, a mouse's drag, or by themselves.",
   Checkbox:
     "A box that is checked, unchecked or indeterminate, and a form's own control.",
   CheckboxGroup:
@@ -72,7 +72,7 @@ const DESCRIPTIONS: Record<string, string> = {
   Menu: "A button that opens a list of actions, with submenus, checkboxes and radios.",
   Menubar: "A row of menus that work as one.",
   MessageScroller:
-    "A conversation that stays at its newest message unless the reader scrolls away.",
+    "A conversation that stays at its newest message unless the reader scrolls away, and brings a new turn to the top.",
   Meter: "A measure within a known range.",
   NavigationMenu:
     "Links with panels of more links, drawn in one shared viewport.",
@@ -86,7 +86,8 @@ const DESCRIPTIONS: Record<string, string> = {
   QrCode: "A QR code drawn as an SVG.",
   RadioGroup: "A set of options of which one is chosen.",
   Rating: "A score chosen from a row of items, whole or by halves.",
-  Resizable: "Panels whose sizes are dragged, or set with the keyboard.",
+  Resizable:
+    "Panels whose sizes are dragged, or set with the keyboard, and that can fold away.",
   ScrollArea: "A scrolling area with scrollbars the design draws.",
   Select: "A button that opens a list to choose one value from.",
   Separator: "A line between things, said to a screen reader as one.",

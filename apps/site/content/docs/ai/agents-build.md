@@ -21,7 +21,8 @@ lockfile. Nothing has to be fetched.
 ## The reference
 
 Every adapter's package has an `llms.txt` at its root: React, Vue, Svelte, Solid, Angular and
-`@kirana-ui/web`. In order, it holds:
+`@kirana-ui/web`. The web package's is shorter (its entries, how its elements are written, and
+the elements). In order, the others hold:
 
 | Section             | What it says                                                                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

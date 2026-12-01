@@ -47,9 +47,13 @@ export default function Demo({
         <MessageScroller.Viewport aria-label="Conversation" {...s.viewport}>
           <MessageScroller.Content {...s.content}>
             {messages.map((message, at) => (
-              <p key={at} {...(message.mine ? s.mine : s.theirs)}>
+              <MessageScroller.Item
+                key={at}
+                value={String(at)}
+                {...(message.mine ? s.mine : s.theirs)}
+              >
                 {message.text}
-              </p>
+              </MessageScroller.Item>
             ))}
           </MessageScroller.Content>
         </MessageScroller.Viewport>

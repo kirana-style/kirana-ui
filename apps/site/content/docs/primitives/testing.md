@@ -56,8 +56,9 @@ import {
 - one id on two elements.
 
 The first of these includes your page's own `data-*` attributes, which no part wrote.
-`data-testid` and the [agent bridge](/docs/ai/agent-bridge)'s marks (`data-agent-confirm`,
-`data-agent-hidden`, `data-agent-secret`) are accepted as they are. Name any other in
+`data-testid`, `data-kirana-portal` (the mark on what the library draws at the page's end) and the
+[agent bridge](/docs/ai/agent-bridge)'s marks (`data-agent-confirm`, `data-agent-hidden`,
+`data-agent-secret`) are accepted as they are. Name any other in
 `options.allow`, or the page always has faults:
 
 ```ts
