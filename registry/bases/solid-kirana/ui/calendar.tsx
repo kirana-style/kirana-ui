@@ -389,8 +389,10 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
     </span>
   )
 
+  // A day's fields are getters over the week the primitives show now: read where they are used,
+  // never at the top of the callback (Solid 2's `STRICT_READ_UNTRACKED`).
   const renderDay = (cellDay: PrimitiveDay) => {
-    const date = fromIso(cellDay.date)
+    const date = () => fromIso(cellDay.date)
     return (
       <CalendarPrimitive.Cell
         date={cellDay.date}
@@ -400,12 +402,14 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
             day={cellDay}
             state={state()}
             mode={mode()}
-            unavailable={isDisabled(date)}
-            empty={(cellDay.outside && !local.showOutsideDays) || beyond(date)}
+            unavailable={isDisabled(date())}
+            empty={
+              (cellDay.outside && !local.showOutsideDays) || beyond(date())
+            }
             second={local.showWeekNumber}
             focused={focused() === cellDay.date}
             locale={local.locale}
-            modifierClass={own(date)}
+            modifierClass={own(date())}
             onFocused={(on) =>
               setFocused((now) =>
                 on ? cellDay.date : now === cellDay.date ? null : now
@@ -521,18 +525,18 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
               <tbody>
                 <CalendarPrimitive.Weeks>
                   {(week) => {
-                    const number = weekNumber(fromIso(week[0].date))
+                    const number = () => weekNumber(fromIso(week[0].date))
                     return (
                       <tr sx={calendar.week}>
                         <Show when={local.showWeekNumber}>
                           <td
-                            aria-label={`Week ${number}`}
+                            aria-label={`Week ${number()}`}
                             scope="row"
                             role="rowheader"
                             sx={calendar.weekNumber}
                           >
                             <div sx={calendar.weekNumberCell}>
-                              {pad(number)}
+                              {pad(number())}
                             </div>
                           </td>
                         </Show>

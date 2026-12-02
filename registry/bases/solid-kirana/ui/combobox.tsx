@@ -322,9 +322,19 @@ function ComboboxCollection(props: {
   children?: (entry: { item: any; index: number }) => JSX.Element
 }) {
   const items = useContext(ComboboxGroupContext)
+  // Each entry's index is a getter, read where the caller uses it: it follows the
+  // filtered list, where a read at the top of the callback would not (Solid 2's
+  // `STRICT_READ_UNTRACKED`).
   return (
     <For each={items?.() ?? []}>
-      {(item, index) => props.children?.({ item, index: index() })}
+      {(item, index) =>
+        props.children?.({
+          item,
+          get index() {
+            return index()
+          },
+        })
+      }
     </For>
   )
 }
@@ -595,7 +605,14 @@ function ComboboxList(props: {
       {...styleProps(props.class, combobox.list, props.sx)}
     >
       <For each={ctx.items}>
-        {(item, index) => props.children?.({ item, index: index() })}
+        {(item, index) =>
+          props.children?.({
+            item,
+            get index() {
+              return index()
+            },
+          })
+        }
       </For>
     </ComboboxPrimitive.List>
   )
@@ -643,8 +660,11 @@ function ComboboxTrigger(props: {
     />
   )
   return (
+    // Keyed: the caller's function is handed as it is, since the part's `render` calls it once,
+    // as a component's body, where reading an accessor is Solid 2's `STRICT_READ_UNTRACKED`.
     <Show
       when={props.asChild}
+      keyed
       fallback={
         <ComboboxPrimitive.Trigger
           data-slot="combobox-trigger"
@@ -661,7 +681,7 @@ function ComboboxTrigger(props: {
           data-slot="combobox-trigger"
           {...rest}
           {...styleProps(props.class, combobox.triggerOwn, props.sx)}
-          render={asRender((childProps) => child()(childProps, chevron))}
+          render={asRender((childProps) => child(childProps, chevron))}
         />
       )}
     </Show>

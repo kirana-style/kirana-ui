@@ -284,7 +284,7 @@ export default function MessageScrollerStreaming() {
                           </span>
                         }
                       >
-                        {(next) => getMessageText(next())}
+                        {(next) => <>{getMessageText(next())}</>}
                       </Show>
                     </span>
                   </div>

@@ -281,7 +281,7 @@ export default function MessageScrollerDemo() {
                           </span>
                         }
                       >
-                        {(next) => getMessageText(next())}
+                        {(next) => <>{getMessageText(next())}</>}
                       </Show>
                     </span>
                   </div>

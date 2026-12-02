@@ -57,15 +57,15 @@ export default function ComboboxGroups() {
         <ComboboxContent>
           <ComboboxEmpty>No timezones found.</ComboboxEmpty>
           <ComboboxList>
-            {({ item: group, index }) => (
-              <ComboboxGroup items={group.items}>
-                <ComboboxLabel>{group.value}</ComboboxLabel>
+            {(entry) => (
+              <ComboboxGroup items={entry.item.items}>
+                <ComboboxLabel>{entry.item.value}</ComboboxLabel>
                 <ComboboxCollection>
                   {({ item }) => (
                     <ComboboxItem value={item}>{item}</ComboboxItem>
                   )}
                 </ComboboxCollection>
-                <Show when={index < timezones.length - 1}>
+                <Show when={entry.index < timezones.length - 1}>
                   <ComboboxSeparator />
                 </Show>
               </ComboboxGroup>

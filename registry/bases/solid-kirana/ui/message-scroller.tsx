@@ -13,6 +13,7 @@ import type {
   MessageScrollerInitial,
 } from "@kirana-ui/solid"
 import { MessageScroller as MessageScrollerPrimitive } from "@kirana-ui/solid/message-scroller"
+import { applyRef } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
@@ -334,12 +335,13 @@ function MessageScrollerRoot(props: RootProps) {
       actionsRef={context.actions}
       {...rest}
       {...styleProps(props.class, messageScroller.root, props.sx)}
-      ref={[
-        props.ref,
-        (element: HTMLElement) => {
-          root = element
-        },
-      ]}
+      // Read as the element arrives, never while the part renders: an array built in the body
+      // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
+      // takes only callbacks (LF-053).
+      ref={(element: HTMLElement) => {
+        root = element
+        applyRef([props.ref] as ((element: HTMLElement) => void)[], element)
+      }}
     >
       {props.children}
     </MessageScrollerPrimitive.Root>
@@ -413,12 +415,13 @@ function MessageScrollerViewport(props: {
       data-slot="message-scroller-viewport"
       {...rest}
       {...styleProps(local.class, messageScroller.viewport, local.sx)}
-      ref={[
-        local.ref,
-        (element: HTMLElement) => {
-          viewport = element
-        },
-      ]}
+      // Read as the element arrives, never while the part renders: an array built in the body
+      // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
+      // takes only callbacks (LF-053).
+      ref={(element: HTMLElement) => {
+        viewport = element
+        applyRef([local.ref] as ((element: HTMLElement) => void)[], element)
+      }}
     >
       {local.children}
     </MessageScrollerPrimitive.Viewport>
