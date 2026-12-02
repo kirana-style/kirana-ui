@@ -274,7 +274,7 @@ export default function MessageScrollerPreviousContextTanstackAi() {
                             </span>
                           }
                         >
-                          {(next) => getMessageText(next())}
+                          {(next) => <>{getMessageText(next())}</>}
                         </Show>
                       </span>
                     </div>

@@ -9,6 +9,7 @@ import {
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger as DialogTriggerPrimitive,
 } from "@ui-sdk/solid/dialog"
+import { applyRef } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
@@ -101,10 +102,13 @@ function DialogContent(props: {
         part={DialogContentPrimitive}
         slotName="dialog-content"
         tag="div"
-        ref={[
-          props.ref as JSX.Ref<HTMLElement>,
-          (el: HTMLElement) => content && (content.el = el),
-        ]}
+        // Read as the element arrives, never while the part renders: an array built in the body
+        // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
+        // takes only callbacks (LF-053).
+        ref={(el: HTMLElement) => {
+          if (content) content.el = el
+          applyRef([props.ref] as ((element: HTMLElement) => void)[], el)
+        }}
         {...rest}
         {...styleProps(props.class, modalMotion, dialog.content, props.sx)}
       >

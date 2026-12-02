@@ -282,7 +282,7 @@ export default function MessageScrollerStreamingTanstackAi() {
                           </span>
                         }
                       >
-                        {(next) => getMessageText(next())}
+                        {(next) => <>{getMessageText(next())}</>}
                       </Show>
                     </span>
                   </div>

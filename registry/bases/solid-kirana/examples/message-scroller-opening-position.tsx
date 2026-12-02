@@ -1,4 +1,4 @@
-import { For, createEffect, createSignal, onCleanup } from "solid-js"
+import { For, createEffect, createSignal } from "solid-js"
 import { css, select } from "@kirana-style/core"
 
 import { Bubble, BubbleContent } from "../ui/bubble"
@@ -211,7 +211,8 @@ function OpeningPositionScroller(props: {
           scrollMargin: 64,
         })
       })
-      onCleanup(() => cancelAnimationFrame(frame))
+      // Solid 2's effect cleans up with what its apply returns (`onCleanup` there has no owner).
+      return () => cancelAnimationFrame(frame)
     }
   )
 

@@ -274,7 +274,7 @@ export default function MessageScrollerPreviousContext() {
                             </span>
                           }
                         >
-                          {(next) => getMessageText(next())}
+                          {(next) => <>{getMessageText(next())}</>}
                         </Show>
                       </span>
                     </div>

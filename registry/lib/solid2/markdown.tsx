@@ -36,42 +36,56 @@ function MarkdownNode(props: {
   node: MarkdownTree
   components?: MarkdownComponents
 }): JSX.Element {
+  // Keyed: a node is one string or one element for as long as it is drawn (the tree is built
+  // afresh as the source changes), so each branch is handed the value itself, and every read of
+  // it is in JSX (Solid 2 warns of a read at the top of a flow callback, `STRICT_READ_UNTRACKED`).
   return (
     <Switch>
-      <Match when={typeof props.node === "string" && props.node}>
-        {(text) => text()}
+      <Match when={typeof props.node === "string" && props.node} keyed>
+        {(text: string) => text}
       </Match>
-      <Match when={props.node && typeof props.node === "object" && props.node}>
-        {(element) => {
-          const node = element() as MarkdownElement
-          const custom = props.components?.[node.tag]
-          const children = () => (
-            <For each={node.children}>
-              {(child) => (
-                <MarkdownNode node={child} components={props.components} />
-              )}
-            </For>
-          )
-          if (custom)
-            return (
-              <Dynamic component={custom} {...node.props} node={node}>
-                {children()}
-              </Dynamic>
-            )
-          if (node.html !== undefined)
-            return (
-              <Dynamic
-                component={node.tag}
-                {...attributes(node.props)}
-                innerHTML={node.html}
-              />
-            )
-          return (
-            <Dynamic component={node.tag} {...attributes(node.props)}>
-              {node.children.length ? children() : undefined}
-            </Dynamic>
-          )
-        }}
+      <Match
+        when={typeof props.node === "object" ? props.node : undefined}
+        keyed
+      >
+        {(element: MarkdownElement) => (
+          <MarkdownElementNode node={element} components={props.components} />
+        )}
+      </Match>
+    </Switch>
+  )
+}
+
+function MarkdownElementNode(props: {
+  node: MarkdownElement
+  components?: MarkdownComponents
+}): JSX.Element {
+  const children = () => (
+    <For each={props.node.children}>
+      {(child) => <MarkdownNode node={child} components={props.components} />}
+    </For>
+  )
+  return (
+    <Switch
+      fallback={
+        <Dynamic component={props.node.tag} {...attributes(props.node.props)}>
+          {props.node.children.length ? children() : undefined}
+        </Dynamic>
+      }
+    >
+      <Match when={props.components?.[props.node.tag]} keyed>
+        {(custom: NonNullable<MarkdownComponents[string]>) => (
+          <Dynamic component={custom} {...props.node.props} node={props.node}>
+            {children()}
+          </Dynamic>
+        )}
+      </Match>
+      <Match when={props.node.html !== undefined}>
+        <Dynamic
+          component={props.node.tag}
+          {...attributes(props.node.props)}
+          innerHTML={props.node.html}
+        />
       </Match>
     </Switch>
   )

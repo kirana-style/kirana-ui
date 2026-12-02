@@ -302,9 +302,19 @@ function ComboboxCollection(props: {
   children?: (entry: { item: any; index: number }) => JSX.Element
 }) {
   const items = useContext(ComboboxGroupContext)
+  // Each entry's index is a getter, read where the caller uses it: it follows the
+  // filtered list, where a read at the top of the callback would not (Solid 2's
+  // `STRICT_READ_UNTRACKED`).
   return (
     <For each={items?.() ?? []}>
-      {(item, index) => props.children?.({ item, index: index() })}
+      {(item, index) =>
+        props.children?.({
+          item,
+          get index() {
+            return index()
+          },
+        })
+      }
     </For>
   )
 }
@@ -613,7 +623,14 @@ function ComboboxList(props: {
       {...styleProps(props.class, combobox.list, props.sx)}
     >
       <For each={context?.items ?? []}>
-        {(item, index) => props.children?.({ item, index: index() })}
+        {(item, index) =>
+          props.children?.({
+            item,
+            get index() {
+              return index()
+            },
+          })
+        }
       </For>
     </UisdkPart>
   )

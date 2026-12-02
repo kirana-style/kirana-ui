@@ -345,8 +345,19 @@ export default function ChatDemo() {
                       sx={styles.messageScrollerContent}
                     >
                       <For each={conversation.messages}>
-                        {(message) =>
-                          message.role === "user" ? (
+                        {(message) => (
+                          <Show
+                            when={message.role === "user"}
+                            fallback={
+                              <AssistantMessage
+                                message={message}
+                                streaming={
+                                  busy() &&
+                                  message === conversation.messages.at(-1)
+                                }
+                              />
+                            }
+                          >
                             <MessageScrollerItem
                               messageId={message.id}
                               scrollAnchor
@@ -363,16 +374,8 @@ export default function ChatDemo() {
                                 </MessageContent>
                               </Message>
                             </MessageScrollerItem>
-                          ) : (
-                            <AssistantMessage
-                              message={message}
-                              streaming={
-                                busy() &&
-                                message === conversation.messages.at(-1)
-                              }
-                            />
-                          )
-                        }
+                          </Show>
+                        )}
                       </For>
                     </MessageScrollerContent>
                   </MessageScrollerViewport>

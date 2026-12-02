@@ -352,8 +352,19 @@ export default function ChatDemoTanstackAi() {
                       sx={styles.messageScrollerContent}
                     >
                       <For each={messages()} keyed={(message) => message.id}>
-                        {(message) =>
-                          message().role === "user" ? (
+                        {(message) => (
+                          <Show
+                            when={message().role === "user"}
+                            fallback={
+                              <AssistantMessage
+                                message={message()}
+                                streaming={
+                                  busy() &&
+                                  message().id === messages().at(-1)?.id
+                                }
+                              />
+                            }
+                          >
                             <MessageScrollerItem
                               messageId={message().id}
                               scrollAnchor
@@ -370,15 +381,8 @@ export default function ChatDemoTanstackAi() {
                                 </MessageContent>
                               </Message>
                             </MessageScrollerItem>
-                          ) : (
-                            <AssistantMessage
-                              message={message()}
-                              streaming={
-                                busy() && message().id === messages().at(-1)?.id
-                              }
-                            />
-                          )
-                        }
+                          </Show>
+                        )}
                       </For>
                     </MessageScrollerContent>
                   </MessageScrollerViewport>

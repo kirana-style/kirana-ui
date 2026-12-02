@@ -6,7 +6,7 @@
  * the AI SDK's messages and TanStack AI's alike: a text part's `text` or `content`, and a
  * `reasoning` or `thinking` part drawn as upstream's Reasoning block.
  */
-import { For, untrack } from "solid-js"
+import { For, Show, untrack } from "solid-js"
 import { css, select } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import type { ComponentProps } from "solid-js"
@@ -135,8 +135,23 @@ function MessageAnimated(props: {
       <Message align={isUserMessage() ? "end" : "start"}>
         <MessageContent>
           <For each={contentPartsOf(props.message)} keyed={false}>
-            {(part) =>
-              part().type === "reasoning" ? (
+            {(part) => (
+              <Show
+                when={part().type === "reasoning"}
+                fallback={
+                  <Bubble
+                    variant={
+                      isUserMessage()
+                        ? (props.userVariant ?? "muted")
+                        : (props.assistantVariant ?? "ghost")
+                    }
+                  >
+                    <BubbleContent sx={styles.paragraphs}>
+                      <Paragraphs text={part().text} />
+                    </BubbleContent>
+                  </Bubble>
+                }
+              >
                 <div sx={styles.reasoning}>
                   <div sx={styles.reasoningTitle}>
                     <IconPlaceholder
@@ -152,20 +167,8 @@ function MessageAnimated(props: {
                     <Paragraphs text={part().text} />
                   </div>
                 </div>
-              ) : (
-                <Bubble
-                  variant={
-                    isUserMessage()
-                      ? (props.userVariant ?? "muted")
-                      : (props.assistantVariant ?? "ghost")
-                  }
-                >
-                  <BubbleContent sx={styles.paragraphs}>
-                    <Paragraphs text={part().text} />
-                  </BubbleContent>
-                </Bubble>
-              )
-            }
+              </Show>
+            )}
           </For>
         </MessageContent>
       </Message>

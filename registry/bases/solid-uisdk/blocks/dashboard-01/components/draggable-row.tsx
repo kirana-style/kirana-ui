@@ -12,6 +12,7 @@ import {
   createEffect,
   onCleanup,
   onSettled,
+  untrack,
   useContext,
 } from "solid-js"
 import type { Accessor } from "solid-js"
@@ -38,7 +39,8 @@ export function DraggableRow(props: {
   const sortable = new Sortable(
     {
       id: props.row.original.id,
-      index: props.index,
+      // The place it starts at: the effect below moves it as the table's order changes.
+      index: untrack(() => props.index),
       modifiers: [RestrictToVerticalAxis],
       register: false,
     },

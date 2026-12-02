@@ -314,7 +314,8 @@ export default function DataTableRtl() {
       enableHiding: false,
     }),
     columnHelper.accessor("status", {
-      header: () => t().status,
+      // A template is a component: what it reads is read in its JSX, so it follows the language.
+      header: () => <>{t().status}</>,
       cell: ({ row }) => (
         <div sx={styles.div}>{statuses()[row.original.status]}</div>
       ),
@@ -344,16 +345,15 @@ export default function DataTableRtl() {
       cell: ({ row }) => {
         const amount = row.original.amount
 
-        // The amount as dollars, written as the language writes them.
-        const formatted = new Intl.NumberFormat(
-          translation.dir === "rtl" ? "ar-SA" : "en-US",
-          {
+        // The amount as dollars, written as the language writes them, read in the JSX so a change
+        // of language writes it again.
+        const formatted = () =>
+          new Intl.NumberFormat(translation.dir === "rtl" ? "ar-SA" : "en-US", {
             style: "currency",
             currency: "USD",
-          }
-        ).format(amount)
+          }).format(amount)
 
-        return <div sx={styles.div4}>{formatted}</div>
+        return <div sx={styles.div4}>{formatted()}</div>
       },
     }),
     columnHelper.display({

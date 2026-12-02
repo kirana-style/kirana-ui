@@ -39,12 +39,16 @@ export function Element<T extends Tag>(
 ) {
   const rest = omit(props, "as", "asChild")
   return (
+    // Keyed: the caller's function is called once, as a component's body, so it is handed as
+    // it is, not as an accessor its call would read untracked (Solid 2's `STRICT_READ_UNTRACKED`);
+    // another function draws the element afresh.
     <Show
       when={props.asChild}
+      keyed
       fallback={<Dynamic component={props.as as Tag} {...rest} />}
     >
       {(asChild) =>
-        asChild()((userProps) => merge(userProps ?? {}, rest) as AsChildProps)
+        asChild((userProps) => merge(userProps ?? {}, rest) as AsChildProps)
       }
     </Show>
   )

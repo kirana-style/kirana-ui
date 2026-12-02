@@ -143,15 +143,18 @@ export function LiveWaveform(props: {
 
   // Processing: a wave, blended from the last live bars; stopped, a fade to idle.
   createEffect(
-    () => [
-      local.processing,
-      local.active,
-      local.barWidth,
-      local.barGap,
-      local.mode,
-    ],
-    () => {
-      if (local.processing && !local.active) {
+    () =>
+      [
+        local.processing,
+        local.active,
+        local.barWidth,
+        local.barGap,
+        local.mode,
+      ] as const,
+    // What the compute read, used here: the apply is not a tracking scope, and the animation it
+    // starts runs again whenever one of them changes.
+    ([processing, active, barWidth, barGap, mode]) => {
+      if (processing && !active) {
         let time = 0
         transitionProgress = 0
         const animateProcessing = () => {
@@ -160,15 +163,15 @@ export function LiveWaveform(props: {
           const data: number[] = []
           const barCount = Math.floor(
             (containerRef?.getBoundingClientRect().width || 200) /
-              (local.barWidth + local.barGap)
+              (barWidth + barGap)
           )
           const half =
-            local.mode === "static" ? Math.floor(barCount / 2) : barCount / 2
+            mode === "static" ? Math.floor(barCount / 2) : barCount / 2
           for (let i = 0; i < barCount; i++) {
             const position = (i - half) / half
             const centerWeight = 1 - Math.abs(position) * 0.4
             const wave =
-              local.mode === "static"
+              mode === "static"
                 ? Math.sin(time * 1.5 + position * 3) * 0.25 +
                   Math.sin(time * 0.8 - position * 2) * 0.2 +
                   Math.cos(time * 2 + position) * 0.15
@@ -179,7 +182,7 @@ export function LiveWaveform(props: {
             let final = value
             if (lastActiveData.length > 0 && transitionProgress < 1) {
               const lastIndex =
-                local.mode === "static"
+                mode === "static"
                   ? Math.min(i, lastActiveData.length - 1)
                   : Math.floor((i / barCount) * lastActiveData.length)
               const last = lastActiveData[lastIndex] || 0
@@ -188,7 +191,7 @@ export function LiveWaveform(props: {
             }
             data.push(Math.max(0.05, Math.min(1, final)))
           }
-          if (local.mode === "static") staticBars = data
+          if (mode === "static") staticBars = data
           else history = data
           needsRedraw = true
           processingAnimation = requestAnimationFrame(animateProcessing)
@@ -197,20 +200,20 @@ export function LiveWaveform(props: {
         return () => {
           if (processingAnimation) cancelAnimationFrame(processingAnimation)
         }
-      } else if (!local.active && !local.processing) {
+      } else if (!active && !processing) {
         const hasData =
-          local.mode === "static" ? staticBars.length > 0 : history.length > 0
+          mode === "static" ? staticBars.length > 0 : history.length > 0
         if (!hasData) return
         let fade = 0
         const fadeToIdle = () => {
           fade += 0.03
           if (fade < 1) {
-            if (local.mode === "static")
+            if (mode === "static")
               staticBars = staticBars.map((value) => value * (1 - fade))
             else history = history.map((value) => value * (1 - fade))
             needsRedraw = true
             requestAnimationFrame(fadeToIdle)
-          } else if (local.mode === "static") staticBars = []
+          } else if (mode === "static") staticBars = []
           else history = []
         }
         fadeToIdle()
@@ -236,15 +239,15 @@ export function LiveWaveform(props: {
 
   // The microphone, open while active.
   createEffect(
-    () => [
-      local.active,
-      local.deviceId,
-      local.fftSize,
-      local.smoothingTimeConstant,
-    ],
-    () => {
-      const smoothing = local.smoothingTimeConstant
-      if (!local.active) {
+    () =>
+      [
+        local.active,
+        local.deviceId,
+        local.fftSize,
+        local.smoothingTimeConstant,
+      ] as const,
+    ([active, deviceId, fftSize, smoothing]) => {
+      if (!active) {
         stopMicrophone()
         return
       }
@@ -256,8 +259,8 @@ export function LiveWaveform(props: {
       void (async () => {
         try {
           const next = await navigator.mediaDevices.getUserMedia({
-            audio: local.deviceId
-              ? { deviceId: { exact: local.deviceId }, ...constraints }
+            audio: deviceId
+              ? { deviceId: { exact: deviceId }, ...constraints }
               : constraints,
           })
           stream = next
@@ -268,7 +271,7 @@ export function LiveWaveform(props: {
               .webkitAudioContext
           audioContext = new AudioContextConstructor()
           analyser = audioContext.createAnalyser()
-          analyser.fftSize = local.fftSize
+          analyser.fftSize = fftSize
           analyser.smoothingTimeConstant = smoothing
           audioContext.createMediaStreamSource(next).connect(analyser)
           history = []
