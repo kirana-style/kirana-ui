@@ -8,7 +8,10 @@
  */
 import { PACKAGE_MANAGERS } from "@workspace/docs-core/package-managers.ts"
 import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
-import { FRAMEWORK_BASES } from "@workspace/registry/core/config"
+import {
+  BASE_RUNTIMES as REGISTRY_BASE_RUNTIMES,
+  FRAMEWORK_BASES,
+} from "@workspace/registry/core/config"
 import type { Base, Framework } from "@workspace/registry/core/config"
 
 export { FRAMEWORK_BASES }
@@ -106,10 +109,10 @@ export const TEMPLATE_RUNTIMES: Partial<Record<Template, Runtime>> = {
   "vite-solid2": "solid2",
 }
 
-/** The bases that need a runtime, per framework: Solid on ui-sdk and on Kirana Primitives need Solid 2. */
+/** The bases that need a runtime, per framework: the registry's, which its index names too. */
 export const BASE_RUNTIMES: Partial<
   Record<Framework, Partial<Record<Base, Runtime>>>
-> = { solid: { uisdk: "solid2", kirana: "solid2" } }
+> = REGISTRY_BASE_RUNTIMES
 
 /** A template's framework. */
 export function frameworkOf(template: Template): Framework {

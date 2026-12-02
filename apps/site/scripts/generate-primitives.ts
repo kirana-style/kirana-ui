@@ -576,7 +576,10 @@ function frameworks(): string {
       "A meter: a root, a label, a track with its indicator, and the value as text.",
       example(framework),
       `### Know how ${LABELS[framework]} writes things`,
-      lists[framework].filter((line) => !shared.includes(line)).join("\n"),
+      [
+        ...lists[framework].filter((line) => !shared.includes(line)),
+        `- [Control from outside](/docs/primitives/control) shows how to hold a value in your own state, read the state a part hands you and call a component's actions, in ${LABELS[framework]} as on every framework.`,
+      ].join("\n"),
       "<!-- ::end:steps -->",
     ].join("\n\n")
   const same = shared.map((line) => {

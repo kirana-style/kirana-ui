@@ -1,10 +1,4 @@
-import {
-  Component,
-  afterRenderEffect,
-  computed,
-  viewChild,
-} from "@angular/core"
-import type { ElementRef } from "@angular/core"
+import { Component, computed } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { injectChat } from "@tanstack/ai-angular"
@@ -15,12 +9,11 @@ import {
   lineHeight,
   space,
 } from "../../../core/scales"
-import { axes } from "../../../core/axes"
 import { theme } from "../../../core/tokens"
 import { IconPlaceholder } from "../../../icons/angular"
 import { createChat, getMessageText } from "../../../lib/tanstack-ai"
 import { page } from "../../../styles/page.styles"
-import { MessageAnimated } from "../components/tanstack-ai-helper-demo/message-animated"
+import { MessageAnimated } from "../components/message-animated"
 import { Button } from "../ui/button"
 import {
   Card,
@@ -51,9 +44,14 @@ import {
   InputGroupButton,
   InputGroupTextarea,
 } from "../ui/input-group"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "../ui/message-scroller"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
-
-const { vega, maia, luma, rhea, sera } = axes.style
 
 const styles = {
   div: css({
@@ -86,30 +84,8 @@ const styles = {
   empty: css({
     height: { "*": null, base: "100%" },
   }),
-  // Angular has no Message Scroller: a viewport that follows the stream while the reader is at
-  // its end, as upstream's `autoScroll` does, its content laid out as the scroller's.
-  viewport: css({
-    width: "100%",
-    height: "100%",
-    minHeight: "0",
-    scrollbarWidth: "thin",
-    scrollbarGutter: "stable",
-    overflowY: "auto",
-    overscrollBehavior: "contain",
-  }),
-  content: css({
-    display: "flex",
-    minHeight: "100%",
-    flexDirection: "column",
-    gap: {
-      base: space[6],
-      [vega]: space[8],
-      [maia]: space[8],
-      [luma]: space[8],
-      [rhea]: space[8],
-      [sera]: space[8],
-    },
-    padding: cardCtx.spacing,
+  messageScrollerContent: css({
+    padding: { "*": null, base: cardCtx.spacing },
   }),
   cardFooter: css({
     flexDirection: { "*": null, base: "column" },
@@ -219,6 +195,11 @@ const connection = chat.transport({ delayMs: 20 })
     InputGroupButton,
     InputGroupTextarea,
     MessageAnimated,
+    MessageScroller,
+    MessageScrollerButton,
+    MessageScrollerContent,
+    MessageScrollerProvider,
+    MessageScrollerViewport,
     Tooltip,
     TooltipContent,
     TooltipTrigger,
@@ -227,193 +208,197 @@ const connection = chat.transport({ delayMs: 20 })
   ],
   template: `
     <div [sx]="page.example">
-      <div [sx]="styles.div">
-        <div kuiCard [sx]="styles.card">
-          <div kuiCardHeader [sx]="styles.cardHeader">
-            <div kuiCardTitle>New Chat</div>
-            <div kuiCardDescription>How can I help you today?</div>
-            <div kuiCardAction>
-              <ng-container kuiTooltip>
-                <button
-                  kuiButton
-                  kuiTooltipTrigger
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Reset conversation"
-                  [disabled]="busy()"
-                  (click)="chat.setMessages(initialMessages)"
-                >
-                  <svg
-                    iconPlaceholder
-                    lucide="RotateCwIcon"
-                    tabler="IconRotateClockwise2"
-                    hugeicons="Rotate01Icon"
-                    phosphor="ArrowClockwiseIcon"
-                    remixicon="RiRefreshLine"
-                  ></svg>
-                </button>
-                <div kuiTooltipContent>
-                  <p>Reset</p>
-                </div>
-              </ng-container>
-            </div>
-          </div>
-          <div kuiCardContent [sx]="styles.cardContent">
-            @if (chat.messages().length === 0) {
-              <div kuiEmpty [sx]="styles.empty">
-                <div kuiEmptyHeader>
-                  <div kuiEmptyMedia variant="icon">
-                    <svg
-                      iconPlaceholder
-                      lucide="MessageCircleDashedIcon"
-                      tabler="IconMessageCircle"
-                      hugeicons="BubbleChatIcon"
-                      phosphor="ChatCircleDotsIcon"
-                      remixicon="RiChat3Line"
-                    ></svg>
-                  </div>
-                  <div kuiEmptyTitle>Morning, kirana!</div>
-                  <div kuiEmptyDescription>
-                    What are we working on today? Press send to start a new
-                    conversation
-                  </div>
-                </div>
-              </div>
-            } @else {
-              <div
-                #viewport
-                [sx]="styles.viewport"
-                (scroll)="onScroll(viewport)"
-              >
-                <div
-                  role="log"
-                  aria-relevant="additions"
-                  [attr.aria-busy]="busy()"
-                  [sx]="styles.content"
-                >
-                  @for (message of chat.messages(); track message.id) {
-                    <kui-message-animated [message]="message" />
-                  }
-                </div>
-              </div>
-            }
-          </div>
-          <div kuiCardFooter [sx]="styles.cardFooter">
-            <form [sx]="styles.form" (submit)="send($event)">
-              <div kuiInputGroup>
-                <textarea
-                  kuiInputGroupTextarea
-                  aria-label="Next predefined message"
-                  [sx]="styles.inputGroupTextarea"
-                  [attr.data-status]="chat.status()"
-                  placeholder="No messages queued. Reset the conversation."
-                  [value]="nextMessageText()"
-                  readonly
-                ></textarea>
-                <div
-                  kuiInputGroupAddon
-                  align="block-end"
-                  [sx]="styles.inputGroupAddon"
-                >
-                  <ng-container kuiDropdownMenu>
-                    <button
-                      kuiInputGroupButton
-                      kuiDropdownMenuTrigger
-                      aria-label="Add files"
-                      type="button"
-                      size="icon-sm"
-                      variant="outline"
-                    >
-                      <svg
-                        iconPlaceholder
-                        lucide="PlusIcon"
-                        tabler="IconPlus"
-                        hugeicons="PlusSignIcon"
-                        phosphor="PlusIcon"
-                        remixicon="RiAddLine"
-                      ></svg>
-                    </button>
-                    <div
-                      kuiDropdownMenuContent
-                      align="start"
-                      side="top"
-                      [sx]="styles.dropdownMenuContent"
-                    >
-                      <div kuiDropdownMenuItem>
-                        <svg
-                          iconPlaceholder
-                          lucide="PaperclipIcon"
-                          tabler="IconPaperclip"
-                          hugeicons="AttachmentIcon"
-                          phosphor="PaperclipIcon"
-                          remixicon="RiAttachmentLine"
-                        ></svg>
-                        Add Photos & Files
-                      </div>
-                      <div kuiDropdownMenuSeparator></div>
-                      <div kuiDropdownMenuItem>
-                        <svg
-                          iconPlaceholder
-                          lucide="ImageIcon"
-                          tabler="IconPhoto"
-                          hugeicons="ImageIcon"
-                          phosphor="ImageIcon"
-                          remixicon="RiImageLine"
-                        ></svg>
-                        Create Image
-                      </div>
-                      <div kuiDropdownMenuItem>
-                        <svg
-                          iconPlaceholder
-                          lucide="TelescopeIcon"
-                          tabler="IconTelescope"
-                          hugeicons="Telescope01Icon"
-                          phosphor="BinocularsIcon"
-                          remixicon="RiSearchEyeLine"
-                        ></svg>
-                        Deep Research
-                      </div>
-                      <div kuiDropdownMenuItem>
-                        <svg
-                          iconPlaceholder
-                          lucide="GlobeIcon"
-                          tabler="IconGlobe"
-                          hugeicons="Globe02Icon"
-                          phosphor="GlobeIcon"
-                          remixicon="RiGlobeLine"
-                        ></svg>
-                        Web Search
-                      </div>
-                    </div>
-                  </ng-container>
+      <ng-container kuiMessageScrollerProvider>
+        <div [sx]="styles.div">
+          <div kuiCard [sx]="styles.card">
+            <div kuiCardHeader [sx]="styles.cardHeader">
+              <div kuiCardTitle>New Chat</div>
+              <div kuiCardDescription>How can I help you today?</div>
+              <div kuiCardAction>
+                <ng-container kuiTooltip>
                   <button
-                    kuiInputGroupButton
-                    type="submit"
-                    variant="default"
-                    size="icon-sm"
-                    [disabled]="!nextMessage() || busy()"
-                    [sx]="styles.inputGroupButton"
+                    kuiButton
+                    kuiTooltipTrigger
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    aria-label="Reset conversation"
+                    [disabled]="busy()"
+                    (click)="chat.setMessages(initialMessages)"
                   >
                     <svg
                       iconPlaceholder
-                      lucide="ArrowUpIcon"
-                      tabler="IconArrowUp"
-                      hugeicons="ArrowUp02Icon"
-                      phosphor="ArrowUpIcon"
-                      remixicon="RiArrowUpLine"
+                      lucide="RotateCwIcon"
+                      tabler="IconRotateClockwise2"
+                      hugeicons="Rotate01Icon"
+                      phosphor="ArrowClockwiseIcon"
+                      remixicon="RiRefreshLine"
                     ></svg>
-                    <span [sx]="styles.srOnly">Send</span>
                   </button>
-                </div>
+                  <div kuiTooltipContent>
+                    <p>Reset</p>
+                  </div>
+                </ng-container>
               </div>
-            </form>
+            </div>
+            <div kuiCardContent [sx]="styles.cardContent">
+              @if (chat.messages().length === 0) {
+                <div kuiEmpty [sx]="styles.empty">
+                  <div kuiEmptyHeader>
+                    <div kuiEmptyMedia variant="icon">
+                      <svg
+                        iconPlaceholder
+                        lucide="MessageCircleDashedIcon"
+                        tabler="IconMessageCircle"
+                        hugeicons="BubbleChatIcon"
+                        phosphor="ChatCircleDotsIcon"
+                        remixicon="RiChat3Line"
+                      ></svg>
+                    </div>
+                    <div kuiEmptyTitle>Morning, kirana!</div>
+                    <div kuiEmptyDescription>
+                      What are we working on today? Press send to start a new
+                      conversation
+                    </div>
+                  </div>
+                </div>
+              } @else {
+                <div kuiMessageScroller>
+                  <div kuiMessageScrollerViewport>
+                    <div
+                      kuiMessageScrollerContent
+                      [attr.aria-busy]="busy()"
+                      [sx]="styles.messageScrollerContent"
+                    >
+                      @for (message of chat.messages(); track message.id) {
+                        <div
+                          kuiMessageAnimated
+                          [message]="message"
+                          [scrollAnchor]="message.role === 'user'"
+                        ></div>
+                      }
+                    </div>
+                  </div>
+                  <button kuiMessageScrollerButton></button>
+                </div>
+              }
+            </div>
+            <div kuiCardFooter [sx]="styles.cardFooter">
+              <form [sx]="styles.form" (submit)="send($event)">
+                <div kuiInputGroup>
+                  <textarea
+                    kuiInputGroupTextarea
+                    aria-label="Next predefined message"
+                    [sx]="styles.inputGroupTextarea"
+                    [attr.data-status]="chat.status()"
+                    placeholder="No messages queued. Reset the conversation."
+                    [value]="nextMessageText()"
+                    readonly
+                  ></textarea>
+                  <div
+                    kuiInputGroupAddon
+                    align="block-end"
+                    [sx]="styles.inputGroupAddon"
+                  >
+                    <ng-container kuiDropdownMenu>
+                      <button
+                        kuiInputGroupButton
+                        kuiDropdownMenuTrigger
+                        aria-label="Add files"
+                        type="button"
+                        size="icon-sm"
+                        variant="outline"
+                      >
+                        <svg
+                          iconPlaceholder
+                          lucide="PlusIcon"
+                          tabler="IconPlus"
+                          hugeicons="PlusSignIcon"
+                          phosphor="PlusIcon"
+                          remixicon="RiAddLine"
+                        ></svg>
+                      </button>
+                      <div
+                        kuiDropdownMenuContent
+                        align="start"
+                        side="top"
+                        [sx]="styles.dropdownMenuContent"
+                      >
+                        <div kuiDropdownMenuItem>
+                          <svg
+                            iconPlaceholder
+                            lucide="PaperclipIcon"
+                            tabler="IconPaperclip"
+                            hugeicons="AttachmentIcon"
+                            phosphor="PaperclipIcon"
+                            remixicon="RiAttachmentLine"
+                          ></svg>
+                          Add Photos & Files
+                        </div>
+                        <div kuiDropdownMenuSeparator></div>
+                        <div kuiDropdownMenuItem>
+                          <svg
+                            iconPlaceholder
+                            lucide="ImageIcon"
+                            tabler="IconPhoto"
+                            hugeicons="ImageIcon"
+                            phosphor="ImageIcon"
+                            remixicon="RiImageLine"
+                          ></svg>
+                          Create Image
+                        </div>
+                        <div kuiDropdownMenuItem>
+                          <svg
+                            iconPlaceholder
+                            lucide="TelescopeIcon"
+                            tabler="IconTelescope"
+                            hugeicons="Telescope01Icon"
+                            phosphor="BinocularsIcon"
+                            remixicon="RiSearchEyeLine"
+                          ></svg>
+                          Deep Research
+                        </div>
+                        <div kuiDropdownMenuItem>
+                          <svg
+                            iconPlaceholder
+                            lucide="GlobeIcon"
+                            tabler="IconGlobe"
+                            hugeicons="Globe02Icon"
+                            phosphor="GlobeIcon"
+                            remixicon="RiGlobeLine"
+                          ></svg>
+                          Web Search
+                        </div>
+                      </div>
+                    </ng-container>
+                    <button
+                      kuiInputGroupButton
+                      type="submit"
+                      variant="default"
+                      size="icon-sm"
+                      [disabled]="!nextMessage() || busy()"
+                      [sx]="styles.inputGroupButton"
+                    >
+                      <svg
+                        iconPlaceholder
+                        lucide="ArrowUpIcon"
+                        tabler="IconArrowUp"
+                        hugeicons="ArrowUp02Icon"
+                        phosphor="ArrowUpIcon"
+                        remixicon="RiArrowUpLine"
+                      ></svg>
+                      <span [sx]="styles.srOnly">Send</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div [sx]="styles.note">
+            Demo is read only. Press send to send messages.
           </div>
         </div>
-        <div [sx]="styles.note">
-          Demo is read only. Press send to send messages.
-        </div>
-      </div>
+      </ng-container>
     </div>
   `,
 })
@@ -434,32 +419,14 @@ export default class TanstackAiHelperDemo {
     () =>
       this.chat.status() === "submitted" || this.chat.status() === "streaming"
   )
-  private readonly viewport = viewChild<ElementRef<HTMLElement>>("viewport")
-  // Whether the reader is at the transcript's end, where it follows the stream.
-  private pinned = true
   protected readonly styles = styles
   protected readonly initialMessages = initialMessages
   protected readonly page = page
-
-  constructor() {
-    afterRenderEffect(() => {
-      this.chat.messages()
-      const viewport = this.viewport()?.nativeElement
-      if (viewport && this.pinned) viewport.scrollTop = viewport.scrollHeight
-    })
-  }
-
-  protected onScroll(viewport: HTMLElement) {
-    this.pinned =
-      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 8
-  }
 
   protected send(event: Event) {
     event.preventDefault()
     const next = this.nextMessage()
     if (!next || this.busy()) return
-    // A sent message brings the reader back to the end, as upstream's anchored turn does.
-    this.pinned = true
     void this.chat.append(next)
   }
 }

@@ -5,9 +5,10 @@
  * (`DocsConfig.demoCode`, `/r/demos/<item>.json`), as the code under a preview reads it: for the
  * reader's framework and base and, where it draws icons, their icon library. Long code starts folded.
  *
- * With `parts="true"`, the demo's own parts instead (`/r/demos/<item>.parts.json`): the files of
- * its folder in `components/` that it imports, each as a titled block, for a framework whose demo
- * draws its rows with components of their own. A framework whose demo has none shows nothing.
+ * With `parts="true"`, the demo's own parts instead (`/r/demos/<item>.parts.json`): the files in
+ * `components/` that it imports (its folder's, and a part several demos share), each as a titled
+ * block, for a framework whose demo draws its rows with components of their own. A framework whose
+ * demo has none shows nothing.
  */
 import { useEffect, useState } from "react"
 import { css } from "@kirana-style/core"

@@ -183,6 +183,13 @@ export function demoCode(
   )
 }
 
+/**
+ * What a page puts around a demo rather than the demo's own code: upstream's `example` frame (the
+ * `-example` pages) and the language selector over its right-to-left demos. A demo imports them,
+ * but they are not among its parts.
+ */
+const FRAMES = ["example", "language-selector"]
+
 /** A demo's parts per `framework/base`: each file's code by its path in the base's folder. */
 export type DemoParts = Record<
   string,
@@ -190,11 +197,12 @@ export type DemoParts = Record<
 >
 
 /**
- * A demo's own parts for one framework and base: the files of its folder in `components/`
- * (`components/tool-demo/ToolRow.vue`, Angular's `components/tool-demo.ts`) that it imports, and
- * those they import, each as a project writes it (the imports at `ui init`'s aliases, the icons
- * resolved as in `demoCode`), by its path in the base's folder. React's demos keep their parts in
- * the demo's file, so they have none.
+ * A demo's own parts for one framework and base: the files in the base's `components/` that it
+ * imports, and those they import, each as a project writes it (the imports at `ui init`'s aliases,
+ * the icons resolved as in `demoCode`), by its path in the base's folder. They are its folder's
+ * (`components/tool-demo/ToolRow.vue`, Angular's `components/tool-demo.ts`) and any part several
+ * demos share (`components/message-animated`). Most of React's demos keep their parts in the
+ * demo's file, so they have none.
  */
 export function demoParts(
   registry: string,
@@ -206,8 +214,12 @@ export function demoParts(
   const example = `${folder}/examples/${item}${extension}`
   if (!existsSync(join(registry, example))) return {}
   const own = (path: string) =>
-    path.startsWith(`${folder}/components/${item}/`) ||
-    path.startsWith(`${folder}/components/${item}.`)
+    path.startsWith(`${folder}/components/`) &&
+    !FRAMES.some(
+      (frame) =>
+        path.startsWith(`${folder}/components/${frame}/`) ||
+        path.startsWith(`${folder}/components/${frame}.`)
+    )
   const found: string[] = []
   const visit = (from: string) => {
     const code = readFileSync(join(registry, from), "utf8")

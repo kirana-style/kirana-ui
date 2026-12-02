@@ -61,7 +61,7 @@ const CAROUSEL = new InjectionToken<CarouselState>("kui carousel")
     "aria-roledescription": "carousel",
     "[class]": "part().class",
     "[style]": "part().style",
-    "(keydown.capture)": "keydown($event)",
+    "(keydown)": "keydown($event)",
   },
 })
 class Carousel {

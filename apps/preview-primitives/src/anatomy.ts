@@ -42,6 +42,38 @@ const visible = (element: Element) => {
   )
 }
 
+/**
+ * What of an element its scrolling or clipping ancestors leave in view: none when it is scrolled
+ * out of them (the first messages of a scroller opened at its end). The page and its body are
+ * not counted, and a fixed element escapes them all.
+ */
+function inView(element: Element): DOMRect | undefined {
+  const box = element.getBoundingClientRect()
+  let { left, top, right, bottom } = box
+  if (getComputedStyle(element).position !== "fixed")
+    for (
+      let up = element.parentElement;
+      up && up !== document.body && up !== document.documentElement;
+      up = up.parentElement
+    ) {
+      const style = getComputedStyle(up)
+      if (style.overflowX === "visible" && style.overflowY === "visible")
+        continue
+      const clip = up.getBoundingClientRect()
+      if (style.overflowX !== "visible") {
+        left = Math.max(left, clip.left)
+        right = Math.min(right, clip.right)
+      }
+      if (style.overflowY !== "visible") {
+        top = Math.max(top, clip.top)
+        bottom = Math.min(bottom, clip.bottom)
+      }
+    }
+  return right - left >= 1 && bottom - top >= 1
+    ? new DOMRect(left, top, right - left, bottom - top)
+    : undefined
+}
+
 const wait = (time: number) =>
   new Promise((resolve) => setTimeout(resolve, time))
 
@@ -186,11 +218,18 @@ export async function anatomy(
       const part = (element as HTMLElement).dataset.part!
       found.set(part, [...(found.get(part) ?? []), element])
     }
-    const all: Entry[] = [...found].map(([part, elements]) => ({
-      part,
-      elements,
-      box: elements[0]!.getBoundingClientRect(),
-    }))
+    // Of a part written many times, the line goes to the first one in view: an item scrolled
+    // out of its scroller is not pointed at, nor outlined outside it. A part with none in view
+    // keeps them all.
+    const all: Entry[] = [...found].map(([part, each]) => {
+      const shown = each.filter((element) => inView(element))
+      const elements = shown.length ? shown : each
+      return {
+        part,
+        elements,
+        box: inView(elements[0]!) ?? elements[0]!.getBoundingClientRect(),
+      }
+    })
     // A part that covers the frame (a backdrop) has no edge to draw a line to: it is named in
     // the corner, and the others are laid out without it.
     const covers = (box: DOMRect) =>

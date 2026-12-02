@@ -47,6 +47,15 @@ export const FRAMEWORK_BASES: Record<Framework, readonly Base[]> = {
 }
 
 /**
+ * The bases on a framework's other major, by the runtime's name: Solid on ui-sdk and on Kirana
+ * Primitives need Solid 2. The registry's index says so (`requires`), so `kirana-style ui` refuses
+ * a project on the other runtime, and Get Code offers them the template on it.
+ */
+export const BASE_RUNTIMES = {
+  solid: { uisdk: "solid2", kirana: "solid2" },
+} as const satisfies Partial<Record<Framework, Partial<Record<Base, string>>>>
+
+/**
  * The bases being ported, as `<framework>-<base>` (their folder in `bases/`): each component
  * appears as its markup is written. None is today: every base is whole.
  */
