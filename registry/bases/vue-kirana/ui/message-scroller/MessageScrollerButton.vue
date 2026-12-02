@@ -17,17 +17,19 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * Goes to the newest message (`direction` `"end"`) or the first (`"start"`), drawn as a Button
  * that slides in while there is more that way. The Button carries the primitive's own
  * `data-direction` (`bottom` or `top`) and `data-active` (present or absent), which the style
- * reads. Its default content is an arrow and a label for assistive technology.
+ * reads, and `behavior` is the primitive's. Its default content is an arrow and a label for
+ * assistive technology.
  */
 const {
   direction = "end",
   variant = "secondary",
   size = "icon-sm",
+  behavior,
 } = defineProps<{
   direction?: MessageScrollerButtonDirection
   variant?: ButtonVariants["variant"]
   size?: ButtonVariants["size"]
-  // The primitive's button scrolls as it does, with no behaviour to choose (PF-112).
+  /** How it gets there, the primitive's own: `auto` (the default), `instant` or `smooth`. */
   behavior?: ScrollBehavior
 }>()
 const { sx, attrs } = useSx()
@@ -39,6 +41,7 @@ const { sx, attrs } = useSx()
     :data-variant="variant"
     :data-size="size"
     :direction="direction === 'start' ? 'top' : 'bottom'"
+    :behavior="behavior"
     v-bind="attrs"
     as-child
   >

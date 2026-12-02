@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 
 /**
  * A message: `messageId` is the primitive's `value` and `scrollAnchor` its `anchor`. It writes
- * upstream's `data-message-id` and `data-scroll-anchor`, which the visibility hook reads.
+ * upstream's `data-message-id` and `data-scroll-anchor` beside the primitive's own.
  */
 const { messageId, scrollAnchor = false } = defineProps<{
   messageId?: string

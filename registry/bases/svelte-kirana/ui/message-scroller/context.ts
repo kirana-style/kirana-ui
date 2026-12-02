@@ -10,6 +10,7 @@ import { createSubscriber } from "svelte/reactivity"
 import type {
   MessageScrollerActions,
   MessageScrollerInitial,
+  MessageScrollerItemScrollOptions,
 } from "@kirana-ui/svelte"
 
 export type MessageScrollerDefaultScrollPosition =
@@ -19,10 +20,7 @@ export type MessageScrollerDefaultScrollPosition =
 export type MessageScrollerButtonDirection = "start" | "end"
 export type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
-/**
- * shadcn/ui's scroll options. The primitive's actions take none (PF-112): every scroll goes as
- * the primitive moves, an item to the top of the view less the provider's `scrollMargin`.
- */
+/** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 export type MessageScrollerScrollOptions = {
   align?: MessageScrollerScrollAlign
   behavior?: ScrollBehavior
@@ -62,7 +60,6 @@ function createStore<T>(initial: T, equal: (a: T, b: T) => boolean) {
         listeners.delete(listener)
       }
     },
-    observed: () => listeners.size > 0,
   }
 }
 
@@ -86,40 +83,20 @@ export type MessageScrollerContext = {
   setKeepPlace: (keepPlace: boolean) => void
   /** The root's `actionsRef`. */
   actions: { current: MessageScrollerActions | null }
-  viewport: { current: HTMLElement | null }
   setScrollable: (scrollable: MessageScrollerScrollable) => void
   readonly scrollable: MessageScrollerScrollable
+  /** What the root says of where the reader is: the turn they are in, and the items in view. */
+  setCurrentAnchorId: (currentAnchorId: string | null) => void
+  setVisibleMessageIds: (visibleMessageIds: readonly string[]) => void
   readonly visibility: MessageScrollerVisibilityState
-  syncVisibility: () => void
-  destroy: () => void
 }
 
-/**
- * Which messages are in view and which anchored turn is at the top: the primitive does not say
- * (PF-111), so the provider reads the items' boxes against the viewport, below `scrollMargin` and
- * `peek` as upstream's does, while a component reads `useMessageScrollerVisibility()`.
- */
-function readVisibility(
-  viewport: HTMLElement,
-  top: number
-): MessageScrollerVisibilityState {
-  const box = viewport.getBoundingClientRect()
-  const line = box.top + top
-  const visibleMessageIds: string[] = []
-  let currentAnchorId: string | null = null
-  for (const item of viewport.querySelectorAll<HTMLElement>(
-    "[data-message-id]"
-  )) {
-    const id = item.dataset.messageId
-    if (!id) continue
-    const rect = item.getBoundingClientRect()
-    if (rect.bottom > line && rect.top < box.bottom) visibleMessageIds.push(id)
-    if (item.dataset.scrollAnchor === "true" && rect.top <= line + 0.5)
-      currentAnchorId = id
-  }
-  return visibleMessageIds.length === 0 && currentAnchorId === null
-    ? NO_VISIBILITY
-    : { currentAnchorId, visibleMessageIds }
+/** The primitive's options for a jump to an item, from shadcn/ui's. */
+function itemOptions({
+  align,
+  ...options
+}: MessageScrollerScrollOptions = {}): MessageScrollerItemScrollOptions {
+  return align === undefined ? options : { ...options, block: align }
 }
 
 /** The context of a provider with these props (or none: the defaults). */
@@ -140,26 +117,9 @@ export function createMessageScrollerContext(
       a.visibleMessageIds.length === b.visibleMessageIds.length &&
       a.visibleMessageIds.every((id, i) => id === b.visibleMessageIds[i])
   )
-  const viewport: { current: HTMLElement | null } = { current: null }
-  let frame = 0
-  function syncVisibility() {
-    if (!visibility.observed() || frame) return
-    frame = requestAnimationFrame(() => {
-      frame = 0
-      const element = viewport.current
-      visibility.set(
-        element ? readVisibility(element, margin() + peek()) : NO_VISIBILITY
-      )
-    })
-  }
   const trackKeepPlace = createSubscriber(keepPlace.subscribe)
   const trackScrollable = createSubscriber(scrollable.subscribe)
-  // Measured only while something reads it.
-  const trackVisibility = createSubscriber((update) => {
-    const unsubscribe = visibility.subscribe(update)
-    syncVisibility()
-    return unsubscribe
-  })
+  const trackVisibility = createSubscriber(visibility.subscribe)
 
   return {
     get follow() {
@@ -183,18 +143,22 @@ export function createMessageScrollerContext(
     },
     setKeepPlace: keepPlace.set,
     actions: { current: null },
-    viewport,
     setScrollable: scrollable.set,
     get scrollable() {
       trackScrollable()
       return scrollable.get()
     },
+    setCurrentAnchorId: (currentAnchorId) =>
+      visibility.set({ ...visibility.get(), currentAnchorId }),
+    setVisibleMessageIds: (visibleMessageIds) =>
+      visibility.set({
+        ...visibility.get(),
+        visibleMessageIds: [...visibleMessageIds],
+      }),
     get visibility() {
       trackVisibility()
       return visibility.get()
     },
-    syncVisibility,
-    destroy: () => cancelAnimationFrame(frame),
   }
 }
 
@@ -223,21 +187,22 @@ function useMessageScrollerContext(name: string) {
 export function useMessageScroller() {
   const { actions } = useMessageScrollerContext("useMessageScroller")
   return {
-    // The options are not the primitive's to take (PF-112).
-    scrollToEnd: (_options?: MessageScrollerScrollOptions) => {
+    // An end takes how it gets there, and nothing of where an item is put.
+    scrollToEnd: (options?: MessageScrollerScrollOptions) => {
       if (!actions.current) return false
-      actions.current.scrollToBottom()
+      actions.current.scrollToBottom({ behavior: options?.behavior })
       return true
     },
-    scrollToStart: (_options?: MessageScrollerScrollOptions) => {
+    scrollToStart: (options?: MessageScrollerScrollOptions) => {
       if (!actions.current) return false
-      actions.current.scrollToTop()
+      actions.current.scrollToTop({ behavior: options?.behavior })
       return true
     },
     scrollToMessage: (
       messageId: string,
-      _options?: MessageScrollerScrollOptions
-    ) => actions.current?.scrollToItem(messageId) ?? false,
+      options?: MessageScrollerScrollOptions
+    ) =>
+      actions.current?.scrollToItem(messageId, itemOptions(options)) ?? false,
   }
 }
 
@@ -258,8 +223,8 @@ export function useMessageScrollerScrollable(): Readonly<MessageScrollerScrollab
 }
 
 /**
- * The messages in view, and the anchored turn at the top of it (PF-111): an object whose fields
- * are reactive getters, measured while a template, `$derived` or `$effect` reads one.
+ * The messages in view, and the anchored turn the reader is in, as the root says them: an object
+ * whose fields are reactive getters, read in a template, `$derived` or `$effect`.
  */
 export function useMessageScrollerVisibility(): Readonly<MessageScrollerVisibilityState> {
   const context = useMessageScrollerContext("useMessageScrollerVisibility")

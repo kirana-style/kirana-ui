@@ -20,11 +20,10 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
  */
 type CarouselOptions = {
   /**
-   * `start` only: the primitive goes to a slide by putting it at the start of the view, and a slide
-   * snapped `center` or `end` is scrolled back (PF-114). Embla's default `center` is the same at
-   * rest, and differs while stepping through slides narrower than the view.
+   * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default. A
+   * slide as wide as the view rests the same whichever it is.
    */
-  align?: "start"
+  align?: "start" | "center" | "end"
   loop?: boolean
   /** The page's direction for the carousel, written as its root's `dir`. */
   direction?: "ltr" | "rtl"
@@ -173,6 +172,8 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      // The viewport takes its own arrows when it is focused, and marks them.
+      if (event.defaultPrevented) return
       if (event.key === "ArrowLeft") {
         event.preventDefault()
         scrollPrev()
@@ -195,7 +196,7 @@ function Carousel({
       loop={loop}
       autoplay={autoplay}
       actionsRef={actions}
-      onKeyDownCapture={handleKeyDown}
+      onKeyDown={handleKeyDown}
       role="region"
       aria-roledescription="carousel"
       data-slot="carousel"
@@ -259,7 +260,8 @@ function CarouselItem({
   sx,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
-  const { orientation } = useCarousel()
+  const { orientation, opts } = useCarousel()
+  const align = opts?.align ?? "center"
 
   return (
     <CarouselPrimitive.Item
@@ -269,7 +271,11 @@ function CarouselItem({
       {...props}
       {...styleProps(
         orientation === "horizontal" ? carousel.item : carousel.itemVertical,
-        carousel.itemKirana,
+        align === "start"
+          ? carousel.itemKirana
+          : align === "end"
+            ? carousel.itemKiranaEnd
+            : carousel.itemKiranaCenter,
         sx
       )}
     />

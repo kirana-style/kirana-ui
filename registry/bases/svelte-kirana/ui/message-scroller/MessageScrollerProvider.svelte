@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onDestroy } from "svelte"
   import type { Snippet } from "svelte"
 
   import {
@@ -31,7 +30,7 @@
     children?: Snippet
   } = $props()
 
-  const context = provideMessageScrollerContext(
+  provideMessageScrollerContext(
     createMessageScrollerContext({
       get autoScroll() {
         return autoScroll
@@ -50,7 +49,6 @@
       },
     })
   )
-  onDestroy(context.destroy)
 </script>
 
 {@render children?.()}

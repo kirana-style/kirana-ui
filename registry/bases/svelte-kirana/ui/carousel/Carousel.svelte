@@ -26,10 +26,10 @@
   }: {
     opts?: {
       /**
-       * `start` only: the carousel goes to a slide by putting it at the start of the view, and a
-       * slide snapped `center` or `end` is scrolled back (PF-114).
+       * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
+       * A slide as wide as the view rests the same whichever it is.
        */
-      align?: "start"
+      align?: "start" | "center" | "end"
       loop?: boolean
       /** The page's direction for the carousel, written as its root's `dir`. */
       direction?: "ltr" | "rtl"
@@ -90,6 +90,9 @@
     get orientation() {
       return orientation
     },
+    get align() {
+      return opts?.align ?? "center"
+    },
     get canScrollPrev() {
       return canScrollPrev
     },
@@ -101,6 +104,8 @@
   })
 
   function onkeydown(event: KeyboardEvent) {
+    // The viewport takes its own arrows when it is focused, and marks them.
+    if (event.defaultPrevented) return
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       scrollPrev()
@@ -122,7 +127,7 @@
   dir={opts?.direction}
   {...rest}
   sx={[carousel.root, className as Sx]}
-  onkeydowncapture={onkeydown}
+  {onkeydown}
 >
   {#snippet child({ props, state })}
     <div {...props} {@attach sync(state)}>

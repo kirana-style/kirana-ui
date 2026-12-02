@@ -68,6 +68,7 @@ export function createCarouselApi(
 export type CarouselContext = {
   readonly api: CarouselApi
   readonly orientation: "horizontal" | "vertical"
+  readonly align: "start" | "center" | "end"
   readonly canScrollPrev: boolean
   readonly canScrollNext: boolean
   scrollPrev: () => void

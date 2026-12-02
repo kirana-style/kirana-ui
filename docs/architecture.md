@@ -436,7 +436,7 @@ Base UI twin's props. Where upstream uses a widget of its own and the primitives
 have the component, the part is on the primitive with the widget's props (Command
 for cmdk, Input OTP for `input-otp`, Resizable for `react-resizable-panels`,
 Carousel for Embla, scrolling natively, its `plugins` the primitive's
-`autoplay` and its `align` `start` alone, Message Scroller for shadcn/ui's,
+`autoplay` and its `align` the slides' `scroll-snap-align`, Message Scroller for shadcn/ui's,
 keeping its provider, hooks and props); Sonner stays on its library. The
 primitives write Base UI's attribute names, so a project installed for `kirana`
 keeps Base UI's state keys and needs no keys of its own. **Vue's fourth base is Kirana

@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
-  import { onDestroy } from "svelte"
   import type { Snippet } from "svelte"
   import type { ChangeDetails } from "@kirana-ui/svelte"
   import { MessageScroller } from "@kirana-ui/svelte/message-scroller"
@@ -20,20 +19,19 @@
   let {
     class: className,
     children,
-    onAtTopChange,
-    onAtBottomChange,
+    onCurrentItemChange,
+    onItemsInViewChange,
     ...rest
   }: {
     class?: ClassValue | null
     children?: Snippet
-    onAtTopChange?: (atTop: boolean, details: ChangeDetails) => void
-    onAtBottomChange?: (atBottom: boolean, details: ChangeDetails) => void
+    onCurrentItemChange?: (value: string | null, details: ChangeDetails) => void
+    onItemsInViewChange?: (values: readonly string[], details: ChangeDetails) => void
     [attribute: string]: unknown
   } = $props()
 
   const outer = readMessageScrollerContext()
   const context = outer ?? provideMessageScrollerContext(createMessageScrollerContext())
-  if (!outer) onDestroy(context.destroy)
 
   // The root's `data-at-top` and `data-at-bottom` are what the scrollable hook reads.
   function observe(element: Element) {
@@ -61,21 +59,17 @@
   scrollMargin={context.scrollMargin}
   keepPlace={context.keepPlace}
   actionsRef={context.actions}
-  onAtTopChange={(atTop: boolean, details: ChangeDetails) => {
-    context.syncVisibility()
-    onAtTopChange?.(atTop, details)
+  onCurrentItemChange={(value: string | null, details: ChangeDetails) => {
+    context.setCurrentAnchorId(value)
+    onCurrentItemChange?.(value, details)
   }}
-  onAtBottomChange={(atBottom: boolean, details: ChangeDetails) => {
-    context.syncVisibility()
-    onAtBottomChange?.(atBottom, details)
+  onItemsInViewChange={(values: readonly string[], details: ChangeDetails) => {
+    context.setVisibleMessageIds(values)
+    onItemsInViewChange?.(values, details)
   }}
   {...rest}
   sx={[messageScroller.root, className as Sx]}
+  {@attach observe}
 >
-  <!-- PF-116: an attachment on the part is dropped, so its element is drawn here to observe it. -->
-  {#snippet child({ props }: { props: Record<string, unknown> })}
-    <div {...props} {@attach observe}>
-      {@render children?.()}
-    </div>
-  {/snippet}
+  {@render children?.()}
 </MessageScroller.Root>

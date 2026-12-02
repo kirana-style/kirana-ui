@@ -1,10 +1,7 @@
 import {
   Component,
-  DestroyRef,
   Directive,
-  ElementRef,
   InjectionToken,
-  afterNextRender,
   booleanAttribute,
   computed,
   effect,
@@ -25,6 +22,7 @@ import {
 import type {
   MessageScrollerActions,
   MessageScrollerInitial,
+  MessageScrollerItemScrollOptions,
 } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
@@ -41,8 +39,8 @@ import { buttonLabels } from "./button"
  * and `scrollAnchor`, `start` and `end`) over Kirana Primitives' message scroller, whose root takes
  * what shadcn/ui's provider takes: `autoScroll` is `follow`, `defaultScrollPosition` is `initial`,
  * `scrollEdgeThreshold` is `threshold`, `scrollPreviousItemPeek` is `peek`, and the viewport's
- * `preserveScrollOnPrepend` is the root's `keepPlace`. The provider holds what the hooks read, as
- * an injected `MessageScrollerState` (the base's other shared state is held the same way, an
+ * `preserveScrollOnPrepend` is the root's `keepPlace`. The provider holds what the hooks read (the
+ * root's actions, and what it says of where the reader is), as an injected `MessageScrollerState` (the base's other shared state is held the same way, an
  * injection token its root provides), so a component beside the scroller (a status bar, an
  * outline) reads it as upstream's does.
  */
@@ -53,10 +51,7 @@ type MessageScrollerDefaultScrollPosition = "start" | "end" | "last-anchor"
 type MessageScrollerButtonDirection = "start" | "end"
 type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
-/**
- * shadcn/ui's scroll options. The primitive's actions take none (PF-112): every scroll goes as
- * the primitive moves, an item to the top of the view less the provider's `scrollMargin`.
- */
+/** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 type MessageScrollerScrollOptions = {
   align?: MessageScrollerScrollAlign
   behavior?: ScrollBehavior
@@ -96,32 +91,12 @@ const NO_VISIBILITY: MessageScrollerVisibilityState = {
   visibleMessageIds: [],
 }
 
-/**
- * Which messages are in view and which anchored turn is at the top: the primitive does not say
- * (PF-111), so the state reads the items' boxes against the viewport, below `scrollMargin` and
- * `peek` as upstream's does, while a component reads `useMessageScrollerVisibility()`.
- */
-function readVisibility(
-  viewport: HTMLElement,
-  top: number
-): MessageScrollerVisibilityState {
-  const box = viewport.getBoundingClientRect()
-  const line = box.top + top
-  const visibleMessageIds: string[] = []
-  let currentAnchorId: string | null = null
-  for (const item of viewport.querySelectorAll<HTMLElement>(
-    "[data-message-id]"
-  )) {
-    const id = item.dataset["messageId"]
-    if (!id) continue
-    const rect = item.getBoundingClientRect()
-    if (rect.bottom > line && rect.top < box.bottom) visibleMessageIds.push(id)
-    if (item.dataset["scrollAnchor"] === "true" && rect.top <= line + 0.5)
-      currentAnchorId = id
-  }
-  return visibleMessageIds.length === 0 && currentAnchorId === null
-    ? NO_VISIBILITY
-    : { currentAnchorId, visibleMessageIds }
+/** The primitive's options for a jump to an item, from shadcn/ui's. */
+function itemOptions({
+  align,
+  ...options
+}: MessageScrollerScrollOptions = {}): MessageScrollerItemScrollOptions {
+  return align === undefined ? options : { ...options, block: align }
 }
 
 const sameVisibility = (
@@ -151,36 +126,6 @@ class MessageScrollerState {
   readonly visibility = signal<MessageScrollerVisibilityState>(NO_VISIBILITY, {
     equal: sameVisibility,
   })
-  viewport: HTMLElement | null = null
-  #readers = 0
-  #frame = 0
-
-  /** Reads the visibility on the next frame, while something reads it. */
-  syncVisibility() {
-    if (this.#readers === 0 || this.#frame) return
-    this.#frame = requestAnimationFrame(() => {
-      this.#frame = 0
-      const { scrollMargin, peek } = this.options()
-      this.visibility.set(
-        this.viewport
-          ? readVisibility(this.viewport, scrollMargin + peek)
-          : NO_VISIBILITY
-      )
-    })
-  }
-
-  /** Counts a reader of the visibility; the returned function lets it go. */
-  observeVisibility() {
-    this.#readers++
-    this.syncVisibility()
-    return () => {
-      this.#readers--
-      if (this.#readers === 0 && this.#frame) {
-        cancelAnimationFrame(this.#frame)
-        this.#frame = 0
-      }
-    }
-  }
 }
 
 const MESSAGE_SCROLLER = new InjectionToken<MessageScrollerState>(
@@ -239,21 +184,22 @@ class MessageScrollerProvider {
 function scrollTo(state: MessageScrollerState) {
   const { actions } = state
   return {
-    // The options are not the primitive's to take (PF-112).
-    scrollToEnd: (_options?: MessageScrollerScrollOptions) => {
+    // An end takes how it gets there, and nothing of where an item is put.
+    scrollToEnd: (options?: MessageScrollerScrollOptions) => {
       if (!actions.current) return false
-      actions.current.scrollToBottom()
+      actions.current.scrollToBottom({ behavior: options?.behavior })
       return true
     },
-    scrollToStart: (_options?: MessageScrollerScrollOptions) => {
+    scrollToStart: (options?: MessageScrollerScrollOptions) => {
       if (!actions.current) return false
-      actions.current.scrollToTop()
+      actions.current.scrollToTop({ behavior: options?.behavior })
       return true
     },
     scrollToMessage: (
       messageId: string,
-      _options?: MessageScrollerScrollOptions
-    ) => actions.current?.scrollToItem(messageId) ?? false,
+      options?: MessageScrollerScrollOptions
+    ) =>
+      actions.current?.scrollToItem(messageId, itemOptions(options)) ?? false,
   }
 }
 
@@ -269,14 +215,11 @@ function useMessageScrollerScrollable(): Signal<MessageScrollerScrollable> {
   ).scrollable.asReadonly()
 }
 
-/**
- * The messages in view, and the anchored turn at the top of it (PF-111), as a signal: read
- * while the component that called it is in the page.
- */
+/** The messages in view, and the anchored turn the reader is in, as the root says them, as a signal. */
 function useMessageScrollerVisibility(): Signal<MessageScrollerVisibilityState> {
-  const state = useMessageScrollerState("useMessageScrollerVisibility")
-  inject(DestroyRef).onDestroy(state.observeVisibility())
-  return state.visibility.asReadonly()
+  return useMessageScrollerState(
+    "useMessageScrollerVisibility"
+  ).visibility.asReadonly()
 }
 
 /**
@@ -319,11 +262,19 @@ class MessageScroller {
       keepPlace: state.keepPlace,
       actionsRef: () => state.actions,
     })
-    // The root's `atTop` and `atBottom` are what the scrollable hook reads.
+    // The root's `atTop` and `atBottom` are what the scrollable hook reads, and its
+    // `currentItem` and `itemsInView` what the visibility hook reads.
     effect(() => {
-      const { atTop, atBottom } = root.state()
+      const { atTop, atBottom, currentItem, itemsInView } = root.state()
       state.scrollable.set({ start: !atTop, end: !atBottom })
-      state.syncVisibility()
+      state.visibility.set(
+        currentItem === null && itemsInView.length === 0
+          ? NO_VISIBILITY
+          : {
+              currentAnchorId: currentItem,
+              visibleMessageIds: [...itemsInView],
+            }
+      )
     })
   }
 }
@@ -340,7 +291,6 @@ class MessageScroller {
     "data-slot": "message-scroller-viewport",
     "[class]": "part().class",
     "[style]": "part().style",
-    "(scroll)": "state.syncVisibility()",
   },
 })
 class MessageScrollerViewport {
@@ -348,29 +298,13 @@ class MessageScrollerViewport {
     transform: booleanAttribute,
   })
   readonly sx = input<SxInput>()
-  protected readonly state = inject(MESSAGE_SCROLLER)
   protected readonly part = computed(() =>
     partSx(messageScroller.viewport, this.sx())
   )
 
   constructor() {
-    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
-    const state = this.state
-    state.viewport = element
+    const state = inject(MESSAGE_SCROLLER)
     effect(() => state.keepPlace.set(this.preserveScrollOnPrepend()))
-    // A message that grows or is added moves what is in view without a scroll.
-    let observer: ResizeObserver | undefined
-    afterNextRender(() => {
-      if (typeof ResizeObserver === "undefined") return
-      observer = new ResizeObserver(() => state.syncVisibility())
-      observer.observe(element)
-      const content = element.firstElementChild
-      if (content) observer.observe(content)
-    })
-    inject(DestroyRef).onDestroy(() => {
-      observer?.disconnect()
-      if (state.viewport === element) state.viewport = null
-    })
   }
 }
 
@@ -401,7 +335,7 @@ type MessageScrollerItemGiven = {
 
 /**
  * A message: `messageId` is the primitive's `value` and `scrollAnchor` its `anchor`. It writes
- * upstream's `data-message-id` and `data-scroll-anchor`, which the visibility hook reads. A
+ * upstream's `data-message-id` and `data-scroll-anchor` beside the primitive's own. A
  * component that is an item (`hostDirectives: [MessageScrollerItem]`, as Message Animated is)
  * gives its values with `inject(MessageScrollerItem, { self: true }).bind({ … })`.
  */
@@ -481,7 +415,7 @@ class MessageScrollerButton {
   readonly direction = input<MessageScrollerButtonDirection>("end")
   readonly variant = input<ButtonVariants["variant"]>("secondary")
   readonly size = input<ButtonVariants["size"]>("icon-sm")
-  // The primitive's button scrolls as it does, with no behaviour to choose (PF-112).
+  /** How it gets there, the primitive's `behavior`. */
   readonly behavior = input<ScrollBehavior>()
   readonly sx = input<SxInput>()
   protected readonly hidden = visuallyHidden
@@ -498,6 +432,7 @@ class MessageScrollerButton {
   constructor() {
     hostInputs(KpMessageScrollerButton, {
       direction: () => (this.direction() === "start" ? "top" : "bottom"),
+      behavior: this.behavior,
     })
     buttonLabels()
   }

@@ -57,12 +57,12 @@ scrolls natively: the content is the scroll box, each slide snaps at its start, 
 the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
 types in place of Embla's:
 
-| Prop          | What it takes                                                                                                                                                                                                                                         |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
-| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
-| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
-| `setApi`      | Called with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`                  |
+| Prop          | What it takes                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (where a slide rests in the view: `"start"`, `"center"`, the default, or `"end"`), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                 |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                    |
+| `setApi`      | Called with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`              |
 
 The left and right arrow keys go back and on a slide while focus is inside the carousel.
 
@@ -75,12 +75,12 @@ scrolls natively: the content is the scroll box, each slide snaps at its start, 
 the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
 types in place of Embla's:
 
-| Prop          | What it takes                                                                                                                                                                                                                                         |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
-| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
-| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
-| `setApi`      | Called once with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`             |
+| Prop          | What it takes                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (where a slide rests in the view: `"start"`, `"center"`, the default, or `"end"`), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                 |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                    |
+| `setApi`      | Called once with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`         |
 
 The left and right arrow keys go back and on a slide while focus is inside the carousel.
 
@@ -95,7 +95,7 @@ takes the same directives and inputs as the other variant, with its own types in
 
 | Input or output | What it takes                                                                                                                                                                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[opts]`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`)     |
+| `[opts]`        | `align` (where a slide rests in the view: `"start"`, `"center"`, the default, or `"end"`), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`)         |
 | `[autoplay]`    | In place of `[plugins]`: present (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                      |
 | `[orientation]` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                            |
 | `(setApi)`      | Emits a `CarouselApi` once the carousel is drawn: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"` |
@@ -111,12 +111,12 @@ scrolls natively: the content is the scroll box, each slide snaps at its start, 
 the scrollbar is hidden. It takes the same parts and props as the other variants, with its own
 types in place of Embla's:
 
-| Prop          | What it takes                                                                                                                                                                                                                                         |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `:opts`       | `align` (`'start'` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`'ltr'` or `'rtl'`, written as the root's `dir`) |
-| `:autoplay`   | In place of `:plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                    |
-| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
-| `:set-api`    | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`     |
+| Prop          | What it takes                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:opts`       | `align` (where a slide rests in the view: `'start'`, `'center'`, the default, or `'end'`), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`'ltr'` or `'rtl'`, written as the root's `dir`) |
+| `:autoplay`   | In place of `:plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                    |
+| `:set-api`    | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"` |
 
 The left and right arrow keys go back and on a slide while focus is inside the carousel.
 
@@ -129,12 +129,12 @@ which scrolls natively: the content is the scroll box, each slide snaps at its s
 it, and the scrollbar is hidden. It takes the same parts and props as the other variants, with its
 own types in place of Embla's:
 
-| Prop          | What it takes                                                                                                                                                                                                                                         |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opts`        | `align` (`"start"` only: the carousel goes to a slide by putting it at the start of the view), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
-| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                     |
-| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                        |
-| `setApi`      | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"`     |
+| Prop          | What it takes                                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opts`        | `align` (where a slide rests in the view: `"start"`, `"center"`, the default, or `"end"`), `loop` (Next at the last slide goes to the first, Previous at the first to the last) and `direction` (`"ltr"` or `"rtl"`, written as the root's `dir`) |
+| `autoplay`    | In place of `plugins`: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. It waits while the pointer is over the carousel or focus is inside it, and without `loop` it stops at the last slide                 |
+| `orientation` | `"horizontal"` or `"vertical"`                                                                                                                                                                                                                    |
+| `setApi`      | Called once mounted with a `CarouselApi`: `selectedScrollSnap()`, `scrollSnapList()` (one entry per slide), `canScrollPrev()`, `canScrollNext()`, `scrollPrev()`, `scrollNext()`, `scrollTo(index)`, and `on`/`off` for `"select"` and `"reInit"` |
 
 The left and right arrow keys go back and on a slide while focus is inside the carousel.
 

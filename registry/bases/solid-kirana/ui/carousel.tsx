@@ -25,10 +25,10 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  */
 type CarouselOptions = {
   /**
-   * `start` only: the carousel goes to a slide by putting it at the start of the view, and a slide
-   * snapped `center` or `end` is scrolled back (PF-114).
+   * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
+   * A slide as wide as the view rests the same whichever it is.
    */
-  align?: "start"
+  align?: "start" | "center" | "end"
   loop?: boolean
   /** The page's direction for the carousel, written as its root's `dir`. */
   direction?: "ltr" | "rtl"
@@ -56,6 +56,7 @@ export type CarouselApi = {
 type CarouselContext = {
   readonly api: CarouselApi
   readonly orientation: "horizontal" | "vertical"
+  readonly align: "start" | "center" | "end"
   readonly canScrollPrev: boolean
   readonly canScrollNext: boolean
   scrollPrev: () => void
@@ -147,6 +148,8 @@ function Carousel(props: {
   const scrollPrev = () => actions.current?.goToPrevious()
   const scrollNext = () => actions.current?.goToNext()
   const onKeyDown = (event: KeyboardEvent) => {
+    // The viewport takes its own arrows when it is focused, and marks them.
+    if (event.defaultPrevented) return
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       scrollPrev()
@@ -186,6 +189,9 @@ function Carousel(props: {
               api,
               get orientation() {
                 return local.orientation
+              },
+              get align() {
+                return local.opts?.align ?? "center"
               },
               get canScrollPrev() {
                 return canScroll() || !state().atStart
@@ -250,7 +256,11 @@ function CarouselItem(props: {
         context.orientation === "horizontal"
           ? carousel.item
           : carousel.itemVertical,
-        carousel.itemKirana,
+        context.align === "start"
+          ? carousel.itemKirana
+          : context.align === "end"
+            ? carousel.itemKiranaEnd
+            : carousel.itemKiranaCenter,
         props.sx
       )}
     >

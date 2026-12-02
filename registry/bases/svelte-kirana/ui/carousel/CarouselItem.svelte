@@ -20,6 +20,6 @@
   const context = useCarousel()
 </script>
 
-<CarouselPrimitive.Item role="group" aria-roledescription="slide" data-slot="carousel-item" {...rest} sx={[context.orientation === 'horizontal' ? carousel.item : carousel.itemVertical, carousel.itemKirana, className as Sx]}>
+<CarouselPrimitive.Item role="group" aria-roledescription="slide" data-slot="carousel-item" {...rest} sx={[context.orientation === 'horizontal' ? carousel.item : carousel.itemVertical, context.align === 'start' ? carousel.itemKirana : context.align === 'end' ? carousel.itemKiranaEnd : carousel.itemKiranaCenter, className as Sx]}>
   {@render children?.()}
 </CarouselPrimitive.Item>
