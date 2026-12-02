@@ -124,7 +124,10 @@ const probe = (kind: string) => `(async () => {
     const open = first()
     if (!open) return { found: false, named: !!opener.label, acted: false, note: pressed.error ?? "the trigger opened nothing the bridge reads" }
     const closed = await agent.act({ steps: [{ ref: open.ref, action: "close" }] })
-    await new Promise((resolve) => setTimeout(resolve, 600))
+    // Until the dialog has left the page: a base that animates its exit keeps it for a while, and
+    // a fixed wait read it as still open on some runs.
+    for (let waited = 0; first() && waited < 3000; waited += 100)
+      await new Promise((resolve) => setTimeout(resolve, 100))
     return { found: true, named: !!open.label, acted: closed.ok && !first(), note: closed.error }
   }
   const before = first()

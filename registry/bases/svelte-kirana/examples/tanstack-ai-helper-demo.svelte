@@ -5,7 +5,7 @@
     createChat as createScriptedChat,
     getMessageText,
   } from "../../../lib/tanstack-ai"
-  import MessageRow from "../components/tanstack-ai-helper-demo/MessageRow.svelte"
+  import { MessageAnimated } from "../components/message-animated"
   import { Button } from "../ui/button"
   import {
     Card,
@@ -36,6 +36,13 @@
     InputGroupButton,
     InputGroupTextarea,
   } from "../ui/input-group"
+  import {
+    MessageScroller,
+    MessageScrollerButton,
+    MessageScrollerContent,
+    MessageScrollerProvider,
+    MessageScrollerViewport,
+  } from "../ui/message-scroller"
   import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
   import { css } from "@kirana-style/core"
   import { cardCtx } from "../../../core/context"
@@ -80,19 +87,8 @@
     empty: css({
       height: { "*": null, base: "100%" },
     }),
-    // Svelte has no MessageScroller: the thread is a scroll container that follows new text while
-    // the reader is at its end.
-    viewport: css({
-      height: "100%",
-      overflowY: "auto",
-      overscrollBehavior: "contain",
-    }),
-    thread: css({
-      display: "flex",
-      minHeight: "100%",
-      flexDirection: "column",
-      gap: space[6],
-      padding: cardCtx.spacing,
+    messageScrollerContent: css({
+      padding: { "*": null, base: cardCtx.spacing },
     }),
     cardFooter: css({
       flexDirection: { "*": null, base: "column" },
@@ -185,126 +181,109 @@
     () => conversation.status === "submitted" || conversation.status === "streaming"
   )
 
-  let viewport = $state<HTMLElement>()
-  let thread = $state<HTMLElement>()
-  let pinned = true
-
-  function onscroll() {
-    if (!viewport) return
-    pinned =
-      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 8
-  }
-
-  // Follows the thread as it grows, while the reader is at its end.
-  $effect(() => {
-    if (!viewport || !thread) return
-    const view = viewport
-    const observer = new ResizeObserver(() => {
-      if (pinned) view.scrollTop = view.scrollHeight
-    })
-    observer.observe(thread)
-    return () => observer.disconnect()
-  })
-
   function send(event: SubmitEvent) {
     event.preventDefault()
     if (!nextMessage || busy) {
       return
     }
-    pinned = true
     void conversation.append(nextMessage)
   }
 </script>
 
 <div sx={page.example}>
-  <div sx={styles.div}>
-    <Card sx={styles.card}>
-      <CardHeader sx={styles.cardHeader}>
-        <CardTitle>New Chat</CardTitle>
-        <CardDescription>How can I help you today?</CardDescription>
-        <CardAction>
-          <Tooltip>
-            <TooltipTrigger>
-              {#snippet asChild(props)}
-                <Button {...props()} variant="outline" size="icon" aria-label="Reset conversation" onclick={() => conversation.setMessages(initialMessages)} disabled={busy}>
-                  <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
-                </Button>
-              {/snippet}
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Reset</p>
-            </TooltipContent>
-          </Tooltip>
-        </CardAction>
-      </CardHeader>
-      <CardContent sx={styles.cardContent}>
-        {#if conversation.messages.length === 0}
-          <Empty sx={styles.empty}>
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
-              </EmptyMedia>
-              <EmptyTitle>Morning, shadcn!</EmptyTitle>
-              <EmptyDescription>
-                What are we working on today? Press send to start a new
-                conversation
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        {:else}
-          <div bind:this={viewport} {onscroll} sx={styles.viewport}>
-            <div bind:this={thread} role="log" aria-relevant="additions" aria-busy={busy} sx={styles.thread}>
-              {#each conversation.messages as message (message.id)}
-                <MessageRow message={message} />
-              {/each}
-            </div>
-          </div>
-        {/if}
-      </CardContent>
-      <CardFooter sx={styles.cardFooter}>
-        <form onsubmit={send} sx={styles.form}>
-          <InputGroup>
-            <InputGroupTextarea aria-label="Next predefined message" data-status={conversation.status} placeholder="No messages queued. Reset the conversation." value={nextMessage ? getMessageText(nextMessage) : ""} readonly sx={styles.textarea} />
-            <InputGroupAddon align="block-end" sx={styles.inputGroupAddon}>
-              <DropdownMenu>
-                <DropdownMenuTrigger>
-                  {#snippet asChild(props)}
-                    <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add files" type="button" size="icon-sm" variant="outline">
-                      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
-                    </InputGroupButton>
-                  {/snippet}
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
-                  <DropdownMenuItem>
-                    <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
-                    Add Photos & Files
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" />
-                    Create Image
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
-                    Deep Research
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <IconPlaceholder lucide="GlobeIcon" tabler="IconWorld" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobalLine" />
-                    Web Search
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || busy} sx={styles.inputGroupButton}>
-                <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUpIcon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
-                <span sx={styles.srOnly}>Send</span>
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
-        </form>
-      </CardFooter>
-    </Card>
-    <div sx={styles.note}>
-      Demo is read only. Press send to send messages.
+  <MessageScrollerProvider>
+    <div sx={styles.div}>
+      <Card sx={styles.card}>
+        <CardHeader sx={styles.cardHeader}>
+          <CardTitle>New Chat</CardTitle>
+          <CardDescription>How can I help you today?</CardDescription>
+          <CardAction>
+            <Tooltip>
+              <TooltipTrigger>
+                {#snippet asChild(props)}
+                  <Button {...props()} variant="outline" size="icon" aria-label="Reset conversation" onclick={() => conversation.setMessages(initialMessages)} disabled={busy}>
+                    <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                  </Button>
+                {/snippet}
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Reset</p>
+              </TooltipContent>
+            </Tooltip>
+          </CardAction>
+        </CardHeader>
+        <CardContent sx={styles.cardContent}>
+          {#if conversation.messages.length === 0}
+            <Empty sx={styles.empty}>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                </EmptyMedia>
+                <EmptyTitle>Morning, shadcn!</EmptyTitle>
+                <EmptyDescription>
+                  What are we working on today? Press send to start a new
+                  conversation
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          {:else}
+            <MessageScroller>
+              <MessageScrollerViewport>
+                <MessageScrollerContent aria-busy={busy} sx={styles.messageScrollerContent}>
+                  {#each conversation.messages as message (message.id)}
+                    <MessageAnimated {message} scrollAnchor={message.role === "user"} />
+                  {/each}
+                </MessageScrollerContent>
+              </MessageScrollerViewport>
+              <MessageScrollerButton />
+            </MessageScroller>
+          {/if}
+        </CardContent>
+        <CardFooter sx={styles.cardFooter}>
+          <form onsubmit={send} sx={styles.form}>
+            <InputGroup>
+              <InputGroupTextarea aria-label="Next predefined message" data-status={conversation.status} placeholder="No messages queued. Reset the conversation." value={nextMessage ? getMessageText(nextMessage) : ""} readonly sx={styles.textarea} />
+              <InputGroupAddon align="block-end" sx={styles.inputGroupAddon}>
+                <DropdownMenu>
+                  <DropdownMenuTrigger>
+                    {#snippet asChild(props)}
+                      <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add files" type="button" size="icon-sm" variant="outline">
+                        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                      </InputGroupButton>
+                    {/snippet}
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                    <DropdownMenuItem>
+                      <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                      Add Photos & Files
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" />
+                      Create Image
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                      Deep Research
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <IconPlaceholder lucide="GlobeIcon" tabler="IconWorld" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobalLine" />
+                      Web Search
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || busy} sx={styles.inputGroupButton}>
+                  <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUpIcon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+                  <span sx={styles.srOnly}>Send</span>
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
+        </CardFooter>
+      </Card>
+      <div sx={styles.note}>
+        Demo is read only. Press send to send messages.
+      </div>
     </div>
-  </div>
+  </MessageScrollerProvider>
 </div>

@@ -13,6 +13,7 @@ import "./generate-primitives.ts"
 
 import { UNEXPORTED_BASES } from "@workspace/registry/core/config"
 import { VARIANTS, defaultOf } from "../src/lib/variants.ts"
+import { describeGaps, previewGaps } from "../src/lib/preview-bases.ts"
 import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
 
 import { FRAMEWORK_BASES, ITEMS } from "../../../packages/builder/src/items.ts"
@@ -53,6 +54,43 @@ const EXTENSION: Record<string, string> = {
   vue: ".vue",
   svelte: ".svelte",
   angular: ".ts",
+}
+
+/** Whether a variant's examples have the item (`vue/ark`: `registry/bases/vue-ark/examples/`). */
+function hasExample(item: string, variant: string) {
+  const bases = variant.replace("/", "-")
+  return existsSync(
+    new URL(
+      `../../../registry/bases/${bases}/examples/${item}${EXTENSION[bases.split("-")[0]!]}`,
+      import.meta.url
+    )
+  )
+}
+
+/**
+ * Every preview of a variant source lists the variants that have its example (`preview-bases.ts`):
+ * a list that falls behind the registry drops the preview from those variants' pages.
+ */
+function checkPreviews(href: string, variants: readonly string[]) {
+  const page = href.slice("/docs/".length)
+  const source = readFileSync(
+    new URL(`../content/docs/${page}.md`, import.meta.url),
+    "utf8"
+  )
+  return describeGaps(
+    previewGaps(source, {
+      variants,
+      labels: new Map(VARIANTS.map((variant) => [variant.label, variant.id])),
+      hasExample,
+      overridden: (variant) =>
+        existsSync(
+          new URL(
+            `../content/docs/${page}/${variant.replace("/", "-")}.md`,
+            import.meta.url
+          )
+        ),
+    })
+  )
 }
 
 /** Whether a base's examples hold every demo a page previews. */
@@ -144,7 +182,7 @@ await generate({
       markup.includes(id)
     )
     return expected.join() === variants.join()
-      ? undefined
+      ? checkPreviews(href, variants)
       : `its variants (${variants.join(", ")}) differ from the frameworks and bases its markup is in, in order (${expected.join(", ")})`
   },
   plain: {

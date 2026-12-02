@@ -18,6 +18,7 @@ import { hashOf } from "@kirana-style/registry"
 import { AXIS_ATTRIBUTES } from "../../../registry/core/attributes"
 import {
   AXES,
+  BASE_RUNTIMES,
   FONTS,
   FONT_INFO,
   FRAMEWORK_BASES,
@@ -265,6 +266,8 @@ export type KiranaIndex = {
   homepage: string
   /** The base `kirana-style ui` installs for a framework when the project names none. */
   defaultBase: Partial<Record<Framework, string>>
+  /** The runtime a base needs where it is not its framework's default: `{ solid: { uisdk: "solid2" } }`. */
+  requires: Partial<Record<Framework, Record<string, string>>>
   items: (Pick<
     KiranaItem,
     "name" | "type" | "title" | "description" | "version"
@@ -614,6 +617,8 @@ export function buildKiranaRegistry(
         bases[0],
       ])
     ),
+    // A project on the framework's other major is refused such a base, and told which fit.
+    requires: BASE_RUNTIMES,
     items: items.map((item) => ({
       name: item.name,
       type: item.type,

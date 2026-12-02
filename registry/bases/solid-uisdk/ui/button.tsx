@@ -1,11 +1,14 @@
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import { onCleanup, omit } from "solid-js"
+import { applyRef } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 
 import { Element } from "../../../lib/solid2/element"
 import type { AsChild } from "../../../lib/solid2/element"
 import { button, buttonLabel } from "../../../styles/button.styles"
+
+type RefCallbacks = ((element: HTMLButtonElement) => void)[]
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
@@ -80,6 +83,13 @@ function Button(props: ButtonProps) {
     stop?.()
     stop = labelRuns(element)
   }
+  // The caller's ref, read as the element arrives, where a ref's reads belong: an array built
+  // in the body reads it as the button renders, and a ref handed down in a part's render props
+  // (a trigger's `asChild`) is then Solid 2's `STRICT_READ_UNTRACKED`.
+  // `applyRef` skips what is unset and flattens nested arrays, as Solid's own `ref()` relies on,
+  // but its type takes only callbacks (LF-053).
+  const refs = (element: HTMLButtonElement) =>
+    applyRef([props.ref, label] as RefCallbacks, element)
   return (
     <Element
       as="button"
@@ -91,7 +101,7 @@ function Button(props: ButtonProps) {
         button({ variant: props.variant, size: props.size }),
         props.sx
       )}
-      ref={[props.ref, label]}
+      ref={refs}
     />
   )
 }

@@ -1,8 +1,11 @@
+import { join } from "node:path"
+
 import { describe, expect, it } from "vite-plus/test"
 
 import { exclusiveFrom, foreignTexts } from "./check"
 import {
   atDefaultAliases,
+  demoParts,
   previewedItems,
   withoutFrame,
   withoutPortNote,
@@ -12,6 +15,7 @@ import { generate, quote } from "./generate"
 import type { RecipeHandle, StyleHandle } from "./kirana-stub"
 import { relation } from "./kirana-stub"
 import { marker, plainStates, split } from "./markers"
+import { COMBINATIONS } from "./items"
 import type { Item } from "./items"
 import { dependenciesOf, importsOf, ownersOf, packageOf } from "./registry"
 import { checkDependencyFrameworks, checkKiranaItems } from "./kirana-check"
@@ -952,5 +956,45 @@ describe("a docs demo's code", () => {
         '<!-- ::preview item="button-demo" -->',
       ])
     ).toEqual(["accordion-demo", "button-demo"])
+  })
+})
+
+describe("a demo's parts", () => {
+  const registry = join(import.meta.dirname, "..", "..", "..", "registry")
+  const parts = (framework: string, base: string, item: string) =>
+    Object.keys(
+      demoParts(
+        registry,
+        COMBINATIONS.find(
+          (each) => each.framework === framework && each.base === base
+        )!,
+        item
+      )
+    )
+
+  it("are the files of its own folder in `components/`", () => {
+    expect(parts("vue", "ark", "tool-demo")).toEqual(
+      expect.arrayContaining(["components/tool-demo/ToolRow.vue"])
+    )
+  })
+
+  it("include a part several demos share, and what it imports", () => {
+    expect(parts("vue", "kirana", "message-scroller-demo")).toEqual(
+      expect.arrayContaining([
+        "components/message-animated/MessageAnimated.vue",
+        "components/message-animated/message-animations.ts",
+      ])
+    )
+    expect(parts("react", "kirana", "message-scroller-demo")).toEqual(
+      expect.arrayContaining([
+        "components/message-animated.tsx",
+        "components/message-animations.ts",
+      ])
+    )
+  })
+
+  it("leave out the frame a page puts around a demo", () => {
+    expect(parts("react", "base", "accordion-rtl")).toEqual([])
+    expect(parts("vue", "kirana", "button-example")).toEqual([])
   })
 })

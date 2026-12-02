@@ -78,7 +78,18 @@ Concretely, for a component that arrives as Tailwind:
      or several sharing code, `### Base UI, React Aria, Solid`) for the usage:
      each page keeps its own section;
    - an embed's `combinations="…"` for the variants it can show: a preview whose
-     demo a framework lacks is left off that framework's page;
+     demo a framework lacks is left off that framework's page. The content
+     generator holds the list to the registry (`apps/site/src/lib/preview-bases.ts`):
+     a preview listing two or more combinations must list every variant of the
+     page that has its example (`registry/bases/<framework>-<base>/examples/<item>.*`),
+     is inside its enclosing `::only` block or variant tab, and has no override,
+     or the build fails naming the file, the line, the item and the variants. A
+     preview with one combination is a deliberate pin and is not checked; an item
+     shown in several per-base blocks is judged in each. To leave a variant out
+     on purpose, name it in `except="react/kirana"` on the embed, with the reason
+     in a plain comment on the line above (the build drops it, and the preview
+     ignores the attribute). An `except` naming a variant the rule would not ask
+     for fails too, so it goes when the reason does;
    - and for a variant that differs throughout, an override beside the source,
      `components/<item>/<framework>-<base>.md`, which is that page whole.
 

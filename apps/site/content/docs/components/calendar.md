@@ -54,8 +54,6 @@ keywords:
 import { Calendar } from "@/components/ui/calendar"
 ```
 
-<!-- ::start:only react/base,react/aria -->
-
 ```tsx
 const [date, setDate] = React.useState<Date | undefined>(() => new Date())
 
@@ -138,6 +136,8 @@ export class Example {
 ```
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 See the [React DayPicker](https://react-day-picker.js.org) documentation for more information.
 
@@ -227,7 +227,7 @@ To use international calendar systems such as Persian, Islamic, or Buddhist, use
 
 ## International Calendars
 
-The calendar draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
+The calendar draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do. On UI SDK the calendar counts Gregorian dates alone: it takes `createCalendar` and leaves it unused, so the grid stays Gregorian under the locale's names.
 
 ```vue
 <script setup lang="ts">
@@ -259,7 +259,7 @@ const formatters = { formatWeekdayName: (day: Date) => weekday.format(day) }
 
 ## International Calendars
 
-The calendar draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
+The calendar draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do. On UI SDK the calendar counts Gregorian dates alone: it takes `createCalendar` and leaves it unused, so the grid stays Gregorian under the locale's names.
 
 ```svelte
 <script lang="ts">
@@ -286,11 +286,11 @@ The calendar draws any calendar system of `@internationalized/date`. Pass its `c
 
 <!-- ::end:only -->
 
-<!-- ::start:only solid/ark -->
+<!-- ::start:only solid/kirana,solid/ark -->
 
 ## International Calendars
 
-Ark UI's date picker draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
+The calendar draws any calendar system of `@internationalized/date`. Pass its `createCalendar` and a locale whose calendar it is, such as `fa-IR` for the Persian (Jalali) calendar, with the locale's direction. The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
 
 ```tsx
 import { createSignal } from "solid-js"
@@ -319,6 +319,42 @@ export function Example() {
 ```
 
 <!-- ::preview item="calendar-hijri" height="400" combinations="react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk" -->
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+## International Calendars
+
+ui-sdk's calendar counts Gregorian dates alone: it takes `createCalendar` for the API's sake and leaves it unused, so the Persian calendar is not drawn. A locale and its direction still apply: given `fa-IR`, the grid is the Gregorian month, right to left and in Persian digits, under the caption `Intl.DateTimeFormat` writes for that locale (the Persian month and year). The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
+
+```tsx
+import { createSignal } from "solid-js"
+import { createCalendar } from "@internationalized/date"
+
+const weekday = new Intl.DateTimeFormat("fa-IR", { weekday: "narrow" })
+const formatters = { formatWeekdayName: (day: Date) => weekday.format(day) }
+
+export function Example() {
+  const [date, setDate] = createSignal<Date | undefined>(new Date())
+
+  return (
+    <DirectionProvider locale="fa-IR">
+      <Calendar
+        mode="single"
+        selected={date()}
+        onSelectedChange={(details) => setDate(details.selected)}
+        locale="fa-IR"
+        dir="rtl"
+        createCalendar={createCalendar}
+        formatters={formatters}
+      />
+    </DirectionProvider>
+  )
+}
+```
+
+<!-- ::preview item="calendar-hijri" height="400" combinations="solid/kirana,solid/ark,solid/uisdk" -->
 
 <!-- ::end:only -->
 
