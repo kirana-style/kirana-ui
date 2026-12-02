@@ -8,7 +8,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's radio group, with Solid's Ark UI part's `value`, `defaultValue` and
+ * Kirana Primitives' radio group, with Solid's Ark UI part's `value`, `defaultValue` and
  * `onValueChange({ value })`: `""` when a form's reset takes the group back to none.
  */
 function RadioGroup(props: {

@@ -28,7 +28,7 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /**
  * A dialog that asks for an answer: `<ng-container kuiAlertDialog>` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana UI's (`KpAlertDialog`), always modal, a press
+ * drawing no element, as Base UI's root: Kirana Primitives' (`KpAlertDialog`), always modal, a press
  * outside it never closing it, its `[(open)]` and `defaultOpen` its own. Its parts are a dialog's,
  * which find it as their root. Each part takes its primitive as a host directive.
  */
@@ -61,7 +61,7 @@ class AlertDialogTrigger {
   protected readonly part = computed(() => partSx(undefined, this.sx()))
 }
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiAlertDialogPortal]" })
 class AlertDialogPortal {}
 
@@ -82,7 +82,7 @@ class AlertDialogClose {
 }
 
 /**
- * What it shows: `<div kuiAlertDialogContent size="sm">`. Kirana UI's portal is a structural part,
+ * What it shows: `<div kuiAlertDialogContent size="sm">`. Kirana Primitives' portal is a structural part,
  * so the content draws the portal, the backdrop and the popup in its template, its children
  * projected into the popup; its own element stays where it was written, drawing nothing, and the
  * `dir` its caller writes on it goes to the popup.

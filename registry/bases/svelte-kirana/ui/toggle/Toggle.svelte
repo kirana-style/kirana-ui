@@ -9,7 +9,7 @@
 
   type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
-  /** Kirana UI's toggle, with Svelte's Ark UI parts' `pressed` and `onPressedChange(pressed)`. */
+  /** Kirana Primitives' toggle, with Svelte's Ark UI parts' `pressed` and `onPressedChange(pressed)`. */
   let {
     variant = "default",
     size = "default",

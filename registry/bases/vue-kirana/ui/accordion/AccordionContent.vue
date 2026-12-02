@@ -10,7 +10,7 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <!-- Base UI's panel variables, which Kirana UI's panel writes, as React's part reads them. -->
+  <!-- Base UI's panel variables, which Kirana Primitives' panel writes, as React's part reads them. -->
   <Accordion.Panel
     data-slot="accordion-content"
     v-bind="attrs"

@@ -9,7 +9,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's hover card, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange`
+ * Kirana Primitives' hover card, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange`
  * (given `{ open }`), `openDelay` (the root's `delay`) and `closeDelay`. It renders no element.
  */
 function HoverCard(props: {

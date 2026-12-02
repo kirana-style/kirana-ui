@@ -1,6 +1,6 @@
 {
   // Solid 2's JSX, as the ui-sdk base checks (`bases/solid-uisdk`): Solid 2 and the packages on it
-  // resolve from the Solid 2 preview app, Kirana UI Primitives' Solid adapter among them.
+  // resolve from the Solid 2 preview app, Kirana Primitives' Solid adapter among them.
   "extends": "../solid-uisdk/tsconfig.json",
   "include": [".", "../../lib/solid2"]
 }

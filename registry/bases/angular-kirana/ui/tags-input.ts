@@ -35,7 +35,7 @@ const CROSS = `<svg
 ></svg>`
 
 /**
- * A tag: `<span kuiTagsInputItem [entry]="entry">`, Kirana UI's (`KpTagsInputItem`): its text (the
+ * A tag: `<span kuiTagsInputItem [entry]="entry">`, Kirana Primitives' (`KpTagsInputItem`): its text (the
  * caller's content, given any), the input it is edited in, and its remove button, drawn as a ghost
  * `icon-xs` Button, unless `showRemove` is false.
  */
@@ -91,7 +91,7 @@ class TagsInputItem {
   )
 }
 
-/** Where a new tag is typed: `<input kuiTagsInputInput placeholder="…">`, Kirana UI's. */
+/** Where a new tag is typed: `<input kuiTagsInputInput placeholder="…">`, Kirana Primitives'. */
 @Directive({
   selector: "input[kuiTagsInputInput]",
   hostDirectives: [KpTagsInputInput],
@@ -110,7 +110,7 @@ class TagsInputInput {
 }
 
 /**
- * The field: `<div kuiTagsInput [defaultValue]="['React']">`, on Kirana UI's (`KpTagsInput`), its
+ * The field: `<div kuiTagsInput [defaultValue]="['React']">`, on Kirana Primitives' (`KpTagsInput`), its
  * `[(value)]`, `defaultValue`, `validate`, `max`, `allowDuplicates`, `delimiter`, `addOnBlur`,
  * `addOnPaste`, `editable`, `disabled`, `readOnly`, `required`, `name` and `form` the primitive's,
  * `(valueChanged)` and `(valueInvalid)` its outputs. It draws its tags, one `TagsInputItem` for

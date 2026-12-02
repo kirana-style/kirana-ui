@@ -6,7 +6,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { tabs } from "../../../styles/tabs.styles"
 
 /**
- * Tabs: `<div kuiTabs defaultValue="overview">`, on Kirana UI's tabs (`KpTabs`), which write
+ * Tabs: `<div kuiTabs defaultValue="overview">`, on Kirana Primitives' tabs (`KpTabs`), which write
  * their `data-orientation`: its `[(value)]`, `defaultValue` and `orientation` are the primitive's.
  */
 @Directive({
@@ -31,7 +31,7 @@ class Tabs {
 }
 
 /**
- * The row of tabs, Kirana UI's list (`KpTabsList`, `role="tablist"`), filled or underlined
+ * The row of tabs, Kirana Primitives' list (`KpTabsList`, `role="tablist"`), filled or underlined
  * (`variant="line"`).
  */
 @Directive({
@@ -57,7 +57,7 @@ class TabsList {
 }
 
 /**
- * A tab: `<button kuiTabsTrigger value="overview">`, Kirana UI's tab (`KpTabsTab`, `data-active`
+ * A tab: `<button kuiTabsTrigger value="overview">`, Kirana Primitives' tab (`KpTabsTab`, `data-active`
  * while chosen): its `value` and `disabled` are the primitive's.
  */
 @Directive({
@@ -76,7 +76,7 @@ class TabsTrigger {
 }
 
 /**
- * A tab's panel: `<div kuiTabsContent value="overview">`. Kirana UI's panel is structural
+ * A tab's panel: `<div kuiTabsContent value="overview">`. Kirana Primitives' panel is structural
  * (`*kpTabsPanel`, in the page only while its tab is chosen), which an attribute cannot put around
  * its own element: the part draws it around the caller's content, its own element drawing nothing.
  */

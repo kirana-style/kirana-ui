@@ -14,7 +14,7 @@ import { timeField } from "../../../styles/time-field.styles"
 
 /**
  * The time's segments, in the locale's order: `<span *kuiTimeFieldSegments="let segment"
- * kuiTimeFieldSegment [segment]="segment">`, Kirana UI's structural part (`KpTimeFieldSegments`),
+ * kuiTimeFieldSegment [segment]="segment">`, Kirana Primitives' structural part (`KpTimeFieldSegments`),
  * which draws its element once for each segment. Angular gives a list's entries to a template, so
  * the caller writes what each is drawn as, where React's draws a `TimeFieldSegment` by default.
  */
@@ -56,7 +56,7 @@ class TimeFieldSegment {
 class TimeFieldInput {}
 
 /**
- * The field, drawn as an Input: `<div kuiTimeField [(value)]="start" locale="en-US">`, on Kirana UI's
+ * The field, drawn as an Input: `<div kuiTimeField [(value)]="start" locale="en-US">`, on Kirana Primitives'
  * time field (`KpTimeField`), its `[(value)]`, `defaultValue`, `granularity`, `hourCycle`, `locale`,
  * `min`, `max`, `placeholders`, `disabled`, `readOnly`, `required`, `name` and `form` the
  * primitive's, `(valueChanged)` the change with its details. It draws its segments and hidden input

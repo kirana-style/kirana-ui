@@ -8,7 +8,7 @@
   import { setCommand } from "./context"
 
   /**
-   * cmdk's command menu on Kirana UI's: the items come from the markup, what is typed filters them
+   * cmdk's command menu on Kirana Primitives': the items come from the markup, what is typed filters them
    * by their text and keywords, groups with no match leave, and choosing an item calls its
    * `onSelect`. The rows keep cmdk's attributes (`cmdk-item` …), which the command's styles read.
    */

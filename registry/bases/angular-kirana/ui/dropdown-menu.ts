@@ -51,7 +51,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 
 /**
  * A menu opened from a button: `<ng-container kuiDropdownMenu>` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana UI's menu (`KpMenu`), its `[(open)]` and
+ * drawing no element, as Base UI's root: Kirana Primitives' menu (`KpMenu`), its `[(open)]` and
  * `defaultOpen` its own. Each part takes its primitive as a host directive.
  */
 @Directive({
@@ -66,7 +66,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 })
 class DropdownMenu {}
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiDropdownMenuPortal]" })
 class DropdownMenuPortal {}
 
@@ -98,7 +98,7 @@ function carried(element: HTMLElement) {
 
 /**
  * The menu: `<div kuiDropdownMenuContent align="end">`, below its trigger and aligned to its start.
- * Kirana UI's portal is a structural part, which an attribute cannot put around its own element:
+ * Kirana Primitives' portal is a structural part, which an attribute cannot put around its own element:
  * the content draws the portal, the positioner and the popup in its template, its children
  * projected into the popup, and its own element stays where it was written, drawing nothing.
  */
@@ -182,7 +182,7 @@ class DropdownMenuLabel {
   selector: "[kuiDropdownMenuItem]",
   providers: [provideSxPart()],
   hostDirectives: [
-    // `closeOnClick`: whether a press closes the menu (Base UI's), as Kirana UI's item takes it.
+    // `closeOnClick`: whether a press closes the menu (Base UI's), as Kirana Primitives' item takes it.
     { directive: KpMenuItem, inputs: ["disabled", "closeOnClick"] },
   ],
   host: {
@@ -303,7 +303,7 @@ class DropdownMenuSubContent {
 
 /**
  * An item that turns on and off: `[(checked)]` or `defaultChecked`; it leaves the menu open. Its
- * check is Kirana UI's indicator, in the page while the item is checked.
+ * check is Kirana Primitives' indicator, in the page while the item is checked.
  */
 @Component({
   selector: "[kuiDropdownMenuCheckboxItem]",
@@ -339,7 +339,7 @@ class DropdownMenuSubContent {
 })
 class DropdownMenuCheckboxItem {
   /**
-   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana UI's
+   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana Primitives'
    * `checked` takes a boolean only, so it is given here and handed on.
    */
   readonly checked = input(undefined, {

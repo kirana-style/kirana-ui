@@ -50,8 +50,8 @@ import { popupMotion } from "../../../styles/overlay.styles"
 
 /**
  * A menu opened by a right click: `<ng-container kuiContextMenu>` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana UI's menu (`KpMenu`, which `kuiContextMenu` makes
- * a context menu), its `[(open)]` and `defaultOpen` its own. Kirana UI's selectors are the
+ * drawing no element, as Base UI's root: Kirana Primitives' menu (`KpMenu`, which `kuiContextMenu` makes
+ * a context menu), its `[(open)]` and `defaultOpen` its own. Kirana Primitives' selectors are the
  * registry's, so a part takes its primitive as a host directive and a file imports only one of the
  * two.
  */
@@ -67,7 +67,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 })
 class ContextMenu {}
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiContextMenuPortal]" })
 class ContextMenuPortal {}
 
@@ -104,7 +104,7 @@ function carried(element: HTMLElement) {
 }
 
 /**
- * The menu, at the pointer: to its right and just below it. Kirana UI's portal is a structural
+ * The menu, at the pointer: to its right and just below it. Kirana Primitives' portal is a structural
  * part, which an attribute cannot put around its own element: the content draws the portal, the
  * positioner and the popup in its template, its children projected into the popup, and its own
  * element stays where it was written, drawing nothing.
@@ -189,7 +189,7 @@ class ContextMenuLabel {
   selector: "[kuiContextMenuItem]",
   providers: [provideSxPart()],
   hostDirectives: [
-    // `closeOnClick`: whether a press closes the menu (Base UI's), as Kirana UI's item takes it.
+    // `closeOnClick`: whether a press closes the menu (Base UI's), as Kirana Primitives' item takes it.
     { directive: KpMenuItem, inputs: ["disabled", "closeOnClick"] },
   ],
   host: {
@@ -310,7 +310,7 @@ class ContextMenuSubContent {
 
 /**
  * An item that turns on and off: `[(checked)]` or `defaultChecked`; it leaves the menu open. Its
- * check is Kirana UI's indicator, in the page while the item is checked.
+ * check is Kirana Primitives' indicator, in the page while the item is checked.
  */
 @Component({
   selector: "[kuiContextMenuCheckboxItem]",
@@ -346,7 +346,7 @@ class ContextMenuSubContent {
 })
 class ContextMenuCheckboxItem {
   /**
-   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana UI's
+   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana Primitives'
    * `checked` takes a boolean only, so it is given here and handed on.
    */
   readonly checked = input(undefined, {

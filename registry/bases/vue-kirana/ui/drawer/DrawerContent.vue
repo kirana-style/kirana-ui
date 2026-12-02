@@ -26,8 +26,8 @@ const swipeAxis = computed(() =>
       v-if="context.modal === true"
       :data-snap-points="context.hasSnapPoints ? '' : undefined"
     />
-    <!-- Base UI's viewport and content, which Kirana UI's drawer does not have: the boxes
-         themselves, as React's Kirana UI drawer draws them. -->
+    <!-- Base UI's viewport and content, which Kirana Primitives' drawer does not have: the boxes
+         themselves, as React's Kirana Primitives drawer draws them. -->
     <div
       data-slot="drawer-viewport"
       :data-modal="String(context.modal)"

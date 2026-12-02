@@ -50,7 +50,7 @@ import { select } from "../../../styles/select.styles"
 /** An entry of a select's `items`, as Base UI takes them: the one whose value is `null` is the placeholder. */
 export type SelectEntry = { label: string; value: unknown; disabled?: boolean }
 
-/** What the registry's select keeps beside Kirana UI's: its value as Base UI's, and its `items`. */
+/** What the registry's select keeps beside Kirana Primitives': its value as Base UI's, and its `items`. */
 class SelectState {
   /** The chosen value, or a `multiple` select's list; `undefined` before any is given or chosen. */
   readonly chosen = signal<unknown>(undefined)
@@ -66,11 +66,11 @@ const SELECT = new InjectionToken<SelectState>("kui select")
 
 /**
  * A select: `<ng-container kuiSelect [items]="fruits" [(value)]="fruit">` around its trigger and
- * content, drawing no element, as Base UI's root: Kirana UI's (`KpSelect`), its `disabled` and
+ * content, drawing no element, as Base UI's root: Kirana Primitives' (`KpSelect`), its `disabled` and
  * `multiple` its own. Its `value`, `defaultValue` and `valueChange` are a list with `multiple`,
- * as Base UI's and Kirana UI's are. `items` are Base UI's: a `{ label, value }`
+ * as Base UI's and Kirana Primitives' are. `items` are Base UI's: a `{ label, value }`
  * list, whose entry with a `null` value is the placeholder, read by the value part; without them the
- * items' own text names the value, as Kirana UI's does. Each part takes its primitive as a host directive.
+ * items' own text names the value, as Kirana Primitives' does. Each part takes its primitive as a host directive.
  */
 @Directive({
   selector: "[kuiSelect]",
@@ -111,7 +111,7 @@ class Select {
 
 /**
  * The button showing the chosen value, with its chevron: `<button kuiSelectTrigger>` around a
- * `SelectValue`. A press, Enter, Space or an arrow key opens the list, as Kirana UI's trigger does.
+ * `SelectValue`. A press, Enter, Space or an arrow key opens the list, as Kirana Primitives' trigger does.
  */
 @Component({
   selector: "button[kuiSelectTrigger]",
@@ -153,14 +153,14 @@ class SelectTrigger {
  * The chosen value's label, or the placeholder: `<span kuiSelectValue placeholder="Pick one">`. Its
  * own content takes the label's place, reading the chosen entry (`#value="kuiSelectValue"`,
  * `value.selected()`) or the chosen values (`value.values()`), as React's takes a function of the
- * value. The label is drawn by Kirana UI's value part, written structurally inside this element.
+ * value. The label is drawn by Kirana Primitives' value part, written structurally inside this element.
  */
 @Component({
   selector: "span[kuiSelectValue]",
   exportAs: "kuiSelectValue",
   imports: [KpSelectValue],
   providers: [provideSxPart()],
-  // Kirana UI's value element is the one drawn: a select whose popup opens over the trigger
+  // Kirana Primitives' value element is the one drawn: a select whose popup opens over the trigger
   // (`alignItemWithTrigger`) lines its chosen item up with that element's box, so the box is the
   // design's, and this element draws none.
   host: { style: "display: contents" },
@@ -194,7 +194,7 @@ class SelectValue {
   )
   protected readonly part = computed(() => partSx(select.value, this.sx()))
 
-  /** The label: the `items`' where they name the value, else Kirana UI's (the item's own text). */
+  /** The label: the `items`' where they name the value, else Kirana Primitives' (the item's own text). */
   protected text(shown: SelectShown) {
     const values = this.values()
     if (!values.length)
@@ -221,7 +221,7 @@ function carried(element: HTMLElement) {
 /**
  * The list: `<div kuiSelectContent>`. As Base UI's by default it opens over its trigger, the chosen
  * item over the trigger's value (`alignItemWithTrigger`); with that off, or where it does not fit,
- * below the trigger, `side`, `align` and their offsets as Base UI's. Kirana UI's portal is a
+ * below the trigger, `side`, `align` and their offsets as Base UI's. Kirana Primitives' portal is a
  * structural part, which an attribute cannot put around its own element: the content draws the
  * portal, the positioner, the popup with its scroll arrows and list in its template, its children
  * projected into the list. The trigger draws the input that submits the value.
@@ -353,8 +353,8 @@ class SelectLabel {
 }
 
 /**
- * An item: `<div kuiSelectItem value="apple">Apple</div>`, its text Kirana UI's item text (what the
- * trigger shows once it is chosen) and its check Kirana UI's indicator, in the page while chosen.
+ * An item: `<div kuiSelectItem value="apple">Apple</div>`, its text Kirana Primitives' item text (what the
+ * trigger shows once it is chosen) and its check Kirana Primitives' indicator, in the page while chosen.
  */
 @Component({
   selector: "[kuiSelectItem]",

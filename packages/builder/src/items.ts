@@ -84,7 +84,7 @@ export type Item = {
 const react = (combination: Combination) => combination.framework === "react"
 
 /**
- * Whether a combination is on Solid 2: Solid on ui-sdk and on Kirana UI, whose adapters need it.
+ * Whether a combination is on Solid 2: Solid on ui-sdk and on Kirana Primitives, whose adapters need it.
  * Solid on Ark UI is Solid 1's.
  */
 const solid2 = (combination: Combination) =>
@@ -112,7 +112,7 @@ function markupOf(name: string, combination: Combination): string {
   }
 }
 
-/** The frameworks that have the components built on Kirana UI Primitives alone (`["kirana"]`): all five. */
+/** The frameworks that have the components built on Kirana Primitives alone (`["kirana"]`): all five. */
 const KIRANA_ONLY: Framework[] = ["react", "vue", "svelte", "solid", "angular"]
 
 /** Every framework: the components each one has (Button, Card, Skeleton so far). */
@@ -163,7 +163,7 @@ const PORTING: Framework[] = ["svelte", "solid", "angular"]
 // A base while it is ported against React's pages (`registry/core/config.ts`): its components
 // appear as their markup is written. Vue on Reka UI and Svelte on Bits UI are whole (P8; Bits UI
 // has no toast, which the toast's item leaves out by its bases), and so are React, Vue and Svelte
-// on ui-sdk (P9-02 to P9-05), and every Kirana UI Primitives base (P10). None is being ported now.
+// on ui-sdk (P9-02 to P9-05), and every Kirana Primitives base (P10). None is being ported now.
 export { PORTING_BASES }
 
 function ported(name: string, combination: Combination): boolean {
@@ -391,7 +391,7 @@ const ALL_ITEMS: Item[] = [
       "A part's element, or the caller's own through an asChild snippet given the props to spread.",
     // Bits UI and ui-sdk have no element factory: Svelte's parts on them render through
     // `Element.svelte`, with Ark UI's `asChild` (a snippet called with the props function).
-    // Kirana UI's parts draw a plain element with the adapter's `Primitive`, taking Ark UI's
+    // Kirana Primitives' parts draw a plain element with the adapter's `Primitive`, taking Ark UI's
     // `asChild` through `as-child.ts` on Svelte and `element.tsx` on Solid.
     files: (combination) =>
       combination.framework === "svelte" &&
@@ -828,7 +828,7 @@ const ALL_ITEMS: Item[] = [
     "menubar",
     "Menubar",
     "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
-    // No Ark UI menubar; Angular's is the registry's own, on its menus; ui-sdk's and Kirana UI's
+    // No Ark UI menubar; Angular's is the registry's own, on its menus; ui-sdk's and Kirana Primitives'
     // are their own.
     ["react", "angular"],
     ["base", "ng", "uisdk", "kirana"]
@@ -871,8 +871,8 @@ const ALL_ITEMS: Item[] = [
     // React Aria has no toast: its pages use Sonner. Angular's comes with its own (P6).
     ["base", "ark", "ng", "reka", "uisdk", "kirana"]
   ),
-  // The components Kirana UI Primitives has and no other headless library here does as one part:
-  // the registry's own, in shadcn/ui's language, on the Kirana UI bases alone.
+  // The components Kirana Primitives has and no other headless library here does as one part:
+  // the registry's own, in shadcn/ui's language, on the Kirana Primitives bases alone.
   component(
     "password-input",
     "Password Input",
@@ -943,7 +943,7 @@ const ALL_ITEMS: Item[] = [
     KIRANA_ONLY,
     ["kirana"]
   ),
-  // Composed from the registry's own parts, with no shadcn/ui original either: on the Kirana UI
+  // Composed from the registry's own parts, with no shadcn/ui original either: on the Kirana Primitives
   // bases, as the ten above.
   component(
     "segmented-control",
@@ -1016,8 +1016,8 @@ const ALL_ITEMS: Item[] = [
     "Displays a message in a conversation, with optional avatar, header, footer, and alignment.",
     ["react", "vue"]
   ),
-  // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana UI), and on the other
-  // frameworks' Kirana UI bases alone: Ark UI, Reka UI, Bits UI, ui-sdk and ng-primitives have no
+  // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana Primitives), and on the other
+  // frameworks' Kirana Primitives bases alone: Ark UI, Reka UI, Bits UI, ui-sdk and ng-primitives have no
   // message scroller.
   ((item) => ({
     ...item,

@@ -7,7 +7,7 @@
   import { inputOtp } from "../../../../styles/input-otp.styles"
 
   /**
-   * Kirana UI's code input, with Svelte's Ark UI parts' props (`maxLength`, `value`, `defaultValue`,
+   * Kirana Primitives' code input, with Svelte's Ark UI parts' props (`maxLength`, `value`, `defaultValue`,
    * `type`, `onValueChange({ value, valueAsString })`): one input the code is typed in, laid over
    * the cells as React's `input-otp` lays it, which carries the slot React's does.
    */

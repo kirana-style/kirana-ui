@@ -1,5 +1,5 @@
 /**
- * Tags Input, in every style: short texts held as tags, on Kirana UI Primitives' TagsInput. It is
+ * Tags Input, in every style: short texts held as tags, on Kirana Primitives' TagsInput. It is
  * drawn with Combobox's chips (`combobox.styles.ts`), so it follows every style as they do: the root
  * is the chips' field (`[combobox.chips, tagsInput.root]`), growing by rows as its tags wrap; its
  * list leaves the layout (`combobox.contents`), so the tags and the input share the field's rows; a

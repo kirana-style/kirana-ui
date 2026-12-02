@@ -40,19 +40,19 @@ keywords:
 
 # Command
 
-<!-- ::preview item="command-demo" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="command-demo" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## About
 
 <!-- ::start:only react/kirana -->
 
-The `<Command />` component is built on Kirana UI's [Command](/docs/primitives/components/command), and takes cmdk's props: `shouldFilter`, `filter`, an item's `value`, `keywords` and `onSelect`. `highlightedValue` holds the highlighted item, and `alwaysRender` keeps an item or a group whatever is typed.
+The `<Command />` component is built on Kirana Primitives' [Command](/docs/primitives/components/command), and takes cmdk's props: `shouldFilter`, `filter`, an item's `value`, `keywords` and `onSelect`. `highlightedValue` holds the highlighted item, and `alwaysRender` keeps an item or a group whatever is typed.
 
 <!-- ::end:only -->
 
 <!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
-The command is built on Kirana UI's [Command](/docs/primitives/components/command).
+The command is built on Kirana Primitives' [Command](/docs/primitives/components/command).
 
 <!-- ::end:only -->
 
@@ -309,35 +309,35 @@ Command
 
 A simple command menu in a dialog.
 
-<!-- ::preview item="command-basic" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="command-basic" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Shortcuts
 
-<!-- ::preview item="command-shortcuts" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="command-shortcuts" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Groups
 
 A command menu with groups, icons and separators.
 
-<!-- ::preview item="command-groups" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="command-groups" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Scrollable
 
 Scrollable command menu with multiple items.
 
-<!-- ::preview item="command-scrollable" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="command-scrollable" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="command-rtl" height="392" combinations="react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
+<!-- ::preview item="command-rtl" height="392" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" direction="rtl" -->
 
 ## API Reference
 
 <!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
-See Kirana UI's [Command](/docs/primitives/components/command) for the parts it is built on.
+See Kirana Primitives' [Command](/docs/primitives/components/command) for the parts it is built on.
 
 <!-- ::end:only -->
 

@@ -8,7 +8,7 @@
   import { checkbox } from "../../../../styles/checkbox.styles"
 
   /**
-   * Kirana UI's checkbox, taking Svelte's Ark UI parts' props: `checked` (`true`, `false` or
+   * Kirana Primitives' checkbox, taking Svelte's Ark UI parts' props: `checked` (`true`, `false` or
    * `"indeterminate"`), Base UI's `defaultChecked`, and `onCheckedChange` called with
    * `{ checked }`. A caller's `sx` arrives as `class`, merged after the box's own.
    */

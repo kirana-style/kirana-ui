@@ -1,6 +1,6 @@
 <script lang="ts" generics="Mode extends 'single' | 'multiple' | 'range' = 'single'">
   /**
-   * Calendar on Kirana UI's calendar, drawn as react-day-picker draws React's: the same elements,
+   * Calendar on Kirana Primitives' calendar, drawn as react-day-picker draws React's: the same elements,
    * each cell writing day-picker's attributes from the primitive's cell state, so the style module
    * is React's. It takes React's API: `Date`s, `mode`, `selected` (with `onSelectedChange`),
    * `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`, `captionLayout` (the month and

@@ -11,8 +11,9 @@ variants:
     vue/kirana,
     svelte/kirana,
     solid/kirana,
+    angular/kirana,
   ]
-keywords: [chat, ai elements, agent, chat, vue, svelte, solid]
+keywords: [chat, ai elements, agent, chat, vue, svelte, solid, angular]
 ---
 
 # Chat

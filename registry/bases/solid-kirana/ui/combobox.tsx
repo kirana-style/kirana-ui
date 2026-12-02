@@ -63,7 +63,7 @@ function useCombobox() {
 }
 
 /**
- * Kirana UI's combobox, taking Base UI's items-driven API as every Solid base does: `items`
+ * Kirana Primitives' combobox, taking Base UI's items-driven API as every Solid base does: `items`
  * (strings, objects with a `label` and `value`, or groups with their own `items`) go to
  * `ComboboxList` and `ComboboxCollection`, which draw each through their `children` function (the
  * primitives show the ones whose text matches what is typed), and their labels to the primitives'
@@ -194,7 +194,7 @@ function Combobox(props: {
   )
 }
 
-/** A `div`, as Base UI's chip, where Kirana UI's is a `span`. */
+/** A `div`, as Base UI's chip, where Kirana Primitives' is a `span`. */
 function ComboboxChip(props: {
   showRemove?: boolean
   /** The chip's item, which its remove button takes out of the selection. */
@@ -668,7 +668,7 @@ function ComboboxTrigger(props: {
   )
 }
 
-/** Kirana UI's combobox has no Value part: the root mirrors what is chosen. */
+/** Kirana Primitives' combobox has no Value part: the root mirrors what is chosen. */
 function ComboboxValue(props: {
   /** Given the selected items, as Base UI's value calls its children. */
   // oxlint-disable-next-line no-explicit-any
@@ -703,5 +703,5 @@ export {
   ComboboxValue,
 }
 
-/** Base UI's anchor ref; Kirana UI places the popup against the chips (`ComboboxChips`) on its own. */
+/** Base UI's anchor ref; Kirana Primitives places the popup against the chips (`ComboboxChips`) on its own. */
 export const useComboboxAnchor = () => ({ current: null as HTMLElement | null })

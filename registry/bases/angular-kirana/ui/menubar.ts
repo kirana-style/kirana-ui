@@ -1,5 +1,5 @@
 /**
- * Menubar on Kirana UI's (`KpMenubar`), as React's is the primitives' menubar over their menu:
+ * Menubar on Kirana Primitives' (`KpMenubar`), as React's is the primitives' menubar over their menu:
  * `<div kuiMenubar>` around a `<ng-container kuiMenubarMenu>` per menu, each a `KpMenu` that is one
  * of the bar's items, with a trigger and its content. The bar's keys, its one tab stop and the
  * pointer moving from one open menu to the next are the primitives'. Its rows are DropdownMenu's
@@ -86,7 +86,7 @@ class Menubar {
 })
 class MenubarMenu {}
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiMenubarPortal]" })
 class MenubarPortal {}
 
@@ -116,7 +116,7 @@ function carried(element: HTMLElement) {
 }
 
 /**
- * A menu's content, below its trigger: DropdownMenu's, a little further out. Kirana UI's portal is
+ * A menu's content, below its trigger: DropdownMenu's, a little further out. Kirana Primitives' portal is
  * a structural part, which an attribute cannot put around its own element: the content draws the
  * portal, the positioner and the popup in its template, its children projected into the popup, and
  * its own element stays where it was written, drawing nothing.
@@ -234,7 +234,7 @@ class MenubarItem {
 
 /**
  * An item that turns on and off: `[(checked)]` or `defaultChecked`; it leaves the menu open. Its
- * check is Kirana UI's indicator, in the page while the item is checked.
+ * check is Kirana Primitives' indicator, in the page while the item is checked.
  */
 @Component({
   selector: "[kuiMenubarCheckboxItem]",
@@ -270,7 +270,7 @@ class MenubarItem {
 })
 class MenubarCheckboxItem {
   /**
-   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana UI's
+   * Whether it is checked, held by the caller: also a bare `checked`, as Base UI's. Kirana Primitives'
    * `checked` takes a boolean only, so it is given here and handed on.
    */
   readonly checked = input(undefined, {

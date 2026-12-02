@@ -239,7 +239,7 @@ jobs:
   # The registry installed with Kirana's own installer, as Get Code has a reader do it: a skeleton
   # per framework started with Get Code's own command (`kirana-style ui init --template` from the
   # templates the build job packed), `add`, built, linted, type-checked, the lockfile validated, for
-  # every framework on each of its bases (ui-sdk and Kirana UI among them; not Solid on ui-sdk,
+  # every framework on each of its bases (ui-sdk and Kirana Primitives among them; not Solid on ui-sdk,
   # which needs a Solid 2 template). `scripts/install-smoke.ts`'s list in four shards side by side
   # (`--shard`), four combinations each; `vp run install` runs it whole.
   install:

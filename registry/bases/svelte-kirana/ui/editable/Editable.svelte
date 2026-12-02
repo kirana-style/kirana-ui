@@ -9,7 +9,7 @@
   import { editable } from "../../../../styles/editable.styles"
 
   /**
-   * Kirana UI's text edited in place: `value` (or `bind:value`) and `defaultValue`, `editing` (or
+   * Kirana Primitives' text edited in place: `value` (or `bind:value`) and `defaultValue`, `editing` (or
    * `bind:editing`) and `defaultEditing`, each default read once; `onValueChange` and
    * `onEditingChange` get `(value, details)`.
    */

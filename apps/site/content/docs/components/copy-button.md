@@ -11,7 +11,7 @@ keywords: [copy, clipboard, button, copied, component, kirana]
 
 <!-- ::preview item="copy-button-demo" height="360" combinations="react/kirana" -->
 
-Copy Button is the registry's [Button](/docs/components/button), with every variant and size, that writes `value` to the clipboard when pressed. For two seconds after, its copy icon turns to a check, its name changes from "Copy" to "Copied", and it carries `data-copied`. It needs no primitive of its own: it is built from the Button of the Kirana UI bases.
+Copy Button is the registry's [Button](/docs/components/button), with every variant and size, that writes `value` to the clipboard when pressed. For two seconds after, its copy icon turns to a check, its name changes from "Copy" to "Copied", and it carries `data-copied`. It needs no primitive of its own: it is built from the Button of the Kirana Primitives bases.
 
 ## Installation
 
@@ -21,7 +21,7 @@ Copy Button is the registry's [Button](/docs/components/button), with every vari
 
 <!-- ::start:tabs -->
 
-### Kirana UI, Solid · Kirana UI
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import { CopyButton } from "@/components/ui/copy-button"
@@ -31,7 +31,7 @@ import { CopyButton } from "@/components/ui/copy-button"
 <CopyButton value="npx kirana-style ui add copy-button" />
 ```
 
-### Vue · Kirana UI
+### Vue · Kirana Primitives
 
 ```vue
 <script setup lang="ts">
@@ -43,7 +43,7 @@ import { CopyButton } from "@/components/ui/copy-button"
 </template>
 ```
 
-### Svelte · Kirana UI
+### Svelte · Kirana Primitives
 
 ```svelte
 <script lang="ts">
@@ -53,7 +53,7 @@ import { CopyButton } from "@/components/ui/copy-button"
 <CopyButton value="npx kirana-style ui add copy-button" />
 ```
 
-### Angular · Kirana UI
+### Angular · Kirana Primitives
 
 ```ts
 import { Component } from "@angular/core"

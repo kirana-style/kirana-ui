@@ -5,7 +5,7 @@
 
   import { separator } from "../../../../styles/separator.styles"
 
-  /** Kirana UI's separator, which writes its `role`, `aria-orientation` and `data-orientation`. */
+  /** Kirana Primitives' separator, which writes its `role`, `aria-orientation` and `data-orientation`. */
   let {
     orientation = "horizontal",
     class: className,

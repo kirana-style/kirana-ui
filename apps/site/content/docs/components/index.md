@@ -23,7 +23,7 @@ are on.
 
 A row is a component, a column a headless library on a framework: point at a library's mark for
 its name. A dot is a page: press it to open the component there. A component with Kirana's mark
-after its name is the registry's own, on Kirana UI alone: it is built on a part of Kirana UI
+after its name is the registry's own, on Kirana Primitives alone: it is built on a part of Kirana
 Primitives that no other library here has as one part.
 
 <!-- ::components-matrix -->

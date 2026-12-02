@@ -84,7 +84,7 @@ class ToggleGroup {
 }
 
 /**
- * One of its toggles: `<button kuiToggleGroupItem value="bold">`, Kirana UI's toggle
+ * One of its toggles: `<button kuiToggleGroupItem value="bold">`, Kirana Primitives' toggle
  * (`KpToggle`) with a `value`, which makes it one of the group's: its `value` and `disabled` are
  * the primitive's.
  */

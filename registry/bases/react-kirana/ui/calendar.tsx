@@ -20,7 +20,7 @@ import { button } from "../../../styles/button.styles"
 import { calendar } from "../../../styles/calendar.styles"
 
 /**
- * Calendar on Kirana UI's calendar, drawn as react-day-picker draws the `react-base` twin's: the
+ * Calendar on Kirana Primitives' calendar, drawn as react-day-picker draws the `react-base` twin's: the
  * same elements, each cell writing day-picker's attributes from the primitive's cell state, so the
  * style module is the twin's. It takes the twin's API: `Date`s, `mode` (`single`, `multiple`,
  * `range`), `selected` with `onSelect`, `defaultMonth`, `month` with `onMonthChange`,

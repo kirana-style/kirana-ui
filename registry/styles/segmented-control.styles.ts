@@ -1,5 +1,5 @@
 /**
- * Segmented Control, in every style: one value chosen from a few, on Kirana UI Primitives' Toggle
+ * Segmented Control, in every style: one value chosen from a few, on Kirana Primitives' Toggle
  * Group with a single value that cannot be emptied. The registry's own component in shadcn/ui's
  * language, drawn as Tabs' default list: the track is `tabs.list` and `tabs.listDefault`, each item
  * `tabs.trigger`, so the corners, paddings, type and colours follow every style as Tabs' do.

@@ -3,8 +3,8 @@
   import type { Snippet } from "svelte"
 
   /**
-   * Kirana UI's AlertDialog: its role, and no closing from outside, as Base UI's. `open` (or `bind:open`) and `defaultOpen`, read once; `onOpenChange` gets
-   * `details.open`, the Ark UI parts' shape, where Kirana UI passes the boolean.
+   * Kirana Primitives' AlertDialog: its role, and no closing from outside, as Base UI's. `open` (or `bind:open`) and `defaultOpen`, read once; `onOpenChange` gets
+   * `details.open`, the Ark UI parts' shape, where Kirana Primitives passes the boolean.
    */
   let {
     open = $bindable(),

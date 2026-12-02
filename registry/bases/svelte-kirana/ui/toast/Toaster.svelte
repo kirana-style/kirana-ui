@@ -20,7 +20,7 @@
   const TYPES = ["success", "info", "warning", "error", "loading"]
 </script>
 
-<!-- Kirana UI's viewport, always in the page, writing Base UI's stack variables on each toast. -->
+<!-- Kirana Primitives' viewport, always in the page, writing Base UI's stack variables on each toast. -->
 <Toast.Viewport data-slot="toast-viewport" {toaster} {...rest} sx={[styles.viewport, className as Sx]}>
   <Toast.List>
     {#snippet children(toast)}

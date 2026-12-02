@@ -8,7 +8,7 @@ import { checkbox } from "../../../../styles/checkbox.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana UI's checkbox, with Vue's Ark UI parts' props: `checked` and `v-model:checked` (`true`,
+ * Kirana Primitives' checkbox, with Vue's Ark UI parts' props: `checked` and `v-model:checked` (`true`,
  * `false` or `"indeterminate"`), `default-checked`, and `checked-change` given `{ checked }`.
  */
 const { defaultChecked } = defineProps<{ defaultChecked?: boolean }>()

@@ -21,7 +21,7 @@ const FileUploadEntryContext = createContext<Accessor<
 > | null>(null)
 
 /**
- * The upload, taking Kirana UI's props as they are: `files`, `defaultFiles`,
+ * The upload, taking Kirana Primitives' props as they are: `files`, `defaultFiles`,
  * `onFilesChange(files, details)` and `onFilesReject(rejections)`.
  */
 function FileUpload(

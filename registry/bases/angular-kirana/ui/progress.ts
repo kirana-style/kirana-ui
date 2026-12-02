@@ -12,7 +12,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { progress } from "../../../styles/progress.styles"
 
 /**
- * A progress bar: `<div kuiProgress [value]="60">`, on Kirana UI's progress (`KpProgress`), which
+ * A progress bar: `<div kuiProgress [value]="60">`, on Kirana Primitives' progress (`KpProgress`), which
  * writes `role="progressbar"`, its `aria-value*` and `data-progressing`, `data-complete` and
  * `data-indeterminate`: its `value`, `min` and `max` are the primitive's. Its content (a label, a
  * value) comes first, then the track and indicator it draws, as React's; the indicator's width is
@@ -63,7 +63,7 @@ class ProgressLabel {
 }
 
 /**
- * Its value as text (`60%`), which Kirana UI's part (`KpProgressValue`) writes as the element's
+ * Its value as text (`60%`), which Kirana Primitives' part (`KpProgressValue`) writes as the element's
  * text, in place of any content.
  */
 @Directive({

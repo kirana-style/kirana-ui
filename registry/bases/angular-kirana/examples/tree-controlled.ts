@@ -58,7 +58,7 @@ function branches(nodes: Node[], parent = ""): string[] {
 
 /**
  * The nodes, written out to the depth of `DOCS`: each item is written inside the one around it, so
- * Kirana UI's item knows its depth from where it stands.
+ * Kirana Primitives' item knows its depth from where it stands.
  */
 @Component({
   selector: "tree-controlled",

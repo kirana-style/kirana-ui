@@ -30,7 +30,7 @@ import { buttonLabels } from "./button"
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /**
- * A task in steps: `<div kuiSteps [(step)]="step">`, on Kirana UI's steps (`KpSteps`), its
+ * A task in steps: `<div kuiSteps [(step)]="step">`, on Kirana Primitives' steps (`KpSteps`), its
  * `[(step)]`, `defaultStep`, `count`, `linear` and `orientation` (`horizontal` by default) the
  * primitive's, `(stepChanged)` the change with its details.
  */
@@ -92,7 +92,7 @@ class StepsSeparator {
 }
 
 /**
- * A step: `<div kuiStepsItem [index]="0">`, on Kirana UI's item (`KpStepsItem`), its content, then
+ * A step: `<div kuiStepsItem [index]="0">`, on Kirana Primitives' item (`KpStepsItem`), its content, then
  * the line to the next step (unless `separator` is false), which the last step hides.
  */
 @Component({
@@ -133,7 +133,7 @@ class StepsTrigger {
 }
 
 /**
- * The step's mark: `<span kuiStepsIndicator>`, on Kirana UI's indicator (`KpStepsIndicator`). Given
+ * The step's mark: `<span kuiStepsIndicator>`, on Kirana Primitives' indicator (`KpStepsIndicator`). Given
  * no content it is empty, so the style draws its number, and draws a check once the step is done.
  */
 @Component({

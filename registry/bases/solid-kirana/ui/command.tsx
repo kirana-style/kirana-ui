@@ -31,7 +31,7 @@ type CommandContextValue = {
 const CommandContext = createContext<CommandContextValue>()
 
 /**
- * cmdk's command menu on Kirana UI's: the items come from the markup, what is typed filters them by
+ * cmdk's command menu on Kirana Primitives': the items come from the markup, what is typed filters them by
  * their text and keywords, groups with no match leave, and choosing an item calls its `onSelect`,
  * heard through the root. The rows keep cmdk's attributes (`cmdk-item` …), which the command's
  * styles read.

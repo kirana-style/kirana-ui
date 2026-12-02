@@ -36,7 +36,7 @@ const TourShownContext = createContext<Accessor<TourShownStep> | null>(null)
 
 /**
  * The root: the steps, and whether the tour is open and which step it shows. It draws nothing. It
- * takes Kirana UI's props as they are: `open`, `onOpenChange(open, details)`, `step` and
+ * takes Kirana Primitives' props as they are: `open`, `onOpenChange(open, details)`, `step` and
  * `onStepChange(step, details)`.
  */
 function Tour<Step extends TourStepPrimitive = TourStep>(

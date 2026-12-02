@@ -9,7 +9,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's popover, taking the Ark UI parts' props: `open`, `defaultOpen` and `onOpenChange`
+ * Kirana Primitives' popover, taking the Ark UI parts' props: `open`, `defaultOpen` and `onOpenChange`
  * (given `{ open }`). It renders no element; the content places the popup.
  */
 function Popover(props: {

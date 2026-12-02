@@ -2,7 +2,7 @@
  * What the site header links to, as the Kirana site's `nav.ts` lays its menus out: one list, so
  * the header, the phone's sheet and the footer never disagree. Kirana UI is its components, so
  * they lead, with the blocks, the charts and the typeset builder, as links of their own (the colours are under Docs); Headless
- * (Kirana UI Primitives and its AI pages), Docs and Community are the menus, each page in one of them. Create, to `/create`, is the button at the end, as
+ * (Kirana Primitives and its AI pages), Docs and Community are the menus, each page in one of them. Create, to `/create`, is the button at the end, as
  * the Kirana site's Quick start is.
  */
 import {
@@ -137,7 +137,7 @@ export const SPONSOR: NavLinkItem = {
 }
 
 export const MENUS: readonly Menu[] = [
-  // Kirana UI Primitives, the headless library, and what it gives an agent: before Docs, which is
+  // Kirana Primitives, the headless library, and what it gives an agent: before Docs, which is
   // the styled components'.
   {
     title: "Headless",

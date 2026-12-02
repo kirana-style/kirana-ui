@@ -6,7 +6,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { input as inputStyle } from "../../../styles/input.styles"
 
 /**
- * A text input: `<input kuiInput>`, on Kirana UI's input (`KpInput`), which writes `disabled`
+ * A text input: `<input kuiInput>`, on Kirana Primitives' input (`KpInput`), which writes `disabled`
  * with `data-disabled` and says its state (`data-focused`, `data-filled`, `data-touched`,
  * `data-dirty`). Its value stays the element's own, so `[value]`, `ngModel` and a form control
  * bind as on a native one.

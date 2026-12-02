@@ -10,7 +10,7 @@ import type { AsChild } from "../../../lib/solid2/element"
 const KeepPanel = createContext<(() => boolean) | null>(null)
 
 /**
- * Kirana UI's collapsible, with Solid's Ark UI part's props: `open`, `defaultOpen`, and
+ * Kirana Primitives' collapsible, with Solid's Ark UI part's props: `open`, `defaultOpen`, and
  * `onOpenChange({ open })`. Unstyled, as upstream's: a caller's `sx` is all it draws. A closed
  * panel leaves the page, as Base UI's does, unless `unmountOnExit` is `false`.
  */

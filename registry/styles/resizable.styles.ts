@@ -27,7 +27,7 @@ export const resizable = {
   // ui-sdk's group (Vue): its panels clipped, as react-resizable-panels writes inline on its own.
   groupUisdk: css({ overflow: "hidden" }),
 
-  // Kirana UI's resizable writes each panel's `flex`, `min-width: 0` and `min-height: 0`, and leaves
+  // Kirana Primitives' resizable writes each panel's `flex`, `min-width: 0` and `min-height: 0`, and leaves
   // the rest of what react-resizable-panels writes inline to the design: the group clipping, a
   // panel's own box, a handle not shrinking.
   groupKirana: css({ overflow: "hidden" }),

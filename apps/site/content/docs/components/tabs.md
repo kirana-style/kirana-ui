@@ -27,7 +27,7 @@ keywords: [tabs, component, base, aria, ark, ark, vue, svelte, solid, angular]
 
 # Tabs
 
-<!-- ::preview item="tabs-demo" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="tabs-demo" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 `TabsList` takes `variant="line"` for an underlined list, and `Tabs` an `orientation`.
 
@@ -39,7 +39,7 @@ keywords: [tabs, component, base, aria, ark, ark, vue, svelte, solid, angular]
 
 <!-- ::start:tabs -->
 
-### Base UI, UI SDK, Kirana UI
+### Base UI, UI SDK, Kirana Primitives
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -79,7 +79,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana UI, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
 
 ```vue
 <script setup lang="ts">
@@ -100,7 +100,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana UI, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
 
 ```svelte
 <script lang="ts">
@@ -117,7 +117,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 </Tabs>
 ```
 
-### Solid · Ark UI, Solid · UI SDK, Solid · Kirana UI
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -132,7 +132,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 </Tabs>
 ```
 
-### Angular · NG Primitives, Angular · Kirana UI
+### Angular · NG Primitives, Angular · Kirana Primitives
 
 ```ts
 import { Component } from "@angular/core"
@@ -177,21 +177,21 @@ Tabs
 
 Use the `variant="line"` prop on `TabsList` for a line style.
 
-<!-- ::preview item="tabs-line" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="tabs-line" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Vertical
 
 Use `orientation="vertical"` for vertical tabs.
 
-<!-- ::preview item="tabs-vertical" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="tabs-vertical" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Disabled
 
-<!-- ::preview item="tabs-disabled" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="tabs-disabled" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Icons
 
-<!-- ::preview item="tabs-icons" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="tabs-icons" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 <!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
@@ -199,7 +199,7 @@ Use `orientation="vertical"` for vertical tabs.
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="tabs-rtl" height="400" combinations="react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
+<!-- ::preview item="tabs-rtl" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
 
 <!-- ::end:only -->
 

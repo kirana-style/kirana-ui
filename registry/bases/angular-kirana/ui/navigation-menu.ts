@@ -1,5 +1,5 @@
 /**
- * Base UI's navigation menu on Kirana UI's (`KpNavigationMenu`): a bar of items, each trigger
+ * Base UI's navigation menu on Kirana Primitives' (`KpNavigationMenu`): a bar of items, each trigger
  * showing its content on hover or press, the open content drawn in one popup that follows the open
  * trigger and takes the content's size, in a portal, as Base UI's positioner, popup and viewport.
  * Each part takes its primitive as a host directive.
@@ -154,8 +154,8 @@ class NavigationMenuTrigger {
 
 /**
  * An item's content: `<div kuiNavigationMenuContent>`, shown in the menu's viewport while its item
- * is open. Kirana UI's content is a structural part, drawn in the viewport: this element stays in
- * its item, drawing nothing, and draws Kirana UI's in its template, its children projected into it.
+ * is open. Kirana Primitives' content is a structural part, drawn in the viewport: this element stays in
+ * its item, drawing nothing, and draws Kirana Primitives' in its template, its children projected into it.
  */
 @Component({
   selector: "[kuiNavigationMenuContent]",

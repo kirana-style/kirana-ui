@@ -51,7 +51,7 @@ describe("a module's constants, flattened", () => {
     expect(ark).not.toMatch(/\b(base|aria|uisdk):/)
   })
 
-  it("keep Base UI's on Kirana UI Primitives, which write its vocabulary", () => {
+  it("keep Base UI's on Kirana Primitives, which write its vocabulary", () => {
     const kirana = written("kirana")
     expect(kirana).toContain(`base: collapsibleScope.within("[data-open]")`)
     expect(kirana).not.toMatch(/\b(aria|ark|uisdk):/)

@@ -6,7 +6,7 @@
 
   import { switchStyles } from "../../../../styles/switch.styles"
 
-  /** Kirana UI's switch, with Svelte's Ark UI parts' `checked` and `onCheckedChange({ checked })`. */
+  /** Kirana Primitives' switch, with Svelte's Ark UI parts' `checked` and `onCheckedChange({ checked })`. */
   let {
     defaultChecked,
     checked,

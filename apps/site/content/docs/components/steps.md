@@ -1,6 +1,6 @@
 ---
 title: Steps
-description: A task taken in steps, each with its mark, its title and what it shows. Built on Kirana UI Primitives.
+description: A task taken in steps, each with its mark, its title and what it shows. Built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -11,7 +11,7 @@ keywords: [steps, stepper, wizard, progress, checkout, component, kirana]
 
 <!-- ::preview item="steps-demo" height="360" combinations="react/kirana" -->
 
-Steps is built on the [Steps primitive](/docs/primitives/components/steps) of Kirana UI Primitives, which holds the step shown, moves between the triggers with the arrow keys, and hides each step's content until its step is shown.
+Steps is built on the [Steps primitive](/docs/primitives/components/steps) of Kirana Primitives, which holds the step shown, moves between the triggers with the arrow keys, and hides each step's content until its step is shown.
 
 ## Installation
 

@@ -24,7 +24,7 @@ type PromiseStep<T> =
 export const toaster = createToaster({ limit: 3 })
 
 /**
- * Base UI's options as Kirana UI's: its `actionProps` are their `action`, its `priority` their
+ * Base UI's options as Kirana Primitives': its `actionProps` are their `action`, its `priority` their
  * politeness; `timeout` is the same on both (`0` for one that stays). Base UI's action leaves the
  * toast open: pressing it keeps the toast unless its handler closes it.
  */
@@ -52,13 +52,13 @@ function optionsOf(options: ToastOptions): KiranaOptions & {
 }
 
 function stepOf<T>(step: PromiseStep<T>) {
-  // A step given as text is its description, as Base UI's (Kirana UI's toaster takes text as a title).
+  // A step given as text is its description, as Base UI's (Kirana Primitives' toaster takes text as a title).
   const one = (value: string | ToastOptions) =>
     optionsOf(typeof value === "string" ? { description: value } : value)
   return typeof step === "function" ? (value: T) => one(step(value)) : one(step)
 }
 
-/** Base UI's toast manager (`add`, `close`, `update`, `promise`) over Kirana UI's toaster. */
+/** Base UI's toast manager (`add`, `close`, `update`, `promise`) over Kirana Primitives' toaster. */
 export const toast = {
   add: (options: ToastOptions) => toaster.add(optionsOf(options)),
   close: (id?: string) => toaster.dismiss(id),

@@ -43,7 +43,7 @@ describe("markup written without states.ts", () => {
     // A prop of the same name is no read of the module.
     expect(aria).toContain(`<Separator orientation="vertical"`)
     expect(problems).toEqual([])
-    // Kirana UI Primitives write Base UI's key.
+    // Kirana Primitives write Base UI's key.
     expect(withoutStates("page.tsx", block, "kirana", problems)).toContain(
       `'[data-orientation="vertical"]': space[4]`
     )
@@ -96,7 +96,7 @@ describe("the installed kirana.ts", () => {
     expect(module).toContain("export const installConfig")
   })
 
-  it("names both vocabularies on Kirana UI Primitives", () => {
+  it("names both vocabularies on Kirana Primitives", () => {
     expect(VOCABULARIES.kirana).toEqual(["kirana-ui", "base-ui"])
     const module = kiranaModule("kirana", "")
     expect(module).toContain("...KiranaUi.exclusive,")

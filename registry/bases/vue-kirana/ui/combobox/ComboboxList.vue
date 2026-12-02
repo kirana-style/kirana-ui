@@ -14,7 +14,7 @@ const { items } = useCombobox()
 
 <template>
   <!-- Each of the root's items through the slot, as Base UI's list calls its children with each;
-       Kirana UI shows the ones that match what is typed. -->
+       Kirana Primitives shows the ones that match what is typed. -->
   <Combobox.List
     data-slot="combobox-list"
     v-bind="attrs"

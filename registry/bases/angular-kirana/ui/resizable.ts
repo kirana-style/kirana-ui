@@ -18,11 +18,11 @@ import type { SxInput } from "@kirana-style/angular"
 import { resizable } from "../../../styles/resizable.styles"
 
 /**
- * Panels a handle resizes: `<div kuiResizablePanelGroup orientation="vertical">`, on Kirana UI's
+ * Panels a handle resizes: `<div kuiResizablePanelGroup orientation="vertical">`, on Kirana Primitives'
  * resizable group (`KpResizableGroup`), which writes each panel's share as its `flex`: its
  * `orientation` is the primitive's. The group clips its panels, and a group inside another's panel
- * shrinks with it, as Kirana UI's docs leave to the design. `layoutChange` is told every panel's
- * share, in percent, as a handle moves them (React's `onLayoutChange`; Kirana UI's `sizesChanged`).
+ * shrinks with it, as Kirana Primitives' docs leave to the design. `layoutChange` is told every panel's
+ * share, in percent, as a handle moves them (React's `onLayoutChange`; Kirana Primitives' `sizesChanged`).
  */
 @Directive({
   selector: "[kuiResizablePanelGroup]",
@@ -59,7 +59,7 @@ class ResizablePanelGroup {
 }
 
 /**
- * One of its panels: `<div kuiResizablePanel [defaultSize]="25">`, sizes in percent, Kirana UI's
+ * One of its panels: `<div kuiResizablePanel [defaultSize]="25">`, sizes in percent, Kirana Primitives'
  * panel (`KpResizablePanel`): its `defaultSize`, `minSize` and `maxSize` are the primitive's, which
  * keeps its share (`min-width: 0`, `min-height: 0`). It holds the caller's content in a box that
  * fills it, as react-resizable-panels draws a panel.
@@ -87,8 +87,8 @@ class ResizablePanel {
 }
 
 /**
- * The boundary between two panels, Kirana UI's handle (`KpResizableHandle`), which the pointer
- * drags and the arrow keys move; `withHandle` draws a grip on it. It never shrinks, as Kirana UI's
+ * The boundary between two panels, Kirana Primitives' handle (`KpResizableHandle`), which the pointer
+ * drags and the arrow keys move; `withHandle` draws a grip on it. It never shrinks, as Kirana Primitives'
  * docs leave to the design.
  */
 @Component({

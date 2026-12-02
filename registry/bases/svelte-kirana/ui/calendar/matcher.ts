@@ -29,7 +29,7 @@ const day = (date: Date) =>
 
 export const pad = (n: number, width = 2) => String(n).padStart(width, "0")
 
-/** A local `Date` as Kirana UI's calendar's `YYYY-MM-DD`. */
+/** A local `Date` as Kirana Primitives' calendar's `YYYY-MM-DD`. */
 export const toIso = (date: Date) =>
   `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 

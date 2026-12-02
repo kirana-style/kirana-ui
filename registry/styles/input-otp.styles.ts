@@ -23,7 +23,7 @@ import { alpha, radius, surface, theme } from "../core/tokens"
 
 const { vega, lyra, maia, mira, luma, rhea, sera } = axes.style
 
-// The active slot: `input-otp` writes `data-active="true"` (or `"false"`), ui-sdk's and Kirana UI's
+// The active slot: `input-otp` writes `data-active="true"` (or `"false"`), ui-sdk's and Kirana Primitives'
 // code inputs a bare `data-active`, so the key takes any `data-active` but `"false"`.
 const ACTIVE = '[data-active]:not([data-active="false"])'
 const INVALID = '[aria-invalid="true"]'
@@ -188,7 +188,7 @@ export const inputOtp = {
     userSelect: "none",
   }),
 
-  // Kirana UI's code input (`Otp.Root` around `Otp.Input` and the cells): no CSS of its own, the
+  // Kirana Primitives' code input (`Otp.Root` around `Otp.Input` and the cells): no CSS of its own, the
   // design lays the input over the cells. As React's `input-otp` writes it inline: the container
   // the input is placed in, with the text cursor and no selection.
   containerKirana: css({

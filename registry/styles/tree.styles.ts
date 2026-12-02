@@ -1,5 +1,5 @@
 /**
- * Tree, in every style: items in branches that open and close, on Kirana UI Primitives' `Tree`. The
+ * Tree, in every style: items in branches that open and close, on Kirana Primitives' `Tree`. The
  * registry's own component, its row drawn as a menu's row (`menuRowBase` and `menuRowPadding`
  * from `menu.styles.ts`, which carry every style's corners, padding, gap and type) and coloured as
  * the sidebar's menu button: the ghost hover, the accent surface and a medium weight while chosen,

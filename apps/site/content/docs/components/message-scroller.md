@@ -511,7 +511,7 @@ its final position so it feels like it rises from the live edge of the viewport.
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 ```
 
-<!-- ::preview item="message-scroller-animation" height="688" combinations="react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-animation" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Avoid animating height, margin, or padding for row entrances; those changes can
 fight the scroller's positioning work. If the reader prefers reduced motion,
@@ -713,12 +713,12 @@ Message Scroller under @shadcn/react.
 
 <!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
-On Kirana UI, on every framework, the behavior comes from Kirana Primitives'
+On Kirana Primitives, on every framework, the behavior comes from Kirana Primitives'
 [Message Scroller](/docs/primitives/components/message-scroller)
 (`@kirana-ui/<framework>/message-scroller`). The parts keep the
 props and hooks written on this page, and hand them to the primitive:
 
-| Kirana UI part's prop                                                          | The primitive's                                                     |
+| Kirana Primitives part's prop                                                  | The primitive's                                                     |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | `MessageScrollerProvider`'s `autoScroll` (off by default)                      | the root's `follow`                                                 |
 | `defaultScrollPosition` (`"start"`, `"end"`, `"last-anchor"`)                  | the root's `initial` (`"top"`, `"bottom"`, `"last-anchor"`)         |

@@ -1,6 +1,6 @@
 ---
 title: Segmented Control
-description: One value chosen from a few, always one chosen, built on Kirana UI Primitives.
+description: One value chosen from a few, always one chosen, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -21,7 +21,7 @@ keywords:
 
 <!-- ::preview item="segmented-control-demo" height="360" combinations="react/kirana" -->
 
-Segmented Control is built on the [Toggle Group primitive](/docs/primitives/components/toggle-group) of Kirana UI Primitives, holding one value that cannot be emptied: pressing the chosen item again keeps it chosen. It looks like the default list of [Tabs](/docs/components/tabs) in every style, the chosen item on an inset surface, and the arrow keys move between its items.
+Segmented Control is built on the [Toggle Group primitive](/docs/primitives/components/toggle-group) of Kirana Primitives, holding one value that cannot be emptied: pressing the chosen item again keeps it chosen. It looks like the default list of [Tabs](/docs/components/tabs) in every style, the chosen item on an inset surface, and the arrow keys move between its items.
 
 ## Installation
 

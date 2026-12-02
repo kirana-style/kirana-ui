@@ -36,7 +36,7 @@ const list = css({
 })
 
 /**
- * Solid's bases on Solid 2: ui-sdk's, whose Solid adapter needs it, and Kirana UI Primitives', whose
+ * Solid's bases on Solid 2: ui-sdk's, whose Solid adapter needs it, and Kirana Primitives', whose
  * adapter does too. Ark UI's is Solid 1's, in its own app (`apps/preview-solid`). One page per item,
  * as `/preview/solid/<base>/<item>` (the site's `_redirects` serves this app's page there); anything
  * else lists them.

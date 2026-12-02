@@ -1,5 +1,5 @@
 /**
- * Color Picker, in every style: the registry's own, on Kirana UI Primitives' color picker, in
+ * Color Picker, in every style: the registry's own, on Kirana Primitives' color picker, in
  * shadcn/ui's design language. Its popup is the registry's Popover (`popover.styles.ts`), its
  * trigger an outline Button, its inputs the registry's Input and its slider track and thumb the
  * registry's Slider (`slider.styles.ts`), so each follows the style chosen.

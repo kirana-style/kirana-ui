@@ -45,7 +45,7 @@ the bridge reads the page, not the framework: only the lines that mount the form
 ## Which environment
 
 The bridge presses elements and types into them, so it needs a DOM. These are the results of the
-test on this page with `@kirana-ui/react` 0.4.1 and Vitest 5.1:
+test on this page with `@kirana-ui/react` 0.4.2 and Vitest 5.1:
 
 | Environment                          | Result                                                                                                             |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |

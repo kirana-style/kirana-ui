@@ -1,5 +1,5 @@
 /**
- * Steps, in every style: a task taken in steps, on Kirana UI Primitives' Steps. Its marks and lines
+ * Steps, in every style: a task taken in steps, on Kirana Primitives' Steps. Its marks and lines
  * are drawn from the theme's tokens, so they follow the design; its text follows each style's size
  * as Tabs' and Combobox's text does.
  *

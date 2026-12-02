@@ -1,6 +1,6 @@
 ---
 title: Time Field
-description: A time typed part by part, hours, minutes and the day period, built on Kirana UI Primitives.
+description: A time typed part by part, hours, minutes and the day period, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -12,7 +12,7 @@ keywords:
 
 <!-- ::preview item="time-field-demo" height="360" combinations="react/kirana" -->
 
-Time Field is built on the [Time Field primitive](/docs/primitives/components/time-field) of Kirana UI Primitives. It looks like an [Input](/docs/components/input) and holds the time's segments: the hour, the minute, the second if asked for, and the day period on a clock of twelve hours. Each segment is typed or stepped with the arrow keys, and the left and right arrows move between them; the focused one is highlighted.
+Time Field is built on the [Time Field primitive](/docs/primitives/components/time-field) of Kirana Primitives. It looks like an [Input](/docs/components/input) and holds the time's segments: the hour, the minute, the second if asked for, and the day period on a clock of twelve hours. Each segment is typed or stepped with the arrow keys, and the left and right arrows move between them; the focused one is highlighted.
 
 ## Installation
 

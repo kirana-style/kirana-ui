@@ -22,7 +22,7 @@ const SEGMENTED_CONTROL = new InjectionToken<() => SegmentedControlSize>(
 
 /**
  * One value chosen from a few: `<div kuiSegmentedControl [(value)]="view" aria-label="View">`, on
- * Kirana UI's toggle group (`KpToggleGroup`), its `disabled` and `loopFocus` the primitive's. Its
+ * Kirana Primitives' toggle group (`KpToggleGroup`), its `disabled` and `loopFocus` the primitive's. Its
  * `[(value)]` and `defaultValue` hold one value, given to the group as its list of one
  * (`hostInputs`). One item is always chosen: a change that would leave none is refused.
  */
@@ -78,7 +78,7 @@ class SegmentedControl {
 }
 
 /**
- * One choice: `<button kuiSegmentedControlItem value="list">`, Kirana UI's toggle (`KpToggle`)
+ * One choice: `<button kuiSegmentedControlItem value="list">`, Kirana Primitives' toggle (`KpToggle`)
  * with a `value`, which the control holds while it is chosen: its `value` and `disabled` are the
  * primitive's.
  */

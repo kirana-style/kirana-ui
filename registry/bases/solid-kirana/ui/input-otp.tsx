@@ -8,7 +8,7 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
-/** Ark UI's `type` as Kirana UI's `validationType`. */
+/** Ark UI's `type` as Kirana Primitives' `validationType`. */
 const VALIDATION = {
   numeric: "numeric",
   alphabetic: "alpha",
@@ -16,7 +16,7 @@ const VALIDATION = {
 } as const
 
 /**
- * Kirana UI's code input, with Solid's Ark UI parts' props: one input the code is typed in, laid
+ * Kirana Primitives' code input, with Solid's Ark UI parts' props: one input the code is typed in, laid
  * over the cells as React's `input-otp` lays it, which carries the slot React's does and takes
  * the caller's other attributes (`id`, so a `<Label for>` reaches it, `aria-invalid`, `sx`).
  */
@@ -28,7 +28,7 @@ function InputOTP(props: {
   /** Ark's change, as a details object: the code as one string. */
   onValueChange?: (details: { value: string }) => void
   /**
-   * Ark UI's `type`, Kirana UI's `validationType`: letters and digits, as upstream's, unless it
+   * Ark UI's `type`, Kirana Primitives' `validationType`: letters and digits, as upstream's, unless it
    * narrows them.
    */
   type?: "numeric" | "alphabetic" | "alphanumeric"

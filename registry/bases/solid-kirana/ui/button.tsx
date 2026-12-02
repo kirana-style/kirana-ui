@@ -16,7 +16,7 @@ type ButtonProps = Omit<
 > &
   ButtonVariants & {
     class?: string
-    /** Kirana UI's button's: a boolean, where Solid's element also takes `""`. */
+    /** Kirana Primitives' button's: a boolean, where Solid's element also takes `""`. */
     disabled?: boolean
     sx?: Sx
     /**
@@ -70,7 +70,7 @@ function labelRuns(element: HTMLElement) {
 }
 
 /**
- * Kirana UI's button, which a caller renders as its own element (`asChild`, Ark UI's render
+ * Kirana Primitives' button, which a caller renders as its own element (`asChild`, Ark UI's render
  * function, as Vue's `as-child`), given the button's props and a native button's keyboard. A
  * caller's `sx` merges after the button's own, so it wins.
  */

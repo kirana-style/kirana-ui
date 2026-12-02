@@ -13,7 +13,7 @@ import { IconPlaceholder } from "../../../icons/angular"
 import { accordion } from "../../../styles/accordion.styles"
 
 /**
- * An accordion: `<div kuiAccordion [defaultValue]="['shipping']" multiple>`, on Kirana UI's
+ * An accordion: `<div kuiAccordion [defaultValue]="['shipping']" multiple>`, on Kirana Primitives'
  * accordion (`KpAccordion`). Base UI's API: its value is a list of the open items' values, one
  * item open at a time unless `multiple`, and an open item closes again on its trigger; its
  * `defaultValue`, `multiple`, `disabled` and `orientation` are the primitive's.
@@ -39,7 +39,7 @@ class Accordion {
 }
 
 /**
- * One of its sections: `<div kuiAccordionItem value="shipping">`, Kirana UI's item
+ * One of its sections: `<div kuiAccordionItem value="shipping">`, Kirana Primitives' item
  * (`KpAccordionItem`, `data-open` while open): its `value` and `disabled` are the primitive's.
  */
 @Directive({
@@ -61,7 +61,7 @@ class AccordionItem {
 
 /**
  * Its heading and the heading's button, with the chevrons that show which way it goes:
- * `<h3 kuiAccordionTrigger>Shipping</h3>` is Kirana UI's header (`KpAccordionHeader`) and draws
+ * `<h3 kuiAccordionTrigger>Shipping</h3>` is Kirana Primitives' header (`KpAccordionHeader`) and draws
  * its trigger inside (`kuiAccordionTrigger`, `data-panel-open` while open), as React's draws the
  * header around the trigger; the caller's content and `sx` go to the button.
  */
@@ -111,7 +111,7 @@ class AccordionTrigger {
 }
 
 /**
- * What a section shows when open: `<div kuiAccordionContent>`. Kirana UI's panel is structural
+ * What a section shows when open: `<div kuiAccordionContent>`. Kirana Primitives' panel is structural
  * (`*kpAccordionPanel`, out of the page while closed, moving over `--accordion-panel-height`),
  * which an attribute cannot put around its own element: the part draws it, and inside it the part
  * that takes the caller's content and `sx`, as React's, its own element drawing nothing.

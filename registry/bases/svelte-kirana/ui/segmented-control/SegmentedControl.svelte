@@ -12,7 +12,7 @@
   import type { SegmentedControlContext, SegmentedControlSize } from "./context"
 
   /**
-   * One value chosen from a few, on Kirana UI's toggle group: `value` (or `bind:value`) and
+   * One value chosen from a few, on Kirana Primitives' toggle group: `value` (or `bind:value`) and
    * `defaultValue`, read once, hold one value, not the group's list; `onValueChange(value)`.
    */
   let {

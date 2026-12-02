@@ -54,7 +54,7 @@ class Tree {
 }
 
 /**
- * One node: `<div kuiTreeItem [value]="'src'" [branch]="true">`, Kirana UI's (`KpTreeItem`), its
+ * One node: `<div kuiTreeItem [value]="'src'" [branch]="true">`, Kirana Primitives' (`KpTreeItem`), its
  * `value`, `branch` (false unless told), `disabled`, `loading` and `label` the primitive's.
  */
 @Directive({
@@ -105,7 +105,7 @@ class TreeItemIndicator {
 }
 
 /**
- * A node's row: `<div kuiTreeItemContent>`, Kirana UI's (`KpTreeItemRow`). It draws the chevron
+ * A node's row: `<div kuiTreeItemContent>`, Kirana Primitives' (`KpTreeItemRow`). It draws the chevron
  * first on a branch (its item's `branch`), and the same room on a leaf, then its content: an icon
  * and the `TreeItemText`.
  */
@@ -142,7 +142,7 @@ class TreeItemContent {
   )
 }
 
-/** The node's name: `<span kuiTreeItemText>`, Kirana UI's (`KpTreeItemText`). */
+/** The node's name: `<span kuiTreeItemText>`, Kirana Primitives' (`KpTreeItemText`). */
 @Directive({
   selector: "[kuiTreeItemText]",
   hostDirectives: [KpTreeItemText],
@@ -159,7 +159,7 @@ class TreeItemText {
 }
 
 /**
- * A branch's children: `<div kuiTreeGroup>`. Kirana UI's group is structural (`*kpTreeGroup`, in
+ * A branch's children: `<div kuiTreeGroup>`. Kirana Primitives' group is structural (`*kpTreeGroup`, in
  * the page while its branch is open), which an attribute cannot put around its own element: the
  * part draws it around the caller's content, its own element drawing nothing.
  */

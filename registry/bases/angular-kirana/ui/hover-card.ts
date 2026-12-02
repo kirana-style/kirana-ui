@@ -23,7 +23,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 
 /**
  * A card that opens while the pointer rests on its trigger: `<ng-container kuiHoverCard>`, drawing
- * no element, as Base UI's preview card: Kirana UI's root (`KpHoverCard`), its `[(open)]` and
+ * no element, as Base UI's preview card: Kirana Primitives' root (`KpHoverCard`), its `[(open)]` and
  * `defaultOpen` its own. Each part takes its primitive as a host directive.
  */
 @Directive({
@@ -41,7 +41,7 @@ class HoverCard {}
 /**
  * The link or button the card is about. The card opens `delay` ms (600) after the pointer rests on
  * it and closes `closeDelay` ms (300) after the pointer leaves it and the card, as Base UI's trigger
- * takes them: Kirana UI's trigger's own, its defaults those.
+ * takes them: Kirana Primitives' trigger's own, its defaults those.
  */
 @Directive({
   selector: "[kuiHoverCardTrigger]",
@@ -64,7 +64,7 @@ class HoverCardTrigger {
 
 /**
  * The card, below its trigger by default: `<div kuiHoverCardContent side="left">`, Base UI's
- * `side`, `align`, `sideOffset` (4) and `alignOffset` (4). The content draws Kirana UI's portal,
+ * `side`, `align`, `sideOffset` (4) and `alignOffset` (4). The content draws Kirana Primitives' portal,
  * the positioner and the popup in its template, its children projected into the popup; its own
  * element stays where it was written, drawing nothing, and the `dir` its caller writes on it goes
  * to the popup.

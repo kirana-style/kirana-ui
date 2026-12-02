@@ -7,7 +7,7 @@
   import type { Entry } from "./context"
 
   /**
-   * Kirana UI's select, with Svelte's Ark UI parts' props: `items` (an item of value `null` names
+   * Kirana Primitives' select, with Svelte's Ark UI parts' props: `items` (an item of value `null` names
    * the placeholder), `value` (bindable) and `defaultValue`, a list with `multiple`;
    * `onValueChange` gets `{ value }`.
    */

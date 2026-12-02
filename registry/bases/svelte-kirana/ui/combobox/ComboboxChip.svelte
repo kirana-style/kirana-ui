@@ -23,7 +23,7 @@
   } = $props()
 </script>
 
-<!-- A `div`, as Base UI's chip, where Kirana UI's is a `span`. -->
+<!-- A `div`, as Base UI's chip, where Kirana Primitives' is a `span`. -->
 <Combobox.Chip data-slot="combobox-chip" {value} {...rest} sx={[combobox.chip, className as Sx]}>
   {#snippet child({ props })}
     <div {...props}>

@@ -31,7 +31,7 @@ class Trace {
 }
 
 /**
- * A step that opens on its details: Kirana UI's collapsible (`KpCollapsible`), in the trace's look.
+ * A step that opens on its details: Kirana Primitives' collapsible (`KpCollapsible`), in the trace's look.
  * `[(open)]`, `defaultOpen`, `disabled`.
  */
 @Directive({
@@ -56,7 +56,7 @@ class TraceCollapsible {
 }
 
 /**
- * Its details: Kirana UI's panel, structural (`*kpCollapsiblePanel`, out of the page while closed,
+ * Its details: Kirana Primitives' panel, structural (`*kpCollapsiblePanel`, out of the page while closed,
  * `--collapsible-panel-height` its height while it moves), so the part draws it around the
  * caller's content, its own element drawing nothing. `keepMounted` keeps it in the page, hidden.
  */

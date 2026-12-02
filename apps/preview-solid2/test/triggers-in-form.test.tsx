@@ -1,6 +1,6 @@
 /**
  * A tooltip or popover trigger in a form never submits it, as its own button or through `asChild`
- * with the registry's Button, on ui-sdk and on Kirana UI (Solid 2): `TooltipTrigger` passes `type="button"`.
+ * with the registry's Button, on ui-sdk and on Kirana Primitives (Solid 2): `TooltipTrigger` passes `type="button"`.
  */
 import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"

@@ -1,7 +1,7 @@
 {
   "name": "@workspace/registry-solid-kirana",
   "private": true,
-  "description": "The version ranges Solid on Kirana UI installs: Solid 2 and the packages on it, where Solid on Ark UI takes Solid 1's (Kirana's ui build reads a base's package.json first). Not a workspace; the Solid 2 preview app installs them.",
+  "description": "The version ranges Solid on Kirana Primitives installs: Solid 2 and the packages on it, where Solid on Ark UI takes Solid 1's (Kirana's ui build reads a base's package.json first). Not a workspace; the Solid 2 preview app installs them.",
   "dependencies": {
     "@dnd-kit/abstract": "^0.5.3",
     "@dnd-kit/dom": "^0.5.3",

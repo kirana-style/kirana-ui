@@ -34,16 +34,16 @@ Every run is in `results.json`.
 
 ## How it was run
 
-| What          | How                                                                                                             |
-| ------------- | --------------------------------------------------------------------------------------------------------------- |
-| The screen    | `/preview/react/kirana/agent-bridge-form` of the built site: eight controls on the Kirana UI base, and a Save   |
-| The task      | `task.md`: nine changes, the same words for every run                                                           |
-| The model     | Claude Sonnet 5.5, each run a fresh Claude Code subagent given one prompt (`prompts/`)                          |
-| The browser   | One Playwright session per run, opened on the screen before the run (`npx @playwright/cli -s=<session> open …`) |
-| Browser tools | Playwright's command-line tool, its `eval` and `run-code` commands not allowed                                  |
-| The bridge    | `bridge.ts`: the page's `window.agent` reached through the same session, so both pay the same cost per call     |
-| Measured      | What the runner reported for each run: tool calls, total tokens, wall time                                      |
-| Checked       | `check.ts` reads what the form saved and compares it with the task                                              |
+| What          | How                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| The screen    | `/preview/react/kirana/agent-bridge-form` of the built site: eight controls on the Kirana Primitives base, and a Save |
+| The task      | `task.md`: nine changes, the same words for every run                                                                 |
+| The model     | Claude Sonnet 5.5, each run a fresh Claude Code subagent given one prompt (`prompts/`)                                |
+| The browser   | One Playwright session per run, opened on the screen before the run (`npx @playwright/cli -s=<session> open …`)       |
+| Browser tools | Playwright's command-line tool, its `eval` and `run-code` commands not allowed                                        |
+| The bridge    | `bridge.ts`: the page's `window.agent` reached through the same session, so both pay the same cost per call           |
+| Measured      | What the runner reported for each run: tool calls, total tokens, wall time                                            |
+| Checked       | `check.ts` reads what the form saved and compares it with the task                                                    |
 
 ## What this does not show
 

@@ -12,7 +12,7 @@ import type { Sx } from "@kirana-style/core"
 
 /**
  * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
- * button where there is one). With no children, a bare input. It takes Kirana UI's props as they
+ * button where there is one). With no children, a bare input. It takes Kirana Primitives' props as they
  * are: `value`, `defaultValue` and `onValueChange(value, details)`.
  */
 function TagsInput(

@@ -6,14 +6,14 @@
  * the content generator, with an override beside it where a variant differs throughout
  * (`<name>/<framework>-<base>.md`). React's are labelled by their base; a framework with one is
  * labelled by the framework, and the others, with more, by both. Each framework's
- * Kirana UI comes first; what a reader with no choice is shown is `DEFAULT_VARIANTS`' order.
+ * Kirana Primitives comes first; what a reader with no choice is shown is `DEFAULT_VARIANTS`' order.
  */
 export const VARIANTS = [
   {
     id: "react/kirana",
-    label: "Kirana UI",
-    name: "React with Kirana UI",
-    base: "Kirana UI",
+    label: "Kirana Primitives",
+    name: "React with Kirana Primitives",
+    base: "Kirana Primitives",
   },
   {
     id: "react/base",
@@ -35,9 +35,9 @@ export const VARIANTS = [
   },
   {
     id: "vue/kirana",
-    label: "Vue · Kirana UI",
-    name: "Vue with Kirana UI",
-    base: "Kirana UI",
+    label: "Vue · Kirana Primitives",
+    name: "Vue with Kirana Primitives",
+    base: "Kirana Primitives",
   },
   {
     id: "vue/ark",
@@ -59,9 +59,9 @@ export const VARIANTS = [
   },
   {
     id: "svelte/kirana",
-    label: "Svelte · Kirana UI",
-    name: "Svelte with Kirana UI",
-    base: "Kirana UI",
+    label: "Svelte · Kirana Primitives",
+    name: "Svelte with Kirana Primitives",
+    base: "Kirana Primitives",
   },
   {
     id: "svelte/ark",
@@ -83,9 +83,9 @@ export const VARIANTS = [
   },
   {
     id: "solid/kirana",
-    label: "Solid · Kirana UI",
-    name: "Solid with Kirana UI",
-    base: "Kirana UI",
+    label: "Solid · Kirana Primitives",
+    name: "Solid with Kirana Primitives",
+    base: "Kirana Primitives",
   },
   {
     id: "solid/ark",
@@ -101,9 +101,9 @@ export const VARIANTS = [
   },
   {
     id: "angular/kirana",
-    label: "Angular · Kirana UI",
-    name: "Angular with Kirana UI",
-    base: "Kirana UI",
+    label: "Angular · Kirana Primitives",
+    name: "Angular with Kirana Primitives",
+    base: "Kirana Primitives",
   },
   {
     id: "angular/ng",
@@ -114,7 +114,7 @@ export const VARIANTS = [
 ] as const
 
 /**
- * What a reader who has chosen nothing is shown, in order: a framework's base before Kirana UI,
+ * What a reader who has chosen nothing is shown, in order: a framework's base before Kirana Primitives,
  * React's Base UI first, as shadcn/ui's own links land on its Base UI page.
  */
 export const DEFAULT_VARIANTS = [

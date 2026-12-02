@@ -18,7 +18,7 @@ keywords:
   ]
 ---
 
-# Kirana UI Primitives
+# Kirana Primitives
 
 Headless components that are the same on every framework, and ready for agents. One core, six
 ways to use it: React, Vue, Svelte, Solid, Angular, and plain custom elements.
@@ -59,6 +59,8 @@ that wants the states as data.
 - [Get started](/docs/primitives/installation): from nothing to a first component, styled, in five steps.
 - [Frameworks](/docs/primitives/frameworks): how each framework writes a part, a prop and a change.
 - [Styling](/docs/primitives/styling) and [Animation](/docs/primitives/animation): the attributes and variables a part gives you.
+- [Control from outside](/docs/primitives/control): hold a value, read the state a part hands you,
+  or call a component's actions from your own code.
 - [Components](/docs/primitives/components): all of them, with their reference.
 - [Coming from Base UI](/docs/primitives/from-base-ui): what is the same, what is named
   differently, and what is not here.
@@ -66,5 +68,5 @@ that wants the states as data.
 
 The source is [kirana-style/primitives](https://github.com/kirana-style/primitives) on GitHub.
 The [components](/docs/components) on the rest of this site are drawn on several headless
-libraries, and on every framework these primitives are one of them (Kirana UI, in a component
+libraries, and on every framework these primitives are one of them (Kirana Primitives, in a component
 page's framework menu).

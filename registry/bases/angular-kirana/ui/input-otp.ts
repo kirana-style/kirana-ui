@@ -27,18 +27,18 @@ import { inputOtp } from "../../../styles/input-otp.styles"
 
 /**
  * A one-time code: `<div kuiInputOTP [maxLength]="6" [(value)]="code">` around its groups and
- * slots, on Kirana UI's code input (`KpOtp`): one input laid over the slots, unseen, takes the
+ * slots, on Kirana Primitives' code input (`KpOtp`): one input laid over the slots, unseen, takes the
  * typing, pasting and autofill, and the slots show its characters, the one at the cursor
- * `data-active` with a caret while empty. Its `maxLength` (Kirana UI's `length`), `[(value)]`,
+ * `data-active` with a caret while empty. Its `maxLength` (Kirana Primitives' `length`), `[(value)]`,
  * `defaultValue`, `disabled`, `name` and `id` (the input's) are the primitive's, `complete` is told
- * the code once Kirana UI's `valueCompleted` is, and `type` is Kirana UI's `validationType`: any
+ * the code once Kirana Primitives' `valueCompleted` is, and `type` is Kirana Primitives' `validationType`: any
  * character (`text`, the default, as upstream's `input-otp` takes any without a `pattern`, Kirana
- * UI's `none`), `numeric`, `alphabetic` (Kirana UI's `alpha`) or `alphanumeric` (upstream's
+ * UI's `none`), `numeric`, `alphabetic` (Kirana Primitives' `alpha`) or `alphanumeric` (upstream's
  * `pattern`).
  * `containerSx` styles this element, `sx` the input, which takes `required` and `aria-invalid`.
  */
 
-/** Kirana UI's `validationType` for each of upstream's `type`s. */
+/** Kirana Primitives' `validationType` for each of upstream's `type`s. */
 const VALIDATION = {
   text: "none",
   numeric: "numeric",
@@ -152,7 +152,7 @@ class InputOTPGroup {
 }
 
 /**
- * One character's slot: `<div kuiInputOTPSlot [index]="0">`, Kirana UI's slot (`KpOtpSlot`), which
+ * One character's slot: `<div kuiInputOTPSlot [index]="0">`, Kirana Primitives' slot (`KpOtpSlot`), which
  * writes its character before its caret and marks itself `data-active`; the caret
  * (`*kpOtpCaret`) is drawn while it is the active, empty one.
  */

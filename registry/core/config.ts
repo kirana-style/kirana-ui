@@ -21,7 +21,7 @@ export type Framework = (typeof FRAMEWORKS)[number]
 /**
  * The headless library under the components: Base UI, React Aria, Ark UI, ng-primitives (Ark UI
  * has no Angular port; ng-primitives is the library `@kirana-style/states` has Angular's keys for),
- * Reka UI (Vue's second), Bits UI (Svelte's second), Kirana UI Primitives (`kirana`, the
+ * Reka UI (Vue's second), Bits UI (Svelte's second), Kirana Primitives (`kirana`, the
  * `@kirana-ui/*` packages, which write Base UI's vocabulary), ui-sdk (`uisdk`, one core rendered in React,
  * Vue, Svelte and Solid). A value is added at the end: preset codes index this list.
  */
@@ -54,7 +54,7 @@ export const PORTING_BASES: readonly string[] = []
 
 /**
  * The bases shadcn/ui's export (`/r/shadcn/`) leaves out, as `<framework>-<base>`: those being
- * ported, and React on Kirana UI, whole but held back for room: a React base's export is eight
+ * ported, and React on Kirana Primitives, whole but held back for room: a React base's export is eight
  * combinations of about 173 files, some 1,400 of the Worker's 20,000 static files, and the site
  * is at 19,200 without it (Cloudflare's paid plan allows 100,000). Their docs pages say so (no
  * shadcn/ui command); Kirana's own items (`/r/<item>.json`), which `kirana-style ui` installs,

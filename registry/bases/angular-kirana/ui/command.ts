@@ -1,5 +1,5 @@
 /**
- * cmdk's command menu on Kirana UI's (`KpCommand`): the items come from the markup, what is typed
+ * cmdk's command menu on Kirana Primitives' (`KpCommand`): the items come from the markup, what is typed
  * filters them by their text (or their `value`, as cmdk's) and keywords, groups with no match leave,
  * the arrows move the highlight (`data-highlighted`) and Enter or a press chooses; choosing an item
  * calls its `select`, heard through the root's `itemSelected`. The markup keeps cmdk's attributes
@@ -47,7 +47,7 @@ import { InputGroup, InputGroupAddon } from "./input-group"
 let next = 0
 
 /**
- * What a command's root hands its items: each item's `select`, by the value it gave Kirana UI's
+ * What a command's root hands its items: each item's `select`, by the value it gave Kirana Primitives'
  * item, run when the root reports that value chosen.
  */
 class CommandState {
@@ -75,8 +75,8 @@ const provideCommand = () => ({
 })
 
 /**
- * The menu: `<div kuiCommand>`, holding its input and list, on Kirana UI's root. `shouldFilter`
- * false leaves the filtering to the caller: Kirana UI's `filter` is then `null`, every item shown.
+ * The menu: `<div kuiCommand>`, holding its input and list, on Kirana Primitives' root. `shouldFilter`
+ * false leaves the filtering to the caller: Kirana Primitives' `filter` is then `null`, every item shown.
  */
 @Directive({
   selector: "[kuiCommand]",
@@ -105,7 +105,7 @@ class Command {
 
 /**
  * A command in a dialog: `<kui-command-dialog [(open)]>` around its input and list, as React's
- * `CommandDialog`; its element is Kirana UI's command root (`KpCommand`), drawing nothing. Its title and
+ * `CommandDialog`; its element is Kirana Primitives' command root (`KpCommand`), drawing nothing. Its title and
  * description are for screen readers.
  */
 @Component({
@@ -162,7 +162,7 @@ class CommandDialog {
 }
 
 /**
- * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding Kirana UI's input
+ * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding Kirana Primitives' input
  * in an input group with its search icon. The caller's `sx` goes on the input, as React's.
  */
 @Component({
@@ -235,7 +235,7 @@ class CommandList {
 }
 
 /**
- * What it says when nothing matches: Kirana UI's structural `*kpCommandEmpty`, in the page only
+ * What it says when nothing matches: Kirana Primitives' structural `*kpCommandEmpty`, in the page only
  * then, drawn here; its own element draws nothing.
  */
 @Component({
@@ -305,7 +305,7 @@ class CommandSeparator {
 
 /**
  * An item: `<div kuiCommandItem (select)="…">`. Its `value` is what it is matched by and known as,
- * its text when not given; `keywords` match too. Kirana UI's item needs a value (a required input,
+ * its text when not given; `keywords` match too. Kirana Primitives' item needs a value (a required input,
  * which a host directive must expose), which a cmdk item may leave out, so it is drawn here,
  * inside an element that draws nothing, and given the caller's value or one of its own.
  */
@@ -350,7 +350,7 @@ class CommandItem {
   readonly #id = `kui-command-item-${next++}`
   readonly #state = inject(COMMAND)
   private readonly row = viewChild.required<ElementRef<HTMLElement>>("row")
-  /** What Kirana UI's item is known by: the caller's value, or its own. */
+  /** What Kirana Primitives' item is known by: the caller's value, or its own. */
   protected readonly key = computed(() => this.value() ?? this.#id)
   protected readonly part = computed(() => partSx(command.item, this.sx()))
 

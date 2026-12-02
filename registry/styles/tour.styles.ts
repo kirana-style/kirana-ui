@@ -1,5 +1,5 @@
 /**
- * Tour, in every style: the registry's own, on Kirana UI Primitives' tour, in shadcn/ui's design
+ * Tour, in every style: the registry's own, on Kirana Primitives' tour, in shadcn/ui's design
  * language. Its popup is the registry's Popover surface (`popover.styles.ts`), coming and going as
  * every popup does (`popupMotion`, `overlay.styles.ts`); its title and description are the
  * popover's; its buttons are the registry's Button, the close one placed as Dialog's

@@ -22,8 +22,8 @@ type ToggleGroupContext = {
 const ToggleGroupContext = createContext<ToggleGroupContext | null>(null)
 
 /**
- * Kirana UI's toggle group, with Solid's Ark UI part's props: `multiple`, and a value that is
- * always a list (`defaultValue`, `value`, `onValueChange({ value })`), as Kirana UI's is.
+ * Kirana Primitives' toggle group, with Solid's Ark UI part's props: `multiple`, and a value that is
+ * always a list (`defaultValue`, `value`, `onValueChange({ value })`), as Kirana Primitives' is.
  */
 function ToggleGroup(props: {
   variant?: ToggleVariants["variant"]

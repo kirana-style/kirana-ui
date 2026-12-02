@@ -1,6 +1,6 @@
 ---
 title: Rating
-description: A score chosen from a row of stars, whole or by halves, built on Kirana UI Primitives.
+description: A score chosen from a row of stars, whole or by halves, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -11,7 +11,7 @@ keywords: [rating, stars, score, review, form, component, kirana, primitives]
 
 <!-- ::preview item="rating-demo" height="360" combinations="react/kirana" -->
 
-Rating is built on the [Rating primitive](/docs/primitives/components/rating) of Kirana UI Primitives. It draws its own stars from `count`, and the keys move between them as in a radio group.
+Rating is built on the [Rating primitive](/docs/primitives/components/rating) of Kirana Primitives. It draws its own stars from `count`, and the keys move between them as in a radio group.
 
 ## Installation
 

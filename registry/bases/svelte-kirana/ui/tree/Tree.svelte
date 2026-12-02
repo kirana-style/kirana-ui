@@ -8,7 +8,7 @@
   import { tree } from "../../../../styles/tree.styles"
 
   /**
-   * Kirana UI's tree: `bind:expandedValue` is the values of the open branches, `bind:selectedValue`
+   * Kirana Primitives' tree: `bind:expandedValue` is the values of the open branches, `bind:selectedValue`
    * those of the chosen nodes; the rest goes to the primitive.
    */
   let {

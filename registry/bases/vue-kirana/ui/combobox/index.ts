@@ -17,5 +17,5 @@ export { default as ComboboxSeparator } from "./ComboboxSeparator.vue"
 export { default as ComboboxTrigger } from "./ComboboxTrigger.vue"
 export { default as ComboboxValue } from "./ComboboxValue.vue"
 
-/** Base UI's anchor ref; Kirana UI places the popup against the chips (`ComboboxChips`) on its own. */
+/** Base UI's anchor ref; Kirana Primitives places the popup against the chips (`ComboboxChips`) on its own. */
 export const useComboboxAnchor = () => ref<HTMLElement | null>(null)

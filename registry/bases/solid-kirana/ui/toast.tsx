@@ -1,5 +1,5 @@
 /**
- * The toast manager: Kirana UI's toaster behind Base UI's API, so a page calls `toast.add`,
+ * The toast manager: Kirana Primitives' toaster behind Base UI's API, so a page calls `toast.add`,
  * `toast.close`, `toast.update` and `toast.promise` as React's does. Three at most, as Base UI's
  * provider holds them; the viewport writes Base UI's stack variables on each toast.
  */
@@ -39,7 +39,7 @@ type PromiseStep<T> =
 export const toaster = createToaster({ limit: 3 })
 
 /**
- * Base UI's options as Kirana UI's: its `timeout` is theirs (`0` for one that stays), its
+ * Base UI's options as Kirana Primitives': its `timeout` is theirs (`0` for one that stays), its
  * `actionProps` their `action`, its `priority` their politeness. Base UI's action leaves the toast
  * open: pressing it keeps the toast unless its handler closes it.
  */
@@ -64,9 +64,9 @@ function optionsOf(options: ToastOptions): KiranaOptions & { id?: string } {
   }
 }
 
-/** A promise's step as Kirana UI's: a string is its title, as Base UI's manager takes it. */
+/** A promise's step as Kirana Primitives': a string is its title, as Base UI's manager takes it. */
 function stepOf<T>(step: PromiseStep<T>) {
-  // A step given as text is its description, as Base UI's (Kirana UI's toaster takes text as a title).
+  // A step given as text is its description, as Base UI's (Kirana Primitives' toaster takes text as a title).
   const one = (value: string | ToastOptions) =>
     optionsOf(typeof value === "string" ? { description: value } : value)
   return typeof step === "function" ? (value: T) => one(step(value)) : one(step)
@@ -97,7 +97,7 @@ export const toast = {
 /** The types that draw an icon, as React's `ToastIcon`. */
 const TYPES = ["success", "info", "warning", "error", "loading"]
 
-/** Kirana UI's viewport, always in the page; each toast its root, Base UI's content inside it. */
+/** Kirana Primitives' viewport, always in the page; each toast its root, Base UI's content inside it. */
 function Toaster(props: {
   class?: string
   sx?: Sx

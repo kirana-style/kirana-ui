@@ -6,7 +6,7 @@
   import { input } from "../../../../styles/input.styles"
 
   /**
-   * Kirana UI's input. `bind:value`, as on a native one, which Vue's `v-model` is; a number is
+   * Kirana Primitives' input. `bind:value`, as on a native one, which Vue's `v-model` is; a number is
    * written as its text, which is what the input holds.
    */
   let {

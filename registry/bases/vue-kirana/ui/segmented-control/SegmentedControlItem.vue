@@ -9,7 +9,7 @@ import { SEGMENTED_CONTROL } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-/** One choice: Kirana UI's toggle with a `value`, which the control holds while it is chosen. */
+/** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
 const { value } = defineProps<{ value: string }>()
 const { sx, attrs } = useSx()
 const size = inject(SEGMENTED_CONTROL, undefined)

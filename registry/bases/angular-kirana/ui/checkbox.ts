@@ -8,7 +8,7 @@ import { keepAriaInvalid } from "../../../lib/angular/control"
 import { checkbox } from "../../../styles/checkbox.styles"
 
 /**
- * A checkbox: `<span kuiCheckbox id="…" [checked]="on" (checkedChange)="…">`, on Kirana UI's
+ * A checkbox: `<span kuiCheckbox id="…" [checked]="on" (checkedChange)="…">`, on Kirana Primitives'
  * checkbox (`KpCheckbox`), which writes `role="checkbox"`, `aria-checked`, `data-checked` and
  * `data-indeterminate`, mounts its indicator while checked or indeterminate, and draws the hidden
  * native checkbox inside, which a `<label for>` and a form reach: the `id` and `name` are that
@@ -75,7 +75,7 @@ class Checkbox {
       if (box.indeterminate()) this.indeterminateChange.emit(false)
       this.checkedChange.emit(checked)
     })
-    // Kirana UI writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
+    // Kirana Primitives writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
     // which Angular takes off the element, so the part writes it back.
     keepAriaInvalid(this.ariaInvalid)
   }

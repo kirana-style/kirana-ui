@@ -54,7 +54,7 @@ const VOCABULARY: Record<string, string[]> = {
   reka: ["reka-ui"],
   bits: ["bits-ui"],
   uisdk: ["ui-sdk"],
-  // Kirana UI Primitives write Base UI's vocabulary, with a few keys of their own.
+  // Kirana Primitives write Base UI's vocabulary, with a few keys of their own.
   kirana: ["kirana-ui", "base-ui"],
 }
 
@@ -285,7 +285,7 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
         .filter(
           ([base]) =>
             base !== choices.base &&
-            // Kirana UI Primitives write Base UI's vocabulary, which a comment may say.
+            // Kirana Primitives write Base UI's vocabulary, which a comment may say.
             !(choices.base === "kirana" && base === "base")
         )
         .map(([, pattern]): [string, RegExp] => [
@@ -802,8 +802,8 @@ export function choicesAsAsked(root: string, asked: AskedChoices): Finding[] {
       join(root, "pnpm-workspace.yaml"),
       `pnpm's workspace file; the project was started with ${asked.runner}`
     )
-  // Yarn installs into node_modules: no project is tested on Plug'n'Play yet (KF-157, which
-  // Kirana 0.4.4 fixes; see `YARNRC`). No other runner leaves Yarn's settings.
+  // Yarn installs into node_modules: most skeletons' tools fail on Plug'n'Play (see `YARNRC`).
+  // No other runner leaves Yarn's settings.
   const yarnrc = join(root, ".yarnrc.yml")
   if (managerOf === "yarn") {
     if (

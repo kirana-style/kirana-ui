@@ -8,7 +8,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's tabs, with Solid's Ark UI part's `value`, `defaultValue` and
+ * Kirana Primitives' tabs, with Solid's Ark UI part's `value`, `defaultValue` and
  * `onValueChange({ value })`. A panel whose tab is not the active one leaves the page, as Ark UI's
  * `lazyMount` and `unmountOnExit` had it.
  */

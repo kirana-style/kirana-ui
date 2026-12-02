@@ -13,7 +13,7 @@ import { scrollArea } from "../../../styles/scroll-area.styles"
 
 /**
  * A scrollbar and its thumb: the area's own vertical one, or `<div kuiScrollBar
- * orientation="horizontal">` inside the area for a horizontal one. Kirana UI's scrollbar is
+ * orientation="horizontal">` inside the area for a horizontal one. Kirana Primitives' scrollbar is
  * structural (`*kpScrollAreaScrollbar`, in the page only while its axis overflows, placed against
  * the area, its thumb sized and moved by the library), which an attribute cannot put around its own
  * element: the part draws it, its own element drawing nothing.
@@ -48,7 +48,7 @@ class ScrollBar {
 }
 
 /**
- * A box that scrolls with its own thin scrollbars: `<div kuiScrollArea>`, on Kirana UI's scroll
+ * A box that scrolls with its own thin scrollbars: `<div kuiScrollArea>`, on Kirana Primitives' scroll
  * area (`KpScrollArea`): the viewport scrolls natively (its own scrollbars hidden by the styles),
  * holding the caller's content directly, as React's; a vertical scrollbar and the corner come with
  * it, and a caller's horizontal `ScrollBar` is drawn beside the viewport, where the library places

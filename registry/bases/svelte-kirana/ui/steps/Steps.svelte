@@ -9,7 +9,7 @@
   import { steps } from "../../../../styles/steps.styles"
 
   /**
-   * Kirana UI's steps: `step` (or `bind:step`), `defaultStep`, read once, and
+   * Kirana Primitives' steps: `step` (or `bind:step`), `defaultStep`, read once, and
    * `onStepChange(step, details)`; laid out across unless `orientation="vertical"`.
    */
   let {

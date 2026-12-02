@@ -6,7 +6,7 @@ import { tabs } from "../../../../styles/tabs.styles"
 
 defineOptions({ inheritAttrs: false })
 
-/** Kirana UI's tabs, with Vue's Ark UI parts' `v-model` and `default-value`. */
+/** Kirana Primitives' tabs, with Vue's Ark UI parts' `v-model` and `default-value`. */
 const { defaultValue } = defineProps<{ defaultValue?: string }>()
 const model = defineModel<string | undefined>({ default: undefined })
 const { sx, attrs } = useSx()

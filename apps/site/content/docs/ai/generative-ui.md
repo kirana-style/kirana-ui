@@ -72,7 +72,7 @@ Alongside the catalog:
 | Missing                      | What it means                                                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | A renderer for any framework | Nothing maps the catalog's components to Kirana UI's for React, Vue, Svelte, Solid or Angular; a client would write that mapping itself |
-| Generation                   | Kirana UI does not prompt a model or produce A2UI messages; an agent built with A2UI's own SDK could, from the catalog                  |
+| Generation                   | Kirana Primitives does not prompt a model or produce A2UI messages; an agent built with A2UI's own SDK could, from the catalog          |
 | The rest of the components   | Charts, dialogs, menus and the other components are not in the catalog                                                                  |
 | Other frameworks' props      | Vue, Svelte, Solid and Angular name some props differently; the catalog follows React's                                                 |
 

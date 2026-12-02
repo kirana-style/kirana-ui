@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
-/** Kirana UI's toggle, with Vue's Ark UI parts' `pressed`, `v-model:pressed` and `pressed-change`. */
+/** Kirana Primitives' toggle, with Vue's Ark UI parts' `pressed`, `v-model:pressed` and `pressed-change`. */
 const {
   variant = "default",
   size = "default",

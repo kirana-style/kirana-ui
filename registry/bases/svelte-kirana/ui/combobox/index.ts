@@ -15,5 +15,5 @@ export { default as ComboboxSeparator } from "./ComboboxSeparator.svelte"
 export { default as ComboboxTrigger } from "./ComboboxTrigger.svelte"
 export { default as ComboboxValue } from "./ComboboxValue.svelte"
 
-/** Base UI's anchor ref; Kirana UI places the popup against the chips (`ComboboxChips`) on its own. */
+/** Base UI's anchor ref; Kirana Primitives places the popup against the chips (`ComboboxChips`) on its own. */
 export const useComboboxAnchor = () => ({ current: null as HTMLElement | null })

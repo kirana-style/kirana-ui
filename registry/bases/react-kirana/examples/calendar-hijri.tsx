@@ -1,6 +1,6 @@
 /**
  * Upstream's `calendar-hijri`: the Persian (Jalali) calendar, read in Vazirmatn, as its site loads
- * it. Upstream copies its calendar with React DayPicker's Persian add-on; Kirana UI's calendar lays
+ * it. Upstream copies its calendar with React DayPicker's Persian add-on; Kirana Primitives' calendar lays
  * its months out in any calendar `@internationalized/date` has, so this is the registry's own
  * calendar given the Persian one (`calendarSystem`) and the `fa-IR` locale, in its direction.
  */

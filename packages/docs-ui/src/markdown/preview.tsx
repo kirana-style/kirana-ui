@@ -137,7 +137,7 @@ const BASE_NAMES: Record<string, string> = {
   bits: "Bits UI",
   ng: "NG Primitives",
   uisdk: "UI SDK",
-  kirana: "Kirana UI",
+  kirana: "Kirana Primitives",
 }
 
 /** The combinations by framework, in the order given: each framework a group of its bases. */

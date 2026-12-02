@@ -31,7 +31,7 @@ const TOOLTIP_DELAY = new InjectionToken<() => number>("kui tooltip delay", {
 
 /**
  * The tooltips' shared delay: `<ng-container kuiTooltipProvider delay="300">`. At once by
- * default, as shadcn/ui's `TooltipProvider` (`delay = 0`). Kirana UI has no provider: each
+ * default, as shadcn/ui's `TooltipProvider` (`delay = 0`). Kirana Primitives has no provider: each
  * tooltip's root takes it, as its default `delay`.
  */
 @Directive({
@@ -55,8 +55,8 @@ const useTooltipDelay = () => inject(TOOLTIP_DELAY)
 
 /**
  * A tooltip: `<ng-container kuiTooltip>` around its trigger and content, drawing no element:
- * Kirana UI's root (`KpTooltip`), its `[(open)]`, `defaultOpen`, `delay`, `closeDelay` and
- * `disabled` its own. Its `delay` defaults to the provider's (0), where Kirana UI's waits 600 ms.
+ * Kirana Primitives' root (`KpTooltip`), its `[(open)]`, `defaultOpen`, `delay`, `closeDelay` and
+ * `disabled` its own. Its `delay` defaults to the provider's (0), where Kirana Primitives' waits 600 ms.
  */
 @Directive({
   selector: "[kuiTooltip]",
@@ -94,7 +94,7 @@ class TooltipTrigger {
 
 /**
  * The tip, above its trigger by default, with its arrow: `<div kuiTooltipContent side="right">`,
- * Base UI's `side`, `align`, `sideOffset` (4) and `alignOffset` (0). Kirana UI's portal is a
+ * Base UI's `side`, `align`, `sideOffset` (4) and `alignOffset` (0). Kirana Primitives' portal is a
  * structural part, so the content draws the portal, the positioner and the popup in its template,
  * its children projected into the popup; its own element stays where it was written, drawing
  * nothing, and the `dir` its caller writes on it goes to the popup.

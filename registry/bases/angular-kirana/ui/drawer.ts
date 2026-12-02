@@ -24,10 +24,10 @@ import { drawer } from "../../../styles/drawer.styles"
 
 /**
  * A drawer: `<ng-container kuiDrawer swipeDirection="right">` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana UI's (`kuiDrawer`, a `KpDialog` that comes from
+ * drawing no element, as Base UI's root: Kirana Primitives' (`kuiDrawer`, a `KpDialog` that comes from
  * an edge), its `[(open)]`, `defaultOpen`, `swipeDirection` (the edge it leaves by, `down` by
  * default), `snapPoints` and `modal` (`false` leaves the page usable) its own, the swipe and the
- * snap points with them; `showSwipeHandle` is the registry's. Kirana UI's selectors are the
+ * snap points with them; `showSwipeHandle` is the registry's. Kirana Primitives' selectors are the
  * registry's, so a part takes its primitive as a host directive and a file imports only one of the
  * two.
  */
@@ -70,7 +70,7 @@ class DrawerTrigger {
   protected readonly part = computed(() => partSx(undefined, this.sx()))
 }
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiDrawerPortal]" })
 class DrawerPortal {}
 
@@ -91,10 +91,10 @@ class DrawerClose {
 }
 
 /**
- * The drawer itself: `<div kuiDrawerContent>`, Kirana UI's popup in Base UI's viewport, its
+ * The drawer itself: `<div kuiDrawerContent>`, Kirana Primitives' popup in Base UI's viewport, its
  * content wrapped as Base UI's (`drawer-content`), the swipe handle above it when asked for, the
  * backdrop behind it when it is modal. The swipe, the snap points and the custom properties the
- * styles read (`--drawer-swipe-movement-*` …) are Kirana UI's. Its portal is a structural part, so
+ * styles read (`--drawer-swipe-movement-*` …) are Kirana Primitives'. Its portal is a structural part, so
  * the content draws it in its template, its children projected inside; its own element stays where
  * it was written, drawing nothing, and the `dir` its caller writes on it goes to the popup.
  */
@@ -113,7 +113,7 @@ class DrawerClose {
           [class]="overlay"
         ></div>
       }
-      <!-- Base UI's Viewport, which Kirana UI's drawer does not have: the box itself, with its
+      <!-- Base UI's Viewport, which Kirana Primitives' drawer does not have: the box itself, with its
            style. -->
       <div
         data-slot="drawer-viewport"

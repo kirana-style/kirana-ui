@@ -25,7 +25,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 
 /**
  * A popover: `<ng-container kuiPopover>` around its trigger and content, drawing no element, as
- * Base UI's root: Kirana UI's (`KpPopover`), its `[(open)]` and `defaultOpen` its own. Each part takes its primitive as a host directive.
+ * Base UI's root: Kirana Primitives' (`KpPopover`), its `[(open)]` and `defaultOpen` its own. Each part takes its primitive as a host directive.
  */
 @Directive({
   selector: "[kuiPopover]",
@@ -59,7 +59,7 @@ class PopoverTrigger {
 
 /**
  * What it shows, placed against the trigger: `<div kuiPopoverContent side="top" align="start">`,
- * Base UI's `side`, `align`, `sideOffset` (4) and `alignOffset` (0). The content draws Kirana UI's
+ * Base UI's `side`, `align`, `sideOffset` (4) and `alignOffset` (0). The content draws Kirana Primitives'
  * portal, the positioner and the popup in its template, its children projected into the popup;
  * its own element stays where it was written, drawing nothing, and the `dir` its caller writes on
  * it goes to the popup.

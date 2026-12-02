@@ -9,9 +9,9 @@ import { navigationMenu } from "../../../styles/navigation-menu.styles"
 import { IconPlaceholder } from "./icon-placeholder"
 
 /**
- * Kirana UI's navigation menu, drawn as Base UI's: the bar, and below it a portal holding the
+ * Kirana Primitives' navigation menu, drawn as Base UI's: the bar, and below it a portal holding the
  * positioner, the popup and its viewport, which the open item's content is drawn in. The rest
- * (`value`, `defaultValue`, `delay`, `closeDelay`, `orientation`) goes to Kirana UI's root;
+ * (`value`, `defaultValue`, `delay`, `closeDelay`, `orientation`) goes to Kirana Primitives' root;
  * `onValueChange` is given Ark UI's details, `{ value }`, the open item's (`""` for none).
  */
 function NavigationMenu(props: {

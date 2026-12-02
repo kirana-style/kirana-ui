@@ -1,5 +1,5 @@
 /**
- * Password Input, in every style: the registry's own, on Kirana UI Primitives' `PasswordInput`.
+ * Password Input, in every style: the registry's own, on Kirana Primitives' `PasswordInput`.
  * Nova is the base look; the other styles override what differs.
  *
  * It is an Input Group holding an Input and an inline-end addon with an icon button, drawn with that

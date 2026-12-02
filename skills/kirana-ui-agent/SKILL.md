@@ -1,6 +1,6 @@
 ---
 name: kirana-ui-agent
-description: Let an AI agent read and use a page built with Kirana UI or Kirana UI Primitives, safely, through the agent bridge (createAgent from @kirana-ui/react/agent, and the other frameworks' /agent entries), its tools for a model (agentTools) and for a browser's own agent (registerTools, WebMCP). Use when asked to make a UI controllable by an agent or a model, to add agent tools to an app, to mark what an agent must confirm, not see or not read, or to debug why an agent cannot find or change a control.
+description: Let an AI agent read and use a page built with Kirana UI or Kirana Primitives, safely, through the agent bridge (createAgent from @kirana-ui/react/agent, and the other frameworks' /agent entries), its tools for a model (agentTools) and for a browser's own agent (registerTools, WebMCP). Use when asked to make a UI controllable by an agent or a model, to add agent tools to an app, to mark what an agent must confirm, not see or not read, or to debug why an agent cannot find or change a control.
 ---
 
 # The agent bridge
@@ -8,7 +8,7 @@ description: Let an AI agent read and use a page built with Kirana UI or Kirana 
 `createAgent` lets an agent see the page as components (a switch, a select, a dialog …), by the
 roles, states and names every part writes, and change them through each component's own handlers:
 the same callbacks run, told `details.source === "agent"`, and they may refuse. It reads any page
-whose controls have their ARIA roles; the Kirana UI base writes every one.
+whose controls have their ARIA roles; the Kirana Primitives base writes every one.
 
 Read the "Agent" section of `node_modules/@kirana-ui/<framework>/llms.txt` before writing it: it is
 the complete API for the installed version.

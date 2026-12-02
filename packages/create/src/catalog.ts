@@ -14,7 +14,7 @@ import type { Base, Framework } from "@workspace/registry/core/config"
 export { FRAMEWORK_BASES }
 
 /**
- * A framework's bases in the order the dialog shows them: Kirana UI first, then the others in the
+ * A framework's bases in the order the dialog shows them: Kirana Primitives first, then the others in the
  * registry's order (whose first stays the framework's default).
  */
 export const shownBases = (framework: Framework): readonly Base[] => [
@@ -47,7 +47,7 @@ export const BASE_LABELS: Record<Base, string> = {
   reka: "Reka UI",
   bits: "Bits UI",
   uisdk: "UI SDK",
-  kirana: "Kirana UI",
+  kirana: "Kirana Primitives",
 }
 
 /**
@@ -92,7 +92,7 @@ export const TEMPLATE_LABELS: Record<Template, string> = {
 
 /**
  * A major of a framework that only some templates and bases run on: Solid 2 (`solid-js` 2 with
- * `@solidjs/web`), which ui-sdk's and Kirana UI Primitives' Solid adapters require, while Solid on
+ * `@solidjs/web`), which ui-sdk's and Kirana Primitives' Solid adapters require, while Solid on
  * Ark UI and Solid's other templates are on Solid 1. A template and a base go together when both
  * name the same runtime or neither names one (`templatesFor`, `basesFor` in `choices.ts`).
  */
@@ -106,7 +106,7 @@ export const TEMPLATE_RUNTIMES: Partial<Record<Template, Runtime>> = {
   "vite-solid2": "solid2",
 }
 
-/** The bases that need a runtime, per framework: Solid on ui-sdk and on Kirana UI need Solid 2. */
+/** The bases that need a runtime, per framework: Solid on ui-sdk and on Kirana Primitives need Solid 2. */
 export const BASE_RUNTIMES: Partial<
   Record<Framework, Partial<Record<Base, Runtime>>>
 > = { solid: { uisdk: "solid2", kirana: "solid2" } }

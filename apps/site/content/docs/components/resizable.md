@@ -28,7 +28,7 @@ keywords:
 
 # Resizable
 
-<!-- ::preview item="resizable-demo" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="resizable-demo" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## About
 
@@ -42,13 +42,13 @@ The `Resizable` component is built on top of
 
 <!-- ::start:only react/kirana -->
 
-The `Resizable` component is built on Kirana UI's [Resizable](/docs/primitives/components/resizable). A panel's `defaultSize`, `minSize` and `maxSize` are shares of the group (`"25%"`) or lengths (`"200px"`), and a panel can be `collapsible`; a group takes `defaultLayout` and `onLayoutChange` by panel id.
+The `Resizable` component is built on Kirana Primitives' [Resizable](/docs/primitives/components/resizable). A panel's `defaultSize`, `minSize` and `maxSize` are shares of the group (`"25%"`) or lengths (`"200px"`), and a panel can be `collapsible`; a group takes `defaultLayout` and `onLayoutChange` by panel id.
 
 <!-- ::end:only -->
 
 <!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
-The resizable is built on Kirana UI's [Resizable](/docs/primitives/components/resizable).
+The resizable is built on Kirana Primitives' [Resizable](/docs/primitives/components/resizable).
 
 <!-- ::end:only -->
 
@@ -170,19 +170,19 @@ ResizablePanelGroup
 
 Use `orientation="vertical"` for vertical resizing.
 
-<!-- ::preview item="resizable-vertical" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="resizable-vertical" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Handle
 
 Use the `withHandle` prop on `ResizableHandle` to show a visible handle.
 
-<!-- ::preview item="resizable-handle" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="resizable-handle" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="resizable-rtl" height="320" combinations="react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
+<!-- ::preview item="resizable-rtl" height="320" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" direction="rtl" -->
 
 ## API Reference
 
@@ -194,7 +194,7 @@ See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-pane
 
 <!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
-See Kirana UI's [Resizable](/docs/primitives/components/resizable) for the parts it is built on.
+See Kirana Primitives' [Resizable](/docs/primitives/components/resizable) for the parts it is built on.
 
 <!-- ::end:only -->
 

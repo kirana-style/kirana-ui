@@ -51,7 +51,7 @@ class ProgressCircleIndicator {
 
 /**
  * The value, written (a percentage of the range by default), for the middle of the ring:
- * `<span kuiProgressCircleLabel>`, which Kirana UI's part (`KpProgressValue`) writes as the
+ * `<span kuiProgressCircleLabel>`, which Kirana Primitives' part (`KpProgressValue`) writes as the
  * element's text, unless the element has content of its own.
  */
 @Directive({
@@ -72,7 +72,7 @@ class ProgressCircleLabel {
 }
 
 /**
- * A progress ring: `<div kuiProgressCircle [value]="64" aria-label="…">`, on Kirana UI's progress
+ * A progress ring: `<div kuiProgressCircle [value]="64" aria-label="…">`, on Kirana Primitives' progress
  * (`KpProgress`), which writes `role="progressbar"`, its `aria-value*` and `data-progressing`,
  * `data-complete` and `data-indeterminate`: its `value`, `min` and `max` are the primitive's. It
  * draws its track and its arc, and its content in the middle.

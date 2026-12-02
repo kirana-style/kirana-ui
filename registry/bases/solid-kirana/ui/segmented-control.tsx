@@ -17,7 +17,7 @@ const SegmentedControlContext = createContext<{
 } | null>(null)
 
 /**
- * One value chosen from a few, on Kirana UI's toggle group: `value`, `defaultValue` and
+ * One value chosen from a few, on Kirana Primitives' toggle group: `value`, `defaultValue` and
  * `onValueChange(value)` hold one value, not the group's list.
  */
 function SegmentedControl(props: {
@@ -84,7 +84,7 @@ function SegmentedControl(props: {
   )
 }
 
-/** One choice: Kirana UI's toggle with a `value`, which the control holds while it is chosen. */
+/** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
 function SegmentedControlItem(props: {
   value: string
   class?: string

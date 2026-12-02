@@ -11,7 +11,7 @@ import { keepAriaInvalid } from "../../../lib/angular/control"
 import { radioGroup } from "../../../styles/radio-group.styles"
 
 /**
- * A radio group: `<div kuiRadioGroup [(value)]="plan">`, on Kirana UI's radio group
+ * A radio group: `<div kuiRadioGroup [(value)]="plan">`, on Kirana Primitives' radio group
  * (`KpRadioGroup`, `role="radiogroup"`, the arrow keys moving between its items): its
  * `[(value)]`, `defaultValue` and `disabled` are the primitive's. `orientation` is kept for its
  * callers and changes nothing, as Base UI's group, whose arrows move both ways, takes none.
@@ -39,10 +39,10 @@ class RadioGroup {
 }
 
 /**
- * One of its radios: `<span kuiRadioGroupItem value="pro" id="…">`, on Kirana UI's item
+ * One of its radios: `<span kuiRadioGroupItem value="pro" id="…">`, on Kirana Primitives' item
  * (`KpRadioGroupItem`), which writes `role="radio"`, `aria-checked` and `data-checked`, mounts its
  * indicator while chosen, and draws the hidden native radio inside, which a `<label for>` reaches:
- * the `id` is that input's (Kirana UI's `kpId`), so the item gives its own element's `id` up. It
+ * the `id` is that input's (Kirana Primitives' `kpId`), so the item gives its own element's `id` up. It
  * takes `aria-invalid`.
  */
 @Component({
@@ -82,7 +82,7 @@ class RadioGroupItem {
   protected readonly part = computed(() => partSx(radioGroup.item, this.sx()))
 
   constructor() {
-    // Kirana UI writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
+    // Kirana Primitives writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
     // which Angular takes off the element, so the part writes it back.
     keepAriaInvalid(this.ariaInvalid)
   }

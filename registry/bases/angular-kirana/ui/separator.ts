@@ -6,7 +6,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { separator } from "../../../styles/separator.styles"
 
 /**
- * A line between two groups: `<div kuiSeparator orientation="vertical">`, on Kirana UI's
+ * A line between two groups: `<div kuiSeparator orientation="vertical">`, on Kirana Primitives'
  * separator (`KpSeparator`), which writes `role="separator"`, `aria-orientation` and
  * `data-orientation`, horizontal unless told otherwise.
  */

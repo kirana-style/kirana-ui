@@ -36,7 +36,7 @@ For example, the [Queue](/docs/ai-elements/queue#migrating-from-ai-sdk-elements)
 
 Each file from AI SDK Elements, and the pattern or component that replaces it.
 
-| AI SDK Elements        | Kirana UI                                              |
+| AI SDK Elements        | Kirana Primitives                                      |
 | ---------------------- | ------------------------------------------------------ |
 | `agent.tsx`            | [Subagent](/docs/ai-elements/subagent)                 |
 | `attachments.tsx`      | [Attachment](/docs/components/attachment)              |

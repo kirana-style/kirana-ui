@@ -48,7 +48,7 @@ function AvatarBadge(props: {
   )
 }
 
-/** In the page until the picture has loaded, or when it cannot, as Kirana UI's fallback is. */
+/** In the page until the picture has loaded, or when it cannot, as Kirana Primitives' fallback is. */
 function AvatarFallback(props: {
   class?: string
   sx?: Sx
