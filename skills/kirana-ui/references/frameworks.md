@@ -36,16 +36,16 @@ A trigger drawn as your own component spreads the props it is handed onto its el
 
 ## The bases
 
-| Base                 | Frameworks                          | A state is                                                           | Notes                                                                    |
-| -------------------- | ----------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Kirana UI (`kirana`) | all five                            | present or absent: `[data-open]`, `[data-checked]` (Base UI's names) | the family's own primitives; `PortalProvider` for popups in a section    |
-| Base UI (`base`)     | React                               | present or absent: `[data-open]`, `[data-highlighted]`               | a menu's or select's label must sit inside its group                     |
-| React Aria (`aria`)  | React                               | `[data-selected]`, `[data-pressed]`, `[data-focus-visible]`          | props are React Aria's (`onPress`, `isDisabled` inside parts)            |
-| Ark UI (`ark`)       | Vue, Svelte, Solid                  | `[data-state="open"]`, `[data-state="checked"]`                      |                                                                          |
-| Reka UI (`reka`)     | Vue                                 | `[data-state="open"]` (Radix's)                                      |                                                                          |
-| Bits UI (`bits`)     | Svelte                              | `[data-state="open"]`                                                | no toast                                                                 |
-| ui-sdk (`uisdk`)     | React, Vue, Svelte, Solid (Solid 2) | `[data-open]`, `[data-selected]` on a tab                            | ui-sdk writes its own `data-slot`; the parts render under the registry's |
-| NG Primitives (`ng`) | Angular                             | Base UI's names                                                      |                                                                          |
+| Base                         | Frameworks                          | A state is                                                           | Notes                                                                    |
+| ---------------------------- | ----------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Kirana Primitives (`kirana`) | all five                            | present or absent: `[data-open]`, `[data-checked]` (Base UI's names) | the family's own primitives; `PortalProvider` for popups in a section    |
+| Base UI (`base`)             | React                               | present or absent: `[data-open]`, `[data-highlighted]`               | a menu's or select's label must sit inside its group                     |
+| React Aria (`aria`)          | React                               | `[data-selected]`, `[data-pressed]`, `[data-focus-visible]`          | props are React Aria's (`onPress`, `isDisabled` inside parts)            |
+| Ark UI (`ark`)               | Vue, Svelte, Solid                  | `[data-state="open"]`, `[data-state="checked"]`                      |                                                                          |
+| Reka UI (`reka`)             | Vue                                 | `[data-state="open"]` (Radix's)                                      |                                                                          |
+| Bits UI (`bits`)             | Svelte                              | `[data-state="open"]`                                                | no toast                                                                 |
+| ui-sdk (`uisdk`)             | React, Vue, Svelte, Solid (Solid 2) | `[data-open]`, `[data-selected]` on a tab                            | ui-sdk writes its own `data-slot`; the parts render under the registry's |
+| NG Primitives (`ng`)         | Angular                             | Base UI's names                                                      |                                                                          |
 
 Each framework's default base is the first one its registry index names; the project's base is in
 `kirana.config.*`'s `ui` settings. Never mix two bases' components in one project.
@@ -55,7 +55,7 @@ Each framework's default base is the first one its registry index names; the pro
 - **Vue:** a part merges your `:sx` with its own; `v-model` where the shadcn/ui-vue port has it.
 - **Svelte:** components take `sx` and `class`; Svelte 5 runes; the `asChild` snippet is the way
   to change the element.
-- **Solid:** on Ark UI, Solid 1; on Kirana UI and ui-sdk, Solid 2 (`@solidjs/web`), with their
+- **Solid:** on Ark UI, Solid 1; on Kirana Primitives and ui-sdk, Solid 2 (`@solidjs/web`), with their
   own template (`vite-solid2`). Spread `props()` (a function) in `asChild`.
 - **Angular:** each part is a standalone directive (`kuiButton`, `kuiDialogTrigger`); import the
   directives a template uses into its component; `[sx]` works on parts and plain elements alike.

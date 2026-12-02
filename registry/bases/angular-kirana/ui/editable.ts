@@ -21,7 +21,7 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /**
  * A text edited in place: `<div kuiEditable defaultValue="…">` around its preview, input and
- * triggers, on Kirana UI's editable (`KpEditable`), its `[(value)]`, `defaultValue`, `[(editing)]`,
+ * triggers, on Kirana Primitives' editable (`KpEditable`), its `[(value)]`, `defaultValue`, `[(editing)]`,
  * `defaultEditing`, `placeholder`, `activation`, `submitOnBlur`, `selectOnFocus`, `disabled`,
  * `readOnly`, `required`, `name` and `form` the primitive's, `(valueChanged)` and
  * `(editingChanged)` its changes with their details.

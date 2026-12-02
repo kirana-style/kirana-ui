@@ -1,6 +1,6 @@
 ---
 title: Editable
-description: Text that is pressed to edit in place, then kept or put back, built on Kirana UI Primitives.
+description: Text that is pressed to edit in place, then kept or put back, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -12,7 +12,7 @@ keywords:
 
 <!-- ::preview item="editable-demo" height="360" combinations="react/kirana" -->
 
-Editable is built on the [Editable primitive](/docs/primitives/components/editable) of Kirana UI Primitives. The preview and the input are drawn in the same box, so nothing moves when an edit starts. Enter keeps the edit and Escape puts the text back; by default, focus leaving the input keeps it too.
+Editable is built on the [Editable primitive](/docs/primitives/components/editable) of Kirana Primitives. The preview and the input are drawn in the same box, so nothing moves when an edit starts. Enter keeps the edit and Escape puts the text back; by default, focus leaving the input keeps it too.
 
 ## Installation
 

@@ -3,7 +3,7 @@
 ## In jsdom (Vitest's or Jest's default DOM)
 
 Click-level tests of Select, Dialog, AlertDialog, Combobox and the others work. jsdom has no Web
-Animations API: on the Kirana UI base the components run without it (a popup opens and closes at
+Animations API: on the Kirana Primitives base the components run without it (a popup opens and closes at
 once), and its testing kit's `settled()` resolves without it too, so that base needs no polyfill.
 On the other bases, whose popups wait for their exit animation through `element.getAnimations()`,
 give jsdom one in the test setup:
@@ -22,9 +22,9 @@ jsdom has no layout either: positions, sizes and scroll are 0. Test what a user 
 Vitest's browser mode (Playwright) runs the real layout and animations. Prefer it for a popup's
 placement, scrolling, focus and motion.
 
-## The Kirana UI base's testing kit
+## The Kirana Primitives base's testing kit
 
-On the Kirana UI base, `@kirana-ui/<framework>/testing` has what the primitives' own checks are made
+On the Kirana Primitives base, `@kirana-ui/<framework>/testing` has what the primitives' own checks are made
 of (its section of `llms.txt` has every export):
 
 - `faults(root)`: what is wrong under `root`, as sentences: an attribute no vocabulary names, a

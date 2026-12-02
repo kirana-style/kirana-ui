@@ -27,7 +27,7 @@ keywords: [dialog, component, base, aria, ark, svelte, solid, angular]
 
 # Dialog
 
-<!-- ::preview item="dialog-demo" height="420" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="dialog-demo" height="420" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Installation
 
@@ -37,7 +37,7 @@ keywords: [dialog, component, base, aria, ark, svelte, solid, angular]
 
 <!-- ::start:tabs -->
 
-### Base UI, UI SDK, Kirana UI
+### Base UI, UI SDK, Kirana Primitives
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -92,7 +92,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana UI, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
 
 ```vue
 <script setup lang="ts">
@@ -122,7 +122,7 @@ import {
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana UI, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
 
 ```svelte
 <script lang="ts">
@@ -152,7 +152,7 @@ import {
 </Dialog>
 ```
 
-### Solid · Ark UI, Solid · UI SDK, Solid · Kirana UI
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -182,7 +182,7 @@ import {
 </Dialog>
 ```
 
-### Angular · NG Primitives, Angular · Kirana UI
+### Angular · NG Primitives, Angular · Kirana Primitives
 
 ```ts
 import { Component } from "@angular/core"
@@ -272,25 +272,25 @@ DialogTrigger
 
 Replace the default close control with your own button.
 
-<!-- ::preview item="dialog-close-button" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="dialog-close-button" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## No Close Button
 
 Use `showCloseButton={false}` to hide the close button.
 
-<!-- ::preview item="dialog-no-close-button" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="dialog-no-close-button" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Sticky Footer
 
 Keep actions visible while the content scrolls.
 
-<!-- ::preview item="dialog-sticky-footer" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="dialog-sticky-footer" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 ## Scrollable Content
 
 Long content can scroll while the header stays in view.
 
-<!-- ::preview item="dialog-scrollable-content" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" -->
+<!-- ::preview item="dialog-scrollable-content" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 <!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
@@ -298,7 +298,7 @@ Long content can scroll while the header stays in view.
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="dialog-rtl" height="420" combinations="react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
+<!-- ::preview item="dialog-rtl" height="420" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/ng" direction="rtl" -->
 
 <!-- ::end:only -->
 

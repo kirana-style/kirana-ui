@@ -8,7 +8,7 @@ import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 /**
- * A section that opens and closes: `<div kuiCollapsible [(open)]="open">`, on Kirana UI's
+ * A section that opens and closes: `<div kuiCollapsible [(open)]="open">`, on Kirana Primitives'
  * collapsible (`KpCollapsible`), which writes `data-open` and `data-closed`: its `[(open)]`,
  * `defaultOpen` and `disabled` are the primitive's.
  */
@@ -36,7 +36,7 @@ class Collapsible {
 }
 
 /**
- * The button that opens and closes it, Kirana UI's trigger (`KpCollapsibleTrigger`: `aria-expanded`,
+ * The button that opens and closes it, Kirana Primitives' trigger (`KpCollapsibleTrigger`: `aria-expanded`,
  * `data-panel-open`). Its slot is the element's, unless another part is the one React renders it
  * into (`<button kuiCollapsibleTrigger kuiSidebarGroupLabel dataSlot="sidebar-group-label">`, where
  * React's label renders the trigger): that part's.
@@ -60,7 +60,7 @@ class CollapsibleTrigger {
 }
 
 /**
- * What it shows when open: `<div kuiCollapsibleContent>`. Kirana UI's panel is structural
+ * What it shows when open: `<div kuiCollapsibleContent>`. Kirana Primitives' panel is structural
  * (`*kpCollapsiblePanel`, out of the page while closed, `--collapsible-panel-height` its height
  * while it moves), which an attribute cannot put around its own element: the part draws it around
  * the caller's content, its own element drawing nothing.

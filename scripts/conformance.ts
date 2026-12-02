@@ -24,8 +24,8 @@
  * already matches upstream. A page is any item in the framework's `examples` folder, `-example`
  * pages and docs demos alike, against Base UI's of the same name; `--all` is every one React's Base
  * UI also has. Their reviewed differences are `conformance/framework-differences.json`.
- * `--reference kirana` compares with React's Kirana UI pages instead, for the components only the
- * Kirana UI bases have.
+ * `--reference kirana` compares with React's Kirana Primitives pages instead, for the components only the
+ * Kirana Primitives bases have.
  *
  * Upstream's captures are cached between runs (`node_modules/.cache/kirana-ui-conformance`, by the
  * manifest's pin; `CONFORMANCE_CACHE` to move it): upstream needs serving only for a page not

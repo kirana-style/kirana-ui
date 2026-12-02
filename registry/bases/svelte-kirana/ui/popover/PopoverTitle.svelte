@@ -8,7 +8,7 @@
   import type { AsChild } from "../../../../lib/svelte/as-child"
   import { popover } from "../../../../styles/popover.styles"
 
-  // Kirana UI's popover has no title part: the heading Base UI's title renders.
+  // Kirana Primitives' popover has no title part: the heading Base UI's title renders.
   let {
     asChild,
     class: className,

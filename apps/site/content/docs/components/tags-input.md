@@ -1,6 +1,6 @@
 ---
 title: Tags Input
-description: A field that holds short texts as tags, typed one after another. Built on Kirana UI Primitives.
+description: A field that holds short texts as tags, typed one after another. Built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -11,7 +11,7 @@ keywords: [tags, tags input, chips, tokens, multiple, form, component, kirana]
 
 <!-- ::preview item="tags-input-demo" height="360" combinations="react/kirana" -->
 
-Tags Input is built on the [Tags Input primitive](/docs/primitives/components/tags-input) of Kirana UI Primitives: Enter or a comma makes what is typed a tag, a pasted list is cut into tags, the arrow keys move between the tags, Backspace or Delete takes one away, and pressing a tag twice edits it in place. Its tags look like the Combobox's chips.
+Tags Input is built on the [Tags Input primitive](/docs/primitives/components/tags-input) of Kirana Primitives: Enter or a comma makes what is typed a tag, a pasted list is cut into tags, the arrow keys move between the tags, Backspace or Delete takes one away, and pressing a tag twice edits it in place. Its tags look like the Combobox's chips.
 
 ## Installation
 

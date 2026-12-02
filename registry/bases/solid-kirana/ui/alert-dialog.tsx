@@ -11,7 +11,7 @@ import type { button } from "../../../styles/button.styles"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's alert dialog, taking the Ark UI parts' props: `open`, `defaultOpen` and
+ * Kirana Primitives' alert dialog, taking the Ark UI parts' props: `open`, `defaultOpen` and
  * `onOpenChange` (given `{ open }`). It renders no element; a press outside does not close it.
  */
 function AlertDialog(props: {

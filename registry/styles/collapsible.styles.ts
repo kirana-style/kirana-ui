@@ -2,7 +2,7 @@
  * Collapsible draws nothing of its own (shadcn/ui's `bases/base/ui/collapsible.tsx` and
  * `bases/aria/ui/collapsible.tsx`, MIT, at commit `481d523`). What a page puts in one reads it as
  * upstream's `group/collapsible`: the page anchors `collapsibleScope` on the root and reads its
- * own base's entry of `OPEN` inside it (`OPEN.ark`; Kirana UI Primitives write Base UI's). A
+ * own base's entry of `OPEN` inside it (`OPEN.ark`; Kirana Primitives write Base UI's). A
  * project gets its base's entry alone.
  */
 import { relation } from "@kirana-style/core"

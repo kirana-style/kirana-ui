@@ -1,6 +1,6 @@
 ---
 title: Color Picker
-description: Chooses a colour on a field, a hue slider and an input, in a popover or inline, built on Kirana UI Primitives.
+description: Chooses a colour on a field, a hue slider and an input, in a popover or inline, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -24,7 +24,7 @@ keywords:
 
 <!-- ::preview item="color-picker-demo" height="460" combinations="react/kirana" -->
 
-Color Picker is built on the [Color Picker primitive](/docs/primitives/components/color-picker) of Kirana UI Primitives. Its trigger is an outline [Button](/docs/components/button) showing a swatch of the colour and its text; pressed, it opens a [Popover](/docs/components/popover) holding the picker: a field for the saturation and brightness, a hue slider, an alpha slider when the colour has one, and a hex input. Its sliders are drawn as the [Slider](/docs/components/slider)'s, its inputs as the [Input](/docs/components/input)'s. The parts can also be written straight inside the root, for a picker drawn inline.
+Color Picker is built on the [Color Picker primitive](/docs/primitives/components/color-picker) of Kirana Primitives. Its trigger is an outline [Button](/docs/components/button) showing a swatch of the colour and its text; pressed, it opens a [Popover](/docs/components/popover) holding the picker: a field for the saturation and brightness, a hue slider, an alpha slider when the colour has one, and a hex input. Its sliders are drawn as the [Slider](/docs/components/slider)'s, its inputs as the [Input](/docs/components/input)'s. The parts can also be written straight inside the root, for a picker drawn inline.
 
 ## Installation
 

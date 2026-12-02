@@ -6,7 +6,7 @@
 
   import { fileUpload } from "../../../../styles/file-upload.styles"
 
-  /** Kirana UI's root: `bind:files` is the files held; the rest goes to the primitive. */
+  /** Kirana Primitives' root: `bind:files` is the files held; the rest goes to the primitive. */
   let {
     files = $bindable(),
     class: className,

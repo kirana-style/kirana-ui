@@ -6,9 +6,9 @@
   import { setCombobox } from "./context"
 
   /**
-   * Kirana UI's combobox, with Base UI's items-driven API as Svelte's Ark UI parts take it: `items`
-   * go to the list's snippet (Kirana UI filters the items by their text), and their labels to
-   * Kirana UI's `items`, so the input shows a chosen item before the list opens; `multiple` makes
+   * Kirana Primitives' combobox, with Base UI's items-driven API as Svelte's Ark UI parts take it: `items`
+   * go to the list's snippet (Kirana Primitives filters the items by their text), and their labels to
+   * Kirana Primitives' `items`, so the input shows a chosen item before the list opens; `multiple` makes
    * `value` and `defaultValue` lists. The values are the items themselves.
    */
   let {
@@ -34,7 +34,7 @@
     disabled?: boolean
     // oxlint-disable-next-line no-explicit-any
     itemToStringLabel?: (item: any) => string
-    /** Base UI's object values' keys: Kirana UI compares values itself, so taken only. */
+    /** Base UI's object values' keys: Kirana Primitives compares values itself, so taken only. */
     // oxlint-disable-next-line no-explicit-any
     itemToStringValue?: (item: any) => string
     children?: Snippet

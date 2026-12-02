@@ -4,7 +4,7 @@ import { useSx } from "@kirana-style/core/vue"
 
 defineOptions({ inheritAttrs: false })
 
-/** Kirana UI's collapsible, with Vue's Ark UI parts' `open`, `v-model:open` and `open-change`. */
+/** Kirana Primitives' collapsible, with Vue's Ark UI parts' `open`, `v-model:open` and `open-change`. */
 const { defaultOpen } = defineProps<{ defaultOpen?: boolean }>()
 const open = defineModel<boolean | undefined>("open", { default: undefined })
 const emit = defineEmits<{ openChange: [details: { open: boolean }] }>()

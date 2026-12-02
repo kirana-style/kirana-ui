@@ -26,7 +26,7 @@ import Showcase from "./Showcase.vue"
 
 /**
  * One page per item, as `/preview/vue/<base>/<item>` (Ark UI's, `ark`, Reka UI's, `reka`,
- * ui-sdk's, `uisdk`, or Kirana UI's, `kirana`), the showcase and `/create`'s charts; anything else
+ * ui-sdk's, `uisdk`, or Kirana Primitives', `kirana`), the showcase and `/create`'s charts; anything else
  * lists them.
  */
 const [, base = "ark", item] =
@@ -106,7 +106,7 @@ const list = css({
 </script>
 
 <template>
-  <!-- Each base's own direction and locale: Ark UI's provider, Reka UI's, Kirana UI's direction,
+  <!-- Each base's own direction and locale: Ark UI's provider, Reka UI's, Kirana Primitives' direction,
        or none (ui-sdk). -->
   <component :is="provider.is" v-bind="provider.props">
     <Showcase v-if="item === 'showcase'" />

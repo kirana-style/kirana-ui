@@ -11,7 +11,7 @@ defineOptions({ inheritAttrs: false })
 
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
-/** A toggle of the group: Kirana UI's toggle with a `value`, which the group holds. */
+/** A toggle of the group: Kirana Primitives' toggle with a `value`, which the group holds. */
 const props = withDefaults(
   defineProps<{
     value: string

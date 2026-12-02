@@ -4,7 +4,7 @@
   import { Tooltip } from "@kirana-ui/svelte/tooltip"
 
   /**
-   * Kirana UI's tooltip, taking Ark UI's props: `open` (bound or with `onOpenChange`, which gets
+   * Kirana Primitives' tooltip, taking Ark UI's props: `open` (bound or with `onOpenChange`, which gets
    * `{ open }`), `defaultOpen`, `openDelay`. It opens at once, as shadcn/ui's `TooltipProvider`
    * (`delay = 0`) does, through the root's `delay`.
    */

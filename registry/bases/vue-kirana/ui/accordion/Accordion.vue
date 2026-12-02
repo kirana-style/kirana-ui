@@ -6,7 +6,7 @@ import { accordion } from "../../../../styles/accordion.styles"
 
 defineOptions({ inheritAttrs: false })
 
-/** Kirana UI's accordion, with Vue's Ark UI parts' `v-model` and `default-value` (a list). */
+/** Kirana Primitives' accordion, with Vue's Ark UI parts' `v-model` and `default-value` (a list). */
 const { defaultValue } = defineProps<{ defaultValue?: string[] }>()
 const model = defineModel<string[] | undefined>({ default: undefined })
 const { sx, attrs } = useSx()

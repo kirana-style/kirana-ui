@@ -1,6 +1,6 @@
 ---
 title: Password Input
-description: An input for a password, with a button that shows what is typed, built on Kirana UI Primitives.
+description: An input for a password, with a button that shows what is typed, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -12,7 +12,7 @@ keywords:
 
 <!-- ::preview item="password-input-demo" height="360" combinations="react/kirana" -->
 
-Password Input is built on the [Password Input primitive](/docs/primitives/components/password-input) of Kirana UI Primitives. It looks like an [Input](/docs/components/input) and draws its own show/hide button at its inline end: an eye, struck through while the password can be read. A press on the button leaves focus and the caret in the input, and the password is hidden again when its form is sent or reset.
+Password Input is built on the [Password Input primitive](/docs/primitives/components/password-input) of Kirana Primitives. It looks like an [Input](/docs/components/input) and draws its own show/hide button at its inline end: an eye, struck through while the password can be read. A press on the button leaves focus and the caret in the input, and the password is hidden again when its form is sent or reset.
 
 ## Installation
 

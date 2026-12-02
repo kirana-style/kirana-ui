@@ -1,6 +1,6 @@
 ---
 title: File Upload
-description: Files chosen with a button or dropped on an area, then listed. Built on Kirana UI Primitives.
+description: Files chosen with a button or dropped on an area, then listed. Built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -12,7 +12,7 @@ keywords:
 
 <!-- ::preview item="file-upload-demo" height="420" combinations="react/kirana" -->
 
-File Upload is the registry's own component, built on the [File Upload](/docs/primitives/components/file-upload) of Kirana UI Primitives. Its dropzone is drawn as an [Empty](/docs/components/empty) area with a dashed border, its trigger is an outline [Button](/docs/components/button), and each file is a row in the outline [Item](/docs/components/item)'s look, with its name, its size and a button that removes it.
+File Upload is the registry's own component, built on the [File Upload](/docs/primitives/components/file-upload) of Kirana Primitives. Its dropzone is drawn as an [Empty](/docs/components/empty) area with a dashed border, its trigger is an outline [Button](/docs/components/button), and each file is a row in the outline [Item](/docs/components/item)'s look, with its name, its size and a button that removes it.
 
 ## Installation
 

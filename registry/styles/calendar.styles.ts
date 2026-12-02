@@ -33,7 +33,7 @@ export const calendarDayScope = relation("calendar-day")
 const FOCUSED = calendarDayScope.within('[data-focused="true"]')
 /**
  * A disabled day: react-day-picker's button is `disabled` (Button's `disabled:opacity-50
- * disabled:pointer-events-none`); Kirana UI's stays focusable, its cell saying it.
+ * disabled:pointer-events-none`); Kirana Primitives' stays focusable, its cell saying it.
  */
 const DISABLED = calendarDayScope.within('[data-disabled="true"]')
 /**

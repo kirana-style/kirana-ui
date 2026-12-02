@@ -4,7 +4,7 @@
 
   import { popover } from "../../../../styles/popover.styles"
 
-  // Kirana UI's popover has no description part: the paragraph Base UI's description renders.
+  // Kirana Primitives' popover has no description part: the paragraph Base UI's description renders.
   let {
     class: className,
     children,

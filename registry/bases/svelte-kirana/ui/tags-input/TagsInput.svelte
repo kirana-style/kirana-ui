@@ -12,7 +12,7 @@
   /**
    * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
    * button where there is one). With no children, a bare input. `bind:value` is the tags; the rest
-   * goes to Kirana UI's root.
+   * goes to Kirana Primitives' root.
    */
   let {
     value = $bindable(),

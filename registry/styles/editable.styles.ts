@@ -1,5 +1,5 @@
 /**
- * Editable, in every style: text edited in place, on Kirana UI Primitives' Editable, the registry's
+ * Editable, in every style: text edited in place, on Kirana Primitives' Editable, the registry's
  * own component in shadcn/ui's language. Its triggers are the registry's Button.
  *
  * The preview and the input are the same box: both take the input's chrome (`input.styles.ts`), its

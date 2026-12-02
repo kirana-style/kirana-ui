@@ -21,7 +21,7 @@
   setContext<LanguageContext>(LANGUAGE, () => design.current.options.language)
 
   /**
-   * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana UI's), the showcase
+   * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana Primitives'), the showcase
    * and `/create`'s charts; anything else lists them.
    */
   const route = location.pathname.match(/\/(ark|bits|uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/)

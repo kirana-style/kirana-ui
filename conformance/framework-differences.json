@@ -103,12 +103,12 @@
     {
       "element": "div[data-slot=\"slider-thumb\"]",
       "property": "left",
-      "reason": "Ark UI and Base UI place a slider's thumb with other inline properties (Ark: `top` and a transform; Base UI: `top` and `translate: -50% -50%`); the thumb's box is the same; Kirana UI places the thumb by `left` too, up to 1.8px from Base UI's at `edge`"
+      "reason": "Ark UI and Base UI place a slider's thumb with other inline properties (Ark: `top` and a transform; Base UI: `top` and `translate: -50% -50%`); the thumb's box is the same; Kirana Primitives places the thumb by `left` too, up to 1.8px from Base UI's at `edge`"
     },
     {
       "element": "div[data-slot=\"slider-thumb\"]",
       "property": "right",
-      "reason": "Ark UI and Base UI place a slider's thumb with other inline properties (Ark: `top` and a transform; Base UI: `top` and `translate: -50% -50%`); the thumb's box is the same; Kirana UI places the thumb by `left` too, up to 1.8px from Base UI's at `edge`"
+      "reason": "Ark UI and Base UI place a slider's thumb with other inline properties (Ark: `top` and a transform; Base UI: `top` and `translate: -50% -50%`); the thumb's box is the same; Kirana Primitives places the thumb by `left` too, up to 1.8px from Base UI's at `edge`"
     },
     {
       "element": "div[data-slot=\"slider-thumb\"]",
@@ -238,7 +238,7 @@
     {
       "element": "div[data-slot=\"progress-indicator\"]",
       "property": "left",
-      "reason": "Base UI writes the indicator's `left: 0` inline, Ark UI and Kirana UI only its width; it starts at the track's start in all"
+      "reason": "Base UI writes the indicator's `left: 0` inline, Ark UI and Kirana Primitives only its width; it starts at the track's start in all"
     },
     {
       "element": "div[data-slot=\"scroll-area-viewport\"]",
@@ -301,7 +301,7 @@
       "element": "div[data-slot=\"scroll-area-thumb\"]",
       "property": "width",
       "route": "scroll-area-example",
-      "reason": "Base UI and Ark UI size a scroll area's thumb by their own formula from the same scroll ratio and track (107.8px against 132.4px in the horizontal example); the scrolling is the same; Kirana UI's React adapter draws Base UI's 107.8px, its Vue adapter 173.8px for the same content and track (reported to Kirana UI)"
+      "reason": "Base UI and Ark UI size a scroll area's thumb by their own formula from the same scroll ratio and track (107.8px against 132.4px in the horizontal example); the scrolling is the same; Kirana Primitives' React adapter draws Base UI's 107.8px, its Vue adapter 173.8px for the same content and track (reported to Kirana Primitives)"
     },
     {
       "element": "",
@@ -312,7 +312,7 @@
     {
       "element": "div[data-slot=\"dialog-overlay\"]",
       "property": "user-select",
-      "reason": "Base UI writes `user-select: none` inline on its backdrop; Ark UI's and Kirana UI's take the page's",
+      "reason": "Base UI writes `user-select: none` inline on its backdrop; Ark UI's and Kirana Primitives' take the page's",
       "route": "-example|(alert-dialog|dialog|drawer|sheet)-|sidebar-13|trace-(commit|dialog|sheet)|attachment-trigger|/preview\\?"
     },
     {
@@ -360,7 +360,7 @@
     {
       "element": "div[data-slot=\"dialog-portal\"]",
       "property": "(element)",
-      "reason": "Base UI's dialog portal is an element of its own; Vue's content teleports itself to `<body>` with no wrapper (Ark's presence is on the positioner, inside it); Kirana UI's portal renders no element either"
+      "reason": "Base UI's dialog portal is an element of its own; Vue's content teleports itself to `<body>` with no wrapper (Ark's presence is on the positioner, inside it); Kirana Primitives' portal renders no element either"
     },
     {
       "element": "div[data-slot=\"dropdown-menu-content\"]",
@@ -768,7 +768,7 @@
       "element": "div[data-slot=\"menubar-content\"]",
       "property": "outline-width",
       "route": "/kirana/",
-      "reason": "which part the browser counts as focused by keyboard differs (`:focus-visible`): Base UI's menubar popup matches it after a pointer's open, Kirana UI's does not; the outline is `none` either way, so nothing is drawn"
+      "reason": "which part the browser counts as focused by keyboard differs (`:focus-visible`): Base UI's menubar popup matches it after a pointer's open, Kirana Primitives' does not; the outline is `none` either way, so nothing is drawn"
     },
     {
       "element": "",
@@ -1236,19 +1236,19 @@
       "element": "div[data-slot=\"combobox-chip\"]",
       "property": "cursor",
       "route": "/kirana/",
-      "reason": "Kirana UI marks a disabled combobox's chips `data-disabled`, so the chip's `not-allowed` cursor applies; Base UI's chip carries no such mark and keeps `auto`"
+      "reason": "Kirana Primitives marks a disabled combobox's chips `data-disabled`, so the chip's `not-allowed` cursor applies; Base UI's chip carries no such mark and keeps `auto`"
     },
     {
       "element": "div[data-slot=\"drawer-popup\"]",
       "property": "transform",
       "route": "/kirana/",
-      "reason": "an open drawer at rest: Base UI's computes the identity matrix, Kirana UI's `none`; the same place"
+      "reason": "an open drawer at rest: Base UI's computes the identity matrix, Kirana Primitives' `none`; the same place"
     },
     {
       "element": "div[data-slot=\"combobox-empty\"]",
       "property": "(element)",
       "route": "/kirana/",
-      "reason": "Base UI keeps its empty message in the page while items are shown, hidden by the style (`display: none` unless the popup is `data-empty`); Kirana UI draws it only while no item is shown, so the same nothing is drawn"
+      "reason": "Base UI keeps its empty message in the page while items are shown, hidden by the style (`display: none` unless the popup is `data-empty`); Kirana Primitives draws it only while no item is shown, so the same nothing is drawn"
     },
     {
       "element": "span[data-slot=\"menu-item-indicator\"]",

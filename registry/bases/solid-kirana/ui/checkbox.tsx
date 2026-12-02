@@ -8,8 +8,8 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's checkbox, with Solid's Ark UI part's props: `checked` (`true`, `false` or
- * `"indeterminate"`, Kirana UI's `checked` and `indeterminate`), Base UI's `defaultChecked`, and
+ * Kirana Primitives' checkbox, with Solid's Ark UI part's props: `checked` (`true`, `false` or
+ * `"indeterminate"`, Kirana Primitives' `checked` and `indeterminate`), Base UI's `defaultChecked`, and
  * `onCheckedChange({ checked })`. The box holds the hidden native checkbox, so an `id` on it is
  * what a `<Label for>` beside it reaches, and `aria-invalid` marks it as upstream's demos do.
  */

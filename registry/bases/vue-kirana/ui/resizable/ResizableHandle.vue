@@ -6,7 +6,7 @@ import { resizable } from "../../../../styles/resizable.styles"
 
 defineOptions({ inheritAttrs: false })
 
-/** Vue's Ark UI handle names the panels it lies between (`id="a:b"`); Kirana UI's knows them. */
+/** Vue's Ark UI handle names the panels it lies between (`id="a:b"`); Kirana Primitives' knows them. */
 const { id, withHandle = false } = defineProps<{
   id?: string
   withHandle?: boolean

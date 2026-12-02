@@ -42,7 +42,7 @@ import { slider } from "../../../styles/slider.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { buttonLabels } from "./button"
 
-/** The colour now, over a checkerboard: `<div kuiColorPickerSwatch>`, Kirana UI's swatch. */
+/** The colour now, over a checkerboard: `<div kuiColorPickerSwatch>`, Kirana Primitives' swatch. */
 @Directive({
   selector: "[kuiColorPickerSwatch]",
   hostDirectives: [KpColorPickerSwatch],
@@ -153,7 +153,7 @@ class ColorPickerSliderThumb {
 }
 
 /**
- * A channel's slider: `<div kuiColorPickerSlider [channel]="'hue'">`, Kirana UI's (its `channel`
+ * A channel's slider: `<div kuiColorPickerSlider [channel]="'hue'">`, Kirana Primitives' (its `channel`
  * and `orientation` the primitive's). It draws its track and thumb, the thumb named "Hue" or
  * "Alpha", unless given content.
  */
@@ -204,7 +204,7 @@ const CHANNEL_LABELS: Record<ColorPickerInputChannel, string> = {
 
 /**
  * A channel's input, with the Input's chrome: `<input kuiColorPickerInput [channel]="'hex'">`,
- * Kirana UI's (its `channel` the primitive's), named for its channel unless given an `aria-label`.
+ * Kirana Primitives' (its `channel` the primitive's), named for its channel unless given an `aria-label`.
  */
 @Directive({
   selector: "input[kuiColorPickerInput]",
@@ -234,7 +234,7 @@ class ColorPickerInput {
 }
 
 /**
- * A preset colour: `<button kuiColorPickerSwatchTrigger [value]="'#ef4444'">`, Kirana UI's (its
+ * A preset colour: `<button kuiColorPickerSwatchTrigger [value]="'#ef4444'">`, Kirana Primitives' (its
  * `value` the primitive's): pressed, the colour is this one. Named by its value unless given an
  * `aria-label`.
  */
@@ -436,7 +436,7 @@ class ColorPickerTrigger {
  * aria-label="Brand colour">`, named "Colour picker" unless given an `aria-label`, placed as the
  * registry's PopoverContent (`side`, `align`, `sideOffset` 4, `alignOffset` 0). Given no content, it
  * draws the area, the hue slider (and the alpha one when the picker chooses an alpha), and a row
- * with the hex input and the eye dropper. As PopoverContent, it draws Kirana UI's portal, the
+ * with the hex input and the eye dropper. As PopoverContent, it draws Kirana Primitives' portal, the
  * positioner and the popup in its template, its own element staying where it was written, drawing
  * nothing.
  */
@@ -512,11 +512,11 @@ class ColorPickerContent {
 }
 
 /**
- * The picker: `<div kuiColorPicker [defaultValue]="'#2563eb'">`, on Kirana UI's color picker
+ * The picker: `<div kuiColorPicker [defaultValue]="'#2563eb'">`, on Kirana Primitives' color picker
  * (`KpColorPicker`): its `[(value)]`, `defaultValue`, `[(format)]`, `defaultFormat`, `disabled`,
  * `readOnly`, `required`, `name`, `form` and `getAriaValueText` are the primitive's,
  * `(valueChanged)`, `(valueCommitted)` and `(formatChanged)` its outputs, `alpha` (false) and
- * `thumbAlignment` (`"edge"`) given to it here. It is also the Popover's root (Kirana UI's
+ * `thumbAlignment` (`"edge"`) given to it here. It is also the Popover's root (Kirana Primitives'
  * `KpPopover`, its `[(open)]` and `defaultOpen`), so its trigger and content open the picker in a
  * popup: given no content, it draws both. Its parts written straight inside it draw the picker
  * inline.

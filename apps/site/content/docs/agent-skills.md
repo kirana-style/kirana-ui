@@ -76,7 +76,7 @@ them: the commands, each framework, the known pitfalls, testing, the chat runtim
 
 ## The agent bridge
 
-On the Kirana UI base, an agent can also **use** the page: `createAgent` from
+On the Kirana Primitives base, an agent can also **use** the page: `createAgent` from
 `@kirana-ui/<framework>/agent` reads it as components (a switch, a select, a dialog) by the roles,
 states and names every part writes, and changes them through each component's own handlers, which
 hear `source: "agent"` and may refuse.

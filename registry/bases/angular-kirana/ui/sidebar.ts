@@ -20,7 +20,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { KpTooltip, KpTooltipTrigger, hostInputs } from "@kirana-ui/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
-// The registry's own: Kirana UI has no media-query helper (React's `useIsMobile`).
+// The registry's own: Kirana Primitives has no media-query helper (React's `useIsMobile`).
 import { useIsMobile } from "../../../lib/angular/use-mobile"
 import { button } from "../../../styles/button.styles"
 import { input as inputStyle } from "../../../styles/input.styles"
@@ -640,7 +640,7 @@ const MENU_BUTTON_SIZES = {
 /**
  * A row's button: `<button kuiSidebarMenuButton isActive>` (or on an `<a>`). With `tooltip`, it
  * names itself in a tooltip to its right while the sidebar is collapsed to its icons: the button is
- * Kirana UI's tooltip root (`KpTooltip`, given the provider's `delay` of 0) and trigger
+ * Kirana Primitives' tooltip root (`KpTooltip`, given the provider's `delay` of 0) and trigger
  * (`KpTooltipTrigger`, whose slot and classes would otherwise meet the button's), the registry's
  * `TooltipContent` drawing the tip. The tooltip is disabled while there is no tip to show, so a
  * button with none never reads as open.

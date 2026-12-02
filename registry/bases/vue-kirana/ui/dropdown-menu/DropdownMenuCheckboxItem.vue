@@ -13,7 +13,7 @@ import {
 defineOptions({ inheritAttrs: false })
 
 // `v-model:checked`, or `defaultChecked` for an item that keeps its own, as Base UI's. `value` is
-// accepted for markup written for Ark UI, which names its items; Kirana UI's need none.
+// accepted for markup written for Ark UI, which names its items; Kirana Primitives' need none.
 const {
   defaultChecked = false,
   inset = false,

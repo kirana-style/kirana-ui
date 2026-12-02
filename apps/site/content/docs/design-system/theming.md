@@ -51,7 +51,7 @@ they read the theme, the direction and the colour scheme set on `<html>`, which
 page does not reach the popups its components open. Set them on `<html>` when you can. When a
 section must differ, draw its popups inside it:
 
-- **Kirana UI:** wrap the section in `PortalProvider` from `@kirana-ui/react` (and each
+- **Kirana Primitives:** wrap the section in `PortalProvider` from `@kirana-ui/react` (and each
   framework's adapter), its `container` the section's element: every popup inside it, and the
   popups those open, is drawn there.
 - **The other bases:** their popups follow `<html>`; give the section's theme to the page.

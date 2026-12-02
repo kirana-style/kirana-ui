@@ -6,7 +6,7 @@ import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-// Base UI's `value` is optional, as Kirana UI's is.
+// Base UI's `value` is optional, as Kirana Primitives' is.
 const { sx, attrs } = useSx()
 </script>
 

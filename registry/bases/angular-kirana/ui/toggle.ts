@@ -8,7 +8,7 @@ import { toggle, toggleScope } from "../../../styles/toggle.styles"
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /**
- * A toggle button: `<button kuiToggle [(pressed)]="bold">`, on Kirana UI's toggle (`KpToggle`),
+ * A toggle button: `<button kuiToggle [(pressed)]="bold">`, on Kirana Primitives' toggle (`KpToggle`),
  * which writes `aria-pressed`, `data-pressed` and `type="button"`: its `[(pressed)]`,
  * `defaultPressed` and `disabled` are the primitive's.
  */

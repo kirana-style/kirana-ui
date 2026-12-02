@@ -13,7 +13,7 @@ import type { Sx } from "@kirana-style/core"
 const TreeBranchContext = createContext<Accessor<boolean>>(() => false)
 
 /**
- * The tree, taking Kirana UI's props as they are: `expandedValue`, `selectedValue` and their
+ * The tree, taking Kirana Primitives' props as they are: `expandedValue`, `selectedValue` and their
  * defaults, and `onExpandedChange` and `onSelectedChange` given `(value, details)`.
  */
 function Tree<Value = unknown>(

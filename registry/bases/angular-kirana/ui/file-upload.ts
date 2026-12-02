@@ -36,7 +36,7 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /**
  * Files chosen with a button or dropped on an area: `<div kuiFileUpload [multiple]="true">`, on
- * Kirana UI's file upload (`KpFileUpload`): its `[(files)]`, `defaultFiles`, `accept`, `multiple`,
+ * Kirana Primitives' file upload (`KpFileUpload`): its `[(files)]`, `defaultFiles`, `accept`, `multiple`,
  * `maxFiles`, `maxSize`, `minSize`, `validate`, `disabled`, `required`, `name` and `form` are the
  * primitive's, `(filesChanged)` and `(filesRejected)` its outputs.
  */
@@ -123,7 +123,7 @@ class FileUploadTrigger {
 }
 
 /**
- * Draws its element once for each file: `<li *kuiFileUploadItems="let entry">`, Kirana UI's
+ * Draws its element once for each file: `<li *kuiFileUploadItems="let entry">`, Kirana Primitives'
  * (`*kpFileUploadItems`), each given its `FileUploadEntry`.
  */
 @Directive({
@@ -231,7 +231,7 @@ class FileUploadItemRemove {
 }
 
 /**
- * One file, a row in Item's outline: `<li kuiFileUploadItem [entry]="entry">`, Kirana UI's
+ * One file, a row in Item's outline: `<li kuiFileUploadItem [entry]="entry">`, Kirana Primitives'
  * (`KpFileUploadItem`). Without content it draws a file icon, the name, the size and a button that
  * removes it.
  */

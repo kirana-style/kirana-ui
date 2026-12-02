@@ -7,7 +7,7 @@
   import type { DrawerOptions, SnapPoint, SwipeDirection } from "./context.svelte"
 
   /**
-   * Base UI's drawer on Kirana UI's. Base UI's API:
+   * Base UI's drawer on Kirana Primitives'. Base UI's API:
    * `swipeDirection` (the edge it leaves by, `down` by default), `snapPoints`, `modal` (`false`
    * leaves the page usable), `showSwipeHandle`, `disablePointerDismissal`, `open` or
    * `defaultOpen`; `onOpenChange` gets `details.open`, the Ark UI parts' shape.
@@ -61,7 +61,7 @@
   })
 </script>
 
-<!-- Kirana UI's drawer: the swipe, the snap points and the nested drawers are its own, and it
+<!-- Kirana Primitives' drawer: the swipe, the snap points and the nested drawers are its own, and it
      writes Base UI's variables for the styles. -->
 <Drawer.Root
   open={current}

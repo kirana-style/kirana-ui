@@ -9,8 +9,8 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's accordion, with Solid's Ark UI part's props: `multiple`, and a value that is always
- * a list (`defaultValue`, `value`, `onValueChange({ value })`), as Kirana UI's is. A closed
+ * Kirana Primitives' accordion, with Solid's Ark UI part's props: `multiple`, and a value that is always
+ * a list (`defaultValue`, `value`, `onValueChange({ value })`), as Kirana Primitives' is. A closed
  * panel leaves the page, as Ark UI's `lazyMount` and `unmountOnExit` had it.
  */
 function Accordion(props: {
@@ -54,7 +54,7 @@ function AccordionContent(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
-  // Base UI's panel variables, which Kirana UI's panel writes, as React's part reads them.
+  // Base UI's panel variables, which Kirana Primitives' panel writes, as React's part reads them.
   return (
     <AccordionPrimitive.Panel
       render={asRender(props.asChild)}

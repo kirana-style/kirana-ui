@@ -38,7 +38,7 @@ export const previews: Record<string, Loader> = Object.fromEntries([
 ])
 
 /**
- * What each item renders in: the base's direction (the registry's provider, on Kirana UI's)
+ * What each item renders in: the base's direction (the registry's provider, on Kirana Primitives')
  * and its tooltips' delay, `0` as upstream's site wraps every page.
  */
 export function Frame({

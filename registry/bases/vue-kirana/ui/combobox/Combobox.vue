@@ -5,8 +5,8 @@ import { computed, provide, ref } from "vue"
 import { COMBOBOX } from "./context"
 
 /**
- * Kirana UI's combobox, with Base UI's items-driven API as Vue's Ark UI parts take it: `items` go
- * to the list's slot (Kirana UI filters the items by their text), and their labels to Kirana UI's
+ * Kirana Primitives' combobox, with Base UI's items-driven API as Vue's Ark UI parts take it: `items` go
+ * to the list's slot (Kirana Primitives filters the items by their text), and their labels to Kirana Primitives'
  * `items`, so the input shows a chosen item before the list opens; `multiple` makes `v-model` and
  * `default-value` lists. The values are the items themselves.
  */
@@ -18,7 +18,7 @@ const props = defineProps<{
   autoHighlight?: boolean
   disabled?: boolean
   itemToStringLabel?: (item: any) => string
-  /** Base UI's object values' keys: Kirana UI compares values itself, so taken only. */
+  /** Base UI's object values' keys: Kirana Primitives compares values itself, so taken only. */
   itemToStringValue?: (item: any) => string
 }>()
 const emit = defineEmits<{ "update:modelValue": [value: unknown] }>()

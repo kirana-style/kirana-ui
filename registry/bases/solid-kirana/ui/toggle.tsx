@@ -10,8 +10,8 @@ import type { AsChild } from "../../../lib/solid2/element"
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /**
- * Kirana UI's toggle, with Solid's Ark UI part's `pressed`, `defaultPressed` and
- * `onPressedChange(pressed)`, which Kirana UI's callback is (its details come second).
+ * Kirana Primitives' toggle, with Solid's Ark UI part's `pressed`, `defaultPressed` and
+ * `onPressedChange(pressed)`, which Kirana Primitives' callback is (its details come second).
  */
 function Toggle(props: {
   variant?: ToggleVariants["variant"]

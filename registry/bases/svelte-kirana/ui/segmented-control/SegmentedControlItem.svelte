@@ -10,7 +10,7 @@
   import { SEGMENTED_CONTROL } from "./context"
   import type { SegmentedControlContext } from "./context"
 
-  /** One choice: Kirana UI's toggle with a `value`, which the control holds while it is chosen. */
+  /** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
   let {
     value,
     class: className,

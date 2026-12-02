@@ -6,7 +6,7 @@ import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-// `active`, Base UI's and Kirana UI's: the current page's link.
+// `active`, Base UI's and Kirana Primitives': the current page's link.
 const { sx, attrs } = useSx()
 </script>
 

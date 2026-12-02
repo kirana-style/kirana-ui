@@ -127,7 +127,8 @@ waits for a feature the library does not have, the rest for someone to need them
 - **A toaster in several places:** each `Toast.Viewport` takes a `placement`, and a toast added
   with the same one is drawn there; the viewport marked `fallback` draws the rest.
 - **`actionsRef`** on Carousel, MessageScroller and Resizable: an object of yours whose `current`
-  holds the component's actions while it is in the page.
+  holds the component's actions while it is in the page. See
+  [Control from outside](/docs/primitives/control).
 - **Components:** Calendar, DateField, TimeField and DatePicker, Carousel, ColorPicker, Command,
   Editable, FileUpload, Listbox, MessageScroller, Pagination, PasswordInput, QrCode, Rating,
   Resizable, Steps, TagsInput, Tour, Tree, Label and Autosize.

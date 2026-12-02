@@ -1,5 +1,5 @@
 /**
- * Progress Circle, in every style: a second look for progress, a ring, on Kirana UI Primitives'
+ * Progress Circle, in every style: a second look for progress, a ring, on Kirana Primitives'
  * Progress, the registry's own component in shadcn/ui's language. The root is the primitive's root
  * (its role, value and states); inside it an SVG draws a track ring in the progress track's colour
  * (`theme.muted`) and over it an arc in the primary colour, and whatever the root is given sits in

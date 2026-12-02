@@ -72,7 +72,7 @@ Then, in `my-assistant`, install the primitives and your runtime:
 
 <!-- ::end:tabs -->
 
-This page was checked with `@kirana-ui/react` 0.4.1, `ai` 7.0.177, `@ai-sdk/react` 4.0.181,
+This page was checked with `@kirana-ui/react` 0.4.2, `ai` 7.0.177, `@ai-sdk/react` 4.0.181,
 `@ai-sdk/anthropic` 4.0.107, `@tanstack/ai` 1.7.0, `@tanstack/ai-react` 1.1.0 and
 `@tanstack/ai-anthropic` 1.2.1.
 

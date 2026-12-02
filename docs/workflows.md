@@ -739,7 +739,7 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   `vue-ark/`'s). An example uses a part only when that part exists on the
   base; the builder lists a component for a base being ported once its markup
   is written (`PORTING_BASES` in `registry/core/config.ts`), and shadcn/ui's
-  export leaves out the bases being ported and React on Kirana UI
+  export leaves out the bases being ported and React on Kirana Primitives
   (`UNEXPORTED_BASES`).
 - **Reka UI's own keys** (`reka:` in `core/states.ts`, from
   `@kirana-style/states/reka-ui`). Reka writes Radix's attributes: often Ark
@@ -884,7 +884,7 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
     and its trigger takes the chevron inside an `as-child` element (`UisdkPart`'s
     `after` slot).
   - **Toast** keeps Base UI's manager over a ui-sdk toaster, as React's.
-- **Vue on Kirana UI Primitives** keeps Vue's Ark UI parts' API (`v-model`,
+- **Vue on Kirana Primitives** keeps Vue's Ark UI parts' API (`v-model`,
   `default-value`, `checked-change` given `{ checked }`) on `@kirana-ui/vue`'s
   parts, which follow Base UI's: a part is `Checkbox.Root`, its value binds with
   `v-model:value` and changes with `@value-change="(value, details) => …"`, so a
@@ -892,16 +892,16 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   events. The plain components are copied from the Ark UI base as they are, and
   those on Reka UI's `Primitive` take `@kirana-ui/vue/primitive`'s (`as`,
   `as-child`). The parts write Base UI's attributes, so the `base:` keys draw
-  them on the site and a flattened install keeps them, as for React's Kirana UI
+  them on the site and a flattened install keeps them, as for React's Kirana Primitives
   base. A part that writes text of its own (the progress value) is given no
   slot unless the caller gives one, or it draws the empty slot in place of its
   text. Most parts are Reka's renamed (`DialogContent` is `Dialog.Popup`,
   `DropdownMenuSub` is `Menu.SubmenuRoot`), and every popup is Base UI's
-  Portal > Positioner > Popup, as React's Kirana UI parts draw it. The select
+  Portal > Positioner > Popup, as React's Kirana Primitives parts draw it. The select
   takes `multiple` as the primitives' `values` and hands `SelectValue`'s slot
   `{ value, items }` as the Ark UI twin does; the combobox keeps Base UI's
   items-driven API on the primitives' list, which filters by each item's text.
-- **Svelte on Kirana UI Primitives** starts from the Bits UI base, whose parts
+- **Svelte on Kirana Primitives** starts from the Bits UI base, whose parts
   already turn the Ark UI twin's props into a library with a `child` snippet:
   `@kirana-ui/svelte`'s parts take `child({ props, state })` as Bits' do, so
   most parts are Bits' renamed (`Dialog.Overlay` is `Dialog.Backdrop`,
@@ -913,9 +913,9 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   OTP's one input over the cells. cmdk's attributes go through a spread
   (`{...{ "cmdk-item": "" }}`), which Svelte's types allow on a component.
   Resizable is the primitives' too, each panel's content in a box that fills it
-  (`resizable.panelContentKirana`, on every Kirana UI base), and Input and
+  (`resizable.panelContentKirana`, on every Kirana Primitives base), and Input and
   Separator are on the primitives' on every framework.
-- **Solid on Kirana UI Primitives** is written from the Ark UI base, one file
+- **Solid on Kirana Primitives** is written from the Ark UI base, one file
   per component, on Solid 2 (`@kirana-ui/solid` needs it: the base is in the
   Solid 2 app, as ui-sdk's below, and its examples, blocks and charts are that
   base's files): `@kirana-ui/solid`'s parts are
@@ -926,7 +926,7 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   element of the design system's own that took `ark.span` is the primitives'
   `Primitive` (`@kirana-ui/solid/primitive`), with their merge rule. The preview provides each base's icon library and
   language contexts, since each base has its own copy of them.
-- **Angular on Kirana UI Primitives** keeps the NG Primitives base's directives:
+- **Angular on Kirana Primitives** keeps the NG Primitives base's directives:
   the primitives' selectors are the registry's own (`[kuiDialogTrigger]`), so a
   registry directive takes its primitive through `hostDirectives`, exposing its
   inputs and outputs under the registry's names, and a file never imports a
@@ -937,7 +937,7 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   `display: contents` (`ui/dialog.ts` is the pattern). A model's change output
   is typed with `undefined` (`openChange.emit(!!$event)`).
 - **Solid on ui-sdk** runs on Solid 2, in the app it shares with Solid on
-  Kirana UI (`apps/preview-solid2`,
+  Kirana Primitives (`apps/preview-solid2`,
   `/preview/solid2/`, which `_redirects` and the site's dev server serve at
   `/preview/solid/uisdk/` and `/preview/solid/kirana/`): its Vite config dedupes `solid-js` and
   `@solidjs/web` so the registry's files resolve Solid 2 from it, and the base's
@@ -975,7 +975,7 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   chevron too. `UisdkPart`'s `element` callback (an attachment beside
   ui-sdk's) tells a modal its content's element, whose scroll animations end
   as it closes.
-- **React on Kirana UI Primitives** keeps Base UI's API on the primitives'
+- **React on Kirana Primitives** keeps Base UI's API on the primitives'
   parts, which have Base UI's parts, attributes and `render` rule nearly one
   for one: most parts moved by import (Base UI's module to the primitives'
   entry; PreviewCard is HoverCard, Radio is RadioGroup's item), Base UI's
@@ -1224,7 +1224,7 @@ written `config.ts` leaves out.
 
 A style module is flattened to the project's style and base, its exported constants included: an
 exported object whose members are conditions, one per base (`OPEN` in `collapsible.styles.ts`),
-keeps only the member of the project's base (on Kirana UI Primitives, Base UI's). So markup names
+keeps only the member of the project's base (on Kirana Primitives, Base UI's). So markup names
 its own base's member (`OPEN.ark` on Ark UI, `OPEN.uisdk` on ui-sdk), never another base's: that
 member is gone once installed. A part, example, block or demo imports only its own base's headless
 library. One exception: React Aria's Drawer is Base UI's, as in shadcn/ui's React Aria copy.
@@ -1328,8 +1328,12 @@ A skeleton is packed once for npm and Bun and once for pnpm, whose archive alone
 `pnpm-workspace.yaml`. A Turborepo's README names the root scripts and the line that adds a
 component as `{run} dev` and `{exec} kirana-style ui add button`, which `init` writes in the
 commands of the package manager that starts the project. Every skeleton Get Code offers Yarn on has a Yarn archive (`<id>.yarn.tgz`), whose
-`.yarnrc.yml` sets `nodeLinker: node-modules`: Kirana's compiler reads Yarn's default, Plug'n'Play,
-since 0.4.4, but the skeletons are not tested on it yet. The audit's `choices`
+`.yarnrc.yml` sets `nodeLinker: node-modules`. Kirana's compiler reads Yarn's default, Plug'n'Play,
+since 0.4.4, but the skeletons' other tools mostly do not. Run on Plug'n'Play with Yarn 4.19, only
+the Vite React and Vite Vue apps with ESLint installed, linted, type-checked and built, and Vite
+warns there that Plug'n'Play is discouraged. Next.js's Turbopack does not support it, Oxlint loads
+no JS plugin from it, and Astro, Analog, Nuxt, SvelteKit and Kirana's Angular CLI builders each miss
+a package or a file that hoisting provides. So every Yarn archive keeps the setting. The audit's `choices`
 rule reports a Yarn project without the setting, and Yarn's files in a project another runner
 started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
 app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`
@@ -1485,7 +1489,7 @@ these documents in the same change so the next person inherits the better one.
 
 ## The primitives' pages
 
-`/docs/primitives` and `/docs/ai` document Kirana UI Primitives
+`/docs/primitives` and `/docs/ai` document Kirana Primitives
 ([kirana-style/primitives](https://github.com/kirana-style/primitives)), which the site installs
 from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
 

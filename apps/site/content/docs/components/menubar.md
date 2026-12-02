@@ -8,7 +8,7 @@ keywords: [menubar, menu, desktop, commands, component, base, angular]
 
 # Menubar
 
-<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,angular/ng" -->
+<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" -->
 
 ## Installation
 
@@ -149,29 +149,29 @@ Menubar
 
 Use `MenubarCheckboxItem` for toggleable options.
 
-<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,angular/ng" -->
+<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" -->
 
 ## Radio
 
 Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
 
-<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,angular/ng" -->
+<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" -->
 
 ## Submenu
 
 Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
 
-<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,angular/ng" -->
+<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" -->
 
 ## With Icons
 
-<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,angular/ng" -->
+<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" -->
 
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,angular/ng" direction="rtl" -->
+<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng" direction="rtl" -->
 
 ## API Reference
 

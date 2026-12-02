@@ -19,7 +19,7 @@ const { sx, attrs } = useSx()
     :sx="[navigationMenu.root, sx]"
   >
     <slot />
-    <!-- Base UI's portal, positioner, popup and viewport, which Kirana UI's menu has: the open
+    <!-- Base UI's portal, positioner, popup and viewport, which Kirana Primitives' menu has: the open
          item's content is drawn in the viewport. -->
     <NavigationMenu.Portal>
       <NavigationMenu.Positioner

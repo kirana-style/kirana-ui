@@ -34,7 +34,7 @@ const styles = {
   chevronDownIcon: css({
     marginLeft: "auto",
     // Upstream's `group-data-[panel-open]/button:rotate-180`: the trigger is the icon's parent.
-    // Kirana UI's trigger writes Base UI's `data-panel-open`.
+    // Kirana Primitives' trigger writes Base UI's `data-panel-open`.
     rotate: { ":where([data-panel-open] > *)": "180deg" },
   }),
   collapsibleContent: css({

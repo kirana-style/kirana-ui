@@ -1,5 +1,5 @@
 /**
- * Time Field, in every style: the registry's own, on Kirana UI Primitives' `TimeField`. Nova is the
+ * Time Field, in every style: the registry's own, on Kirana Primitives' `TimeField`. Nova is the
  * base look; the other styles override what differs.
  *
  * The root is a group of segments, not an input, so it draws the registry's Input (`input`, from

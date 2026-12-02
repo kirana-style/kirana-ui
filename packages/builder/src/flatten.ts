@@ -44,7 +44,7 @@ export type Target = { style: string; base: Base }
 export type Classify = (condition: string) => "target" | "drop" | "keep"
 
 /**
- * Whether a key of `keyed`'s is one the target base writes: its own, and on Kirana UI Primitives
+ * Whether a key of `keyed`'s is one the target base writes: its own, and on Kirana Primitives
  * (`kirana`) Base UI's too, whose vocabulary the primitives write (a `kirana` key only where they
  * differ).
  */

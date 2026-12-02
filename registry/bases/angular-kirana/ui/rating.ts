@@ -18,7 +18,7 @@ type RatingVariants = NonNullable<Parameters<typeof rating>[0]>
 
 /**
  * The stars, one from 1 to `count`: `<span *kuiRatingItems="let place" kuiRatingItem
- * [place]="place">`, Kirana UI's structural part (`KpRatingItems`), which draws its element once
+ * [place]="place">`, Kirana Primitives' structural part (`KpRatingItems`), which draws its element once
  * for each place.
  */
 @Directive({
@@ -35,7 +35,7 @@ class RatingItems {
 }
 
 /**
- * One star, at `place`: `<span kuiRatingItem [place]="place">`, on Kirana UI's item
+ * One star, at `place`: `<span kuiRatingItem [place]="place">`, on Kirana Primitives' item
  * (`KpRatingItem`). Its icon, a star by default, is drawn twice: empty, and filled over it, whole or
  * by half. Angular projects content once, so another icon is given as an `<ng-template>` inside it,
  * which is drawn in both places, where React draws its `children` twice.
@@ -74,7 +74,7 @@ class RatingItem {
 }
 
 /**
- * A score from a row of stars: `<div kuiRating [(value)]="score" aria-label="…">`, on Kirana UI's
+ * A score from a row of stars: `<div kuiRating [(value)]="score" aria-label="…">`, on Kirana Primitives'
  * rating (`KpRating`), its `[(value)]`, `defaultValue`, `count`, `allowHalf`, `disabled`,
  * `readOnly`, `required`, `name` and `form` the primitive's, `(valueChanged)` the change with its
  * details and `(hoverChanged)` the value under the pointer. It draws a star for each place unless

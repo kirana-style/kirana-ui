@@ -8,7 +8,7 @@ import { slider } from "../../../styles/slider.styles"
 type Value = number | number[]
 
 /**
- * A value is one number or several, as Base UI's and Kirana UI's: what `onValueChange` is told is
+ * A value is one number or several, as Base UI's and Kirana Primitives': what `onValueChange` is told is
  * the same kind, in Solid's Ark UI part's details (`{ value }`). The thumbs stay inside the
  * track, as Base UI's `edge`, and each holds its hidden input.
  */

@@ -29,7 +29,7 @@ type DrawerContext = {
 const DrawerContext = createContext<DrawerContext>()
 
 /**
- * Base UI's drawer on Kirana UI's: `swipeDirection` (the edge it leaves by, `down` by default),
+ * Base UI's drawer on Kirana Primitives': `swipeDirection` (the edge it leaves by, `down` by default),
  * `snapPoints`, `modal`, `showSwipeHandle`, `disablePointerDismissal`, `open` or `defaultOpen`; `onOpenChange` gets `details.open`, the Ark
  * UI parts' shape every Solid base keeps. The swipe, the snap points and the nested drawers are
  * the primitives' own, which write Base UI's variables for the styles.
@@ -97,8 +97,8 @@ function DrawerContent(props: {
       ? "y"
       : "x"
   )
-  // Base UI's viewport and content, which Kirana UI's drawer does not have: the boxes themselves,
-  // as React's Kirana UI drawer draws them.
+  // Base UI's viewport and content, which Kirana Primitives' drawer does not have: the boxes themselves,
+  // as React's Kirana Primitives drawer draws them.
   return (
     <DrawerPrimitive.Portal>
       <Show when={context.modal}>

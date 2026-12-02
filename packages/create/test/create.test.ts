@@ -49,7 +49,7 @@ describe("choices", () => {
     expect(isResolved(DEFAULT_CHOICES)).toBe(true)
   })
 
-  it("puts Solid on ui-sdk and on Kirana UI on Solid 2's template, and that template on them alone", () => {
+  it("puts Solid on ui-sdk and on Kirana Primitives on Solid 2's template, and that template on them alone", () => {
     expect(templatesFor("solid", "uisdk")).toEqual(["vite-solid2"])
     expect(templatesFor("solid", "ark")).not.toContain("vite-solid2")
     expect(templatesFor("solid", "kirana")).toEqual(["vite-solid2"])
@@ -383,7 +383,7 @@ describe("compose", () => {
   })
 
   it("packs a Yarn archive installing into node_modules wherever Get Code offers Yarn", () => {
-    // No project is tested on Yarn's default linker, Plug'n'Play, yet (KF-157): a project
+    // Most skeletons' tools fail on Yarn's default linker, Plug'n'Play (`YARNRC`): a project
     // started with Yarn sets the linker.
     for (const skeleton of everySkeleton()) {
       const id = skeletonId(skeleton)

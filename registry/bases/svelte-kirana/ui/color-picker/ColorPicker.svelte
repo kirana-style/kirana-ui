@@ -15,7 +15,7 @@
    * The picker's root, with a Popover inside it: its trigger and content open the picker in a popup.
    * Given no children, it draws both. Its parts written straight inside it draw the picker inline.
    * `bind:value` is the colour, `bind:format` its format, `bind:open` whether the popup is open
-   * (with `defaultOpen` and `onOpenChange`, the popover's); the rest goes to Kirana UI's root.
+   * (with `defaultOpen` and `onOpenChange`, the popover's); the rest goes to Kirana Primitives' root.
    */
   let {
     value = $bindable(),

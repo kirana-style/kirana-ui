@@ -29,7 +29,7 @@ import { buttonLabels } from "./button"
 
 /**
  * A dialog: `<ng-container kuiDialog>` around its trigger and content, drawing no element, as Base
- * UI's root: Kirana UI's (`KpDialog`), its `[(open)]`, `defaultOpen`, `modal` and `disablePointerDismissal`
+ * UI's root: Kirana Primitives' (`KpDialog`), its `[(open)]`, `defaultOpen`, `modal` and `disablePointerDismissal`
  * its own. Each part takes its primitive as a host directive.
  */
 @Directive({
@@ -61,7 +61,7 @@ class DialogTrigger {
   protected readonly part = computed(() => partSx(undefined, this.sx()))
 }
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiDialogPortal]" })
 class DialogPortal {}
 
@@ -113,7 +113,7 @@ class DialogCornerClose {
 
 /**
  * What it shows: `<div kuiDialogContent>`, with its close button unless `showCloseButton` is false.
- * Kirana UI's portal is a structural part, which an attribute cannot put around its own element:
+ * Kirana Primitives' portal is a structural part, which an attribute cannot put around its own element:
  * the content draws the portal, the backdrop and the popup in its template, its children projected
  * into the popup, and its own element stays where it was written, drawing nothing.
  */

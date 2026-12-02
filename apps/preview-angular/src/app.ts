@@ -18,7 +18,7 @@ const list = css({
 })
 
 /**
- * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives' or Kirana UI's), and the
+ * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives' or Kirana Primitives'), and the
  * showcase (NG Primitives'); the root lists them. An item that is not there, or fails to load, says
  * so rather than showing the list.
  */

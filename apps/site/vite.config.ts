@@ -34,7 +34,7 @@ const BLOCK_NAMES = "virtual:block-names"
 const EXAMPLES = {
   // ui-sdk on React, ported part by part: its previews map is a glob over these folders.
   "react/uisdk": ["react-uisdk", ".tsx"],
-  // Kirana UI Primitives on React, ported part by part (P10).
+  // Kirana Primitives on React, ported part by part (P10).
   "react/kirana": ["react-kirana", ".tsx"],
   "vue/ark": ["vue-ark", ".vue"],
   "vue/reka": ["vue-reka", ".vue"],
@@ -181,9 +181,9 @@ const PREVIEW_PORTS = {
   svelte: 3004,
   solid: 3005,
   angular: 3006,
-  // Kirana UI Primitives' own demos, raw and styled three ways (`apps/preview-primitives`).
+  // Kirana Primitives' own demos, raw and styled three ways (`apps/preview-primitives`).
   primitives: 3008,
-  // Solid on ui-sdk and on Kirana UI, on Solid 2 (`apps/preview-solid2`): `/preview/solid/uisdk/`
+  // Solid on ui-sdk and on Kirana Primitives, on Solid 2 (`apps/preview-solid2`): `/preview/solid/uisdk/`
   // and `/preview/solid/kirana/` (`ROUTED`).
   solid2: 3009,
 }

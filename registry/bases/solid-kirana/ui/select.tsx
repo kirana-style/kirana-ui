@@ -76,12 +76,12 @@ const SelectContext = createContext<{
 } | null>(null)
 
 /**
- * Kirana UI's select, taking the Ark UI parts' props: `items` as Base UI's select takes them (an
+ * Kirana Primitives' select, taking the Ark UI parts' props: `items` as Base UI's select takes them (an
  * entry whose `value` is `null` is the placeholder) or a `collection` of the caller's own
  * (`createListCollection`), `value` and `defaultValue`, a list with `multiple`, and
  * `onValueChange`, given `{ value }` in the shape the caller gave it. The items are read from the
  * markup; `items` only names the values before the list has opened. It renders no element; the
- * rest (`disabled`, `name`, `required`, `open` …) goes to Kirana UI's root.
+ * rest (`disabled`, `name`, `required`, `open` …) goes to Kirana Primitives' root.
  */
 function Select<
   V extends string | string[] | null = string | string[] | null,
@@ -120,7 +120,7 @@ function Select<
       disabled: collection.isItemDisabled(item),
     }))
   })
-  // Kirana UI's labels by value, for the trigger before the list has opened.
+  // Kirana Primitives' labels by value, for the trigger before the list has opened.
   const labels = createMemo(() =>
     entries()
       .filter((entry) => entry.value !== null)
@@ -459,7 +459,7 @@ function SelectTrigger(props: {
       render={asRender(local.asChild)}
     >
       {local.children}
-      {/* Base UI's `Select.Icon`, which Kirana UI's select has not: the icon itself. */}
+      {/* Base UI's `Select.Icon`, which Kirana Primitives' select has not: the icon itself. */}
       <IconPlaceholder
         aria-hidden="true"
         lucide="ChevronDownIcon"
@@ -490,7 +490,7 @@ function SelectValue(props: {
         ? next
         : [next]
   // The part writes the chosen label, or the placeholder; a caller's function draws something
-  // else, given the value and its entries (the select's own, or the label Kirana UI read).
+  // else, given the value and its entries (the select's own, or the label Kirana Primitives read).
   const draw = (value: Accessor<unknown>, label: Accessor<unknown>) => {
     const state = () => {
       const values = toList(value()).map(String)

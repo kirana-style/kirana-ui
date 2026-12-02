@@ -4,7 +4,7 @@
  * `currentColor`; Ark UI's, Reka UI's and
  * ng-primitives' are their sites' icons, kept in `brands/` as the other logos are and drawn as images. The docs'
  * frameworks row, the components' table and `/create`'s Get Code draw them from here. ui-sdk has no
- * mark of its own and draws Vercel's, whose project it is and whose its site's icon is; Kirana UI
+ * mark of its own and draws Vercel's, whose project it is and whose its site's icon is; Kirana
  * Primitives draws Kirana's, the family's (both by the maintainer's choice).
  */
 import type { ReactNode } from "react"

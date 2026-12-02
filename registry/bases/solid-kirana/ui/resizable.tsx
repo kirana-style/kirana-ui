@@ -30,7 +30,7 @@ function ResizableHandle(props: {
   const local = withDefaults({ withHandle: false } as const, props)
   const rest = omit(local, "id", "withHandle", "class", "sx")
   // Ark's required `id`, the two panels it sits between (`"a:b"`), is declared and left out:
-  // Kirana UI's handle knows them by its place between the panels. A handle never shrinks.
+  // Kirana Primitives' handle knows them by its place between the panels. A handle never shrinks.
   return (
     <Resizable.Handle
       data-slot="resizable-handle"
@@ -79,7 +79,7 @@ function ResizablePanel(props: {
 }
 
 /**
- * Kirana UI's resizable group, with Solid's Ark UI parts' props: the panels by id (`panels`, each
+ * Kirana Primitives' resizable group, with Solid's Ark UI parts' props: the panels by id (`panels`, each
  * with its limits) and their shares in order (`defaultSize`), which each panel takes as its own,
  * and `onResize` given the shares as `{ size }`. The group clips its panels, and a group inside
  * another's panel shrinks with it.

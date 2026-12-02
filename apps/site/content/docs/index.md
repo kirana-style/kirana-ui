@@ -22,7 +22,7 @@ keywords:
 
 Kirana UI is shadcn/ui's design system on your framework and your headless
 library: React, Vue, Svelte, Solid or Angular, on the library you already use or
-on Kirana UI Primitives, the family's own. Each component's look is written once,
+on Kirana Primitives, the family's own. Each component's look is written once,
 as typed styles that [Kirana](https://kirana.style) compiles into one plain
 stylesheet, so a button is the same button on every one of them. There is no
 Tailwind and no class names to merge.
@@ -43,13 +43,13 @@ change.
 - **Your framework, your headless library.** One style module per component
   draws it on each of these:
 
-  | Framework | Headless libraries                                |
-  | --------- | ------------------------------------------------- |
-  | React     | Kirana UI Primitives, Base UI, React Aria, UI SDK |
-  | Vue       | Kirana UI Primitives, Ark UI, Reka UI, UI SDK     |
-  | Svelte    | Kirana UI Primitives, Ark UI, Bits UI, UI SDK     |
-  | Solid     | Kirana UI Primitives, Ark UI, UI SDK              |
-  | Angular   | Kirana UI Primitives, ng-primitives               |
+  | Framework | Headless libraries                             |
+  | --------- | ---------------------------------------------- |
+  | React     | Kirana Primitives, Base UI, React Aria, UI SDK |
+  | Vue       | Kirana Primitives, Ark UI, Reka UI, UI SDK     |
+  | Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     |
+  | Solid     | Kirana Primitives, Ark UI, UI SDK              |
+  | Angular   | Kirana Primitives, ng-primitives               |
 
   A component's page says which of them it is on.
 

@@ -7,7 +7,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's switch, with Solid's Ark UI part's `checked`, `defaultChecked` and
+ * Kirana Primitives' switch, with Solid's Ark UI part's `checked`, `defaultChecked` and
  * `onCheckedChange({ checked })`. The track holds the hidden native checkbox, so an `id` on it is
  * what a `<Label for>` beside it reaches, and `aria-invalid` marks it as upstream's demos do.
  */

@@ -13,13 +13,13 @@ import type { SxInput } from "@kirana-style/angular"
 
 import { avatar } from "../../../styles/avatar.styles"
 
-/** Where the avatar's picture is in its loading, as Kirana UI's root reports it. */
+/** Where the avatar's picture is in its loading, as Kirana Primitives' root reports it. */
 class AvatarState {
   readonly status = signal<ImageStatus>("idle")
 }
 
 /**
- * An avatar: `<span kuiAvatar size="sm">` around its image and fallback, on Kirana UI's avatar
+ * An avatar: `<span kuiAvatar size="sm">` around its image and fallback, on Kirana Primitives' avatar
  * (`KpAvatar`), the frame its picture and stand-in share.
  */
 @Directive({
@@ -47,7 +47,7 @@ class Avatar {
 }
 
 /**
- * Its picture, `<img kuiAvatarImage src="…" alt="…">`: Kirana UI's image on the caller's own
+ * Its picture, `<img kuiAvatarImage src="…" alt="…">`: Kirana Primitives' image on the caller's own
  * `<img>` (`KpAvatarImage`, Base UI's `keepMounted` image), which loads itself and is hidden until
  * it has, which is when the fallback goes.
  */
@@ -71,7 +71,7 @@ class AvatarImage {
 /**
  * What stands in for the picture (initials) until it loads, or when it fails: `<span
  * kuiAvatarFallback>CN</span>`, shown after `delay` milliseconds when given one, as Base UI's.
- * Kirana UI's fallback is a structural part, which an attribute cannot put around its own element:
+ * Kirana Primitives' fallback is a structural part, which an attribute cannot put around its own element:
  * the part draws it in its template, its children projected into it, and its own element stays
  * where it was written, drawing nothing (its corner handed down, which the fallback inherits).
  */

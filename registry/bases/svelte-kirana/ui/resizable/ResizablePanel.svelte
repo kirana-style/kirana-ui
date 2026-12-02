@@ -11,7 +11,7 @@
 
   /**
    * One of the group's `panels`, by its id: its first size and its limits come from there. The id
-   * is not the element's, which several groups on a page would repeat; Kirana UI orders the
+   * is not the element's, which several groups on a page would repeat; Kirana Primitives orders the
    * panels by their place.
    */
   let {

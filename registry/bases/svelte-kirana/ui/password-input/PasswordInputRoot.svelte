@@ -10,7 +10,7 @@
   import { passwordInput } from "../../../../styles/password-input.styles"
 
   /**
-   * Kirana UI's password input: `visible` (or `bind:visible`), `defaultVisible`, read once, and
+   * Kirana Primitives' password input: `visible` (or `bind:visible`), `defaultVisible`, read once, and
    * `onVisibleChange(visible, details)`; `toggleLabels` (`{ show, hide }`) is what the show/hide
    * button is called. A caller's `sx` arrives as `class`, merged after the
    * field's own.

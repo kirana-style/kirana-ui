@@ -1,8 +1,8 @@
 /**
- * Kirana UI's combobox (`KpCombobox`) with Base UI's items-driven API: `items` (strings, objects
+ * Kirana Primitives' combobox (`KpCombobox`) with Base UI's items-driven API: `items` (strings, objects
  * with a `label` and `value`, or groups with their own `items`) go to `ComboboxList` and
  * `ComboboxCollection`, which draw each through the caller's `<ng-template let-item>`, and their
- * labels to Kirana UI's `items`, so the input shows a chosen item before the list opens; Kirana UI
+ * labels to Kirana Primitives' `items`, so the input shows a chosen item before the list opens; Kirana Primitives
  * filters the items by their labels, hides a group with none shown, highlights, chooses and places
  * the popup. A value, or a list of them (`multiple`), is the items
  * themselves, in the shape they were given.
@@ -91,7 +91,7 @@ type Source = {
 /** A combobox's state, which its parts share: its items, how one is named, and what is chosen. */
 class ComboboxState {
   readonly source = signal<Source | undefined>(undefined)
-  /** Kirana UI's root, once it is made. */
+  /** Kirana Primitives' root, once it is made. */
   root!: KpCombobox<unknown, boolean>
   /** Whether the popup is anchored to the chips (`data-chips`). */
   readonly chips = signal(false)
@@ -99,7 +99,7 @@ class ComboboxState {
   readonly chosen = signal<unknown[] | undefined>(undefined)
 
   readonly items = computed(() => this.source()?.items() ?? [])
-  /** Every item, out of its group, with its label: Kirana UI's `items`. */
+  /** Every item, out of its group, with its label: Kirana Primitives' `items`. */
   readonly labels = computed(() =>
     this.items()
       .flatMap((item) => (isGroup(item) ? item.items : [item]))
@@ -138,7 +138,7 @@ const useCombobox = () => inject(COMBOBOX)
 /**
  * The combobox: `<ng-container kuiCombobox [items]="…" [(value)]="…">` around its input (or
  * trigger) and content, drawing no element, as Base UI's root; `multiple`, `autoHighlight` and
- * `disabled` are Kirana UI's own. Kirana UI's root is given the labels of its items as its `items`,
+ * `disabled` are Kirana Primitives' own. Kirana Primitives' root is given the labels of its items as its `items`,
  * and its `defaultValue` as one value or, with `multiple`, a list.
  * `#combo="kuiCombobox"` reads its state, `combo.selected()` the chosen items.
  */
@@ -161,7 +161,7 @@ class Combobox {
   // `any`: a caller's callback takes its own items' type.
   // oxlint-disable-next-line no-explicit-any
   readonly itemToStringLabel = input<(item: any) => string>()
-  /** Base UI's object values' keys: Kirana UI compares the values themselves, so taken only. */
+  /** Base UI's object values' keys: Kirana Primitives compares the values themselves, so taken only. */
   // oxlint-disable-next-line no-explicit-any
   readonly itemToStringValue = input<(item: any) => string>()
   readonly state = inject(COMBOBOX)
@@ -179,7 +179,7 @@ class Combobox {
           ? list(this.defaultValue())
           : (this.defaultValue() ?? null),
     })
-    // What is chosen, as Kirana UI reports it about to change (with `multiple`, the list there
+    // What is chosen, as Kirana Primitives reports it about to change (with `multiple`, the list there
     // would then be), reported in the items' shape.
     root.valueChanged.subscribe(({ value }) => {
       if (root.multiple()) {
@@ -190,7 +190,7 @@ class Combobox {
       state.chosen.set(list(value))
       this.valueChange.emit(value ?? null)
     })
-    // A value the caller holds goes to Kirana UI's.
+    // A value the caller holds goes to Kirana Primitives'.
     effect(() => {
       const controlled = this.value()
       if (controlled === undefined) return
@@ -232,7 +232,7 @@ const CHEVRON = `<svg
 
 /**
  * The button that opens it, holding its value and a chevron: `<button kuiButton
- * kuiComboboxTrigger>`, Kirana UI's trigger. Its content then holds the search input, and the
+ * kuiComboboxTrigger>`, Kirana Primitives' trigger. Its content then holds the search input, and the
  * button is what the popup is placed against.
  */
 @Component({
@@ -257,7 +257,7 @@ class ComboboxTrigger {
 }
 
 /**
- * The input in its input group: `<div kuiComboboxInput placeholder="…" showClear>`, Kirana UI's
+ * The input in its input group: `<div kuiComboboxInput placeholder="…" showClear>`, Kirana Primitives'
  * input with the chevron that opens the list (`showTrigger`, on by default) and a clear button,
  * in the page while there is something to clear. Inside the content (after a `ComboboxTrigger`), it
  * searches.
@@ -360,7 +360,7 @@ class ComboboxInput {
 }
 
 /**
- * What opens below it: `<div kuiComboboxContent>`, placed with Base UI's props. Kirana UI's portal
+ * What opens below it: `<div kuiComboboxContent>`, placed with Base UI's props. Kirana Primitives' portal
  * is a structural part, so the content draws the portal, the positioner and the popup in its
  * template, its children projected into the popup; its own element stays where it was written,
  * drawing nothing.
@@ -408,7 +408,7 @@ class ComboboxContent {
 }
 
 /**
- * What it says while nothing matches: Kirana UI's structural `*kpComboboxEmpty`, drawn here; its
+ * What it says while nothing matches: Kirana Primitives' structural `*kpComboboxEmpty`, drawn here; its
  * own element draws nothing.
  */
 @Component({
@@ -437,7 +437,7 @@ class ComboboxEmpty {
 
 /**
  * The items: `<div kuiComboboxList><ng-template let-item>…</ng-template></div>`, each of the root's
- * items drawn; Kirana UI shows those that match what is typed.
+ * items drawn; Kirana Primitives shows those that match what is typed.
  */
 @Component({
   selector: "[kuiComboboxList]",
@@ -522,7 +522,7 @@ class ComboboxLabel {
 
 /**
  * An item: `<div kuiComboboxItem [value]="item">`, the item itself as the combobox's `items` hold
- * it. Kirana UI's item is given the root's label of its value as its `label`, as Base UI's
+ * it. Kirana Primitives' item is given the root's label of its value as its `label`, as Base UI's
  * `itemToStringLabel` names it (the item's text otherwise holds all it draws).
  */
 @Component({
@@ -603,7 +603,7 @@ class ComboboxChips {
 }
 
 /**
- * A chosen item: `<div kuiComboboxChip [value]="item">`, with its remove button. Kirana UI's chip
+ * A chosen item: `<div kuiComboboxChip [value]="item">`, with its remove button. Kirana Primitives' chip
  * needs its value, which a caller may leave out (a chip that only shows), so it is drawn here,
  * inside an element that draws nothing.
  */
@@ -652,7 +652,7 @@ class ComboboxChip {
   protected readonly part = computed(() => partSx(combobox.chip, this.sx()))
 }
 
-/** The chips' input, Kirana UI's, which filters and opens the list. */
+/** The chips' input, Kirana Primitives', which filters and opens the list. */
 @Directive({
   selector: "input[kuiComboboxChipsInput]",
   providers: [provideSxPart()],

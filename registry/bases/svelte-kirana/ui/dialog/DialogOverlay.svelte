@@ -6,7 +6,7 @@
   import { dialog } from "../../../../styles/dialog.styles"
   import { backdropMotion } from "../../../../styles/overlay.styles"
 
-  // Kirana UI's backdrop writes Base UI's first frame and exit (`data-starting-style`,
+  // Kirana Primitives' backdrop writes Base UI's first frame and exit (`data-starting-style`,
   // `data-ending-style`), which the backdrop's motion reads.
   let {
     class: className,

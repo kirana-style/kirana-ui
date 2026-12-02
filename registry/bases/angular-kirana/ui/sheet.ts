@@ -27,7 +27,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
 /**
  * A panel that slides in from a side: `<ng-container kuiSheet>` around its trigger and content,
- * drawing no element, a dialog as Base UI's it is built on: Kirana UI's dialog root
+ * drawing no element, a dialog as Base UI's it is built on: Kirana Primitives' dialog root
  * (`KpDialog`), its `[(open)]` and `defaultOpen` its own.
  */
 @Directive({
@@ -59,7 +59,7 @@ class SheetTrigger {
   protected readonly part = computed(() => partSx(undefined, this.sx()))
 }
 
-/** Upstream's portal, a pass-through here: the content draws Kirana UI's portal. */
+/** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiSheetPortal]" })
 class SheetPortal {}
 
@@ -111,7 +111,7 @@ class SheetCornerClose {
 
 /**
  * The panel, against a side of the page (`side`, `right` by default), with its close button unless
- * `showCloseButton` is false. Kirana UI's portal is a structural part, so the content draws the
+ * `showCloseButton` is false. Kirana Primitives' portal is a structural part, so the content draws the
  * portal, the backdrop and the popup in its template, its children projected into the popup; its
  * own element stays where it was written, drawing nothing, and the `dir` its caller writes on it
  * goes to the popup.

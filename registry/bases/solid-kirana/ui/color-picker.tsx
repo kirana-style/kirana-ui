@@ -35,7 +35,7 @@ const ColorPickerContext = createContext<{ alpha: Accessor<boolean> }>({
 /**
  * The picker's root, with a Popover inside it: its trigger and content open the picker in a popup.
  * Given no children, it draws both. Its parts written straight inside it draw the picker inline.
- * It takes Kirana UI's props as they are, the popover's `open`, `defaultOpen` and
+ * It takes Kirana Primitives' props as they are, the popover's `open`, `defaultOpen` and
  * `onOpenChange(open, details)` among them, so the popover's root is the primitive's own here.
  */
 function ColorPicker(

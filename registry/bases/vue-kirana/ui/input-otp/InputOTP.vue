@@ -8,7 +8,7 @@ import { inputOtp } from "../../../../styles/input-otp.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana UI's code input, with Vue's Ark UI parts' props (`max-length`, `v-model`,
+ * Kirana Primitives' code input, with Vue's Ark UI parts' props (`max-length`, `v-model`,
  * `default-value`): one input the code is typed in, laid over the cells as React's `input-otp`
  * lays it, which carries the slot React's does.
  */

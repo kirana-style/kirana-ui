@@ -7,7 +7,7 @@ import type { SwipeDirection } from "./context"
 
 const props = withDefaults(
   defineProps<{
-    /** Whether it blocks the page behind it (Kirana UI's `modal` is a boolean, as React's). */
+    /** Whether it blocks the page behind it (Kirana Primitives' `modal` is a boolean, as React's). */
     modal?: boolean
     showSwipeHandle?: boolean
     snapPoints?: (number | string)[]
@@ -18,7 +18,7 @@ const props = withDefaults(
   { modal: true, showSwipeHandle: false, swipeDirection: "down" }
 )
 
-// Kirana UI's Drawer is Base UI's, its sides physical as Base UI's are.
+// Kirana Primitives' Drawer is Base UI's, its sides physical as Base UI's are.
 provide(
   DRAWER,
   reactive({

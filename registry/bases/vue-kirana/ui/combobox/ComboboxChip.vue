@@ -16,7 +16,7 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <!-- A `div`, as Base UI's chip, where Kirana UI's is a `span`. -->
+  <!-- A `div`, as Base UI's chip, where Kirana Primitives' is a `span`. -->
   <Combobox.Chip
     as="div"
     data-slot="combobox-chip"

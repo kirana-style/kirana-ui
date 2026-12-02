@@ -73,14 +73,14 @@ const previewOut = (framework: string) =>
  * `solid-ark`, `angular-ng`). Each writes into the site's `dist/client/preview/<framework>/`, after
  * the site's build, which empties `dist`; they do not read one another, so they run side by side.
  */
-// `primitives` is not the registry's: Kirana UI Primitives' own components, raw and styled three
+// `primitives` is not the registry's: Kirana Primitives' own components, raw and styled three
 // ways, for their docs (`apps/preview-primitives`).
 const PREVIEWS = [
   "react",
   "vue",
   "svelte",
   "solid",
-  // Solid on ui-sdk and on Kirana UI, on Solid 2 (`apps/preview-solid2`).
+  // Solid on ui-sdk and on Kirana Primitives, on Solid 2 (`apps/preview-solid2`).
   "solid2",
   "angular",
   "primitives",

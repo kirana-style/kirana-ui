@@ -6,7 +6,7 @@
   /**
    * A submenu, a menu inside the menu (its trigger an item of the outer one), taking Ark UI's props as Svelte's other parts do: `open` (bound or with
    * `onOpenChange`, which gets `{ open }`), `defaultOpen` for one that keeps its own. It renders no
-   * element; the rest goes to Kirana UI's root.
+   * element; the rest goes to Kirana Primitives' root.
    */
   let {
     open = $bindable(),

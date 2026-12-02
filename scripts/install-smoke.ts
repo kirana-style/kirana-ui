@@ -75,9 +75,9 @@ const ROOT = join(import.meta.dirname, "..")
 const STATIC = join(ROOT, "apps", "site", "dist", "client")
 
 /**
- * What CI installs: every framework on each of its bases (ui-sdk, then Kirana UI, after the
+ * What CI installs: every framework on each of its bases (ui-sdk, then Kirana Primitives, after the
  * framework's own), across the templates, the toolings and the workspaces (a Turborepo, a Vite+
- * monorepo, each with `packages/ui`), each in another style; Solid on ui-sdk and on Kirana UI on
+ * monorepo, each with `packages/ui`), each in another style; Solid on ui-sdk and on Kirana Primitives on
  * the one template on Solid 2, which those bases need.
  */
 const DEFAULT = [

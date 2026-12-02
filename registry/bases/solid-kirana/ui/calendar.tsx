@@ -72,7 +72,7 @@ export function matches(date: Date, matcher: Matcher | Matcher[]): boolean {
 
 const pad = (n: number, width = 2) => String(n).padStart(width, "0")
 
-/** A local `Date` as Kirana UI's calendar's `YYYY-MM-DD`. */
+/** A local `Date` as Kirana Primitives' calendar's `YYYY-MM-DD`. */
 const toIso = (date: Date): IsoDate =>
   `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 
@@ -147,7 +147,7 @@ const visuallyHidden: JSX.CSSProperties = {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /**
- * Calendar on Kirana UI's calendar, drawn as react-day-picker draws React's: the same elements,
+ * Calendar on Kirana Primitives' calendar, drawn as react-day-picker draws React's: the same elements,
  * each cell writing day-picker's attributes from the primitive's cell state, so the style module
  * is React's. It takes React's API: `Date`s, `mode`, `selected` (with `onSelectedChange`),
  * `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`, `captionLayout` (the month and
@@ -639,7 +639,7 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
 }
 
 /**
- * A day's cell and its button, as react-day-picker draws them, from Kirana UI's cell state: the
+ * A day's cell and its button, as react-day-picker draws them, from Kirana Primitives' cell state: the
  * cell part's props spread first, then day-picker's attributes over them (the primitive marks a
  * state by presence, `data-selected=""`, where the style module reads day-picker's `="true"`).
  */

@@ -31,7 +31,7 @@ import vueLogo from "@workspace/docs-ui/brands/vue.svg?url"
 import { hue } from "@/components/page/hue"
 import { FRAMEWORKS as VARIANT_FRAMEWORKS } from "@/lib/variants"
 
-/** "Kirana UI, Base UI and React Aria": a list as the page reads it. */
+/** "Kirana Primitives, Base UI and React Aria": a list as the page reads it. */
 const LIST = new Intl.ListFormat("en", { type: "conjunction" })
 
 /** Each framework's title on its mark: the framework and its bases, in the variants' order. */
@@ -165,7 +165,13 @@ function Art() {
         sx={styles.artScene}
       >
         <At x={50} y={24}>
-          <Tile mark primary size={50} caption="kirana ui" title="Kirana UI" />
+          <Tile
+            mark
+            primary
+            size={50}
+            caption="kirana ui"
+            title="Kirana Primitives"
+          />
         </At>
         {FRAMEWORKS.map((brand, index) => (
           <At key={brand.title} x={XS[index]!} y={82}>

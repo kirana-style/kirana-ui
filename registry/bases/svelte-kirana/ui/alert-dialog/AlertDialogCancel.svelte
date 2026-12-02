@@ -24,7 +24,7 @@
   } = $props()
 </script>
 
-<!-- Kirana UI's cancel closes the alert, drawn as the registry's Button. -->
+<!-- Kirana Primitives' cancel closes the alert, drawn as the registry's Button. -->
 <AlertDialog.Close data-slot="alert-dialog-cancel" {...rest}>
   {#snippet child({ props })}
     <Button {...props} {variant} {size} sx={[className as Sx]}>

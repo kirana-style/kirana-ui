@@ -11,7 +11,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's dialog as a sheet, taking the Ark UI parts' props: `open`, `defaultOpen`,
+ * Kirana Primitives' dialog as a sheet, taking the Ark UI parts' props: `open`, `defaultOpen`,
  * `onOpenChange` (given `{ open }`), `modal`, and `closeOnInteractOutside` (`false` is the root's
  * `disablePointerDismissal`). It renders no element.
  */

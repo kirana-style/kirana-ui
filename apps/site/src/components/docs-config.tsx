@@ -72,7 +72,7 @@ export const TABS: readonly DocsTab[] = [
 ]
 
 /**
- * Kirana UI Primitives' pages have a chrome of their own: these three tabs alone, and "Headless"
+ * Kirana Primitives' pages have a chrome of their own: these three tabs alone, and "Headless"
  * beside the logo where the other pages say "Docs".
  */
 export const HEADLESS_TABS: readonly DocsTab[] = [

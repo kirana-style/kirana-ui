@@ -26,7 +26,7 @@ components. What it can find, read and do there is decided by the screen's marku
 you give `createAgent`. Walk this list with your team before an agent uses a screen, then keep it
 true with [a test](/docs/ai/test-what-an-agent-can-do).
 
-Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.1 returned, run in Chromium.
+Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.2 returned, run in Chromium.
 
 ## The checklist
 

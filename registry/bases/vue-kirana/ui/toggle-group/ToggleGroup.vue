@@ -11,7 +11,7 @@ defineOptions({ inheritAttrs: false })
 
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
-/** Kirana UI's toggle group, with Vue's Ark UI parts' `v-model` and `default-value` (a list). */
+/** Kirana Primitives' toggle group, with Vue's Ark UI parts' `v-model` and `default-value` (a list). */
 const props = withDefaults(
   defineProps<{
     variant?: ToggleVariants["variant"]

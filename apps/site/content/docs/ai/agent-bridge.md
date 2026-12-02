@@ -330,29 +330,29 @@ const remove = registerTools(agent, {
 
 The bridge reads a page by its ARIA roles, so nothing is registered and it is not tied to one
 library. How much of a page it can use depends on what that library's markup says. This is the
-bridge at 0.4.1 on this site's own demo of each control, for every framework and base the registry
+bridge at 0.4.2 on this site's own demo of each control, for every framework and base the registry
 has: is the control found, does it have a name an agent can use, and does one action change what
 the next snapshot says.
 
-| Framework and base      | Input | Switch    | Checkbox  | Toggle | Radio group | Select    | Tabs      | Slider             | Disclosure | Dialog    |
-| ----------------------- | ----- | --------- | --------- | ------ | ----------- | --------- | --------- | ------------------ | ---------- | --------- |
-| React · Kirana UI       | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| React · Base UI         | yes   | yes       | yes       | yes    | yes         | yes       | yes       | not found          | yes        | no effect |
-| React · React Aria      | yes   | no effect | not found | yes    | no effect   | not found | yes       | not found          | yes        | yes       |
-| React · UI SDK          | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
-| Vue · Kirana UI         | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| Vue · Ark UI            | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
-| Vue · Reka UI           | yes   | yes       | yes       | yes    | yes         | no effect | no effect | yes, unnamed       | yes        | yes       |
-| Vue · UI SDK            | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
-| Svelte · Kirana UI      | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| Svelte · Ark UI         | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
-| Svelte · Bits UI        | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| Svelte · UI SDK         | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
-| Solid · Kirana UI       | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| Solid · Ark UI          | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
-| Solid · UI SDK          | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
-| Angular · Kirana UI     | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
-| Angular · NG Primitives | yes   | yes       | yes       | yes    | yes         | yes       | yes       | not found          | yes        | yes       |
+| Framework and base          | Input | Switch    | Checkbox  | Toggle | Radio group | Select    | Tabs      | Slider             | Disclosure | Dialog    |
+| --------------------------- | ----- | --------- | --------- | ------ | ----------- | --------- | --------- | ------------------ | ---------- | --------- |
+| React · Kirana Primitives   | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| React · Base UI             | yes   | yes       | yes       | yes    | yes         | yes       | yes       | not found          | yes        | no effect |
+| React · React Aria          | yes   | no effect | not found | yes    | no effect   | not found | yes       | not found          | yes        | yes       |
+| React · UI SDK              | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
+| Vue · Kirana Primitives     | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| Vue · Ark UI                | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
+| Vue · Reka UI               | yes   | yes       | yes       | yes    | yes         | no effect | no effect | yes, unnamed       | yes        | yes       |
+| Vue · UI SDK                | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
+| Svelte · Kirana Primitives  | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| Svelte · Ark UI             | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
+| Svelte · Bits UI            | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| Svelte · UI SDK             | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
+| Solid · Kirana Primitives   | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| Solid · Ark UI              | yes   | not found | not found | yes    | no effect   | yes       | yes       | yes, unnamed       | no effect  | yes       |
+| Solid · UI SDK              | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
+| Angular · Kirana Primitives | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
+| Angular · NG Primitives     | yes   | yes       | yes       | yes    | yes         | yes       | yes       | not found          | yes        | yes       |
 
 | Result             | What it means                                                                            |
 | ------------------ | ---------------------------------------------------------------------------------------- |
@@ -364,7 +364,7 @@ the next snapshot says.
 
 What the table says, plainly:
 
-- **On the Kirana UI base every kind is found and acted on, on every framework.** Its slider reads
+- **On the Kirana Primitives base every kind is found and acted on, on every framework.** Its slider reads
   "unnamed" because this site's slider demo gives it no label: name a slider with `aria-label` or
   a label on its root.
 - **Inputs, toggles, tabs, selects and dialogs work nearly everywhere.**

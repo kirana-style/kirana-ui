@@ -246,7 +246,7 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - **A default that is not the first** (`defaultVariant` in docs-core's config,
   `defaultCombination` in the provider's): the variants and combinations keep the order they
   are shown in, and the one a page's shared URL leads to, and a reader who has chosen nothing
-  sees, is picked from them by the site (its framework's Base UI or Ark UI, though Kirana UI is
+  sees, is picked from them by the site (its framework's Base UI or Ark UI, though Kirana Primitives is
   listed first).
 - **A chat runtime, chosen once for the site** (`runtime.ts`, `markdown/runtime.tsx`): the AI SDK
   or TanStack AI, kept as the framework is. A preview with `runtimes="ai-sdk,tanstack-ai"` draws
@@ -268,5 +268,5 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - **`::section-cards` takes `index` and `columns`**: the index's URL where it is not the
   section's slug (the primitives' components, whose list drew nothing for it), and `columns="3"`
   for a long list as smaller cards.
-- **Every base has a mark** (`base-logos.tsx`): ui-sdk draws Vercel's and Kirana UI Primitives
+- **Every base has a mark** (`base-logos.tsx`): ui-sdk draws Vercel's and Kirana Primitives
   Kirana's, by the maintainer's choice, so the frameworks row and Get Code show them too.

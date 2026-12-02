@@ -47,7 +47,7 @@ type TourStep = TourStepPrimitive & {
 }
 
 /**
- * The root: `<ng-container kuiTour [steps]="steps" [(open)]="touring">`, Kirana UI's (`KpTour`),
+ * The root: `<ng-container kuiTour [steps]="steps" [(open)]="touring">`, Kirana Primitives' (`KpTour`),
  * drawing nothing: its `steps`, `[(open)]`, `defaultOpen`, `[(step)]`, `defaultStep`,
  * `waitForTarget`, `spotlightPadding`, `closeOnOutsidePress`, `interactive` and
  * `keyboardNavigation` are the primitive's, `(openChanged)` and `(stepChanged)` its outputs.
@@ -277,7 +277,7 @@ class TourClose {
  * The spotlight over the page and the popup by the step's target: `<div kuiTourContent>`, with its
  * arrow and a close button in its corner unless `showCloseButton` is false; `side`, `align`,
  * `sideOffset` (12) and `alignOffset` (0) place it. Given no content, it draws the step's `title`
- * and `description`, its progress and the Back and Next buttons. Kirana UI's portal and popup are
+ * and `description`, its progress and the Back and Next buttons. Kirana Primitives' portal and popup are
  * structural, which an attribute cannot put around its own element: the content draws them in its
  * template, its children projected into the popup, and its own element stays where it was written,
  * drawing nothing. The parts inside it read the step shown from it.

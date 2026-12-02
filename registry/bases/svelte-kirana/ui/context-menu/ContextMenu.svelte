@@ -4,9 +4,9 @@
   import { ContextMenu } from "@kirana-ui/svelte/context-menu"
 
   /**
-   * Kirana UI's context menu, taking Ark UI's props as Svelte's other parts do: `open` (bound or with
+   * Kirana Primitives' context menu, taking Ark UI's props as Svelte's other parts do: `open` (bound or with
    * `onOpenChange`, which gets `{ open }`), `defaultOpen` for one that keeps its own. It renders no
-   * element; the rest goes to Kirana UI's root.
+   * element; the rest goes to Kirana Primitives' root.
    */
   let {
     open = $bindable(),

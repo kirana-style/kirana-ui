@@ -8,7 +8,7 @@ import { SELECT } from "./context"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana UI's select, with Vue's Ark UI parts' props: `items` (an item of value `null` names the
+ * Kirana Primitives' select, with Vue's Ark UI parts' props: `items` (an item of value `null` names the
  * placeholder), `v-model` and `default-value`, a list with `multiple`.
  */
 // A runtime declaration, so a project's type checker sees the props, while Vue's compiler resolves

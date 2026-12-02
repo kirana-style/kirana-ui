@@ -1,7 +1,7 @@
 /**
  * The reading direction for every part inside, from a locale, as Solid's Ark UI parts take it:
  * `<DirectionProvider locale="ar">` is Base UI's `<DirectionProvider direction="rtl">`. It is
- * Kirana UI's provider for its parts, and the registry's own context for the parts that read it:
+ * Kirana Primitives' provider for its parts, and the registry's own context for the parts that read it:
  * `useDirection()` gives an accessor of the locale and its `dir`, as Ark UI's
  * `useLocaleContext()` did.
  */

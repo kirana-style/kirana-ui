@@ -1,6 +1,6 @@
 ---
 title: Tree
-description: Items in branches that open and close, chosen with the pointer or the keys. Built on Kirana UI Primitives.
+description: Items in branches that open and close, chosen with the pointer or the keys. Built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -11,7 +11,7 @@ keywords: [tree, tree view, file tree, hierarchy, branches, component, kirana]
 
 <!-- ::preview item="tree-demo" height="420" combinations="react/kirana" -->
 
-Tree is the registry's own component, built on the [Tree](/docs/primitives/components/tree) of Kirana UI Primitives. Its rows have a menu row's size in every style and the sidebar's colours: a chosen row is on the accent surface, the row in focus draws the control's ring, and each level is indented along a guide line, as the [Sidebar](/docs/components/sidebar)'s sub menu is. A branch's children open and close over their height.
+Tree is the registry's own component, built on the [Tree](/docs/primitives/components/tree) of Kirana Primitives. Its rows have a menu row's size in every style and the sidebar's colours: a chosen row is on the accent surface, the row in focus draws the control's ring, and each level is indented along a guide line, as the [Sidebar](/docs/components/sidebar)'s sub menu is. A branch's children open and close over their height.
 
 ## Installation
 

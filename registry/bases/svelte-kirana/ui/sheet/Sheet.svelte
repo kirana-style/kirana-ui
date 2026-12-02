@@ -3,8 +3,8 @@
   import type { Snippet } from "svelte"
 
   /**
-   * Kirana UI's Dialog, pinned to an edge by its content. `open` (or `bind:open`) and `defaultOpen`, read once; `onOpenChange` gets
-   * `details.open`, the Ark UI parts' shape, where Kirana UI passes the boolean.
+   * Kirana Primitives' Dialog, pinned to an edge by its content. `open` (or `bind:open`) and `defaultOpen`, read once; `onOpenChange` gets
+   * `details.open`, the Ark UI parts' shape, where Kirana Primitives passes the boolean.
    */
   let {
     open = $bindable(),

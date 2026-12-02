@@ -6,7 +6,7 @@ import { switchStyles } from "../../../../styles/switch.styles"
 
 defineOptions({ inheritAttrs: false })
 
-/** Kirana UI's switch, with Vue's Ark UI parts' `checked`, `v-model:checked` and `checked-change`. */
+/** Kirana Primitives' switch, with Vue's Ark UI parts' `checked`, `v-model:checked` and `checked-change`. */
 const { defaultChecked, size = "default" } = defineProps<{
   defaultChecked?: boolean
   size?: "sm" | "default"

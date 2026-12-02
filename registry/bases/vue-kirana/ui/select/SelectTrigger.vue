@@ -19,7 +19,7 @@ const { sx, attrs } = useSx()
     :sx="[select.trigger, sx]"
   >
     <slot />
-    <!-- Base UI's `Select.Icon`, which Kirana UI's select has not: the icon itself. -->
+    <!-- Base UI's `Select.Icon`, which Kirana Primitives' select has not: the icon itself. -->
     <IconPlaceholder
       aria-hidden="true"
       lucide="ChevronDownIcon"

@@ -32,8 +32,8 @@
   {#if options.modal}
     <DrawerOverlay data-snap-points={options.hasSnapPoints ? "" : undefined} />
   {/if}
-  <!-- Base UI's viewport and content, which Kirana UI's drawer does not have: the boxes
-       themselves, as React's Kirana UI drawer draws them. -->
+  <!-- Base UI's viewport and content, which Kirana Primitives' drawer does not have: the boxes
+       themselves, as React's Kirana Primitives drawer draws them. -->
   <div data-slot="drawer-viewport" data-modal={String(options.modal)} sx={drawer.viewport}>
     <Drawer.Popup
       data-slot="drawer-popup"

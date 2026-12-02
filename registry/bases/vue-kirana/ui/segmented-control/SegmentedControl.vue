@@ -12,7 +12,7 @@ import type { SegmentedControlSize } from "./context"
 defineOptions({ inheritAttrs: false })
 
 /**
- * One value chosen from a few, on Kirana UI's toggle group: `v-model:value` and `default-value`
+ * One value chosen from a few, on Kirana Primitives' toggle group: `v-model:value` and `default-value`
  * hold one value, not the group's list. Its other props are the group's (`disabled`, `loop-focus`).
  */
 const props = withDefaults(

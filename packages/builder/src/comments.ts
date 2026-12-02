@@ -38,7 +38,7 @@ export const BASE_NAMES: Readonly<Record<string, RegExp>> = {
   reka: /\bReka UI\b/,
   bits: /\bBits UI\b/,
   uisdk: /\bui-sdk\b/,
-  kirana: /\bKirana UI Primitives\b/,
+  kirana: /\bKirana Primitives\b/,
 }
 
 /** A comment a tool reads. */

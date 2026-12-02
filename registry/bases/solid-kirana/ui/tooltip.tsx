@@ -9,7 +9,7 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /**
- * Kirana UI's tooltip, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange` (given
+ * Kirana Primitives' tooltip, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange` (given
  * `{ open }`), `openDelay` and `closeDelay`. It opens at once, as shadcn/ui's `TooltipProvider`
  * (`delay = 0`) does, through the root's `delay`. It renders no element.
  */

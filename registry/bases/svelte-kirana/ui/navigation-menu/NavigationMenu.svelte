@@ -21,7 +21,7 @@
 
 <NavigationMenu.Root data-slot="navigation-menu" {...rest} sx={[navigationMenu.root, className as Sx]}>
   {@render children?.()}
-  <!-- Base UI's portal, positioner, popup and viewport, which Kirana UI's menu has: the open
+  <!-- Base UI's portal, positioner, popup and viewport, which Kirana Primitives' menu has: the open
        item's content is drawn in the viewport. -->
   <NavigationMenu.Portal>
     <NavigationMenu.Positioner side="bottom" sideOffset={8} {align} alignOffset={0} sx={navigationMenu.positioner}>

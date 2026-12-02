@@ -26,8 +26,8 @@ import type { AsChild } from "../../../lib/solid2/element"
 type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
 
 /**
- * Kirana UI's menu, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange` (given
- * `{ open }`). It renders no element; the rest (`disabled`, `loopFocus`, `modal`) goes to Kirana UI's
+ * Kirana Primitives' menu, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange` (given
+ * `{ open }`). It renders no element; the rest (`disabled`, `loopFocus`, `modal`) goes to Kirana Primitives'
  * root. Closed, the popup leaves the page.
  */
 function DropdownMenu(props: {
@@ -78,7 +78,7 @@ function DropdownMenuCheckboxItem(props: {
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  // Ark names every item with `value`; Kirana UI's items need none.
+  // Ark names every item with `value`; Kirana Primitives' items need none.
   const rest = omit(
     props,
     "defaultChecked",
@@ -215,7 +215,7 @@ function DropdownMenuItem(props: {
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  // Ark names every item with `value`; Kirana UI's items need none.
+  // Ark names every item with `value`; Kirana Primitives' items need none.
   const rest = omit(
     props,
     "inset",

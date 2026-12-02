@@ -35,7 +35,7 @@
 {:else}
   <Select.Trigger data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, className as Sx]}>
     {@render children?.()}
-    <!-- Base UI's `Select.Icon`, which Kirana UI's select has not: the icon itself. -->
+    <!-- Base UI's `Select.Icon`, which Kirana Primitives' select has not: the icon itself. -->
     <IconPlaceholder aria-hidden="true" lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={select.triggerIcon} />
   </Select.Trigger>
 {/if}

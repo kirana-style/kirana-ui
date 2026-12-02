@@ -41,7 +41,7 @@ export type StateKeys = {
   bits?: string
   uisdk?: string
   /**
-   * Kirana UI Primitives (`@kirana-ui/*`), which write Base UI's vocabulary: Base UI's key holds
+   * Kirana Primitives (`@kirana-ui/*`), which write Base UI's vocabulary: Base UI's key holds
    * for them (a flattened install for `kirana` keeps it), so a state gets a `kirana` key only where
    * they differ.
    */
@@ -275,7 +275,7 @@ export const resizable = {
     // react-resizable-panels' on ui-sdk: React's part keeps that library, and Vue's ui-sdk Resizable
     // writes its `data-group` and `data-separator` (`ui/resizable` in `bases/vue-uisdk`).
     uisdk: '[data-group][aria-orientation="vertical"]',
-    // Kirana UI Primitives give the group and its handles the group's `data-orientation`, as Ark's:
+    // Kirana Primitives give the group and its handles the group's `data-orientation`, as Ark's:
     // Base UI's key (react-resizable-panels') never matches them.
     kirana: Kirana.Resizable.Group.orientation.vertical,
   },
@@ -468,7 +468,7 @@ export const placeholder = {
 export { orientation } from "./kirana"
 
 /**
- * The states of the components Kirana UI Primitives added in 0.4.0, which only its bases have:
+ * The states of the components Kirana Primitives added in 0.4.0, which only its bases have:
  * each part's, from `@kirana-style/states/kirana-ui`; a state with values is one key per value.
  */
 export const ratingState = {
@@ -1030,7 +1030,7 @@ export const tourState = {
   },
 } as const
 
-/** A progress bar with no value yet, which Kirana UI Primitives mark on its root. */
+/** A progress bar with no value yet, which Kirana Primitives mark on its root. */
 export const progressState = {
   root: { indeterminate: { kirana: Kirana.Progress.Root.indeterminate } },
 } as const

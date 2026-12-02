@@ -9,7 +9,7 @@ import { RESIZABLE } from "./context"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana UI's resizable group, with Vue's Ark UI parts' props: the panels by id (`panels`, each
+ * Kirana Primitives' resizable group, with Vue's Ark UI parts' props: the panels by id (`panels`, each
  * with its limits) and their shares in order (`default-size`), which each panel takes as its own.
  */
 const {

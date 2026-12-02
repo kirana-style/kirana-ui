@@ -22,7 +22,7 @@ import { input as inputStyle } from "../../../styles/input.styles"
 import { inputGroup } from "../../../styles/input-group.styles"
 import { passwordInput } from "../../../styles/password-input.styles"
 
-/** The root's inputs and outputs each part hosting Kirana UI's password input exposes. */
+/** The root's inputs and outputs each part hosting Kirana Primitives' password input exposes. */
 const ROOT = {
   directive: KpPasswordInput,
   inputs: ["visible", "defaultVisible", "disabled", "toggleLabels"],
@@ -31,7 +31,7 @@ const ROOT = {
 
 /**
  * An eye, struck through while the password can be read: `<span kuiPasswordInputIndicator>`, on
- * Kirana UI's indicator (`KpPasswordInputIndicator`), which says the state only. Its content
+ * Kirana Primitives' indicator (`KpPasswordInputIndicator`), which says the state only. Its content
  * replaces the eye.
  */
 @Component({
@@ -79,7 +79,7 @@ class PasswordInputIndicator {
 
 /**
  * The show/hide button, in its addon at the field's inline end: `<div kuiPasswordInputToggle>`,
- * the addon, drawing Kirana UI's toggle (`KpPasswordInputToggle`) inside it, a ghost icon button.
+ * the addon, drawing Kirana Primitives' toggle (`KpPasswordInputToggle`) inside it, a ghost icon button.
  * It draws its indicator unless given content; `sx` styles the button, as React's does.
  */
 @Component({
@@ -133,7 +133,7 @@ class PasswordInputInput {
 }
 
 /**
- * The field's root, around its input and toggle: `<div kuiPasswordInputRoot>`, on Kirana UI's
+ * The field's root, around its input and toggle: `<div kuiPasswordInputRoot>`, on Kirana Primitives'
  * password input (`KpPasswordInput`), its `[(visible)]`, `defaultVisible` and `disabled` the
  * primitive's, `toggleLabels` (`{ show, hide }`) what the toggle is called, `(visibleChanged)` and
  * `(valueChanged)` its changes with their details.

@@ -37,7 +37,7 @@ function ScrollArea(props: {
   )
 }
 
-/** In the page while there is something to scroll its way, as Kirana UI's scrollbar is. */
+/** In the page while there is something to scroll its way, as Kirana Primitives' scrollbar is. */
 function ScrollBar(props: {
   orientation?: "vertical" | "horizontal"
   asChild?: AsChild<"div">

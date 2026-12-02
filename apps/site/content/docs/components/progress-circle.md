@@ -1,6 +1,6 @@
 ---
 title: Progress Circle
-description: How far a task has come, drawn as a ring, built on Kirana UI Primitives.
+description: How far a task has come, drawn as a ring, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -12,7 +12,7 @@ keywords:
 
 <!-- ::preview item="progress-circle-demo" height="360" combinations="react/kirana" -->
 
-Progress Circle is built on the [Progress primitive](/docs/primitives/components/progress) of Kirana UI Primitives, so its role, its value and the attributes it writes are the primitive's. It draws a ring in the track's colour and over it an arc in the primary colour, as long as the value's share of the range, which the primitive's root writes as `--progress-value` (0 to 1), starting at the top and running clockwise (the other way in a right-to-left page). What it is given is drawn in the middle.
+Progress Circle is built on the [Progress primitive](/docs/primitives/components/progress) of Kirana Primitives, so its role, its value and the attributes it writes are the primitive's. It draws a ring in the track's colour and over it an arc in the primary colour, as long as the value's share of the range, which the primitive's root writes as `--progress-value` (0 to 1), starting at the top and running clockwise (the other way in a right-to-left page). What it is given is drawn in the middle.
 
 ## Installation
 

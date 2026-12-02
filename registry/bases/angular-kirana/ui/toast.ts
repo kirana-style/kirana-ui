@@ -1,7 +1,7 @@
 /**
- * Toast on Kirana UI's toaster (`createToaster`), behind Base UI's API: a page calls `toast.add`,
+ * Toast on Kirana Primitives' toaster (`createToaster`), behind Base UI's API: a page calls `toast.add`,
  * `toast.close`, `toast.update` and `toast.promise`, as React's and Vue's do; `<kui-toast-toaster />`,
- * once in the app, draws them in Kirana UI's viewport, which is always in the page and writes Base
+ * once in the app, draws them in Kirana Primitives' viewport, which is always in the page and writes Base
  * UI's stack variables on each toast (`--toast-index`, `--toast-offset-y`, `data-limited` …), swipes
  * them away, holds them while hovered or focused and takes the focus on F6. Three at most, as Base
  * UI's provider holds them.
@@ -56,7 +56,7 @@ type PromiseStep<T> =
 export const toaster = createToaster({ limit: 3 })
 
 /**
- * Base UI's `onRemove`, heard once a toast has left the page: Kirana UI's toaster has no such
+ * Base UI's `onRemove`, heard once a toast has left the page: Kirana Primitives' toaster has no such
  * callback, so the toasts it holds are watched for one that is gone.
  */
 const removals = new Map<string, () => void>()
@@ -72,7 +72,7 @@ toaster.toasts.subscribe(() => {
 })
 
 /**
- * Base UI's options as Kirana UI's: its `timeout` is theirs (`0` for one that stays), its
+ * Base UI's options as Kirana Primitives': its `timeout` is theirs (`0` for one that stays), its
  * `actionProps` their `action`, its `priority` their politeness. Base UI's action leaves the toast
  * open: pressing it keeps the toast unless its handler closes it.
  */
@@ -111,7 +111,7 @@ function track(id: string, options: ToastOptions) {
 }
 
 /**
- * A promise's step as Kirana UI's: a string is its description, as Base UI's manager takes it, and
+ * A promise's step as Kirana Primitives': a string is its description, as Base UI's manager takes it, and
  * the step's type is the state's (`loading`, `success`, `error`), as Base UI's.
  */
 function stepOf<T>(step: PromiseStep<T>, type: ToastType) {
@@ -153,7 +153,7 @@ export const toast = {
 }
 
 /**
- * The toasts: `<kui-toast-toaster />`, once in the app. Kirana UI's viewport, each toast its root
+ * The toasts: `<kui-toast-toaster />`, once in the app. Kirana Primitives' viewport, each toast its root
  * and content, its icon by type, title, description, action and close.
  */
 @Component({

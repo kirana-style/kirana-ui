@@ -37,7 +37,7 @@ export const VOCABULARIES: Record<Base, readonly string[]> = {
   reka: ["reka-ui"],
   bits: ["bits-ui"],
   uisdk: ["ui-sdk"],
-  // Kirana UI Primitives write Base UI's vocabulary, with keys of their own.
+  // Kirana Primitives write Base UI's vocabulary, with keys of their own.
   kirana: ["kirana-ui", "base-ui"],
 }
 

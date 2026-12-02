@@ -5,7 +5,7 @@
 
   import { sheet } from "../../../../styles/sheet.styles"
 
-  // Kirana UI's backdrop writes Base UI's first frame and exit (`data-starting-style`,
+  // Kirana Primitives' backdrop writes Base UI's first frame and exit (`data-starting-style`,
   // `data-ending-style`), which the sheet's backdrop motion reads.
   let {
     class: className,

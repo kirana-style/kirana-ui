@@ -22,7 +22,7 @@
   const context = useCombobox()
 </script>
 
-<!-- Kirana UI shows the items that match what is typed. -->
+<!-- Kirana Primitives shows the items that match what is typed. -->
 <Combobox.List data-slot="combobox-list" {...rest} sx={[combobox.list, className as Sx]}>
   {#each context.items as item, index (index)}
     {@render children?.({ item, index })}

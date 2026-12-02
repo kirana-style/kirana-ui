@@ -25,7 +25,7 @@ const list = (value: number | readonly number[]) =>
 
 /**
  * A slider with one thumb or several: `<div kuiSlider [defaultValue]="[25, 50]" [max]="100">`, on
- * Kirana UI's slider (`KpSlider`): a control holding the track, its range and the thumbs, each
+ * Kirana Primitives' slider (`KpSlider`): a control holding the track, its range and the thumbs, each
  * thumb holding its hidden input (`role="slider"` and the keyboard come with it), the thumbs kept
  * inside the track at its ends, as Base UI's `thumbAlignment="edge"` places them. It takes Base UI's
  * inputs: `value` or `defaultValue` (a number or a list), `min`, `max`, `step`, `orientation`,
@@ -82,7 +82,7 @@ class Slider {
       disabled: () => this.disabled(),
       thumbAlignment: () => "edge",
     })
-    // Kirana UI's `value` is a model: what it is set to is the change, as `(valueChange)` hears it.
+    // Kirana Primitives' `value` is a model: what it is set to is the change, as `(valueChange)` hears it.
     inject(KpSlider).value.subscribe((value) => {
       if (value !== undefined) this.valueChange.emit(list(value))
     })

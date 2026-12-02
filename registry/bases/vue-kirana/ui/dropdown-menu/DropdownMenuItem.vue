@@ -10,7 +10,7 @@ import {
 
 defineOptions({ inheritAttrs: false })
 
-// `value` is accepted for markup written for Ark UI, which names its items; Kirana UI's need none.
+// `value` is accepted for markup written for Ark UI, which names its items; Kirana Primitives' need none.
 const { inset = false, variant = "default" } = defineProps<{
   value?: string
   inset?: boolean

@@ -14,7 +14,7 @@
   const context = useCombobox()
 </script>
 
-<!-- Kirana UI's combobox has no Value part: the root mirrors what is chosen. -->
+<!-- Kirana Primitives' combobox has no Value part: the root mirrors what is chosen. -->
 {#if children}
   {@render children([...context.selected])}
 {:else}

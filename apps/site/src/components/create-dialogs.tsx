@@ -228,7 +228,8 @@ const RTL_PROVIDERS: Record<Base, string> = {
   reka: "Reka UI's ConfigProvider (the registry's DirectionProvider, locale=\"ar\")",
   bits: "the registry's DirectionProvider (locale=\"ar\"), which Bits UI's parts read",
   uisdk: "the registry's DirectionProvider, which ui-sdk's parts read",
-  kirana: "Kirana UI's DirectionProvider (the registry's DirectionProvider)",
+  kirana:
+    "Kirana Primitives' DirectionProvider (the registry's DirectionProvider)",
 }
 
 /** Why a card cannot be chosen with the rest. */
@@ -242,7 +243,7 @@ const REASONS = {
 
 /**
  * Why a template is not offered with the base (`RUNTIMES`): it is on a major the base does not run
- * on (Solid 2, for Solid on UI SDK and on Kirana UI), or the base needs one the template is not on.
+ * on (Solid 2, for Solid on UI SDK and on Kirana Primitives), or the base needs one the template is not on.
  */
 function runtimeReason(framework: Framework, base: Base, template: Template) {
   const own = TEMPLATE_RUNTIMES[template]

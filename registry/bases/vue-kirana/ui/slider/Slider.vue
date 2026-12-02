@@ -8,7 +8,7 @@ import { slider } from "../../../../styles/slider.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana UI's slider, with Vue's Ark UI parts' `v-model` and `default-value` (a number or a list),
+ * Kirana Primitives' slider, with Vue's Ark UI parts' `v-model` and `default-value` (a number or a list),
  * its thumbs counted as React's: one per value of a list, and for one number upstream's
  * `[min, max]`, both drawing it.
  */

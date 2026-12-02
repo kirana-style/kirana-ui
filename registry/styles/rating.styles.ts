@@ -1,5 +1,5 @@
 /**
- * Rating, in every style: a row of stars on Kirana UI Primitives' Rating, the registry's own
+ * Rating, in every style: a row of stars on Kirana Primitives' Rating, the registry's own
  * component in shadcn/ui's language. The root is a radio group and each star a radio the keys move
  * between, so each star draws the focus ring a control draws (`control.ts`).
  *

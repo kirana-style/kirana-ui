@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * A day's cell and its button, as react-day-picker draws them, from Kirana UI's cell state: the
+   * A day's cell and its button, as react-day-picker draws them, from Kirana Primitives' cell state: the
    * cell part's props spread first, then day-picker's attributes over them (the primitive marks a
    * state by presence, `data-selected=""`, where the style module reads day-picker's `="true"`).
    */

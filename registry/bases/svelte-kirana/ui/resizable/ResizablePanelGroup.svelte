@@ -10,7 +10,7 @@
   import type { PanelEntry, PanelsContext } from "./context"
 
   /**
-   * Kirana UI's resizable group, with Svelte's Ark UI parts' props: the panels by id (`panels`,
+   * Kirana Primitives' resizable group, with Svelte's Ark UI parts' props: the panels by id (`panels`,
    * each with its limits) and their shares in order (`defaultSize`), which each panel reads by its
    * id. `onResize` gets the sizes as `details.size`, the Ark UI parts' shape.
    */

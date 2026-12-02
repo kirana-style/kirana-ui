@@ -128,7 +128,7 @@ const UisdkToaster = lazy(() =>
   }))
 )
 
-/** Kirana UI Primitives', which its base's items' `toast.add` show, as ui-sdk's beside ui-sdk's. */
+/** Kirana Primitives', which its base's items' `toast.add` show, as ui-sdk's beside ui-sdk's. */
 const KiranaToaster = lazy(() =>
   import("@workspace/registry/bases/react-kirana/ui/toast").then((module) => ({
     default: module.Toaster,

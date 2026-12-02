@@ -1,5 +1,5 @@
 /**
- * Calendar on Kirana UI's calendar (`KpCalendar` and its parts), drawn as react-day-picker draws
+ * Calendar on Kirana Primitives' calendar (`KpCalendar` and its parts), drawn as react-day-picker draws
  * React's: the same elements and attributes, so the style module is React's. It takes React's API
  * with `Date`s: `mode`, `[(selected)]`, `defaultMonth`, `[(month)]`, `numberOfMonths`,
  * `captionLayout` (the month and year dropdowns are this file's own markup, moving the month the
@@ -101,7 +101,7 @@ export function matches(date: Date, matcher: Matcher | Matcher[]): boolean {
 
 const pad = (n: number, width = 2) => String(n).padStart(width, "0")
 
-/** A local `Date` as Kirana UI's calendar's `YYYY-MM-DD`. */
+/** A local `Date` as Kirana Primitives' calendar's `YYYY-MM-DD`. */
 const toIso = (date: Date) =>
   `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 

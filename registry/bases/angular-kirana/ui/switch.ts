@@ -7,7 +7,7 @@ import { keepAriaInvalid } from "../../../lib/angular/control"
 import { switchStyles } from "../../../styles/switch.styles"
 
 /**
- * A switch: `<span kuiSwitch id="…" [(checked)]="on">`, on Kirana UI's switch (`KpSwitch`), which
+ * A switch: `<span kuiSwitch id="…" [(checked)]="on">`, on Kirana Primitives' switch (`KpSwitch`), which
  * writes `role="switch"`, `aria-checked` and `data-checked`, and draws the hidden native checkbox
  * inside, which a `<label for>` and a form reach: the `id` and `name` are that input's (`kpId`,
  * `name`), so the box gives its own element's `id` up. Its `[(checked)]`, `defaultChecked`,
@@ -51,7 +51,7 @@ class Switch {
   protected readonly part = computed(() => partSx(switchStyles.root, this.sx()))
 
   constructor() {
-    // Kirana UI writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
+    // Kirana Primitives writes `aria-invalid` only from a Field; a bound `[aria-invalid]` is this input,
     // which Angular takes off the element, so the part writes it back.
     keepAriaInvalid(this.ariaInvalid)
   }

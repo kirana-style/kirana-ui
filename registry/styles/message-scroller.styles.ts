@@ -4,7 +4,7 @@
  * `cn-message-scroller*` rules of its style files (MIT). Only the content's gap differs by style.
  *
  * The scroll button is a Button the part renders, sliding in from the edge it scrolls to while
- * there is more to scroll (`data-active`). On the Kirana UI bases it is over Kirana Primitives'
+ * there is more to scroll (`data-active`). On the Kirana Primitives bases it is over Kirana Primitives'
  * message scroller.
  */
 import { css, select } from "@kirana-style/core"
@@ -18,9 +18,9 @@ const { vega, maia, luma, rhea, sera } = axes.style
 
 /*
  * The button's state: shadcn/ui's library writes `data-active="true"|"false"` and
- * `data-direction="end"|"start"` (as React's Kirana UI part does too, over its primitive), and
+ * `data-direction="end"|"start"` (as React's Kirana Primitives part does too, over its primitive), and
  * Kirana Primitives' button writes `data-active` present (`""`) or absent and
- * `data-direction="bottom"|"top"`, which the other frameworks' Kirana UI parts leave as they are.
+ * `data-direction="bottom"|"top"`, which the other frameworks' Kirana Primitives parts leave as they are.
  * `@kirana-style/states/kirana-ui` does not name these yet (KF-161), so they are written out here,
  * one key per value so that Kirana sees which exclude each other: idle is the base value, active
  * each vocabulary's key over it, and a direction each vocabulary's key.

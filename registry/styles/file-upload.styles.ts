@@ -1,6 +1,6 @@
 /**
  * File Upload, in every style: files chosen with a button or dropped on an area, then listed, on
- * Kirana UI Primitives' `FileUpload`. The registry's own component, drawn in the language of the
+ * Kirana Primitives' `FileUpload`. The registry's own component, drawn in the language of the
  * parts it is built from: the dropzone is Empty's dashed area (`empty.root`, given the border width
  * Empty leaves to its page), the trigger is an outline Button, and a listed file is an outline Item
  * (`item.root`) with a ghost Button to remove it. Those handles carry every style's corners,

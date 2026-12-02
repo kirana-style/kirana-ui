@@ -1,6 +1,6 @@
 ---
 title: Tour
-description: Walks a reader through a page step by step, a popover by each element with the page dimmed around it, built on Kirana UI Primitives.
+description: Walks a reader through a page step by step, a popover by each element with the page dimmed around it, built on Kirana Primitives.
 section: components
 variants:
   [react/kirana, vue/kirana, svelte/kirana, solid/kirana, angular/kirana]
@@ -22,7 +22,7 @@ keywords:
 
 <!-- ::preview item="tour-demo" height="400" combinations="react/kirana" -->
 
-Tour is built on the [Tour primitive](/docs/primitives/components/tour) of Kirana UI Primitives. Each step points at an element of the page: the page is dimmed around it, with a hole the shape of the [Popover](/docs/components/popover)'s corners, and a popup with an arrow stands beside it, on the Popover's surface, coming and going as it does. The popup holds the step's title and description, its place in the tour ("1 of 3"), Back and Next buttons, and a close button in its corner. ArrowRight and ArrowLeft go on and back a step, Escape ends the tour, and the rest of the page cannot be used while it is open.
+Tour is built on the [Tour primitive](/docs/primitives/components/tour) of Kirana Primitives. Each step points at an element of the page: the page is dimmed around it, with a hole the shape of the [Popover](/docs/components/popover)'s corners, and a popup with an arrow stands beside it, on the Popover's surface, coming and going as it does. The popup holds the step's title and description, its place in the tour ("1 of 3"), Back and Next buttons, and a close button in its corner. ArrowRight and ArrowLeft go on and back a step, Escape ends the tour, and the rest of the page cannot be used while it is open.
 
 ## Installation
 

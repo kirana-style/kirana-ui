@@ -6,8 +6,8 @@
   import { resizable } from "../../../../styles/resizable.styles"
 
   /**
-   * Kirana UI's handle, which never shrinks. `id` names the two panels it sits between on the Ark
-   * UI parts (`"a:b"`); Kirana UI's handle knows them by its place, so it is declared and left out.
+   * Kirana Primitives' handle, which never shrinks. `id` names the two panels it sits between on the Ark
+   * UI parts (`"a:b"`); Kirana Primitives' handle knows them by its place, so it is declared and left out.
    */
   let {
     id: _id,
