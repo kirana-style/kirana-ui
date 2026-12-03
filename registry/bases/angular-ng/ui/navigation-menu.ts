@@ -44,7 +44,10 @@ class NavigationMenuState {
 
   panel(id: string) {
     let panel = this.#panels.get(id)
-    if (!panel) this.#panels.set(id, (panel = { trigger: null, content: null }))
+    if (!panel) {
+      panel = { trigger: null, content: null }
+      this.#panels.set(id, panel)
+    }
     return panel
   }
 

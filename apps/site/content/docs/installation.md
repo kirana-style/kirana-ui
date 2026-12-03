@@ -211,7 +211,7 @@ other three. The rules are set as this repository runs them on the registry, whi
 installed components pass: `no-dark-variant` off (a few ports keep upstream's
 `prefers-color-scheme` on purpose) and the compiler's `relation-unused` ignored (a relation
 one component anchors is read by another you may not have installed); Biome's recommended
-rules less the ten the ports trip as upstream's code does (a span with `role="link"`, an
+rules less the fifteen the ports trip as upstream's code does (a span with `role="link"`, an
 index key, `import * as React` read for types …), listed in its `biome.json`.
 
 Two of Kirana's rules are a project's own policy and stay off: `restricted-properties` (its
@@ -234,10 +234,11 @@ so. Only a change you made stops them.
 Each skeleton CI installs with Get Code's own command from an empty folder gets every
 component its framework has, then its `format`, `lint`, `typecheck` and `build` scripts
 run, it moves to another design with `ui preset` and back, and its lockfile is checked:
-React on Vite with ESLint and React Router in a Turborepo with Oxlint, Nuxt with Biome,
-SvelteKit in a Vite+ monorepo, TanStack Start on Solid with Oxlint, Vite on Solid 2 with
-Oxlint, Analog with ESLint and the Angular CLI with ESLint, on every change to this
-repository. The other templates were installed and built by hand when they were added.
+React on Vite with ESLint and with Biome, React Router in a Turborepo with Oxlint, Nuxt with
+Biome, SvelteKit in a Vite+ monorepo, Vite on Svelte with Tabler's icons, TanStack Start on
+Solid with Biome, Vite on Solid 2 with Oxlint, Analog with ESLint and the Angular CLI with
+ESLint and with Biome, on every change to this repository. Every other skeleton, each with a
+base, a style and an icon library, is installed weekly.
 
 An icon is your icon library's own component where the library has a package for
 your framework. Where it has none, and on Angular for every library, `ui add`

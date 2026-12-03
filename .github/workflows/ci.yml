@@ -241,7 +241,7 @@ jobs:
   # templates the build job packed), `add`, built, linted, type-checked, the lockfile validated, for
   # every framework on each of its bases (ui-sdk and Kirana Primitives among them; not Solid on ui-sdk,
   # which needs a Solid 2 template). `scripts/install-smoke.ts`'s list in four shards side by side
-  # (`--shard`), four combinations each; `vp run install` runs it whole.
+  # (`--shard`), four or five combinations each; `vp run install` runs it whole.
   install:
     runs-on: ubuntu-26.04
     name: install (${{ matrix.shard }}/4)
