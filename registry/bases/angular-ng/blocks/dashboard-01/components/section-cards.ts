@@ -85,7 +85,7 @@ const styles = {
     gap: space[2],
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -122,7 +122,7 @@ const styles = {
     gap: space[2],
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -159,7 +159,7 @@ const styles = {
     gap: space[2],
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     width: space[4],
     height: space[4],
   }),
@@ -196,7 +196,7 @@ const styles = {
     gap: space[2],
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder4: css({
+  icon4: css({
     width: space[4],
     height: space[4],
   }),
@@ -249,7 +249,7 @@ const styles = {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              [sx]="styles.iconPlaceholder"
+              [sx]="styles.icon"
             ></svg>
           </div>
           <div [sx]="styles.div3">Visitors for the last 6 months</div>
@@ -283,7 +283,7 @@ const styles = {
               hugeicons="ChartDownIcon"
               phosphor="TrendDownIcon"
               remixicon="RiArrowDownLine"
-              [sx]="styles.iconPlaceholder2"
+              [sx]="styles.icon2"
             ></svg>
           </div>
           <div [sx]="styles.div5">Acquisition needs attention</div>
@@ -317,7 +317,7 @@ const styles = {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              [sx]="styles.iconPlaceholder3"
+              [sx]="styles.icon3"
             ></svg>
           </div>
           <div [sx]="styles.div7">Engagement exceed targets</div>
@@ -351,7 +351,7 @@ const styles = {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              [sx]="styles.iconPlaceholder4"
+              [sx]="styles.icon4"
             ></svg>
           </div>
           <div [sx]="styles.div9">Meets growth projections</div>

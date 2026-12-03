@@ -41,7 +41,7 @@ const styles = {
     borderRadius: radius.lg,
     backgroundColor: theme.muted,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -87,7 +87,7 @@ const styles = {
     borderRadius: radius.lg,
     backgroundColor: theme.muted,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -133,7 +133,7 @@ const styles = {
     borderRadius: radius.lg,
     backgroundColor: theme.muted,
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -180,7 +180,7 @@ const styles = {
     borderRadius: radius.lg,
     backgroundColor: theme.muted,
   }),
-  iconPlaceholder4: css({
+  icon4: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -226,7 +226,7 @@ const styles = {
     borderRadius: radius.lg,
     backgroundColor: theme.muted,
   }),
-  iconPlaceholder5: css({
+  icon5: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -302,7 +302,7 @@ const styles = {
                 <div [sx]="styles.div">
                   <svg
                     iconPlaceholder
-                    [sx]="styles.iconPlaceholder"
+                    [sx]="styles.icon"
                     lucide="CoffeeIcon"
                     tabler="IconCoffee"
                     hugeicons="CoffeeIcon"
@@ -353,7 +353,7 @@ const styles = {
                 <div [sx]="styles.div3">
                   <svg
                     iconPlaceholder
-                    [sx]="styles.iconPlaceholder2"
+                    [sx]="styles.icon2"
                     lucide="ShoppingCartIcon"
                     tabler="IconShoppingCart"
                     hugeicons="ShoppingCart01Icon"
@@ -404,7 +404,7 @@ const styles = {
                 <div [sx]="styles.div5">
                   <svg
                     iconPlaceholder
-                    [sx]="styles.iconPlaceholder3"
+                    [sx]="styles.icon3"
                     lucide="WalletIcon"
                     tabler="IconWallet"
                     hugeicons="Wallet01Icon"
@@ -455,7 +455,7 @@ const styles = {
                 <div [sx]="styles.div7">
                   <svg
                     iconPlaceholder
-                    [sx]="styles.iconPlaceholder4"
+                    [sx]="styles.icon4"
                     lucide="CarIcon"
                     tabler="IconCar"
                     hugeicons="Car01Icon"
@@ -506,7 +506,7 @@ const styles = {
                 <div [sx]="styles.div9">
                   <svg
                     iconPlaceholder
-                    [sx]="styles.iconPlaceholder5"
+                    [sx]="styles.icon5"
                     lucide="TvIcon"
                     tabler="IconDeviceTv"
                     hugeicons="Tv01Icon"

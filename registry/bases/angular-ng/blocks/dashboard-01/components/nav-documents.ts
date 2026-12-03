@@ -47,7 +47,7 @@ const styles = {
   sidebarMenuButton: css({
     color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
   }),
-  iconPlaceholder: css({
+  icon: css({
     color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
   }),
 }
@@ -153,7 +153,7 @@ const styles = {
               hugeicons="MoreHorizontalCircle01Icon"
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
-              [sx]="styles.iconPlaceholder"
+              [sx]="styles.icon"
             ></svg>
             <span>More</span>
           </button>

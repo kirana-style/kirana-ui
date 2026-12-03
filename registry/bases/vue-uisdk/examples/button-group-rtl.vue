@@ -27,7 +27,7 @@ const styles = {
   buttonGroup: css({
     display: { "*": null, base: "none", [breakpoint.sm]: "flex" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     rotate: { ":dir(rtl)": "180deg" },
   }),
   dropdownMenuContent: css({
@@ -104,7 +104,7 @@ const label = ref("personal")
                 hugeicons="ArrowLeft01Icon"
                 phosphor="ArrowLeftIcon"
                 remixicon="RiArrowLeftLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
             </Button>
           </ButtonGroup>

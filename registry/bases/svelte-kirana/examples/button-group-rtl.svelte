@@ -26,7 +26,7 @@
     buttonGroup: css({
       display: { "*": null, base: "none", [breakpoint.sm]: "flex" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "180deg" },
     }),
     dropdownMenuContent: css({
@@ -96,7 +96,7 @@
       <ButtonGroup>
         <ButtonGroup sx={styles.buttonGroup}>
           <Button variant="outline" size="icon" aria-label="Go Back">
-            <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" sx={styles.icon} />
           </Button>
         </ButtonGroup>
         <ButtonGroup>

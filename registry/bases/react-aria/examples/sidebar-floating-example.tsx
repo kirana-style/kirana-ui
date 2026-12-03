@@ -52,7 +52,7 @@ const styles = {
     backgroundColor: { '[aria-expanded="true"]': theme.sidebarAccent },
     color: { '[aria-expanded="true"]': theme.sidebarAccentForeground },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   card: css({
@@ -288,7 +288,7 @@ export default function SidebarFloatingExample() {
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </SidebarMenuButton>
                     {item.items?.length ? (

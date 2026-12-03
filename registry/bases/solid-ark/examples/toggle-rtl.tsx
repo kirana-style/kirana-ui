@@ -10,7 +10,7 @@ import type { Translations } from "../components/language-selector"
 
 export default function ToggleRtl() {
   const styles = {
-    iconPlaceholder: css({
+    icon: css({
       // The icon fills while the toggle is pressed.
       fill: { [IN_PRESSED_TOGGLE]: theme.foreground },
     }),
@@ -54,7 +54,7 @@ export default function ToggleRtl() {
             hugeicons="BookmarkIcon"
             phosphor="BookmarkIcon"
             remixicon="RiBookmarkLine"
-            {...styleProps(styles.iconPlaceholder)}
+            {...styleProps(styles.icon)}
           />{" "}
           {translation.t.label}
         </Toggle>

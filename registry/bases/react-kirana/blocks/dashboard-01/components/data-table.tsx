@@ -156,7 +156,7 @@ const styles = {
     paddingInline: { "*": null, base: space["1.5"] },
     color: theme.mutedForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     fill: `light-dark(${color.green[500]}, ${color.green[400]})`,
   }),
   div4: css({
@@ -732,7 +732,7 @@ const columns = columnHelper.columns([
             hugeicons="CheckmarkCircle01Icon"
             phosphor="CheckCircleIcon"
             remixicon="RiCheckboxCircleFill"
-            {...styleProps(styles.iconPlaceholder)}
+            {...styleProps(styles.icon)}
           />
         ) : (
           <IconPlaceholder

@@ -32,7 +32,7 @@
     codeBlockFooter: css({
       justifyContent: { "*": null, base: "center" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       transitionDuration: duration[150],
       transitionProperty: "transform, translate, scale, rotate",
       transitionTimingFunction: easing.inOut,
@@ -95,7 +95,7 @@ export function Chat() {
       </CodeBlockContent>
       <CodeBlockFooter sx={styles.codeBlockFooter}>
         <Button variant="ghost" size="xs" aria-expanded={expanded} aria-controls={id} onclick={() => (expanded = !expanded)}>
-          <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={[styles.iconPlaceholder, expanded && styles.expanded]} />
+          <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={[styles.icon, expanded && styles.expanded]} />
           {expanded ? "Show less" : "Show more"}
         </Button>
       </CodeBlockFooter>

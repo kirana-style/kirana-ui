@@ -36,7 +36,7 @@ const styles = {
   codeBlockFooter: css({
     justifyContent: { "*": null, base: "center" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     transitionDuration: duration[150],
     transitionProperty: "transform, translate, scale, rotate",
     transitionTimingFunction: easing.inOut,
@@ -119,7 +119,7 @@ const id = useId()
               hugeicons="ArrowDown01Icon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
-              :sx="[styles.iconPlaceholder, expanded && styles.expanded]"
+              :sx="[styles.icon, expanded && styles.expanded]"
             />
             {{ expanded ? "Show less" : "Show more" }}
           </Button>

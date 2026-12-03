@@ -36,7 +36,7 @@
       display: "flex",
       gap: space[2],
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginTop: space["0.5"],
       width: space[4],
       height: space[4],
@@ -47,7 +47,7 @@
       display: "flex",
       gap: space[2],
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       marginTop: space["0.5"],
       width: space[4],
       height: space[4],
@@ -58,7 +58,7 @@
       display: "flex",
       gap: space[2],
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       marginTop: space["0.5"],
       width: space[4],
       height: space[4],
@@ -93,19 +93,19 @@
     <CardContent>
       <ul sx={styles.ul}>
         <li sx={styles.li}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
+          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
           <span>
             Choose a schedule (daily, or weekly).
           </span>
         </li>
         <li sx={styles.li2}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder2} />
+          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
           <span>
             Send to channels or specific teammates.
           </span>
         </li>
         <li sx={styles.li3}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder3} />
+          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon3} />
           <span>
             Include charts, tables, and key metrics.
           </span>

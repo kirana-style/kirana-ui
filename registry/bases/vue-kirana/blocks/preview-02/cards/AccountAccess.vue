@@ -49,7 +49,7 @@ const styles = {
   button: css({
     width: { "*": null, base: "100%" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     color: theme.destructive,
   }),
   itemDescription: css({
@@ -58,7 +58,7 @@ const styles = {
     display: { "*": null, base: "-webkit-box" },
     overflow: { "*": null, base: "hidden" },
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -107,7 +107,7 @@ const styles = {
               hugeicons="AlertCircleIcon"
               phosphor="WarningCircleIcon"
               remixicon="RiErrorWarningLine"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
             />
           </ItemMedia>
           <ItemContent>
@@ -122,7 +122,7 @@ const styles = {
             hugeicons="ArrowRight01Icon"
             phosphor="ArrowRightIcon"
             remixicon="RiArrowRightLine"
-            :sx="styles.iconPlaceholder2"
+            :sx="styles.icon2"
           />
         </a>
       </Item>

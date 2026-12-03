@@ -57,7 +57,7 @@
       },
       backgroundColor: { ":hover": theme.sidebarAccent },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       transitionDuration: duration[150],
       transitionProperty: "transform, translate, scale, rotate",
@@ -222,7 +222,7 @@
             {#snippet asChild(props)}
               <CollapsibleTrigger {...props()}>
                 {item.title}
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
+                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
               </CollapsibleTrigger>
             {/snippet}
           </SidebarGroupLabel>

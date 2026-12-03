@@ -50,7 +50,7 @@ export default function SidebarExample() {
       fontSize: { "*": null, base: fontSize.sm },
       lineHeight: { [axes.style.lyra]: lineHeight.sm },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
     }),
     sidebarGroup: css({
@@ -76,7 +76,7 @@ export default function SidebarExample() {
     sidebarInput: css({
       paddingInlineStart: inEveryStyle({ base: space[8] }),
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       pointerEvents: "none",
       position: "absolute",
       top: "50%",
@@ -317,7 +317,7 @@ export default function SidebarExample() {
                             hugeicons="Tick02Icon"
                             phosphor="CheckIcon"
                             remixicon="RiCheckLine"
-                            {...styleProps(styles.iconPlaceholder)}
+                            {...styleProps(styles.icon)}
                           />
                         </Show>
                       </DropdownMenuItem>
@@ -344,7 +344,7 @@ export default function SidebarExample() {
                   hugeicons="SearchIcon"
                   phosphor="MagnifyingGlassIcon"
                   remixicon="RiSearchLine"
-                  {...styleProps(styles.iconPlaceholder2)}
+                  {...styleProps(styles.icon2)}
                 />
               </SidebarGroupContent>
             </SidebarGroup>

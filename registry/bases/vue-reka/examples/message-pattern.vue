@@ -35,10 +35,10 @@ const styles = {
   messageFooter: css({
     paddingInline: { "*": null, base: space["0"] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     fill: "currentColor",
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     fill: "currentColor",
   }),
 }
@@ -132,7 +132,7 @@ function copy() {
                 hugeicons="ThumbsUpIcon"
                 phosphor="ThumbsUpIcon"
                 remixicon="RiThumbUpLine"
-                :sx="feedback === 'like' && styles.iconPlaceholder"
+                :sx="feedback === 'like' && styles.icon"
               />
             </MessageAction>
             <MessageAction
@@ -148,7 +148,7 @@ function copy() {
                 hugeicons="ThumbsDownIcon"
                 phosphor="ThumbsDownIcon"
                 remixicon="RiThumbDownLine"
-                :sx="feedback === 'dislike' && styles.iconPlaceholder2"
+                :sx="feedback === 'dislike' && styles.icon2"
               />
             </MessageAction>
             <MessageAction label="Retry">

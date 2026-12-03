@@ -38,7 +38,7 @@
       paddingInline: { "*": null, base: space["1.5"] },
       paddingBlock: { "*": null, base: space["1.5"] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: { "*": null, base: space[5] },
       height: { "*": null, base: space[5] },
     }),
@@ -261,7 +261,7 @@
         <SidebarMenuButton sx={styles.sidebarMenuButton}>
           {#snippet asChild(props)}
             <a {...props()} href="#">
-              <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.iconPlaceholder} />
+              <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.icon} />
               <span sx={styles.appSidebarSpan}>
                 Acme Inc.
               </span>

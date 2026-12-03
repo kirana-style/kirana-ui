@@ -35,10 +35,10 @@ const styles = {
   messageFooter: css({
     paddingInline: { "*": null, base: space["0"] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     fill: "currentColor",
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     fill: "currentColor",
   }),
 }
@@ -140,7 +140,7 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
                   hugeicons="ThumbsUpIcon"
                   phosphor="ThumbsUpIcon"
                   remixicon="RiThumbUpLine"
-                  [sx]="feedback() === 'like' && styles.iconPlaceholder"
+                  [sx]="feedback() === 'like' && styles.icon"
                 ></svg>
               </kui-message-action>
               <kui-message-action
@@ -157,7 +157,7 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
                   hugeicons="ThumbsDownIcon"
                   phosphor="ThumbsDownIcon"
                   remixicon="RiThumbDownLine"
-                  [sx]="feedback() === 'dislike' && styles.iconPlaceholder2"
+                  [sx]="feedback() === 'dislike' && styles.icon2"
                 ></svg>
               </kui-message-action>
               <kui-message-action label="Retry">

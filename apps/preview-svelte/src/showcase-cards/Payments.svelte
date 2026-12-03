@@ -53,7 +53,7 @@
     div: css({
       width: "100%",
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -62,7 +62,7 @@
     div2: css({
       width: "100%",
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -71,7 +71,7 @@
     div3: css({
       width: "100%",
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -143,7 +143,7 @@
                   Adjust how much you can send from your balance.
                 </ItemDescription>
               </ItemContent>
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
+              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
             </a>
           {/snippet}
         </Item>
@@ -163,7 +163,7 @@
                   Set up a transfer to send at a later date.
                 </ItemDescription>
               </ItemContent>
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder2} />
+              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
             </a>
           {/snippet}
         </Item>
@@ -183,7 +183,7 @@
                   Manage your repeated card transactions.
                 </ItemDescription>
               </ItemContent>
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder3} />
+              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon3} />
             </a>
           {/snippet}
         </Item>

@@ -39,7 +39,7 @@ const styles = {
     },
     backgroundColor: { ":hover": theme.sidebarAccent },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     transitionDuration: duration[150],
     transitionProperty: "transform, translate, scale, rotate",
@@ -67,7 +67,7 @@ const styles = {
       display: { base: "none", '[data-active="true"]': "block" },
     },
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[3],
     height: space[3],
   }),
@@ -97,7 +97,7 @@ const { calendars } = defineProps<{
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
             />
           </CollapsibleTrigger>
         </SidebarGroupLabel>
@@ -116,7 +116,7 @@ const { calendars } = defineProps<{
                       hugeicons="Tick02Icon"
                       phosphor="CheckIcon"
                       remixicon="RiCheckLine"
-                      :sx="styles.iconPlaceholder2"
+                      :sx="styles.icon2"
                     />
                   </div>
                   {{ item }}

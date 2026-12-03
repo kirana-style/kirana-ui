@@ -47,25 +47,25 @@ const styles = {
     whiteSpace: "nowrap",
     width: "1px",
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
     color: theme.mutedForeground,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
     color: theme.mutedForeground,
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
     color: theme.mutedForeground,
   }),
-  iconPlaceholder4: css({
+  icon4: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -170,7 +170,7 @@ const styles = {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              [sx]="styles.iconPlaceholder"
+              [sx]="styles.icon"
             ></svg>
           </a>
           <a kuiItem variant="muted" href="#">
@@ -197,7 +197,7 @@ const styles = {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              [sx]="styles.iconPlaceholder2"
+              [sx]="styles.icon2"
             ></svg>
           </a>
           <a kuiItem variant="muted" href="#">
@@ -222,7 +222,7 @@ const styles = {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              [sx]="styles.iconPlaceholder3"
+              [sx]="styles.icon3"
             ></svg>
           </a>
           <a kuiItem variant="muted" href="#">
@@ -247,7 +247,7 @@ const styles = {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              [sx]="styles.iconPlaceholder4"
+              [sx]="styles.icon4"
             ></svg>
           </a>
         </div>

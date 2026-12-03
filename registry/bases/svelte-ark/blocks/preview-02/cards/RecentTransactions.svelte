@@ -40,7 +40,7 @@
       borderRadius: radius.lg,
       backgroundColor: theme.muted,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -86,7 +86,7 @@
       borderRadius: radius.lg,
       backgroundColor: theme.muted,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -132,7 +132,7 @@
       borderRadius: radius.lg,
       backgroundColor: theme.muted,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -179,7 +179,7 @@
       borderRadius: radius.lg,
       backgroundColor: theme.muted,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -225,7 +225,7 @@
       borderRadius: radius.lg,
       backgroundColor: theme.muted,
     }),
-    iconPlaceholder5: css({
+    icon5: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -282,7 +282,7 @@
         <TableRow>
           <TableCell sx={styles.tableCell}>
             <div sx={styles.div}>
-              <IconPlaceholder sx={styles.iconPlaceholder} lucide="CoffeeIcon" tabler="IconCoffee" hugeicons="CoffeeIcon" phosphor="CoffeeIcon" remixicon="RiCupLine" />
+              <IconPlaceholder sx={styles.icon} lucide="CoffeeIcon" tabler="IconCoffee" hugeicons="CoffeeIcon" phosphor="CoffeeIcon" remixicon="RiCupLine" />
             </div>
           </TableCell>
           <TableCell>
@@ -333,7 +333,7 @@
         <TableRow>
           <TableCell sx={styles.tableCell5}>
             <div sx={styles.div3}>
-              <IconPlaceholder sx={styles.iconPlaceholder2} lucide="ShoppingCartIcon" tabler="IconShoppingCart" hugeicons="ShoppingCart01Icon" phosphor="ShoppingCartIcon" remixicon="RiShoppingCartLine" />
+              <IconPlaceholder sx={styles.icon2} lucide="ShoppingCartIcon" tabler="IconShoppingCart" hugeicons="ShoppingCart01Icon" phosphor="ShoppingCartIcon" remixicon="RiShoppingCartLine" />
             </div>
           </TableCell>
           <TableCell>
@@ -384,7 +384,7 @@
         <TableRow>
           <TableCell sx={styles.tableCell9}>
             <div sx={styles.div5}>
-              <IconPlaceholder sx={styles.iconPlaceholder3} lucide="WalletIcon" tabler="IconWallet" hugeicons="Wallet01Icon" phosphor="WalletIcon" remixicon="RiWalletLine" />
+              <IconPlaceholder sx={styles.icon3} lucide="WalletIcon" tabler="IconWallet" hugeicons="Wallet01Icon" phosphor="WalletIcon" remixicon="RiWalletLine" />
             </div>
           </TableCell>
           <TableCell>
@@ -435,7 +435,7 @@
         <TableRow>
           <TableCell sx={styles.tableCell13}>
             <div sx={styles.div7}>
-              <IconPlaceholder sx={styles.iconPlaceholder4} lucide="CarIcon" tabler="IconCar" hugeicons="Car01Icon" phosphor="CarIcon" remixicon="RiCarLine" />
+              <IconPlaceholder sx={styles.icon4} lucide="CarIcon" tabler="IconCar" hugeicons="Car01Icon" phosphor="CarIcon" remixicon="RiCarLine" />
             </div>
           </TableCell>
           <TableCell>
@@ -486,7 +486,7 @@
         <TableRow>
           <TableCell sx={styles.tableCell17}>
             <div sx={styles.div9}>
-              <IconPlaceholder sx={styles.iconPlaceholder5} lucide="TvIcon" tabler="IconDeviceTv" hugeicons="Tv01Icon" phosphor="TelevisionIcon" remixicon="RiTvLine" />
+              <IconPlaceholder sx={styles.icon5} lucide="TvIcon" tabler="IconDeviceTv" hugeicons="Tv01Icon" phosphor="TelevisionIcon" remixicon="RiTvLine" />
             </div>
           </TableCell>
           <TableCell>

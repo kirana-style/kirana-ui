@@ -36,10 +36,10 @@ const styles = {
   messageFooter: css({
     paddingInline: { "*": null, base: space["0"] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     fill: "currentColor",
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     fill: "currentColor",
   }),
 }
@@ -140,7 +140,7 @@ export default function MessagePattern() {
                   hugeicons="ThumbsUpIcon"
                   phosphor="ThumbsUpIcon"
                   remixicon="RiThumbUpLine"
-                  {...styleProps(feedback === "like" && styles.iconPlaceholder)}
+                  {...styleProps(feedback === "like" && styles.icon)}
                 />
               </MessageAction>
               <MessageAction
@@ -156,9 +156,7 @@ export default function MessagePattern() {
                   hugeicons="ThumbsDownIcon"
                   phosphor="ThumbsDownIcon"
                   remixicon="RiThumbDownLine"
-                  {...styleProps(
-                    feedback === "dislike" && styles.iconPlaceholder2
-                  )}
+                  {...styleProps(feedback === "dislike" && styles.icon2)}
                 />
               </MessageAction>
               <MessageAction label="Retry">

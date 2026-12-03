@@ -93,7 +93,7 @@ export function AppSidebar(props: {
       backgroundColor: theme.sidebarPrimary,
       color: theme.sidebarPrimaryForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -401,7 +401,7 @@ export function AppSidebar(props: {
                           hugeicons="CommandIcon"
                           phosphor="CommandIcon"
                           remixicon="RiCommandLine"
-                          {...styleProps(styles.iconPlaceholder)}
+                          {...styleProps(styles.icon)}
                         />
                       </div>
                       <div sx={styles.div2}>

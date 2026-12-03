@@ -21,7 +21,7 @@ const styles = {
   sidebarMenuButton: css({
     backgroundColor: { '[aria-expanded="true"]': theme.muted },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   dropdownMenu: css({
@@ -59,7 +59,7 @@ export function NavMain({
                   hugeicons="MoreHorizontalCircle01Icon"
                   phosphor="DotsThreeOutlineIcon"
                   remixicon="RiMoreLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </SidebarMenuButton>
               {item.items?.length ? (

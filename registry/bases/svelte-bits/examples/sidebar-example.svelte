@@ -49,7 +49,7 @@
       fontSize: { "*": null, base: fontSize.sm },
       lineHeight: { [axes.style.lyra]: lineHeight.sm },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
     }),
     sidebarGroup: css({
@@ -75,7 +75,7 @@
     sidebarInput: css({
       paddingInlineStart: inEveryStyle({ base: space[8] }),
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       pointerEvents: "none",
       position: "absolute",
       top: "50%",
@@ -297,7 +297,7 @@
                 <DropdownMenuItem onSelect={() => (selectedVersion = version)}>
                   v{version}
                   {#if version === selectedVersion}
-                    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.iconPlaceholder} />
+                    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.icon} />
                   {/if}
                 </DropdownMenuItem>
               {/each}
@@ -312,7 +312,7 @@
               Search
             </Label>
             <SidebarInput id="search" placeholder="Search the docs..." sx={styles.sidebarInput} />
-            <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.iconPlaceholder2} />
+            <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.icon2} />
           </SidebarGroupContent>
         </SidebarGroup>
       </form>

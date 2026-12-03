@@ -35,7 +35,7 @@ const styles = {
     // `pl-*` for the icon, over Input's own padding in every style.
     paddingInlineStart: inEveryStyle({ base: space[8] }),
   }),
-  iconPlaceholder: css({
+  icon: css({
     pointerEvents: "none",
     position: "absolute",
     top: "50%",
@@ -66,7 +66,7 @@ const styles = {
           hugeicons="SearchIcon"
           phosphor="MagnifyingGlassIcon"
           remixicon="RiSearchLine"
-          :sx="styles.iconPlaceholder"
+          :sx="styles.icon"
         />
       </SidebarGroupContent>
     </SidebarGroup>

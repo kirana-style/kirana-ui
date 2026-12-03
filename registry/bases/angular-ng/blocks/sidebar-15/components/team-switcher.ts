@@ -50,7 +50,7 @@ const styles = {
     whiteSpace: "nowrap",
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder: css({
+  icon: css({
     opacity: "50%",
   }),
   dropdownMenuContent: css({
@@ -95,7 +95,7 @@ const styles = {
     borderColor: theme.border,
     backgroundColor: theme.background,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -149,7 +149,7 @@ const styles = {
                 hugeicons="ArrowDown01Icon"
                 phosphor="CaretDownIcon"
                 remixicon="RiArrowDownSLine"
-                [sx]="styles.iconPlaceholder"
+                [sx]="styles.icon"
               ></svg>
             </button>
             <div
@@ -190,7 +190,7 @@ const styles = {
                       hugeicons="PlusSignIcon"
                       phosphor="PlusIcon"
                       remixicon="RiAddLine"
-                      [sx]="styles.iconPlaceholder2"
+                      [sx]="styles.icon2"
                     ></svg>
                   </div>
                   <div [sx]="styles.div4">Add team</div>

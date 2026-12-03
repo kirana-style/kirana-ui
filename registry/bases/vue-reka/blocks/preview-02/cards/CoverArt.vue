@@ -45,7 +45,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[10],
     height: space[10],
     color: `color-mix(in oklab, ${theme.mutedForeground} 50%, transparent)`,
@@ -100,7 +100,7 @@ const styles = {
             hugeicons="Image01Icon"
             phosphor="ImageIcon"
             remixicon="RiImageLine"
-            :sx="styles.iconPlaceholder"
+            :sx="styles.icon"
           />
         </label>
       </Item>

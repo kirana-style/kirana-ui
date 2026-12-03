@@ -49,7 +49,7 @@
     button: css({
       width: { "*": null, base: "100%" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: theme.destructive,
     }),
     itemDescription: css({
@@ -58,7 +58,7 @@
       display: { "*": null, base: "-webkit-box" },
       overflow: { "*": null, base: "hidden" },
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -104,7 +104,7 @@
       {#snippet asChild(props)}
         <a {...props()} href="#">
           <ItemMedia variant="icon">
-            <IconPlaceholder lucide="AlertCircleIcon" tabler="IconAlertCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="AlertCircleIcon" tabler="IconAlertCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" sx={styles.icon} />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>
@@ -114,7 +114,7 @@
               Archive account and remove catalog
             </ItemDescription>
           </ItemContent>
-          <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" sx={styles.iconPlaceholder2} />
+          <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" sx={styles.icon2} />
         </a>
       {/snippet}
     </Item>

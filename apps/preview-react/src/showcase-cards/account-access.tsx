@@ -52,7 +52,7 @@ const styles = {
   button: css({
     width: { "*": null, base: "100%" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     color: theme.destructive,
   }),
   itemDescription: css({
@@ -61,7 +61,7 @@ const styles = {
     display: { "*": null, base: "-webkit-box" },
     overflow: { "*": null, base: "hidden" },
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -122,7 +122,7 @@ export function AccountAccess() {
               hugeicons="AlertCircleIcon"
               phosphor="WarningCircleIcon"
               remixicon="RiErrorWarningLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
           </ItemMedia>
           <ItemContent>
@@ -137,7 +137,7 @@ export function AccountAccess() {
             hugeicons="ArrowRight01Icon"
             phosphor="CaretRightIcon"
             remixicon="RiArrowRightSLine"
-            {...styleProps(styles.iconPlaceholder2)}
+            {...styleProps(styles.icon2)}
           />
         </Item>
       </CardFooter>

@@ -17,7 +17,7 @@ export default function ButtonRtl() {
       gap: space[2],
       flexDirection: { [breakpoint.md]: "row" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "180deg" },
     }),
   }
@@ -68,7 +68,7 @@ export default function ButtonRtl() {
               hugeicons="ArrowRight01Icon"
               phosphor="ArrowRightIcon"
               remixicon="RiArrowRightLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
               data-icon="inline-end"
             />
           </Button>

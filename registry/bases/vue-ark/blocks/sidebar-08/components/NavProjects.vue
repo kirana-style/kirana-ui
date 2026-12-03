@@ -43,13 +43,13 @@ const styles = {
   dropdownMenuContent: css({
     width: { "*": null, base: space[48] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     color: theme.mutedForeground,
   }),
 }
@@ -108,7 +108,7 @@ const { isMobile } = useSidebar()
                 hugeicons="FolderIcon"
                 phosphor="FolderIcon"
                 remixicon="RiFolderLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
               <span> View Project </span>
             </DropdownMenuItem>
@@ -119,7 +119,7 @@ const { isMobile } = useSidebar()
                 hugeicons="Share03Icon"
                 phosphor="ShareIcon"
                 remixicon="RiShareLine"
-                :sx="styles.iconPlaceholder2"
+                :sx="styles.icon2"
               />
               <span> Share Project </span>
             </DropdownMenuItem>
@@ -131,7 +131,7 @@ const { isMobile } = useSidebar()
                 hugeicons="Delete02Icon"
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
-                :sx="styles.iconPlaceholder3"
+                :sx="styles.icon3"
               />
               <span> Delete Project </span>
             </DropdownMenuItem>

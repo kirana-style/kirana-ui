@@ -11,7 +11,7 @@ import { DirectionProvider } from "../ui/direction"
 import { Toggle } from "../ui/toggle"
 
 const styles = {
-  iconPlaceholder: css({
+  icon: css({
     // The icon fills while the toggle is pressed.
     fill: { [IN_PRESSED_TOGGLE]: theme.foreground },
   }),
@@ -58,7 +58,7 @@ const translations: Translations = {
             hugeicons="BookmarkIcon"
             phosphor="BookmarkIcon"
             remixicon="RiBookmarkLine"
-            [sx]="styles.iconPlaceholder"
+            [sx]="styles.icon"
           ></svg>
           {{ t().label }}
         </button>

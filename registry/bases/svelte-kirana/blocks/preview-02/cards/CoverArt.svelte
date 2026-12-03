@@ -45,7 +45,7 @@
       alignItems: "center",
       justifyContent: "center",
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[10],
       height: space[10],
       color: `color-mix(in oklab, ${theme.mutedForeground} 50%, transparent)`,
@@ -95,7 +95,7 @@
     </Label>
     <Item sx={styles.item} variant="outline">
       <label for="cover-art" sx={styles.label2}>
-        <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" sx={styles.iconPlaceholder} />
+        <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" sx={styles.icon} />
       </label>
     </Item>
     <input id="cover-art" type="file" accept="image/jpeg,image/png" sx={styles.input} />

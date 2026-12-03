@@ -53,7 +53,7 @@ export default function Payments() {
     div: css({
       width: "100%",
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -62,7 +62,7 @@ export default function Payments() {
     div2: css({
       width: "100%",
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -71,7 +71,7 @@ export default function Payments() {
     div3: css({
       width: "100%",
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -153,7 +153,7 @@ export default function Payments() {
                     hugeicons="ArrowRight01Icon"
                     phosphor="CaretRightIcon"
                     remixicon="RiArrowRightSLine"
-                    {...styleProps(styles.iconPlaceholder)}
+                    {...styleProps(styles.icon)}
                   />
                 </a>
               )}
@@ -185,7 +185,7 @@ export default function Payments() {
                     hugeicons="ArrowRight01Icon"
                     phosphor="CaretRightIcon"
                     remixicon="RiArrowRightSLine"
-                    {...styleProps(styles.iconPlaceholder2)}
+                    {...styleProps(styles.icon2)}
                   />
                 </a>
               )}
@@ -217,7 +217,7 @@ export default function Payments() {
                     hugeicons="ArrowRight01Icon"
                     phosphor="CaretRightIcon"
                     remixicon="RiArrowRightSLine"
-                    {...styleProps(styles.iconPlaceholder3)}
+                    {...styleProps(styles.icon3)}
                   />
                 </a>
               )}

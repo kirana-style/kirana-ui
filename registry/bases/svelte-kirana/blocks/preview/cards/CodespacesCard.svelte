@@ -93,7 +93,7 @@
     itemTitle: css({
       gap: { "*": null, base: space[2] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -307,7 +307,7 @@
         <Item size="sm" sx={styles.item2}>
           <ItemContent>
             <ItemTitle sx={styles.itemTitle}>
-              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" sx={styles.iconPlaceholder} />
+              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" sx={styles.icon} />
               Clone
             </ItemTitle>
           </ItemContent>

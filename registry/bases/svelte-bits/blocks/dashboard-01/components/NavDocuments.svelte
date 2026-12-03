@@ -69,7 +69,7 @@
     sidebarMenuButton: css({
       color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
     }),
   }
@@ -133,7 +133,7 @@
     {/each}
     <SidebarMenuItem>
       <SidebarMenuButton sx={styles.sidebarMenuButton}>
-        <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.iconPlaceholder} />
+        <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.icon} />
         <span>
           More
         </span>

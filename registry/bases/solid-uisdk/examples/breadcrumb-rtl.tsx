@@ -28,7 +28,7 @@ export default function BreadcrumbRtl() {
       alignItems: { "*": null, base: "center" },
       gap: { "*": null, base: space[1] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space["3.5"],
       height: space["3.5"],
     }),
@@ -111,7 +111,7 @@ export default function BreadcrumbRtl() {
                         phosphor="CaretDownIcon"
                         remixicon="RiArrowDownSLine"
                         data-icon="inline-end"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </button>
                   )}

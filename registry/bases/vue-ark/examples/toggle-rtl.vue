@@ -10,7 +10,7 @@ import { theme } from "../../../core/tokens"
 import { page } from "../../../styles/page.styles"
 
 const styles = {
-  iconPlaceholder: css({
+  icon: css({
     // The icon fills while the toggle is pressed.
     fill: { [IN_PRESSED_TOGGLE]: theme.foreground },
   }),
@@ -55,7 +55,7 @@ const { dir, t, locale } = useTranslation(translations, "ar")
           hugeicons="BookmarkIcon"
           phosphor="BookmarkIcon"
           remixicon="RiBookmarkLine"
-          :sx="styles.iconPlaceholder"
+          :sx="styles.icon"
         />
         {{ t.label }}
       </Toggle>

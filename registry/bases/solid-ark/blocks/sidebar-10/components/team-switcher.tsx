@@ -64,7 +64,7 @@ export function TeamSwitcher(props: {
       whiteSpace: "nowrap",
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder: css({
+    icon: css({
       opacity: "50%",
     }),
     dropdownMenuContent: css({
@@ -109,7 +109,7 @@ export function TeamSwitcher(props: {
       borderColor: theme.border,
       backgroundColor: theme.background,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -146,7 +146,7 @@ export function TeamSwitcher(props: {
                     hugeicons="ArrowDown01Icon"
                     phosphor="CaretDownIcon"
                     remixicon="RiArrowDownSLine"
-                    {...styleProps(styles.iconPlaceholder)}
+                    {...styleProps(styles.icon)}
                   />
                 </SidebarMenuButton>
               )}
@@ -190,7 +190,7 @@ export function TeamSwitcher(props: {
                       hugeicons="PlusSignIcon"
                       phosphor="PlusIcon"
                       remixicon="RiAddLine"
-                      {...styleProps(styles.iconPlaceholder2)}
+                      {...styleProps(styles.icon2)}
                     />
                   </div>
                   <div sx={styles.div4}>Add team</div>

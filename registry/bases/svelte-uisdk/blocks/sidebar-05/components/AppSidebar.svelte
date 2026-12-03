@@ -48,7 +48,7 @@
       backgroundColor: theme.sidebarPrimary,
       color: theme.sidebarPrimaryForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -61,11 +61,11 @@
     appSidebarSpan: css({
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       marginLeft: "auto",
       display: { [sidebarMenuButton.within('[aria-expanded="true"]')]: "none" },
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       marginLeft: "auto",
       display: {
         base: "none",
@@ -223,7 +223,7 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.iconPlaceholder} />
+                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
               </div>
               <div sx={styles.div2}>
                 <span sx={styles.appSidebarSpan}>
@@ -250,8 +250,8 @@
                 {#snippet asChild(props)}
                   <CollapsibleTrigger {...props()}>
                     {item.title}
-                    <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.iconPlaceholder2} />
-                    <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" sx={styles.iconPlaceholder3} />
+                    <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.icon2} />
+                    <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" sx={styles.icon3} />
                   </CollapsibleTrigger>
                 {/snippet}
               </SidebarMenuButton>

@@ -18,7 +18,7 @@ import { Badge } from "../../../ui/badge"
           hugeicons="CheckmarkCircle01Icon"
           phosphor="CheckCircleIcon"
           remixicon="RiCheckboxCircleFill"
-          [sx]="styles.iconPlaceholder"
+          [sx]="styles.icon"
         ></svg>
       } @else {
         <svg

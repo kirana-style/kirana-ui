@@ -53,7 +53,7 @@ const styles = {
   div: css({
     width: "100%",
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -62,7 +62,7 @@ const styles = {
   div2: css({
     width: "100%",
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -71,7 +71,7 @@ const styles = {
   div3: css({
     width: "100%",
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     width: space[4],
     height: space[4],
     flexShrink: "0",
@@ -149,7 +149,7 @@ const styles = {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
             </a>
           </Item>
@@ -178,7 +178,7 @@ const styles = {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                :sx="styles.iconPlaceholder2"
+                :sx="styles.icon2"
               />
             </a>
           </Item>
@@ -207,7 +207,7 @@ const styles = {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                :sx="styles.iconPlaceholder3"
+                :sx="styles.icon3"
               />
             </a>
           </Item>

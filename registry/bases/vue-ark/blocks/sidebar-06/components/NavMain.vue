@@ -21,7 +21,7 @@ const styles = {
   sidebarMenuButton: css({
     backgroundColor: { '[aria-expanded="true"]': theme.muted },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   dropdownMenuContent: css({
@@ -59,7 +59,7 @@ const { isMobile } = useSidebar()
                 hugeicons="MoreHorizontalCircle01Icon"
                 phosphor="DotsThreeOutlineIcon"
                 remixicon="RiMoreLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
             </SidebarMenuButton>
           </DropdownMenuTrigger>

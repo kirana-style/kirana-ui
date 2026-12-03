@@ -99,7 +99,7 @@
       fontSize: fontSize.xs,
       lineHeight: lineHeight.xs,
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       width: space[4],
       height: space[4],
@@ -175,7 +175,7 @@
                 {user.email}
               </span>
             </div>
-            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.icon} />
           </SidebarMenuButton>
         {/snippet}
       </DropdownMenuTrigger>

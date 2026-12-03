@@ -17,7 +17,7 @@
       gap: space[2],
       flexDirection: { [breakpoint.md]: "row" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "180deg" },
     }),
   }
@@ -66,7 +66,7 @@
       </Button>
       <Button variant="outline">
         {translation.t.submit}
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" sx={styles.iconPlaceholder} data-icon="inline-end" />
+        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" sx={styles.icon} data-icon="inline-end" />
       </Button>
       <Button variant="outline" size="icon" aria-label="Add">
         <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />

@@ -26,7 +26,7 @@ const styles = {
   button: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     rotate: { ":dir(rtl)": "270deg" },
   }),
 }
@@ -99,7 +99,7 @@ const { dir, t, locale } = useTranslation(translations, "ar")
               hugeicons="ArrowUpRightIcon"
               phosphor="ArrowUpRightIcon"
               remixicon="RiArrowRightUpLine"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
               data-icon="inline-end"
             />
           </a>

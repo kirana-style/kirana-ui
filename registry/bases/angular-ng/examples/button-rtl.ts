@@ -18,7 +18,7 @@ const styles = {
     gap: space[2],
     flexDirection: { [breakpoint.md]: "row" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     rotate: { ":dir(rtl)": "180deg" },
   }),
 }
@@ -71,7 +71,7 @@ const translations: Translations = {
               hugeicons="ArrowRight01Icon"
               phosphor="ArrowRightIcon"
               remixicon="RiArrowRightLine"
-              [sx]="styles.iconPlaceholder"
+              [sx]="styles.icon"
               data-icon="inline-end"
             ></svg>
           </button>

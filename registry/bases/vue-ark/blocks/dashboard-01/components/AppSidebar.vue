@@ -27,7 +27,7 @@ const styles = {
     paddingInline: { "*": null, base: space["1.5"] },
     paddingBlock: { "*": null, base: space["1.5"] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: { "*": null, base: space[5] },
     height: { "*": null, base: space[5] },
   }),
@@ -256,7 +256,7 @@ const data = {
                 hugeicons="CommandIcon"
                 phosphor="CommandIcon"
                 remixicon="RiCommandLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
               <span :sx="styles.appSidebarSpan"> Acme Inc. </span>
             </a>

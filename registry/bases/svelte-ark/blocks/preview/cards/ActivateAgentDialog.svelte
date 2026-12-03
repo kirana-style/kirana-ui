@@ -44,7 +44,7 @@
     itemMedia: css({
       alignSelf: { "*": null, base: "flex-start" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[5],
       height: space[5],
       fill: theme.primary,
@@ -123,7 +123,7 @@
       {#each agentFeatures as feature (feature.id)}
         <Item size="xs" sx={styles.item}>
           <ItemMedia variant="icon" sx={styles.itemMedia}>
-            <IconPlaceholder lucide="CheckCircle2Icon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="CheckCircle2Icon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={styles.icon} />
           </ItemMedia>
           <ItemContent>
             <ItemTitle sx={styles.itemTitle}>

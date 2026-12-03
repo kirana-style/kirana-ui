@@ -22,7 +22,7 @@ const styles = {
     lineHeight: lineHeight.sm,
     color: theme.mutedForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -57,7 +57,7 @@ const styles = {
             hugeicons="SquareLock02Icon"
             phosphor="LockKeyIcon"
             remixicon="RiLockLine"
-            :sx="styles.iconPlaceholder"
+            :sx="styles.icon"
           />
         </div>
       </CardAction>

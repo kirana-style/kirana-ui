@@ -80,7 +80,7 @@
       lineHeight: lineHeight.xs,
       color: `color-mix(in oklab, ${theme.foreground} 70%, transparent)`,
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       width: space[4],
       height: space[4],
@@ -155,7 +155,7 @@
                 {user.email}
               </span>
             </div>
-            <IconPlaceholder lucide="EllipsisVerticalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeVerticalIcon" remixicon="RiMore2Line" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="EllipsisVerticalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeVerticalIcon" remixicon="RiMore2Line" sx={styles.icon} />
           </SidebarMenuButton>
         {/snippet}
       </DropdownMenuTrigger>

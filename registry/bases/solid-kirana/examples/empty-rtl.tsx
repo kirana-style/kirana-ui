@@ -26,7 +26,7 @@ export default function EmptyRtl() {
     button: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "270deg" },
     }),
   }
@@ -102,7 +102,7 @@ export default function EmptyRtl() {
                   hugeicons="ArrowUpRightIcon"
                   phosphor="ArrowUpRightIcon"
                   remixicon="RiArrowRightUpLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                   data-icon="inline-end"
                 />
               </a>

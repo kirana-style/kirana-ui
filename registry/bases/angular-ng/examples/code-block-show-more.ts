@@ -33,7 +33,7 @@ const styles = {
   codeBlockFooter: css({
     justifyContent: { "*": null, base: "center" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     transitionDuration: duration[150],
     transitionProperty: "transform, translate, scale, rotate",
     transitionTimingFunction: easing.inOut,
@@ -131,7 +131,7 @@ let next = 0
                 hugeicons="ArrowDown01Icon"
                 phosphor="CaretDownIcon"
                 remixicon="RiArrowDownSLine"
-                [sx]="[styles.iconPlaceholder, expanded() && styles.expanded]"
+                [sx]="[styles.icon, expanded() && styles.expanded]"
               ></svg>
               {{ expanded() ? "Show less" : "Show more" }}
             </button>
