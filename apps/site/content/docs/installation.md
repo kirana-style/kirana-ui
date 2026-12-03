@@ -55,8 +55,9 @@ you where a step fails instead of working around it.
 ## A new project
 
 [Get Code](/create), on the Create page, writes the command for the project you choose:
-the framework, its template, the base, whether the app stands alone or in a Turborepo or
-a Vite+ monorepo, and what lints, formats and type-checks it. One command, for npm, pnpm,
+the framework, its template, the base, the icon library, whether the app stands alone or in a
+Turborepo or a Vite+ monorepo, what lints, formats and type-checks it, and the folder it is
+created in. One command, for npm, pnpm,
 Yarn, Bun or Vite+'s `vp`:
 
 <!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json" -->
@@ -68,6 +69,10 @@ Angular configuration, Kirana's plugin, a welcome page), with the `@/*` alias ma
 `build` and `typecheck` scripts, and the tooling you chose with its `lint` and `format`
 scripts, Kirana's rules included. In a monorepo the app is `apps/web` and the components go
 into `packages/ui`.
+
+`my-app` in the command is the folder the project is created in and the name its
+`package.json` takes. Write `.` there to create it in the folder you are in, which must be
+empty: the project is then named after that folder.
 
 `k0` is the default design. A [preset code](/docs/presets) holds every axis of a design in
 a few characters. `--pointer` gives the buttons a pointer cursor and `--rtl` sets the page

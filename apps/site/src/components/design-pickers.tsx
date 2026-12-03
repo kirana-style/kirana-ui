@@ -22,6 +22,7 @@ import {
 } from "@/lib/design-choices"
 import type { DesignAxis } from "@/lib/design-choices"
 import { previewDesign } from "@/lib/page-design"
+import { ICON_LIBRARY_LABELS } from "@workspace/create/catalog.ts"
 import {
   FONT_INFO,
   ICON_LIBRARIES,
@@ -54,14 +55,6 @@ export type PickerSide = "right" | "top"
 
 const title = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1).replaceAll("-", " ")
-
-const ICON_LIBRARY_TITLES: Record<string, string> = {
-  lucide: "Lucide",
-  hugeicons: "Hugeicons",
-  tabler: "Tabler",
-  phosphor: "Phosphor",
-  remixicon: "Remix Icon",
-}
 
 const RADIUS_TITLES: Record<string, string> = {
   default: "Default",
@@ -532,7 +525,7 @@ export function DesignPickers({
             {
               items: ICON_LIBRARIES.map((value) => ({
                 value,
-                label: ICON_LIBRARY_TITLES[value] ?? title(value),
+                label: ICON_LIBRARY_LABELS[value],
               })),
             },
           ]}

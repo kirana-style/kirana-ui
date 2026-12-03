@@ -9,7 +9,9 @@ import type { DesignSystem } from "@workspace/registry/core/config"
 
 import {
   BASE_LABELS,
+  CURRENT_FOLDER,
   FRAMEWORK_LABELS,
+  ICON_LIBRARY_LABELS,
   MONOREPO_LABELS,
   PROJECT,
   REGISTRY,
@@ -18,6 +20,7 @@ import {
   TEMPLATE_LABELS,
   TOOLING_LABELS,
   WORKSPACE,
+  projectFolder,
 } from "./catalog.ts"
 import type { Runner } from "./catalog.ts"
 import type { ProjectChoices } from "./choices.ts"
@@ -58,22 +61,26 @@ export function agentPrompt(
   // the choices' own, whatever page it came from.
   const chosen = { ...design, framework: choices.framework, base: choices.base }
   const workspace = choices.monorepo !== "none"
-  const app = workspace
-    ? `${PROJECT.directory}/apps/${PROJECT.app}`
-    : PROJECT.directory
+  const folder = projectFolder(choices.directory)
+  // In the folder the agent is in, a path is the project's own and nothing is entered first.
+  const here = folder === CURRENT_FOLDER
+  const within = (path: string) => (here ? path : `${folder}/${path}`)
+  const app = workspace ? within(`apps/${PROJECT.app}`) : here ? "." : folder
   return [
-    `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library, ${workspace ? `in a ${MONOREPO_LABELS[choices.monorepo]}` : "as a single app"}, checked with ${TOOLING_LABELS[choices.tooling]}.`,
+    `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library, ${workspace ? `in a ${MONOREPO_LABELS[choices.monorepo]}` : "as a single app"}, checked with ${TOOLING_LABELS[choices.tooling]}, its icons ${ICON_LIBRARY_LABELS[design.iconLibrary]}.`,
     "",
-    "1. Work in an empty folder. If this folder already holds a project, stop and ask me before you change it.",
+    here
+      ? "1. Work in this folder, which must be empty: the project is created in it, not in a folder of its own. If it holds anything, stop and ask me before you change it."
+      : "1. Work in an empty folder. If this folder already holds a project, stop and ask me before you change it.",
     "",
-    `2. Create the project. This one command fetches the template, installs it and sets up the design system in \`${PROJECT.directory}\`:`,
+    `2. Create the project. This one command fetches the template, installs it and sets up the design system in ${here ? "this folder" : `\`${folder}\``}:`,
     "",
     indent(lines(projectSteps(choices, chosen, registry))),
     "",
-    `3. In \`${PROJECT.directory}\`, install the agent skills, then read the \`kirana-ui\` skill before you write any interface:`,
+    `3. ${here ? "Install" : `In \`${folder}\`, install`} the agent skills, then read the \`kirana-ui\` skill before you write any interface:`,
     "",
     indent([
-      `cd ${PROJECT.directory}`,
+      ...(here ? [] : [`cd ${folder}`]),
       ...lines(
         skillsFor(choices.base).map(({ source, skill }) => ({
           run: `skills add ${source} --skill ${skill} --yes`,
@@ -83,7 +90,7 @@ export function agentPrompt(
     "",
     `   Then check that \`.agents/skills/kirana-ui/SKILL.md\` exists: the installer can skip a skill and still say it is done. If it is missing, stop and tell me.`,
     "",
-    `4. Read \`${PROJECT.directory}/AGENTS.md\`, which came with the project, and follow it from here on: where things are, the rules for styles, tokens and states, and the checks. If it is missing, stop and tell me.`,
+    `4. Read \`${within("AGENTS.md")}\`, which came with the project, and follow it from here on: where things are, the rules for styles, tokens and states, and the checks. If it is missing, stop and tell me.`,
     "",
     workspace
       ? `5. Add a first component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`) and use it on the home page:`
