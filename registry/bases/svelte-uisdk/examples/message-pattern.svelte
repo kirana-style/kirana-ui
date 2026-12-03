@@ -34,10 +34,10 @@
     messageFooter: css({
       paddingInline: { "*": null, base: space["0"] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       fill: "currentColor",
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       fill: "currentColor",
     }),
   }
@@ -96,12 +96,12 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
             {/if}
           </MessageAction>
           <MessageAction label="Good response" aria-pressed={feedback === 'like'} onclick={() => (feedback = feedback === 'like' ? null : 'like')}>
-            <IconPlaceholder lucide="ThumbsUpIcon" tabler="IconThumbUp" hugeicons="ThumbsUpIcon" phosphor="ThumbsUpIcon" remixicon="RiThumbUpLine" sx={feedback === 'like' && styles.iconPlaceholder} />
+            <IconPlaceholder lucide="ThumbsUpIcon" tabler="IconThumbUp" hugeicons="ThumbsUpIcon" phosphor="ThumbsUpIcon" remixicon="RiThumbUpLine" sx={feedback === 'like' && styles.icon} />
           </MessageAction>
           <MessageAction label="Bad response" aria-pressed={feedback === 'dislike'} onclick={
                 () => (feedback = feedback === 'dislike' ? null : 'dislike')
               }>
-            <IconPlaceholder lucide="ThumbsDownIcon" tabler="IconThumbDown" hugeicons="ThumbsDownIcon" phosphor="ThumbsDownIcon" remixicon="RiThumbDownLine" sx={feedback === 'dislike' && styles.iconPlaceholder2} />
+            <IconPlaceholder lucide="ThumbsDownIcon" tabler="IconThumbDown" hugeicons="ThumbsDownIcon" phosphor="ThumbsDownIcon" remixicon="RiThumbDownLine" sx={feedback === 'dislike' && styles.icon2} />
           </MessageAction>
           <MessageAction label="Retry">
             <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />

@@ -39,7 +39,7 @@
       backgroundColor: theme.sidebarPrimary,
       color: theme.sidebarPrimaryForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -196,7 +196,7 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.iconPlaceholder} />
+                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
               </div>
               <div sx={styles.div2}>
                 <span sx={styles.appSidebarSpan}>

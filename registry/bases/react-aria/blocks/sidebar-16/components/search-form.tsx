@@ -30,7 +30,7 @@ const styles = {
     // `pl-*` for the icon, over Input's own padding in every style.
     paddingInlineStart: inEveryStyle({ base: space[7] }),
   }),
-  iconPlaceholder: css({
+  icon: css({
     pointerEvents: "none",
     position: "absolute",
     top: "50%",
@@ -62,7 +62,7 @@ export function SearchForm({ sx, ...props }: React.ComponentProps<"form">) {
           hugeicons="SearchIcon"
           phosphor="MagnifyingGlassIcon"
           remixicon="RiSearchLine"
-          {...styleProps(styles.iconPlaceholder)}
+          {...styleProps(styles.icon)}
         />
       </div>
     </form>

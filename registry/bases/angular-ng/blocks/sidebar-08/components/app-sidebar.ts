@@ -36,7 +36,7 @@ const styles = {
     backgroundColor: theme.sidebarPrimary,
     color: theme.sidebarPrimaryForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -275,7 +275,7 @@ const data = {
                   hugeicons="CommandIcon"
                   phosphor="CommandIcon"
                   remixicon="RiCommandLine"
-                  [sx]="styles.iconPlaceholder"
+                  [sx]="styles.icon"
                 ></svg>
               </div>
               <div [sx]="styles.div2">

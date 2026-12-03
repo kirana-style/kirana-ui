@@ -39,7 +39,7 @@
       // `pl-*` for the icon, over Input's own padding in every style.
       paddingInlineStart: inEveryStyle({ base: space[7] }),
     }),
-    iconPlaceholder: css({
+    icon: css({
       pointerEvents: "none",
       position: "absolute",
       top: "50%",
@@ -60,6 +60,6 @@
       Search
     </Label>
     <SidebarInput id="search" placeholder="Type to search..." sx={styles.sidebarInput} />
-    <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.iconPlaceholder} />
+    <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.icon} />
   </div>
 </form>

@@ -46,25 +46,25 @@ export function Payments() {
       whiteSpace: "nowrap",
       width: "1px",
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
       color: theme.mutedForeground,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
       color: theme.mutedForeground,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
       color: theme.mutedForeground,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       width: space[4],
       height: space[4],
       flexShrink: "0",
@@ -140,7 +140,7 @@ export function Payments() {
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </a>
             )}
@@ -170,7 +170,7 @@ export function Payments() {
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
-                  {...styleProps(styles.iconPlaceholder2)}
+                  {...styleProps(styles.icon2)}
                 />
               </a>
             )}
@@ -200,7 +200,7 @@ export function Payments() {
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
-                  {...styleProps(styles.iconPlaceholder3)}
+                  {...styleProps(styles.icon3)}
                 />
               </a>
             )}
@@ -230,7 +230,7 @@ export function Payments() {
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
-                  {...styleProps(styles.iconPlaceholder4)}
+                  {...styleProps(styles.icon4)}
                 />
               </a>
             )}

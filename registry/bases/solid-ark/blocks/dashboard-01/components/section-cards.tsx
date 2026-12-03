@@ -91,7 +91,7 @@ export function SectionCards(props: {
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -128,7 +128,7 @@ export function SectionCards(props: {
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -165,7 +165,7 @@ export function SectionCards(props: {
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
     }),
@@ -202,7 +202,7 @@ export function SectionCards(props: {
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       width: space[4],
       height: space[4],
     }),
@@ -242,7 +242,7 @@ export function SectionCards(props: {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
           </div>
           <div sx={styles.div3}>Visitors for the last 6 months</div>
@@ -274,7 +274,7 @@ export function SectionCards(props: {
               hugeicons="ChartDownIcon"
               phosphor="TrendDownIcon"
               remixicon="RiArrowDownLine"
-              {...styleProps(styles.iconPlaceholder2)}
+              {...styleProps(styles.icon2)}
             />
           </div>
           <div sx={styles.div5}>Acquisition needs attention</div>
@@ -306,7 +306,7 @@ export function SectionCards(props: {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              {...styleProps(styles.iconPlaceholder3)}
+              {...styleProps(styles.icon3)}
             />
           </div>
           <div sx={styles.div7}>Engagement exceed targets</div>
@@ -338,7 +338,7 @@ export function SectionCards(props: {
               hugeicons="ChartUpIcon"
               phosphor="TrendUpIcon"
               remixicon="RiArrowUpLine"
-              {...styleProps(styles.iconPlaceholder4)}
+              {...styleProps(styles.icon4)}
             />
           </div>
           <div sx={styles.div9}>Meets growth projections</div>

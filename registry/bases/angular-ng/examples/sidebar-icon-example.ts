@@ -86,7 +86,7 @@ const styles = {
     fontSize: fontSize.xs,
     lineHeight: lineHeight.xs,
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     transitionDuration: duration[100],
     transitionProperty: "transform, translate, scale, rotate",
@@ -534,7 +534,7 @@ const data = {
                         hugeicons="ArrowRight01Icon"
                         phosphor="CaretRightIcon"
                         remixicon="RiArrowRightSLine"
-                        [sx]="styles.iconPlaceholder"
+                        [sx]="styles.icon"
                       ></svg>
                     </button>
                     <div kuiCollapsibleContent>

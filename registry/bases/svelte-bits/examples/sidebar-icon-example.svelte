@@ -85,7 +85,7 @@
       fontSize: fontSize.xs,
       lineHeight: lineHeight.xs,
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       transitionDuration: duration[100],
       transitionProperty: "transform, translate, scale, rotate",
@@ -425,7 +425,7 @@
                       <span>
                         {item.title}
                       </span>
-                      <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.iconPlaceholder} />
+                      <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
                     </SidebarMenuButton>
                   {/snippet}
                 </CollapsibleTrigger>

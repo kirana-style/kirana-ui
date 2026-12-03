@@ -38,7 +38,7 @@ export function NavMain(props: {
     sidebarMenuButton: css({
       backgroundColor: { '[aria-expanded="true"]': theme.muted },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
     }),
     dropdownMenuContent: css({
@@ -69,7 +69,7 @@ export function NavMain(props: {
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </SidebarMenuButton>
                   )}

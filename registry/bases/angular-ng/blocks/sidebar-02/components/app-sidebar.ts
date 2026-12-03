@@ -47,7 +47,7 @@ const styles = {
     },
     backgroundColor: { ":hover": theme.sidebarAccent },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     transitionDuration: duration[150],
     transitionProperty: "transform, translate, scale, rotate",
@@ -253,7 +253,7 @@ const data = {
                   hugeicons="ArrowRight01Icon"
                   phosphor="CaretRightIcon"
                   remixicon="RiArrowRightSLine"
-                  [sx]="styles.iconPlaceholder"
+                  [sx]="styles.icon"
                 ></svg>
               </button>
               <div kuiCollapsibleContent>

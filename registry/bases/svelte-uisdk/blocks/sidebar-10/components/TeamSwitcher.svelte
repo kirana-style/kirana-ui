@@ -64,7 +64,7 @@
       whiteSpace: "nowrap",
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder: css({
+    icon: css({
       opacity: "50%",
     }),
     dropdownMenuContent: css({
@@ -109,7 +109,7 @@
       borderColor: theme.border,
       backgroundColor: theme.background,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -137,7 +137,7 @@
               <span sx={styles.teamSwitcherSpan}>
                 {activeTeam.name}
               </span>
-              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={styles.iconPlaceholder} />
+              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={styles.icon} />
             </SidebarMenuButton>
           {/snippet}
         </DropdownMenuTrigger>
@@ -164,7 +164,7 @@
           <DropdownMenuGroup>
             <DropdownMenuItem sx={styles.dropdownMenuItem2}>
               <div sx={styles.div3}>
-                <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.iconPlaceholder2} />
+                <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.icon2} />
               </div>
               <div sx={styles.div4}>
                 Add team

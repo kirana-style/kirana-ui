@@ -64,7 +64,7 @@ export function NavDocuments(props: {
     sidebarMenuButton: css({
       color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: `color-mix(in oklab, ${theme.sidebarForeground} 70%, transparent)`,
     }),
   }
@@ -160,7 +160,7 @@ export function NavDocuments(props: {
               hugeicons="MoreHorizontalCircle01Icon"
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
             <span>More</span>
           </SidebarMenuButton>

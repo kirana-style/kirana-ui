@@ -53,7 +53,7 @@ export default function AccountAccess() {
     button: css({
       width: { "*": null, base: "100%" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: theme.destructive,
     }),
     itemDescription: css({
@@ -62,7 +62,7 @@ export default function AccountAccess() {
       display: { "*": null, base: "-webkit-box" },
       overflow: { "*": null, base: "hidden" },
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -123,7 +123,7 @@ export default function AccountAccess() {
                   hugeicons="AlertCircleIcon"
                   phosphor="WarningCircleIcon"
                   remixicon="RiErrorWarningLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </ItemMedia>
               <ItemContent>
@@ -138,7 +138,7 @@ export default function AccountAccess() {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                {...styleProps(styles.iconPlaceholder2)}
+                {...styleProps(styles.icon2)}
               />
             </a>
           )}

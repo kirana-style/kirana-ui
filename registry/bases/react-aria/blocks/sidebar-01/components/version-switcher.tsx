@@ -33,7 +33,7 @@ const styles = {
     backgroundColor: theme.sidebarPrimary,
     color: theme.sidebarPrimaryForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -46,10 +46,10 @@ const styles = {
   versionSwitcherSpan: css({
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     marginLeft: "auto",
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     marginLeft: "auto",
   }),
 }
@@ -74,7 +74,7 @@ export function VersionSwitcher({
                 hugeicons="LayoutBottomIcon"
                 phosphor="RowsIcon"
                 remixicon="RiGalleryLine"
-                {...styleProps(styles.iconPlaceholder)}
+                {...styleProps(styles.icon)}
               />
             </div>
             <div sx={styles.div2}>
@@ -87,7 +87,7 @@ export function VersionSwitcher({
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
-              {...styleProps(styles.iconPlaceholder2)}
+              {...styleProps(styles.icon2)}
             />
           </SidebarMenuButton>
           <DropdownMenu placement="bottom start">
@@ -104,7 +104,7 @@ export function VersionSwitcher({
                     hugeicons="Tick02Icon"
                     phosphor="CheckIcon"
                     remixicon="RiCheckLine"
-                    {...styleProps(styles.iconPlaceholder3)}
+                    {...styleProps(styles.icon3)}
                   />
                 )}
               </DropdownMenuItem>

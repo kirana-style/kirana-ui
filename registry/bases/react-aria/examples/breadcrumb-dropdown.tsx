@@ -24,7 +24,7 @@ const styles = {
     alignItems: "center",
     gap: space[1],
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space["3.5"],
     height: space["3.5"],
   }),
@@ -57,7 +57,7 @@ export default function BreadcrumbDropdown() {
                   phosphor="CaretDownIcon"
                   remixicon="RiArrowDownSLine"
                   data-icon="inline-end"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </Button>
               <DropdownMenu placement="bottom start">

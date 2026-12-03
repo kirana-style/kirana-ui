@@ -54,7 +54,7 @@
       backgroundColor: { '[data-state="open"]': theme.sidebarAccent },
       color: { '[data-state="open"]': theme.sidebarAccentForeground },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
     }),
     card: css({
@@ -293,7 +293,7 @@
                   {#snippet asChild(props)}
                     <SidebarMenuButton {...props()} class={props().class} style={props().style} sx={styles.sidebarMenuButton}>
                       {item.title}
-                      <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.iconPlaceholder} />
+                      <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.icon} />
                     </SidebarMenuButton>
                   {/snippet}
                 </DropdownMenuTrigger>

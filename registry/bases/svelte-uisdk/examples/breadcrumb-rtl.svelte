@@ -28,7 +28,7 @@
       alignItems: { "*": null, base: "center" },
       gap: { "*": null, base: space[1] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space["3.5"],
       height: space["3.5"],
     }),
@@ -95,7 +95,7 @@
               {#snippet asChild(props)}
                 <button {...props()} class={props().class} style={props().style} sx={styles.button}>
                   {translation.t.components}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" sx={styles.iconPlaceholder} />
+                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" sx={styles.icon} />
                 </button>
               {/snippet}
             </DropdownMenuTrigger>

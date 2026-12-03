@@ -86,7 +86,7 @@ const styles = {
     fontSize: fontSize.xs,
     lineHeight: lineHeight.xs,
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     transitionDuration: duration[100],
     transitionProperty: "transform, translate, scale, rotate",
@@ -470,7 +470,7 @@ export default function SidebarIconExample() {
                         hugeicons="ArrowRight01Icon"
                         phosphor="CaretRightIcon"
                         remixicon="RiArrowRightSLine"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </CollapsibleTrigger>
                     <CollapsibleContent>

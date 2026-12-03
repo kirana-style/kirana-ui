@@ -35,7 +35,7 @@ export function AppSidebar(props: {
       paddingInline: { "*": null, base: space["1.5"] },
       paddingBlock: { "*": null, base: space["1.5"] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: { "*": null, base: space[5] },
       height: { "*": null, base: space[5] },
     }),
@@ -270,7 +270,7 @@ export function AppSidebar(props: {
                     hugeicons="CommandIcon"
                     phosphor="CommandIcon"
                     remixicon="RiCommandLine"
-                    {...styleProps(styles.iconPlaceholder)}
+                    {...styleProps(styles.icon)}
                   />
                   <span sx={styles.appSidebarSpan}>Acme Inc.</span>
                 </a>

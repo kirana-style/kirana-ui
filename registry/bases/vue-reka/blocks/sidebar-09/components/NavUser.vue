@@ -82,7 +82,7 @@ const styles = {
     fontSize: fontSize.xs,
     lineHeight: lineHeight.xs,
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     width: space[4],
     height: space[4],
@@ -169,7 +169,7 @@ const { isMobile } = useSidebar()
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
             />
           </SidebarMenuButton>
         </DropdownMenuTrigger>

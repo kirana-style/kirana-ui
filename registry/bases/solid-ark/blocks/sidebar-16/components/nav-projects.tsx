@@ -61,13 +61,13 @@ export function NavProjects(props: {
     dropdownMenuContent: css({
       width: { "*": null, base: space[48] },
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       color: theme.mutedForeground,
     }),
   }
@@ -126,7 +126,7 @@ export function NavProjects(props: {
                       hugeicons="FolderIcon"
                       phosphor="FolderIcon"
                       remixicon="RiFolderLine"
-                      {...styleProps(styles.iconPlaceholder)}
+                      {...styleProps(styles.icon)}
                     />
                     <span>View Project</span>
                   </DropdownMenuItem>
@@ -137,7 +137,7 @@ export function NavProjects(props: {
                       hugeicons="Share03Icon"
                       phosphor="ShareIcon"
                       remixicon="RiShareLine"
-                      {...styleProps(styles.iconPlaceholder2)}
+                      {...styleProps(styles.icon2)}
                     />
                     <span>Share Project</span>
                   </DropdownMenuItem>
@@ -149,7 +149,7 @@ export function NavProjects(props: {
                       hugeicons="Delete02Icon"
                       phosphor="TrashIcon"
                       remixicon="RiDeleteBinLine"
-                      {...styleProps(styles.iconPlaceholder3)}
+                      {...styleProps(styles.icon3)}
                     />
                     <span>Delete Project</span>
                   </DropdownMenuItem>

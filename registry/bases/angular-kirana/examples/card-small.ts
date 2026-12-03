@@ -37,7 +37,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -48,7 +48,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -59,7 +59,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -112,7 +112,7 @@ const featureName = "Scheduled reports"
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                [sx]="styles.iconPlaceholder"
+                [sx]="styles.icon"
               ></svg>
               <span>Choose a schedule (daily, or weekly).</span>
             </li>
@@ -124,7 +124,7 @@ const featureName = "Scheduled reports"
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                [sx]="styles.iconPlaceholder2"
+                [sx]="styles.icon2"
               ></svg>
               <span>Send to channels or specific teammates.</span>
             </li>
@@ -136,7 +136,7 @@ const featureName = "Scheduled reports"
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                [sx]="styles.iconPlaceholder3"
+                [sx]="styles.icon3"
               ></svg>
               <span>Include charts, tables, and key metrics.</span>
             </li>

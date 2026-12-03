@@ -27,7 +27,7 @@ export default function ButtonGroupRtl() {
     buttonGroup: css({
       display: { "*": null, base: "none", [breakpoint.sm]: "flex" },
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "180deg" },
     }),
     dropdownMenuContent: css({
@@ -103,7 +103,7 @@ export default function ButtonGroupRtl() {
                   hugeicons="ArrowLeft01Icon"
                   phosphor="ArrowLeftIcon"
                   remixicon="RiArrowLeftLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </Button>
             </ButtonGroup>

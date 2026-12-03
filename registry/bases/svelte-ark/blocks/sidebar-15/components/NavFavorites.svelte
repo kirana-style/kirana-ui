@@ -60,16 +60,16 @@
       width: { "*": null, base: space[56] },
       borderRadius: { "*": null, base: radius.lg },
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       color: theme.mutedForeground,
     }),
     sidebarMenuButton: css({
@@ -112,27 +112,27 @@
           </DropdownMenuTrigger>
           <DropdownMenuContent sx={styles.dropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'right'} align={ctx.isMobile ? 'end' : 'start'}>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="StarOffIcon" tabler="IconStarOff" hugeicons="StarOffIcon" phosphor="StarIcon" remixicon="RiStarOffLine" sx={styles.iconPlaceholder} />
+              <IconPlaceholder lucide="StarOffIcon" tabler="IconStarOff" hugeicons="StarOffIcon" phosphor="StarIcon" remixicon="RiStarOffLine" sx={styles.icon} />
               <span>
                 Remove from Favorites
               </span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <IconPlaceholder lucide="LinkIcon" tabler="IconLink" hugeicons="LinkIcon" phosphor="LinkIcon" remixicon="RiLinksLine" sx={styles.iconPlaceholder2} />
+              <IconPlaceholder lucide="LinkIcon" tabler="IconLink" hugeicons="LinkIcon" phosphor="LinkIcon" remixicon="RiLinksLine" sx={styles.icon2} />
               <span>
                 Copy Link
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" sx={styles.iconPlaceholder3} />
+              <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" sx={styles.icon3} />
               <span>
                 Open in New Tab
               </span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" sx={styles.iconPlaceholder4} />
+              <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" sx={styles.icon4} />
               <span>
                 Delete
               </span>

@@ -19,13 +19,13 @@ const styles = {
   trace: css({
     maxWidth: { "*": null, base: containerSize.sm },
   }),
-  iconPlaceholder: css({
+  icon: css({
     animationDuration: "1s",
     animationIterationCount: "infinite",
     animationName: spin,
     animationTimingFunction: "linear",
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     animationDuration: "1s",
     animationIterationCount: "infinite",
     animationName: spin,
@@ -47,7 +47,7 @@ export default function SubagentRunning() {
                   hugeicons="Loading03Icon"
                   phosphor="CircleNotchIcon"
                   remixicon="RiLoader4Line"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </TraceIcon>
               <TraceTitle>Running the research agent</TraceTitle>
@@ -75,7 +75,7 @@ export default function SubagentRunning() {
                     hugeicons="Loading03Icon"
                     phosphor="CircleNotchIcon"
                     remixicon="RiLoader4Line"
-                    {...styleProps(styles.iconPlaceholder2)}
+                    {...styleProps(styles.icon2)}
                   />
                 </TraceIcon>
                 <TraceTitle>

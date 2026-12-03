@@ -37,7 +37,7 @@ const styles = {
     backgroundColor: theme.sidebarPrimary,
     color: theme.sidebarPrimaryForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -50,11 +50,11 @@ const styles = {
   appSidebarSpan: css({
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     marginLeft: "auto",
     display: { [sidebarMenuButton.within('[aria-expanded="true"]')]: "none" },
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     marginLeft: "auto",
     display: {
       base: "none",
@@ -218,7 +218,7 @@ const data = {
                   hugeicons="LayoutBottomIcon"
                   phosphor="RowsIcon"
                   remixicon="RiGalleryLine"
-                  :sx="styles.iconPlaceholder"
+                  :sx="styles.icon"
                 />
               </div>
               <div :sx="styles.div2">
@@ -250,7 +250,7 @@ const data = {
                     hugeicons="PlusSignIcon"
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
-                    :sx="styles.iconPlaceholder2"
+                    :sx="styles.icon2"
                   />
                   <IconPlaceholder
                     lucide="MinusIcon"
@@ -258,7 +258,7 @@ const data = {
                     hugeicons="MinusSignIcon"
                     phosphor="MinusIcon"
                     remixicon="RiSubtractLine"
-                    :sx="styles.iconPlaceholder3"
+                    :sx="styles.icon3"
                   />
                 </CollapsibleTrigger>
               </SidebarMenuButton>

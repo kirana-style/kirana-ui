@@ -27,7 +27,7 @@ export function StatusCell(props: {
           hugeicons="CheckmarkCircle01Icon"
           phosphor="CheckCircleIcon"
           remixicon="RiCheckboxCircleFill"
-          {...styleProps(styles.iconPlaceholder)}
+          {...styleProps(styles.icon)}
         />
       ) : (
         <IconPlaceholder

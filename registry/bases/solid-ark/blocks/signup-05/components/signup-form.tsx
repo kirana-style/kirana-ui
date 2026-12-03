@@ -54,7 +54,7 @@ export function SignupForm(props: {
       justifyContent: "center",
       borderRadius: radius.md,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[6],
       height: space[6],
     }),
@@ -98,7 +98,7 @@ export function SignupForm(props: {
                   hugeicons="LayoutBottomIcon"
                   phosphor="RowsIcon"
                   remixicon="RiGalleryLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </div>
               <span sx={styles.signupFormSpan}>Acme Inc.</span>

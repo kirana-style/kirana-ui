@@ -26,7 +26,7 @@ const styles = {
     alignItems: { "*": null, base: "center" },
     gap: { "*": null, base: space[1] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space["3.5"],
     height: space["3.5"],
   }),
@@ -78,7 +78,7 @@ const styles = {
                   phosphor="CaretDownIcon"
                   remixicon="RiArrowDownSLine"
                   data-icon="inline-end"
-                  [sx]="styles.iconPlaceholder"
+                  [sx]="styles.icon"
                 ></svg>
               </button>
               <div kuiDropdownMenuContent align="start">

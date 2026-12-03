@@ -94,7 +94,7 @@
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -131,7 +131,7 @@
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       width: space[4],
       height: space[4],
     }),
@@ -168,7 +168,7 @@
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       width: space[4],
       height: space[4],
     }),
@@ -205,7 +205,7 @@
       gap: space[2],
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       width: space[4],
       height: space[4],
     }),
@@ -234,7 +234,7 @@
     <CardFooter sx={styles.cardFooter}>
       <div sx={styles.div2}>
         Trending up this month
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder} />
+        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon} />
       </div>
       <div sx={styles.div3}>
         Visitors for the last 6 months
@@ -259,7 +259,7 @@
     <CardFooter sx={styles.cardFooter2}>
       <div sx={styles.div4}>
         Down 20% this period
-        <IconPlaceholder lucide="TrendingDownIcon" tabler="IconTrendingDown" hugeicons="ChartDownIcon" phosphor="TrendDownIcon" remixicon="RiArrowDownLine" sx={styles.iconPlaceholder2} />
+        <IconPlaceholder lucide="TrendingDownIcon" tabler="IconTrendingDown" hugeicons="ChartDownIcon" phosphor="TrendDownIcon" remixicon="RiArrowDownLine" sx={styles.icon2} />
       </div>
       <div sx={styles.div5}>
         Acquisition needs attention
@@ -284,7 +284,7 @@
     <CardFooter sx={styles.cardFooter3}>
       <div sx={styles.div6}>
         Strong user retention
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder3} />
+        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon3} />
       </div>
       <div sx={styles.div7}>
         Engagement exceed targets
@@ -309,7 +309,7 @@
     <CardFooter sx={styles.cardFooter4}>
       <div sx={styles.div8}>
         Steady performance increase
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.iconPlaceholder4} />
+        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon4} />
       </div>
       <div sx={styles.div9}>
         Meets growth projections

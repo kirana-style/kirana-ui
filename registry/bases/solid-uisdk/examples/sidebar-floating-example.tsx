@@ -55,7 +55,7 @@ export default function SidebarFloatingExample() {
       backgroundColor: { '[data-state="open"]': theme.sidebarAccent },
       color: { '[data-state="open"]': theme.sidebarAccentForeground },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
     }),
     card: css({
@@ -303,7 +303,7 @@ export default function SidebarFloatingExample() {
                               hugeicons="MoreHorizontalCircle01Icon"
                               phosphor="DotsThreeOutlineIcon"
                               remixicon="RiMoreLine"
-                              {...styleProps(styles.iconPlaceholder)}
+                              {...styleProps(styles.icon)}
                             />
                           </SidebarMenuButton>
                         )}

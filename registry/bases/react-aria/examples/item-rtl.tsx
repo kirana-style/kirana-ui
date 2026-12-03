@@ -23,11 +23,11 @@ const styles = {
     flexDirection: "column",
     gap: space[6],
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[5],
     height: space[5],
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -88,7 +88,7 @@ export default function ItemRtl() {
               hugeicons="CheckmarkBadgeIcon"
               phosphor="CheckCircleIcon"
               remixicon="RiCheckboxCircleLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
           </ItemMedia>
           <ItemContent>
@@ -101,7 +101,7 @@ export default function ItemRtl() {
               hugeicons="ArrowRight01Icon"
               phosphor="CaretRightIcon"
               remixicon="RiArrowRightSLine"
-              {...styleProps(styles.iconPlaceholder2)}
+              {...styleProps(styles.icon2)}
             />
           </ItemActions>
         </Item>

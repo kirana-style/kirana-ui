@@ -26,7 +26,7 @@
     button: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       rotate: { ":dir(rtl)": "270deg" },
     }),
   }
@@ -95,7 +95,7 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             {translation.t.learnMore}
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" sx={styles.iconPlaceholder} data-icon="inline-end" />
+            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" sx={styles.icon} data-icon="inline-end" />
           </a>
         {/snippet}
       </Button>

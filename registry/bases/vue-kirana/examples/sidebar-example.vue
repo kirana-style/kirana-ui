@@ -50,7 +50,7 @@ const styles = {
     fontSize: { "*": null, base: fontSize.sm },
     lineHeight: { [axes.style.lyra]: lineHeight.sm },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   sidebarGroup: css({
@@ -76,7 +76,7 @@ const styles = {
   sidebarInput: css({
     paddingInlineStart: inEveryStyle({ base: space[8] }),
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     pointerEvents: "none",
     position: "absolute",
     top: "50%",
@@ -312,7 +312,7 @@ const selectedVersion = ref(data.versions[0])
                     hugeicons="Tick02Icon"
                     phosphor="CheckIcon"
                     remixicon="RiCheckLine"
-                    :sx="styles.iconPlaceholder"
+                    :sx="styles.icon"
                   />
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -334,7 +334,7 @@ const selectedVersion = ref(data.versions[0])
                 hugeicons="SearchIcon"
                 phosphor="MagnifyingGlassIcon"
                 remixicon="RiSearchLine"
-                :sx="styles.iconPlaceholder2"
+                :sx="styles.icon2"
               />
             </SidebarGroupContent>
           </SidebarGroup>

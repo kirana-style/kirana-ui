@@ -32,7 +32,7 @@ const styles = {
     backgroundColor: theme.sidebarPrimary,
     color: theme.sidebarPrimaryForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -45,10 +45,10 @@ const styles = {
   versionSwitcherSpan: css({
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     marginLeft: "auto",
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     marginLeft: "auto",
   }),
 }
@@ -73,7 +73,7 @@ const selectedVersion = ref(defaultVersion)
                 hugeicons="LayoutBottomIcon"
                 phosphor="RowsIcon"
                 remixicon="RiGalleryLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
             </div>
             <div :sx="styles.div2">
@@ -86,7 +86,7 @@ const selectedVersion = ref(defaultVersion)
               hugeicons="UnfoldMoreIcon"
               phosphor="CaretUpDownIcon"
               remixicon="RiArrowUpDownLine"
-              :sx="styles.iconPlaceholder2"
+              :sx="styles.icon2"
             />
           </SidebarMenuButton>
         </DropdownMenuTrigger>
@@ -104,7 +104,7 @@ const selectedVersion = ref(defaultVersion)
               hugeicons="Tick02Icon"
               phosphor="CheckIcon"
               remixicon="RiCheckLine"
-              :sx="styles.iconPlaceholder3"
+              :sx="styles.icon3"
             />
           </DropdownMenuItem>
         </DropdownMenuContent>

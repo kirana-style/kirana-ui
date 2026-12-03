@@ -15,7 +15,7 @@ defineProps<{ status: string }>()
       hugeicons="CheckmarkCircle01Icon"
       phosphor="CheckCircleIcon"
       remixicon="RiCheckboxCircleFill"
-      :sx="styles.iconPlaceholder"
+      :sx="styles.icon"
     />
     <IconPlaceholder
       v-else

@@ -86,7 +86,7 @@ const styles = {
     fontSize: fontSize.xs,
     lineHeight: lineHeight.xs,
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     transitionDuration: duration[100],
     transitionProperty: "transform, translate, scale, rotate",
@@ -487,7 +487,7 @@ const activeTeam = ref(data.teams[0])
                       hugeicons="ArrowRight01Icon"
                       phosphor="CaretRightIcon"
                       remixicon="RiArrowRightSLine"
-                      :sx="styles.iconPlaceholder"
+                      :sx="styles.icon"
                     />
                   </SidebarMenuButton>
                 </CollapsibleTrigger>

@@ -94,7 +94,7 @@ const styles = {
   itemTitle: css({
     gap: { "*": null, base: space[2] },
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -350,7 +350,7 @@ function createCodespace() {
                   hugeicons="ComputerTerminal01Icon"
                   phosphor="TerminalIcon"
                   remixicon="RiTerminalBoxLine"
-                  :sx="styles.iconPlaceholder"
+                  :sx="styles.icon"
                 />Clone
               </ItemTitle>
             </ItemContent>

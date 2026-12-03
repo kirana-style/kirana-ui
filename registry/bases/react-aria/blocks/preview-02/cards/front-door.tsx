@@ -21,7 +21,7 @@ const styles = {
     lineHeight: lineHeight.sm,
     color: theme.mutedForeground,
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[4],
     height: space[4],
   }),
@@ -57,7 +57,7 @@ export function FrontDoor() {
               hugeicons="SquareLock02Icon"
               phosphor="LockKeyIcon"
               remixicon="RiLockLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
           </div>
         </CardAction>

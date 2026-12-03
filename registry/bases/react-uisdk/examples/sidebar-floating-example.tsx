@@ -53,7 +53,7 @@ const styles = {
     backgroundColor: { "[data-popup-open]": theme.sidebarAccent },
     color: { "[data-popup-open]": theme.sidebarAccentForeground },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   card: css({
@@ -293,7 +293,7 @@ export default function SidebarFloatingExample() {
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </DropdownMenuTrigger>
                     {item.items?.length ? (

@@ -54,7 +54,7 @@ export function AppSidebar(props: {
       },
       backgroundColor: { ":hover": theme.sidebarAccent },
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       transitionDuration: duration[150],
       transitionProperty: "transform, translate, scale, rotate",
@@ -233,7 +233,7 @@ export function AppSidebar(props: {
                         hugeicons="ArrowRight01Icon"
                         phosphor="CaretRightIcon"
                         remixicon="RiArrowRightSLine"
-                        {...styleProps(styles.iconPlaceholder)}
+                        {...styleProps(styles.icon)}
                       />
                     </CollapsibleTrigger>
                   )}

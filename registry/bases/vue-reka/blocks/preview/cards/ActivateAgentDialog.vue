@@ -44,7 +44,7 @@ const styles = {
   itemMedia: css({
     alignSelf: { "*": null, base: "flex-start" },
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[5],
     height: space[5],
     fill: theme.primary,
@@ -126,7 +126,7 @@ const agentFeatures = [
               hugeicons="CheckmarkCircle02Icon"
               phosphor="CheckCircleIcon"
               remixicon="RiCheckboxCircleLine"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
             />
           </ItemMedia>
           <ItemContent>

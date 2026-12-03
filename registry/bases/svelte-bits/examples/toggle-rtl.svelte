@@ -10,7 +10,7 @@
   import { page } from "../../../styles/page.styles"
 
   const styles = {
-    iconPlaceholder: css({
+    icon: css({
       // The icon fills while the toggle is pressed.
       fill: { [IN_PRESSED_TOGGLE]: theme.foreground },
     }),
@@ -43,7 +43,7 @@
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
     <Toggle aria-label="Toggle bookmark" size="sm" variant="outline" dir={translation.dir}>
-      <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" sx={styles.iconPlaceholder} />
+      <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" sx={styles.icon} />
       {translation.t.label}
     </Toggle>
   </div>

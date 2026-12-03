@@ -21,7 +21,7 @@
 
 <Badge variant="outline" sx={[styles.badge2, className as Sx]} {...rest}>
   {#if status === 'Done'}
-    <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" sx={styles.iconPlaceholder} />
+    <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" sx={styles.icon} />
   {:else}
     <IconPlaceholder lucide="LoaderIcon" tabler="IconLoader" hugeicons="Loading03Icon" phosphor="SpinnerIcon" remixicon="RiLoader4Line" />
   {/if}

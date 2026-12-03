@@ -44,7 +44,7 @@ export function AppSidebar(props: {
       backgroundColor: theme.sidebarPrimary,
       color: theme.sidebarPrimaryForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -57,11 +57,11 @@ export function AppSidebar(props: {
     appSidebarSpan: css({
       fontWeight: fontWeight.medium,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       marginLeft: "auto",
       display: { [sidebarMenuButton.within('[aria-expanded="true"]')]: "none" },
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       marginLeft: "auto",
       display: {
         base: "none",
@@ -226,7 +226,7 @@ export function AppSidebar(props: {
                       hugeicons="LayoutBottomIcon"
                       phosphor="RowsIcon"
                       remixicon="RiGalleryLine"
-                      {...styleProps(styles.iconPlaceholder)}
+                      {...styleProps(styles.icon)}
                     />
                   </div>
                   <div sx={styles.div2}>
@@ -260,7 +260,7 @@ export function AppSidebar(props: {
                             hugeicons="PlusSignIcon"
                             phosphor="PlusIcon"
                             remixicon="RiAddLine"
-                            {...styleProps(styles.iconPlaceholder2)}
+                            {...styleProps(styles.icon2)}
                           />
                           <IconPlaceholder
                             lucide="MinusIcon"
@@ -268,7 +268,7 @@ export function AppSidebar(props: {
                             hugeicons="MinusSignIcon"
                             phosphor="MinusIcon"
                             remixicon="RiSubtractLine"
-                            {...styleProps(styles.iconPlaceholder3)}
+                            {...styleProps(styles.icon3)}
                           />
                         </CollapsibleTrigger>
                       )}

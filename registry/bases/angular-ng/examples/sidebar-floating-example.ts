@@ -55,7 +55,7 @@ const styles = {
     backgroundColor: { '[data-state="open"]': theme.sidebarAccent },
     color: { '[data-state="open"]': theme.sidebarAccentForeground },
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
   }),
   card: css({
@@ -333,7 +333,7 @@ const data = {
                         hugeicons="MoreHorizontalCircle01Icon"
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
-                        [sx]="styles.iconPlaceholder"
+                        [sx]="styles.icon"
                       ></svg>
                     </button>
                     @if (item.items.length) {

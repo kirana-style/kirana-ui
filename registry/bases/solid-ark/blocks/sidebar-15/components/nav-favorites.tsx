@@ -55,16 +55,16 @@ export function NavFavorites(props: {
       width: { "*": null, base: space[56] },
       borderRadius: { "*": null, base: radius.lg },
     }),
-    iconPlaceholder: css({
+    icon: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder3: css({
+    icon3: css({
       color: theme.mutedForeground,
     }),
-    iconPlaceholder4: css({
+    icon4: css({
       color: theme.mutedForeground,
     }),
     sidebarMenuButton: css({
@@ -124,7 +124,7 @@ export function NavFavorites(props: {
                       hugeicons="StarOffIcon"
                       phosphor="StarIcon"
                       remixicon="RiStarOffLine"
-                      {...styleProps(styles.iconPlaceholder)}
+                      {...styleProps(styles.icon)}
                     />
                     <span>Remove from Favorites</span>
                   </DropdownMenuItem>
@@ -136,7 +136,7 @@ export function NavFavorites(props: {
                       hugeicons="LinkIcon"
                       phosphor="LinkIcon"
                       remixicon="RiLinksLine"
-                      {...styleProps(styles.iconPlaceholder2)}
+                      {...styleProps(styles.icon2)}
                     />
                     <span>Copy Link</span>
                   </DropdownMenuItem>
@@ -147,7 +147,7 @@ export function NavFavorites(props: {
                       hugeicons="ArrowUpRightIcon"
                       phosphor="ArrowUpRightIcon"
                       remixicon="RiArrowRightUpLine"
-                      {...styleProps(styles.iconPlaceholder3)}
+                      {...styleProps(styles.icon3)}
                     />
                     <span>Open in New Tab</span>
                   </DropdownMenuItem>
@@ -159,7 +159,7 @@ export function NavFavorites(props: {
                       hugeicons="Delete02Icon"
                       phosphor="TrashIcon"
                       remixicon="RiDeleteBinLine"
-                      {...styleProps(styles.iconPlaceholder4)}
+                      {...styleProps(styles.icon4)}
                     />
                     <span>Delete</span>
                   </DropdownMenuItem>

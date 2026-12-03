@@ -19,13 +19,13 @@
     trace: css({
       maxWidth: { "*": null, base: containerSize.sm },
     }),
-    iconPlaceholder: css({
+    icon: css({
       animationDuration: "1s",
       animationIterationCount: "infinite",
       animationName: spin,
       animationTimingFunction: "linear",
     }),
-    iconPlaceholder2: css({
+    icon2: css({
       animationDuration: "1s",
       animationIterationCount: "infinite",
       animationName: spin,
@@ -40,7 +40,7 @@
       <TraceCollapsibleTrigger>
         <TraceLine status="running">
           <TraceIcon>
-            <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.icon} />
           </TraceIcon>
           <TraceTitle>
             Running the research agent
@@ -59,7 +59,7 @@
           </TraceLine>
           <TraceLine status="running">
             <TraceIcon>
-              <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.iconPlaceholder2} />
+              <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.icon2} />
             </TraceIcon>
             <TraceTitle>
               Running sed -n 13,15p scripts/optimize-images.ts

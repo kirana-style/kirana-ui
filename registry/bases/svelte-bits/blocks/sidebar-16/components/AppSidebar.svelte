@@ -51,7 +51,7 @@
       backgroundColor: theme.sidebarPrimary,
       color: theme.sidebarPrimaryForeground,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[4],
       height: space[4],
     }),
@@ -267,7 +267,7 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.iconPlaceholder} />
+                <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.icon} />
               </div>
               <div sx={styles.div2}>
                 <span sx={styles.appSidebarSpan}>

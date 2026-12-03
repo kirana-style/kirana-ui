@@ -57,7 +57,7 @@
       justifyContent: "center",
       borderRadius: radius.md,
     }),
-    iconPlaceholder: css({
+    icon: css({
       width: space[6],
       height: space[6],
     }),
@@ -95,7 +95,7 @@
       <div sx={styles.div2}>
         <a href="#" sx={styles.loginFormA}>
           <div sx={styles.div3}>
-            <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.iconPlaceholder} />
+            <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
           </div>
           <span sx={styles.loginFormSpan}>
             Acme Inc.

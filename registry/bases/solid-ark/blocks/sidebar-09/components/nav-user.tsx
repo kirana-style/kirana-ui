@@ -94,7 +94,7 @@ export function NavUser(props: {
       fontSize: fontSize.xs,
       lineHeight: lineHeight.xs,
     }),
-    iconPlaceholder: css({
+    icon: css({
       marginLeft: "auto",
       width: space[4],
       height: space[4],
@@ -174,7 +174,7 @@ export function NavUser(props: {
                   hugeicons="UnfoldMoreIcon"
                   phosphor="CaretUpDownIcon"
                   remixicon="RiArrowUpDownLine"
-                  {...styleProps(styles.iconPlaceholder)}
+                  {...styleProps(styles.icon)}
                 />
               </SidebarMenuButton>
             )}

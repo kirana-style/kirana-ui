@@ -63,7 +63,7 @@ const styles = {
     lineHeight: lineHeight.xs,
     color: `color-mix(in oklab, ${theme.foreground} 70%, transparent)`,
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginLeft: "auto",
     width: space[4],
     height: space[4],
@@ -149,7 +149,7 @@ const { isMobile } = useSidebar()
               hugeicons="MoreVerticalCircle01Icon"
               phosphor="DotsThreeVerticalIcon"
               remixicon="RiMore2Line"
-              :sx="styles.iconPlaceholder"
+              :sx="styles.icon"
             />
           </SidebarMenuButton>
         </DropdownMenuTrigger>

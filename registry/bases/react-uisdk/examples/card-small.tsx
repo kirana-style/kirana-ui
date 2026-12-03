@@ -35,7 +35,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder: css({
+  icon: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -46,7 +46,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -57,7 +57,7 @@ const styles = {
     display: "flex",
     gap: space[2],
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     marginTop: space["0.5"],
     width: space[4],
     height: space[4],
@@ -97,7 +97,7 @@ export default function CardSmall() {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                {...styleProps(styles.iconPlaceholder)}
+                {...styleProps(styles.icon)}
               />
               <span>Choose a schedule (daily, or weekly).</span>
             </li>
@@ -108,7 +108,7 @@ export default function CardSmall() {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                {...styleProps(styles.iconPlaceholder2)}
+                {...styleProps(styles.icon2)}
               />
               <span>Send to channels or specific teammates.</span>
             </li>
@@ -119,7 +119,7 @@ export default function CardSmall() {
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                {...styleProps(styles.iconPlaceholder3)}
+                {...styleProps(styles.icon3)}
               />
               <span>Include charts, tables, and key metrics.</span>
             </li>

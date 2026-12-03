@@ -24,11 +24,11 @@ const styles = {
     flexDirection: "column",
     gap: space[6],
   }),
-  iconPlaceholder: css({
+  icon: css({
     width: space[5],
     height: space[5],
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -95,7 +95,7 @@ const { dir, t, locale } = useTranslation(translations, "ar")
                 hugeicons="CheckmarkBadgeIcon"
                 phosphor="CheckCircleIcon"
                 remixicon="RiCheckboxCircleLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
             </ItemMedia>
             <ItemContent>
@@ -110,7 +110,7 @@ const { dir, t, locale } = useTranslation(translations, "ar")
                 hugeicons="ArrowRight01Icon"
                 phosphor="CaretRightIcon"
                 remixicon="RiArrowRightSLine"
-                :sx="styles.iconPlaceholder2"
+                :sx="styles.icon2"
               />
             </ItemActions>
           </a>

@@ -49,7 +49,7 @@ const styles = {
     whiteSpace: "nowrap",
     fontWeight: fontWeight.medium,
   }),
-  iconPlaceholder: css({
+  icon: css({
     opacity: "50%",
   }),
   dropdownMenuContent: css({
@@ -94,7 +94,7 @@ const styles = {
     borderColor: theme.border,
     backgroundColor: theme.background,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     width: space[4],
     height: space[4],
   }),
@@ -132,7 +132,7 @@ export function TeamSwitcher({
               hugeicons="ArrowDown01Icon"
               phosphor="CaretDownIcon"
               remixicon="RiArrowDownSLine"
-              {...styleProps(styles.iconPlaceholder)}
+              {...styleProps(styles.icon)}
             />
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -167,7 +167,7 @@ export function TeamSwitcher({
                     hugeicons="PlusSignIcon"
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
-                    {...styleProps(styles.iconPlaceholder2)}
+                    {...styleProps(styles.icon2)}
                   />
                 </div>
                 <div sx={styles.div4}>Add team</div>

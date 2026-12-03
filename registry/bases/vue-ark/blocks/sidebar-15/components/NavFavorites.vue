@@ -43,16 +43,16 @@ const styles = {
     width: { "*": null, base: space[56] },
     borderRadius: { "*": null, base: radius.lg },
   }),
-  iconPlaceholder: css({
+  icon: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder2: css({
+  icon2: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder3: css({
+  icon3: css({
     color: theme.mutedForeground,
   }),
-  iconPlaceholder4: css({
+  icon4: css({
     color: theme.mutedForeground,
   }),
   sidebarMenuButton: css({
@@ -110,7 +110,7 @@ const { isMobile } = useSidebar()
                 hugeicons="StarOffIcon"
                 phosphor="StarIcon"
                 remixicon="RiStarOffLine"
-                :sx="styles.iconPlaceholder"
+                :sx="styles.icon"
               />
               <span> Remove from Favorites </span>
             </DropdownMenuItem>
@@ -122,7 +122,7 @@ const { isMobile } = useSidebar()
                 hugeicons="LinkIcon"
                 phosphor="LinkIcon"
                 remixicon="RiLinksLine"
-                :sx="styles.iconPlaceholder2"
+                :sx="styles.icon2"
               />
               <span> Copy Link </span>
             </DropdownMenuItem>
@@ -133,7 +133,7 @@ const { isMobile } = useSidebar()
                 hugeicons="ArrowUpRightIcon"
                 phosphor="ArrowUpRightIcon"
                 remixicon="RiArrowRightUpLine"
-                :sx="styles.iconPlaceholder3"
+                :sx="styles.icon3"
               />
               <span> Open in New Tab </span>
             </DropdownMenuItem>
@@ -145,7 +145,7 @@ const { isMobile } = useSidebar()
                 hugeicons="Delete02Icon"
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
-                :sx="styles.iconPlaceholder4"
+                :sx="styles.icon4"
               />
               <span> Delete </span>
             </DropdownMenuItem>
