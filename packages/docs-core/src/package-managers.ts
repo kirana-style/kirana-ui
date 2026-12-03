@@ -9,7 +9,10 @@
  * - exec: a package the project has installed (`pnpm exec kirana-style check`);
  * - create: a `create-<name>` package scaffolding a project (`pnpm create vite-plus …`), named
  *   without its prefix, the first word; npm takes the arguments after `--`;
- * - install: the project's packages, as its lockfile has them (`pnpm install`).
+ * - install: the project's packages, as its lockfile has them (`pnpm install`);
+ * - script: the project's own scripts, by name (`pnpm lint`, `npm run lint`), one line each.
+ *
+ * `run` and `exec` take several commands, separated by `;`, one line each.
  *
  * `vp` is Vite+'s runner, which drives the project's own package manager (`vp install`, `vpx` for
  * a package to run); Deno takes npm packages as `npm:` specifiers, and runs one with every
@@ -35,6 +38,8 @@ type Commands = {
   exec: string
   /** Prefixes the `create-` package's name; `{name}` where it goes when it is not last. */
   create: string
+  /** Prefixes the name of one of the project's scripts. */
+  script: string
   /** Whether each package is written as an `npm:` specifier. */
   specifiers?: boolean
 }
@@ -47,6 +52,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "npx ",
     exec: "npx ",
     create: "npm create {name}@latest --",
+    script: "npm run ",
   },
   pnpm: {
     add: "pnpm add",
@@ -55,6 +61,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "pnpm dlx ",
     exec: "pnpm exec ",
     create: "pnpm create {name}",
+    script: "pnpm ",
   },
   yarn: {
     add: "yarn add",
@@ -63,6 +70,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "yarn dlx ",
     exec: "yarn ",
     create: "yarn create {name}",
+    script: "yarn ",
   },
   // `--bun` runs the command under Bun even when its file asks for Node.
   bun: {
@@ -72,6 +80,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "bunx --bun ",
     exec: "bunx ",
     create: "bun create {name}",
+    script: "bun run ",
   },
   vp: {
     add: "vp install",
@@ -80,6 +89,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "vpx ",
     exec: "vpx ",
     create: "vpx create-{name}",
+    script: "vp run ",
   },
   deno: {
     add: "deno add",
@@ -88,6 +98,7 @@ const COMMANDS: Record<PackageManager, Commands> = {
     run: "deno run -A npm:",
     exec: "deno run -A npm:",
     create: "deno run -A npm:create-{name}",
+    script: "deno task ",
     specifiers: true,
   },
 }
@@ -99,6 +110,8 @@ export type InstallRequest = {
   run?: string
   exec?: string
   create?: string
+  /** The project's scripts to run, by name, separated by spaces. */
+  script?: string
   install?: boolean
 }
 
@@ -115,6 +128,12 @@ export function installLines(
       .map((name) => (commands.specifiers ? `npm:${name}` : name))
       .join(" ")
   const [created = "", ...creation] = (request.create ?? "").split(/\s+/)
+  // Several commands of a kind, one line each.
+  const each = (list: string | undefined) =>
+    (list ?? "")
+      .split(";")
+      .map((command) => command.trim())
+      .filter(Boolean)
   return [
     request.install ? commands.install : "",
     request.create
@@ -122,7 +141,11 @@ export function installLines(
       : "",
     request.packages ? `${commands.add} ${names(request.packages)}` : "",
     request.dev ? `${commands.dev} ${names(request.dev)}` : "",
-    request.run ? `${commands.run}${request.run}` : "",
-    request.exec ? `${commands.exec}${request.exec}` : "",
+    ...each(request.run).map((command) => `${commands.run}${command}`),
+    ...each(request.exec).map((command) => `${commands.exec}${command}`),
+    ...(request.script ?? "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((name) => `${commands.script}${name}`),
   ].filter(Boolean)
 }

@@ -333,6 +333,13 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::preview item="command-rtl" height="392" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" direction="rtl" -->
 
+## Filtering
+
+An item is filtered by its `value` when it has one, and by its text when it has none, as cmdk
+does. An item with `value="settings-01"` and the text "Settings" is not found by typing
+"settings". Give an item a `value` a reader would type, leave `value` out, or add `keywords`.
+For a ranking of your own, pass `shouldFilter={false}` to `Command` and draw the rows you want.
+
 ## API Reference
 
 <!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->

@@ -13,12 +13,17 @@ Two other skills sit under this one; install them too:
 
 - **`kirana`** (`npx skills add kirana-style/kirana`): writing Kirana styles, `css()`, `sx`,
   tokens, diagnostics. Every style you write here follows it.
-- **`kirana-ui-primitives`** (in this repository): the headless library the Kirana Primitives base is built
-  on, when you use a primitive directly.
+- **`kirana-ui-primitives`** (`npx skills add kirana-style/kirana-ui --skill kirana-ui-primitives`):
+  the headless library the Kirana Primitives base is built on, for a project on that base
+  (`base: "kirana"`) or when you use a primitive directly. The installed package carries the same
+  skill and its full reference for the version the project has:
+  `node_modules/@kirana-ui/<framework>/llms.txt`.
 
 ## First, read the project
 
-Before writing anything, find out what it is built with. Do not assume React or Base UI.
+Before writing anything, find out what it is built with. Do not assume React or Base UI. A
+project started from a template has an `AGENTS.md` and a `README.md` at its root that say where
+things are and name its scripts: read them first.
 
 1. `kirana-style.lock.json` and the `ui` block of `kirana.config.ts`: the framework, the
    **base** (`kirana`, `base`, `aria`, `ark`, `reka`, `bits`, `uisdk`, `ng`), the design (a preset
@@ -29,7 +34,9 @@ Before writing anything, find out what it is built with. Do not assume React or 
 3. `npx kirana-style export` for the design system's real tokens. They are imported from the
    files `init` wrote: `theme` and `radius` from `@/lib/kirana/tokens` (`theme.primary`,
    `radius.md`), the scales from `@/lib/kirana/scales` (`spacing(4)`, a function). Use those
-   names; never hard-code a colour or a size the tokens have.
+   names; never hard-code a colour or a size the tokens have. An installed style module is
+   written for the project's one design, so its sizes are written out (`"0.875rem"`): that is the
+   installer's output, not the way to write a style of your own.
 
 ## Adding components
 
@@ -45,6 +52,9 @@ npx kirana-style ui add dialog --dry-run       # what it would write, first
   name: `import { Button } from "@/components/ui/button"`. Read the file `add` wrote for the parts and
   props it exports. Packages install with the project's package manager.
 - `add` runs `kirana-style check` on what it wrote. A failure there is a real problem: read it.
+- `add` writes files in its own layout, not the project's formatter's. Run the project's `format`
+  script after it. Formatting is safe: a file that differs only in formatting counts as unchanged
+  to `ui add`, `ui update` and `ui preset`.
 - Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
 - `ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
   project changed and stops where both changed.
@@ -65,17 +75,49 @@ The full command list, with flags: `references/commands.md`.
 3. **Restyle by editing the installed file or passing `sx`**, not by wrapping it in a `div` and
    targeting its children. A caller's `sx` merges per property and condition: to beat a
    component's state style (`[data-state="open"]`), write yours under the same condition.
-4. **States are the base's own attributes.** On Base UI and Kirana Primitives a state is present or
-   absent (`[data-open]`, `[data-checked]`), on Ark and Reka it is `data-state="open"`, on React
-   Aria `[data-selected]` … The installed style module (`*.styles.ts`, flattened for the
-   project's base) already writes them: copy the attribute it uses, never guess one.
+4. **A state is a typed key, never a hand-written attribute.** Each base writes its own
+   attributes (`[data-open]` on Base UI and Kirana Primitives, `data-state="open"` on Ark and
+   Reka, `[data-selected]` on React Aria), and `@kirana-style/states` names them all. In a style
+   of your own, import the key for the project's base:
+
+   ```ts
+   import { Switch } from "@kirana-style/states/kirana-ui"
+
+   const row = css({ opacity: { base: 0.6, [Switch.Root.checked]: 1 } })
+   ```
+
+   | Base (`kirana.config.ts`) | Import from                          |
+   | ------------------------- | ------------------------------------ |
+   | `kirana`                  | `@kirana-style/states/kirana-ui`     |
+   | `base`                    | `@kirana-style/states/base-ui`       |
+   | `aria`                    | `@kirana-style/states/react-aria`    |
+   | `ark`                     | `@kirana-style/states/ark-ui`        |
+   | `reka`                    | `@kirana-style/states/reka-ui`       |
+   | `bits`                    | `@kirana-style/states/bits-ui`       |
+   | `uisdk`                   | `@kirana-style/states/ui-sdk`        |
+   | `ng`                      | `@kirana-style/states/ng-primitives` |
+
+   A misspelt key (`Switch.Root.chekced`) fails `tsc`, the lint rule and `kirana-style check`. A
+   misspelt string (`"[data-chekced]"`) passes all three and never applies. The installed
+   `*.styles.ts` files hold their states as strings, written out by the installer for the
+   project's base: leave those as they are, and do not copy the habit.
+
 5. **Composition follows the base.** "Render this as a link": React `render={<a href="…" />}`
    (with `nativeButton={false}` on a Button), Vue `as-child` with the element in the slot, Svelte
    `{#snippet asChild(props)}`, Solid `asChild={(props) => <a {...props()} />}`.
-6. **Colours are tokens, themes are `defineTheme`.** Every colour is a `light-dark()` pair; dark
-   mode is the `<html>` mode, never a `dark:` variant or `prefers-color-scheme` in a component.
-7. **Icons go through the installed `IconPlaceholder`** (it draws the project's icon library).
-   An icon's size comes from the component it sits in; do not give it `sx` for its size.
+6. **Colours are tokens, themes are `defineTheme`.** Every colour is a `light-dark()` pair. Dark
+   mode is `data-mode` on `<html>` (`light`, `dark`, or left out for the system's), which the
+   installed `lib/kirana/document.ts` reads; never a `dark:` variant or `prefers-color-scheme`
+   in a component. Kirana's own docs also show `mode` handles from `@kirana-style/core`: a Kirana
+   UI project uses `data-mode`, not both.
+7. **Icons are the project's icon library, imported from its package.** The registry names each
+   icon once per library; installing writes your library's own component (`ui.iconLibrary` in
+   `kirana.config.ts`: `lucide-react` for Lucide on React, `@lucide/vue` on Vue). Import more
+   from the same package. An icon is a component from a package, so it does not read `sx`: on
+   React spread `{...styleProps(styles.icon)}` (`props as styleProps` from `@kirana-style/core`),
+   as the installed files do. The same holds for any other package's component (a router's
+   `Link`): `check` reports `sx-on-external-component` for it. An icon's size comes from the
+   component it sits in; do not size it yourself.
 8. **AI Elements chat patterns run on the AI SDK or TanStack AI.** Pick the project's runtime and
    install its packages; never mix the two in one chat: `references/ai-elements.md`.
 
@@ -83,11 +125,14 @@ The full command list, with flags: `references/commands.md`.
 
 After every change, in this order:
 
-1. `npx kirana-style check <paths>`: every Kirana diagnostic, with its code and a fix. Fix every
-   error; do not silence one in the config without asking.
-2. The project's own `lint`, `format` and `typecheck` scripts.
-3. Look at it in the browser, in light and dark, and right to left if the project is.
-4. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
+1. The project's `format` script, first: what the installer wrote is not in the formatter's
+   layout, so `format:check` fails on a new project until it has run once.
+2. `npx kirana-style check <paths>`: every Kirana diagnostic, with its code and a fix. Fix every
+   error; do not silence one in the config without asking. It reads typed state keys and tokens;
+   it cannot tell a misspelt attribute string from a real one (rule 4).
+3. The project's own `lint` and `typecheck` scripts, then `build`.
+4. Look at it in the browser, in light and dark, and right to left if the project is.
+5. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
    rule wins and why.
 
 ## Never
@@ -106,11 +151,13 @@ After every change, in this order:
 
 The known pitfalls and their fixes (a popup losing a section's theme, a select left behind on
 scroll, a link announced as a button, a scroll area that will not cap its height, the lint rule
-that flags the components, `ui add` refusing reformatted files, tests in jsdom):
+that flags the components, formatting the installed files, a command menu that finds nothing, a
+type check that fails before the first build, tests that load the framework twice):
 `references/pitfalls.md`. Tests: `references/testing.md`.
 
 Letting an AI agent use the page you build: the `kirana-ui-agent` skill.
 
 The site's docs are plain markdown too: `llms.txt` (every page) and each page's `.md` twin, at
-`https://ui.kirana.style` (`https://ui.kirana-style.workers.dev` until the domain is attached).
-Read the component's page before an unusual change.
+`https://ui.kirana-style.workers.dev` (`https://ui.kirana.style` once the domain is attached; a
+link to it inside a page resolves at the first address until then). Read the component's page
+before an unusual change.

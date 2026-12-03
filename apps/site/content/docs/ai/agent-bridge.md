@@ -187,6 +187,19 @@ held before, through the same handlers: your callback hears an agent and may ref
 and `confirm` are asked again. A change a callback refused is not kept, and a press cannot be
 taken back.
 
+The step `allow` hears for an undo is the one that puts the old value back, not the one the agent
+took: undoing a `toggle` is asked as `setChecked` with the value it held, undoing a `setValue` as
+`setValue` with the old text. A policy that lists actions must allow both, or `undo()` and
+`undoSource()` fail with `Refused`:
+
+```ts
+const allowed = new Set(["Email alerts: toggle", "Email alerts: setChecked"])
+
+createAgent({
+  allow: (step) => allowed.has(`${step.label}: ${step.action}`),
+})
+```
+
 Each change in `history()` says what made it and reads as a sentence:
 
 ```ts

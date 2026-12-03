@@ -22,6 +22,28 @@ jsdom has no layout either: positions, sizes and scroll are 0. Test what a user 
 Vitest's browser mode (Playwright) runs the real layout and animations. Prefer it for a popup's
 placement, scrolling, focus and motion.
 
+## Vitest reloads mid-run, then "Invalid hook call"
+
+Vite finds a package's entry the first time a test imports it, bundles it and reloads the page.
+When that happens after the run has started, the framework is loaded twice and React reports an
+invalid hook call. Name every entry the tests import before the run, in the Vitest config:
+
+```ts
+// vitest.config.ts
+export default defineConfig({
+  optimizeDeps: {
+    include: [
+      "@kirana-ui/react",
+      "@kirana-ui/react/testing",
+      "@kirana-ui/react/agent",
+    ],
+  },
+})
+```
+
+Add an entry there when a test first imports it (`@kirana-ui/<framework>/<entry>`, or another
+package's).
+
 ## The Kirana Primitives base's testing kit
 
 On the Kirana Primitives base, `@kirana-ui/<framework>/testing` has what the primitives' own checks are made

@@ -73,6 +73,7 @@ export function ignored(app: AppSkeleton): string[] {
     // turbo's cache in a workspace: JSON a formatter would otherwise reflow.
     ".turbo",
     ...(app.ignore ?? []).map((entry) => entry.replace(/\/$/, "")),
+    ...(app.generated ?? []),
   ]
 }
 

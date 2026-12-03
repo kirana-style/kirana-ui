@@ -34,9 +34,7 @@ The command below makes a Vite and React project with the design system installe
 builds on it. The script, the cookie and the server's part are the same on any framework; only
 the switch is React's.
 
-```sh
-npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json
-```
+<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json" -->
 
 Two things in it make dark mode work already.
 

@@ -16,7 +16,7 @@ import {
 } from "../src/choices.ts"
 import { commandLines, projectSteps } from "../src/commands.ts"
 import { composeProject, packedManagers } from "../src/compose.ts"
-import { AGENTS_NOTE, agentPrompt } from "../src/prompt.ts"
+import { agentPrompt } from "../src/prompt.ts"
 import { tar, untar } from "../src/tar.ts"
 
 const versions = { kirana: "0.4.1", vitePlus: "1.5.0" }
@@ -236,7 +236,10 @@ describe("compose", () => {
     })
     // `init --template` fills the package manager and goes on in the app.
     expect(root.packageManager).toBe("{packageManager}")
-    expect(root["kirana-template"]).toEqual({ project: "apps/web" })
+    expect(root["kirana-template"]).toEqual({
+      project: "apps/web",
+      substitute: ["README.md", "AGENTS.md"],
+    })
     expect(root.devDependencies["@kirana-style/biome-plugin"]).toBe("0.4.1")
     // The tooling at the root, over every package; the app keeps dev, build and its type check.
     expect(turbo.has("biome.json")).toBe(true)
@@ -382,6 +385,58 @@ describe("compose", () => {
     expect(vitePlus).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
   })
 
+  it("gives every project a README and an AGENTS.md in the runner's commands", () => {
+    for (const skeleton of everySkeleton()) {
+      const files = composeProject(skeleton, versions)
+      const root = JSON.parse(files.get("package.json")!)
+      // `init` fills the placeholders in both.
+      expect(root["kirana-template"].substitute).toEqual([
+        "README.md",
+        "AGENTS.md",
+      ])
+      for (const name of ["README.md", "AGENTS.md"]) {
+        const text = files.get(name)!
+        expect(text, `${skeletonId(skeleton)} ${name}`).toBeDefined()
+        expect(text).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
+        expect(text).not.toContain("\u2014")
+        // The rules a project is built by: typed states, tokens, the formatter first.
+        expect(text).toContain("@kirana-style/states")
+        expect(text).toMatch(/format/)
+      }
+      // Every script the README and AGENTS.md name is one the project has.
+      const named = [
+        ...files.get("AGENTS.md")!.matchAll(/^(?:\{run\}|vp run) (\S+)$/gm),
+      ].map((match) => match[1]!)
+      expect(named.length).toBeGreaterThan(2)
+      for (const script of named)
+        expect(
+          root.scripts[script],
+          `${skeletonId(skeleton)} ${script}`
+        ).toBeDefined()
+    }
+  })
+
+  it("ships TanStack's route tree, so a type check passes before the first build", () => {
+    for (const template of [
+      "tanstack-start",
+      "tanstack-start-solid",
+    ] as const) {
+      const framework = template === "tanstack-start" ? "react" : "solid"
+      for (const monorepo of ["none", "turbo"] as const) {
+        const files = composeProject(
+          { template, monorepo, tooling: "oxlint" },
+          versions
+        )
+        const prefix = monorepo === "none" ? "" : "apps/web/"
+        expect(files.get(`${prefix}src/routeTree.gen.ts`)).toContain(
+          `declare module '@tanstack/${framework}-router'`
+        )
+        // Git keeps it; the formatter and the linter leave it alone.
+        expect(files.get(".gitignore")).not.toContain("routeTree.gen.ts")
+      }
+    }
+  })
+
   it("packs a Yarn archive installing into node_modules wherever Get Code offers Yarn", () => {
     // Most skeletons' tools fail on Yarn's default linker, Plug'n'Play (`YARNRC`): a project
     // started with Yarn sets the linker.
@@ -493,7 +548,23 @@ describe("commands", () => {
     )
     expect(prompt).toContain("pnpm exec kirana-style ui add button")
     expect(prompt).not.toMatch(/\bnpx\b/)
-    expect(prompt).toContain(AGENTS_NOTE)
+    // The project's own rules are the skeleton's `AGENTS.md`, which the agent reads.
+    expect(prompt).toContain("my-app/AGENTS.md")
+    // The headless library's skill, on its base alone.
+    expect(prompt).not.toContain("kirana-ui-primitives")
+    expect(
+      agentPrompt(
+        resolveChoices({ base: "kirana" }),
+        DEFAULT_DESIGN_SYSTEM,
+        "npm"
+      )
+    ).toContain(
+      "npx skills add kirana-style/kirana-ui --skill kirana-ui-primitives --yes"
+    )
+    // Format first: what the installer wrote is not in the formatter's layout.
+    expect(prompt).toMatch(
+      /`format` .+`kirana-style check`, `lint`, `typecheck` and `build`/
+    )
     // The design is the choices' own: a page's preset on another framework would win over the
     // flags, since a preset's code carries its framework and base.
     const elsewhere = agentPrompt(

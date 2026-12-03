@@ -59,9 +59,7 @@ the framework, its template, the base, whether the app stands alone or in a Turb
 a Vite+ monorepo, and what lints, formats and type-checks it. One command, for npm, pnpm,
 Yarn, Bun or Vite+'s `vp`:
 
-```sh
-npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json
-```
+<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json" -->
 
 `init --template` fetches the skeleton from this registry's templates, installs it with the
 package manager you ran it with, and installs the design system in your design, wired in. The
@@ -118,6 +116,30 @@ system's: remove them, as you would for shadcn/ui.
 
 Each component comes with the ones it needs, and its files land under
 `@/components/ui`. [kirana-style ui](/docs/cli) has every command.
+
+## What a new project has
+
+A project started from a template says how it works in two files at its root:
+
+| File        | For                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `README.md` | you: the scripts, how to add a component, where the components and the tokens are       |
+| `AGENTS.md` | a coding agent: the skills to read, the rules for styles, tokens and states, the checks |
+
+Both name every command in the package manager that started the project. Run these after a
+change; all of them pass on a new project once `format` has run:
+
+<!-- ::install exec="kirana-style check" script="format lint typecheck build" -->
+
+The rules both files hold, in short:
+
+- **Add a component with `kirana-style ui add`**, never by pasting its code.
+- **Styles are `css()` handles passed as `sx`.** No `className`, no Tailwind.
+- **Values are tokens and scales** (`theme.primary`, `space[4]`, `fontSize.sm`) from
+  `lib/kirana`.
+- **A state is a typed key** from `@kirana-style/states`, never a hand-written attribute:
+  [Writing a style](/docs/kirana/writing-a-style#states) says why.
+- **Dark mode is `data-mode` on `<html>`**: [Dark mode](/docs/design-system/dark-mode).
 
 ## Frameworks and templates
 
@@ -203,10 +225,11 @@ so they behave in a right-to-left page as shadcn/ui's do.
 { files: ["src/components/ui/**"], rules: { "kirana/use-logical-properties": "off" } }
 ```
 
-`ui add` checks each file it would write against what it installed: a file your formatter has
-reformatted since counts as changed, and `ui add` stops before writing over it. Run it with
-`--overwrite` when the only change is formatting, or format the components once, after the
-first `ui add`, with your formatter set to leave them as written.
+`init` and `ui add` write files in the installer's layout, not your formatter's, so
+`format:check` fails on a new project until `format` has run once. Run it after `init` and
+after each `ui add`. That is safe: `ui add`, `ui update` and `ui preset` compare a file with
+its formatting set aside, and say "kept as the project has them" for one that differs only
+so. Only a change you made stops them.
 
 Each skeleton CI installs with Get Code's own command from an empty folder gets every
 component its framework has, then its `format`, `lint`, `typecheck` and `build` scripts

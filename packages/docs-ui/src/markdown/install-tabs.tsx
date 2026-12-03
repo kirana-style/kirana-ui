@@ -6,7 +6,8 @@
  *
  * `run="kirana-style@latest init"` shows how each one runs a package it has not installed, and
  * `exec="kirana-style check"` how it runs one the project has, and `create="vite-plus …"` how it
- * scaffolds with a `create-` package; the commands are in
+ * scaffolds with a `create-` package, and `script="lint build"` how it runs the project's own
+ * scripts; `run` and `exec` take several commands separated by `;`. The commands are in
  * `@workspace/docs-core/package-managers.ts`, which the markdown twin reads too.
  *
  * The pills and the remembered choice are exported (`PackageManagerTabs`, `usePackageManager`), so
@@ -199,12 +200,14 @@ export function InstallTabs({
   run = "",
   exec = "",
   create = "",
+  script = "",
 }: {
   packages?: string
   dev?: string
   run?: string
   exec?: string
   create?: string
+  script?: string
 }) {
   const manager = usePackageManager()
 
@@ -214,6 +217,7 @@ export function InstallTabs({
     run,
     exec,
     create,
+    script,
   }).join("\n")
 
   return (

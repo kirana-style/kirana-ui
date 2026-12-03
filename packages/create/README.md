@@ -3,17 +3,18 @@
 What Get Code starts a project from, as data and pure functions, so the dialog, the site's build
 and the install check agree and a new option is one entry.
 
-| Module        | Holds                                                                                                                                                                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `catalog.ts`  | the frameworks and bases (the registry's), the templates per framework, the runtimes some templates and bases need (`RUNTIMES`: Solid 2, which Solid on ui-sdk and on Kirana Primitives need and `vite-solid2` is on), the monorepos, the toolings, the runners, the project's names and the site's URLs |
-| `choices.ts`  | `ProjectChoices`, the rules between them (`resolveChoices`, `templatesFor`, `basesFor`, `monoreposFor`, `toolingsFor`), the skeleton's id (`<template>--<monorepo>--<tooling>`) and `everySkeleton()`                                                                                                    |
-| `apps/*.ts`   | one `AppSkeleton` per template: its files, manifest parts, scripts, type check and Vite config spec, built from Kirana's example of the same name with a welcome page in place of the probe                                                                                                              |
-| `tooling.ts`  | the ESLint + Prettier, Oxlint + Oxfmt, Biome and Vite+ layers: configuration files, scripts, packages, Kirana's rules as this repository runs them                                                                                                                                                       |
-| `monorepo.ts` | the Turborepo and Vite+ workspace roots around `apps/web`, with `packages/ui` (its manifest and tsconfig per framework) and the tooling at the root                                                                                                                                                      |
-| `compose.ts`  | `composeProject(skeleton, versions, options)`: every file of the project for a package manager (`options.manager`), deterministic                                                                                                                                                                        |
-| `commands.ts` | the one command Get Code writes (`kirana-style ui init --template @kirana/<id>`, `--workspace packages/ui` in a workspace) and its line per runner                                                                                                                                                       |
-| `tar.ts`      | the tarball the site serves, which `init --template` unpacks                                                                                                                                                                                                                                             |
-| `versions.ts` | every package range the skeletons name, in one table                                                                                                                                                                                                                                                     |
+| Module        | Holds                                                                                                                                                                                                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `catalog.ts`  | the frameworks and bases (the registry's), the templates per framework, the runtimes some templates and bases need (`RUNTIMES`: Solid 2, which Solid on ui-sdk and on Kirana Primitives need and `vite-solid2` is on), the monorepos, the toolings, the runners, the project's names and the site's URLs                              |
+| `choices.ts`  | `ProjectChoices`, the rules between them (`resolveChoices`, `templatesFor`, `basesFor`, `monoreposFor`, `toolingsFor`), the skeleton's id (`<template>--<monorepo>--<tooling>`) and `everySkeleton()`                                                                                                                                 |
+| `apps/*.ts`   | one `AppSkeleton` per template: its files, manifest parts, scripts, type check and Vite config spec, built from Kirana's example of the same name with a welcome page in place of the probe                                                                                                                                           |
+| `tooling.ts`  | the ESLint + Prettier, Oxlint + Oxfmt, Biome and Vite+ layers: configuration files, scripts, packages, Kirana's rules as this repository runs them                                                                                                                                                                                    |
+| `guide.ts`    | what a project says of itself: the `README.md` a person reads and the `AGENTS.md` a coding agent does, written for its choices (paths, scripts, the checks in their order) with the rules a project is built by; `{run}`, `{exec}` and `{dlx}` in them are filled by `init` (`kirana-template.substitute` in the root `package.json`) |
+| `monorepo.ts` | the Turborepo and Vite+ workspace roots around `apps/web`, with `packages/ui` (its manifest and tsconfig per framework) and the tooling at the root                                                                                                                                                                                   |
+| `compose.ts`  | `composeProject(skeleton, versions, options)`: every file of the project for a package manager (`options.manager`), deterministic                                                                                                                                                                                                     |
+| `commands.ts` | the one command Get Code writes (`kirana-style ui init --template @kirana/<id>`, `--workspace packages/ui` in a workspace) and its line per runner                                                                                                                                                                                    |
+| `tar.ts`      | the tarball the site serves, which `init --template` unpacks                                                                                                                                                                                                                                                                          |
+| `versions.ts` | every package range the skeletons name, in one table                                                                                                                                                                                                                                                                                  |
 
 `scripts/templates.ts` (`vp run templates`) packs every skeleton into `apps/site/dist/client/r/templates/`
 with `index.json` in Kirana's registry-templates schema (a Turborepo's root names `{packageManager}`
@@ -55,10 +56,24 @@ assumptions shows there before the site builds.
 ## The prompt for a coding agent
 
 `src/prompt.ts` (`agentPrompt`) writes Copy Prompt's text from the same choices: the one command
-(`projectSteps`), the skills to install by name, the line an agent leaves in `AGENTS.md`, a first
+(`projectSteps`), the skills to install by name (the primitives' own on its base, `skillsFor`), the project's own `AGENTS.md` to follow, a first
 component and the checks, each command in the runner's own spelling. Its first line names every
 choice (the framework, the template, the base, where the app sits, what checks it), and a project
 that reads right to left is told which provider gives its base the direction (`RTL_PROVIDERS`). The design it encodes takes
 its framework and base from the choices, since a preset's code carries both. A change to the
 command or to a skill's name changes the prompt with it; the test in `test/create.test.ts` holds
 both.
+
+## What every skeleton holds for a first run
+
+A new project's own checks pass in the order its README names them (`format`, `kirana-style check`,
+`lint`, `typecheck`, `build`), with nothing built first:
+
+- a file a framework writes on `dev` and `build` and a type check needs comes with the skeleton
+  (`generated` on its `AppSkeleton`: TanStack Start's `src/routeTree.gen.ts`), kept by git and
+  skipped by the formatter and the linter;
+- `format` runs first because `init` and `ui add` write files in the installer's layout; a file that
+  differs only in formatting is unchanged to `ui add`, `ui update` and `ui preset`.
+
+A rule changed in `guide.ts` changes in `skills/kirana-ui/SKILL.md` and the site's Installation page
+in the same change.

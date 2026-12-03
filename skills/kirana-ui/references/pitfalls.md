@@ -52,11 +52,28 @@ in a right-to-left page as shadcn/ui's do. If the project turns the rule on, lea
 out: `{ files: ["src/components/ui/**"], rules: { "kirana/use-logical-properties": "off" } }`.
 In your own code, prefer logical properties (`paddingInlineStart`, `insetInlineEnd`).
 
-## `ui add` refuses to write over reformatted files
+## `format:check` fails on a new project
 
-`ui add` checks each file against the hash it installed; a file the formatter reformatted counts as
-changed. Run `npx kirana-style ui diff <item>` first: if the only change is formatting, add with
-`--overwrite`. If the project changed the file, merge by hand or `ui update`, never `--overwrite`.
+`init` and `ui add` write files in the installer's layout, not the formatter's. Run the project's
+`format` script once after `init` and after each `add`. It is safe: `ui add`, `ui update` and
+`ui preset` compare a file with its formatting set aside, and report one that differs only so as
+"kept as the project has them". Only a real change stops them: run `npx kirana-style ui diff
+<item>`, then merge by hand or `ui update`, never `--overwrite` over a change the project made.
+
+## `typecheck` fails before the first build
+
+Some frameworks generate types when they run (TanStack Start's `src/routeTree.gen.ts`, Nuxt's
+`.nuxt`, Astro's `.astro`). A project from a current template carries TanStack's file; in an older
+one, or after deleting it, run `build` (or `dev`) once before `typecheck`, and commit
+`routeTree.gen.ts` so a fresh clone type-checks.
+
+## A command menu finds nothing, or the wrong rows
+
+`CommandItem` is filtered by its `value` when it has one, and by its text only when it has none,
+as cmdk does. An item with `value="settings-01"` and the text "Settings" is not found by typing
+"settings" unless the value says so. Give each item a `value` a reader would type, or leave
+`value` out, or pass `keywords`; for a ranking of your own, `shouldFilter={false}` on `Command`
+and filter the rows yourself.
 
 ## A colour is right in light and wrong in dark
 
@@ -66,8 +83,11 @@ or add a token with both values.
 
 ## An icon is the wrong size, or `sx` on it is reported
 
-Icons take their size from the component they sit in. Do not size an icon with `sx`; if one must
-differ, set the component's icon size where the component exposes it.
+Icons take their size from the component they sit in. Do not size an icon yourself; if one must
+differ, set the component's icon size where the component exposes it. An icon is imported from the
+project's icon library (`lucide-react` …), a component from a package, so `sx` on it does nothing
+and `check` says so (`sx-on-external-component`): spread `{...styleProps(handle)}` instead
+(`props as styleProps` from `@kirana-style/core`).
 
 ## A style compiles and does not apply
 

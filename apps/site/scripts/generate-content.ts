@@ -6,6 +6,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 
 import { generate } from "@workspace/docs-core/generate.ts"
+// The site's address, one constant: the Worker's until the domain is attached.
+import { SITE } from "@workspace/create/catalog.ts"
 
 // The primitives' pages, from the installed `@kirana-ui/*` packages: written before the content
 // is read.
@@ -238,15 +240,15 @@ await generate({
         .join("\n"),
     // An illustration is its picture, with its caption.
     figure: ({ light, alt, caption }) =>
-      `![${alt ?? ""}](https://ui.kirana.style${light ?? ""})${caption ? `\n\n${caption}` : ""}`,
+      `![${alt ?? ""}](${SITE}${light ?? ""})${caption ? `\n\n${caption}` : ""}`,
     // A demo's whole code is its registry document, every framework and base.
     "demo-source": ({ item, title, parts }) =>
       parts === "true"
-        ? `[${item}'s parts](https://ui.kirana.style/r/demos/${item}.parts.json)`
-        : `[${title ?? item}](https://ui.kirana.style/r/demos/${item}.json)`,
+        ? `[${item}'s parts](${SITE}/r/demos/${item}.parts.json)`
+        : `[${title ?? item}](${SITE}/r/demos/${item}.json)`,
     // A language model reads the preview as a link to the page that draws the item.
     preview: ({ item, combinations }) =>
-      `[Preview: ${item}](https://ui.kirana.style/preview/${combinations?.split(",")[0] ?? "react/base"}/${item})`,
+      `[Preview: ${item}](${SITE}/preview/${combinations?.split(",")[0] ?? "react/base"}/${item})`,
     // The Installation section: the command, then where the manual steps' files are. A pattern
     // names the components it is built from, the first its own.
     installation: ({ name = "", combinations, runtimes }) => {
@@ -302,7 +304,7 @@ await generate({
     },
   },
   site: {
-    url: "https://ui.kirana.style",
+    url: SITE,
     fullTitle: "Kirana UI documentation",
     llms: [
       "# Kirana UI",
