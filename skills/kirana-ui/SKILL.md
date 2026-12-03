@@ -60,6 +60,7 @@ npx kirana-style ui add dialog --dry-run       # what it would write, first
   project changed and stops where both changed.
 - A brand-new project starts from the command the site's Get Code (`/create`) writes:
   `npx @kirana-style/registry init --template @kirana/<template> my-app --framework <f> --base <b> --preset <code>`.
+  `my-app` is the new folder; `.` creates the project in the current folder, which must be empty.
 
 The full command list, with flags: `references/commands.md`.
 

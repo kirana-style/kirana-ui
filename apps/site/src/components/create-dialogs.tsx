@@ -17,6 +17,7 @@ import {
   Copy01Icon,
   CursorPointer01Icon,
   File01Icon,
+  Folder01Icon,
   Globe02Icon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons"
@@ -24,6 +25,10 @@ import {
 import {
   BASE_LABELS,
   BASE_RUNTIMES,
+  CURRENT_FOLDER,
+  ICON_LIBRARY_LABELS,
+  PROJECT,
+  projectFolder,
   FRAMEWORKS,
   FRAMEWORK_BASES,
   shownBases,
@@ -65,7 +70,8 @@ import type { ProjectChoices } from "@workspace/create/choices.ts"
 import type { Step } from "@workspace/create/commands.ts"
 import { agentPrompt } from "@workspace/create/prompt.ts"
 import { openPreset } from "@/lib/create"
-import type { DesignSystem } from "@workspace/registry/core/config"
+import { ICON_LIBRARIES } from "@workspace/registry/core/config"
+import type { DesignSystem, IconLibrary } from "@workspace/registry/core/config"
 import {
   breakpoint,
   fontFamily,
@@ -570,14 +576,35 @@ function Command({
  * Where the app sits, what checks it, and the two switches: the choices Get Code and Copy Prompt
  * share after the framework, its template and its base.
  */
+/**
+ * Where the project is created: a folder of its own, named here, or the folder the command runs
+ * in. `directory` is what the choices take.
+ */
+function useFolder() {
+  const [own, setOwn] = React.useState(true)
+  const [name, setName] = React.useState<string>(PROJECT.directory)
+  return {
+    directory: own ? projectFolder(name) : CURRENT_FOLDER,
+    folder: { own, name, onOwn: setOwn, onName: setName },
+  }
+}
+
+type Folder = ReturnType<typeof useFolder>["folder"]
+
 function ProjectOptions({
   choices,
+  icons,
+  folder,
+  onIcons,
   onMonorepo,
   onTooling,
   onPointer,
   onRtl,
 }: {
   choices: ProjectChoices
+  icons: IconLibrary
+  folder: Folder
+  onIcons: (icons: IconLibrary) => void
   onMonorepo: (monorepo: Monorepo) => void
   onTooling: (tooling: Tooling) => void
   onPointer: (on: boolean) => void
@@ -587,6 +614,16 @@ function ProjectOptions({
   const toolings = toolingsFor(choices.template, choices.monorepo)
   return (
     <>
+      <Cards
+        legend="Icons"
+        value={icons}
+        options={ICON_LIBRARIES.map((option) => ({
+          value: option,
+          label: ICON_LIBRARY_LABELS[option],
+        }))}
+        onChange={onIcons}
+      />
+      <div sx={styles.rule} />
       <Cards
         legend="Monorepo"
         value={choices.monorepo}
@@ -636,6 +673,36 @@ function ProjectOptions({
       </p>
       <div sx={styles.rule} />
       <Switch
+        label="Create in a new folder"
+        icon={<Icon icon={Folder01Icon} />}
+        checked={folder.own}
+        onChange={folder.onOwn}
+      />
+      {folder.own ? (
+        <>
+          <Input
+            aria-label="Folder name"
+            value={folder.name}
+            placeholder={PROJECT.directory}
+            spellCheck={false}
+            autoCapitalize="off"
+            onChange={(event) => folder.onName(event.target.value)}
+          />
+          {projectFolder(folder.name) === folder.name.trim() ? null : (
+            <p sx={styles.message}>
+              A folder name is letters, digits, dots, dashes and underscores:{" "}
+              {PROJECT.directory} is used.
+            </p>
+          )}
+        </>
+      ) : (
+        <p sx={styles.message}>
+          The project is written into the folder you run the command in, which
+          must be empty, and is named after it.
+        </p>
+      )}
+      <div sx={styles.rule} />
+      <Switch
         label="Use pointer on buttons"
         icon={<Icon icon={CursorPointer01Icon} />}
         checked={choices.pointer}
@@ -683,6 +750,7 @@ export function GetCodeDialog({
   >({})
   const [monorepo, setMonorepo] = React.useState<Monorepo>("none")
   const [tooling, setTooling] = React.useState<Tooling>("eslint")
+  const { directory, folder } = useFolder()
   const choices = resolveChoices({
     framework: system.framework,
     base: system.base,
@@ -691,6 +759,7 @@ export function GetCodeDialog({
     tooling,
     pointer,
     rtl,
+    directory,
   })
   const chooseFramework = (framework: Framework) => {
     if (framework !== system.framework)
@@ -767,6 +836,9 @@ export function GetCodeDialog({
               <div sx={styles.rule} />
               <ProjectOptions
                 choices={choices}
+                icons={system.iconLibrary}
+                folder={folder}
+                onIcons={(iconLibrary) => onChange({ ...system, iconLibrary })}
                 onMonorepo={setMonorepo}
                 onTooling={setTooling}
                 onPointer={onPointer}
@@ -826,6 +898,8 @@ export function CopyPromptDialog({
   const [tooling, setTooling] = React.useState<Tooling>("eslint")
   const [pointer, setPointer] = React.useState(false)
   const [rtl, setRtl] = React.useState(false)
+  const [icons, setIcons] = React.useState<IconLibrary>(system.iconLibrary)
+  const { directory, folder } = useFolder()
   const choices = resolveChoices({
     framework,
     base: bases[framework] ?? FRAMEWORK_BASES[framework][0]!,
@@ -834,8 +908,14 @@ export function CopyPromptDialog({
     tooling,
     pointer,
     rtl,
+    directory,
   })
-  const design = { ...system, framework, base: choices.base }
+  const design = {
+    ...system,
+    framework,
+    base: choices.base,
+    iconLibrary: icons,
+  }
   const templatesOffered = templatesFor(framework, choices.base)
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -894,6 +974,9 @@ export function CopyPromptDialog({
           <div sx={styles.rule} />
           <ProjectOptions
             choices={choices}
+            icons={icons}
+            folder={folder}
+            onIcons={setIcons}
             onMonorepo={setMonorepo}
             onTooling={setTooling}
             onPointer={setPointer}

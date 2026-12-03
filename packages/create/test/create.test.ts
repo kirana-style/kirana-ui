@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test"
 
 import { DEFAULT_DESIGN_SYSTEM } from "@workspace/registry/core/config"
+import { encodePreset } from "@workspace/registry/core/preset"
 
 import { FRAMEWORK_BASES, TEMPLATES } from "../src/catalog.ts"
 import {
@@ -526,6 +527,47 @@ describe("commands", () => {
     expect(commandLines(workspace, "yarn")[0]).toMatch(/^yarn dlx /)
   })
 
+  it("creates the project in the folder asked for, or the one the command runs in", () => {
+    const line = (directory?: string) =>
+      commandLines(
+        projectSteps(resolveChoices({ directory }), DEFAULT_DESIGN_SYSTEM),
+        "npm"
+      )[0]!
+    expect(line()).toContain("--eslint my-app --framework")
+    expect(line("shop-web")).toContain("--eslint shop-web --framework")
+    expect(line(".")).toContain("--eslint . --framework")
+    // A name a shell would not take as it stands is never written into the command.
+    expect(line("my app; rm -rf ~")).toContain("--eslint my-app --framework")
+    expect(line("  ")).toContain("--eslint my-app --framework")
+
+    const here = agentPrompt(
+      resolveChoices({ directory: ".", monorepo: "turbo" }),
+      DEFAULT_DESIGN_SYSTEM,
+      "npm"
+    )
+    expect(here).toContain("1. Work in this folder, which must be empty")
+    expect(here).toContain("4. Read `AGENTS.md`")
+    expect(here).toContain("from the app (`apps/web`;")
+    expect(here).not.toMatch(/^\s*cd /m)
+    expect(here).not.toContain("my-app")
+    const named = agentPrompt(
+      resolveChoices({ directory: "shop-web" }),
+      DEFAULT_DESIGN_SYSTEM,
+      "npm"
+    )
+    expect(named).toContain("   cd shop-web")
+    expect(named).toContain("shop-web/AGENTS.md")
+  })
+
+  it("names the design's icons in the prompt, and carries them in the preset", () => {
+    const design = { ...DEFAULT_DESIGN_SYSTEM, iconLibrary: "tabler" as const }
+    const choices = resolveChoices({})
+    const prompt = agentPrompt(choices, design, "npm")
+    expect(prompt).toMatch(/^Set up Kirana UI for me: .+, its icons Tabler\.$/m)
+    expect(prompt).toContain(`--preset ${encodePreset(design)} `)
+    expect(encodePreset(design)).not.toBe(encodePreset(DEFAULT_DESIGN_SYSTEM))
+  })
+
   it("writes a prompt an agent can follow, in the runner's own commands", () => {
     const choices = resolveChoices({ framework: "vue", base: "reka" })
     const prompt = agentPrompt(choices, DEFAULT_DESIGN_SYSTEM, "pnpm")
@@ -588,8 +630,12 @@ describe("commands", () => {
     expect(workspace).toContain("packages/ui")
     // Every choice of Get Code's is the prompt's too: where the app sits, what checks it, the
     // switches as the command's flags, and the base's own direction.
-    expect(prompt).toContain("as a single app, checked with ESLint + Prettier.")
-    expect(workspace).toContain("in a Vite+ monorepo, checked with Vite+.")
+    expect(prompt).toContain(
+      "as a single app, checked with ESLint + Prettier, its icons Lucide."
+    )
+    expect(workspace).toContain(
+      "in a Vite+ monorepo, checked with Vite+, its icons Lucide."
+    )
     const switches = agentPrompt(
       resolveChoices({ tooling: "biome", pointer: true, rtl: true }),
       DEFAULT_DESIGN_SYSTEM,

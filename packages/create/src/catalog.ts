@@ -12,7 +12,11 @@ import {
   BASE_RUNTIMES as REGISTRY_BASE_RUNTIMES,
   FRAMEWORK_BASES,
 } from "@workspace/registry/core/config"
-import type { Base, Framework } from "@workspace/registry/core/config"
+import type {
+  Base,
+  Framework,
+  IconLibrary,
+} from "@workspace/registry/core/config"
 
 export { FRAMEWORK_BASES }
 
@@ -157,6 +161,28 @@ export type Runner = PackageManager
 
 /** The folder a new project is written to, and the app's name inside a workspace. */
 export const PROJECT = { directory: "my-app", app: "web" } as const
+
+/** `init`'s directory for the folder the command runs in, which must be empty. */
+export const CURRENT_FOLDER = "."
+
+/**
+ * The folder a project is created in: the name asked for when it is one a shell takes as it
+ * stands, `.` for the folder the command runs in, else `my-app`.
+ */
+export function projectFolder(asked: string | undefined): string {
+  const name = asked?.trim() ?? ""
+  if (name === CURRENT_FOLDER) return CURRENT_FOLDER
+  return /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) ? name : PROJECT.directory
+}
+
+/** The icon libraries as a reader knows them. */
+export const ICON_LIBRARY_LABELS: Record<IconLibrary, string> = {
+  lucide: "Lucide",
+  hugeicons: "Hugeicons",
+  tabler: "Tabler",
+  phosphor: "Phosphor",
+  remixicon: "Remix Icon",
+}
 
 /** In a workspace, the package the components install into (`init --workspace`), and its name. */
 export const WORKSPACE = { uiPath: "packages/ui", ui: "@workspace/ui" } as const

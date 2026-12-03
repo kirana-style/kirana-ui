@@ -15,6 +15,7 @@ import {
   TEMPLATE_RUNTIMES,
   TOOLINGS,
   frameworkOf,
+  projectFolder,
 } from "./catalog.ts"
 import type {
   Base,
@@ -35,6 +36,8 @@ export type ProjectChoices = {
   pointer: boolean
   /** `dir="rtl"` on `<html>` (`init --rtl`). */
   rtl: boolean
+  /** The folder `init` writes into: left out, `my-app`; `.` the folder the command runs in. */
+  directory?: string
 }
 
 /** Whether a base and a template run on the same major of their framework (`RUNTIMES`). */
@@ -179,6 +182,9 @@ export function resolveChoices(
     tooling,
     pointer: partial.pointer ?? false,
     rtl: partial.rtl ?? false,
+    ...(partial.directory === undefined
+      ? {}
+      : { directory: projectFolder(partial.directory) }),
   }
 }
 

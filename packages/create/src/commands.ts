@@ -10,7 +10,12 @@ import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
 import { encodePreset } from "@workspace/registry/core/preset"
 import type { DesignSystem } from "@workspace/registry/core/config"
 
-import { PROJECT, REGISTRY, REGISTRY_NAMESPACE, WORKSPACE } from "./catalog.ts"
+import {
+  REGISTRY,
+  REGISTRY_NAMESPACE,
+  WORKSPACE,
+  projectFolder,
+} from "./catalog.ts"
 import type { Runner } from "./catalog.ts"
 import { skeletonId } from "./choices.ts"
 import type { ProjectChoices } from "./choices.ts"
@@ -58,7 +63,7 @@ export function initArguments(
   ].join(" ")
 }
 
-/** The one step: the registry package's `init` from the template, into `my-app`. */
+/** The one step: the registry package's `init` from the template, into the project's folder. */
 export function projectSteps(
   choices: ProjectChoices,
   design: DesignSystem,
@@ -66,7 +71,7 @@ export function projectSteps(
 ): Step[] {
   return [
     {
-      run: `${REGISTRY_PACKAGE} init --template ${templateReference(choices)} ${PROJECT.directory} ${initArguments(choices, design, registry)}`,
+      run: `${REGISTRY_PACKAGE} init --template ${templateReference(choices)} ${projectFolder(choices.directory)} ${initArguments(choices, design, registry)}`,
     },
   ]
 }
