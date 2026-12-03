@@ -730,14 +730,14 @@ props and hooks written on this page, and hand them to the primitive:
 
 Where it differs from the other bases:
 
-- The scroll options of `scrollToMessage`, `scrollToStart` and `scrollToEnd`
-  (`align`, `behavior`, `scrollMargin`) and the button's `behavior` are taken and
-  not used: a message is brought to the top of the view, less the provider's
-  `scrollMargin`.
-- `scrollToMessage` returns `false` for an id that is not in the page; it does
-  not wait for the row.
-- `useMessageScrollerVisibility` is measured by the part, from the rows' boxes
-  against the viewport, while something reads it.
+- The scroll options are the primitive's: `align` is its `block`, and `behavior`
+  and `scrollMargin` its own, as is the button's `behavior`. `scrollToStart` and
+  `scrollToEnd` use `behavior` alone.
+- `scrollToMessage` returns `false` when rows are drawn and none has the id.
+  Called before any row is drawn, it is kept and made once they are.
+- `useMessageScrollerVisibility` is what the primitive's root says
+  (`onCurrentItemChange`, `onItemsInViewChange`). Every row in view also writes
+  `data-in-view`, and the turn the reader is in `data-current`.
 - The root and the viewport write `data-at-top`, `data-at-bottom` and
   `data-has-overflow-y`, in place of `data-scrollable`; there is no
   `data-pending-scroll` and no `data-autoscrolling`. The viewport is

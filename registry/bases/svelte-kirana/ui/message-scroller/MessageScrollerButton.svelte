@@ -23,8 +23,6 @@
     direction = "end",
     variant = "secondary",
     size = "icon-sm",
-    // The primitive's button scrolls as it does, with no behaviour to choose (PF-112).
-    behavior: _behavior,
     class: className,
     children,
     ...rest

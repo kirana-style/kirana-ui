@@ -20,10 +20,10 @@ const props = withDefaults(
   defineProps<{
     opts?: {
       /**
-       * `start` only: the carousel goes to a slide by putting it at the start of the view, and a
-       * slide snapped `center` or `end` is scrolled back (PF-114).
+       * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
+       * A slide as wide as the view rests the same whichever it is.
        */
-      align?: "start"
+      align?: "start" | "center" | "end"
       loop?: boolean
       /** The page's direction for the carousel, written as its root's `dir`. */
       direction?: "ltr" | "rtl"
@@ -94,6 +94,8 @@ const scrollPrev = () => actions.current?.goToPrevious()
 const scrollNext = () => actions.current?.goToNext()
 
 function onKeydown(event: KeyboardEvent) {
+  // The viewport takes its own arrows when it is focused, and marks them.
+  if (event.defaultPrevented) return
   if (event.key === "ArrowLeft") {
     event.preventDefault()
     scrollPrev()
@@ -106,6 +108,7 @@ function onKeydown(event: KeyboardEvent) {
 provide(CAROUSEL, {
   api,
   orientation: computed(() => props.orientation),
+  align: computed(() => props.opts?.align ?? "center"),
   scrollPrev,
   scrollNext,
   canScrollPrev,
@@ -126,7 +129,7 @@ provide(CAROUSEL, {
     :dir="opts?.direction"
     v-bind="attrs"
     :sx="[carousel.root, sx]"
-    @keydown.capture="onKeydown"
+    @keydown="onKeydown"
   >
     <slot />
     <CarouselSync :state="state" />

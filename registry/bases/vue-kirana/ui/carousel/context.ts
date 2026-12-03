@@ -69,6 +69,7 @@ export function createCarouselApi(
 export type CarouselContext = {
   api: CarouselApi
   orientation: ComputedRef<"horizontal" | "vertical">
+  align: ComputedRef<"start" | "center" | "end">
   scrollPrev: () => void
   scrollNext: () => void
   canScrollPrev: Ref<boolean>

@@ -119,6 +119,8 @@ export const carousel = {
     scrollbarWidth: "none",
     "::-webkit-scrollbar": { display: "none" },
   }),
-  // A slide snaps at the start of the view, where the primitive puts the slide it goes to (PF-114).
+  // Where a slide rests in the view (`opts.align`): the primitive goes to that place.
   itemKirana: css({ scrollSnapAlign: "start" }),
+  itemKiranaCenter: css({ scrollSnapAlign: "center" }),
+  itemKiranaEnd: css({ scrollSnapAlign: "end" }),
 }

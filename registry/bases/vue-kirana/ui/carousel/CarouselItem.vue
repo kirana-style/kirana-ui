@@ -8,7 +8,7 @@ import { useCarousel } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const { sx, attrs } = useSx()
-const { orientation } = useCarousel()
+const { orientation, align } = useCarousel()
 </script>
 
 <template>
@@ -19,7 +19,11 @@ const { orientation } = useCarousel()
     v-bind="attrs"
     :sx="[
       orientation === 'horizontal' ? carousel.item : carousel.itemVertical,
-      carousel.itemKirana,
+      align === 'start'
+        ? carousel.itemKirana
+        : align === 'end'
+          ? carousel.itemKiranaEnd
+          : carousel.itemKiranaCenter,
       sx,
     ]"
   >

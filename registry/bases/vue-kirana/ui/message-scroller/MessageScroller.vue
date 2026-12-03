@@ -15,7 +15,7 @@ const { sx, attrs } = useSx()
 const inherited = inject(MESSAGE_SCROLLER, null)
 const context = inherited ?? createMessageScrollerContext(() => ({}))
 if (!inherited) provide(MESSAGE_SCROLLER, context)
-const { options, initial, keepPlace, actions, scrollable, syncVisibility } =
+const { options, initial, keepPlace, actions, scrollable, setVisibility } =
   context
 
 const root = shallowRef<ComponentPublicInstance | null>(null)
@@ -39,6 +39,12 @@ onMounted(() => {
   })
 })
 onBeforeUnmount(() => observer?.disconnect())
+
+// The turn the reader is in and the messages in view are what the visibility hook reads.
+const onCurrentItem = (currentAnchorId: string | null) =>
+  setVisibility({ currentAnchorId })
+const onItemsInView = (values: readonly string[]) =>
+  setVisibility({ visibleMessageIds: [...values] })
 </script>
 
 <template>
@@ -54,8 +60,8 @@ onBeforeUnmount(() => observer?.disconnect())
     :actions-ref="actions"
     v-bind="attrs"
     :sx="[messageScroller.root, sx]"
-    @at-top-change="syncVisibility"
-    @at-bottom-change="syncVisibility"
+    @current-item-change="onCurrentItem"
+    @items-in-view-change="onItemsInView"
   >
     <slot />
   </MessageScroller.Root>

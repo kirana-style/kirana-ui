@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@kirana-style/core": "catalog:",
-    "@kirana-ui/react": "0.4.2",
+    "@kirana-ui/react": "0.4.3",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

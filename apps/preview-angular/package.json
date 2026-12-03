@@ -18,7 +18,7 @@
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/inter": "catalog:",
     "@kirana-style/core": "catalog:",
-    "@kirana-ui/angular": "0.4.2",
+    "@kirana-ui/angular": "0.4.3",
     "@workspace/fonts": "workspace:*",
     "@workspace/registry": "workspace:*",
     "ng-primitives": "catalog:",

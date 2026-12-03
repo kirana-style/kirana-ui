@@ -8,8 +8,7 @@
 
   /**
    * A message, or a turn: `messageId` is the primitive's `value` and `scrollAnchor` its `anchor`.
-   * It writes upstream's `data-message-id` and `data-scroll-anchor`, which the visibility hook
-   * reads.
+   * It writes upstream's `data-message-id` and `data-scroll-anchor` beside the primitive's own.
    */
   let {
     messageId,

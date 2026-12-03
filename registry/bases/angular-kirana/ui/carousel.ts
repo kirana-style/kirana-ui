@@ -34,10 +34,10 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 /** The carousel's options: `align`, `loop` and `direction`. */
 export type CarouselOptions = {
   /**
-   * `start` only: the carousel goes to a slide by putting it at the start of the view, and a slide
-   * snapped `center` or `end` is scrolled back (PF-114).
+   * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
+   * A slide as wide as the view rests the same whichever it is.
    */
-  align?: "start"
+  align?: "start" | "center" | "end"
   loop?: boolean
   /** The page's direction for the carousel, written as its root's `dir`. */
   direction?: "ltr" | "rtl"
@@ -102,6 +102,8 @@ class Carousel {
     current: null,
   }
   private readonly loop = computed(() => this.opts()?.loop ?? false)
+  /** Where a slide rests in the view, for the slides. */
+  readonly align = computed(() => this.opts()?.align ?? "center")
   /** Whether Previous and Next can move, for the parts and `useCarousel`'s callers. */
   readonly canScrollPrev = computed(
     () =>
@@ -173,7 +175,8 @@ class Carousel {
   }
 
   protected keydown(event: Event) {
-    if (!(event instanceof KeyboardEvent)) return
+    // The viewport takes its own arrows when it is focused, and marks them.
+    if (!(event instanceof KeyboardEvent) || event.defaultPrevented) return
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       this.scrollPrev()
@@ -237,7 +240,11 @@ class CarouselItem {
         this.root.orientation() === "horizontal"
           ? carousel.item
           : carousel.itemVertical,
-        carousel.itemKirana,
+        this.root.align() === "start"
+          ? carousel.itemKirana
+          : this.root.align() === "end"
+            ? carousel.itemKiranaEnd
+            : carousel.itemKiranaCenter,
       ],
       this.sx()
     )
