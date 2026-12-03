@@ -107,10 +107,14 @@ The full command list, with flags: `references/commands.md`.
    (with `nativeButton={false}` on a Button), Vue `as-child` with the element in the slot, Svelte
    `{#snippet asChild(props)}`, Solid `asChild={(props) => <a {...props()} />}`.
 6. **Colours are tokens, themes are `defineTheme`.** Every colour is a `light-dark()` pair. Dark
-   mode is `data-mode` on `<html>` (`light`, `dark`, or left out for the system's), which the
-   installed `lib/kirana/document.ts` reads; never a `dark:` variant or `prefers-color-scheme`
-   in a component. Kirana's own docs also show `mode` handles from `@kirana-style/core`: a Kirana
-   UI project uses `data-mode`, not both.
+   mode is `data-mode` on `<html>` (`light`, `dark`, or `system` or left out for the system's),
+   which the installed `lib/kirana/document.ts` reads; never a `dark:` variant or
+   `prefers-color-scheme` in a component. Kirana's own docs also show `mode` handles from
+   `@kirana-style/core`: a Kirana UI project uses `data-mode`, not both. **Asked for a light,
+   dark and system switch, follow the site's guide and do not write your own**:
+   `/docs/design-system/dark-mode.md` (its steps 2 and 3 are the cookie and the switch, built
+   from the registry's Dropdown Menu; on a framework with a server, its step 6 reads the cookie
+   there, so the page arrives in the reader's mode with no script and no hydration warning).
 7. **Icons are the project's icon library, imported from its package.** The registry names each
    icon once per library; installing writes your library's own component (`ui.iconLibrary` in
    `kirana.config.ts`: `lucide-react` for Lucide on React, `@lucide/vue` on Vue). Import more
@@ -124,17 +128,23 @@ The full command list, with flags: `references/commands.md`.
 
 ## Check your work
 
-After every change, in this order:
+After every change, in this order, the same one the project's `README.md` and `AGENTS.md` give:
 
 1. The project's `format` script, first: what the installer wrote is not in the formatter's
    layout, so `format:check` fails on a new project until it has run once.
-2. `npx kirana-style check <paths>`: every Kirana diagnostic, with its code and a fix. Fix every
-   error; do not silence one in the config without asking. It reads typed state keys and tokens;
-   it cannot tell a misspelt attribute string from a real one (rule 4).
-3. The project's own `lint` and `typecheck` scripts, then `build`.
-4. Look at it in the browser, in light and dark, and right to left if the project is.
-5. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
-   rule wins and why.
+2. Its `styles` script, which is `kirana-style check`: every Kirana diagnostic, with its code
+   and a fix. Fix every error; do not silence one in the config without asking. It reads typed
+   state keys and tokens; it cannot tell a misspelt attribute string from a real one (rule 4).
+   In a workspace run the script from the root, or name the folders
+   (`npx kirana-style check apps packages`): the root has no `kirana.config.ts`, so a bare
+   `kirana-style check` there reads no styles and still reports no errors.
+3. The project's own `lint` (`check` on Vite+) and `typecheck` scripts, then `build`.
+
+A project Vite+ checks runs its scripts as `vpr <script>` (`vp dev` at a monorepo's root is
+Vite+'s own dev server, not the script), has steps 2 and 3 as one task, `vpr prepush`, which its
+push hook runs too, and reaches the app's binaries from the root with
+`vp -C apps/web exec kirana-style …`, no `cd`. 4. Look at it in the browser, in light and dark, and right to left if the project is. 5. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
+rule wins and why.
 
 ## Never
 
@@ -153,7 +163,8 @@ After every change, in this order:
 The known pitfalls and their fixes (a popup losing a section's theme, a select left behind on
 scroll, a link announced as a button, a scroll area that will not cap its height, the lint rule
 that flags the components, formatting the installed files, a command menu that finds nothing, a
-type check that fails before the first build, tests that load the framework twice):
+type check that fails before the first build, tests that load the framework twice, colours that
+stay in the old mode in a headless browser):
 `references/pitfalls.md`. Tests: `references/testing.md`.
 
 Letting an AI agent use the page you build: the `kirana-ui-agent` skill.

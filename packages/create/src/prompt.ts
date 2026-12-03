@@ -25,6 +25,7 @@ import {
 import type { Runner } from "./catalog.ts"
 import type { ProjectChoices } from "./choices.ts"
 import { commandLines, projectSteps } from "./commands.ts"
+import { CHECKS } from "./guide.ts"
 
 /**
  * The skills an agent installs, each by its name (an agent's own guard may refuse "every skill of
@@ -44,6 +45,13 @@ export const PRIMITIVES_SKILL = {
 /** The skills for a project on `base`. */
 export const skillsFor = (base: ProjectChoices["base"]) =>
   base === "kirana" ? [...SKILLS, PRIMITIVES_SKILL] : SKILLS
+
+/** Script names as a sentence lists them: `a`, `b` and `c`. */
+const listed = (names: readonly string[]) =>
+  `${names
+    .slice(0, -1)
+    .map((name) => `\`${name}\``)
+    .join(", ")} and \`${names.at(-1)}\``
 
 const indent = (lines: readonly string[]) =>
   lines.map((line) => `   ${line}`).join("\n")
@@ -66,6 +74,13 @@ export function agentPrompt(
   const here = folder === CURRENT_FOLDER
   const within = (path: string) => (here ? path : `${folder}/${path}`)
   const app = workspace ? within(`apps/${PROJECT.app}`) : here ? "." : folder
+  // A project Vite+ checks runs its scripts with `vpr`, and in its monorepo a binary of the app
+  // from the root; its checks after `format` are one task.
+  const vitePlus = choices.tooling === "vite-plus"
+  const first =
+    vitePlus && workspace
+      ? [`vp -C apps/${PROJECT.app} exec kirana-style ui add button`]
+      : lines([{ exec: "kirana-style ui add button" }])
   return [
     `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library, ${workspace ? `in a ${MONOREPO_LABELS[choices.monorepo]}` : "as a single app"}, checked with ${TOOLING_LABELS[choices.tooling]}, its icons ${ICON_LIBRARY_LABELS[design.iconLibrary]}.`,
     "",
@@ -93,10 +108,12 @@ export function agentPrompt(
     `4. Read \`${within("AGENTS.md")}\`, which came with the project, and follow it from here on: where things are, the rules for styles, tokens and states, and the checks. If it is missing, stop and tell me.`,
     "",
     workspace
-      ? `5. Add a first component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`) and use it on the home page:`
+      ? vitePlus
+        ? `5. Add a first component to the app, from the project's root (${here ? "this folder" : `\`${folder}\``}; it installs into \`${WORKSPACE.uiPath}\`), and use it on the home page:`
+        : `5. Add a first component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`) and use it on the home page:`
       : "5. Add a first component and use it on the home page:",
     "",
-    indent(lines([{ exec: "kirana-style ui add button" }])),
+    indent(first),
     "",
     ...(choices.rtl
       ? [
@@ -104,7 +121,7 @@ export function agentPrompt(
           "",
         ]
       : []),
-    `6. Check it, in this order, with the scripts in its package.json: \`format\` (the installer writes files in its own layout; formatting them is safe), then \`kirana-style check\`, ${choices.tooling === "vite-plus" ? "`check`" : "`lint`"}, \`typecheck\` and \`build\`. All of them must pass.`,
+    `6. Check it, in this order, with the scripts in its package.json${vitePlus ? " (`vpr <script>`)" : ""}: \`format\` (the installer writes files in its own layout; formatting them is safe), then ${listed(CHECKS[choices.tooling].slice(1))}${vitePlus ? ", which `vpr prepush` runs as one task" : ""}. \`styles\` is \`kirana-style check\` over every style. All of them must pass.`,
     "",
     "7. If a step fails (an install that is blocked, a network error, a diagnostic you cannot fix), stop and show me its output. Do not work around it, and do not change a version to get past it.",
     "",

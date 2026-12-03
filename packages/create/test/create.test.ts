@@ -117,10 +117,13 @@ describe("compose", () => {
       "build",
       "preview",
       "typecheck",
+      "styles",
       "lint",
       "format",
       "format:check",
     ])
+    // Kirana's own check, as a script every guide names.
+    expect(manifest.scripts.styles).toBe("kirana-style check")
     expect(manifest.dependencies["@kirana-style/core"]).toBe("0.4.1")
     expect(manifest.devDependencies["kirana-style"]).toBe("0.4.1")
     expect(manifest.devDependencies["@kirana-style/registry"]).toBe("0.4.1")
@@ -169,10 +172,129 @@ describe("compose", () => {
       check: "vp check",
     })
     expect(manifest.devDependencies.vite).toBe(
-      "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+      "npm:@voidzero-dev/vite-plus-core@8.4.0"
     )
     expect(vitePlus.get("vite.config.ts")).toContain('from "vite-plus"')
     expect(vitePlus.get("vite.config.ts")).toContain("kirana/diagnostics")
+  })
+
+  it("gives a project on Vite+ its hooks, one task for its checks, and what vp reads", () => {
+    for (const monorepo of ["none", "vite-plus"] as const) {
+      const files = composeProject(
+        { template: "tanstack-start", monorepo, tooling: "vite-plus" },
+        versions
+      )
+      const root = JSON.parse(files.get("package.json")!)
+      // `vp config` installs the hooks on every install; `init` names the package manager.
+      expect(root.scripts.prepare).toBe("vp config")
+      expect(root.packageManager).toBe("{packageManager}")
+      expect(files.get(".node-version")).toMatch(/^\d+\.\d+\.\d+\n$/)
+      expect(files.get(".vite-hooks/pre-commit")).toBe("vp staged\n")
+      expect(files.get(".vite-hooks/pre-push")).toBe("vp run prepush\n")
+      const config = files.get("vite.config.ts")!
+      expect(config).toContain('staged: { "*": "vp check --fix" }')
+      // Every script the task depends on is one the root has.
+      const depends = JSON.parse(/dependsOn: (\[[^\]]+\])/.exec(config)![1]!)
+      expect(depends).toEqual(["check", "styles", "typecheck", "build"])
+      for (const script of depends)
+        expect(root.scripts[script], script).toBeDefined()
+      // A generated file is ignored by its own name: `…/routeTree.gen.ts/**` matches nothing.
+      expect(config).toContain('"**/src/routeTree.gen.ts",')
+      expect(config).not.toContain("routeTree.gen.ts/**")
+      // An agent's skills are other people's files: neither the formatter nor the linter
+      // reads them, nor the lockfile that holds their hashes.
+      expect(
+        config.match(
+          /"\*\*\/\.agents\/\*\*","\*\*\/\.claude\/\*\*","\*\*\/skills-lock\.json"/g
+        )
+      ).toHaveLength(2)
+      // In a workspace the root has no kirana.config.ts, so the check names its packages.
+      expect(root.scripts.styles).toBe(
+        monorepo === "none"
+          ? "kirana-style check"
+          : "kirana-style check apps packages"
+      )
+      expect(root.devDependencies["kirana-style"]).toBe(versions.kirana)
+    }
+    // Every app at once from a monorepo's root, and one by its name.
+    const root = JSON.parse(
+      composeProject(
+        { template: "vite-vue", monorepo: "vite-plus", tooling: "vite-plus" },
+        versions
+      ).get("package.json")!
+    )
+    expect(root.scripts.dev).toBe("vp run -r --parallel --log labeled dev")
+    expect(root.scripts["dev:web"]).toBe("vp run web#dev")
+    // No other tooling gets Vite+'s files.
+    const eslint = composeProject(
+      { template: "vite-react", monorepo: "none", tooling: "eslint" },
+      versions
+    )
+    expect(eslint.has(".node-version")).toBe(false)
+    expect(eslint.has(".vite-hooks/pre-push")).toBe(false)
+    expect(JSON.parse(eslint.get("package.json")!).packageManager).toBe(
+      undefined
+    )
+  })
+
+  it("keeps every tooling off an agent's vendored skills", () => {
+    const of = (tooling: "eslint" | "oxlint" | "biome") =>
+      composeProject(
+        { template: "vite-react", monorepo: "none", tooling },
+        versions
+      )
+    expect(of("eslint").get(".prettierignore")).toContain(
+      ".agents\n.claude\nskills-lock.json\n"
+    )
+    expect(of("eslint").get("eslint.config.js")).toContain('"**/.agents"')
+    for (const file of [".oxlintrc.json", ".oxfmtrc.json"])
+      expect(JSON.parse(of("oxlint").get(file)!).ignorePatterns).toEqual(
+        expect.arrayContaining([
+          "**/.agents/**",
+          "**/.claude/**",
+          "**/skills-lock.json",
+        ])
+      )
+    expect(JSON.parse(of("biome").get("biome.json")!).files.includes).toEqual(
+      expect.arrayContaining(["!**/.agents", "!**/skills-lock.json"])
+    )
+    // What git ignores is the app's own output alone.
+    expect(
+      composeProject(
+        { template: "vite-react", monorepo: "turbo", tooling: "eslint" },
+        versions
+      ).get(".gitignore")
+    ).not.toContain(".agents")
+  })
+
+  it("gives every project its editor's settings, for the tooling it chose", () => {
+    const FORMATTER = {
+      eslint: "esbenp.prettier-vscode",
+      oxlint: "oxc.oxc-vscode",
+      biome: "biomejs.biome",
+      "vite-plus": "oxc.oxc-vscode",
+    }
+    for (const skeleton of everySkeleton()) {
+      const files = composeProject(skeleton, versions)
+      const id = skeletonId(skeleton)
+      const extensions = JSON.parse(files.get(".vscode/extensions.json")!)
+      const settings = JSON.parse(files.get(".vscode/settings.json")!)
+      expect(extensions.recommendations, id).toContain("kirana-style.kirana")
+      expect(extensions.recommendations, id).toContain(
+        FORMATTER[skeleton.tooling]
+      )
+      // Nothing is both asked for and unwanted, and Tailwind's is never asked for.
+      for (const unwanted of extensions.unwantedRecommendations)
+        expect(extensions.recommendations, id).not.toContain(unwanted)
+      expect(extensions.unwantedRecommendations, id).toContain(
+        "bradlc.vscode-tailwindcss"
+      )
+      expect(settings["editor.defaultFormatter"], id).toBe(
+        FORMATTER[skeleton.tooling]
+      )
+      // At the project's root, also in a workspace.
+      expect(files.has("apps/web/.vscode/settings.json"), id).toBe(false)
+    }
   })
 
   it("writes Solid 2's packages and JSX for its template, in the app and packages/ui", () => {
@@ -382,7 +504,12 @@ describe("compose", () => {
       { template: "vite-vue", monorepo: "vite-plus", tooling: "vite-plus" },
       versions
     ).get("README.md")!
-    expect(vitePlus).toContain("vpx kirana-style ui add button")
+    // From the root, with Vite+'s own commands: no `cd`, and `vpr`, since `vp dev` at the root
+    // is Vite+'s dev server, not the script.
+    expect(vitePlus).toContain("vp -C apps/web exec kirana-style ui add button")
+    expect(vitePlus).toContain("vpr dev")
+    expect(vitePlus).not.toContain("cd apps/web")
+    expect(vitePlus).not.toMatch(/\bvp run\b/)
     expect(vitePlus).not.toMatch(/\b(npx|npm|pnpm|yarn|bunx?)\b/)
   })
 
@@ -406,10 +533,24 @@ describe("compose", () => {
       }
       // Every script the README and AGENTS.md name is one the project has.
       const named = [
-        ...files.get("AGENTS.md")!.matchAll(/^(?:\{run\}|vp run) (\S+)$/gm),
+        ...files.get("AGENTS.md")!.matchAll(/^(?:\{run\}|vpr) (\S+)$/gm),
+        ...files.get("README.md")!.matchAll(/^(?:\{run\}|vpr) (\S+)$/gm),
       ].map((match) => match[1]!)
-      expect(named.length).toBeGreaterThan(2)
-      for (const script of named)
+      expect(named.length).toBeGreaterThan(4)
+      // One order everywhere: the formatter, then Kirana's check, then the rest.
+      const agents = files.get("AGENTS.md")!
+      expect(agents.indexOf(" format\n")).toBeLessThan(
+        agents.indexOf(
+          skeleton.tooling === "vite-plus" ? " prepush\n" : " styles\n"
+        )
+      )
+      expect(files.get("README.md")!).toMatch(/ format\n\S+ styles\n/)
+      // The guide to a mode switch, so an agent does not write its own.
+      expect(agents).toContain("/docs/design-system/dark-mode")
+      // The title is the project's kind, not the placeholder folder's name.
+      expect(files.get("README.md")!).toMatch(/^# Kirana UI on /)
+      // `prepush` is Vite+'s task, in `vite.config.ts`; every other name is a script.
+      for (const script of named.filter((name) => name !== "prepush"))
         expect(
           root.scripts[script],
           `${skeletonId(skeleton)} ${script}`
@@ -430,7 +571,16 @@ describe("compose", () => {
         )
         const prefix = monorepo === "none" ? "" : "apps/web/"
         expect(files.get(`${prefix}src/routeTree.gen.ts`)).toContain(
-          `declare module '@tanstack/${framework}-router'`
+          `declare module "@tanstack/${framework}-router"`
+        )
+        // In the formatter's quotes, as the plugin writes it again on \`dev\` and \`build\`.
+        expect(files.get(`${prefix}src/routeTree.gen.ts`)).not.toContain("'")
+        expect(files.get(`${prefix}vite.config.ts`)).toContain(
+          'router: { quoteStyle: "double", semicolons: false }'
+        )
+        // An address no route matches has a page, so the router does not warn of none.
+        expect(files.get(`${prefix}src/routes/__root.tsx`)).toContain(
+          "notFoundComponent: NotFound"
         )
         // Git keeps it; the formatter and the linter leave it alone.
         expect(files.get(".gitignore")).not.toContain("routeTree.gen.ts")
@@ -605,8 +755,18 @@ describe("commands", () => {
     )
     // Format first: what the installer wrote is not in the formatter's layout.
     expect(prompt).toMatch(
-      /`format` .+`kirana-style check`, `lint`, `typecheck` and `build`/
+      /`format` .+`styles`, `lint`, `typecheck` and `build`/
     )
+    // On Vite+ in its monorepo: from the root, and the checks as one task.
+    const onVitePlus = agentPrompt(
+      resolveChoices({ monorepo: "vite-plus", tooling: "vite-plus" }),
+      DEFAULT_DESIGN_SYSTEM,
+      "vp"
+    )
+    expect(onVitePlus).toContain(
+      "vp -C apps/web exec kirana-style ui add button"
+    )
+    expect(onVitePlus).toContain("`vpr prepush`")
     // The design is the choices' own: a page's preset on another framework would win over the
     // flags, since a preset's code carries its framework and base.
     const elsewhere = agentPrompt(
@@ -620,20 +780,27 @@ describe("commands", () => {
     expect(prompt).toContain("stop and ask me before you change it")
     expect(prompt).toContain("Do not work around it")
     expect(prompt).not.toContain("\u2014")
-    // In a workspace the component is added from the app.
+    // In a workspace the component is added from the app; in Vite+'s, to the app from the root.
     const workspace = agentPrompt(
-      resolveChoices({ monorepo: "vite-plus" }),
+      resolveChoices({ monorepo: "turbo" }),
       DEFAULT_DESIGN_SYSTEM,
-      "vp"
+      "pnpm"
     )
     expect(workspace).toContain("my-app/apps/web")
     expect(workspace).toContain("packages/ui")
+    expect(
+      agentPrompt(
+        resolveChoices({ monorepo: "vite-plus" }),
+        DEFAULT_DESIGN_SYSTEM,
+        "vp"
+      )
+    ).toContain("from the project's root (`my-app`")
     // Every choice of Get Code's is the prompt's too: where the app sits, what checks it, the
     // switches as the command's flags, and the base's own direction.
     expect(prompt).toContain(
       "as a single app, checked with ESLint + Prettier, its icons Lucide."
     )
-    expect(workspace).toContain(
+    expect(onVitePlus).toContain(
       "in a Vite+ monorepo, checked with Vite+, its icons Lucide."
     )
     const switches = agentPrompt(

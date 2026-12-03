@@ -81,6 +81,16 @@ Every colour is a `light-dark()` pair. A raw colour, or a token used for somethi
 for, keeps one value in both modes. Use the token whose name says the role (`theme.mutedForeground`),
 or add a token with both values.
 
+## After a mode switch, some colours stay in the old mode (in a headless browser)
+
+Read in a headless Chrome that paints no frames (a webview or a browser driven without a GPU), a
+component with `transition: color …` keeps its old colour after `data-mode` changes, in an
+interpolated form (`oklab(…)`), while text with no transition has the new one: the transition
+started and no frame advanced it. Chrome with frames, Firefox and Safari all finish it. It is the
+probe, not the page: launch Chrome with `--disable-gpu --disable-software-rasterizer`, or wait
+for the page's animations (`await Promise.all(document.getAnimations().map((a) => a.finished))`)
+before reading a colour. Do not turn transitions off in the project for it.
+
 ## An icon is the wrong size, or `sx` on it is reported
 
 Icons take their size from the component they sit in. Do not size an icon yourself; if one must

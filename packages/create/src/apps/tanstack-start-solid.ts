@@ -1,5 +1,10 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME, tanstackRouteTree } from "../app.ts"
+import {
+  NOT_FOUND,
+  TANSTACK_ROUTER_OPTIONS,
+  WELCOME,
+  tanstackRouteTree,
+} from "../app.ts"
 
 export const tanstackStartSolid: AppSkeleton = {
   template: "tanstack-start-solid",
@@ -24,10 +29,20 @@ declare module "@tanstack/solid-router" {
   }
 }
 `,
-    "src/routes/__root.tsx": `import kiranaCss from "@kirana-style/core/stylesheet.css?url"
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/solid-router"
+    "src/routes/__root.tsx": `import { css } from "@kirana-style/core"
+import kiranaCss from "@kirana-style/core/stylesheet.css?url"
+import { HeadContent, Link, Scripts, createRootRoute } from "@tanstack/solid-router"
 import type { JSX } from "solid-js"
 import { HydrationScript } from "solid-js/web"
+
+const styles = {
+  notFound: css({
+    display: "grid",
+    placeItems: "center",
+    minHeight: "100svh",
+    textAlign: "center",
+  }),
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -39,7 +54,20 @@ export const Route = createRootRoute({
     links: [{ rel: "stylesheet", href: kiranaCss }],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
+
+function NotFound() {
+  return (
+    <main sx={styles.notFound}>
+      <div>
+        <h1>${NOT_FOUND.heading}</h1>
+        <p>${NOT_FOUND.text}</p>
+        <Link to="/">${NOT_FOUND.link}</Link>
+      </div>
+    </main>
+  )
+}
 
 function RootDocument(props: { children: JSX.Element }) {
   return (
@@ -97,7 +125,7 @@ function Home() {
     ],
     plugins: [
       "kirana()",
-      "tanstackStart({ prerender: { enabled: true, failOnError: true } })",
+      `tanstackStart({ prerender: { enabled: true, failOnError: true }, router: ${TANSTACK_ROUTER_OPTIONS} })`,
       "viteSolid({ ssr: true })",
     ],
     note: "Kirana ahead of the framework plugins, so routes reach Solid's compiler with `sx` already a class; the build prerenders `/` into dist/client.",

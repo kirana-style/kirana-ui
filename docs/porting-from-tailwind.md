@@ -53,6 +53,8 @@ and at-rules nest **inside a property value**. Only pseudo-_elements_ and
 | `bg-primary/80`                      | `backgroundColor: alpha.primary80`                                                                                                   |
 | `p-4`, `gap-2`                       | `padding: spacing[4]`, `gap: spacing[2]`                                                                                             |
 | `rounded-lg`                         | `borderRadius: radius.lg`                                                                                                            |
+| `rounded-l-md`, `rounded-r-md`       | the logical corners: `borderStartStartRadius` and `borderEndStartRadius`, `borderStartEndRadius` and `borderEndEndRadius`            |
+| `border-l`, `border-l-0`             | `borderInlineStartWidth`: a joined group's shared border and outer corners follow the page's direction                               |
 | `text-sm`                            | `fontSize: fontSize.sm` **and** `lineHeight: lineHeight.sm`                                                                          |
 | `p-4 md:p-6 lg:p-12`                 | `padding: { base: spacing[4], [breakpoint.md]: spacing[6], [breakpoint.lg]: spacing[12] }`                                           |
 | `dark:bg-card`                       | nothing — the token is `light-dark()`; if structural, a `surface.*` token                                                            |

@@ -29,6 +29,17 @@ monorepo, on pnpm whatever starts it, is packed once with the file; `scripts/ins
 (`vp run install`) runs Get Code's command against them, then `add` and the skeleton's `format`, `lint`,
 `typecheck` and `build` scripts.
 
+A project Vite+ checks (as its tooling, alone or in its monorepo) is run with Vite+ throughout:
+`.node-version` (`NODE_VERSION`) and `packageManager` (filled by `init`) for `vp` to read,
+`prepare: vp config` with `.vite-hooks/pre-commit` (`vp staged`) and `pre-push` (`vp run prepush`),
+and in `vite.config.ts` the `staged` block and the `prepush` task over the `check`, `styles`,
+`typecheck` and `build` scripts (`vitePlusOptions`). Its README and `AGENTS.md` write `vpr <script>`
+and, in a monorepo, `vp -C apps/web exec …` from the root (`runner` in `guide.ts`). `versions.ts`'s
+`vite-plus` and core move with each Vite+ release, with this repository's own.
+
+Every project has a `styles` script (`kirana-style check`; over `apps packages` at a workspace's
+root, which has no `kirana.config.ts`) and a `.vscode/` for its tooling (`editorFiles`).
+
 ## Adding
 
 - **A template:** an `AppSkeleton` in `apps/`, listed in `apps/index.ts`, its name in
@@ -66,12 +77,14 @@ both.
 
 ## What every skeleton holds for a first run
 
-A new project's own checks pass in the order its README names them (`format`, `kirana-style check`,
-`lint`, `typecheck`, `build`), with nothing built first:
+A new project's own checks pass in the order its README names them (`CHECKS` in `guide.ts`:
+`format`, `styles`, `lint`, `typecheck`, `build`), the one order `AGENTS.md`, Copy Prompt and the
+skill give too, with nothing built first:
 
 - a file a framework writes on `dev` and `build` and a type check needs comes with the skeleton
-  (`generated` on its `AppSkeleton`: TanStack Start's `src/routeTree.gen.ts`), kept by git and
-  skipped by the formatter and the linter;
+  (`generated` on its `AppSkeleton`: TanStack Start's `src/routeTree.gen.ts`, in the formatter's
+  quotes, as the plugin's `router` options write it again), kept by git and skipped by the
+  formatter and the linter, each by the file's own name;
 - `format` runs first because `init` and `ui add` write files in the installer's layout; a file that
   differs only in formatting is unchanged to `ui add`, `ui update` and `ui preset`.
 

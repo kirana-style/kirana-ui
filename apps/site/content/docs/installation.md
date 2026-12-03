@@ -132,9 +132,19 @@ A project started from a template says how it works in two files at its root:
 | `AGENTS.md` | a coding agent: the skills to read, the rules for styles, tokens and states, the checks |
 
 Both name every command in the package manager that started the project. Run these after a
-change; all of them pass on a new project once `format` has run:
+change, in this order; all of them pass on a new project once `format` has run:
 
-<!-- ::install exec="kirana-style check" script="format lint typecheck build" -->
+<!-- ::install script="format styles lint typecheck build" -->
+
+`styles` is `kirana-style check`, Kirana's own reading of every style. In a workspace the root's
+script names the folders (`kirana-style check apps packages`): the root has no
+`kirana.config.ts`, so a bare `kirana-style check` there reads no styles and still reports no
+errors.
+
+It also has a `.vscode/` folder: `extensions.json` recommends Kirana's extension and the one for
+the tooling you chose, and lists the ones that would format or lint the same files a second time
+(and Tailwind's) as unwanted; `settings.json` formats on save with the project's formatter and
+shows Kirana's summary after each `sx` whole.
 
 The rules both files hold, in short:
 
@@ -192,6 +202,16 @@ with `--workspace packages/ui`, makes the package a Kirana project, and maps
 - **Vite+ monorepo**: the root's `vite.config.ts` holds the format and lint settings,
   `vp run -r build` builds every package and `vp check` formats, lints and type-checks the
   workspace. A Vite+ project runs with `vp`, and Get Code locks its commands to it.
+
+A project Vite+ checks, alone or as a monorepo, also has:
+
+| What                            | Where                                                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The scripts, as `vpr <script>`  | `vpr dev`, `vpr format`: at a monorepo's root `vp dev` is Vite+'s own dev server, not the script. `vpr dev` starts every app, `vpr dev:web` one  |
+| One task for the checks         | `vpr prepush`: `check`, `styles`, `typecheck` and `build`, from `run.tasks` in the root's `vite.config.ts`                                       |
+| Git hooks                       | `.vite-hooks/`: a commit formats and lints what is staged (`vp staged`), a push runs `prepush`; `vp config`, the `prepare` script, installs them |
+| The Node.js and package manager | `.node-version`, and `packageManager` in `package.json`, which `init` fills with the one that started the project                                |
+| A component added from the root | `vp -C apps/web exec kirana-style ui add button` in a monorepo, with no `cd`                                                                     |
 
 ## Lint, format and types
 

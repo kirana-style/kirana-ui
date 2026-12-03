@@ -701,7 +701,7 @@ async function install(asked: string): Promise<Outcome> {
     "validate",
     join(relative(app, project), "kirana-style.lock.json")
   )
-  rmSync(folder, { recursive: true, force: true })
+  if (!process.env.KEEP) rmSync(folder, { recursive: true, force: true })
   return outcome
 }
 

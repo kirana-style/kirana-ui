@@ -71,22 +71,22 @@ export const toggleGroup = {
     zIndex: { ":focus": 10, ":focus-visible": 10 },
     // Joined, the items are square inside and rounded at the group's ends: the first and last
     // across a row (`rounded-l-*`, `rounded-r-*`), or down a column (`rounded-t-*`, `rounded-b-*`).
-    borderTopLeftRadius: { [JOINED]: { base: "0", ":first-child": END } },
-    borderTopRightRadius: {
+    borderStartStartRadius: { [JOINED]: { base: "0", ":first-child": END } },
+    borderStartEndRadius: {
       [JOINED]: {
         base: "0",
         [HORIZONTAL]: { ":last-child": END },
         [VERTICAL]: { ":first-child": END },
       },
     },
-    borderBottomLeftRadius: {
+    borderEndStartRadius: {
       [JOINED]: {
         base: "0",
         [HORIZONTAL]: { ":first-child": END },
         [VERTICAL]: { ":last-child": END },
       },
     },
-    borderBottomRightRadius: { [JOINED]: { base: "0", ":last-child": END } },
+    borderEndEndRadius: { [JOINED]: { base: "0", ":last-child": END } },
     paddingInlineStart: {
       [JOINED]: togglePadding(
         "inline-start",
@@ -123,7 +123,7 @@ export const toggleGroup = {
     },
     boxShadow: { [JOINED]: { [vega]: "none" } },
     // An outline item shares its neighbour's border: none on the leading side but the first's.
-    borderLeftWidth: {
+    borderInlineStartWidth: {
       [JOINED]: {
         [OUTLINE]: { base: "0", ":first-child": "1px", [VERTICAL]: "1px" },
       },
