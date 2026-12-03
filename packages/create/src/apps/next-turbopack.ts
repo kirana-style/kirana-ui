@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, reactStarter } from "../starter.ts"
 
 export const nextTurbopack: AppSkeleton = {
   template: "next-turbopack",
@@ -9,6 +9,7 @@ export const nextTurbopack: AppSkeleton = {
   document: "app/layout.tsx",
   output: ".next/static",
   files: {
+    ...reactStarter(".", { client: true }),
     "next.config.mjs": `import { withKirana } from "@kirana-style/next"
 
 // Next.js on Turbopack, its default bundler: the loader compiles modules, and @kirana-style/postcss
@@ -23,6 +24,7 @@ export default { plugins: { "@kirana-style/postcss": {} } }
 `,
     "app/layout.tsx": `import type { Metadata } from "next"
 
+import { MODE_SCRIPT } from "../lib/theme"
 import "./globals.css"
 
 export const metadata: Metadata = { title: "Kirana on Next.js" }
@@ -31,34 +33,22 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // The script below writes the saved colour mode on <html> before React reads it.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   )
 }
 `,
-    "app/page.tsx": `import { css } from "@kirana-style/core"
-
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+    // Next.js serves \`app/icon.svg\` as the site's icon, with its \`<link>\`.
+    "app/icon.svg": FAVICON,
+    "app/page.tsx": `import { Home } from "../components/home"
 
 export default function Page() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
+  return <Home />
 }
 `,
     "next-env.d.ts": `/// <reference types="next" />

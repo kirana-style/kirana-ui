@@ -86,6 +86,11 @@ function places({ app, monorepo }: Project) {
     importTokens: workspace
       ? `${WORKSPACE.ui}/lib/kirana/tokens`
       : "@/lib/kirana/tokens",
+    // The starter page's files, the app's own (React's templates; `starter.ts`).
+    starter:
+      app.framework === "react"
+        ? `${workspace ? `apps/${PROJECT.app}/` : ""}${source}`
+        : undefined,
   }
 }
 
@@ -189,7 +194,13 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
 | --- | --- |
 | The framework, base and design | \`kirana.config.ts\` (\`ui\`), \`kirana-style.lock.json\` |
 | The components | \`${at.components}\`, imported as \`${at.importComponent}\` |
-| Tokens, scales, the document's styles | \`${at.design}\` |
+| Tokens, scales, the document's styles | \`${at.design}\` |${
+    at.starter === undefined
+      ? ""
+      : `
+| The starter page, yours to replace | \`${at.starter}components/home.tsx\`, its styles in \`home.styles.ts\`, its icons in \`home.icons.ts\` (drawn there until a component brings the icon library: import from that package then) |
+| The colour mode (a cookie, applied before paint) | \`${at.starter}lib/theme.ts\` |`
+  }
 
 ## Rules
 
@@ -214,7 +225,13 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
    system's). Every colour is a \`light-dark()\` pair; never write one colour for both modes. Asked
    for a light, dark and system switch, follow the guide and do not write your own (the choice
    in a cookie, which a server reads in its step 6, so the page arrives in the reader's mode):
-   ${DARK_MODE_GUIDE}.md
+   ${DARK_MODE_GUIDE}.md${
+     at.starter === undefined
+       ? ""
+       : `
+   This project has its cookie and before-paint script already (\`${at.starter}lib/theme.ts\`):
+   build on them.`
+   }
 7. **An installed component is the project's to edit**, in its own file. Never \`--overwrite\` one
    the project changed without running \`ui diff\` first.
 

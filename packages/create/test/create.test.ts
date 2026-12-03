@@ -237,6 +237,93 @@ describe("compose", () => {
     )
   })
 
+  it("starts every React project on the starter page, its mode set before the first paint", () => {
+    const SOURCES = {
+      "vite-react": "src/",
+      "tanstack-start": "src/",
+      "react-router": "app/",
+      "next-turbopack": "",
+      "astro-react": "src/",
+      "laravel-inertia": "resources/js/",
+    } as const
+    for (const [template, source] of Object.entries(SOURCES)) {
+      const skeleton = { template, monorepo: "none", tooling: "eslint" } as {
+        template: keyof typeof SOURCES
+        monorepo: "none"
+        tooling: "eslint"
+      }
+      const files = composeProject(skeleton, versions)
+      const page = files.get(`${source}components/home.tsx`)!
+      const styles = files.get(`${source}components/home.styles.ts`)!
+      const theme = files.get(`${source}lib/theme.ts`)!
+      expect(page, template).toBeDefined()
+      // From the tokens and scales `init` writes, and nothing a project has not got yet: no
+      // component, no icon library, no family written by hand.
+      expect(styles).toContain('from "@/lib/kirana/tokens"')
+      expect(styles).toContain("font.heading")
+      expect(page + styles).not.toMatch(
+        /components\/ui|from "lucide|from "@hugeicons|monospace|italic/
+      )
+      // It names where it came from, and draws its own icons until a library is installed.
+      expect(page).toContain("https://github.com/kirana-style/kirana-ui")
+      expect(page).toContain("/docs")
+      expect(files.get(`${source}components/home.icons.ts`)).toContain(
+        "ISC License"
+      )
+      expect(page).toContain("through every line of your styles.")
+      // The project's own files import each other by relative paths, which a workspace's
+      // aliases leave alone.
+      expect(page).toContain('from "../lib/theme"')
+      expect(page + styles).not.toContain('"@/lib/theme"')
+      // The mode: the guide's cookie, on `<html>` before the first paint, by a script in the
+      // document or, where a server renders it with the request in hand, as an attribute.
+      expect(theme).toContain('MODE_COOKIE = "theme"')
+      const document = [...files.values()].filter(
+        (text) =>
+          text.includes("MODE_SCRIPT") ||
+          text.includes("data-mode={mode}") ||
+          text.includes("document.documentElement.dataset.mode=mode")
+      )
+      expect(document.length, template).toBeGreaterThan(1)
+      // A favicon, so the first request for one is not a 404.
+      expect(
+        [...files.keys()].some((path) => /(favicon|icon)\.svg$/.test(path)),
+        template
+      ).toBe(true)
+      expect(page + styles + theme).not.toContain("\u2014")
+    }
+    // Next.js renders server components by default: the page's switch needs the client.
+    const next = composeProject(
+      { template: "next-turbopack", monorepo: "none", tooling: "eslint" },
+      versions
+    )
+    expect(next.get("components/home.tsx")).toMatch(/^"use client"\n/)
+    expect(
+      composeProject(
+        { template: "vite-react", monorepo: "none", tooling: "eslint" },
+        versions
+      ).get("src/components/home.tsx")
+    ).not.toContain("use client")
+    // In a workspace the page stays the app's, its tokens the package's.
+    const workspace = composeProject(
+      { template: "tanstack-start", monorepo: "turbo", tooling: "eslint" },
+      versions
+    )
+    expect(workspace.get("apps/web/src/components/home.styles.ts")).toContain(
+      'from "@workspace/ui/lib/kirana/tokens"'
+    )
+    expect(workspace.get("apps/web/src/components/home.tsx")).toContain(
+      'from "../lib/theme"'
+    )
+    // TanStack Start reads the cookie on the server, and its not-found page is in the design.
+    expect(workspace.get("apps/web/src/lib/theme-mode.ts")).toContain(
+      "getCookie(MODE_COOKIE)"
+    )
+    expect(workspace.get("apps/web/src/routes/__root.tsx")).toContain(
+      '<html lang="en" data-mode={mode}>'
+    )
+  })
+
   it("keeps every tooling off an agent's vendored skills", () => {
     const of = (tooling: "eslint" | "oxlint" | "biome") =>
       composeProject(

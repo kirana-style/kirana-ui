@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, reactStarter } from "../starter.ts"
 
 export const astroReact: AppSkeleton = {
   template: "astro-react",
@@ -9,6 +9,8 @@ export const astroReact: AppSkeleton = {
   document: "src/layouts/Layout.astro",
   output: "dist",
   files: {
+    ...reactStarter("src"),
+    "public/favicon.svg": FAVICON,
     "astro.config.mjs": `import react from "@astrojs/react"
 import kirana from "@kirana-style/astro"
 import { defineConfig } from "astro/config"
@@ -19,6 +21,8 @@ export default defineConfig({ integrations: [kirana(), react()] })
     "src/layouts/Layout.astro": `---
 import "@kirana-style/core/stylesheet.css"
 
+import { MODE_SCRIPT } from "../lib/theme"
+
 /** The layout every page renders in: the root document, which \`kirana-style ui init\` sets up. */
 const { title } = Astro.props
 ---
@@ -27,6 +31,9 @@ const { title } = Astro.props
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Before the first paint: the saved colour mode on <html>. -->
+    <script is:inline set:html={MODE_SCRIPT} />
     <title>{title}</title>
   </head>
   <body>
@@ -35,38 +42,14 @@ const { title } = Astro.props
 </html>
 `,
     "src/pages/index.astro": `---
-import Welcome from "../components/Welcome.tsx"
+import { Home } from "../components/home.tsx"
 import Layout from "../layouts/Layout.astro"
 ---
 
 <Layout title="Kirana on Astro with React">
-  <Welcome client:load />
+  <!-- A React island: rendered on the server, hydrated on load for the colour-mode switch. -->
+  <Home client:load />
 </Layout>
-`,
-    "src/components/Welcome.tsx": `import { css } from "@kirana-style/core"
-
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
-
-/** A React island: rendered on the server, hydrated with \`client:load\`. */
-export default function Welcome() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
-}
 `,
   },
   dependencies: ["@astrojs/react", "astro", "react", "react-dom"],

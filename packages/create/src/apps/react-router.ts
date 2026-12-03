@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, reactStarter } from "../starter.ts"
 
 export const reactRouter: AppSkeleton = {
   template: "react-router",
@@ -9,15 +9,22 @@ export const reactRouter: AppSkeleton = {
   document: "app/root.tsx",
   output: "build/client",
   files: {
+    ...reactStarter("app"),
+    "public/favicon.svg": FAVICON,
     "app/root.tsx": `import "@kirana-style/core/stylesheet.css"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
+import { MODE_SCRIPT } from "./lib/theme"
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The script below writes the saved colour mode on <html> before React reads it.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
         <title>Kirana on React Router</title>
         <Meta />
         <Links />
@@ -40,28 +47,10 @@ import type { RouteConfig } from "@react-router/dev/routes"
 
 export default [index("routes/home.tsx")] satisfies RouteConfig
 `,
-    "app/routes/home.tsx": `import { css } from "@kirana-style/core"
+    "app/routes/home.tsx": `import { Home } from "../components/home"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
-
-export default function Home() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
+export default function HomeRoute() {
+  return <Home />
 }
 `,
     "react-router.config.ts": `import type { Config } from "@react-router/dev/config"
