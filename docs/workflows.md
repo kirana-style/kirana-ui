@@ -1343,8 +1343,8 @@ commands of the package manager that starts the project. Every skeleton Get Code
 since 0.4.4, but the skeletons' other tools mostly do not. Run on Plug'n'Play with Yarn 4.19, only
 the Vite React and Vite Vue apps with ESLint installed, linted, type-checked and built, and Vite
 warns there that Plug'n'Play is discouraged. Next.js's Turbopack does not support it, Oxlint loads
-no JS plugin from it, and Astro, Analog, Nuxt, SvelteKit and Kirana's Angular CLI builders each miss
-a package or a file that hoisting provides. So every Yarn archive keeps the setting. The audit's `choices`
+no JS plugin from it, and Astro, Analog, Nuxt and SvelteKit each miss a package or a file that
+hoisting provides (Kirana's Angular CLI builders run on it since 0.4.5). So every Yarn archive keeps the setting. The audit's `choices`
 rule reports a Yarn project without the setting, and Yarn's files in a project another runner
 started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
 app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`

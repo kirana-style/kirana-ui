@@ -11,26 +11,24 @@ import { css, select } from "@kirana-style/core"
 
 import { axes } from "../core/axes"
 import { duration, space } from "../core/scales"
+import { messageScrollerState } from "../core/states"
 import { theme } from "../core/tokens"
 import { scrollFadeB } from "./scroll-fade.styles"
 
 const { vega, maia, luma, rhea, sera } = axes.style
 
 /*
- * The button's state: shadcn/ui's library writes `data-active="true"|"false"` and
- * `data-direction="end"|"start"` (as React's Kirana Primitives part does too, over its primitive), and
- * Kirana Primitives' button writes `data-active` present (`""`) or absent and
- * `data-direction="bottom"|"top"`, which the other frameworks' Kirana Primitives parts leave as they are.
- * `@kirana-style/states/kirana-ui` does not name these yet (KF-161), so they are written out here,
- * one key per value so that Kirana sees which exclude each other: idle is the base value, active
- * each vocabulary's key over it, and a direction each vocabulary's key.
+ * The button's state, one key per value so that Kirana sees which exclude each other: idle is
+ * the base value, active each vocabulary's key over it, and a direction each vocabulary's key
+ * (`messageScrollerState` says who writes which).
  */
-const ON = '[data-active="true"]'
-const ON_KIRANA = '[data-active=""]'
-const END = '[data-direction="end"]'
-const END_KIRANA = '[data-direction="bottom"]'
-const START = '[data-direction="start"]'
-const START_KIRANA = '[data-direction="top"]'
+const { active, direction } = messageScrollerState.button
+const ON = active.base
+const ON_KIRANA = active.kirana
+const END = direction.end.base
+const END_KIRANA = direction.end.kirana
+const START = direction.start.base
+const START_KIRANA = direction.start.kirana
 
 /**
  * Its slide: centred on the scroller, off its edge while idle, and pressed in 1px as Button is
