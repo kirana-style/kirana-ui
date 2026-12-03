@@ -10,10 +10,13 @@ import type { DesignSystem } from "@workspace/registry/core/config"
 import {
   BASE_LABELS,
   FRAMEWORK_LABELS,
+  MONOREPO_LABELS,
   PROJECT,
   REGISTRY,
+  RTL_PROVIDERS,
   SITE,
   TEMPLATE_LABELS,
+  TOOLING_LABELS,
   WORKSPACE,
 } from "./catalog.ts"
 import type { Runner } from "./catalog.ts"
@@ -53,7 +56,7 @@ export function agentPrompt(
     ? `${PROJECT.directory}/apps/${PROJECT.app}`
     : PROJECT.directory
   return [
-    `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library.`,
+    `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library, ${workspace ? `in a ${MONOREPO_LABELS[choices.monorepo]}` : "as a single app"}, checked with ${TOOLING_LABELS[choices.tooling]}.`,
     "",
     "1. Work in an empty folder. If this folder already holds a project, stop and ask me before you change it.",
     "",
@@ -84,6 +87,12 @@ export function agentPrompt(
     "",
     indent(lines([{ exec: "kirana-style ui add button" }])),
     "",
+    ...(choices.rtl
+      ? [
+          `   The project reads right to left (\`dir="rtl"\` on \`<html>\`). Give the base its direction too, around the app: ${RTL_PROVIDERS[choices.base]}.`,
+          "",
+        ]
+      : []),
     "6. Run the project's `lint`, `typecheck` and `build` scripts from its package.json. All of them must pass.",
     "",
     "7. If a step fails (an install that is blocked, a network error, a diagnostic you cannot fix), stop and show me its output. Do not work around it, and do not change a version to get past it.",

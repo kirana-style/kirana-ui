@@ -56,7 +56,9 @@ assumptions shows there before the site builds.
 
 `src/prompt.ts` (`agentPrompt`) writes Copy Prompt's text from the same choices: the one command
 (`projectSteps`), the skills to install by name, the line an agent leaves in `AGENTS.md`, a first
-component and the checks, each command in the runner's own spelling. The design it encodes takes
+component and the checks, each command in the runner's own spelling. Its first line names every
+choice (the framework, the template, the base, where the app sits, what checks it), and a project
+that reads right to left is told which provider gives its base the direction (`RTL_PROVIDERS`). The design it encodes takes
 its framework and base from the choices, since a preset's code carries both. A change to the
 command or to a skill's name changes the prompt with it; the test in `test/create.test.ts` holds
 both.

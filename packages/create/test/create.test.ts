@@ -515,6 +515,19 @@ describe("commands", () => {
     )
     expect(workspace).toContain("my-app/apps/web")
     expect(workspace).toContain("packages/ui")
+    // Every choice of Get Code's is the prompt's too: where the app sits, what checks it, the
+    // switches as the command's flags, and the base's own direction.
+    expect(prompt).toContain("as a single app, checked with ESLint + Prettier.")
+    expect(workspace).toContain("in a Vite+ monorepo, checked with Vite+.")
+    const switches = agentPrompt(
+      resolveChoices({ tooling: "biome", pointer: true, rtl: true }),
+      DEFAULT_DESIGN_SYSTEM,
+      "npm"
+    )
+    expect(switches).toContain("--none--biome")
+    expect(switches).toContain("--pointer --rtl")
+    expect(switches).toContain("Base UI's DirectionProvider")
+    expect(prompt).not.toContain("right to left")
   })
 
   it("offers the runners a skeleton can start with", () => {

@@ -37,6 +37,7 @@ import {
   TEMPLATE_RUNTIMES,
   TOOLINGS,
   TOOLING_LABELS,
+  RTL_PROVIDERS,
 } from "@workspace/create/catalog.ts"
 import type {
   Base,
@@ -60,6 +61,7 @@ import {
   presetCommand,
   projectSteps,
 } from "@workspace/create/commands.ts"
+import type { ProjectChoices } from "@workspace/create/choices.ts"
 import type { Step } from "@workspace/create/commands.ts"
 import { agentPrompt } from "@workspace/create/prompt.ts"
 import { openPreset } from "@/lib/create"
@@ -217,19 +219,6 @@ function TurborepoIcon() {
       <path d="M11.9906 4.1957c-4.2998 0-7.7981 3.501-7.7981 7.8043s3.4983 7.8043 7.7981 7.8043c4.2999 0 7.7982-3.501 7.7982-7.8043s-3.4983-7.8043-7.7982-7.8043m0 11.843c-2.229 0-4.0356-1.8079-4.0356-4.0387s1.8065-4.0387 4.0356-4.0387S16.0262 9.7692 16.0262 12s-1.8065 4.0388-4.0356 4.0388m.6534-13.1249V0C18.9726.3386 24 5.5822 24 12s-5.0274 11.66-11.356 12v-2.9139c4.7167-.3372 8.4516-4.2814 8.4516-9.0861s-3.735-8.749-8.4516-9.0861M5.113 17.9586c-1.2502-1.4446-2.0562-3.2845-2.2-5.3046H0c.151 2.8266 1.2808 5.3917 3.051 7.3668l2.0606-2.0622zM11.3372 24v-2.9139c-2.02-.1439-3.8584-.949-5.3019-2.2018l-2.0606 2.0623c1.975 1.773 4.538 2.9022 7.361 3.0534z" />
     </svg>
   )
-}
-
-/** What gives each base its reading direction, besides `<html>`'s `dir`. */
-const RTL_PROVIDERS: Record<Base, string> = {
-  base: "Base UI's DirectionProvider",
-  aria: "React Aria's I18nProvider",
-  ark: "Ark UI's LocaleProvider (the registry's DirectionProvider, locale=\"ar\")",
-  ng: "the Angular CDK's Directionality (the registry's kuiDirectionProvider)",
-  reka: "Reka UI's ConfigProvider (the registry's DirectionProvider, locale=\"ar\")",
-  bits: "the registry's DirectionProvider (locale=\"ar\"), which Bits UI's parts read",
-  uisdk: "the registry's DirectionProvider, which ui-sdk's parts read",
-  kirana:
-    "Kirana Primitives' DirectionProvider (the registry's DirectionProvider)",
 }
 
 /** Why a card cannot be chosen with the rest. */
@@ -577,6 +566,98 @@ function Command({
   )
 }
 
+/**
+ * Where the app sits, what checks it, and the two switches: the choices Get Code and Copy Prompt
+ * share after the framework, its template and its base.
+ */
+function ProjectOptions({
+  choices,
+  onMonorepo,
+  onTooling,
+  onPointer,
+  onRtl,
+}: {
+  choices: ProjectChoices
+  onMonorepo: (monorepo: Monorepo) => void
+  onTooling: (tooling: Tooling) => void
+  onPointer: (on: boolean) => void
+  onRtl: (on: boolean) => void
+}) {
+  const monorepos = monoreposFor(choices.template)
+  const toolings = toolingsFor(choices.template, choices.monorepo)
+  return (
+    <>
+      <Cards
+        legend="Monorepo"
+        value={choices.monorepo}
+        options={MONOREPOS.map((option) => ({
+          value: option,
+          label: MONOREPO_LABELS[option],
+          icon:
+            option === "none" ? (
+              <Icon icon={File01Icon} />
+            ) : option === "turbo" ? (
+              <TurborepoIcon />
+            ) : (
+              <BrandIcon icon={VITE} scheme="dark" />
+            ),
+          disabled: monorepos.includes(option)
+            ? undefined
+            : REASONS.vitePlusBuild,
+        }))}
+        onChange={onMonorepo}
+      />
+      <div sx={styles.rule} />
+      <Cards
+        legend="Lint, format and types"
+        value={choices.tooling}
+        options={TOOLINGS.map((option) => ({
+          value: option,
+          label: TOOLING_LABELS[option],
+          icon: <BrandIcon icon={TOOLING_ICONS[option]} scheme="dark" />,
+          disabled: toolings.includes(option)
+            ? undefined
+            : choices.monorepo === "vite-plus"
+              ? REASONS.vitePlusChecks
+              : choices.monorepo === "turbo"
+                ? REASONS.turbo
+                : checkerReadsViteConfig(choices.template)
+                  ? REASONS.checker
+                  : REASONS.vitePlusBuild,
+        }))}
+        onChange={onTooling}
+      />
+      <p sx={styles.message}>
+        Each comes with Kirana&apos;s rules: the compiler&apos;s diagnostics as
+        you type, sx last, no className beside sx.
+        {choices.monorepo !== "none"
+          ? ` The app is apps/web; components install into packages/ui, which it imports as @workspace/ui.`
+          : ""}
+      </p>
+      <div sx={styles.rule} />
+      <Switch
+        label="Use pointer on buttons"
+        icon={<Icon icon={CursorPointer01Icon} />}
+        checked={choices.pointer}
+        onChange={onPointer}
+      />
+      <div sx={styles.rule} />
+      <Switch
+        label="Enable RTL support"
+        icon={<Icon icon={Globe02Icon} />}
+        checked={choices.rtl}
+        onChange={onRtl}
+      />
+      {choices.rtl ? (
+        <p sx={styles.message}>
+          --rtl sets dir=&quot;rtl&quot; on &lt;html&gt;. Give your base its
+          direction too: {RTL_PROVIDERS[choices.base]}.
+        </p>
+      ) : null}
+    </>
+  )
+}
+
 export function GetCodeDialog({
   system,
   onChange,
@@ -617,8 +698,6 @@ export function GetCodeDialog({
   }
   // The templates the base runs on (Solid on UI SDK on Solid 2's alone); the others stay shown.
   const templatesOffered = templatesFor(system.framework, choices.base)
-  const monorepos = monoreposFor(choices.template)
-  const toolings = toolingsFor(choices.template, choices.monorepo)
   const runners = runnersFor(choices)
   return (
     <Dialog>
@@ -686,75 +765,13 @@ export function GetCodeDialog({
                 onChange={(base) => onChange({ ...system, base })}
               />
               <div sx={styles.rule} />
-              <Cards
-                legend="Monorepo"
-                value={choices.monorepo}
-                options={MONOREPOS.map((option) => ({
-                  value: option,
-                  label: MONOREPO_LABELS[option],
-                  icon:
-                    option === "none" ? (
-                      <Icon icon={File01Icon} />
-                    ) : option === "turbo" ? (
-                      <TurborepoIcon />
-                    ) : (
-                      <BrandIcon icon={VITE} scheme="dark" />
-                    ),
-                  disabled: monorepos.includes(option)
-                    ? undefined
-                    : REASONS.vitePlusBuild,
-                }))}
-                onChange={setMonorepo}
+              <ProjectOptions
+                choices={choices}
+                onMonorepo={setMonorepo}
+                onTooling={setTooling}
+                onPointer={onPointer}
+                onRtl={onRtl}
               />
-              <div sx={styles.rule} />
-              <Cards
-                legend="Lint, format and types"
-                value={choices.tooling}
-                options={TOOLINGS.map((option) => ({
-                  value: option,
-                  label: TOOLING_LABELS[option],
-                  icon: (
-                    <BrandIcon icon={TOOLING_ICONS[option]} scheme="dark" />
-                  ),
-                  disabled: toolings.includes(option)
-                    ? undefined
-                    : choices.monorepo === "vite-plus"
-                      ? REASONS.vitePlusChecks
-                      : choices.monorepo === "turbo"
-                        ? REASONS.turbo
-                        : checkerReadsViteConfig(choices.template)
-                          ? REASONS.checker
-                          : REASONS.vitePlusBuild,
-                }))}
-                onChange={setTooling}
-              />
-              <p sx={styles.message}>
-                Each comes with Kirana&apos;s rules: the compiler&apos;s
-                diagnostics as you type, sx last, no className beside sx.
-                {choices.monorepo !== "none"
-                  ? ` The app is apps/web; components install into packages/ui, which it imports as @workspace/ui.`
-                  : ""}
-              </p>
-              <div sx={styles.rule} />
-              <Switch
-                label="Use pointer on buttons"
-                icon={<Icon icon={CursorPointer01Icon} />}
-                checked={pointer}
-                onChange={onPointer}
-              />
-              <div sx={styles.rule} />
-              <Switch
-                label="Enable RTL support"
-                icon={<Icon icon={Globe02Icon} />}
-                checked={rtl}
-                onChange={onRtl}
-              />
-              {rtl ? (
-                <p sx={styles.message}>
-                  --rtl sets dir=&quot;rtl&quot; on &lt;html&gt;. Give your base
-                  its direction too: {RTL_PROVIDERS[system.base]}.
-                </p>
-              ) : null}
             </div>
             <div sx={styles.footer}>
               <Command
@@ -785,7 +802,7 @@ export function GetCodeDialog({
 }
 
 /**
- * Copy Prompt: what to set up (the framework, its template, its base), and the prompt for a coding
+ * Copy Prompt: what to set up (Get Code's choices, every one), and the prompt for a coding
  * agent, in the reader's design. Controlled, so the page that opens it can load it on demand.
  */
 export function CopyPromptDialog({
@@ -805,10 +822,18 @@ export function CopyPromptDialog({
   const [templates, setTemplates] = React.useState<
     Partial<Record<Framework, Template>>
   >({})
+  const [monorepo, setMonorepo] = React.useState<Monorepo>("none")
+  const [tooling, setTooling] = React.useState<Tooling>("eslint")
+  const [pointer, setPointer] = React.useState(false)
+  const [rtl, setRtl] = React.useState(false)
   const choices = resolveChoices({
     framework,
     base: bases[framework] ?? FRAMEWORK_BASES[framework][0]!,
     template: templates[framework],
+    monorepo,
+    tooling,
+    pointer,
+    rtl,
   })
   const design = { ...system, framework, base: choices.base }
   const templatesOffered = templatesFor(framework, choices.base)
@@ -865,6 +890,14 @@ export function CopyPromptDialog({
             onChange={(base) =>
               setBases((chosen) => ({ ...chosen, [framework]: base }))
             }
+          />
+          <div sx={styles.rule} />
+          <ProjectOptions
+            choices={choices}
+            onMonorepo={setMonorepo}
+            onTooling={setTooling}
+            onPointer={setPointer}
+            onRtl={setRtl}
           />
         </div>
         <div sx={styles.footer}>

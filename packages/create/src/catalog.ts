@@ -170,3 +170,16 @@ export const SITE = "https://ui.kirana-style.workers.dev"
 export const REGISTRY = `${SITE}/r`
 export const REGISTRY_NAMESPACE = "@kirana"
 export const TEMPLATES_PATH = "r/templates"
+
+/** What gives each base its reading direction, besides `<html>`'s `dir`. */
+export const RTL_PROVIDERS: Record<Base, string> = {
+  base: "Base UI's DirectionProvider",
+  aria: "React Aria's I18nProvider",
+  ark: "Ark UI's LocaleProvider (the registry's DirectionProvider, locale=\"ar\")",
+  ng: "the Angular CDK's Directionality (the registry's kuiDirectionProvider)",
+  reka: "Reka UI's ConfigProvider (the registry's DirectionProvider, locale=\"ar\")",
+  bits: "the registry's DirectionProvider (locale=\"ar\"), which Bits UI's parts read",
+  uisdk: "the registry's DirectionProvider, which ui-sdk's parts read",
+  kirana:
+    "Kirana Primitives' DirectionProvider (the registry's DirectionProvider)",
+}
