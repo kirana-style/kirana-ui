@@ -390,7 +390,7 @@ export function popupSurface(popup: Popup, options: SurfaceOptions) {
     if (popup.contains(event.target as Node)) return
     popup.setOpen(false, "outside")
   }
-  const escape = (event: KeyboardEvent) => {
+  const onEscape = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || !popup.open()) return
     event.stopPropagation()
     if (options.onEscape) return options.onEscape()
@@ -419,7 +419,7 @@ export function popupSurface(popup: Popup, options: SurfaceOptions) {
     }
     if (options.dismissOutside !== false)
       document.addEventListener("pointerdown", outside, true)
-    document.addEventListener("keydown", escape, true)
+    document.addEventListener("keydown", onEscape, true)
     // Its first tabbable element, or the popup itself, as Base UI's initial focus.
     if (options.focus)
       queueMicrotask(() =>
@@ -434,7 +434,7 @@ export function popupSurface(popup: Popup, options: SurfaceOptions) {
   const hide = (animate: boolean) => {
     const current = ++run
     document.removeEventListener("pointerdown", outside, true)
-    document.removeEventListener("keydown", escape, true)
+    document.removeEventListener("keydown", onEscape, true)
     if (!portal.isConnected) {
       element.remove()
       return
@@ -477,7 +477,7 @@ export function popupSurface(popup: Popup, options: SurfaceOptions) {
   destroy.onDestroy(() => {
     stop?.()
     document.removeEventListener("pointerdown", outside, true)
-    document.removeEventListener("keydown", escape, true)
+    document.removeEventListener("keydown", onEscape, true)
     portal.remove()
   })
   return { place }

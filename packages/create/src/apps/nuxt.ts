@@ -16,6 +16,9 @@ export const nuxt: AppSkeleton = {
 
 export default defineNuxtConfig({
   css: ["@kirana-style/core/stylesheet.css"],
+  // Components are auto-imported from their .vue files alone: an installed component's folder
+  // also has an index.ts, which would give Nuxt the same name twice.
+  components: [{ path: "~/components", extensions: ["vue"] }],
   vite: { plugins: [kirana()] },
 })
 `,

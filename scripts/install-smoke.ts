@@ -78,7 +78,9 @@ const STATIC = join(ROOT, "apps", "site", "dist", "client")
  * What CI installs: every framework on each of its bases (ui-sdk, then Kirana Primitives, after the
  * framework's own), across the templates, the toolings and the workspaces (a Turborepo, a Vite+
  * monorepo, each with `packages/ui`), each in another style; Solid on ui-sdk and on Kirana Primitives on
- * the one template on Solid 2, which those bases need.
+ * the one template on Solid 2, which those bases need. Biome reads a React, a Solid and an Angular
+ * project, whose ports trip its rules differently, and one Svelte project has an icon library
+ * other than Lucide, whose icons take other props.
  */
 const DEFAULT = [
   "react-base-nova@vite-react--none--eslint",
@@ -87,10 +89,11 @@ const DEFAULT = [
   "vue-reka-rhea@vite-vue--none--oxlint",
   "svelte-ark-maia@sveltekit--vite-plus--vite-plus",
   "svelte-bits-lyra@vite-svelte--none--oxlint",
-  "react-uisdk-nova@vite-react--none--eslint",
+  "svelte-ark-nova@vite-svelte--none--oxlint/tabler",
+  "react-uisdk-nova@vite-react--none--biome",
   "vue-uisdk-maia@vite-vue--none--oxlint",
   "svelte-uisdk-vega@vite-svelte--none--oxlint",
-  "solid-ark-mira@tanstack-start-solid--none--oxlint",
+  "solid-ark-mira@tanstack-start-solid--none--biome",
   "solid-uisdk-luma@vite-solid2--none--oxlint",
   "angular-ng-luma@analog-angular--none--eslint",
   "react-kirana-sera@vite-react--none--oxlint",
@@ -98,6 +101,7 @@ const DEFAULT = [
   "svelte-kirana-mira@vite-svelte--none--oxlint",
   "solid-kirana-rhea@vite-solid2--none--oxlint",
   "angular-kirana-nova@angular-cli--none--eslint",
+  "angular-ng-maia@angular-cli--none--biome",
 ]
 
 /**

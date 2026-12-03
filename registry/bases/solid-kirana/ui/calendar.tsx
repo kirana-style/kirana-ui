@@ -531,7 +531,6 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
                         <Show when={local.showWeekNumber}>
                           <td
                             aria-label={`Week ${number()}`}
-                            scope="row"
                             role="rowheader"
                             sx={calendar.weekNumber}
                           >

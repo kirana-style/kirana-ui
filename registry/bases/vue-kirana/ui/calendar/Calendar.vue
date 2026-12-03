@@ -420,7 +420,6 @@ const focused = ref<IsoDate | null>(null)
                       <td
                         v-if="showWeekNumber"
                         :aria-label="`Week ${weekNumber(fromIso(week[0].date))}`"
-                        scope="row"
                         role="rowheader"
                         :sx="calendar.weekNumber"
                       >

@@ -340,7 +340,6 @@ class CalendarDayTemplate {}
               @if (showWeekNumber()) {
                 <td
                   [attr.aria-label]="'Week ' + weekOf(week)"
-                  scope="row"
                   role="rowheader"
                   [sx]="styles.weekNumber"
                 >
