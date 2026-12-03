@@ -71,14 +71,15 @@ export const VERSIONS = {
   "angular-eslint": "^22.6.0",
   prettier: "^3.9.10",
   "prettier-plugin-svelte": "^4.1.1",
-  // Oxlint and Oxfmt at the releases Vite+ 1.8.0 runs, which this repository's own checks pass on.
-  oxlint: "~1.94.0",
-  oxfmt: "~0.79.0",
+  // Oxlint and Oxfmt at the releases Vite+ 1.9.0 runs, which this repository's own checks pass on.
+  oxlint: "~1.96.0",
+  oxfmt: "~0.81.0",
   "@biomejs/biome": "^2.6.6",
   turbo: "^2.11.10",
-  "vite-plus": "1.8.0",
-  // From 1.7.0 the core's version names the Vite it bundles (8.3.8), no longer Vite+'s own.
-  "@voidzero-dev/vite-plus-core": "8.3.8001",
+  // Moves with each Vite+ release, as this repository does (`vp migrate` here, then these two).
+  "vite-plus": "1.9.0",
+  // From 1.7.0 the core's version names the Vite it bundles (8.4.0), no longer Vite+'s own.
+  "@voidzero-dev/vite-plus-core": "8.4.0",
 } as const
 
 export type Versioned = keyof typeof VERSIONS
@@ -110,6 +111,12 @@ export const solid2 = (name: keyof typeof SOLID_2) => ({
  * --template` fills it with the package manager running it, at its version.
  */
 export const PACKAGE_MANAGER = "{packageManager}"
+
+/**
+ * `.node-version` of a project Vite+ runs: the Node.js this repository's own checks run on, which
+ * `vp` and a CI's `setup-vp` read. Without it `vp` takes the newest Node.js it knows.
+ */
+export const NODE_VERSION = "24.21.0"
 
 /** Biome's schema is per release, so the package is pinned to the schema `biome.json` names. */
 export const BIOME_VERSION = "2.6.6"

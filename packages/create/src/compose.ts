@@ -28,8 +28,8 @@ import {
   YARNRC,
 } from "./monorepo.ts"
 import type { PackedManager } from "./monorepo.ts"
-import { ignored, toolingLayer, vitePlusOptions } from "./tooling.ts"
-import { VITE_PLUS_VITE } from "./versions.ts"
+import { editorFiles, toolingLayer, vitePlusOptions } from "./tooling.ts"
+import { NODE_VERSION, PACKAGE_MANAGER, VITE_PLUS_VITE } from "./versions.ts"
 
 export type Versions = {
   /** Kirana's release: `@kirana-style/*`, `kirana-style` and the lint plugins. */
@@ -82,7 +82,7 @@ export function renderVite(
       : ["resolve: { tsconfigPaths: true }"]),
     `plugins: [${config.plugins.join(", ")}]`,
     // A single Vite+ app checks itself here; in a Vite+ monorepo the root config does.
-    ...(vitePlus ? vitePlusOptions(ignored(app)) : []),
+    ...(vitePlus ? vitePlusOptions(app) : []),
   ]
   return `${lines.join("\n")}
 
@@ -205,11 +205,18 @@ function appFiles(
     ),
     ...withKiranaRelease(tooling.devDependencies, versions.kirana),
   ]
-  const scripts = { ...app.scripts, typecheck: app.typecheck }
+  // `styles` is Kirana's own check of every style; a workspace's root runs it over its packages.
+  const scripts = {
+    ...app.scripts,
+    typecheck: app.typecheck,
+    ...(alone ? { styles: "kirana-style check" } : {}),
+  }
   const manifest: Manifest = {
     name: alone ? PROJECT.directory : PROJECT.app,
     private: true,
     type: "module",
+    // Vite+ reads the package manager it drives from here: the one that starts the project.
+    ...(alone && vitePlus ? { packageManager: PACKAGE_MANAGER } : {}),
     // The files `init` writes the package manager's commands into.
     ...(alone ? { "kirana-template": { substitute: SUBSTITUTED } } : {}),
     scripts: {
@@ -246,6 +253,13 @@ export function composeProject(
       )
     ),
     ...(options.manager === "yarn" ? [[".yarnrc.yml", YARNRC] as const] : []),
+    ...Object.entries(
+      editorFiles(skeleton.tooling, app, skeleton.monorepo !== "none")
+    ),
+    // The Node.js `vp` runs the project on, and a CI's `setup-vp` installs.
+    ...(skeleton.tooling === "vite-plus"
+      ? [[".node-version", `${NODE_VERSION}\n`] as const]
+      : []),
   ])
   return new Map([...files].sort(([a], [b]) => a.localeCompare(b)))
 }

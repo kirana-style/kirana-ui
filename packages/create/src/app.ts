@@ -71,9 +71,10 @@ export type AppSkeleton = {
 }
 
 /**
- * `src/routeTree.gen.ts` as TanStack Router writes it for the welcome page's two routes. The
- * skeleton carries it so `typecheck` passes before the first `dev` or `build`, which write it
- * again; TanStack's own starters commit it too.
+ * `src/routeTree.gen.ts` as TanStack Router writes it for the welcome page's two routes, in the
+ * project's own quotes and without semicolons (`TANSTACK_ROUTER`). The skeleton carries it so
+ * `typecheck` passes before the first `dev` or `build`, which write it again; TanStack's own
+ * starters commit it too.
  */
 export const tanstackRouteTree = (
   framework: "react" | "solid"
@@ -87,43 +88,43 @@ export const tanstackRouteTree = (
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as rootRouteImport } from "./routes/__root"
+import { Route as IndexRouteImport } from "./routes/index"
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  "/": typeof IndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  "/": typeof IndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  "/": typeof IndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: "/"
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: "/"
+  id: "__root__" | "/"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
 }
 
-declare module '@tanstack/${framework}-router' {
+declare module "@tanstack/${framework}-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
+    "/": {
+      id: "/"
+      path: "/"
+      fullPath: "/"
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -137,15 +138,30 @@ export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/${framework}-start'
-declare module '@tanstack/${framework}-start' {
+import type { getRouter } from "./router.tsx"
+import type { createStart } from "@tanstack/${framework}-start"
+declare module "@tanstack/${framework}-start" {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
   }
 }
 `
+
+/**
+ * TanStack Start's plugin, writing the route tree as the project's formatter would: a `dev` or a
+ * `build` then leaves no difference a formatter or a commit sees.
+ */
+export const TANSTACK_ROUTER_OPTIONS =
+  '{ quoteStyle: "double", semicolons: false }'
+export const TANSTACK_ROUTER = `tanstackStart({ router: ${TANSTACK_ROUTER_OPTIONS} })`
+
+/** The page an address no route matches gets, in place of the router's bare one and its warning. */
+export const NOT_FOUND = {
+  heading: "Page not found",
+  text: "Nothing is at this address.",
+  link: "Back to the start",
+}
 
 /** The welcome page's one style, in the framework's spelling. */
 export const WELCOME = {

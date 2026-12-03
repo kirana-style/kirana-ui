@@ -77,9 +77,35 @@ export function ignored(app: AppSkeleton): string[] {
   ]
 }
 
-/** The names as globs matching at any depth, for a tool that takes globs. */
-const anywhere = (names: readonly string[], suffix = "") =>
-  names.map((entry) => `**/${entry}${suffix}`)
+/**
+ * What an agent's skills bring into a project (`npx skills add`): other people's files, in their
+ * own layout, with scripts no rule of the project's was written for. Formatting them is the wrong
+ * fix, since `skills-lock.json` records each skill's hash and the next `skills add` writes them
+ * back; so no linter or formatter reads them, nor the lockfile.
+ */
+const VENDORED = [".agents", ".claude"]
+const VENDORED_FILES = ["skills-lock.json"]
+
+/** Everything a linter or a formatter leaves alone: what the app writes, and the vendored skills. */
+export function unchecked(app: AppSkeleton): string[] {
+  return [...ignored(app), ...VENDORED, ...VENDORED_FILES]
+}
+
+/** Which of `unchecked`'s names are files, matched by their own name (`anywhere`). */
+export function uncheckedFiles(app: AppSkeleton): string[] {
+  return [...(app.generated ?? []), ...VENDORED_FILES]
+}
+
+/**
+ * The names as globs matching at any depth, for a tool that takes globs. `suffix` is for a tool
+ * that wants a folder's contents named (`/**`); a file (`files`: the app's generated ones) is
+ * matched by its own name, since `routeTree.gen.ts/**` matches nothing.
+ */
+const anywhere = (
+  names: readonly string[],
+  suffix = "",
+  files: readonly string[] = []
+) => names.map((entry) => `**/${entry}${files.includes(entry) ? "" : suffix}`)
 
 const PRETTIER = {
   endOfLine: "lf",
@@ -94,7 +120,7 @@ const PRETTIER = {
 function eslintConfig(framework: Framework, app: AppSkeleton): string {
   // eslint-disable-next-line typescript/switch-exhaustiveness-check -- every framework returns.
   const ignores = JSON.stringify(
-    anywhere(ignored(app).filter((e) => e !== "node_modules"))
+    anywhere(unchecked(app).filter((e) => e !== "node_modules"))
   )
   const head = [
     'import js from "@eslint/js"',
@@ -273,7 +299,8 @@ function oxlintPlugins(framework: Framework): string[] {
  * adds beside `dev`, `build` and `typecheck`, and its packages.
  */
 export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
-  const ignores = ignored(app)
+  const ignores = unchecked(app)
+  const files = uncheckedFiles(app)
   switch (tooling) {
     case "eslint":
       return {
@@ -310,13 +337,13 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
             ],
             categories: { correctness: "error" },
             env: { builtin: true, browser: true },
-            ignorePatterns: anywhere(ignores, "/**"),
+            ignorePatterns: anywhere(ignores, "/**", files),
             rules: KIRANA_RULES,
           }),
           ".oxfmtrc.json": renderJson({
             $schema: "./node_modules/oxfmt/configuration_schema.json",
             ...PRETTIER,
-            ignorePatterns: anywhere(ignores, "/**"),
+            ignorePatterns: anywhere(ignores, "/**", files),
           }),
         },
         scripts: {
@@ -423,9 +450,11 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
       }
     case "vite-plus":
       return {
-        // `vite.config.ts` carries `fmt` and `lint` (`renderVite`); `vp check` runs both and types.
-        files: {},
+        // `vite.config.ts` carries `fmt`, `lint`, `staged` and the `prepush` task (`renderVite`);
+        // `vp check` runs the first two and types, and `vp config` installs the hooks.
+        files: VITE_PLUS_HOOKS,
         scripts: {
+          prepare: "vp config",
           check: "vp check",
           lint: "vp lint",
           format: "vp fmt",
@@ -438,15 +467,38 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
   }
 }
 
-/** Vite+'s `fmt` and `lint` options, as `defineConfig` from `vite-plus` takes them. */
-export function vitePlusOptions(ignores: readonly string[]): string[] {
-  const patterns = JSON.stringify(anywhere(ignores, "/**"))
+/**
+ * The git hooks of a project on Vite+, which `vp config` (the `prepare` script, run by every
+ * install) points git at: a commit formats and lints what is staged, a push runs the project's
+ * checks, the same task a CI would. Vite+ runs each with `sh`, the project's binaries on the path.
+ */
+export const VITE_PLUS_HOOKS: Record<string, string> = {
+  ".vite-hooks/pre-commit": "vp staged\n",
+  ".vite-hooks/pre-push": "vp run prepush\n",
+}
+
+/** The scripts `prepush` runs, in the order a project's guide names them after `format`. */
+export const PREPUSH = ["check", "styles", "typecheck", "build"]
+
+/**
+ * Vite+'s `fmt`, `lint`, `staged` and `run` options, as `defineConfig` from `vite-plus` takes
+ * them.
+ */
+export function vitePlusOptions(app: AppSkeleton): string[] {
+  const patterns = JSON.stringify(
+    anywhere(unchecked(app), "/**", uncheckedFiles(app))
+  )
   return [
-    `fmt: ${JSON.stringify({ ...PRETTIER })
+    `// Neither reads what the app writes, nor an agent's skills (\`.agents/\`, \`.claude/\`), which
+  // are other people's files: \`skills-lock.json\` holds their hashes.
+  fmt: {
+    ${JSON.stringify({ ...PRETTIER })
       .replace(/"(\w+)":/g, "$1: ")
       .replace(/,/g, ", ")
-      .replace(/^\{/, "{ ")
-      .replace(/\}$/, " }")}`,
+      .replace(/^\{/, "")
+      .replace(/\}$/, "")},
+    ignorePatterns: ${patterns},
+  }`,
     `lint: {
     jsPlugins: [{ name: "kirana", specifier: "@kirana-style/eslint-plugin" }],
     categories: { correctness: "error" },
@@ -454,5 +506,92 @@ export function vitePlusOptions(ignores: readonly string[]): string[] {
     ignorePatterns: ${patterns},
     rules: ${JSON.stringify(KIRANA_RULES, null, 6).replace(/\n\s*\}$/, "\n    }")},
   }`,
+    `// \`vp staged\` on commit (\`.vite-hooks/pre-commit\`): the staged files formatted and linted.
+  staged: { "*": "vp check --fix" }`,
+    `// \`vp run prepush\` on push (\`.vite-hooks/pre-push\`): every check, each a script of
+  // package.json. A task whose inputs did not change replays its result.
+  run: {
+    cache: true,
+    tasks: {
+      prepush: {
+        command: "echo All checks passed.",
+        dependsOn: ${JSON.stringify(PREPUSH)},
+        cache: false,
+      },
+    },
+  }`,
   ]
+}
+
+const FORMATTERS: Record<Tooling, string> = {
+  eslint: "esbenp.prettier-vscode",
+  oxlint: "oxc.oxc-vscode",
+  biome: "biomejs.biome",
+  "vite-plus": "oxc.oxc-vscode",
+}
+
+/** The framework's own language extension, where its files are not plain TypeScript. */
+const FRAMEWORK_EXTENSIONS: Partial<Record<Framework, string>> = {
+  vue: "Vue.volar",
+  svelte: "svelte.svelte-vscode",
+  angular: "Angular.ng-template",
+}
+
+/**
+ * `.vscode/` at the project's root, for VS Code and the editors that read it: Kirana's extension
+ * (hovers, the summary after each `sx`, diagnostics and `trace` in the editor) and the chosen
+ * tooling's, the ones that would fight them listed as unwanted, the tooling's formatter on save,
+ * and the files the framework writes read-only. Plain JSON, so every formatter reads it. The
+ * TypeScript server is the editor's own.
+ */
+export function editorFiles(
+  tooling: Tooling,
+  app: AppSkeleton,
+  workspace: boolean
+): Record<string, string> {
+  const linters =
+    tooling === "eslint" ? ["dbaeumer.vscode-eslint", FORMATTERS.eslint] : []
+  const framework = [
+    FRAMEWORK_EXTENSIONS[app.framework],
+    app.template === "astro-react" ? "astro-build.astro-vscode" : undefined,
+  ].filter((id): id is string => id !== undefined)
+  const recommendations = [
+    "kirana-style.kirana",
+    ...(linters.length ? linters : [FORMATTERS[tooling]]),
+    ...framework,
+  ]
+  // Another tooling's extension formats or lints the same files on save; Tailwind's reads every
+  // style object as class names of a framework the project does not have.
+  const unwanted = [
+    ...new Set([...Object.values(FORMATTERS), "dbaeumer.vscode-eslint"]),
+    "bradlc.vscode-tailwindcss",
+  ].filter((id) => !recommendations.includes(id))
+  const generated = Object.fromEntries(
+    (app.generated ?? []).map((file) => [`**/${file.split("/").pop()}`, true])
+  )
+  return {
+    ".vscode/extensions.json": renderJson({
+      recommendations,
+      unwantedRecommendations: unwanted,
+    }),
+    ".vscode/settings.json": renderJson({
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": FORMATTERS[tooling],
+      // One configuration at a Vite+ monorepo's root, as `vp check` applies it: an app's own
+      // `vite.config.ts` is its build's, not a nested lint configuration.
+      ...(tooling === "vite-plus" && workspace
+        ? {
+            "oxc.disableNestedConfig": true,
+            "oxc.fmt.disableNestedConfig": true,
+          }
+        : {}),
+      ...(Object.keys(generated).length
+        ? { "files.readonlyInclude": generated }
+        : {}),
+      "files.eol": "\n",
+      // Kirana's summary after each `sx` is an inlay hint, shown whole.
+      "editor.inlayHints.enabled": "on",
+      "editor.inlayHints.maximumLength": 0,
+    }),
+  }
 }

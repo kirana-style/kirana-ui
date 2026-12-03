@@ -1,5 +1,10 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME, tanstackRouteTree } from "../app.ts"
+import {
+  NOT_FOUND,
+  TANSTACK_ROUTER,
+  WELCOME,
+  tanstackRouteTree,
+} from "../app.ts"
 
 export const tanstackStart: AppSkeleton = {
   template: "tanstack-start",
@@ -24,8 +29,18 @@ declare module "@tanstack/react-router" {
   }
 }
 `,
-    "src/routes/__root.tsx": `import kiranaCss from "@kirana-style/core/stylesheet.css?url"
-import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router"
+    "src/routes/__root.tsx": `import { css } from "@kirana-style/core"
+import kiranaCss from "@kirana-style/core/stylesheet.css?url"
+import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router"
+
+const styles = {
+  notFound: css({
+    display: "grid",
+    placeItems: "center",
+    minHeight: "100svh",
+    textAlign: "center",
+  }),
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,7 +53,20 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootDocument,
   component: Outlet,
+  notFoundComponent: NotFound,
 })
+
+function NotFound() {
+  return (
+    <main sx={styles.notFound}>
+      <div>
+        <h1>${NOT_FOUND.heading}</h1>
+        <p>${NOT_FOUND.text}</p>
+        <Link to="/">${NOT_FOUND.link}</Link>
+      </div>
+    </main>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
@@ -104,7 +132,7 @@ function Home() {
       'import { tanstackStart } from "@tanstack/react-start/plugin/vite"',
       'import react from "@vitejs/plugin-react"',
     ],
-    plugins: ["kirana()", "tanstackStart()", "react()"],
+    plugins: ["kirana()", TANSTACK_ROUTER, "react()"],
     note: "Kirana ahead of the framework plugins, so routes reach them compiled.",
   },
   tsconfig: {

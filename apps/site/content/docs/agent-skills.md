@@ -60,7 +60,8 @@ them: the commands, each framework, the known pitfalls, testing, the chat runtim
    needs and checks what it wrote. Nothing is pasted from shadcn/ui's site.
 3. **Write styles as Kirana does.** `css()` handles passed as `sx` (`:sx` in Vue, `[sx]` on
    Angular), tokens for every colour and size, states as the base writes them.
-4. **Check.** `npx kirana-style check <paths>`, then the project's lint, format and type check.
+4. **Check.** The project's `format` script first, then `styles` (`kirana-style check`), its
+   lint, its type check and its build: the order its `README.md` and `AGENTS.md` give.
 5. **Look**, in light and dark, and right to left if the project is. When a style compiles and
    looks wrong, `npx kirana-style trace <file>:<line> <property>` says which rule wins.
 

@@ -64,14 +64,15 @@ const SELECTED_SECOND_ARIA = calendarDayScope.within(
 const IN_CARD = ':is([data-slot="card-content"] *)'
 const IN_POPOVER = ':is([data-slot="popover-content"] *)'
 
-/** `rounded-r-(--cell-radius)` where `when` holds, and `rounded-l-` likewise. */
+/** `rounded-r-(--cell-radius)` where `when` holds, and `rounded-l-` likewise: the end and the start
+ * of the row, so a run reads the same right to left. */
 const rightCorners = <When>(when: When) => ({
-  borderTopRightRadius: when,
-  borderBottomRightRadius: when,
+  borderStartEndRadius: when,
+  borderEndEndRadius: when,
 })
 const leftCorners = <When>(when: When) => ({
-  borderTopLeftRadius: when,
-  borderBottomLeftRadius: when,
+  borderStartStartRadius: when,
+  borderEndStartRadius: when,
 })
 
 /**

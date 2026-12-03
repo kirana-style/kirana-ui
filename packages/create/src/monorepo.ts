@@ -8,8 +8,6 @@
  * The tooling's configuration sits at the root, over `apps/*` and `packages/*` alike.
  */
 import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
-import { installLines } from "@workspace/docs-core/package-managers.ts"
-
 import type { AppSkeleton, Dependency } from "./app.ts"
 import type { Framework, Monorepo, Runtime, Tooling } from "./catalog.ts"
 import { PROJECT, TEMPLATE_RUNTIMES, WORKSPACE } from "./catalog.ts"
@@ -23,6 +21,7 @@ import {
 import type { Manifest } from "./manifest.ts"
 import {
   KIRANA_RULES,
+  VITE_PLUS_HOOKS,
   ignored,
   toolingLayer,
   vitePlusOptions,
@@ -50,6 +49,12 @@ export function gitignore(app: AppSkeleton): string {
 }
 
 const WORKSPACES = ["apps/*", "packages/*"]
+
+/**
+ * A workspace's `styles` script: Kirana's check of the app and the package by path. Each path
+ * reads its nearest `kirana.config.ts`; the root has none, and a bare check there reads no styles.
+ */
+const STYLES = "kirana-style check apps packages"
 
 /**
  * What `packages/ui` needs of its own to hold and type-check the framework's components: the
@@ -326,10 +331,13 @@ export function workspaceLayer(
       substitute: SUBSTITUTED,
     },
   }
-  // The reader's own package manager: Vite+'s `vpx` in a Vite+ monorepo; otherwise `init` writes
-  // the one that starts the project in place of `{exec}` and `{run}`.
-  const add = `cd apps/${PROJECT.app} && ${monorepo === "vite-plus" ? installLines("vp", { exec: "kirana-style ui add button" })[0] : "{exec} kirana-style ui add button"}`
-  const about = `The app is \`apps/${PROJECT.app}\`; the components live in \`${WORKSPACE.uiPath}\` (\`${WORKSPACE.ui}\`), which the app imports as \`${WORKSPACE.ui}/components/button\`. Add components from the app: \`${add}\`.`
+  // Vite+'s own from the root of its monorepo (`vp -C`, no `cd`); otherwise `init` writes the
+  // package manager that starts the project in place of `{exec}` and `{run}`.
+  const add =
+    monorepo === "vite-plus"
+      ? `Add components to the app from the root: \`vp -C apps/${PROJECT.app} exec kirana-style ui add button\`.`
+      : `Add components from the app: \`cd apps/${PROJECT.app} && {exec} kirana-style ui add button\`.`
+  const about = `The app is \`apps/${PROJECT.app}\`; the components live in \`${WORKSPACE.uiPath}\` (\`${WORKSPACE.ui}\`), which the app imports as \`${WORKSPACE.ui}/components/button\`. ${add}`
   if (monorepo === "turbo") {
     // The tooling's configuration at the root reads every package; turbo runs the rest.
     const layer = toolingLayer(tooling, app)
@@ -344,10 +352,12 @@ export function workspaceLayer(
         dev: "turbo dev",
         build: "turbo build",
         typecheck: "turbo typecheck",
+        styles: STYLES,
         ...layer.scripts,
       },
       devDependencies: dependencyMap([
         "turbo",
+        { name: "kirana-style", version: versions.kirana },
         ...withKiranaRelease(layer.devDependencies, versions.kirana),
       ]),
     }
@@ -382,33 +392,41 @@ export function workspaceLayer(
       version: VITE_PLUS_VITE,
     },
     { name: "@kirana-style/eslint-plugin", version: versions.kirana },
+    { name: "kirana-style", version: versions.kirana },
   ]
   const manifest: Manifest = {
     name: PROJECT.directory,
     private: true,
     type: "module",
+    // Vite+ reads the package manager it drives from here: the one that starts the project.
+    packageManager: PACKAGE_MANAGER,
     workspaces: WORKSPACES,
     ...template,
     scripts: {
-      dev: `vp run ${PROJECT.app}#dev`,
+      // `vp config` installs the hooks (`.vite-hooks/`), on every install.
+      prepare: "vp config",
+      // Every app at once, each line labelled; `dev:<app>` starts one.
+      dev: "vp run -r --parallel --log labeled dev",
+      [`dev:${PROJECT.app}`]: `vp run ${PROJECT.app}#dev`,
       build: "vp run -r build",
       check: "vp check",
       lint: "vp lint",
       format: "vp fmt",
+      styles: STYLES,
       typecheck: "vp run -r typecheck",
     },
     devDependencies: dependencyMap(devDependencies),
   }
   return {
     ...common,
+    ...VITE_PLUS_HOOKS,
     "package.json": renderManifest(manifest),
     "vite.config.ts": `import { defineConfig } from "vite-plus"
 
-// The workspace's format and lint settings (\`vp check\`), Kirana's rules through its ESLint plugin;
-// each package builds with its own \`vite.config.ts\`.
+// The workspace's format and lint settings (\`vp check\`), Kirana's rules through its ESLint plugin,
+// and its hooks' tasks; each package builds with its own \`vite.config.ts\`.
 export default defineConfig({
-  ${vitePlusOptions(ignores).join(",\n  ")},
-  run: { cache: true },
+  ${vitePlusOptions(app).join(",\n  ")},
 })
 `,
     "tsconfig.json": renderJson({

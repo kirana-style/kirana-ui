@@ -16,32 +16,52 @@ import { SKILLS } from "./prompt.ts"
 /** The files of a project whose text names the package manager's commands. */
 export const SUBSTITUTED = ["README.md", "AGENTS.md"]
 
-/** The checks a tooling adds, as its scripts are named, in the order to run them. */
-const CHECKS: Record<Tooling, readonly string[]> = {
-  eslint: ["format", "lint", "typecheck", "build"],
-  oxlint: ["format", "lint", "typecheck", "build"],
-  biome: ["format", "lint", "typecheck", "build"],
-  "vite-plus": ["format", "check", "typecheck", "build"],
+/**
+ * The checks, as the project's scripts name them, in the one order every text gives them (this
+ * file, Copy Prompt's and the skill's): `format` first, then `styles` (Kirana's own check of every
+ * style), the tooling's lint, the types and the build.
+ */
+export const CHECKS: Record<Tooling, readonly string[]> = {
+  eslint: ["format", "styles", "lint", "typecheck", "build"],
+  oxlint: ["format", "styles", "lint", "typecheck", "build"],
+  biome: ["format", "styles", "lint", "typecheck", "build"],
+  "vite-plus": ["format", "styles", "check", "typecheck", "build"],
 }
+
+/** The site's guide to a light, dark and system switch, which the rule on dark mode names. */
+const DARK_MODE_GUIDE = `${SITE}/docs/design-system/dark-mode`
 
 type Project = { app: AppSkeleton; monorepo: Monorepo; tooling: Tooling }
 
 /**
- * A script, a binary the project has and a package run once, as the project runs them: Vite+'s
- * own in its monorepo, else the placeholders `init` fills in.
+ * A script, a binary the project has and a package run once, as the project runs them. One Vite+
+ * checks is run with Vite+ (Get Code starts it with `vp` alone): `vpr <script>` (`vp dev` would be
+ * Vite+'s own dev server, not the script), and in its monorepo a binary of the app from the root,
+ * `vp -C apps/web exec …`, with no `cd`. Every other project gets the placeholders `init` fills in
+ * for the package manager that starts it, a binary of a workspace's app after a `cd` into it.
  */
-const runner = (monorepo: Monorepo) =>
-  monorepo === "vite-plus"
-    ? {
-        run: (script: string) => `vp run ${script}`,
-        exec: (command: string) => commandLines([{ exec: command }], "vp")[0]!,
-        dlx: (command: string) => commandLines([{ run: command }], "vp")[0]!,
-      }
-    : {
-        run: (script: string) => `{run} ${script}`,
-        exec: (command: string) => `{exec} ${command}`,
-        dlx: (command: string) => `{dlx} ${command}`,
-      }
+const runner = ({
+  monorepo,
+  tooling,
+}: Pick<Project, "monorepo" | "tooling">) => {
+  const app = `apps/${PROJECT.app}`
+  if (tooling === "vite-plus")
+    return {
+      run: (script: string) => `vpr ${script}`,
+      exec: (command: string) =>
+        monorepo === "none"
+          ? commandLines([{ exec: command }], "vp")[0]!
+          : `vp -C ${app} exec ${command}`,
+      dlx: (command: string) => commandLines([{ run: command }], "vp")[0]!,
+      enter: [] as string[],
+    }
+  return {
+    run: (script: string) => `{run} ${script}`,
+    exec: (command: string) => `{exec} ${command}`,
+    dlx: (command: string) => `{dlx} ${command}`,
+    enter: monorepo === "none" ? [] : [`cd ${app}`],
+  }
+}
 
 const block = (lines: readonly string[]) =>
   `\`\`\`sh\n${lines.join("\n")}\n\`\`\``
@@ -71,11 +91,12 @@ function places({ app, monorepo }: Project) {
 
 /** The README of a single app; a workspace's root has its own, with these sections after it. */
 export function readme(project: Project, lead: string): string {
-  const { monorepo, tooling } = project
-  const { run, exec, dlx } = runner(monorepo)
+  const { app, tooling } = project
+  const { run, exec, dlx, enter } = runner(project)
   const at = places(project)
   const add = exec("kirana-style ui add button dialog")
-  return `# ${PROJECT.directory}
+  const vitePlus = tooling === "vite-plus"
+  return `# ${app.title.replace("Kirana on ", "Kirana UI on ")}
 
 ${lead}
 
@@ -89,17 +110,22 @@ Run these in this order after a change. All of them pass in a new project once \
 
 ${block(CHECKS[tooling].map(run))}
 
+\`styles\` is \`kirana-style check\`: it reads every style and names the fix for each problem.${
+    vitePlus
+      ? `
+\`${run("prepush")}\` runs every check after \`format\` as one task. Git runs them for you once the
+project is a repository: \`vp config\` (the \`prepare\` script, on every install) installs the hooks
+in \`.vite-hooks/\`, which format and lint what a commit stages and run \`prepush\` before a push.`
+      : ""
+  }
+
 The installer writes the components in its own layout, so run \`format\` once after \`init\` and
 after each \`ui add\`. A file that differs only in formatting still counts as unchanged to
 \`ui add\`, \`ui update\` and \`ui preset\`.
 
 ## Add components
 
-${block([
-  ...(at.workspace ? [`cd ${at.app}`] : []),
-  exec("kirana-style ui search <query>"),
-  add,
-])}
+${block([...enter, exec("kirana-style ui search <query>"), add])}
 
 A component is source in your project, yours to edit: its markup in \`${at.components}\`
 (\`import { Button } from "${at.importComponent}"\`), its look in the \`*.styles.ts\` beside it. The
@@ -117,8 +143,15 @@ Tailwind, no \`className\`.
   hand-written \`"[data-checked]"\`. A misspelt key fails the type check; a misspelt string passes
   every check and never applies.
 - **Dark mode is the colour scheme**: every colour is a \`light-dark()\` pair, and \`data-mode\` on
-  \`<html>\` (\`light\`, \`dark\`, or left out for the system's) chooses.
-- \`${exec("kirana-style check")}\` reads every style and names the fix for each problem.
+  \`<html>\` (\`light\`, \`dark\`, or \`system\` or left out for the system's) chooses. A light, dark
+  and system switch that remembers the choice: ${DARK_MODE_GUIDE}
+- \`${run("styles")}\` reads every style and names the fix for each problem.
+
+## Your editor
+
+\`.vscode/\` recommends Kirana's extension (what a style compiles to on hover, a summary after each
+\`sx\`, the diagnostics as you type) and the one for this project's formatter, which formats on
+save. VS Code and the editors built on it offer to install them when the folder opens.
 
 ## With a coding agent
 
@@ -132,9 +165,10 @@ Docs: ${SITE}/docs (each page has a \`.md\` twin, and ${SITE}/llms.txt lists the
 
 /** `AGENTS.md`: what a coding agent reads before it writes anything here. */
 export function agentsGuide(project: Project): string {
-  const { app, monorepo, tooling } = project
-  const { run, exec, dlx } = runner(monorepo)
+  const { app, tooling } = project
+  const { run, exec, dlx, enter } = runner(project)
   const at = places(project)
+  const vitePlus = tooling === "vite-plus"
   return `# Working in this project
 
 This project uses Kirana UI: shadcn/ui's components on Kirana (compiled \`css()\` styles, no
@@ -159,7 +193,7 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
 
 ## Rules
 
-1. **Add a component with the CLI, never by pasting its code.**${at.workspace ? ` From \`${at.app}\`:` : ""}
+1. **Add a component with the CLI, never by pasting its code.**${enter.length ? ` From \`${at.app}\`:` : ""}
    \`${exec("kirana-style ui add <item>")}\`. Find one with \`ui search <query>\`, read one with
    \`ui view <item>\`. Never invent a component or a prop.
 2. **Styles are \`css()\` handles passed as \`sx\`.** Never \`className\`, a Tailwind string,
@@ -176,8 +210,11 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
    \`{...styleProps(handle)}\`, \`props as styleProps\` from \`@kirana-style/core\``
       : ": the `kirana` skill says how this framework passes it a style"
   }.
-6. **Dark mode is \`data-mode\` on \`<html>\`** (\`light\`, \`dark\`, left out for the system's). Every
-   colour is a \`light-dark()\` pair; never write one colour for both modes.
+6. **Dark mode is \`data-mode\` on \`<html>\`** (\`light\`, \`dark\`, or \`system\` or left out for the
+   system's). Every colour is a \`light-dark()\` pair; never write one colour for both modes. Asked
+   for a light, dark and system switch, follow the guide and do not write your own (the choice
+   in a cookie, which a server reads in its step 6, so the page arrives in the reader's mode):
+   ${DARK_MODE_GUIDE}.md
 7. **An installed component is the project's to edit**, in its own file. Never \`--overwrite\` one
    the project changed without running \`ui diff\` first.
 
@@ -185,7 +222,24 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
 
 After every change, in this order. All must pass:
 
-${block([exec("kirana-style check"), ...CHECKS[tooling].map(run)])}
+${block(vitePlus ? [run("format"), run("prepush")] : CHECKS[tooling].map(run))}
+
+${
+  vitePlus
+    ? `\`prepush\` is one task for ${CHECKS[tooling]
+        .slice(1, -1)
+        .map((name) => `\`${name}\``)
+        .join(
+          ", "
+        )} and \`${CHECKS[tooling].at(-1)}\`, the one the push hook runs.
+\`styles\` is \`kirana-style check\` over every style.`
+    : `\`styles\` is \`kirana-style check\` over every style.`
+}${
+    at.workspace
+      ? ` Run it from the root, as written: the root has no \`kirana.config.ts\`, so a bare
+\`kirana-style check\` there reads nothing and still reports no errors.`
+      : ""
+  }
 
 Run \`format\` after \`init\` and after each \`ui add\`: the installer writes files in its own
 layout, and a file that differs only in formatting still counts as unchanged to \`ui add\`,
