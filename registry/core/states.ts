@@ -468,6 +468,29 @@ export const placeholder = {
 export { orientation } from "./kirana"
 
 /**
+ * A message scroller's button. shadcn/ui's library, and React's Kirana Primitives part over its
+ * primitive, write `data-direction="end"|"start"` and `data-active="true"|"false"`; the other
+ * frameworks' Kirana Primitives parts leave the primitive's `data-direction="bottom"|"top"` and a
+ * `data-active` that is present or absent. The primitive's own key for active is the attribute's
+ * presence, which `data-active="false"` would match too, so the empty value is written out here.
+ */
+export const messageScrollerState = {
+  button: {
+    active: { base: '[data-active="true"]', kirana: '[data-active=""]' },
+    direction: {
+      end: {
+        base: '[data-direction="end"]',
+        kirana: Kirana.MessageScroller.Button.direction.bottom,
+      },
+      start: {
+        base: '[data-direction="start"]',
+        kirana: Kirana.MessageScroller.Button.direction.top,
+      },
+    },
+  },
+} as const
+
+/**
  * The states of the components Kirana Primitives added in 0.4.0, which only its bases have:
  * each part's, from `@kirana-style/states/kirana-ui`; a state with values is one key per value.
  */
