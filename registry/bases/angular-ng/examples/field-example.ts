@@ -742,7 +742,7 @@ const horizontalItems = [
               [step]="5"
             ></div>
             <p kuiFieldDescription>
-              \${{ priceRange()[0] }}- \${{ priceRange()[1] }}
+              &#36;{{ priceRange()[0] }}- &#36;{{ priceRange()[1] }}
             </p>
           </div>
           <div kuiField>

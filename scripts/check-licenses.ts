@@ -43,6 +43,11 @@ const REVIEWED: { pattern: RegExp; reason: string }[] = [
     reason:
       "MIT, by the LICENSE file each ships, though its package.json names no licence: Bits UI's own dependencies",
   },
+  {
+    pattern: /^zigpty$/,
+    reason:
+      "MIT, by the LICENSE file it ships, though its package.json names no licence: Vite DevTools' terminal, a development tool",
+  },
 ]
 
 /** An SPDX expression is allowed when one of its `OR` alternatives has every `AND` part allowed. */

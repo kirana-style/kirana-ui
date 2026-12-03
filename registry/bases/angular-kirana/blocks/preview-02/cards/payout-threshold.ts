@@ -146,7 +146,7 @@ const CURRENCIES = [
               <label kuiFieldLabel for="min-payout"
                 >Minimum Payout Amount</label
               >
-              <span [sx]="styles.span">\${{ amount()[0].toFixed(2) }}</span>
+              <span [sx]="styles.span">&#36;{{ amount()[0].toFixed(2) }}</span>
             </div>
             <div
               kuiSlider

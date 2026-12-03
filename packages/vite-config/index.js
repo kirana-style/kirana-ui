@@ -31,6 +31,10 @@ import { lazyPlugins } from "vite-plus"
 export function defineAppConfig(options = {}) {
   return defineConfig(() => ({
     resolve: { tsconfigPaths: true },
+    // Vite DevTools (the build's chunks and duplicated packages, the plugins' transforms, the
+    // task graph and its cache misses), only when asked for: `KIRANA_UI_DEVTOOLS=1 vp dev` or
+    // `… vp build`. Never in CI or a deploy, whose static files and budgets it would change.
+    devtools: process.env.KIRANA_UI_DEVTOOLS === "1",
     // `vp run` reads every package's config to find its tasks; `lazyPlugins` leaves the plugins
     // (and the native engine the Kirana plugin opens) out of that read and in for every build,
     // dev server and test.

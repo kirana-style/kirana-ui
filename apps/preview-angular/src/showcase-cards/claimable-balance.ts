@@ -138,7 +138,7 @@ const formatCurrency = (amount: number) =>
       <div kuiCardHeader>
         <div kuiCardDescription>Claimable Balance</div>
         <div kuiCardTitle [sx]="styles.cardTitle">
-          \${{ formatCurrency(totalClaimable) }}
+          &#36;{{ formatCurrency(totalClaimable) }}
         </div>
         <span kuiBadge variant="outline">
           <span [sx]="styles.span"></span>
@@ -151,20 +151,20 @@ const formatCurrency = (amount: number) =>
             <div [sx]="styles.div">
               <span [sx]="styles.span2">Net Royalties</span>
               <span [sx]="styles.span3"
-                >\${{ formatCurrency(netRoyalties) }}</span
+                >&#36;{{ formatCurrency(netRoyalties) }}</span
               >
             </div>
             <div [sx]="styles.div2">
               <span [sx]="styles.span4">Processing Fee</span>
               <span [sx]="styles.span5"
-                >-\${{ formatCurrency(processingFee) }}</span
+                >-&#36;{{ formatCurrency(processingFee) }}</span
               >
             </div>
             <div kuiSeparator></div>
             <div [sx]="styles.div3">
               <span [sx]="styles.span6">Total Ready to Claim</span>
               <span [sx]="styles.span7">
-                \${{ formatCurrency(totalClaimable) }}
+                &#36;{{ formatCurrency(totalClaimable) }}
                 USD
               </span>
             </div>
