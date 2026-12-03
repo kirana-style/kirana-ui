@@ -1,8 +1,8 @@
 /**
  * The prompt a reader pastes into a coding agent to start a project: Copy Prompt's text. It is the
  * same one command Get Code gives (`projectSteps`), with what an agent needs around it: where to
- * work, the skills to install and read, the line to leave in `AGENTS.md`, a first component, the
- * checks, and to stop and ask where a step fails instead of working around it. Every command is
+ * work, the skills to install and read, the project's own `AGENTS.md` to follow, a first component,
+ * the checks in their order, and to stop and ask where a step fails instead of working around it. Every command is
  * written for the runner the reader chose.
  */
 import type { DesignSystem } from "@workspace/registry/core/config"
@@ -32,9 +32,15 @@ export const SKILLS = [
   { source: "kirana-style/kirana", skill: "kirana" },
 ]
 
-/** What the agent leaves in the project's `AGENTS.md`, for the sessions after this one. */
-export const AGENTS_NOTE =
-  "This project uses Kirana UI. Read the kirana-ui skill before writing any interface. Add a component with `kirana-style ui add <item>`, never by pasting its code. Styles are css() handles passed as sx, never className."
+/** The headless library's own skill, for a project on the Kirana Primitives base. */
+export const PRIMITIVES_SKILL = {
+  source: "kirana-style/kirana-ui",
+  skill: "kirana-ui-primitives",
+}
+
+/** The skills for a project on `base`. */
+export const skillsFor = (base: ProjectChoices["base"]) =>
+  base === "kirana" ? [...SKILLS, PRIMITIVES_SKILL] : SKILLS
 
 const indent = (lines: readonly string[]) =>
   lines.map((line) => `   ${line}`).join("\n")
@@ -69,7 +75,7 @@ export function agentPrompt(
     indent([
       `cd ${PROJECT.directory}`,
       ...lines(
-        SKILLS.map(({ source, skill }) => ({
+        skillsFor(choices.base).map(({ source, skill }) => ({
           run: `skills add ${source} --skill ${skill} --yes`,
         }))
       ),
@@ -77,9 +83,7 @@ export function agentPrompt(
     "",
     `   Then check that \`.agents/skills/kirana-ui/SKILL.md\` exists: the installer can skip a skill and still say it is done. If it is missing, stop and tell me.`,
     "",
-    `4. Add this line to \`AGENTS.md\` there (create the file if it is missing):`,
-    "",
-    indent([AGENTS_NOTE]),
+    `4. Read \`${PROJECT.directory}/AGENTS.md\`, which came with the project, and follow it from here on: where things are, the rules for styles, tokens and states, and the checks. If it is missing, stop and tell me.`,
     "",
     workspace
       ? `5. Add a first component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`) and use it on the home page:`
@@ -93,7 +97,7 @@ export function agentPrompt(
           "",
         ]
       : []),
-    "6. Run the project's `lint`, `typecheck` and `build` scripts from its package.json. All of them must pass.",
+    `6. Check it, in this order, with the scripts in its package.json: \`format\` (the installer writes files in its own layout; formatting them is safe), then \`kirana-style check\`, ${choices.tooling === "vite-plus" ? "`check`" : "`lint`"}, \`typecheck\` and \`build\`. All of them must pass.`,
     "",
     "7. If a step fails (an install that is blocked, a network error, a diagnostic you cannot fix), stop and show me its output. Do not work around it, and do not change a version to get past it.",
     "",

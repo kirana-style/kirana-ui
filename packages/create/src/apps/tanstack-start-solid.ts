@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { WELCOME, tanstackRouteTree } from "../app.ts"
 
 export const tanstackStartSolid: AppSkeleton = {
   template: "tanstack-start-solid",
@@ -9,6 +9,7 @@ export const tanstackStartSolid: AppSkeleton = {
   document: "src/routes/__root.tsx",
   output: "dist/client",
   files: {
+    "src/routeTree.gen.ts": tanstackRouteTree("solid"),
     "src/router.tsx": `import { createRouter } from "@tanstack/solid-router"
 
 import { routeTree } from "./routeTree.gen"
@@ -87,7 +88,7 @@ function Home() {
   devDependencies: ["typescript", "vite", "vite-plugin-solid"],
   kirana: { devDependencies: ["@kirana-style/vite"] },
   scripts: { dev: "vite dev", build: "vite build", preview: "vite preview" },
-  // `routeTree.gen.ts` is written by the first `dev` or `build`.
+  // `routeTree.gen.ts` comes with the skeleton; `dev` and `build` write it again.
   typecheck: "tsc --noEmit",
   vite: {
     imports: [
@@ -116,5 +117,6 @@ function Home() {
     },
     include: ["src", "*.ts"],
   },
-  ignore: ["src/routeTree.gen.ts", ".tanstack/", ".nitro/", ".output/"],
+  ignore: [".tanstack/", ".nitro/", ".output/"],
+  generated: ["src/routeTree.gen.ts"],
 }

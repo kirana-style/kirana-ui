@@ -61,6 +61,50 @@ const wide = css({ width: "100%" })
 A component's state values survive a plain override. To change a state, write it
 under the same condition: `{ base: …, ":hover": … }`.
 
+## States
+
+A component's state is an attribute its headless library writes: `data-checked` on a switch
+that is on, `data-open` on a popup. `@kirana-style/states` gives every one a typed name, one
+entry per library, and a new project has the package installed. In a style of your own, write a
+state by that name:
+
+```ts
+import { css } from "@kirana-style/core"
+import { Switch } from "@kirana-style/states/kirana-ui"
+
+const row = css({
+  opacity: { base: 0.6, [Switch.Root.checked]: 1 },
+})
+```
+
+| Your base         | Import from                          |
+| ----------------- | ------------------------------------ |
+| Kirana Primitives | `@kirana-style/states/kirana-ui`     |
+| Base UI           | `@kirana-style/states/base-ui`       |
+| React Aria        | `@kirana-style/states/react-aria`    |
+| Ark UI            | `@kirana-style/states/ark-ui`        |
+| Reka UI           | `@kirana-style/states/reka-ui`       |
+| Bits UI           | `@kirana-style/states/bits-ui`       |
+| UI SDK            | `@kirana-style/states/ui-sdk`        |
+| NG Primitives     | `@kirana-style/states/ng-primitives` |
+
+`Switch.Root.checked` is the string `"[data-checked]"`, so nothing is added at runtime. What
+the name adds is that a mistake is caught. The same misspelling, written both ways:
+
+| Written as                                 | `kirana-style check` | Type check | Lint   |
+| ------------------------------------------ | -------------------- | ---------- | ------ |
+| `[Switch.Root.chekced]` (a typed key)      | error                | error      | error  |
+| `"[data-chekced]"` (a hand-written string) | passes               | passes     | passes |
+
+The string passes every check and never applies. Each entry also tells the compiler which
+states never hold together (checked and unchecked), which the project's `kirana.config.ts`
+already reads.
+
+The registry's own style modules are written with these names. When a component is installed
+for your design, the installer writes each style out for your one base and one design, so the
+installed `*.styles.ts` holds its states as strings and its sizes as values. Leave those as
+they are; in what you write, use the names and the scales.
+
 ## A module for every style
 
 The registry's modules hold all eight styles at once: Nova's value as the base of

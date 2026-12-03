@@ -40,7 +40,9 @@ const agent = createAgent({
   and a sentence (`text`); a press cannot be undone. After `agent.record()`, a person's and the
   page's changes are in the history too, and `agent.undoSource("agent")` takes back the agent's
   alone (a control someone changed since is left, and named in `error`); `agent.seek(n)` goes back
-  to where the first `n` changes stand.
+  to where the first `n` changes stand. An undo asks `allow` and `confirm` again, with the step
+  that puts the old value back: undoing a `toggle` is asked as `setChecked`. A policy that lists
+  actions allows both, or the undo fails with `Refused`.
 - `agent.subscribe((changed, changes) => …)`: hear what changed, from what, to what, by whom.
 - `agentTools`: the bridge as tools for a model (name, description, JSON Schema).
   `registerTools(agent, { allow })` gives them to the browser's own agent (WebMCP), where there is

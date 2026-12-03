@@ -270,3 +270,8 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   for a long list as smaller cards.
 - **Every base has a mark** (`base-logos.tsx`): ui-sdk draws Vercel's and Kirana Primitives
   Kirana's, by the maintainer's choice, so the frameworks row and Get Code show them too.
+- **`::install` takes `script` and several commands**: `script="format lint build"` writes the
+  project's own scripts as each package manager runs them (`npm run lint`, `pnpm lint`,
+  `deno task lint`), and `run` and `exec` take several commands separated by `;`, one line each.
+  A page writes no `npm` or `npx` line in a shell fence: every command a reader runs in a project
+  of their own is this block, so it follows their package manager.

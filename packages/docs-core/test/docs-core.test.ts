@@ -251,6 +251,25 @@ describe("plainInstall", () => {
 })
 
 describe("installLines", () => {
+  it("runs the project's scripts and several commands, one line each", () => {
+    const request = {
+      exec: "kirana-style check; vitest run",
+      script: "lint build",
+    }
+    expect(installLines("npm", request)).toEqual([
+      "npx kirana-style check",
+      "npx vitest run",
+      "npm run lint",
+      "npm run build",
+    ])
+    expect(installLines("pnpm", request).slice(2)).toEqual([
+      "pnpm lint",
+      "pnpm build",
+    ])
+    expect(installLines("deno", { script: "dev" })).toEqual(["deno task dev"])
+    expect(installLines("vp", { script: "dev" })).toEqual(["vp run dev"])
+  })
+
   it("gives Deno each package as an npm: specifier", () => {
     expect(installLines("deno", { packages: "x y", dev: "z" })).toEqual([
       "deno add npm:x npm:y",

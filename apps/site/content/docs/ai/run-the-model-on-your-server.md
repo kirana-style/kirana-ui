@@ -485,9 +485,7 @@ Start the server in one terminal and the page in another:
 bun server.ts
 ```
 
-```bash
-bun run dev
-```
+<!-- ::install script="dev" -->
 
 Open the page and send "Turn on email alerts". You should see:
 

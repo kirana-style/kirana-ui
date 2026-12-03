@@ -7,6 +7,7 @@
  * type-checks on its own; `init` writes its `kirana.config.ts`, the components and the lockfile.
  * The tooling's configuration sits at the root, over `apps/*` and `packages/*` alike.
  */
+import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
 import { installLines } from "@workspace/docs-core/package-managers.ts"
 
 import type { AppSkeleton, Dependency } from "./app.ts"
@@ -306,13 +307,25 @@ export function workspaceLayer(
         }
       : {}),
     ".gitignore": `${GITIGNORE}\n# What the app writes\n${ignores
-      .filter((entry) => !GITIGNORE.includes(`${entry}\n`))
+      .filter(
+        (entry) =>
+          !GITIGNORE.includes(`${entry}\n`) &&
+          !(app.generated ?? []).includes(entry)
+      )
       .map((entry) => `apps/${PROJECT.app}/${entry}`)
       .join("\n")}\n.turbo\n`,
     ...uiPackage(app, versions),
+    "AGENTS.md": agentsGuide({ app, monorepo, tooling }),
   }
+  // The sections every project's README has, after the workspace's own lead.
+  const guide = (lead: string) => readme({ app, monorepo, tooling }, lead)
   // `init --template` reads which folder it goes on in from the root.
-  const template = { "kirana-template": { project: `apps/${PROJECT.app}` } }
+  const template = {
+    "kirana-template": {
+      project: `apps/${PROJECT.app}`,
+      substitute: SUBSTITUTED,
+    },
+  }
   // The reader's own package manager: Vite+'s `vpx` in a Vite+ monorepo; otherwise `init` writes
   // the one that starts the project in place of `{exec}` and `{run}`.
   const add = `cd apps/${PROJECT.app} && ${monorepo === "vite-plus" ? installLines("vp", { exec: "kirana-style ui add button" })[0] : "{exec} kirana-style ui add button"}`
@@ -355,16 +368,9 @@ export function workspaceLayer(
           dev: { cache: false, persistent: true },
         },
       }),
-      "README.md": `# ${PROJECT.directory}
-
-A Turborepo workspace with a Kirana app. From the root:
-
-\`\`\`sh
-${["dev", "build", "lint", "format", "typecheck"].map((script) => `{run} ${script}`).join("\n")}
-\`\`\`
-
-${about}
-`,
+      "README.md": guide(
+        `A Turborepo workspace with a Kirana UI app. ${about} Every script below runs from the root.`
+      ),
     }
   }
   // Vite+: the root runs the tasks of every package (`vp run -r`), and holds the format and lint
@@ -416,18 +422,9 @@ export default defineConfig({
       },
       include: ["vite.config.ts"],
     }),
-    "README.md": `# ${PROJECT.directory}
-
-A Vite+ monorepo with a Kirana app. From the root:
-
-\`\`\`sh
-vp run dev
-vp run -r build
-vp check
-\`\`\`
-
-${about}
-`,
+    "README.md": guide(
+      `A Vite+ monorepo with a Kirana UI app. ${about} Every script below runs from the root.`
+    ),
   }
 }
 

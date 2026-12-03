@@ -6,6 +6,7 @@
  * same choices and versions give the same files.
  */
 import type { AppSkeleton, Dependency, ViteConfig } from "./app.ts"
+import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
 import { APPS } from "./apps/index.ts"
 import { PROJECT, WORKSPACE } from "./catalog.ts"
 import type { Monorepo, Tooling } from "./catalog.ts"
@@ -158,6 +159,21 @@ function appFiles(
       renderVite(app.vite, app, skeleton.tooling, skeleton.monorepo)
     )
   if (alone) files.set(`${prefix}.gitignore`, gitignore(app))
+  if (alone) {
+    const project = {
+      app,
+      monorepo: skeleton.monorepo,
+      tooling: skeleton.tooling,
+    }
+    files.set(
+      "README.md",
+      readme(
+        project,
+        `${app.title.replace("Kirana on ", "")} with Kirana UI: shadcn/ui's components on Kirana, installed into this project as source.`
+      )
+    )
+    files.set("AGENTS.md", agentsGuide(project))
+  }
   if (alone && manager === "pnpm")
     files.set("pnpm-workspace.yaml", pnpmWorkspace(false))
   const dependencies: Dependency[] = [
@@ -194,6 +210,8 @@ function appFiles(
     name: alone ? PROJECT.directory : PROJECT.app,
     private: true,
     type: "module",
+    // The files `init` writes the package manager's commands into.
+    ...(alone ? { "kirana-template": { substitute: SUBSTITUTED } } : {}),
     scripts: {
       ...(vitePlus ? vitePlusScripts(scripts) : scripts),
       ...tooling.scripts,
