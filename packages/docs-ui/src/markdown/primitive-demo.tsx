@@ -212,6 +212,8 @@ export function PrimitiveDemo({
   // The reader's framework, from the last page they chose one on.
   useEffect(() => {
     const kept = window.localStorage.getItem(KEPT)
+    // After hydration, so the prerendered page and the first render agree.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (kept && frameworks.includes(kept)) setFramework(kept)
     // Read once, when the page is first drawn.
     // eslint-disable-next-line react-hooks/exhaustive-deps

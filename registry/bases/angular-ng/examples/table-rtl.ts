@@ -153,9 +153,7 @@ const invoices = [
       <div [sx]="page.example">
         <div kuiTable [attr.dir]="dir()">
           <caption kuiTableCaption>
-            {{
-              t().caption
-            }}
+            {{ t().caption }}
           </caption>
           <thead kuiTableHeader>
             <tr kuiTableRow>

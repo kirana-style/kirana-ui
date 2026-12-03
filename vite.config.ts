@@ -409,6 +409,10 @@ export default defineConfig({
       "typescript/no-base-to-string": "off",
       "typescript/restrict-template-expressions": "off",
       "typescript/no-implied-eval": "off",
+      // `void` on a value that is not a call is how the ports read a signal or a getter for its
+      // tracking alone (Solid, Svelte, Angular), force a layout read, and mark a prop taken and
+      // not passed on: deliberate, every one.
+      "typescript/no-meaningless-void-operator": "off",
       "kirana/diagnostics": "error",
       "kirana/sx-last": "error",
       "kirana/no-conflicting-props": "error",
