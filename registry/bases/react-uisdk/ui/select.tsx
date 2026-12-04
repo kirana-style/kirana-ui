@@ -263,11 +263,25 @@ function SelectContent({
         popupMotion,
         menuSurface,
         select.content,
+        select.popover,
         sx
       )}
     >
-      {children}
+      {/* ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so a translucent popup's glass (its `::before`) stays behind them instead of scrolling away. */}
+      {typeof children === "function" ? (
+        (state) => <SelectList>{children(state)}</SelectList>
+      ) : (
+        <SelectList>{children}</SelectList>
+      )}
     </SelectPrimitive.SelectContent>
+  )
+}
+
+function SelectList({ children }: { children?: React.ReactNode }) {
+  return (
+    <div role="presentation" data-slot="select-list" sx={select.list}>
+      {children}
+    </div>
   )
 }
 

@@ -278,7 +278,8 @@ function carried(element: HTMLElement) {
               remixicon="RiArrowUpSLine"
             ></svg>
           </div>
-          <div kpSelectList><ng-content /></div>
+          <!-- The list scrolls, not the popup: a translucent popup's glass (its ::before) then stays behind the rows instead of scrolling away with them. -->
+          <div kpSelectList [class]="list"><ng-content /></div>
           <div
             *kpSelectScrollDownArrow
             data-slot="select-scroll-down-button"
@@ -315,8 +316,12 @@ class SelectContent {
     [select.scrollButton, select.scrollDown],
     undefined
   ).class
+  protected readonly list = partSx(select.list, undefined).class
   protected readonly part = computed(() =>
-    partSx([popupMotion, menuSurface, select.content], this.sx())
+    partSx(
+      [popupMotion, menuSurface, select.content, select.popover],
+      this.sx()
+    )
   )
 }
 
