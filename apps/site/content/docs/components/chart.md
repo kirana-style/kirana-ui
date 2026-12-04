@@ -641,6 +641,7 @@ Use the following props to customize the tooltip.
 | `labelFormatter` | `(label, points) => ReactNode`                    | Writes the label, given it and the focused points.      |
 | `formatter`      | `(value, name, point, index, datum) => ReactNode` | Writes a row in place of its indicator, name and value. |
 | `color`          | string                                            | One indicator colour for every row.                     |
+| `rows`           | `(points) => ChartTooltipRow[]`                   | On React: the rows to show in place of the points'.     |
 | `sx`, `labelSx`  | `Sx`                                              | Styles for the tooltip and its label.                   |
 
 Which points the tooltip lists is the definition's `focus`: `"group-x"` lists every series at the focused category, as Recharts does; a tooltip's `sort` puts them in order.
@@ -682,6 +683,37 @@ const chartConfig = {
 
 This will use `Total Visitors` for label and `Chrome` and `Safari` for the tooltip names.
 
+### Rows of your own
+
+On React, `rows` shows rows of your choosing in place of the focused points: every series at the
+focused category, say, on a chart that focuses one bar, so the reader compares them. Each row
+names a config key, which gives it its label and colour, and its value; `active` sets the focused
+one in the foreground.
+
+```tsx title="components/example-chart.tsx"
+import type { ChartTooltipRow } from "@/components/ui/chart"
+
+;<ChartContainer
+  definition={chart}
+  tooltip={
+    <ChartTooltipContent
+      rows={(points): ChartTooltipRow[] => {
+        const focused = points[0]?.datum as { month: string; series: string }
+        const month = chartData.find((row) => row.month === focused.month)
+        return (["desktop", "mobile"] as const).map((series) => ({
+          name: series,
+          value: month?.[series].toLocaleString(),
+          active: series === focused.series,
+        }))
+      }}
+    />
+  }
+/>
+```
+
+`indicator` and `formatter` are for the points' own rows; `hideIndicator`, `color` and the label's
+props apply to both.
+
 ## Legend
 
 You can use the custom `<ChartLegendContent>` component to add a legend to your chart.
@@ -704,6 +736,26 @@ The legend lists every config entry with a colour, its icon or a swatch beside i
 
 ```tsx title="components/example-chart.tsx"
 <ChartContainer legend={<ChartLegendContent keys={["safari", "chrome"]} />} />
+```
+
+## Motion
+
+On React the marks enter as Recharts' do, as upstream's charts: bars and lines grow from their
+baseline over a second and a half, once the chart is in the browser. `motion` on `ChartContainer`
+changes that:
+
+| `motion` | The marks                                                              |
+| :------- | :--------------------------------------------------------------------- |
+| left out | enter as Recharts' do                                                  |
+| `true`   | move on TanStack Charts' springs, which also carry a change of data    |
+| options  | move as you say (`ChartMotionOptions`, from `@tanstack/charts/motion`) |
+| `false`  | do not move: the chart the server drew stays, with nothing to wait for |
+
+Every one of them is still where the reader asks for less motion. The other frameworks' adapters
+have no renderer for motion, so their marks appear without it.
+
+```tsx title="components/example-chart.tsx"
+<ChartContainer definition={chart} config={chartConfig} motion />
 ```
 
 ## Accessibility

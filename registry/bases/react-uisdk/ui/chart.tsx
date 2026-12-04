@@ -14,8 +14,9 @@
 import * as React from "react"
 import { props as styleProps } from "@kirana-style/core"
 import type { ChartPoint, ChartValue } from "@tanstack/charts"
-import { motion } from "@tanstack/charts/motion"
-import { RendererChart } from "@tanstack/charts/react/tooltip"
+import { motion as chartMotion } from "@tanstack/charts/motion"
+import type { ChartMotionOptions } from "@tanstack/charts/motion"
+import { Chart, RendererChart } from "@tanstack/charts/react/tooltip"
 import type { RendererChartProps } from "@tanstack/charts/react/tooltip"
 
 import {
@@ -60,7 +61,7 @@ function useChart() {
  * reader asks for less motion. It plays when the chart mounts in the browser (`ChartContainer`
  * mounts it again at its measured width).
  */
-const entrance = motion({
+const entrance = chartMotion({
   transition: { type: "tween", duration: 1500, easing: "ease" },
 })
 
@@ -75,6 +76,12 @@ type ChartContainerProps<
   config: ChartConfig
   /** The tooltip body, usually a `<ChartTooltipContent />`; the definition needs `chartTooltip`. */
   tooltip?: React.ReactNode
+  /**
+   * How the marks move. Left out, Recharts' entrance, as upstream's charts. `true` for TanStack
+   * Charts' springs, which also carry a change of data; options for a motion of your own; `false`
+   * for none. All of them are still where the reader asks for less motion.
+   */
+  motion?: boolean | ChartMotionOptions
   /** Under the chart, inside the container: a `<ChartLegendContent />`. */
   legend?: React.ReactNode
   sx?: Sx
@@ -92,11 +99,23 @@ function ChartContainer<
 >({
   config,
   tooltip: body,
+  motion,
   legend,
   sx,
   aspectRatio = 16 / 9,
   ...rest
 }: ChartContainerProps<TDatum, TXValue, TYValue>) {
+  const renderer = React.useMemo(
+    () =>
+      motion === undefined
+        ? entrance
+        : motion === false
+          ? undefined
+          : chartMotion<TDatum, TXValue, TYValue>(
+              motion === true ? undefined : motion
+            ),
+    [motion]
+  )
   const renderTooltipBody = body
     ? ({
         points,
@@ -127,19 +146,21 @@ function ChartContainer<
         : undefined,
     []
   )
-  const entering = width === undefined
+  // A chart with no motion has nothing to wait for: the server's drawing stays.
+  const entering = renderer !== undefined && width === undefined
   const plotProps = styleProps(styles.plot, fill && styles.plotWithLegend)
-  const plot = (
-    <RendererChart
-      key={width ?? "server"}
-      renderer={entrance}
-      {...rest}
-      {...(width === undefined ? {} : { initialWidth: width })}
-      {...(rest.height === undefined && !fill ? { aspectRatio } : {})}
-      className={plotProps.className}
-      style={fill ? { ...plotProps.style, height: "auto" } : plotProps.style}
-      renderTooltipBody={renderTooltipBody}
-    />
+  const shared = {
+    ...rest,
+    ...(width === undefined ? {} : { initialWidth: width }),
+    ...(rest.height === undefined && !fill ? { aspectRatio } : {}),
+    className: plotProps.className,
+    style: fill ? { ...plotProps.style, height: "auto" } : plotProps.style,
+    renderTooltipBody,
+  }
+  const plot = renderer ? (
+    <RendererChart key={width ?? "server"} renderer={renderer} {...shared} />
+  ) : (
+    <Chart {...shared} />
   )
 
   return (
@@ -165,8 +186,20 @@ function ChartContainer<
   )
 }
 
+/**
+ * A row `ChartTooltipContent` shows in place of the focused points (its `rows`): the config key it
+ * takes its name and colour from, its value, and whether it is the focused one, which is set in
+ * the foreground.
+ */
+export type ChartTooltipRow = {
+  name: string
+  value: React.ReactNode
+  active?: boolean
+}
+
 function ChartTooltipContent({
   sx,
+  rows,
   indicator = "dot",
   hideLabel = false,
   hideIndicator = false,
@@ -202,6 +235,11 @@ function ChartTooltipContent({
   color?: string
   nameKey?: string
   labelKey?: string
+  /**
+   * The rows to show instead of the focused points: every series at the focused category, say,
+   * for a chart that focuses one bar, the focused one marked `active`.
+   */
+  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
   sx?: Sx
   labelSx?: Sx
 }) {
@@ -224,7 +262,48 @@ function ChartTooltipContent({
       </div>
     )
   // One series with a line or dashed marker: its label beside the value, not above the tooltip.
-  const nestLabel = points.length === 1 && indicator !== "dot"
+  const nestLabel = !rows && points.length === 1 && indicator !== "dot"
+
+  if (rows)
+    return (
+      <div sx={[styles.tooltip, sx]}>
+        {tooltipLabel}
+        <div sx={styles.tooltipRows}>
+          {rows(points).map((row) => {
+            const rowColor = color ?? `var(--color-${row.name})`
+            return (
+              <div
+                key={row.name}
+                sx={[styles.tooltipRow, styles.tooltipRowDot]}
+              >
+                {hideIndicator ? null : (
+                  <div
+                    sx={[styles.indicator, styles.indicatorDot]}
+                    style={
+                      {
+                        "--color-bg": rowColor,
+                        "--color-border": rowColor,
+                      } as React.CSSProperties
+                    }
+                  />
+                )}
+                <div sx={[styles.tooltipBody, styles.tooltipBodyFlat]}>
+                  <span
+                    sx={[
+                      styles.tooltipName,
+                      row.active && styles.tooltipActive,
+                    ]}
+                  >
+                    {config[row.name]?.label ?? row.name}
+                  </span>
+                  <span sx={styles.tooltipValue}>{row.value}</span>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    )
 
   return (
     <div sx={[styles.tooltip, sx]}>
