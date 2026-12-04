@@ -31,6 +31,7 @@ import {
   seriesColors,
   pointValue,
 } from "../../../lib/chart-helpers"
+import type { ChartTooltipRow } from "../../../lib/chart-helpers"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 export * from "../../../lib/chart-helpers"
@@ -259,6 +260,11 @@ function ChartTooltipContent(props: {
     index: number
     datum: unknown
   }) => JSX.Element
+  /**
+   * The rows to show instead of the focused points: every series at the focused category, say,
+   * for a chart that focuses one bar, the focused one marked `active`.
+   */
+  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
   class?: string
   sx?: Sx
   [attribute: string]: unknown
@@ -280,6 +286,7 @@ function ChartTooltipContent(props: {
     "labelKey",
     "labelSx",
     "row",
+    "rows",
     "class",
     "sx"
   )
@@ -299,8 +306,10 @@ function ChartTooltipContent(props: {
     )
   }
   // One series with a line or dashed marker: its label beside the value, not above the tooltip.
-  const nestLabel = () => focused().length === 1 && local.indicator !== "dot"
-  const rows = () =>
+  const nestLabel = () =>
+    !local.rows && focused().length === 1 && local.indicator !== "dot"
+  const own = () => local.rows?.(focused())
+  const entries = () =>
     focused().map((point, index) => {
       const { name, item } = pointConfig(config(), point, local.nameKey)
       const datum = point.datum as { fill?: unknown } | null
@@ -333,90 +342,129 @@ function ChartTooltipContent(props: {
         : text
   }
   return (
-    <Show when={rows().length}>
+    <Show when={entries().length}>
       <div {...rest} {...styleProps(local.class, styles.tooltip, local.sx)}>
         <Show when={!nestLabel() && headingText() !== undefined}>
           <div sx={[styles.tooltipLabel, local.labelSx]}>{headingText()}</div>
         </Show>
-        <div sx={styles.tooltipRows}>
-          <For each={rows()}>
-            {(entry) => (
-              <div
-                sx={[
-                  styles.tooltipRow,
-                  local.indicator === "dot" && styles.tooltipRowDot,
-                ]}
-              >
-                {local.row ? (
-                  local.row({
-                    value: entry.raw,
-                    name: entry.name,
-                    point: entry.point,
-                    index: entry.index,
-                    datum: entry.point.datum,
-                  })
-                ) : local.formatter ? (
-                  local.formatter(
-                    entry.raw,
-                    entry.name,
-                    entry.point,
-                    entry.index,
-                    entry.point.datum
-                  )
-                ) : (
-                  <>
-                    <Show
-                      when={entry.item?.icon}
-                      fallback={
-                        <Show when={!local.hideIndicator}>
-                          <div
-                            sx={[
-                              styles.indicator,
-                              local.indicator === "dot" && styles.indicatorDot,
-                              local.indicator === "line" &&
-                                styles.indicatorLine,
-                              local.indicator === "dashed" &&
-                                styles.indicatorDashed,
-                              nestLabel() &&
-                                local.indicator === "dashed" &&
-                                styles.indicatorNested,
-                            ]}
-                            style={{
-                              "--color-bg": entry.indicatorColor,
-                              "--color-border": entry.indicatorColor,
-                            }}
-                          />
-                        </Show>
-                      }
-                    >
-                      {(icon) => <Dynamic component={icon()} />}
+        <Show when={own()}>
+          <div sx={styles.tooltipRows}>
+            <For each={own() ?? []}>
+              {(entry) => {
+                const rowColor = () =>
+                  local.color ?? `var(--color-${entry.name})`
+                return (
+                  <div sx={[styles.tooltipRow, styles.tooltipRowDot]}>
+                    <Show when={!local.hideIndicator}>
+                      <div
+                        sx={[styles.indicator, styles.indicatorDot]}
+                        style={{
+                          "--color-bg": rowColor(),
+                          "--color-border": rowColor(),
+                        }}
+                      />
                     </Show>
-                    <div
-                      sx={[
-                        styles.tooltipBody,
-                        nestLabel()
-                          ? styles.tooltipBodyNested
-                          : styles.tooltipBodyFlat,
-                      ]}
-                    >
-                      <div sx={styles.tooltipNames}>
-                        <Show when={nestLabel() && headingText() !== undefined}>
-                          <div sx={[styles.tooltipLabel, local.labelSx]}>
-                            {headingText()}
-                          </div>
-                        </Show>
-                        <span sx={styles.tooltipName}>
-                          {entry.item?.label ?? entry.name}
-                        </span>
-                      </div>
+                    <div sx={[styles.tooltipBody, styles.tooltipBodyFlat]}>
+                      <span
+                        sx={[
+                          styles.tooltipName,
+                          entry.active && styles.tooltipActive,
+                        ]}
+                      >
+                        {config()[entry.name]?.label ?? entry.name}
+                      </span>
                       <span sx={styles.tooltipValue}>{entry.value}</span>
                     </div>
-                  </>
-                )}
-              </div>
-            )}
-          </For>
-        </div>
+                  </div>
+                )
+              }}
+            </For>
+          </div>
+        </Show>
+        <Show when={!own()}>
+          <div sx={styles.tooltipRows}>
+            <For each={entries()}>
+              {(entry) => (
+                <div
+                  sx={[
+                    styles.tooltipRow,
+                    local.indicator === "dot" && styles.tooltipRowDot,
+                  ]}
+                >
+                  {local.row ? (
+                    local.row({
+                      value: entry.raw,
+                      name: entry.name,
+                      point: entry.point,
+                      index: entry.index,
+                      datum: entry.point.datum,
+                    })
+                  ) : local.formatter ? (
+                    local.formatter(
+                      entry.raw,
+                      entry.name,
+                      entry.point,
+                      entry.index,
+                      entry.point.datum
+                    )
+                  ) : (
+                    <>
+                      <Show
+                        when={entry.item?.icon}
+                        fallback={
+                          <Show when={!local.hideIndicator}>
+                            <div
+                              sx={[
+                                styles.indicator,
+                                local.indicator === "dot" &&
+                                  styles.indicatorDot,
+                                local.indicator === "line" &&
+                                  styles.indicatorLine,
+                                local.indicator === "dashed" &&
+                                  styles.indicatorDashed,
+                                nestLabel() &&
+                                  local.indicator === "dashed" &&
+                                  styles.indicatorNested,
+                              ]}
+                              style={{
+                                "--color-bg": entry.indicatorColor,
+                                "--color-border": entry.indicatorColor,
+                              }}
+                            />
+                          </Show>
+                        }
+                      >
+                        {(icon) => <Dynamic component={icon()} />}
+                      </Show>
+                      <div
+                        sx={[
+                          styles.tooltipBody,
+                          nestLabel()
+                            ? styles.tooltipBodyNested
+                            : styles.tooltipBodyFlat,
+                        ]}
+                      >
+                        <div sx={styles.tooltipNames}>
+                          <Show
+                            when={nestLabel() && headingText() !== undefined}
+                          >
+                            <div sx={[styles.tooltipLabel, local.labelSx]}>
+                              {headingText()}
+                            </div>
+                          </Show>
+                          <span sx={styles.tooltipName}>
+                            {entry.item?.label ?? entry.name}
+                          </span>
+                        </div>
+                        <span sx={styles.tooltipValue}>{entry.value}</span>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </For>
+          </div>
+        </Show>
       </div>
     </Show>
   )

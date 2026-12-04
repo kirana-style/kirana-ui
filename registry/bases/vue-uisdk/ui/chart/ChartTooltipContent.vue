@@ -6,6 +6,7 @@ import { computed, inject } from "vue"
 
 import { chart as styles } from "../../../../styles/chart.styles"
 import { CHART, POINTS, categoryOf, pointConfig, pointValue } from "./chart"
+import type { ChartTooltipRow } from "./chart"
 
 defineOptions({ inheritAttrs: false })
 
@@ -20,6 +21,7 @@ const {
   nameKey,
   labelKey,
   labelSx,
+  rows,
 } = defineProps<{
   hideLabel?: boolean
   hideIndicator?: boolean
@@ -43,6 +45,11 @@ const {
   nameKey?: string
   labelKey?: string
   labelSx?: StyleHandle
+  /**
+   * The rows to show instead of the focused points: every series at the focused category, say,
+   * for a chart that focuses one bar, the focused one marked `active`.
+   */
+  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
 }>()
 const { sx, attrs } = useSx()
 const chart = inject(CHART)
@@ -62,9 +69,10 @@ const heading = computed(() => {
 })
 // One series with a line or dashed marker: its label beside the value, not above the tooltip.
 const nestLabel = computed(
-  () => (points?.value.length ?? 0) === 1 && indicator !== "dot"
+  () => !rows && (points?.value.length ?? 0) === 1 && indicator !== "dot"
 )
-const rows = computed(() =>
+const own = computed(() => rows?.(points?.value ?? []))
+const entries = computed(() =>
   (points?.value ?? []).map((point, index) => {
     const { name, item } = pointConfig(config.value, point, nameKey)
     const datum = point.datum as { fill?: unknown } | null
@@ -98,16 +106,39 @@ const headingText = computed(() =>
 </script>
 
 <template>
-  <div v-if="rows.length" v-bind="attrs" :sx="[styles.tooltip, sx]">
+  <div v-if="entries.length" v-bind="attrs" :sx="[styles.tooltip, sx]">
     <div
       v-if="!nestLabel && headingText !== undefined"
       :sx="[styles.tooltipLabel, labelSx]"
     >
       {{ headingText }}
     </div>
-    <div :sx="styles.tooltipRows">
+    <div v-if="own" :sx="styles.tooltipRows">
       <div
-        v-for="row in rows"
+        v-for="row in own"
+        :key="row.name"
+        :sx="[styles.tooltipRow, styles.tooltipRowDot]"
+      >
+        <div
+          v-if="!hideIndicator"
+          :sx="[styles.indicator, styles.indicatorDot]"
+          :style="{
+            '--color-bg': color ?? `var(--color-${row.name})`,
+            '--color-border': color ?? `var(--color-${row.name})`,
+          }"
+        />
+        <div :sx="[styles.tooltipBody, styles.tooltipBodyFlat]">
+          <span
+            :sx="[styles.tooltipName, row.active && styles.tooltipActive]"
+            >{{ config[row.name]?.label ?? row.name }}</span
+          >
+          <span :sx="styles.tooltipValue">{{ row.value }}</span>
+        </div>
+      </div>
+    </div>
+    <div v-else :sx="styles.tooltipRows">
+      <div
+        v-for="row in entries"
         :key="row.key"
         :sx="[styles.tooltipRow, indicator === 'dot' && styles.tooltipRowDot]"
       >
