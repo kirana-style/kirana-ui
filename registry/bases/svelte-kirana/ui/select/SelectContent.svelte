@@ -37,10 +37,11 @@
       data-slot="select-content"
       data-align-trigger={String(alignItemWithTrigger)}
       {...rest}
-      sx={[popupMotion, menuSurface, select.content, className as Sx]}
+      sx={[popupMotion, menuSurface, select.content, select.popover, className as Sx]}
     >
       <SelectScrollButton direction="up" />
-      <Select.List>
+      <!-- The list scrolls, not the popup: a translucent popup's glass (its `::before`) then stays behind the rows instead of scrolling away with them. -->
+      <Select.List sx={select.list}>
         {@render children?.()}
       </Select.List>
       <SelectScrollButton direction="down" />

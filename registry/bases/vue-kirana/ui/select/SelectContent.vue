@@ -40,10 +40,11 @@ const { sx, attrs } = useSx()
         data-slot="select-content"
         :data-align-trigger="String(alignItemWithTrigger)"
         v-bind="attrs"
-        :sx="[popupMotion, menuSurface, select.content, sx]"
+        :sx="[popupMotion, menuSurface, select.content, select.popover, sx]"
       >
         <SelectScrollButton direction="up" />
-        <Select.List>
+        <!-- The list scrolls, not the popup: a translucent popup's glass (its `::before`) then stays behind the rows instead of scrolling away with them. -->
+        <Select.List :sx="select.list">
           <slot />
         </Select.List>
         <SelectScrollButton direction="down" />
