@@ -478,7 +478,9 @@ type Packed =
   | {
       readonly of: string
       readonly default: string
-      readonly shared: Omit<PageMeta, "href" | "variant">
+      // Partial: what a variant's own document changes (its \`file\`, where it has an override)
+      // is in that page's entry, not here.
+      readonly shared: Partial<Omit<PageMeta, "href" | "variant">>
       readonly pages: readonly (readonly [
         id: string,
         href: string,
@@ -495,8 +497,9 @@ export const PAGES: readonly PageMeta[] = PACKED.flatMap((entry) => {
     label: VARIANTS[id]![0],
     href,
   }))
-  return entry.pages.map(([id, href, own]) => ({
-    ...entry.shared,
+  // \`shared\` and \`own\` are one page's fields between them.
+  return entry.pages.map(([id, href, own]): PageMeta => ({
+    ...(entry.shared as Omit<PageMeta, "href" | "variant">),
     ...own,
     href,
     variant: {
