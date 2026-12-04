@@ -1,10 +1,13 @@
 import type { AppSkeleton } from "../app.ts"
-import {
-  NOT_FOUND,
-  TANSTACK_ROUTER_OPTIONS,
-  WELCOME,
-  tanstackRouteTree,
-} from "../app.ts"
+import { TANSTACK_ROUTER_OPTIONS, tanstackRouteTree } from "../app.ts"
+import { FAVICON, solidStarter } from "../starter.ts"
+
+/** The not-found page's words: the title's two halves, the second in the primary colour. */
+const NOT_FOUND = {
+  heading: ["Nothing", "here"],
+  text: "This address leads to no page. It may have moved, or it was never written.",
+  link: "Back to the start",
+}
 
 export const tanstackStartSolid: AppSkeleton = {
   template: "tanstack-start-solid",
@@ -14,6 +17,8 @@ export const tanstackStartSolid: AppSkeleton = {
   document: "src/routes/__root.tsx",
   output: "dist/client",
   files: {
+    ...solidStarter("src"),
+    "public/favicon.svg": FAVICON,
     "src/routeTree.gen.ts": tanstackRouteTree("solid"),
     "src/router.tsx": `import { createRouter } from "@tanstack/solid-router"
 
@@ -29,20 +34,13 @@ declare module "@tanstack/solid-router" {
   }
 }
 `,
-    "src/routes/__root.tsx": `import { css } from "@kirana-style/core"
-import kiranaCss from "@kirana-style/core/stylesheet.css?url"
-import { HeadContent, Link, Scripts, createRootRoute } from "@tanstack/solid-router"
+    "src/routes/__root.tsx": `import kiranaCss from "@kirana-style/core/stylesheet.css?url"
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/solid-router"
 import type { JSX } from "solid-js"
 import { HydrationScript } from "solid-js/web"
 
-const styles = {
-  notFound: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-}
+import { home } from "../components/home.styles"
+import { MODE_SCRIPT } from "../lib/theme"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -51,21 +49,32 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Kirana on TanStack Start with Solid" },
     ],
-    links: [{ rel: "stylesheet", href: kiranaCss }],
+    links: [
+      { rel: "stylesheet", href: kiranaCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFound,
 })
 
+/** The page an address no route matches gets, in the starter's design. */
 function NotFound() {
   return (
-    <main sx={styles.notFound}>
-      <div>
-        <h1>${NOT_FOUND.heading}</h1>
-        <p>${NOT_FOUND.text}</p>
-        <Link to="/">${NOT_FOUND.link}</Link>
-      </div>
-    </main>
+    <div sx={home.page}>
+      <main sx={[home.frame, home.hero]}>
+        <span sx={home.label}>404</span>
+        <h1 sx={home.title} dir="auto">
+          ${NOT_FOUND.heading[0]} <span sx={home.word}>${NOT_FOUND.heading[1]}</span>.
+        </h1>
+        <p sx={home.lede} dir="auto">
+          ${NOT_FOUND.text}
+        </p>
+        <a sx={home.secondary} href="/">
+          ${NOT_FOUND.link}
+        </a>
+      </main>
+    </div>
   )
 }
 
@@ -74,6 +83,10 @@ function RootDocument(props: { children: JSX.Element }) {
     <html lang="en">
       <head>
         <HydrationScript />
+        {/* Before the first paint: the saved colour mode on <html>. A constant of this project,
+            not a reader's input. */}
+        {/* eslint-disable-next-line solid/no-innerhtml */}
+        <script innerHTML={MODE_SCRIPT} />
       </head>
       <body>
         <HeadContent />
@@ -84,32 +97,11 @@ function RootDocument(props: { children: JSX.Element }) {
   )
 }
 `,
-    "src/routes/index.tsx": `import { css } from "@kirana-style/core"
-import { createFileRoute } from "@tanstack/solid-router"
+    "src/routes/index.tsx": `import { createFileRoute } from "@tanstack/solid-router"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+import { Home } from "../components/home"
 
 export const Route = createFileRoute("/")({ component: Home })
-
-function Home() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
-}
 `,
   },
   dependencies: ["@tanstack/solid-router", "@tanstack/solid-start", "solid-js"],

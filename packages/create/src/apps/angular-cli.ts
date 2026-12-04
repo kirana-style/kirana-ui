@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, angularStarter } from "../starter.ts"
 
 export const angularCli: AppSkeleton = {
   template: "angular-cli",
@@ -9,6 +9,8 @@ export const angularCli: AppSkeleton = {
   document: "src/index.html",
   output: "dist/app/browser",
   files: {
+    ...angularStarter("src"),
+    "public/favicon.svg": FAVICON,
     "angular.json": `{
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
@@ -27,6 +29,7 @@ export const angularCli: AppSkeleton = {
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "public" }],
             "outputPath": "dist/app"
           },
           "configurations": {
@@ -57,6 +60,7 @@ export const angularCli: AppSkeleton = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on the Angular CLI</title>
     <base href="/" />
   </head>
@@ -74,33 +78,15 @@ import { App } from "./app/app"
 bootstrapApplication(App)
 `,
     "src/app/app.ts": `import { Component } from "@angular/core"
-import { SxDirective } from "@kirana-style/angular"
-import { css } from "@kirana-style/core"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+import { Home } from "../components/home"
 
 @Component({
   selector: "app-root",
-  imports: [SxDirective],
-  template: \`<main [sx]="styles.main">
-    <div>
-      <h1>${WELCOME.heading}</h1>
-      <p>${WELCOME.text}</p>
-      <code [sx]="styles.command">${WELCOME.command}</code>
-    </div>
-  </main>\`,
+  imports: [Home],
+  template: \`<app-home />\`,
 })
-export class App {
-  protected readonly styles = styles
-}
+export class App {}
 `,
     // No `outDir`: with one, TypeScript 6 takes the app's folder for `rootDir` and refuses a
     // workspace's `packages/ui` (TS6059); the checker emits nothing, the build has its own.

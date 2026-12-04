@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, angularStarter } from "../starter.ts"
 
 export const analogAngular: AppSkeleton = {
   template: "analog-angular",
@@ -9,11 +9,14 @@ export const analogAngular: AppSkeleton = {
   document: "index.html",
   output: "dist/analog/public",
   files: {
+    ...angularStarter("src"),
+    "public/favicon.svg": FAVICON,
     "index.html": `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on Analog</title>
     <base href="/" />
   </head>
@@ -44,33 +47,15 @@ import { RouterOutlet } from "@angular/router"
 export class App {}
 `,
     "src/app/pages/index.page.ts": `import { Component } from "@angular/core"
-import { SxDirective } from "@kirana-style/angular"
-import { css } from "@kirana-style/core"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+import { Home } from "../../components/home"
 
 @Component({
-  selector: "app-home",
-  imports: [SxDirective],
-  template: \`<main [sx]="styles.main">
-    <div>
-      <h1>${WELCOME.heading}</h1>
-      <p>${WELCOME.text}</p>
-      <code [sx]="styles.command">${WELCOME.command}</code>
-    </div>
-  </main>\`,
+  selector: "app-index",
+  imports: [Home],
+  template: \`<app-home />\`,
 })
-export default class Home {
-  protected readonly styles = styles
-}
+export default class IndexPage {}
 `,
     // No `outDir`: with one, TypeScript 6 takes the app's folder for `rootDir` and refuses a
     // workspace's `packages/ui` (TS6059); the checker emits nothing, the build has its own.

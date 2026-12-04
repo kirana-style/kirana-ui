@@ -124,24 +124,27 @@ Each component comes with the ones it needs, and its files land under
 
 ## What a new project has
 
-A React project opens on a starter page that shows the design it was installed with: a title in
+A new project opens on a starter page that shows the design it was installed with: a title in
 the heading font, the body font under it, two soft glows of its primary and a chart colour behind
-them, three first steps, and every colour of the design as a strip of dots. Its header links to
-these docs and to GitHub, and has a colour-mode menu (Light, Dark, System) drawn as the design's
-menus are, solid, inverted or translucent, which keeps the choice in a cookie
-([Dark mode](/docs/design-system/dark-mode) explains it). It is four files of yours to change or
-delete, written with the tokens and scales alone, so it follows `ui preset`:
+them, three first steps (add a component, change the design, install Kirana's editor extension),
+and every colour of the design as a strip of dots. Its header links to these docs and to Kirana
+on GitHub, and has a colour-mode menu (Light, Dark, System) drawn as the design's menus are,
+solid, inverted or translucent, which keeps the choice in a cookie
+([Dark mode](/docs/design-system/dark-mode) explains it). The page is the same on every
+framework. It is six files of yours to change or delete, written with the tokens and scales
+alone, so it follows `ui preset`:
 
-| File                        | Holds                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------- |
-| `components/home.tsx`       | the page and its menu                                                         |
-| `components/home.styles.ts` | its styles, each value a token or a scale                                     |
-| `components/home.icons.ts`  | its few icons, drawn there until a component brings the design's icon library |
-| `lib/theme.ts`              | the colour mode: the cookie, and the script that applies it before paint      |
+| File                         | Holds                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------- |
+| `components/home.tsx`        | the page's markup: `Home.vue`, `Home.svelte` or Angular's `home.ts` elsewhere |
+| `components/home.styles.ts`  | its styles, each value a token or a scale                                     |
+| `components/home.content.ts` | its words and links                                                           |
+| `components/home.menu.ts`    | the colour-mode menu's behaviour, as plain DOM handlers                       |
+| `components/home.icons.ts`   | its few icons, drawn there until a component brings the design's icon library |
+| `lib/theme.ts`               | the colour mode: the cookie, and the script that applies it before paint      |
 
-They sit under the template's source folder (`src`, `app` on React Router, the root on Next.js,
-`resources/js` on Laravel), with Kirana's mark as the favicon. The other frameworks' templates
-still open on a line of text.
+They sit under the template's source folder (`src`; `app` on React Router and Nuxt, the root on
+Next.js, `resources/js` on Laravel), with Kirana's mark as the favicon.
 
 A project started from a template says how it works in two files at its root:
 

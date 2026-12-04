@@ -15,6 +15,8 @@
  *   bun scripts/install-smoke.ts --audit --icons hugeicons --all react-kirana-nova
  *       # what the project holds alone (`scripts/install-audit.ts`): installed with that icon
  *       # library and every item its base has, read, every finding reported, nothing built
+ *   bun scripts/install-smoke.ts --screenshots shots react-base-nova@vite-react--none--eslint
+ *       # and a picture of the built project's first page, `shots/<entry>.png`
  *   bun scripts/install-smoke.ts --matrix --audit --filter '*--turbo--*' --summary out.json
  *       # Get Code's whole matrix (`scripts/install-matrix.ts`), or the entries the globs match,
  *       # every entry run to its end, each outcome written to the summary
@@ -69,6 +71,7 @@ import { encodePreset, readDesignSystem } from "../registry/core/preset"
 import { ENFORCED, audit, choicesAsAsked, report } from "./install-audit"
 import type { Finding } from "./install-audit"
 import { filtered, matrix, shard, signatureOf } from "./install-matrix"
+import { screenshot } from "./install-shot"
 import type { Outcome } from "./install-matrix"
 
 const ROOT = join(import.meta.dirname, "..")
@@ -410,6 +413,8 @@ const FILTER = option(ARGV, "--filter")
 const SHARD = option(ARGV, "--shard")
 /** Where each entry's outcome is written, as JSON; every entry then runs to its end. */
 const SUMMARY = option(ARGV, "--summary")
+/** A folder for a picture of each built project's first page (`scripts/install-shot.ts`). */
+const SCREENSHOTS = option(ARGV, "--screenshots")
 // The flag is read first: reading it takes it off the list of combinations.
 const KEEP_GOING = flag(ARGV, "--keep-going") || SUMMARY !== undefined
 const audited: { name: string; findings: Finding[] }[] = []
@@ -693,6 +698,12 @@ async function install(asked: string): Promise<Outcome> {
     if (scripts[name]) await script(root, name)
   if (scripts.check) await script(root, "check")
   await script(root, "build")
+  if (SCREENSHOTS)
+    outcome.screenshot = await screenshot(SCREENSHOTS, asked, {
+      app,
+      template: skeleton.template,
+      output: example.output,
+    })
   // `kirana-style ui` runs in the app, which has the registry package; the lockfile is the
   // project's.
   await kiranaStyle(

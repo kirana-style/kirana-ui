@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, svelteStarter } from "../starter.ts"
 
 export const sveltekit: AppSkeleton = {
   template: "sveltekit",
@@ -9,11 +9,14 @@ export const sveltekit: AppSkeleton = {
   document: "src/app.html",
   output: "build",
   files: {
+    ...svelteStarter("src"),
+    "static/favicon.svg": FAVICON,
     "src/app.html": `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on SvelteKit</title>
     %sveltekit.head%
   </head>
@@ -37,26 +40,10 @@ export const sveltekit: AppSkeleton = {
 export const prerender = true
 `,
     "src/routes/+page.svelte": `<script lang="ts">
-  import { css } from "@kirana-style/core"
-
-  const styles = {
-    main: css({
-      display: "grid",
-      placeItems: "center",
-      minHeight: "100svh",
-      textAlign: "center",
-    }),
-    command: css({ fontFamily: "monospace" }),
-  }
+  import Home from "../components/Home.svelte"
 </script>
 
-<main sx={styles.main}>
-  <div>
-    <h1>${WELCOME.heading}</h1>
-    <p>${WELCOME.text}</p>
-    <code sx={styles.command}>${WELCOME.command}</code>
-  </div>
-</main>
+<Home />
 `,
   },
   dependencies: [],

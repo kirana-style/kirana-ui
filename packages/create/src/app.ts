@@ -155,17 +155,3 @@ declare module "@tanstack/${framework}-start" {
 export const TANSTACK_ROUTER_OPTIONS =
   '{ quoteStyle: "double", semicolons: false }'
 export const TANSTACK_ROUTER = `tanstackStart({ router: ${TANSTACK_ROUTER_OPTIONS} })`
-
-/** The page an address no route matches gets, in place of the router's bare one and its warning. */
-export const NOT_FOUND = {
-  heading: "Page not found",
-  text: "Nothing is at this address.",
-  link: "Back to the start",
-}
-
-/** The welcome page's one style, in the framework's spelling. */
-export const WELCOME = {
-  heading: "Hello, Kirana.",
-  text: "Your design system is installed. Add a component:",
-  command: "kirana-style ui add button",
-}
