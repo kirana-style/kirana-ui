@@ -146,6 +146,11 @@ export const chart = {
   tooltipBodyFlat: css({ alignItems: "center" }),
   tooltipNames: css({ display: "grid", gap: space["1.5"] }),
   tooltipName: css({ color: theme.mutedForeground }),
+  // The focused one of the tooltip's own rows (`rows`), in the foreground.
+  tooltipActive: css({
+    color: theme.foreground,
+    fontWeight: fontWeight.medium,
+  }),
   tooltipValue: css({
     fontFamily: fontFamily.mono,
     fontWeight: fontWeight.medium,
