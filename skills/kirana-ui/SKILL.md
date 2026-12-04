@@ -114,7 +114,10 @@ The full command list, with flags: `references/commands.md`.
    dark and system switch, follow the site's guide and do not write your own**:
    `/docs/design-system/dark-mode.md` (its steps 2 and 3 are the cookie and the switch, built
    from the registry's Dropdown Menu; on a framework with a server, its step 6 reads the cookie
-   there, so the page arrives in the reader's mode with no script and no hydration warning).
+   there, so the page arrives in the reader's mode with no script and no hydration warning). A
+   project started from a template has the cookie and the before-paint script already
+   (`lib/theme.ts`, used by the starter page's plain menu, `components/home.menu.ts`): build on
+   them, do not add a second store.
 7. **Icons are the project's icon library, imported from its package.** The registry names each
    icon once per library; installing writes your library's own component (`ui.iconLibrary` in
    `kirana.config.ts`: `lucide-react` for Lucide on React, `@lucide/vue` on Vue). Import more

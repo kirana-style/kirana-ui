@@ -93,6 +93,11 @@ jobs:
           name: registry
           path: apps/site/dist/client/r
 
+      # For the picture of each built project's first page (`scripts/install-shot.ts`).
+      - name: Chromium
+        if: ${{ !inputs.audit }}
+        run: bunx playwright install --with-deps chromium
+
       # Inputs through the environment, never into the script's text.
       - name: Installs with kirana-style ui
         env:
@@ -101,7 +106,17 @@ jobs:
           SHARD: ${{ matrix.shard }}/16
         run: |
           bun scripts/install-smoke.ts --matrix $AUDIT ${FILTER:+--filter "$FILTER"} \
-            --shard "$SHARD" --summary "summary-${{ matrix.shard }}.json"
+            --shard "$SHARD" --summary "summary-${{ matrix.shard }}.json" \
+            --screenshots screenshots
+
+      - name: Hand the pictures on
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: install-screenshots-${{ matrix.shard }}
+          path: screenshots
+          retention-days: 1
+          if-no-files-found: ignore
 
       - name: Hand the summary on
         if: always()
@@ -112,7 +127,8 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-  # The shards' outcomes in one table per option value, in the run's summary; fails when a shard did.
+  # The shards' outcomes in one table per option value, in the run's summary, with the pictures of
+  # the projects' first pages as one artifact; fails when a shard did.
   result:
     name: install matrix result
     if: always()
@@ -135,7 +151,25 @@ jobs:
           path: summaries
           merge-multiple: true
 
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: install-screenshots-*
+          path: screenshots
+          merge-multiple: true
+
+      # Every shard's pictures as one download, which the summary links.
+      - name: The pictures
+        id: pictures
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: install-matrix-screenshots
+          path: screenshots
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Per option value
+        env:
+          SCREENSHOTS_URL: ${{ steps.pictures.outputs.artifact-url }}
         run: |
           shopt -s nullglob
           files=(summaries/*.json)

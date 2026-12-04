@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, MODE_SCRIPT, reactStarter } from "../starter.ts"
 
 /**
  * Laravel with Inertia and React, as Kirana's example has it: the PHP side is the smallest app that
@@ -15,6 +15,8 @@ export const laravelInertia: AppSkeleton = {
   document: "resources/views/app.blade.php",
   output: "public/build",
   files: {
+    ...reactStarter("resources/js"),
+    "public/favicon.svg": FAVICON,
     "resources/js/app.tsx": `import "@kirana-style/core/stylesheet.css"
 import { createInertiaApp } from "@inertiajs/react"
 import type { ComponentType } from "react"
@@ -31,28 +33,10 @@ createInertiaApp({
   },
 })
 `,
-    "resources/js/pages/Home.tsx": `import { css } from "@kirana-style/core"
+    "resources/js/pages/Home.tsx": `import { Home } from "../components/home"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
-
-export default function Home() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
+export default function HomePage() {
+  return <Home />
 }
 `,
     "resources/views/app.blade.php": `<!DOCTYPE html>
@@ -60,6 +44,9 @@ export default function Home() {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    {{-- Before the first paint: the saved colour mode on <html> (resources/js/lib/theme.ts). --}}
+    <script>${MODE_SCRIPT}</script>
     <title inertia>Kirana on Laravel with Inertia</title>
     @viteReactRefresh
     @vite('resources/js/app.tsx')

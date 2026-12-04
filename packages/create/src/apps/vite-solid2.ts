@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, solidStarter } from "../starter.ts"
 import { solid2 } from "../versions.ts"
 
 /**
@@ -15,11 +15,14 @@ export const viteSolid2: AppSkeleton = {
   document: "index.html",
   output: "dist",
   files: {
+    ...solidStarter("src", "@solidjs/web"),
+    "public/favicon.svg": FAVICON,
     "index.html": `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on Vite + Solid 2</title>
   </head>
   <body>
@@ -35,28 +38,10 @@ import { App } from "./App"
 
 render(() => <App />, document.getElementById("root")!)
 `,
-    "src/App.tsx": `import { css } from "@kirana-style/core"
-
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+    "src/App.tsx": `import { Home } from "./components/home"
 
 export function App() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
+  return <Home />
 }
 `,
     "src/vite-env.d.ts": `/// <reference types="vite/client" />

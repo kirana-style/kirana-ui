@@ -233,6 +233,8 @@ export type Outcome = {
   details?: string[]
   /** What the project's choices came out as (`choicesSignature`), to tell choices apart. */
   signature?: Record<string, string>
+  /** The picture of its first page, a file of the run's screenshots (`install-shot.ts`). */
+  screenshot?: string
 }
 
 /** The option values an entry asked for, by option. */
@@ -404,6 +406,19 @@ if (import.meta.main) {
       console.log(
         `\nFailed:\n${failed.map((outcome) => `- ${outcome.name}: ${outcome.error ?? ""}`).join("\n")}`
       )
+    // The pictures are files of an artifact: a job's summary draws an image only from an
+    // address, and an artifact has none per file, so the summary names each and links the whole.
+    const pictured = outcomes.filter((outcome) => outcome.screenshot)
+    if (pictured.length) {
+      const where = process.env.SCREENSHOTS_URL
+      console.log(
+        `\n### First pages\n\n${pictured.length} of ${outcomes.length} entries have a picture of the page they open on${where ? `, in the run's [install-matrix-screenshots](${where}) artifact` : ""}:\n`
+      )
+      console.log("| Entry | Picture |")
+      console.log("| --- | --- |")
+      for (const outcome of pictured)
+        console.log(`| ${outcome.name} | \`${outcome.screenshot}\` |`)
+    }
     process.exit(0)
   }
   const entries = matrix()

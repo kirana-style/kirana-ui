@@ -237,6 +237,123 @@ describe("compose", () => {
     )
   })
 
+  it("starts every project on the starter page, its mode set before the first paint", () => {
+    // Where each template keeps its own files, and what its framework calls the page.
+    const SOURCES: Record<string, string> = {
+      "next-turbopack": "",
+      "react-router": "app/",
+      "laravel-inertia": "resources/js/",
+      nuxt: "app/",
+    }
+    const PAGES = {
+      react: "home.tsx",
+      vue: "Home.vue",
+      svelte: "Home.svelte",
+      solid: "home.tsx",
+      angular: "home.ts",
+    }
+    const seen = new Set<string>()
+    for (const skeleton of everySkeleton()) {
+      if (skeleton.monorepo !== "none" || seen.has(skeleton.template)) continue
+      seen.add(skeleton.template)
+      const { template } = skeleton
+      const files = composeProject(skeleton, versions)
+      const source = SOURCES[template] ?? "src/"
+      const page = files.get(
+        `${source}components/${PAGES[skeleton.framework]}`
+      )!
+      const styles = files.get(`${source}components/home.styles.ts`)!
+      const content = files.get(`${source}components/home.content.ts`)!
+      const menu = files.get(`${source}components/home.menu.ts`)!
+      const theme = files.get(`${source}lib/theme.ts`)!
+      expect(page, template).toBeDefined()
+      // From the tokens and scales `init` writes, and nothing a project has not got yet: no
+      // component, no icon library, no family written by hand; and no italic.
+      expect(styles).toContain('from "@/lib/kirana/tokens"')
+      expect(styles).toContain("font.heading")
+      expect(page + styles).not.toMatch(
+        /components\/ui|from "lucide|from "@hugeicons|monospace|italic/
+      )
+      expect(files.get(`${source}components/home.icons.ts`)).toContain(
+        "ISC License"
+      )
+      // The same words and links on every framework: Kirana at the top, Kirana UI at the foot,
+      // the editor's extension among the first steps.
+      expect(page).toContain("through every line of your styles.")
+      expect(content).toContain('"https://github.com/kirana-style/kirana"')
+      expect(content).toContain('"https://github.com/kirana-style/kirana-ui"')
+      expect(content).toContain("kirana-style.kirana")
+      expect(page.search(/href[^\n]*[={"](KIRANA|kirana)["}]/)).toBeGreaterThan(
+        0
+      )
+      expect(page.search(/href[^\n]*[={"](KIRANA|kirana)["}]/)).toBeLessThan(
+        page.search(/href[^\n]*(KIRANA_UI|kiranaUi)/)
+      )
+      // The project's own files import each other by relative paths, which a workspace's
+      // aliases leave alone.
+      expect(menu).toContain('from "../lib/theme"')
+      expect(page + styles + menu).not.toContain('"@/lib/theme"')
+      // The mode: the guide's cookie, on `<html>` before the first paint, by a script in the
+      // document or, where a server renders it with the request in hand, as an attribute.
+      expect(theme).toContain('MODE_COOKIE = "theme"')
+      const applied = [...files.entries()].filter(
+        ([path, text]) =>
+          !path.endsWith("lib/theme.ts") &&
+          (text.includes("MODE_SCRIPT") ||
+            text.includes("data-mode={mode}") ||
+            text.includes("document.documentElement.dataset.mode=mode"))
+      )
+      expect(applied.length, template).toBeGreaterThan(0)
+      // A favicon, so the first request for one is not a 404; and the welcome line is gone.
+      expect(
+        [...files.keys()].some((path) => /(favicon|icon)\.svg$/.test(path)),
+        template
+      ).toBe(true)
+      for (const text of files.values()) {
+        expect(text, template).not.toContain("Hello, Kirana.")
+        expect(text, template).not.toContain("\u2014")
+      }
+    }
+    expect(seen.size).toBe(16)
+    // Next.js renders server components by default: the page's menu needs the client.
+    const next = composeProject(
+      { template: "next-turbopack", monorepo: "none", tooling: "eslint" },
+      versions
+    )
+    expect(next.get("components/home.tsx")).toMatch(/^"use client"\n/)
+    expect(
+      composeProject(
+        { template: "vite-react", monorepo: "none", tooling: "eslint" },
+        versions
+      ).get("src/components/home.tsx")
+    ).not.toContain("use client")
+    // Solid 2 takes `Dynamic` from its own package.
+    expect(
+      composeProject(
+        { template: "vite-solid2", monorepo: "none", tooling: "eslint" },
+        versions
+      ).get("src/components/home.tsx")
+    ).toContain('from "@solidjs/web"')
+    // In a workspace the page stays the app's, its tokens the package's.
+    const workspace = composeProject(
+      { template: "tanstack-start", monorepo: "turbo", tooling: "eslint" },
+      versions
+    )
+    expect(workspace.get("apps/web/src/components/home.styles.ts")).toContain(
+      'from "@workspace/ui/lib/kirana/tokens"'
+    )
+    expect(workspace.get("apps/web/src/components/home.menu.ts")).toContain(
+      'from "../lib/theme"'
+    )
+    // TanStack Start reads the cookie on the server, and its not-found page is in the design.
+    expect(workspace.get("apps/web/src/lib/theme-mode.ts")).toContain(
+      "getCookie(MODE_COOKIE)"
+    )
+    expect(workspace.get("apps/web/src/routes/__root.tsx")).toContain(
+      '<html lang="en" data-mode={mode}>'
+    )
+  })
+
   it("keeps every tooling off an agent's vendored skills", () => {
     const of = (tooling: "eslint" | "oxlint" | "biome") =>
       composeProject(

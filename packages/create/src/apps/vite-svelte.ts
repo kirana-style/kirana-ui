@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, svelteStarter } from "../starter.ts"
 
 export const viteSvelte: AppSkeleton = {
   template: "vite-svelte",
@@ -9,11 +9,14 @@ export const viteSvelte: AppSkeleton = {
   document: "index.html",
   output: "dist",
   files: {
+    ...svelteStarter("src"),
+    "public/favicon.svg": FAVICON,
     "index.html": `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on Vite + Svelte</title>
   </head>
   <body>
@@ -30,26 +33,10 @@ import App from "./App.svelte"
 mount(App, { target: document.getElementById("app")! })
 `,
     "src/App.svelte": `<script lang="ts">
-  import { css } from "@kirana-style/core"
-
-  const styles = {
-    main: css({
-      display: "grid",
-      placeItems: "center",
-      minHeight: "100svh",
-      textAlign: "center",
-    }),
-    command: css({ fontFamily: "monospace" }),
-  }
+  import Home from "./components/Home.svelte"
 </script>
 
-<main sx={styles.main}>
-  <div>
-    <h1>${WELCOME.heading}</h1>
-    <p>${WELCOME.text}</p>
-    <code sx={styles.command}>${WELCOME.command}</code>
-  </div>
-</main>
+<Home />
 `,
     "src/vite-env.d.ts": `/// <reference types="vite/client" />
 `,

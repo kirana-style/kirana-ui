@@ -73,6 +73,14 @@ const html = css({
 **You should see**, with `npm run dev`, a page in your operating system's mode. Switch the system
 to dark and the page follows, with no JavaScript of yours.
 
+**A template's starter page has a switch already.** The page a new project opens on
+(`src/components/home.tsx` on React; `Home.vue`, `Home.svelte`, Angular's `home.ts`) carries an
+icon button with a plain menu of Light, Dark and System, and with them two pieces of this guide:
+`src/lib/theme.ts` (step 2) and the script in the document (step 5); on TanStack Start with React
+the server reads the cookie instead (step 6). The steps below explain each piece,
+and step 3 builds the switch from the registry's components, to put in place of the starter's. In
+a project that deleted the starter, write the files as shown.
+
 ## 1. Try a mode by hand
 
 Open the browser's console on your page and run:
@@ -89,11 +97,11 @@ has to write this attribute, and keep it.
 ## 2. Keep the mode in one place
 
 The three modes, the cookie that keeps the choice, and the two things done with it: read it, and
-save it.
+save it. A template wrote this file, with step 5's script after it as `MODE_SCRIPT`:
 
 ```ts title="src/lib/theme.ts"
 /** The three colour modes: `system` follows the operating system, `light` and `dark` pin it. */
-export const MODES = ["system", "light", "dark"] as const
+export const MODES = ["light", "dark", "system"] as const
 
 export type Mode = (typeof MODES)[number]
 
@@ -276,7 +284,8 @@ its system mode for a moment first. The next step puts it there before the first
 ## 5. Apply it before the first paint
 
 A small script in `<head>` runs before the page is drawn. It puts the saved mode on `<html>`, and
-tells the browser which scheme to paint with until your app's styles are on `<html>`:
+tells the browser which scheme to paint with until your app's styles are on `<html>`. A
+template's document has it, on one line; this is the same script, spread out:
 
 ```html title="index.html"
 <meta name="color-scheme" content="light dark" />
@@ -410,7 +419,15 @@ naming no mode, gets `data-mode="system"`.
 The same holds on any server: read the `Cookie` header with `readMode(request.headers.get("cookie"))`
 and write the result on `<html>`. A page that is prerendered at build time has no request to read:
 give it the script of step 5, and render `<html>` with `suppressHydrationWarning` on React, since
-the script changes `<html>` before React hydrates it.
+the script changes `<html>` before React hydrates it. The Next.js and React Router templates do
+that, with the script as `MODE_SCRIPT` from `lib/theme.ts`:
+
+```tsx
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+  </head>
+```
 
 ## What can go wrong
 

@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, solidStarter } from "../starter.ts"
 
 export const solidStart: AppSkeleton = {
   template: "solid-start",
@@ -9,6 +9,8 @@ export const solidStart: AppSkeleton = {
   document: "src/entry-server.tsx",
   output: ".output/public",
   files: {
+    ...solidStarter("src"),
+    "public/favicon.svg": FAVICON,
     "src/app.tsx": `import "@kirana-style/core/stylesheet.css"
 import { MetaProvider, Title } from "@solidjs/meta"
 import { Router } from "@solidjs/router"
@@ -38,6 +40,9 @@ mount(() => <StartClient />, document.getElementById("app")!)
     "src/entry-server.tsx": `// @refresh reload
 import { StartServer, createHandler } from "@solidjs/start/server"
 
+import { MODE_SCRIPT } from "./lib/theme"
+
+
 export default createHandler(() => (
   <StartServer
     document={({ assets, children, scripts }) => (
@@ -45,6 +50,11 @@ export default createHandler(() => (
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          {/* Before the first paint: the saved colour mode on <html>. A constant of this project,
+              not a reader's input. */}
+          {/* eslint-disable-next-line solid/no-innerhtml */}
+          <script innerHTML={MODE_SCRIPT} />
           {assets}
         </head>
         <body>
@@ -56,28 +66,10 @@ export default createHandler(() => (
   />
 ))
 `,
-    "src/routes/index.tsx": `import { css } from "@kirana-style/core"
+    "src/routes/index.tsx": `import { Home } from "../components/home"
 
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
-
-export default function Home() {
-  return (
-    <main sx={styles.main}>
-      <div>
-        <h1>${WELCOME.heading}</h1>
-        <p>${WELCOME.text}</p>
-        <code sx={styles.command}>${WELCOME.command}</code>
-      </div>
-    </main>
-  )
+export default function Index() {
+  return <Home />
 }
 `,
   },

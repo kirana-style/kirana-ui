@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, HEAD, vueStarter } from "../starter.ts"
 
 export const viteVue: AppSkeleton = {
   template: "vite-vue",
@@ -9,11 +9,14 @@ export const viteVue: AppSkeleton = {
   document: "index.html",
   output: "dist",
   files: {
+    ...vueStarter("src"),
+    "public/favicon.svg": FAVICON,
     "index.html": `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    ${HEAD}
     <title>Kirana on Vite + Vue</title>
   </head>
   <body>
@@ -30,27 +33,11 @@ import App from "./App.vue"
 createApp(App).mount("#app")
 `,
     "src/App.vue": `<script setup lang="ts">
-import { css } from "@kirana-style/core"
-
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+import Home from "./components/Home.vue"
 </script>
 
 <template>
-  <main :sx="styles.main">
-    <div>
-      <h1>${WELCOME.heading}</h1>
-      <p>${WELCOME.text}</p>
-      <code :sx="styles.command">${WELCOME.command}</code>
-    </div>
-  </main>
+  <Home />
 </template>
 `,
     "src/vite-env.d.ts": `/// <reference types="vite/client" />

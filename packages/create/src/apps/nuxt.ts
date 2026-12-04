@@ -1,5 +1,5 @@
 import type { AppSkeleton } from "../app.ts"
-import { WELCOME } from "../app.ts"
+import { FAVICON, MODE_SCRIPT, vueStarter } from "../starter.ts"
 
 export const nuxt: AppSkeleton = {
   template: "nuxt",
@@ -12,10 +12,19 @@ export const nuxt: AppSkeleton = {
   document: "app/app.vue",
   output: ".output/public",
   files: {
+    ...vueStarter("app"),
+    "public/favicon.svg": FAVICON,
     "nuxt.config.ts": `import kirana from "@kirana-style/vite"
 
 export default defineNuxtConfig({
   css: ["@kirana-style/core/stylesheet.css"],
+  app: {
+    head: {
+      link: [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
+      // Before the first paint: the saved colour mode on <html> (app/lib/theme.ts).
+      script: [{ innerHTML: ${JSON.stringify(MODE_SCRIPT)}, tagPosition: "head" }],
+    },
+  },
   // Components are auto-imported from their .vue files alone: an installed component's folder
   // also has an index.ts, which would give Nuxt the same name twice.
   components: [{ path: "~/components", extensions: ["vue"] }],
@@ -23,28 +32,12 @@ export default defineNuxtConfig({
 })
 `,
     "app/app.vue": `<script setup lang="ts">
-import { css } from "@kirana-style/core"
-
-const styles = {
-  main: css({
-    display: "grid",
-    placeItems: "center",
-    minHeight: "100svh",
-    textAlign: "center",
-  }),
-  command: css({ fontFamily: "monospace" }),
-}
+import Home from "./components/Home.vue"
 </script>
 
 <template>
   <Html lang="en" />
-  <main :sx="styles.main">
-    <div>
-      <h1>${WELCOME.heading}</h1>
-      <p>${WELCOME.text}</p>
-      <code :sx="styles.command">${WELCOME.command}</code>
-    </div>
-  </main>
+  <Home />
 </template>
 `,
   },
