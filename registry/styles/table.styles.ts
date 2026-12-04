@@ -38,15 +38,18 @@ const edge = {
   borderBottomColor: theme.border,
 }
 
-/** `px-2`, `px-3` in Maia, Luma and Sera, none at the end beside a checkbox. */
+/**
+ * `px-2`, `px-3` in Maia, Luma and Sera, none at the end beside a checkbox. Logical sides, so a
+ * caller's `paddingInlineStart` meets the same property and a right-to-left table pads its start.
+ */
 const cellPadding = {
-  paddingLeft: {
+  paddingInlineStart: {
     base: space[2],
     [maia]: space[3],
     [luma]: space[3],
     [sera]: space[3],
   },
-  paddingRight: {
+  paddingInlineEnd: {
     base: space[2],
     [maia]: space[3],
     [luma]: space[3],
@@ -121,7 +124,8 @@ export const table = {
       [luma]: space[12],
       [sera]: space[12],
     },
-    textAlign: "left",
+    // `text-left`, as upstream's right-to-left install writes it.
+    textAlign: "start",
     verticalAlign: "middle",
     fontWeight: fontWeight.medium,
     whiteSpace: "nowrap",

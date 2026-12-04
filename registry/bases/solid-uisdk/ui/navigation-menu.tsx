@@ -37,10 +37,20 @@ function NavigationMenu(props: {
   onValueChange?: (details: { value: string | null }) => void
   class?: string
   sx?: Sx
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "align", "onValueChange", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "align",
+    "onValueChange",
+    "class",
+    "sx",
+    "popupSx",
+    "children"
+  )
   return (
     <UisdkPart
       part={UisdkNavigationMenu}
@@ -60,6 +70,7 @@ function NavigationMenu(props: {
         {...styleProps(
           navigationMenu.positioner,
           navigationMenu.popup,
+          props.popupSx,
           navigationMenu.viewport,
           navigationMenu.viewportUisdk
         )}

@@ -285,11 +285,14 @@ export const select = {
     },
   }),
 
-  // React Aria's popup does not scroll: its list box does.
+  // The popup does not scroll where the base gives it a list that does (React Aria's list box,
+  // Base UI's and Kirana Primitives' List): a translucent popup's glass is a `::before` over the
+  // whole popup, which would scroll away with the rows.
   popover: css({ overflowY: "hidden" }),
 
-  // The list inside the popup (React Aria's list box, Ark UI's list), which scrolls in its place
-  // and draws no focus ring: both libraries focus it while the arrow keys move the highlight.
+  // The list inside the popup (React Aria's list box, Ark UI's, Base UI's and Kirana Primitives'
+  // list), which scrolls in its place and draws no focus ring: the libraries focus it while the
+  // arrow keys move the highlight.
   list: css(selectList.anchor, {
     maxHeight: "inherit",
     overflowX: "hidden",

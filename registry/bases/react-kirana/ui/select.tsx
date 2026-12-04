@@ -258,10 +258,20 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           {...props}
-          {...styleProps(popupMotion, menuSurface, select.content, sx)}
+          {...styleProps(
+            popupMotion,
+            menuSurface,
+            select.content,
+            select.popover,
+            sx
+          )}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          {/* The list scrolls, not the popup: a translucent popup's glass (its `::before`) then
+              stays behind the rows instead of scrolling away with them. */}
+          <SelectPrimitive.List {...styleProps(select.list)}>
+            {children}
+          </SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>

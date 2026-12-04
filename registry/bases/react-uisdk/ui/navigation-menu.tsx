@@ -14,6 +14,7 @@ type Props<P> = Omit<P, "className"> & { sx?: Sx }
 function NavigationMenu({
   align = "start",
   sx,
+  popupSx,
   children,
   ...props
 }: Props<
@@ -26,6 +27,8 @@ function NavigationMenu({
     typeof NavigationMenuPrimitive.NavigationMenuViewport
   >["align"]
   children?: React.ReactNode
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
 }) {
   return (
     <NavigationMenuPrimitive.NavigationMenu
@@ -35,7 +38,7 @@ function NavigationMenu({
       {...styleProps(navigationMenu.root, sx)}
     >
       {children}
-      <NavigationMenuPositioner align={align} />
+      <NavigationMenuPositioner align={align} popupSx={popupSx} />
     </NavigationMenuPrimitive.NavigationMenu>
   )
 }
@@ -147,10 +150,14 @@ function NavigationMenuPositioner({
   align = "start",
   alignOffset = 0,
   sx,
+  popupSx,
   ...props
 }: Props<
   React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuViewport>
->) {
+> & {
+  /** Merged over the popup's style, before the viewport's own sizes. */
+  popupSx?: Sx
+}) {
   return (
     <NavigationMenuPrimitive.NavigationMenuViewport
       side={side}
@@ -161,6 +168,7 @@ function NavigationMenuPositioner({
       {...styleProps(
         navigationMenu.positioner,
         navigationMenu.popup,
+        popupSx,
         navigationMenu.viewport,
         navigationMenu.viewportUisdk,
         sx

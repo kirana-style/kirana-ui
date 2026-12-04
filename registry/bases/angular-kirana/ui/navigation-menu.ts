@@ -61,7 +61,11 @@ import { navigationMenu } from "../../../styles/navigation-menu.styles"
         [attr.dir]="attr('dir')"
         [class]="positioner"
       >
-        <nav kpNavigationMenuPopup [class]="popup">
+        <nav
+          kpNavigationMenuPopup
+          [class]="popup().class"
+          [style]="popup().style"
+        >
           <div kpNavigationMenuViewport [class]="viewport"></div>
         </nav>
       </div>
@@ -70,10 +74,14 @@ import { navigationMenu } from "../../../styles/navigation-menu.styles"
 class NavigationMenu {
   readonly align = input<Align>("start")
   readonly sx = input<SxInput>()
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  readonly popupSx = input<SxInput>()
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
   protected readonly positioner = partSx(navigationMenu.positioner, undefined)
     .class
-  protected readonly popup = partSx(navigationMenu.popup, undefined).class
+  protected readonly popup = computed(() =>
+    partSx(navigationMenu.popup, this.popupSx())
+  )
   protected readonly viewport = partSx(navigationMenu.viewport, undefined).class
   protected readonly part = computed(() =>
     partSx(navigationMenu.root, this.sx())
@@ -178,8 +186,10 @@ class NavigationMenuTrigger {
 class NavigationMenuContent {
   readonly sx = input<SxInput>()
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+  // PF-124: sized by what it holds (`contentBits`), until the primitives' release that measures the
+  // content's own size.
   protected readonly part = computed(() =>
-    partSx(navigationMenu.content, this.sx())
+    partSx([navigationMenu.content, navigationMenu.contentBits], this.sx())
   )
 
   /** The reading direction and language written on this element, which the drawn content takes. */

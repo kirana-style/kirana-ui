@@ -18,12 +18,15 @@
     align = "start",
     value = $bindable(""),
     class: className,
+    popupSx,
     children,
     ...rest
   }: {
     align?: "start" | "center" | "end"
     value?: string
     class?: ClassValue | null
+    /** Merged over the popup's own style, on the popup the open content is shown in. */
+    popupSx?: Sx
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
@@ -68,6 +71,6 @@
   {@render children?.()}
   <div sx={[navigationMenu.positioner, navigationMenu.positionerArk]}>
     <!-- The popup clips the panel as Base UI's viewport inside it does. -->
-    <NavigationMenu.Viewport bind:ref={viewport} style={MEASURES} sx={[navigationMenu.viewport, navigationMenu.popup, navigationMenu.popupArk]} />
+    <NavigationMenu.Viewport bind:ref={viewport} style={MEASURES} sx={[navigationMenu.viewport, navigationMenu.popup, navigationMenu.popupArk, popupSx]} />
   </div>
 </NavigationMenu.Root>

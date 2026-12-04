@@ -12,6 +12,7 @@ import {
   NavigationMenuViewport,
   NavigationMenuViewportPositioner,
 } from "@ark-ui/vue/navigation-menu"
+import type { Sx } from "@kirana-style/core"
 import { useSx } from "@kirana-style/core/vue"
 import { provide, ref } from "vue"
 
@@ -20,8 +21,10 @@ import { VIEWPORT } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { align = "start" } = defineProps<{
+const { align = "start", popupSx } = defineProps<{
   align?: "start" | "center" | "end"
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
 }>()
 const { sx, attrs } = useSx()
 const viewport = ref<HTMLElement>()
@@ -38,7 +41,7 @@ provide(VIEWPORT, viewport)
           <!-- The viewport takes its alignment from the positioner; an `align` here would land on the
                div as HTML's presentational attribute, a `text-align`. -->
           <NavigationMenuViewport as-child>
-            <div :sx="[navigationMenu.popup, navigationMenu.popupArk]">
+            <div :sx="[navigationMenu.popup, navigationMenu.popupArk, popupSx]">
               <div ref="viewport" :sx="navigationMenu.viewport"></div>
             </div>
           </NavigationMenuViewport>

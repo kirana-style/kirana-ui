@@ -195,6 +195,16 @@
       "reason": "left out: it needs Avatar"
     },
     {
+      "element": "div[data-slot=\"select-content\"]",
+      "property": "overflow-y",
+      "reason": "`hidden`: the select's list scrolls in the popup's place, so a translucent popup's glass does not scroll away with a long list; upstream scrolls the popup"
+    },
+    {
+      "element": "th[data-slot=\"table-head\"]",
+      "property": "text-align",
+      "reason": "`start`, upstream's `text-left`: the same in left-to-right text, and what upstream's right-to-left install writes"
+    },
+    {
       "element": "p[data-slot=\"field-description\"]",
       "property": "text-align",
       "reason": "`start`, upstream's `text-left`: the same in left-to-right text, and what upstream's right-to-left install writes"

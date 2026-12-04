@@ -10,11 +10,12 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <!-- Shown in the menu's viewport, as Base UI's content is. -->
+  <!-- Shown in the menu's viewport, as Base UI's content is. PF-124: sized by what it holds
+       (`contentBits`), until the primitives' release that measures the content's own size. -->
   <NavigationMenu.Content
     data-slot="navigation-menu-content"
     v-bind="attrs"
-    :sx="[navigationMenu.content, sx]"
+    :sx="[navigationMenu.content, navigationMenu.contentBits, sx]"
   >
     <slot />
   </NavigationMenu.Content>

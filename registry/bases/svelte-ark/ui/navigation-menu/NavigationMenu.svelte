@@ -25,11 +25,14 @@
   let {
     align = "start",
     class: className,
+    popupSx,
     children,
     ...rest
   }: {
     align?: "start" | "center" | "end"
     class?: ClassValue | null
+    /** Merged over the popup's own style, on the popup the open content is shown in. */
+    popupSx?: Sx
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
@@ -54,7 +57,7 @@
                div as HTML's presentational attribute, a `text-align`. -->
             <NavigationMenuViewport>
               {#snippet asChild(props)}
-                <div {...props()} class={props().class} style={props().style} sx={[navigationMenu.popup, navigationMenu.popupArk]}>
+                <div {...props()} class={props().class} style={props().style} sx={[navigationMenu.popup, navigationMenu.popupArk, popupSx]}>
                   <div bind:this={viewport} sx={navigationMenu.viewport}></div>
                 </div>
               {/snippet}

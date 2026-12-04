@@ -247,11 +247,16 @@ function SelectContent(props: {
             popupMotion,
             menuSurface,
             select.content,
+            select.popover,
             local.sx
           )}
         >
           <SelectScrollButton direction="up" />
-          <SelectPrimitive.List>{local.children}</SelectPrimitive.List>
+          {/* The list scrolls, not the popup: a translucent popup's glass (its `::before`) then
+              stays behind the rows instead of scrolling away with them. */}
+          <SelectPrimitive.List {...styleProps(select.list)}>
+            {local.children}
+          </SelectPrimitive.List>
           <SelectScrollButton direction="down" />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>

@@ -9,11 +9,14 @@
   let {
     align = "start",
     class: className,
+    popupSx,
     children,
     ...rest
   }: {
     align?: "start" | "center" | "end"
     class?: ClassValue | null
+    /** Merged over the popup's own style, on the popup the open content is shown in. */
+    popupSx?: Sx
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
@@ -25,7 +28,7 @@
        item's content is drawn in the viewport. -->
   <NavigationMenu.Portal>
     <NavigationMenu.Positioner side="bottom" sideOffset={8} {align} alignOffset={0} sx={navigationMenu.positioner}>
-      <NavigationMenu.Popup sx={navigationMenu.popup}>
+      <NavigationMenu.Popup sx={[navigationMenu.popup, popupSx]}>
         <NavigationMenu.Viewport sx={navigationMenu.viewport} />
       </NavigationMenu.Popup>
     </NavigationMenu.Positioner>

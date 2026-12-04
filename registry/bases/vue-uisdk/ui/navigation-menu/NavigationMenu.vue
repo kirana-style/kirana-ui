@@ -3,6 +3,7 @@ import {
   NavigationMenu,
   NavigationMenuViewport,
 } from "@ui-sdk/vue/navigation-menu"
+import type { Sx } from "@kirana-style/core"
 import { useSx } from "@kirana-style/core/vue"
 
 import { UisdkPart, popupContainer } from "../../../../lib/vue/uisdk-slot"
@@ -15,8 +16,10 @@ defineOptions({ inheritAttrs: false })
  * and viewport in one element, which places itself: their styles on it, then its own sizes
  * (`viewportUisdk`).
  */
-const { align = "start" } = defineProps<{
+const { align = "start", popupSx } = defineProps<{
   align?: "start" | "center" | "end"
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
 }>()
 
 const { sx, attrs } = useSx()
@@ -40,6 +43,7 @@ const { sx, attrs } = useSx()
       :sx="[
         navigationMenu.positioner,
         navigationMenu.popup,
+        popupSx,
         navigationMenu.viewport,
         navigationMenu.viewportUisdk,
       ]"

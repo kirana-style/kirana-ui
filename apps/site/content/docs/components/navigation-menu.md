@@ -212,6 +212,16 @@ See the [Base UI Navigation Menu](https://base-ui.com/react/components/navigatio
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
+### NavigationMenu
+
+The root. It draws the popup the open item's content is shown in, below the open trigger.
+
+| Prop      | Type                           | Default   | Description                                                             |
+| --------- | ------------------------------ | --------- | ----------------------------------------------------------------------- |
+| `align`   | `"start" \| "center" \| "end"` | `"start"` | Where the popup sits against the open trigger.                          |
+| `sx`      | `Sx`                           | -         | Styles merged with the root's own.                                      |
+| `popupSx` | `Sx`                           | -         | Styles merged over the popup's own, to restyle the popup from the page. |
+
 <!-- ::start:only angular/ng -->
 
 Angular's is the registry's own, in Base UI's markup: `<nav kuiNavigationMenu>`, its `<ul kuiNavigationMenuList>` of `<li kuiNavigationMenuItem>`s, each with a `<button kuiNavigationMenuTrigger>` and its `<div kuiNavigationMenuContent>`, or an `<a kuiNavigationMenuLink>`. A trigger opens its panel on hover (after 50ms) or press; the open panel shows in one popup that follows its trigger and takes the panel's size.
