@@ -44,12 +44,14 @@ function NavigationMenu(props: {
   align?: "start" | "center" | "end"
   class?: string
   sx?: Sx
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
     mergeProps({ align: "start" } as const, props),
-    ["align", "class", "sx", "children"]
+    ["align", "class", "sx", "popupSx", "children"]
   )
   const [viewport, setViewport] = createSignal<HTMLElement>()
   // Closed panels unmount, as Base UI's do.
@@ -91,7 +93,8 @@ function NavigationMenu(props: {
                         {...styleProps(
                           viewportProps().class,
                           navigationMenu.popup,
-                          navigationMenu.popupArk
+                          navigationMenu.popupArk,
+                          local.popupSx
                         )}
                       >
                         <div ref={setViewport} sx={navigationMenu.viewport} />

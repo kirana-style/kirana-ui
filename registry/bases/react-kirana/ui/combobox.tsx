@@ -48,6 +48,9 @@ function labelOf(item: unknown): string {
     : String(item)
 }
 
+/** A group of a root's items, as Base UI names it: what the group is, and what it holds. */
+type ComboboxGroupItems<Value> = { value: unknown; items: readonly Value[] }
+
 /** Base UI's grouped items (`{ value, items }`) as the items they hold. */
 function flat(items: readonly unknown[]): unknown[] {
   return items.flatMap((item) =>
@@ -88,7 +91,8 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   | "itemToStringValue"
   | "itemToStringLabel"
 > & {
-  items?: readonly Value[]
+  /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
+  items?: readonly (Value | ComboboxGroupItems<Value>)[]
   multiple?: Multiple
   value?: Multiple extends true ? Value[] : Value | null
   defaultValue?: Multiple extends true ? Value[] : Value | null

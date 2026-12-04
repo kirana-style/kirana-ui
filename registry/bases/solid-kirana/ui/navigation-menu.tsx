@@ -19,10 +19,20 @@ function NavigationMenu(props: {
   onValueChange?: (details: { value: string }) => void
   class?: string
   sx?: Sx
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "align", "onValueChange", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "align",
+    "onValueChange",
+    "class",
+    "sx",
+    "popupSx",
+    "children"
+  )
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -41,7 +51,9 @@ function NavigationMenu(props: {
           alignOffset={0}
           {...styleProps(navigationMenu.positioner)}
         >
-          <NavigationMenuPrimitive.Popup {...styleProps(navigationMenu.popup)}>
+          <NavigationMenuPrimitive.Popup
+            {...styleProps(navigationMenu.popup, props.popupSx)}
+          >
             <NavigationMenuPrimitive.Viewport
               {...styleProps(navigationMenu.viewport)}
             />
@@ -59,12 +71,18 @@ function NavigationMenuContent(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
-  // Drawn in the viewport every item shares.
+  // Drawn in the viewport every item shares. PF-124: sized by what it holds (`contentBits`), until
+  // the primitives' release that measures the content's own size.
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       {...rest}
-      {...styleProps(props.class, navigationMenu.content, props.sx)}
+      {...styleProps(
+        props.class,
+        navigationMenu.content,
+        navigationMenu.contentBits,
+        props.sx
+      )}
     >
       {props.children}
     </NavigationMenuPrimitive.Content>

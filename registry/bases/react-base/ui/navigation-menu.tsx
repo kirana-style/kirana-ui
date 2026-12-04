@@ -8,10 +8,15 @@ import { navigationMenu } from "../../../styles/navigation-menu.styles"
 function NavigationMenu({
   align = "start",
   sx,
+  popupSx,
   children,
   ...props
 }: Omit<NavigationMenuPrimitive.Root.Props, "className"> &
-  Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & { sx?: Sx }) {
+  Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & {
+    sx?: Sx
+    /** Merged over the popup's own style, on the popup the open content is shown in. */
+    popupSx?: Sx
+  }) {
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -19,7 +24,7 @@ function NavigationMenu({
       {...styleProps(navigationMenu.root, sx)}
     >
       {children}
-      <NavigationMenuPositioner align={align} />
+      <NavigationMenuPositioner align={align} popupSx={popupSx} />
     </NavigationMenuPrimitive.Root>
   )
 }
@@ -102,6 +107,7 @@ function NavigationMenuContent({
 
 function NavigationMenuPositioner({
   sx,
+  popupSx,
   side = "bottom",
   sideOffset = 8,
   align = "start",
@@ -109,6 +115,8 @@ function NavigationMenuPositioner({
   ...props
 }: Omit<NavigationMenuPrimitive.Positioner.Props, "className"> & {
   sx?: Sx
+  /** Merged over the popup's own style. */
+  popupSx?: Sx
 }) {
   return (
     <NavigationMenuPrimitive.Portal>
@@ -120,7 +128,9 @@ function NavigationMenuPositioner({
         {...props}
         {...styleProps(navigationMenu.positioner, sx)}
       >
-        <NavigationMenuPrimitive.Popup {...styleProps(navigationMenu.popup)}>
+        <NavigationMenuPrimitive.Popup
+          {...styleProps(navigationMenu.popup, popupSx)}
+        >
           <NavigationMenuPrimitive.Viewport
             {...styleProps(navigationMenu.viewport)}
           />

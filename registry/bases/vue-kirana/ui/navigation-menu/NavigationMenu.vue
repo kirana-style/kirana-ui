@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { NavigationMenu } from "@kirana-ui/vue/navigation-menu"
+import type { Sx } from "@kirana-style/core"
 import { useSx } from "@kirana-style/core/vue"
 
 import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { align = "start" } = defineProps<{
+const { align = "start", popupSx } = defineProps<{
   align?: "start" | "center" | "end"
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
 }>()
 const { sx, attrs } = useSx()
 </script>
@@ -29,7 +32,7 @@ const { sx, attrs } = useSx()
         :align-offset="0"
         :sx="navigationMenu.positioner"
       >
-        <NavigationMenu.Popup :sx="navigationMenu.popup">
+        <NavigationMenu.Popup :sx="[navigationMenu.popup, popupSx]">
           <NavigationMenu.Viewport :sx="navigationMenu.viewport" />
         </NavigationMenu.Popup>
       </NavigationMenu.Positioner>

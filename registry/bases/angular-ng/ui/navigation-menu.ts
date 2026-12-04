@@ -85,13 +85,18 @@ const NAVIGATION_MENU_ITEM = new InjectionToken<string>(
   selector: "nav[kuiNavigationMenuPopup]",
   imports: [SxDirective],
   host: {
-    "[class]": "part",
+    "[class]": "part().class",
+    "[style]": "part().style",
   },
   template: `<div #viewport [sx]="viewportStyle"></div>`,
 })
 class NavigationMenuPopup {
   readonly align = input<Align>("start")
-  protected readonly part = partSx(navigationMenu.popup, undefined).class
+  /** Merged over the popup's own style. */
+  readonly popupSx = input<SxInput>()
+  protected readonly part = computed(() =>
+    partSx(navigationMenu.popup, this.popupSx())
+  )
   protected readonly viewportStyle = navigationMenu.viewport
   private readonly viewport =
     viewChild.required<ElementRef<HTMLElement>>("viewport")
@@ -178,11 +183,13 @@ class NavigationMenuPopup {
     "[style]": "part().style",
   },
   template: `<ng-content />
-    <nav kuiNavigationMenuPopup [align]="align()"></nav>`,
+    <nav kuiNavigationMenuPopup [align]="align()" [popupSx]="popupSx()"></nav>`,
 })
 class NavigationMenu {
   readonly align = input<Align>("start")
   readonly sx = input<SxInput>()
+  /** Merged over the popup's own style, on the popup the open panel is shown in. */
+  readonly popupSx = input<SxInput>()
   protected readonly state = inject(NAVIGATION_MENU)
   protected readonly part = computed(() =>
     partSx(navigationMenu.root, this.sx())

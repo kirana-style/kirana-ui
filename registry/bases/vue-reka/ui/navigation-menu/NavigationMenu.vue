@@ -7,14 +7,17 @@
  * (`navigationMenu.popupArk`).
  */
 import { NavigationMenuRoot, NavigationMenuViewport } from "reka-ui"
+import type { Sx } from "@kirana-style/core"
 import { useSx } from "@kirana-style/core/vue"
 
 import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { align = "start" } = defineProps<{
+const { align = "start", popupSx } = defineProps<{
   align?: "start" | "center" | "end"
+  /** Merged over the popup's own style, on the popup the open content is shown in. */
+  popupSx?: Sx
 }>()
 const { sx, attrs } = useSx()
 /** Reka's measures, under the names the popup reads. */
@@ -42,6 +45,7 @@ const MEASURES = {
             navigationMenu.viewport,
             navigationMenu.popup,
             navigationMenu.popupArk,
+            popupSx,
           ]"
         />
       </NavigationMenuViewport>
