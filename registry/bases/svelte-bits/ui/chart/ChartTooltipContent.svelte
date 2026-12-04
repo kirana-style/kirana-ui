@@ -8,7 +8,7 @@
 
   import { chart as styles } from "../../../../styles/chart.styles"
   import { CHART, POINTS, categoryOf, pointConfig, pointValue } from "./chart"
-  import type { ChartContext, PointsContext } from "./chart"
+  import type { ChartContext, ChartTooltipRow, PointsContext } from "./chart"
 
   let {
     indicator = "dot",
@@ -22,6 +22,7 @@
     labelKey,
     labelSx,
     row,
+    rows,
     class: className,
     ...rest
   }: {
@@ -51,6 +52,11 @@
     row?: Snippet<
       [{ value: ChartValue; name: string; point: ChartPoint; index: number; datum: unknown }]
     >
+    /**
+     * The rows to show instead of the focused points: every series at the focused category, say,
+     * for a chart that focuses one bar, the focused one marked `active`.
+     */
+    rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
     class?: ClassValue | null
     [attribute: string]: unknown
   } = $props()
@@ -71,8 +77,9 @@
     )
   })
   // One series with a line or dashed marker: its label beside the value, not above the tooltip.
-  const nestLabel = $derived((points?.points.length ?? 0) === 1 && indicator !== "dot")
-  const rows = $derived.by(() => (points?.points ?? []).map((point, index) => {
+  const nestLabel = $derived(!rows && (points?.points.length ?? 0) === 1 && indicator !== "dot")
+  const own = $derived(rows?.(points?.points ?? []))
+  const entries = $derived.by(() => (points?.points ?? []).map((point, index) => {
       const { name, item } = pointConfig(config, point, nameKey)
       const datum = point.datum as { fill?: unknown } | null
       const indicatorColor =
@@ -103,15 +110,35 @@
   )
 </script>
 
-{#if rows.length}
+{#if entries.length}
   <div {...rest} class={className} sx={styles.tooltip}>
     {#if !nestLabel && headingText !== undefined}
       <div sx={[styles.tooltipLabel, labelSx]}>
         {headingText}
       </div>
     {/if}
+    {#if own}
     <div sx={styles.tooltipRows}>
-      {#each rows as entry (entry.key)}
+      {#each own as entry (entry.name)}
+        {@const rowColor = color ?? `var(--color-${entry.name})`}
+        <div sx={[styles.tooltipRow, styles.tooltipRowDot]}>
+          {#if !hideIndicator}
+            <div sx={[styles.indicator, styles.indicatorDot]} style:--color-bg={rowColor} style:--color-border={rowColor}></div>
+          {/if}
+          <div sx={[styles.tooltipBody, styles.tooltipBodyFlat]}>
+            <span sx={[styles.tooltipName, entry.active && styles.tooltipActive]}>
+              {config[entry.name]?.label ?? entry.name}
+            </span>
+            <span sx={styles.tooltipValue}>
+              {entry.value}
+            </span>
+          </div>
+        </div>
+      {/each}
+    </div>
+    {:else}
+    <div sx={styles.tooltipRows}>
+      {#each entries as entry (entry.key)}
         <div sx={[styles.tooltipRow, indicator === 'dot' && styles.tooltipRowDot]}>
           {#if row}
             {@render row({ value: entry.raw, name: entry.name, point: entry.point, index: entry.index, datum: entry.point.datum })}
@@ -152,5 +179,6 @@
         </div>
       {/each}
     </div>
+    {/if}
   </div>
 {/if}

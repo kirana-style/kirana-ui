@@ -154,67 +154,96 @@ class ChartLegendContent {
   host: {
     "[class]": "part().class",
     "[style]": "part().style",
-    "[style.display]": "rows().length ? null : 'none'",
+    "[style.display]": "entries().length ? null : 'none'",
   },
   template: `
     @if (!nestLabel() && headingText() !== undefined) {
       <div [sx]="labelLook()">{{ headingText() }}</div>
     }
-    <div [sx]="styles.tooltipRows">
-      @for (row of rows(); track row.key) {
-        <div
-          [sx]="
-            indicator() === 'dot'
-              ? [styles.tooltipRow, styles.tooltipRowDot]
-              : styles.tooltipRow
-          "
-        >
-          @if (rowTemplate(); as template) {
-            <ng-container
-              [ngTemplateOutlet]="template"
-              [ngTemplateOutletContext]="{
-                value: row.raw,
-                name: row.name,
-                point: row.point,
-                index: row.index,
-                datum: row.point.datum,
-              }"
-            />
-          } @else if (formatter(); as format) {
-            {{
-              format(row.raw, row.name, row.point, row.index, row.point.datum)
-            }}
-          } @else {
-            @if (row.item?.icon; as icon) {
-              <ng-container [ngTemplateOutlet]="icon" />
-            } @else if (!hideIndicator()) {
+    @if (own(); as given) {
+      <div [sx]="styles.tooltipRows">
+        @for (row of given; track row.name) {
+          <div [sx]="[styles.tooltipRow, styles.tooltipRowDot]">
+            @if (!hideIndicator()) {
               <div
-                [sx]="indicatorLook()"
-                [style.--color-bg]="row.indicatorColor"
-                [style.--color-border]="row.indicatorColor"
+                [sx]="[styles.indicator, styles.indicatorDot]"
+                [style.--color-bg]="color() ?? 'var(--color-' + row.name + ')'"
+                [style.--color-border]="
+                  color() ?? 'var(--color-' + row.name + ')'
+                "
               ></div>
             }
-            <div
-              [sx]="
-                nestLabel()
-                  ? [styles.tooltipBody, styles.tooltipBodyNested]
-                  : [styles.tooltipBody, styles.tooltipBodyFlat]
-              "
-            >
-              <div [sx]="styles.tooltipNames">
-                @if (nestLabel() && headingText() !== undefined) {
-                  <div [sx]="labelLook()">{{ headingText() }}</div>
-                }
-                <span [sx]="styles.tooltipName">{{
-                  row.item?.label ?? row.name
-                }}</span>
-              </div>
+            <div [sx]="[styles.tooltipBody, styles.tooltipBodyFlat]">
+              <span
+                [sx]="
+                  row.active
+                    ? [styles.tooltipName, styles.tooltipActive]
+                    : styles.tooltipName
+                "
+                >{{ labelOf(row.name) }}</span
+              >
               <span [sx]="styles.tooltipValue">{{ row.value }}</span>
             </div>
-          }
-        </div>
-      }
-    </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div [sx]="styles.tooltipRows">
+        @for (row of entries(); track row.key) {
+          <div
+            [sx]="
+              indicator() === 'dot'
+                ? [styles.tooltipRow, styles.tooltipRowDot]
+                : styles.tooltipRow
+            "
+          >
+            @if (rowTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{
+                  value: row.raw,
+                  name: row.name,
+                  point: row.point,
+                  index: row.index,
+                  datum: row.point.datum,
+                }"
+              />
+            } @else if (formatter(); as format) {
+              {{
+                format(row.raw, row.name, row.point, row.index, row.point.datum)
+              }}
+            } @else {
+              @if (row.item?.icon; as icon) {
+                <ng-container [ngTemplateOutlet]="icon" />
+              } @else if (!hideIndicator()) {
+                <div
+                  [sx]="indicatorLook()"
+                  [style.--color-bg]="row.indicatorColor"
+                  [style.--color-border]="row.indicatorColor"
+                ></div>
+              }
+              <div
+                [sx]="
+                  nestLabel()
+                    ? [styles.tooltipBody, styles.tooltipBodyNested]
+                    : [styles.tooltipBody, styles.tooltipBodyFlat]
+                "
+              >
+                <div [sx]="styles.tooltipNames">
+                  @if (nestLabel() && headingText() !== undefined) {
+                    <div [sx]="labelLook()">{{ headingText() }}</div>
+                  }
+                  <span [sx]="styles.tooltipName">{{
+                    row.item?.label ?? row.name
+                  }}</span>
+                </div>
+                <span [sx]="styles.tooltipValue">{{ row.value }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
   `,
 })
 class ChartTooltipContent {
@@ -241,6 +270,16 @@ class ChartTooltipContent {
   readonly nameKey = input<string>()
   readonly labelKey = input<string>()
   readonly labelSx = input<StyleHandle>()
+  /**
+   * The rows to show instead of the focused points: every series at the focused
+   * category, say, for a chart that focuses one bar, the focused one marked `active`.
+   */
+  readonly rows =
+    input<
+      (
+        points: readonly ChartPoint[]
+      ) => readonly { name: string; value: string | number; active?: boolean }[]
+    >()
   readonly sx = input<SxInput>()
   protected readonly styles = styles
   protected readonly rowTemplate = contentChild(ChartTooltipRow, {
@@ -267,8 +306,13 @@ class ChartTooltipContent {
   })
   // One series with a line or dashed marker: its label beside the value, not above the tooltip.
   protected readonly nestLabel = computed(
-    () => this.#points().length === 1 && this.indicator() !== "dot"
+    () =>
+      !this.rows() && this.#points().length === 1 && this.indicator() !== "dot"
   )
+  protected readonly own = computed(() => this.rows()?.(this.#points()))
+  protected labelOf(name: string) {
+    return this.#chart.config()[name]?.label ?? name
+  }
   protected readonly headingText = computed(() => {
     const heading = this.heading()
     const format = this.labelFormatter()
@@ -290,7 +334,7 @@ class ChartTooltipContent {
           styles.indicatorNested,
       ] as SxInput
   )
-  protected readonly rows = computed(() =>
+  protected readonly entries = computed(() =>
     this.#points().map((point, index) => {
       const { name, item } = pointConfig(
         this.#chart.config(),

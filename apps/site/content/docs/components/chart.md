@@ -641,7 +641,7 @@ Use the following props to customize the tooltip.
 | `labelFormatter` | `(label, points) => ReactNode`                    | Writes the label, given it and the focused points.      |
 | `formatter`      | `(value, name, point, index, datum) => ReactNode` | Writes a row in place of its indicator, name and value. |
 | `color`          | string                                            | One indicator colour for every row.                     |
-| `rows`           | `(points) => ChartTooltipRow[]`                   | On React: the rows to show in place of the points'.     |
+| `rows`           | `(points) => ChartTooltipRow[]`                   | The rows to show in place of the focused points'.       |
 | `sx`, `labelSx`  | `Sx`                                              | Styles for the tooltip and its label.                   |
 
 Which points the tooltip lists is the definition's `focus`: `"group-x"` lists every series at the focused category, as Recharts does; a tooltip's `sort` puts them in order.
@@ -685,10 +685,10 @@ This will use `Total Visitors` for label and `Chrome` and `Safari` for the toolt
 
 ### Rows of your own
 
-On React, `rows` shows rows of your choosing in place of the focused points: every series at the
-focused category, say, on a chart that focuses one bar, so the reader compares them. Each row
-names a config key, which gives it its label and colour, and its value; `active` sets the focused
-one in the foreground.
+`rows` shows rows of your choosing in place of the focused points: every series at the focused
+category, say, on a chart that focuses one bar, so the reader compares them. Each row names a
+config key, which gives it its label and colour, and its value; `active` sets the focused one in
+the foreground.
 
 ```tsx title="components/example-chart.tsx"
 import type { ChartTooltipRow } from "@/components/ui/chart"
@@ -713,6 +713,19 @@ import type { ChartTooltipRow } from "@/components/ui/chart"
 
 `indicator` and `formatter` are for the points' own rows; `hideIndicator`, `color` and the label's
 props apply to both.
+
+Every framework's `ChartTooltipContent` takes the same function, a row's value a string or a
+number where React's is a node:
+
+| Framework | Written                                                                |
+| :-------- | :--------------------------------------------------------------------- |
+| Vue       | `<ChartTooltipContent :rows="rows" />` in the `tooltip` slot           |
+| Svelte    | `<ChartTooltipContent {rows} />` in the `tooltip` snippet              |
+| Solid     | `tooltip={<ChartTooltipContent rows={rows} />}`                        |
+| Angular   | `<div kuiChartTooltipContent [rows]="rows"></div>` in the tooltip body |
+
+On Angular the row's type is written out (`{ name, value, active? }`): `ChartTooltipRow` there is
+the directive of a row's own markup.
 
 ## Legend
 
