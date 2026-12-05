@@ -23,8 +23,9 @@ it was, names included.
   module loads. A variant source is one entry (what its pages share, then each page's variant,
   URL and what only it has), and a group's pages read one `siblings` array. Written out, each
   variant page repeated its source and listed every sibling: 4.7 MB of source for 1,620 pages,
-  in the chunk every page loads. `PAGES` itself is unchanged. A candidate for the Kirana copy
-  once it has variants.
+  in the chunk every page loads. `PAGES` itself is unchanged. What the pages share is typed as
+  partial: a field one variant's own document changes (its `file`) is in each page's entry, so
+  the generated module type-checks. A candidate for the Kirana copy once it has variants.
 - `package.json`: no `test` script or coverage dependencies. The workspace's `vp run test` runs
   `test/`; `vitest.config.ts` (the coverage floor) is not copied.
 - `tsconfig.json`: no `vitest.config.ts` in `include`.
