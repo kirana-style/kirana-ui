@@ -121,15 +121,10 @@ export const menuSurface = css({
     [mira]: FAINT_SEPARATOR,
     [sera]: FAINT_SEPARATOR,
   },
-  "::before": {
-    content: { [translucent]: "''" },
-    pointerEvents: { [translucent]: "none" },
-    position: { [translucent]: "absolute" },
-    inset: { [translucent]: 0 },
-    zIndex: { [translucent]: -1 },
-    borderRadius: { [translucent]: "inherit" },
-    backdropFilter: { [translucent]: `blur(${blur["2xl"]}) saturate(150%)` },
-  },
+  // The glass is the popup's own, where upstream draws it as a `::before` over the popup
+  // (`cn-menu-translucent`): the popup is what scrolls when a menu is taller than its space, and a
+  // layer inside it would scroll away with the rows.
+  backdropFilter: { [translucent]: `blur(${blur["2xl"]}) saturate(150%)` },
 })
 
 /** React Aria's menu inside its popover: it scrolls within the popover's height. */

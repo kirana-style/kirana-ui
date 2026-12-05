@@ -119,7 +119,7 @@ export const alert = {
         [rhea]: space[3],
         [sera]: space[3],
       },
-      textAlign: "left",
+      textAlign: "start",
       fontSize: { base: fontSize.sm, [lyra]: fontSize.xs, [mira]: fontSize.xs },
       lineHeight: {
         base: lineHeight.sm,

@@ -18,6 +18,7 @@ export const VERSIONS = {
   "react-router": "^8.5.1",
   "@react-router/dev": "^8.5.1",
   "@react-router/node": "^8.5.1",
+  "@react-router/serve": "^8.5.1",
   isbot: "^5.2.2",
   astro: "^7.4.7",
   "@astrojs/react": "^7.1.4",

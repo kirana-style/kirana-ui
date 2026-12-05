@@ -266,7 +266,7 @@ export const calendar = {
       [rhea]: space[8],
       [sera]: space[8],
     },
-    paddingRight: {
+    paddingInlineEnd: {
       base: space[1],
       [maia]: space[2],
       [mira]: spacing(1.5),
@@ -274,7 +274,7 @@ export const calendar = {
       [rhea]: space[2],
       [sera]: space[2],
     },
-    paddingLeft: {
+    paddingInlineStart: {
       base: spacing(1.5),
       [vega]: space[2],
       [maia]: space[3],

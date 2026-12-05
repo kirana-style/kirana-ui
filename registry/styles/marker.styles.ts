@@ -50,7 +50,7 @@ export const marker = {
       alignItems: "center",
       gap: space[2],
       minHeight: space[4],
-      textAlign: "left",
+      textAlign: "start",
       color: { base: theme.mutedForeground, ":is(a):hover": theme.foreground },
       fontSize: {
         base: fontSize.sm,
