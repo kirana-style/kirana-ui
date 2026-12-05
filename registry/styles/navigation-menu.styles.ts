@@ -190,6 +190,12 @@ export const navigationMenu = {
   content: css(navigationMenuContentScope.anchor, {
     height: "100%",
     width: "auto",
+    // The panel leaving is out of the flow, at the top and, with no inset across, at its start
+    // edge in either direction. Two panels are in the viewport while they cross, and in the flow
+    // the new one would sit under the old, below the viewport's clipped edge, the popup standing
+    // empty until the old one is gone.
+    position: { [Nav.Content.endingStyle]: "absolute" },
+    top: 0,
     ...MORPH,
     transitionProperty: "opacity, transform, translate",
     opacity: {
