@@ -542,7 +542,9 @@ class SelectGroup {
 class SelectLabel {
   readonly sx = input<SxInput>()
   protected readonly id = `kui-select-label-${next++}`
-  protected readonly part = computed(() => partSx(menuLabel, this.sx()))
+  protected readonly part = computed(() =>
+    partSx([menuLabel, select.label], this.sx())
+  )
 
   constructor() {
     inject(MENU_GROUP, { optional: true })?.labelId.set(this.id)

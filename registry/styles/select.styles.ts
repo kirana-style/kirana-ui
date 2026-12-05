@@ -12,7 +12,10 @@
  *   being reached into from the trigger (`*:data-[slot=select-value]:…`);
  * - `[&_svg:not([class*='size-'])]:size-4` is `controlIcons` (`./control.ts`), without the guard;
  * - Lyra's `text-left` is `start`, and `right-2` is `insetInlineEnd`, as shadcn/ui's RTL transform
- *   writes them.
+ *   writes them;
+ * - in a popup laid over its trigger, a row's and a label's start padding follows the trigger's
+ *   (`ALIGNED_START`), and rows in no group are padded as a group's are: upstream's popup sits up
+ *   to 5px to one side of its trigger, and under its top edge with no group.
  *
  * The trigger is `w-fit` on Base UI. On React Aria it is `w-full` (`triggerFill`) inside a root that
  * is itself `w-fit` (`root`), so it lands the same. Either way, the part that is a vertical field's
@@ -43,6 +46,7 @@ import {
   laterRings,
 } from "./control"
 import { fillInField } from "./field-scope.styles"
+import { INSET } from "./menu.styles"
 
 import {
   IN_OUTLINE_BUTTON_GROUP,
@@ -61,7 +65,48 @@ const { nova, vega, lyra, maia, mira, luma, rhea, sera } = axes.style
 /** React Aria's list box, read by the empty state it shows (`group/select-list`). */
 export const selectList = relation("select-list")
 
+/** The popup, read by the rows of one laid over its trigger (`alignItemWithTrigger`). */
+export const selectContent = relation("select-content")
+
 const SMALL = '[data-size="sm"]'
+
+/** A list whose rows are its own children, in no group. */
+const OWN_ROWS = ':has(> [data-slot="select-item"])'
+
+/**
+ * A group's padding, which a list of rows in no group takes too: `p-1`, but not Lyra's, whose rows
+ * meet the popup's edges; `p-1.5` in Luma and Sera.
+ */
+const GROUP_PADDING = {
+  [nova]: space[1],
+  [vega]: space[1],
+  [maia]: space[1],
+  [mira]: space[1],
+  [luma]: space["1.5"],
+  [rhea]: space[1],
+  [sera]: space["1.5"],
+}
+
+/**
+ * A row's start padding in a popup laid over its trigger. The library puts the chosen row's text
+ * where the trigger's was, so the popup's edges meet the trigger's only when both texts are as far
+ * in: the trigger's border and padding, less the group's padding. Sera's trigger has no padding
+ * to match, so its rows keep their own.
+ */
+const ALIGNED_START = {
+  [selectContent.within('[data-align-trigger="true"]')]: {
+    base: `calc(1px + ${space["2.5"]} - ${space[1]})`,
+    [vega]: `calc(1px + ${space["2.5"]} - ${space[1]})`,
+    [lyra]: `calc(1px + ${space["2.5"]})`,
+    [maia]: `calc(1px + ${space[3]} - ${space[1]})`,
+    [mira]: `calc(1px + ${space[2]} - ${space[1]})`,
+    [luma]: `calc(1px + ${space[3]} - ${space["1.5"]})`,
+    [rhea]: `calc(1px + ${space[3]} - ${space[1]})`,
+    [sera]: space[3],
+    // A row or label that leaves room for a leading icon keeps it.
+    "[data-inset]": INSET,
+  },
+}
 
 export const select = {
   // Ark UI's root (Vue, Svelte, Solid), an element Base UI's select does not draw: out of the
@@ -270,7 +315,7 @@ export const select = {
 
   // cn-select-content and the component's own classes, after `menuSurface`. A popup aligned with
   // its trigger's item opens in place, without motion (`data-[align-trigger=true]:animate-none`).
-  content: css({
+  content: css(selectContent.anchor, {
     position: "relative",
     isolation: "isolate",
     width: ANCHOR_WIDTH,
@@ -298,24 +343,20 @@ export const select = {
     maxHeight: "inherit",
     overflowX: "hidden",
     overflowY: "auto",
-    padding: 0,
+    // Rows in no group are padded as a group pads them, so they are as far in either way and a
+    // popup laid over its trigger covers the trigger's top edge.
+    padding: { base: 0, [OWN_ROWS]: GROUP_PADDING },
     outlineStyle: "none",
   }),
 
   // cn-select-group: Lyra's rows meet the popup's edges.
   group: css({
     scrollMarginBlock: space[1],
-    // `p-1`, but not Lyra's; `p-1.5` in Luma and Sera.
-    padding: {
-      [nova]: space[1],
-      [vega]: space[1],
-      [maia]: space[1],
-      [mira]: space[1],
-      [luma]: space["1.5"],
-      [rhea]: space[1],
-      [sera]: space["1.5"],
-    },
+    padding: GROUP_PADDING,
   }),
+
+  // The label's own class, over `menuLabel`: as far in as the rows under it.
+  label: css({ paddingInlineStart: ALIGNED_START }),
 
   // cn-select-item and the component's own classes, after `menuRowBase` and its padding. A last
   // `span` given as content lays out its icon and text in a row.
@@ -323,6 +364,7 @@ export const select = {
   // plain `text-sm` row the menu rows are not.
   item: css({
     width: "100%",
+    paddingInlineStart: ALIGNED_START,
     paddingInlineEnd: { [mira]: space[2] },
     paddingBlock: { [mira]: space[1] },
     lineHeight: { [mira]: leading.relaxed, [sera]: lineHeight.sm },

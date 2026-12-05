@@ -54,7 +54,7 @@ const ROW_INLINE = {
 }
 
 /** `data-inset:pl-*`: the room a row or a label leaves for a leading icon. */
-const INSET = {
+export const INSET = {
   base: space[7],
   [vega]: space[8],
   [maia]: spacing(9.5),

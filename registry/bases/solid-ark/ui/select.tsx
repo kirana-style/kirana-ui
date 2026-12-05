@@ -361,7 +361,7 @@ function SelectLabel(props: {
       asChild={local.asChild}
       data-slot="select-label"
       {...rest}
-      {...styleProps(local.class, menuLabel, local.sx)}
+      {...styleProps(local.class, menuLabel, select.label, local.sx)}
     >
       {local.children}
     </SelectItemGroupLabel>

@@ -5,6 +5,7 @@
   import { Select } from "bits-ui"
 
   import { menuLabel } from "../../../../styles/menu.styles"
+  import { select } from "../../../../styles/select.styles"
 
   // Bits' group heading: inside its group, as Base UI's label must be.
   let {
@@ -18,6 +19,6 @@
   } = $props()
 </script>
 
-<Select.GroupHeading data-slot="select-label" {...rest} sx={[menuLabel, className as Sx]}>
+<Select.GroupHeading data-slot="select-label" {...rest} sx={[menuLabel, select.label, className as Sx]}>
   {@render children?.()}
 </Select.GroupHeading>

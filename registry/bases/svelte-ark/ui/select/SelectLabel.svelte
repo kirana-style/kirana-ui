@@ -7,6 +7,7 @@
   import { SelectItemGroupLabel } from "@ark-ui/svelte"
 
   import { menuLabel } from "../../../../styles/menu.styles"
+  import { select } from "../../../../styles/select.styles"
 
   let {
     asChild,
@@ -21,6 +22,6 @@
   } = $props()
 </script>
 
-<SelectItemGroupLabel {asChild} data-slot="select-label" {...rest} sx={[menuLabel, className as Sx]}>
+<SelectItemGroupLabel {asChild} data-slot="select-label" {...rest} sx={[menuLabel, select.label, className as Sx]}>
   {@render children?.()}
 </SelectItemGroupLabel>

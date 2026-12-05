@@ -354,7 +354,9 @@ class SelectGroup {
 })
 class SelectLabel {
   readonly sx = input<SxInput>()
-  protected readonly part = computed(() => partSx(menuLabel, this.sx()))
+  protected readonly part = computed(() =>
+    partSx([menuLabel, select.label], this.sx())
+  )
 }
 
 /**

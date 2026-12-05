@@ -136,7 +136,7 @@ function SelectLabel({
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
       {...props}
-      {...styleProps(menuLabel, sx)}
+      {...styleProps(menuLabel, select.label, sx)}
     />
   )
 }
