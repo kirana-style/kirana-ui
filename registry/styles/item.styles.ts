@@ -271,7 +271,7 @@ export const item = {
     WebkitBoxOrient: "vertical",
     WebkitLineClamp: "2",
     display: "-webkit-box",
-    textAlign: "left",
+    textAlign: "start",
     color: theme.mutedForeground,
     fontSize: {
       base: fontSize.sm,

@@ -77,8 +77,8 @@ export const nativeSelect = {
       [rhea]: { [SM]: space[1] },
       [sera]: { base: space[2], [SM]: space[2] },
     },
-    paddingRight: { base: space[8], [mira]: space[6] },
-    paddingLeft: {
+    paddingInlineEnd: { base: space[8], [mira]: space[6] },
+    paddingInlineStart: {
       base: space["2.5"],
       [maia]: space[3],
       [mira]: space[2],
@@ -172,7 +172,7 @@ export const nativeSelect = {
     pointerEvents: "none",
     position: "absolute",
     top: "50%",
-    right: {
+    insetInlineEnd: {
       base: space["2.5"],
       [maia]: spacing(3.5),
       [mira]: space["1.5"],

@@ -205,6 +205,22 @@
       "reason": "`start`, upstream's `text-left`: the same in left-to-right text, and what upstream's right-to-left install writes"
     },
     {
+      "element": "div[data-slot=\"select-item\"]",
+      "property": "padding-left",
+      "reason": "in a popup laid over its trigger, a row's start padding follows the trigger's (its border and padding, less the group's), so the popup's edges meet the trigger's; upstream's popup sits 1 to 5px to one side"
+    },
+    {
+      "element": "div[data-slot=\"select-label\"]",
+      "property": "padding-left",
+      "reason": "as far in as the rows under it, whose start padding follows the trigger's in a popup laid over it"
+    },
+    {
+      "element": "",
+      "property": "text-align",
+      "route": "(accordion|alert|item)-example",
+      "reason": "`start`, upstream's `text-left` on the accordion's trigger, the alert and the item's description, which everything inside inherits: the same in left-to-right text, and what upstream's right-to-left install writes"
+    },
+    {
       "element": "p[data-slot=\"field-description\"]",
       "property": "text-align",
       "reason": "`start`, upstream's `text-left`: the same in left-to-right text, and what upstream's right-to-left install writes"

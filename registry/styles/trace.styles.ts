@@ -88,7 +88,7 @@ export const trace = {
       width: "fit-content",
       maxWidth: "100%",
       minWidth: "0",
-      textAlign: "left",
+      textAlign: "start",
       outlineStyle: "none",
       borderRadius: CORNERS,
     },
@@ -169,7 +169,7 @@ export const trace = {
     width: ICON,
     height: ICON,
     // After a title it draws in: `[[data-slot=trace-title]~&]:-ml-1`.
-    marginLeft: {
+    marginInlineStart: {
       ':is([data-slot="trace-title"] ~ *)': `calc(${space[1]} * -1)`,
     },
     [ctx.iconSize]: ICON,
@@ -215,7 +215,7 @@ export const trace = {
     cursor: "pointer",
     alignItems: "center",
     gap: space[1],
-    textAlign: "left",
+    textAlign: "start",
     outlineStyle: "none",
     borderRadius: CORNERS,
     boxShadow: { ":focus-visible": RING },
@@ -270,15 +270,15 @@ export const trace = {
       [sera]: space[3],
     },
     marginBottom: space[1],
-    marginLeft: {
+    marginInlineStart: {
       base: `calc(${space[2]} - 1px)`,
       [lyra]: `calc(${spacing(1.75)} - 1px)`,
       [mira]: `calc(${spacing(1.75)} - 1px)`,
     },
-    borderLeftWidth: "1px",
-    borderLeftColor: theme.border,
-    paddingRight: space[1],
-    paddingLeft: {
+    borderInlineStartWidth: "1px",
+    borderInlineStartColor: theme.border,
+    paddingInlineEnd: space[1],
+    paddingInlineStart: {
       base: space[4],
       [lyra]: spacing(3.75),
       [mira]: spacing(3.75),
