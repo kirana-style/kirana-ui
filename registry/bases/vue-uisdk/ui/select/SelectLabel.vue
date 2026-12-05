@@ -4,6 +4,7 @@ import { useSx } from "@kirana-style/core/vue"
 
 import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { menuLabel } from "../../../../styles/menu.styles"
+import { select } from "../../../../styles/select.styles"
 
 defineOptions({ inheritAttrs: false })
 
@@ -16,7 +17,7 @@ const { sx, attrs } = useSx()
     slot-name="select-label"
     tag="div"
     v-bind="attrs"
-    :sx="[menuLabel, sx]"
+    :sx="[menuLabel, select.label, sx]"
   >
     <slot />
   </UisdkPart>

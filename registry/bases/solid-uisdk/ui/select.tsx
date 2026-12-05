@@ -244,7 +244,7 @@ function SelectLabel(props: {
       tag="div"
       asChild={props.asChild}
       {...rest}
-      {...styleProps(props.class, menuLabel, props.sx)}
+      {...styleProps(props.class, menuLabel, select.label, props.sx)}
     >
       {props.children}
     </UisdkPart>

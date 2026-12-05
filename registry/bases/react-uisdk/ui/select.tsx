@@ -293,7 +293,7 @@ function SelectLabel({
     <SelectPrimitive.SelectGroupLabel
       {...props}
       render={slotRender(slotOf(props, "select-label"), "div", props.render)}
-      {...styleProps(menuLabel, sx)}
+      {...styleProps(menuLabel, select.label, sx)}
     />
   )
 }

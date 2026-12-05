@@ -360,7 +360,7 @@ function SelectLabel(props: {
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
       {...rest}
-      {...styleProps(props.class, menuLabel, props.sx)}
+      {...styleProps(props.class, menuLabel, select.label, props.sx)}
       render={asRender(props.asChild)}
     >
       {props.children}
