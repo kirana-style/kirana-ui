@@ -59,7 +59,7 @@ export const tooltip = {
     color: theme.background,
     transformOrigin: TRANSFORM_ORIGIN,
     // `has-data-[slot=kbd]:pr-1.5`.
-    paddingRight: { ':has([data-slot="kbd"])': space["1.5"] },
+    paddingInlineEnd: { ':has([data-slot="kbd"])': space["1.5"] },
     borderRadius: {
       base: radius.md,
       [lyra]: "0",

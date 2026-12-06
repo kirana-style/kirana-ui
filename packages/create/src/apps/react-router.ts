@@ -61,6 +61,8 @@ export default { ssr: false } satisfies Config
   },
   dependencies: [
     "@react-router/node",
+    // What the `start` script runs, once `ssr: true` gives the build a server.
+    "@react-router/serve",
     "isbot",
     "react",
     "react-dom",

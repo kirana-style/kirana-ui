@@ -331,9 +331,8 @@ export const select = {
   }),
 
   // The popup does not scroll where it holds a list that does (React Aria's list box, Base UI's
-  // and Kirana Primitives' List, the registry's own on ui-sdk, whose content is one element): a
-  // translucent popup's glass is a `::before` over the whole popup, which would scroll away with
-  // the rows.
+  // and Kirana Primitives' List, the registry's own on ui-sdk, whose content is one element): the
+  // list scrolls between the popup's scroll buttons, and one element scrolls, not two.
   popover: css({ overflowY: "hidden" }),
 
   // The list inside the popup (React Aria's list box, Ark UI's, Base UI's and Kirana Primitives'

@@ -79,8 +79,10 @@ function previewNames(): Plugin {
         return `export default ${JSON.stringify(
           Object.fromEntries(
             Object.entries(bases).map(([variant, [base, extension]]) => {
+              // No watch on the folder: Vite reads a watched path as an import of the module,
+              // and a folder does not resolve (the page answered 500 in development). A new
+              // block or example shows after the dev server restarts.
               const blocks = `${REGISTRY}bases/${base}/blocks`
-              this.addWatchFile(blocks)
               return [
                 variant,
                 existsSync(blocks)
@@ -110,7 +112,6 @@ function previewNames(): Plugin {
           const folder = `${REGISTRY}bases/${bases}/examples`
           const blocks = `${REGISTRY}bases/${bases}/blocks`
           const charts = `${REGISTRY}bases/${bases}/charts`
-          this.addWatchFile(folder)
           return [
             variant,
             [

@@ -140,7 +140,7 @@ export const accordion = {
       [sera]: "0",
     },
     outlineStyle: "none",
-    textAlign: "left",
+    textAlign: "start",
     fontSize: {
       base: fontSize.sm,
       [lyra]: fontSize.xs,

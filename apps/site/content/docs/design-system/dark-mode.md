@@ -319,8 +319,12 @@ mode.
 ## 6. Read it on a server
 
 A framework that renders the page on a server can write `data-mode` into the HTML itself, from the
-cookie on the request, so the page arrives in the reader's mode with no script at all. On
-TanStack Start (`--template @kirana/tanstack-start--none--eslint`), add the same two components,
+cookie on the request, so the page arrives in the reader's mode with no script at all. The
+sections below are TanStack Start, Next.js and React Router.
+
+### On TanStack Start
+
+In `--template @kirana/tanstack-start--none--eslint`, add the same two components,
 and copy `src/lib/theme.ts` and `src/components/mode-toggle.tsx` as they are above. Then read the
 cookie on the server, and from `document.cookie` in the browser:
 
@@ -416,11 +420,107 @@ function Home() {
 chose Dark (view the page's source, not the inspector). A request with no cookie, or a cookie
 naming no mode, gets `data-mode="system"`.
 
-The same holds on any server: read the `Cookie` header with `readMode(request.headers.get("cookie"))`
+### On Next.js
+
+The root layout is a server component, so it can read the cookie itself. In
+`--template @kirana/next-turbopack--none--eslint`, make the layout `async`, read the cookie with
+`cookies()` and write the mode on `<html>`, in place of the script and `suppressHydrationWarning`.
+Keep the other attributes `init` put on `<html>`:
+
+```tsx title="app/layout.tsx"
+import type { Metadata } from "next"
+import { cookies } from "next/headers"
+
+import { isMode, MODE_COOKIE } from "../lib/theme"
+import "./globals.css"
+
+export const metadata: Metadata = { title: "Kirana on Next.js" }
+
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const saved = (await cookies()).get(MODE_COOKIE)?.value
+  const mode = isMode(saved) ? saved : "system"
+  return (
+    <html lang="en" data-mode={mode} /* …and the attributes `init` wrote */>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+**You should see** `data-mode="dark"` in the page's source after you chose Dark, and no script in
+`<head>`.
+
+Reading a cookie in the root layout has a cost: Next.js then renders every page on each request,
+none at build time (`next build` marks the routes `ƒ`, dynamic). A site that wants its pages
+prerendered keeps the script of step 5 instead.
+
+### On React Router
+
+The template builds static files (`ssr: false` in `react-router.config.ts`), which have no request
+to read. Set `ssr: true` there, and the build has a server, which `npm run start` runs. The root
+route's `loader` then reads the cookie and `Layout` writes the mode, in place of the script and
+`suppressHydrationWarning`:
+
+```tsx title="app/root.tsx"
+import "@kirana-style/core/stylesheet.css"
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useRouteLoaderData,
+} from "react-router"
+
+import type { Route } from "./+types/root"
+import { readMode } from "./lib/theme"
+
+/** The saved mode, from the request's `Cookie` header. */
+export function loader({ request }: Route.LoaderArgs) {
+  return { mode: readMode(request.headers.get("cookie")) }
+}
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  // No data when the root's own loader failed: the system's mode then.
+  const data = useRouteLoaderData<typeof loader>("root")
+  return (
+    <html
+      lang="en"
+      data-mode={data?.mode ?? "system"} /* …and the attributes `init` wrote */
+    >
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>Kirana on React Router</title>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  )
+}
+
+export default function App() {
+  return <Outlet />
+}
+```
+
+**You should see** the same as on Next.js: `data-mode` in the page's source, and no script.
+
+### On any other server
+
+Read the `Cookie` header with `readMode(request.headers.get("cookie"))`
 and write the result on `<html>`. A page that is prerendered at build time has no request to read:
 give it the script of step 5, and render `<html>` with `suppressHydrationWarning` on React, since
-the script changes `<html>` before React hydrates it. The Next.js and React Router templates do
-that, with the script as `MODE_SCRIPT` from `lib/theme.ts`:
+the script changes `<html>` before React hydrates it. The Next.js and React Router templates start
+that way, since their pages are prerendered, with the script as `MODE_SCRIPT` from `lib/theme.ts`:
 
 ```tsx
 <html lang="en" suppressHydrationWarning>

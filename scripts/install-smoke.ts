@@ -4,7 +4,8 @@
  * the registry package, which fetches the skeleton this checkout composed and packed
  * (`vp run templates`), installs it, and installs the design system in the app at that style's
  * preset (in a workspace, into `packages/ui`); then the slice added with `kirana-style ui add`
- * from the registry this checkout built, and the project formatted, linted, type-checked and
+ * from the registry this checkout built, and the project type-checked before its first build, then
+ * formatted, checked in the order its README gives (and with `vp run prepush` where Vite+ checks it) and
  * built with the skeleton's own scripts, its lockfile validated. The colour axes are checked to
  * hold the design's values only (the `kirana` item's per-value builds), and again after
  * `ui preset` to another design and back. Exits non-zero on the first failure.
@@ -66,6 +67,7 @@ import {
   projectSteps,
   templateReference,
 } from "../packages/create/src/commands"
+import { CHECKS } from "../packages/create/src/guide"
 import { ICON_LIBRARIES } from "../registry/core/config"
 import { encodePreset, readDesignSystem } from "../registry/core/preset"
 import { ENFORCED, audit, choicesAsAsked, report } from "./install-audit"
@@ -654,6 +656,14 @@ async function install(asked: string): Promise<Outcome> {
   // The style's preset has the default colours, whose values are the tokens' own: no entries,
   // and Neutral alone in each palette.
   expectColours(project, [], "installed")
+  const scripts = (
+    JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
+      scripts: Record<string, string>
+    }
+  ).scripts
+  // Types before the first build, as a reader's editor reads them: a framework that writes its
+  // types while it builds (a route tree, a generated `env.d.ts`) must ship what `typecheck` needs.
+  if (scripts.typecheck) await script(root, "typecheck")
   await script(root, "build")
   console.log(`install: stylesheets ${stylesheetSize(app, example.output)}`)
   // Another design's colours replace the modules, and coming back leaves none of them. Before the
@@ -687,17 +697,24 @@ async function install(asked: string): Promise<Outcome> {
   await script(root, "build")
   await kiranaStyle(app, "ui", "preset", preset)
   expectColours(project, [], `back at ${preset}`)
-  // The skeleton's own scripts, from the root: the installed files formatted (so `lint` and
-  // `typecheck` read them as the reader would commit them), linted, type-checked and built again.
-  const scripts = (
-    JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
-      scripts: Record<string, string>
-    }
-  ).scripts
-  for (const name of ["format", "lint", "typecheck"])
-    if (scripts[name]) await script(root, name)
-  if (scripts.check) await script(root, "check")
-  await script(root, "build")
+  // The skeleton's own scripts, from the root, in the one order its README and `AGENTS.md` give
+  // (`CHECKS`): the installed files formatted first, so the checks read them as the reader would
+  // commit them. Then `prepush`, the one task a project Vite+ checks runs before a push.
+  for (const name of CHECKS[skeleton.tooling]) {
+    if (!scripts[name])
+      fail(`${asked} has no "${name}" script, which its README names`)
+    await script(root, name)
+  }
+  // A task in `vite.config.ts`, not a script: the push hook's own command (`.vite-hooks/pre-push`).
+  if (skeleton.tooling === "vite-plus")
+    await (runner && runner !== "bun"
+      ? run(
+          root,
+          "sh",
+          "-c",
+          commandLines([{ exec: "vp run prepush" }], runner)[0]!
+        )
+      : run(root, "bunx", "vp", "run", "prepush"))
   if (SCREENSHOTS)
     outcome.screenshot = await screenshot(SCREENSHOTS, asked, {
       app,

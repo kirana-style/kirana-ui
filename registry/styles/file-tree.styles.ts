@@ -31,7 +31,11 @@ export const fileTree = {
   }),
   content: css({
     marginTop: { "*": null, base: space[1] },
-    marginLeft: { "*": null, base: space[5], [axes.style.lyra]: space[4] },
+    marginInlineStart: {
+      "*": null,
+      base: space[5],
+      [axes.style.lyra]: space[4],
+    },
   }),
   entries: css({ display: "flex", flexDirection: "column", gap: space[1] }),
   file: css({
