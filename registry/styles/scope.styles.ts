@@ -113,7 +113,7 @@ const END = {
  */
 export const joinedInButtonGroup = {
   zIndex: { [IN_BUTTON_GROUP]: { ":focus-visible": 10 } },
-  borderTopLeftRadius: {
+  borderStartStartRadius: {
     [IN_BUTTON_GROUP]: {
       [PART]: {
         [ROW_LATER]: "0",
@@ -123,7 +123,7 @@ export const joinedInButtonGroup = {
       },
     },
   },
-  borderTopRightRadius: {
+  borderStartEndRadius: {
     [IN_BUTTON_GROUP]: {
       [PART]: {
         [IN_ROW]: { base: "0", [LAST]: END },
@@ -134,7 +134,7 @@ export const joinedInButtonGroup = {
       },
     },
   },
-  borderBottomLeftRadius: {
+  borderEndStartRadius: {
     [IN_BUTTON_GROUP]: {
       [PART]: {
         [ROW_LATER]: "0",
@@ -144,7 +144,7 @@ export const joinedInButtonGroup = {
       },
     },
   },
-  borderBottomRightRadius: {
+  borderEndEndRadius: {
     [IN_BUTTON_GROUP]: {
       [PART]: {
         [IN_ROW]: { base: "0", [LAST]: END },
@@ -155,7 +155,7 @@ export const joinedInButtonGroup = {
       },
     },
   },
-  borderLeftWidth: {
+  borderInlineStartWidth: {
     [IN_BUTTON_GROUP]: { [ROW_LATER]: "0", [ARK_ROW_LATER]: "0" },
   },
   borderTopWidth: {

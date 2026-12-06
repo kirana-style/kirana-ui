@@ -19,7 +19,7 @@ import { addProbe } from "./check"
 import type { Classify } from "./flatten"
 import { flattenHandle } from "./flatten"
 import type { StyleHandle, StyleObject } from "./kirana-stub"
-import { mergeStyles } from "./styles"
+import { isNestedStyleKey, mergeStyles } from "./styles"
 
 /** Where a composition starts: the character after it is its first argument. */
 const OPENERS = /styleProps\(|sx=\{\[|:sx="\[/g
@@ -96,6 +96,30 @@ export function compositionsOf(
   return compositions
 }
 
+const isObject = (value: unknown): value is StyleObject =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+/**
+ * A composition whole: a reset (`"*": null`) that met nothing earlier is spent, as Kirana spends
+ * it at the use site. Left in the one object a probe is, it would drop the property's longhands
+ * (an input group's `borderRadius` reset, and the corners a button group joins).
+ */
+function spent(style: StyleObject): StyleObject {
+  const whole: StyleObject = {}
+  for (const [key, value] of Object.entries(style)) {
+    if (!isObject(value)) whole[key] = value
+    else if (isNestedStyleKey(key)) whole[key] = spent(value)
+    else if (value["*"] === null) {
+      const { "*": _, ...entries } = value
+      const keys = Object.keys(entries)
+      if (keys.length === 0) continue
+      whole[key] =
+        keys.length === 1 && keys[0] === "base" ? entries.base : entries
+    } else whole[key] = value
+  }
+  return whole
+}
+
 /** Each composition, and each style nested in it, as a probe: merged live, and merged flattened. */
 export function compositionProbes(
   compositions: Map<string, Composition>,
@@ -109,11 +133,13 @@ export function compositionProbes(
     addProbe(
       probes,
       key,
-      composed.map(merged).reduce(mergeStyles, {} as StyleObject),
+      spent(composed.map(merged).reduce(mergeStyles, {} as StyleObject)),
       (classify: Classify) =>
-        composed
-          .map((h) => merged(flattenHandle(h, classify)))
-          .reduce(mergeStyles, {} as StyleObject)
+        spent(
+          composed
+            .map((h) => merged(flattenHandle(h, classify)))
+            .reduce(mergeStyles, {} as StyleObject)
+        )
     )
   }
   return probes

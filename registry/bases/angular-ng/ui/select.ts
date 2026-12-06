@@ -330,6 +330,7 @@ class SelectValue {
       role="listbox"
       [attr.id]="listId"
       style="position: relative; max-height: 100%; overflow: hidden auto"
+      [sx]="listStyle"
       (scroll)="measure()"
     >
       <ng-content />
@@ -372,6 +373,8 @@ class SelectContent {
   )
   private readonly listElement =
     viewChild.required<ElementRef<HTMLElement>>("list")
+  // Rows in no group are padded as a group pads them (`select.list`).
+  protected readonly listStyle = select.list
   protected readonly scrollUp = [
     select.scrollButton,
     select.scrollUp,

@@ -30,6 +30,12 @@ monorepo, on pnpm whatever starts it, is packed once with the file; `scripts/ins
 (`vp run install`) runs Get Code's command against them, then `add` and the skeleton's `format`, `lint`,
 `typecheck` and `build` scripts.
 
+Each skeleton is packed in its own formatter's layout: `scripts/format-skeleton.ts` writes its files to a
+folder, runs the tooling's formatter there with the skeleton's settings (Prettier, Oxfmt, Biome, or Oxfmt
+with Vite+'s `fmt` options) and packs what it leaves, so a new project's `format:check` passes on what the
+template wrote. The formatters are this repository's development dependencies at the skeletons' releases
+(`versions.ts`); the step fails when one has moved apart.
+
 A project Vite+ checks (as its tooling, alone or in its monorepo) is run with Vite+ throughout:
 `.node-version` (`NODE_VERSION`) and `packageManager` (filled by `init`) for `vp` to read,
 `prepare: vp config` with `.vite-hooks/pre-commit` (`vp staged`) and `pre-push` (`vp run prepush`),

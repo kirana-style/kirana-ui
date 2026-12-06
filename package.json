@@ -13,12 +13,16 @@
     "clean": "vp cache clean"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.6",
     "@kirana-style/eslint-plugin": "catalog:",
     "@tanstack/intent": "catalog:",
     "@types/node": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "kirana-style": "catalog:",
+    "oxfmt": "0.81.0",
     "playwright": "catalog:",
+    "prettier": "3.9.10",
+    "prettier-plugin-svelte": "4.1.1",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
