@@ -480,6 +480,12 @@ export const VITE_PLUS_HOOKS: Record<string, string> = {
 /** The scripts `prepush` runs, in the order a project's guide names them after `format`. */
 export const PREPUSH = ["check", "styles", "typecheck", "build"]
 
+/** Vite+'s `fmt` options as data: what `vitePlusOptions` writes into `vite.config.ts`. */
+export const vitePlusFmt = (app: AppSkeleton) => ({
+  ...PRETTIER,
+  ignorePatterns: anywhere(unchecked(app), "/**", uncheckedFiles(app)),
+})
+
 /**
  * Vite+'s `fmt`, `lint`, `staged` and `run` options, as `defineConfig` from `vite-plus` takes
  * them.

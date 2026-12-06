@@ -28,6 +28,7 @@ import {
 import { everySkeleton, skeletonId } from "../packages/create/src/choices"
 import { composeProject, packedManagers } from "../packages/create/src/compose"
 import { tar } from "../packages/create/src/tar"
+import { formatSkeleton, formatterVersions } from "./format-skeleton"
 
 const ROOT = join(import.meta.dirname, "..")
 const out = join(
@@ -53,18 +54,29 @@ let bytes = 0
 const archiveOf = (id: string, manager?: string) =>
   manager ? `${id}.${manager}.tgz` : `${id}.tgz`
 let archives = 0
+formatterVersions()
+const jobs: (() => Promise<void>)[] = []
 for (const skeleton of skeletons) {
   const id = skeletonId(skeleton)
   for (const manager of packedManagers(skeleton)) {
-    const archive = gzipSync(
-      tar(composeProject(skeleton, versions, { manager }), id),
-      { level: 9 }
-    )
-    writeFileSync(join(out, archiveOf(id, manager)), archive)
-    bytes += archive.length
-    archives++
+    jobs.push(async () => {
+      const files = await formatSkeleton(
+        skeleton,
+        composeProject(skeleton, versions, { manager })
+      )
+      const archive = gzipSync(tar(files, id), { level: 9 })
+      writeFileSync(join(out, archiveOf(id, manager)), archive)
+      bytes += archive.length
+      archives++
+    })
   }
 }
+// Each skeleton goes through its own formatter (`format-skeleton.ts`), a few at a time.
+await Promise.all(
+  Array.from({ length: 6 }, async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) await job()
+  })
+)
 /** A skeleton's archives apart, by package manager (`files` in the schema), if it has any. */
 const filesOf = (skeleton: (typeof skeletons)[number]) => {
   const apart = packedManagers(skeleton).filter(
