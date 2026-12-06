@@ -102,7 +102,7 @@ export const bubble = {
     minWidth: "0",
     overflow: "hidden",
     overflowWrap: "break-word",
-    textAlign: { ":is(button)": "left" },
+    textAlign: { ":is(button)": "start" },
     transitionProperty: {
       ":is(button, a)": "color, background-color, border-color",
     },

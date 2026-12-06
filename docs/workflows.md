@@ -464,6 +464,12 @@ framework's second base is named after a slash (`--framework vue/reka` loads
 `/preview/vue/reka/`). Its reviewed differences are
 `conformance/framework-differences.json`.
 
+A right-to-left demo (`avatar-rtl`) is left to right until its preview is given
+a language, so name one: `--framework vue --pages avatar-rtl --lang ar`. Both
+pages are then read in Arabic. These demos have no upstream side to run against:
+shadcn/ui shows them inside its docs pages only, so React's are compared with
+upstream's by hand, element by element, when a style's sides change.
+
 A component on another framework follows React's file of the same name, and
 keeps its parts' `data-slot`s, so the harness pairs them. On Ark UI (Vue,
 Svelte and Solid):

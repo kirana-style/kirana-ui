@@ -6,7 +6,7 @@ import "@workspace/registry/styles/reset.css"
 import "@workspace/registry/styles/typeset.css"
 import { signal } from "@angular/core"
 import { bootstrapApplication } from "@angular/platform-browser"
-import { loadDesignFonts } from "@workspace/fonts"
+import { loadDesignFonts, loadLanguageFont } from "@workspace/fonts"
 import { props } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { DEFAULT_DESIGN_SYSTEM } from "@workspace/registry/core/config"
@@ -31,13 +31,19 @@ document.body.className = props(page.body).className as string
 const iconLibrary = signal<IconLibrary>(DEFAULT_DESIGN_SYSTEM.iconLibrary)
 // A right-to-left demo's language; one that the URL does not name is the demo's own.
 const language = signal<Language | undefined>(undefined)
+/** A right-to-left demo's family (Noto Sans Arabic or Hebrew), as upstream's previews read them. */
+function loadLanguage(next: Language | undefined) {
+  if (next && next !== "en") void loadLanguageFont(next)
+}
 const first = followPageDesign((next) => {
   void loadDesignFonts(next.system)
   iconLibrary.set(next.system.iconLibrary)
   language.set(next.options.language)
+  loadLanguage(next.options.language)
 })
 iconLibrary.set(first.system.iconLibrary)
 language.set(first.options.language)
+loadLanguage(first.options.language)
 void loadDesignFonts(first.system)
 
 void bootstrapApplication(App, {
