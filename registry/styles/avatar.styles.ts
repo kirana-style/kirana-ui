@@ -124,7 +124,7 @@ export const avatar = {
   // from the default size up.
   badge: css({
     position: "absolute",
-    right: 0,
+    insetInlineEnd: 0,
     bottom: 0,
     zIndex: 10,
     display: "inline-flex",
