@@ -244,7 +244,7 @@ export const sheet = {
   close: css({
     position: "absolute",
     top: { base: space[4], [nova]: space[3], [lyra]: space[3] },
-    right: { base: space[4], [nova]: space[3], [lyra]: space[3] },
+    insetInlineEnd: { base: space[4], [nova]: space[3], [lyra]: space[3] },
     backgroundColor: {
       [luma]: theme.secondary,
       [rhea]: theme.secondary,

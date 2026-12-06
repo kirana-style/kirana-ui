@@ -404,7 +404,7 @@ export const sidebar = {
         [sidebarScope.after('[data-variant="inset"]')]: space[2],
       },
     },
-    marginLeft: {
+    marginInlineStart: {
       [breakpoint.md]: {
         [sidebarScope.after('[data-variant="inset"]')]: {
           base: "0",
@@ -851,8 +851,8 @@ export const sidebar = {
     marginInline: space["3.5"],
     paddingInline: space["2.5"],
     paddingBlock: space["0.5"],
-    translate: "1px",
-    borderLeftWidth: "1px",
+    translate: { base: "1px", ":dir(rtl)": "-1px" },
+    borderInlineStartWidth: "1px",
     borderColor: theme.sidebarBorder,
   }),
   menuSubItem: css({ position: "relative" }),
@@ -866,7 +866,7 @@ export const sidebar = {
     gap: space[2],
     overflow: "hidden",
     outlineStyle: "none",
-    translate: "-1px",
+    translate: { base: "-1px", ":dir(rtl)": "1px" },
     paddingInline: {
       base: space[2],
       [luma]: space[3],

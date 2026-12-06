@@ -30,20 +30,29 @@ const arrow = {
 } as const
 
 /**
- * Between the arrows, across a vertical carousel: `left-1/2 -translate-x-1/2 rotate-90`. Pressed,
+ * Between the arrows, across a vertical carousel: `start-1/2 -translate-x-1/2 rotate-90`, the
+ * other way in a right-to-left carousel (`rtl:translate-x-1/2`). Pressed,
  * the arrow keeps its centring as it presses in 1px (Button's `active:translate-y-px`, which
  * Tailwind composes; Button's own pressed `translate` would drop the `-50%`).
  */
 const across = {
-  left: "50%",
-  translate: { "*": null, base: "-50% 0", ":active": "-50% 1px" },
+  insetInlineStart: "50%",
+  translate: {
+    "*": null,
+    base: "-50% 0",
+    ":active": "-50% 1px",
+    ":dir(rtl)": { base: "50% 0", ":active": "50% 1px" },
+  },
   rotate: "90deg",
 } as const
 
 export const carousel = {
   root: css({ position: "relative" }),
   viewport: css({ overflow: "hidden" }),
-  content: css({ display: "flex", marginLeft: `calc(${space[4]} * -1)` }),
+  content: css({
+    display: "flex",
+    marginInlineStart: `calc(${space[4]} * -1)`,
+  }),
   contentVertical: css({
     display: "flex",
     flexDirection: "column",
@@ -54,7 +63,7 @@ export const carousel = {
     flexShrink: 0,
     flexGrow: 0,
     flexBasis: "100%",
-    paddingLeft: space[4],
+    paddingInlineStart: space[4],
   }),
   itemVertical: css({
     minWidth: "0",
@@ -68,7 +77,7 @@ export const carousel = {
     ...arrow,
     top: "0",
     bottom: "0",
-    left: `calc(${space[12]} * -1)`,
+    insetInlineStart: `calc(${space[12]} * -1)`,
     marginBlock: "auto",
   }),
   previousVertical: css({
@@ -81,7 +90,7 @@ export const carousel = {
     ...arrow,
     top: "0",
     bottom: "0",
-    right: `calc(${space[12]} * -1)`,
+    insetInlineEnd: `calc(${space[12]} * -1)`,
     marginBlock: "auto",
   }),
   nextVertical: css({

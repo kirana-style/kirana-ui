@@ -159,7 +159,7 @@ function SelectContent(props: {
         props.sx
       )}
     >
-      {/* ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so a translucent popup's glass (its `::before`) stays behind them instead of scrolling away. */}
+      {/* ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so the popup's scroll buttons and edges stay where they are. */}
       <div role="presentation" data-slot="select-list" sx={select.list}>
         {props.children}
       </div>
