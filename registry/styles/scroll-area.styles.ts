@@ -67,8 +67,8 @@ export const scrollArea = {
     width: { [VERTICAL]: spacing(2.5) },
     borderTopWidth: { [HORIZONTAL]: "1px" },
     borderTopColor: { [HORIZONTAL]: "transparent" },
-    borderLeftWidth: { [VERTICAL]: "1px" },
-    borderLeftColor: { [VERTICAL]: "transparent" },
+    borderInlineStartWidth: { [VERTICAL]: "1px" },
+    borderInlineStartColor: { [VERTICAL]: "transparent" },
   }),
 
   // cn-scroll-area-thumb

@@ -43,7 +43,7 @@ const { sx, attrs } = useSx()
         :sx="[popupMotion, menuSurface, select.content, select.popover, sx]"
       >
         <SelectScrollButton direction="up" />
-        <!-- The list scrolls, not the popup: a translucent popup's glass (its `::before`) then stays behind the rows instead of scrolling away with them. -->
+        <!-- The list scrolls, not the popup, whose scroll buttons and edges then stay where they are. -->
         <Select.List :sx="select.list">
           <slot />
         </Select.List>

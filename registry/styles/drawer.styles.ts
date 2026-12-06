@@ -500,7 +500,7 @@ export const drawer = {
     },
     paddingInline: space[4],
     paddingTop: space[4],
-    textAlign: { [IN_Y]: "center", [breakpoint.md]: "left" },
+    textAlign: { [IN_Y]: "center", [breakpoint.md]: "start" },
   }),
 
   // cn-drawer-footer-base and the component's own classes.

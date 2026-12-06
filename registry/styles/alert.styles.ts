@@ -134,12 +134,12 @@ export const alert = {
         width: { base: space[4], [mira]: spacing(3.5) },
         height: { base: space[4], [mira]: spacing(3.5) },
       },
-      // Sera's bar down the left edge, in the variant's colour.
+      // Sera's bar down the start edge, in the variant's colour.
       "::after": {
         content: { [sera]: '""' },
         position: "absolute",
         insetBlock: "-1px",
-        left: "-1px",
+        insetInlineStart: "-1px",
         width: spacing(0.5),
       },
     },
@@ -203,7 +203,7 @@ export const alert = {
       [rhea]: spacing(2.5),
       [sera]: spacing(2.5),
     },
-    right: {
+    insetInlineEnd: {
       base: space[2],
       [vega]: space[3],
       [lyra]: spacing(1.25),

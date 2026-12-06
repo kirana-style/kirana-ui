@@ -278,7 +278,7 @@ function carried(element: HTMLElement) {
               remixicon="RiArrowUpSLine"
             ></svg>
           </div>
-          <!-- The list scrolls, not the popup: a translucent popup's glass (its ::before) then stays behind the rows instead of scrolling away with them. -->
+          <!-- The list scrolls, not the popup, whose scroll buttons and edges then stay where they are. -->
           <div kpSelectList [class]="list"><ng-content /></div>
           <div
             *kpSelectScrollDownArrow

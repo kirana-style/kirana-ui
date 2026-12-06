@@ -116,8 +116,7 @@ function SelectContent({
           )}
         >
           <SelectScrollUpButton />
-          {/* The list scrolls, not the popup: a translucent popup's glass (its `::before`) then
-              stays behind the rows instead of scrolling away with them. */}
+          {/* The list scrolls, not the popup, whose scroll buttons and edges then stay where they are. */}
           <SelectPrimitive.List {...styleProps(select.list)}>
             {children}
           </SelectPrimitive.List>
