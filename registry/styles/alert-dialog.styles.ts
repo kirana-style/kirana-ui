@@ -178,7 +178,7 @@ export const alertDialog = {
         [sera]: space[6],
       },
     },
-    textAlign: { base: "center", [breakpoint.sm]: { [DEFAULT]: "left" } },
+    textAlign: { base: "center", [breakpoint.sm]: { [DEFAULT]: "start" } },
   }),
 
   // cn-alert-dialog-media: two rows tall beside the text from `sm`.

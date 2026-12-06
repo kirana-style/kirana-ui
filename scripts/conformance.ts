@@ -26,6 +26,8 @@
  * UI also has. Their reviewed differences are `conformance/framework-differences.json`.
  * `--reference kirana` compares with React's Kirana Primitives pages instead, for the components only the
  * Kirana Primitives bases have.
+ * `--lang ar` reads both pages in that language, for the `-rtl` demos, which are left to right
+ * without it (upstream shows them inside its docs pages only, so they have no upstream side).
  *
  * Upstream's captures are cached between runs (`node_modules/.cache/kirana-ui-conformance`, by the
  * manifest's pin; `CONFORMANCE_CACHE` to move it): upstream needs serving only for a page not
@@ -79,6 +81,9 @@ const { values } = parseArgs({
     // React's base a framework's pages are compared with: Base UI's, or another (`kirana`) for
     // the items only that base has.
     reference: { type: "string" },
+    // The language a right-to-left demo is read in (`ar`, `he`), with `--framework`: the preview
+    // is left to right without it.
+    lang: { type: "string" },
   },
 })
 const changedFrom = values.changed ? (values.since ?? "origin/main") : undefined
@@ -123,6 +128,12 @@ const framework =
     : undefined
 if (values.framework && !framework) {
   console.error(`conformance: no framework ${values.framework}`)
+  process.exit(2)
+}
+if (values.lang && !framework) {
+  console.error(
+    "conformance: --lang takes --framework (upstream has no page for a -rtl demo)"
+  )
   process.exit(2)
 }
 if (framework && values.changed) {
@@ -383,7 +394,7 @@ function frameworkRoutes() {
     .flatMap((name) =>
       styles.map(
         (style) =>
-          `/preview/${frameworkName}/${base}/${name}?preset=${PRESETS[style]}`
+          `/preview/${frameworkName}/${base}/${name}?preset=${PRESETS[style]}${values.lang ? `&lang=${values.lang}` : ""}`
       )
     )
 }

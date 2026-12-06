@@ -100,6 +100,24 @@ const TRIGGER_BOX = {
   },
 } as const
 
+/** The trigger's padding, which a link wearing its look takes too. */
+const TRIGGER_PADDING = {
+  inline: {
+    base: space["2.5"],
+    [vega]: space[4],
+    [maia]: spacing(4.5),
+    [luma]: spacing(4.5),
+    [sera]: spacing(4.5),
+  },
+  block: {
+    base: space["1.5"],
+    [vega]: space[2],
+    [maia]: space["2.5"],
+    [luma]: space["2.5"],
+    [sera]: space["2.5"],
+  },
+} as const
+
 export const navigationMenu = {
   // cn-navigation-menu and the component's own classes.
   root: css({
@@ -138,20 +156,8 @@ export const navigationMenu = {
       [rhea]: radius["2xl"],
       [sera]: "0",
     },
-    paddingInline: {
-      base: space["2.5"],
-      [vega]: space[4],
-      [maia]: spacing(4.5),
-      [luma]: spacing(4.5),
-      [sera]: spacing(4.5),
-    },
-    paddingBlock: {
-      base: space["1.5"],
-      [vega]: space[2],
-      [maia]: space["2.5"],
-      [luma]: space["2.5"],
-      [sera]: space["2.5"],
-    },
+    paddingInline: TRIGGER_PADDING.inline,
+    paddingBlock: TRIGGER_PADDING.block,
     fontSize: { base: fontSize.sm, [lyra]: fontSize.xs, [mira]: fontSize.xs },
     lineHeight: {
       base: lineHeight.sm,
@@ -161,9 +167,15 @@ export const navigationMenu = {
   }),
 
   // The trigger's look for a link in the bar, laid over the link's own (`navigationMenuTriggerStyle`):
-  // upstream's link rule follows the trigger's, so the link keeps its padding, corners and text,
-  // and takes the trigger's box, weight and open colour.
-  triggerLook: css(TRIGGER_BOX),
+  // the trigger's box, weight, open colour and padding, as an installed component merges them
+  // (`px-2.5 py-1.5` over the link's `p-2`); the link's corners and text are the trigger's already.
+  // Different from upstream's preview route on purpose, where the link's rule follows the
+  // trigger's and its padding stays.
+  triggerLook: css({
+    ...TRIGGER_BOX,
+    paddingInline: { "*": null, ...TRIGGER_PADDING.inline },
+    paddingBlock: { "*": null, ...TRIGGER_PADDING.block },
+  }),
 
   // cn-navigation-menu-trigger-icon: turned over while its menu is open.
   triggerIcon: css({

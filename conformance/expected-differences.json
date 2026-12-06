@@ -217,8 +217,8 @@
     {
       "element": "",
       "property": "text-align",
-      "route": "(accordion|alert|item)-example",
-      "reason": "`start`, upstream's `text-left` on the accordion's trigger, the alert and the item's description, which everything inside inherits: the same in left-to-right text, and what upstream's right-to-left install writes"
+      "route": "(accordion|alert|alert-dialog|bubble|item)-example",
+      "reason": "`start`, upstream's `text-left` on the accordion's trigger, the alert, the alert dialog's header, a bubble that is a button and the item's description, which everything inside inherits: the same in left-to-right text, and what upstream's right-to-left install writes"
     },
     {
       "element": "p[data-slot=\"field-description\"]",
@@ -972,6 +972,54 @@
       "element": "div[data-slot=\"combobox-content\"]",
       "property": "scale",
       "reason": "the open popup rests at `scale: 1` after its transition, where upstream's keyframes leave `none`: the same drawing"
+    },
+    {
+      "element": "a[data-slot=\"navigation-menu-link\"]",
+      "property": "padding-left",
+      "route": "navigation-menu-example",
+      "reason": "a link wearing the trigger's look (`navigationMenuTriggerStyle()`) takes the trigger's padding, as an installed component merges the two (`px-2.5 py-1.5` over the link's `p-2`) and upstream's docs pages draw it; its preview route orders the link's rule after the trigger's, so the link's padding stays there"
+    },
+    {
+      "element": "a[data-slot=\"navigation-menu-link\"]",
+      "property": "padding-right",
+      "route": "navigation-menu-example",
+      "reason": "a link wearing the trigger's look (`navigationMenuTriggerStyle()`) takes the trigger's padding, as an installed component merges the two (`px-2.5 py-1.5` over the link's `p-2`) and upstream's docs pages draw it; its preview route orders the link's rule after the trigger's, so the link's padding stays there"
+    },
+    {
+      "element": "a[data-slot=\"navigation-menu-link\"]",
+      "property": "padding-top",
+      "route": "navigation-menu-example",
+      "reason": "a link wearing the trigger's look (`navigationMenuTriggerStyle()`) takes the trigger's padding, as an installed component merges the two (`px-2.5 py-1.5` over the link's `p-2`) and upstream's docs pages draw it; its preview route orders the link's rule after the trigger's, so the link's padding stays there"
+    },
+    {
+      "element": "a[data-slot=\"navigation-menu-link\"]",
+      "property": "padding-bottom",
+      "route": "navigation-menu-example",
+      "reason": "a link wearing the trigger's look (`navigationMenuTriggerStyle()`) takes the trigger's padding, as an installed component merges the two (`px-2.5 py-1.5` over the link's `p-2`) and upstream's docs pages draw it; its preview route orders the link's rule after the trigger's, so the link's padding stays there"
+    },
+    {
+      "element": "a[data-slot=\"navigation-menu-link\"]",
+      "property": "width",
+      "route": "navigation-menu-example",
+      "reason": "a link wearing the trigger's look (`navigationMenuTriggerStyle()`) takes the trigger's padding, as an installed component merges the two (`px-2.5 py-1.5` over the link's `p-2`) and upstream's docs pages draw it; its preview route orders the link's rule after the trigger's, so the link's padding stays there"
+    },
+    {
+      "element": "li[data-slot=\"navigation-menu-item\"]",
+      "property": "width",
+      "route": "navigation-menu-example",
+      "reason": "the item of that link, as wide as it"
+    },
+    {
+      "element": "ul[data-slot=\"navigation-menu-list\"]",
+      "property": "width",
+      "route": "navigation-menu-example",
+      "reason": "the list holding that link, wider by its padding"
+    },
+    {
+      "element": "nav[data-slot=\"navigation-menu\"]",
+      "property": "width",
+      "route": "navigation-menu-example",
+      "reason": "the menu holding that link, wider by its padding"
     },
     {
       "element": "div[data-slot=\"navigation-menu-content\"]",
