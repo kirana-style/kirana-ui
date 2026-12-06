@@ -87,9 +87,14 @@ export const breadcrumb = {
   // cn-breadcrumb-page
   page: css({ color: theme.foreground, fontWeight: fontWeight.normal }),
 
-  // cn-breadcrumb-separator: its chevron is `size-3.5`.
+  // cn-breadcrumb-separator: its chevron is `size-3.5`, and points the other way in a
+  // right-to-left page (`rtl:rotate-180`).
   separator: css({
-    [select.child("svg")]: { width: space["3.5"], height: space["3.5"] },
+    [select.child("svg")]: {
+      width: space["3.5"],
+      height: space["3.5"],
+      rotate: { "&:dir(rtl)": "180deg" },
+    },
   }),
 
   // cn-breadcrumb-ellipsis and the component's own classes; Mira's is smaller.

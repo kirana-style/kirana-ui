@@ -3,6 +3,7 @@ import { SxDirective } from "@kirana-style/angular"
 import { useTranslation } from "../components/language-selector"
 import type { Translations } from "../components/language-selector"
 import { css } from "@kirana-style/core"
+import { axes } from "../../../core/axes"
 import { radius, theme } from "../../../core/tokens"
 import { containerSize } from "../../../core/scales"
 import { page } from "../../../styles/page.styles"
@@ -22,7 +23,13 @@ import { DirectionProvider } from "../ui/direction"
 const styles = {
   command: css({
     maxWidth: { "*": null, base: containerSize.sm },
-    borderRadius: { "*": null, base: radius.lg },
+    // Nova's and Vega's corners are `rounded-xl!`: a caller's corners do not reach them.
+    borderRadius: {
+      "*": null,
+      base: radius.lg,
+      [axes.style.nova]: radius.xl,
+      [axes.style.vega]: radius.xl,
+    },
     borderStyle: { "*": null, base: "solid" },
     borderWidth: { "*": null, base: "1px" },
     // Upstream's base layer gives every border `border-border`; the registry's reset cannot.
