@@ -124,11 +124,13 @@ else {
     const stage = document.getElementById("stage")
     if (!stage || held) return
     held = true
-    // The anatomy view asks for a place near the top, so what opens has room under it.
+    // The anatomy view asks for a place near the top, so what opens has room under it. Where it
+    // is, to the fraction: a demo whose height is odd is centred on a part of a pixel, and a
+    // rounded place would move it by that part on its first use.
     const top =
       typeof at === "number"
         ? at
-        : Math.round(stage.getBoundingClientRect().top + window.scrollY)
+        : stage.getBoundingClientRect().top + window.scrollY
     root.style.placeItems = "start center"
     root.style.paddingTop = `${Math.max(24, top)}px`
   }

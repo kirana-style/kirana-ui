@@ -63,6 +63,17 @@ It formats, type-checks and runs Kirana's own diagnostics on `kirana.ts`: zero e
 warnings before a demo is done. Do not build the app and do not start a server: one build at the
 end draws every demo and compares its three stylings.
 
+That end is one task, which CI runs when this app changes:
+
+    vp run primitives:demos
+
+It builds the preview and, in a real browser, holds every demo to two things
+(`scripts/primitives-demo-checks.ts`): **same**, each element's computed styles and box in CSS Modules
+against Tailwind and against Kirana, at rest and after the first control is pressed; and
+**still**, that control's place before and after a press, a hover and a right click, and after
+Escape. With the preview built, `bun scripts/primitives-demo-checks.ts <slug> …` checks the demos you
+name, and `--only same` or `--only still` one of the two.
+
 ## What the page does with a demo
 
 - **It is centred in the frame, then held by its top edge** from the first time it is used

@@ -263,13 +263,21 @@ describe("compose", () => {
       const menu = files.get(`${source}components/home.menu.ts`)!
       const theme = files.get(`${source}lib/theme.ts`)!
       expect(page, template).toBeDefined()
-      // From the tokens and scales `init` writes, and nothing a project has not got yet: no
-      // component, no icon library, no family written by hand; and no italic.
+      // From the tokens and scales `init` writes and the one item it adds for the template, the
+      // Button's look: no component's markup (it differs by base), no icon library, no family
+      // written by hand; and no italic.
       expect(styles).toContain('from "@/lib/kirana/tokens"')
       expect(styles).toContain("font.heading")
-      expect(page + styles).not.toMatch(
+      expect(styles).toContain(
+        'import { button } from "@/components/ui/button.styles"'
+      )
+      expect(page).not.toMatch(/components\/ui/)
+      expect(page + styles.replace(/^import \{ button \}.*$/m, "")).not.toMatch(
         /components\/ui|from "lucide|from "@hugeicons|monospace|italic/
       )
+      expect(
+        JSON.parse(files.get("package.json")!)["kirana-template"].items
+      ).toEqual(["button"])
       expect(files.get(`${source}components/home.icons.ts`)).toContain(
         "ISC License"
       )
@@ -476,6 +484,8 @@ describe("compose", () => {
     expect(root["kirana-template"]).toEqual({
       project: "apps/web",
       substitute: ["README.md", "AGENTS.md"],
+      // What the starter page imports, added by `init` with the design system.
+      items: ["button"],
     })
     expect(root.devDependencies["@kirana-style/biome-plugin"]).toBe("0.4.1")
     // The tooling at the root, over every package; the app keeps dev, build and its type check.
@@ -852,7 +862,7 @@ describe("commands", () => {
     expect(prompt).toContain(
       "pnpm dlx skills add kirana-style/kirana-ui --skill kirana-ui --yes"
     )
-    expect(prompt).toContain("pnpm exec kirana-style ui add button")
+    expect(prompt).toContain("pnpm exec kirana-style ui add card")
     expect(prompt).not.toMatch(/\bnpx\b/)
     // The project's own rules are the skeleton's `AGENTS.md`, which the agent reads.
     expect(prompt).toContain("my-app/AGENTS.md")
@@ -877,9 +887,7 @@ describe("commands", () => {
       DEFAULT_DESIGN_SYSTEM,
       "vp"
     )
-    expect(onVitePlus).toContain(
-      "vp -C apps/web exec kirana-style ui add button"
-    )
+    expect(onVitePlus).toContain("vp -C apps/web exec kirana-style ui add card")
     expect(onVitePlus).toContain("`vpr prepush`")
     // The design is the choices' own: a page's preset on another framework would win over the
     // flags, since a preset's code carries its framework and base.

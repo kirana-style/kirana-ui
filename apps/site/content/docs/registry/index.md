@@ -39,7 +39,7 @@ Look at an item before you install it:
 ## shadcn/ui's
 
 For shadcn/ui's CLI, the same items under `/r/shadcn/`, once for every React
-combination and style, each module flattened ([shadcn/ui's CLI](/docs/shadcn)).
+combination and style but those on Kirana Primitives, each module flattened ([shadcn/ui's CLI](/docs/shadcn)).
 
 ## How it is checked
 

@@ -8,6 +8,7 @@
  * The tooling's configuration sits at the root, over `apps/*` and `packages/*` alike.
  */
 import { declaredOptions } from "./options.ts"
+import { STARTER_ITEMS } from "./starter.ts"
 import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
 import type { AppSkeleton, Dependency } from "./app.ts"
 import type { Framework, Monorepo, Runtime, Tooling } from "./catalog.ts"
@@ -330,6 +331,7 @@ export function workspaceLayer(
     "kirana-template": {
       project: `apps/${PROJECT.app}`,
       substitute: SUBSTITUTED,
+      items: STARTER_ITEMS,
       ...declaredOptions(tooling),
     },
   }

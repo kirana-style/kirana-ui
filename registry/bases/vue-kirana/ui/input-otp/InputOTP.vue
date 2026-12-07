@@ -9,12 +9,17 @@ defineOptions({ inheritAttrs: false })
 
 /**
  * Kirana Primitives' code input, with Vue's Ark UI parts' props (`max-length`, `v-model`,
- * `default-value`): one input the code is typed in, laid over the cells as React's `input-otp`
+ * `default-value`, `type`: letters and digits unless it narrows them): one input the code is typed in, laid over the cells as React's `input-otp`
  * lays it, which carries the slot React's does.
  */
-const { maxLength, defaultValue } = defineProps<{
+const {
+  maxLength,
+  defaultValue,
+  type = "alphanumeric",
+} = defineProps<{
   maxLength: number
   defaultValue?: string
+  type?: "numeric" | "alphabetic" | "alphanumeric"
 }>()
 const model = defineModel<string | undefined>({ default: undefined })
 const { sx, attrs } = useSx()
@@ -38,7 +43,7 @@ onBeforeUnmount(() => observer?.disconnect())
   <Otp.Root
     ref="root"
     :length="maxLength"
-    validation-type="alphanumeric"
+    :validation-type="type === 'alphabetic' ? 'alpha' : type"
     :default-value="defaultValue"
     :value="model"
     :style="{ '--root-height': `${height}px` }"
