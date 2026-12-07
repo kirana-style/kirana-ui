@@ -72,7 +72,9 @@ into `packages/ui`.
 
 `my-app` in the command is the folder the project is created in and the name its
 `package.json` takes. Write `.` there to create it in the folder you are in, which must be
-empty: the project is then named after that folder.
+empty: the project is then named after that folder. A new clone counts as empty, since `.git`
+and the folders editors and coding agents keep (`.vscode`, `.zed`, `.claude`, `.agents` and
+the like) are left alone.
 
 `k0` is the default design. A [preset code](/docs/presets) holds every axis of a design in
 a few characters. `--pointer` gives the buttons a pointer cursor and `--rtl` sets the page
@@ -81,6 +83,12 @@ right to left: each writes its attribute on `<html>`
 project gets that design alone, its style's values and its colours; `--all-designs` keeps
 every design, for a design picker of your own
 ([Colours and theming](/docs/design-system/theming#in-your-project)).
+
+A project Vite+ checks can come with a CI workflow: `--with ci` writes
+`.github/workflows/ci.yml`, which runs `vp run prepush` (the task the push hook runs: check,
+styles, typecheck and build) on GitHub Actions for every push to `main` and every pull
+request. Get Code has it as a switch once you choose Vite+. Without the flag no workflow is
+written.
 
 Every skeleton is listed at
 [`r/templates/index.json`](https://ui.kirana-style.workers.dev/r/templates/index.json), by
@@ -154,14 +162,12 @@ A project started from a template says how it works in two files at its root:
 | `AGENTS.md` | a coding agent: the skills to read, the rules for styles, tokens and states, the checks |
 
 Both name every command in the package manager that started the project. Run these after a
-change, in this order; all of them pass on a new project once `format` has run:
+change, in this order; all of them pass on a new project:
 
 <!-- ::install script="format styles lint typecheck build" -->
 
-`styles` is `kirana-style check`, Kirana's own reading of every style. In a workspace the root's
-script names the folders (`kirana-style check apps packages`): the root has no
-`kirana.config.ts`, so a bare `kirana-style check` there reads no styles and still reports no
-errors.
+`styles` is `kirana-style check`, Kirana's own reading of every style. At a workspace's root it
+checks each package that has a `kirana.config.ts`, under its own.
 
 It also has a `.vscode/` folder: `extensions.json` recommends Kirana's extension and the one for
 the tooling you chose, and lists the ones that would format or lint the same files a second time
@@ -272,11 +278,12 @@ so they behave in a right-to-left page as shadcn/ui's do.
 { files: ["src/components/ui/**"], rules: { "kirana/use-logical-properties": "off" } }
 ```
 
-`init` and `ui add` write files in the installer's layout, not your formatter's, so
-`format:check` fails on a new project until `format` has run once. Run it after `init` and
-after each `ui add`. That is safe: `ui add`, `ui update` and `ui preset` compare a file with
-its formatting set aside, and say "kept as the project has them" for one that differs only
-so. Only a change you made stops them.
+`init` and `ui add` run your formatter on the files they write (Vite+, Biome, Oxfmt or Prettier,
+the one the project lists; `--no-format` skips it), so `format:check` passes on a new project.
+Formatting a component yourself is safe too: `ui add`, `ui update` and `ui preset` compare a
+file with its formatting set aside, and say "kept as the project has them" for one that differs
+only so. Only a change you made stops them. `ui preset` is the exception: it writes the
+configuration and the colour files in its own layout, so run `format` after it.
 
 Each skeleton CI installs with Get Code's own command from an empty folder gets every
 component its framework has, then its `format`, `lint`, `typecheck` and `build` scripts

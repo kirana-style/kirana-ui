@@ -9,6 +9,7 @@
  *
  * Kirana's and Vite+'s releases are this repository's (the catalog in package.json).
  */
+import { listedOptions } from "../packages/create/src/options"
 import {
   existsSync,
   mkdirSync,
@@ -114,6 +115,7 @@ writeFileSync(
         title: titleOf(skeleton),
         file: archiveOf(skeletonId(skeleton)),
         ...filesOf(skeleton),
+        ...listedOptions(skeleton.tooling),
         meta: { ...skeleton, versions },
       })),
     },

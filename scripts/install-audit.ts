@@ -716,8 +716,14 @@ function uiSettings(text: string): Record<string, unknown> | undefined {
   for (let at = from; at < text.length; at++) {
     if (text[at] === "{") depth++
     else if (text[at] === "}" && --depth === 0) {
+      // As `init` writes it, or as the project's formatter leaves it: keys unquoted, a comma
+      // after the last entry.
+      const literal = text
+        .slice(from, at + 1)
+        .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":')
+        .replace(/,(\s*[}\]])/g, "$1")
       try {
-        return JSON.parse(text.slice(from, at + 1)) as Record<string, unknown>
+        return JSON.parse(literal) as Record<string, unknown>
       } catch {
         return undefined
       }

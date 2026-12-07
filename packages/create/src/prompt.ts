@@ -121,7 +121,7 @@ export function agentPrompt(
           "",
         ]
       : []),
-    `6. Check it, in this order, with the scripts in its package.json${vitePlus ? " (`vpr <script>`)" : ""}: \`format\` (the installer writes files in its own layout; formatting them is safe), then ${listed(CHECKS[choices.tooling].slice(1))}${vitePlus ? ", which `vpr prepush` runs as one task" : ""}. \`styles\` is \`kirana-style check\` over every style. All of them must pass.`,
+    `6. Check it, in this order, with the scripts in its package.json${vitePlus ? " (`vpr <script>`)" : ""}: \`format\`, then ${listed(CHECKS[choices.tooling].slice(1))}${vitePlus ? ", which `vpr prepush` runs as one task" : ""}. \`styles\` is \`kirana-style check\` over every style. All of them must pass.`,
     "",
     "7. If a step fails (an install that is blocked, a network error, a diagnostic you cannot fix), stop and show me its output. Do not work around it, and do not change a version to get past it.",
     "",

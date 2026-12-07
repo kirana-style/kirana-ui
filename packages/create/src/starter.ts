@@ -658,10 +658,10 @@ export const STEPS: {
   },
   {
     icon: "editor",
-    title: "Kirana's Extension",
+    title: "Install the editor extension",
     href: EDITOR,
-    text: "Shows what a style compiles to on hover, and a summary after each sx.",
-    code: "kirana-style.kirana",
+    text: "Find it in your editor's extensions: it shows what a style compiles to.",
+    code: 'Extensions: search "Kirana"',
   },
 ]
 `.replace("__SITE__", SITE)
@@ -1359,7 +1359,7 @@ import { home } from "./home.styles"
 /** One of \`home.icons.ts\`'s drawings, sized and coloured by \`sx\`. */
 function Icon(props: { name: IconName; sx: Sx }) {
   return (
-    <svg sx={props.sx} {...ICON_ATTRIBUTES}>
+    <svg sx={props.sx} {...ICON_ATTRIBUTES} aria-hidden="true">
       <For each={ICONS[props.name]}>
         {([tag, attributes]) => <Dynamic component={tag} {...attributes} />}
       </For>

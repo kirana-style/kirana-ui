@@ -20,6 +20,7 @@ import {
   Folder01Icon,
   Globe02Icon,
   Tick02Icon,
+  WorkflowCircle01Icon,
 } from "@hugeicons/core-free-icons"
 
 import {
@@ -600,6 +601,7 @@ function ProjectOptions({
   onTooling,
   onPointer,
   onRtl,
+  onCi,
 }: {
   choices: ProjectChoices
   icons: IconLibrary
@@ -609,6 +611,7 @@ function ProjectOptions({
   onTooling: (tooling: Tooling) => void
   onPointer: (on: boolean) => void
   onRtl: (on: boolean) => void
+  onCi: (on: boolean) => void
 }) {
   const monorepos = monoreposFor(choices.template)
   const toolings = toolingsFor(choices.template, choices.monorepo)
@@ -721,6 +724,24 @@ function ProjectOptions({
           direction too: {RTL_PROVIDERS[choices.base]}.
         </p>
       ) : null}
+      {/* The template's option: only a project Vite+ checks carries the workflow. */}
+      {choices.tooling === "vite-plus" ? (
+        <>
+          <div sx={styles.rule} />
+          <Switch
+            label="Add a CI workflow"
+            icon={<Icon icon={WorkflowCircle01Icon} />}
+            checked={choices.ci}
+            onChange={onCi}
+          />
+          {choices.ci ? (
+            <p sx={styles.message}>
+              --with ci writes .github/workflows/ci.yml: GitHub Actions runs vp
+              run prepush on every push to main and every pull request.
+            </p>
+          ) : null}
+        </>
+      ) : null}
     </>
   )
 }
@@ -750,6 +771,7 @@ export function GetCodeDialog({
   >({})
   const [monorepo, setMonorepo] = React.useState<Monorepo>("none")
   const [tooling, setTooling] = React.useState<Tooling>("eslint")
+  const [ci, setCi] = React.useState(false)
   const { directory, folder } = useFolder()
   const choices = resolveChoices({
     framework: system.framework,
@@ -759,6 +781,7 @@ export function GetCodeDialog({
     tooling,
     pointer,
     rtl,
+    ci,
     directory,
   })
   const chooseFramework = (framework: Framework) => {
@@ -843,6 +866,7 @@ export function GetCodeDialog({
                 onTooling={setTooling}
                 onPointer={onPointer}
                 onRtl={onRtl}
+                onCi={setCi}
               />
             </div>
             <div sx={styles.footer}>
@@ -896,6 +920,7 @@ export function CopyPromptDialog({
   >({})
   const [monorepo, setMonorepo] = React.useState<Monorepo>("none")
   const [tooling, setTooling] = React.useState<Tooling>("eslint")
+  const [ci, setCi] = React.useState(false)
   const [pointer, setPointer] = React.useState(false)
   const [rtl, setRtl] = React.useState(false)
   const [icons, setIcons] = React.useState<IconLibrary>(system.iconLibrary)
@@ -908,6 +933,7 @@ export function CopyPromptDialog({
     tooling,
     pointer,
     rtl,
+    ci,
     directory,
   })
   const design = {
@@ -981,6 +1007,7 @@ export function CopyPromptDialog({
             onTooling={setTooling}
             onPointer={setPointer}
             onRtl={setRtl}
+            onCi={setCi}
           />
         </div>
         <div sx={styles.footer}>

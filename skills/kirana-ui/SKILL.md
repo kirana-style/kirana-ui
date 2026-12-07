@@ -52,10 +52,10 @@ npx kirana-style ui add dialog --dry-run       # what it would write, first
   name: `import { Button } from "@/components/ui/button"`. Read the file `add` wrote for the parts and
   props it exports. Packages install with the project's package manager.
 - `add` runs `kirana-style check` on what it wrote. A failure there is a real problem: read it.
-- `add` writes files in its own layout, not the project's formatter's. Run the project's `format`
-  script after it. Formatting is safe: a file that differs only in formatting counts as unchanged
-  to `ui add`, `ui update` and `ui preset`.
-- Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
+- `init` and `add` run the project's formatter on what they write (`--no-format` skips it). A file
+  that differs only in formatting counts as unchanged to `ui add`, `ui update` and `ui preset`.
+- Change the design with `npx kirana-style ui preset <code>`, never by editing every file. Run
+  `format` after it: `ui preset` writes the configuration and the colour files in its own layout.
 - `ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
   project changed and stops where both changed.
 - A brand-new project starts from the command the site's Get Code (`/create`) writes:
@@ -133,14 +133,13 @@ The full command list, with flags: `references/commands.md`.
 
 After every change, in this order, the same one the project's `README.md` and `AGENTS.md` give:
 
-1. The project's `format` script, first: what the installer wrote is not in the formatter's
-   layout, so `format:check` fails on a new project until it has run once.
+1. The project's `format` script, first, for what you changed (the installer formats what it
+   writes itself).
 2. Its `styles` script, which is `kirana-style check`: every Kirana diagnostic, with its code
    and a fix. Fix every error; do not silence one in the config without asking. It reads typed
    state keys and tokens; it cannot tell a misspelt attribute string from a real one (rule 4).
-   In a workspace run the script from the root, or name the folders
-   (`npx kirana-style check apps packages`): the root has no `kirana.config.ts`, so a bare
-   `kirana-style check` there reads no styles and still reports no errors.
+   In a workspace run it from the root: it checks each package under its own
+   `kirana.config.ts`, and says so when it compiled nothing.
 3. The project's own `lint` (`check` on Vite+) and `typecheck` scripts, then `build`.
 
 A project Vite+ checks runs its scripts as `vpr <script>` (`vp dev` at a monorepo's root is

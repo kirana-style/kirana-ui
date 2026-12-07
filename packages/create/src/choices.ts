@@ -6,6 +6,7 @@
  * `resolveDesignSystem` applies the rules between axes: a choice that no longer fits moves to the
  * first one that does, and the dialog shows what it offers from `allowed`.
  */
+import { templateOptions } from "./options.ts"
 import {
   BASE_RUNTIMES,
   FRAMEWORK_BASES,
@@ -36,6 +37,8 @@ export type ProjectChoices = {
   pointer: boolean
   /** `dir="rtl"` on `<html>` (`init --rtl`). */
   rtl: boolean
+  /** The template's CI workflow (`init --with ci`): only a project Vite+ checks has one. */
+  ci: boolean
   /** The folder `init` writes into: left out, `my-app`; `.` the folder the command runs in. */
   directory?: string
 }
@@ -141,6 +144,7 @@ export const DEFAULT_CHOICES: ProjectChoices = {
   tooling: "eslint",
   pointer: false,
   rtl: false,
+  ci: false,
 }
 
 /**
@@ -182,6 +186,7 @@ export function resolveChoices(
     tooling,
     pointer: partial.pointer ?? false,
     rtl: partial.rtl ?? false,
+    ci: (partial.ci ?? false) && "ci" in templateOptions(tooling),
     ...(partial.directory === undefined
       ? {}
       : { directory: projectFolder(partial.directory) }),

@@ -7,6 +7,7 @@
  * type-checks on its own; `init` writes its `kirana.config.ts`, the components and the lockfile.
  * The tooling's configuration sits at the root, over `apps/*` and `packages/*` alike.
  */
+import { declaredOptions } from "./options.ts"
 import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
 import type { AppSkeleton, Dependency } from "./app.ts"
 import type { Framework, Monorepo, Runtime, Tooling } from "./catalog.ts"
@@ -51,10 +52,10 @@ export function gitignore(app: AppSkeleton): string {
 const WORKSPACES = ["apps/*", "packages/*"]
 
 /**
- * A workspace's `styles` script: Kirana's check of the app and the package by path. Each path
- * reads its nearest `kirana.config.ts`; the root has none, and a bare check there reads no styles.
+ * A workspace's `styles` script: Kirana's check from the root, which reads each package that has
+ * a `kirana.config.ts` under its own.
  */
-const STYLES = "kirana-style check apps packages"
+const STYLES = "kirana-style check"
 
 /**
  * What `packages/ui` needs of its own to hold and type-check the framework's components: the
@@ -329,6 +330,7 @@ export function workspaceLayer(
     "kirana-template": {
       project: `apps/${PROJECT.app}`,
       substitute: SUBSTITUTED,
+      ...declaredOptions(tooling),
     },
   }
   // Vite+'s own from the root of its monorepo (`vp -C`, no `cd`); otherwise `init` writes the
