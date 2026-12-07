@@ -67,8 +67,16 @@ const TYPES: Record<string, string> = {
 const server = createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://localhost")
   if (url.pathname === "/__frames") {
-    const demo = url.searchParams.get("demo") ?? ""
-    const stylings = (url.searchParams.get("stylings") ?? "").split(",")
+    // Nothing of the request is written into the page: the demo and the stylings are the entries
+    // of this script's own lists that the request names, and anything else is refused.
+    const asked = url.searchParams.get("demo")
+    const demo = every.find((slug) => slug === asked)
+    const wanted = (url.searchParams.get("stylings") ?? "").split(",")
+    const stylings = STYLINGS.filter((styling) => wanted.includes(styling))
+    if (!demo || stylings.length === 0) {
+      response.writeHead(400).end("no such demo or styling")
+      return
+    }
     response.writeHead(200, { "content-type": "text/html" })
     response.end(
       `<!doctype html><body style="margin:0;display:grid;grid-template-columns:repeat(${stylings.length},1fr);gap:6px">${stylings
@@ -98,8 +106,9 @@ const server = createServer((request, response) => {
   })
   response.end(readFileSync(file))
 })
-await new Promise<void>((resolve) => server.listen(0, resolve))
-const origin = `http://localhost:${(server.address() as AddressInfo).port}`
+// This machine alone: the server is the check's own, never one a network reaches.
+await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
+const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
 
 /** The properties the three stylings must agree on; an element's box is compared too. */
 const PROPERTIES = [
