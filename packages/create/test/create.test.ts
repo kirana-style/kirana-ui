@@ -359,6 +359,45 @@ describe("compose", () => {
     )
   })
 
+  it("ships what an install needs to pass where a tool differs", () => {
+    // Nuxt in a workspace: the package mapped by Nuxt's own alias, which every tsconfig it
+    // generates and Vite read.
+    const nuxt = composeProject(
+      { template: "nuxt", monorepo: "turbo", tooling: "eslint" },
+      versions
+    )
+    expect(nuxt.get("apps/web/nuxt.config.ts")).toContain(
+      '"@workspace/ui": new URL("../../packages/ui/src", import.meta.url)'
+    )
+    expect(
+      composeProject(
+        { template: "nuxt", monorepo: "none", tooling: "eslint" },
+        versions
+      ).get("nuxt.config.ts")
+    ).not.toContain("alias")
+    // Vite+ names `vite` once, as its core: SolidStart lists it as a dependency.
+    const start = JSON.parse(
+      composeProject(
+        { template: "solid-start", monorepo: "none", tooling: "vite-plus" },
+        versions
+      ).get("package.json")!
+    )
+    expect(start.dependencies.vite).toBeUndefined()
+    expect(start.devDependencies.vite).toContain("vite-plus-core")
+    // SvelteKit's link rule is off: an installed navigation's addresses are data.
+    const kit = composeProject(
+      { template: "sveltekit", monorepo: "none", tooling: "eslint" },
+      versions
+    )
+    expect(kit.get("eslint.config.js")).toContain(
+      '"svelte/no-navigation-without-resolve": "off"'
+    )
+    // pnpm's own files stay in pnpm's layout.
+    expect(kit.get(".prettierignore")).toContain(
+      "pnpm-lock.yaml\npnpm-workspace.yaml\n"
+    )
+  })
+
   it("keeps every tooling off an agent's vendored skills", () => {
     const of = (tooling: "eslint" | "oxlint" | "biome") =>
       composeProject(

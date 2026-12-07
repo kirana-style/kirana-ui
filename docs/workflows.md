@@ -1350,7 +1350,10 @@ since 0.4.4, but the skeletons' other tools mostly do not. Run on Plug'n'Play wi
 the Vite React and Vite Vue apps with ESLint installed, linted, type-checked and built, and Vite
 warns there that Plug'n'Play is discouraged. Next.js's Turbopack does not support it, Oxlint loads
 no JS plugin from it, and Astro, Analog, Nuxt and SvelteKit each miss a package or a file that
-hoisting provides (Kirana's Angular CLI builders run on it since 0.4.5). So every Yarn archive keeps the setting. The audit's `choices`
+hoisting provides (Kirana's Angular CLI builders run on it since 0.4.5). So every Yarn archive keeps the setting. Yarn
+also holds a release back for its first days (`npmMinimalAgeGate`), which would fail every Yarn
+entry on the days after a Kirana release: the install check lets Kirana's own packages past it
+(`YARN_NPM_PREAPPROVED_PACKAGES`), and a reader starting a project on those days sets the same. The audit's `choices`
 rule reports a Yarn project without the setting, and Yarn's files in a project another runner
 started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
 app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`
