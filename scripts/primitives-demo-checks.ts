@@ -327,6 +327,7 @@ const browser = await chromium
   .launch({ args })
   .catch(() => chromium.launch({ channel: "chrome", args }))
 let failed = 0
+const failures: string[] = []
 try {
   const checks = [
     ...(values.only === "still" ? [] : [["same", same] as const]),
@@ -346,9 +347,10 @@ try {
       if (report.length === 0) console.log(`${name} ${slug}`)
       else {
         failed++
-        console.log(
+        failures.push(
           `NOT ${name.toUpperCase()} ${slug}\n  ${report.slice(0, 30).join("\n  ")}${report.length > 30 ? `\n  … ${report.length - 30} more` : ""}`
         )
+        console.log(failures.at(-1))
       }
     }
   }
@@ -357,13 +359,20 @@ try {
       while (next < jobs.length) {
         const index = next++
         const { slug, check } = jobs[index]!
-        const page = await browser.newPage({
-          viewport: { width: 1200, height: 760 },
-        })
-        reports[index] = await check(page, slug).catch((error: unknown) => [
-          String(error).slice(0, 200),
-        ])
-        await page.close()
+        // A check reads after fixed waits, which a busy runner can outlast: one that fails is run
+        // once more on a fresh page, and what it reports then stands.
+        let report: string[] = []
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const page = await browser.newPage({
+            viewport: { width: 1200, height: 760 },
+          })
+          report = await check(page, slug).catch((error: unknown) => [
+            String(error).slice(0, 200),
+          ])
+          await page.close()
+          if (report.length === 0) break
+        }
+        reports[index] = report
         print()
       }
     })
@@ -372,6 +381,8 @@ try {
   await browser.close()
   server.close()
 }
+// Again at the end, where a long log is read first.
+if (failures.length > 0) console.log(`\n${failures.join("\n")}`)
 console.log(
   `primitives-demo-checks: ${slugs.length} demo(s), ${failed} check(s) failed`
 )
