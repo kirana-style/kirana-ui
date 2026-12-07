@@ -262,10 +262,19 @@ async function still(page: Page, slug: string): Promise<string[]> {
   const place = () =>
     frame!.evaluate((selector) => {
       const element = document.querySelector(selector)
-      if (!element) return "none"
+      if (!element) return null
       const box = element.getBoundingClientRect()
-      return `${Math.round(box.left)},${Math.round(box.top)}`
+      return [box.left, box.top] as const
     }, FOCUSABLE)
+  type Place = Awaited<ReturnType<typeof place>>
+  // Half a pixel or less is not a move: a control laid out on a half pixel (163.5) reads a hair
+  // to either side of it from one layout to the next, which rounding would call a pixel.
+  const differs = (a: Place, b: Place) =>
+    a === null || b === null
+      ? a !== b
+      : Math.abs(a[0] - b[0]) > 0.5 || Math.abs(a[1] - b[1]) > 0.5
+  const say = (at: Place) =>
+    at === null ? "none" : at.map((value) => value.toFixed(2)).join(",")
   const act = (kind: "press" | "hover" | "context" | "escape") =>
     frame!.evaluate(
       ([selector, action]) => {
@@ -303,12 +312,14 @@ async function still(page: Page, slug: string): Promise<string[]> {
     for (const wait of [150, 800]) {
       await page.waitForTimeout(wait)
       const now = await place()
-      if (now !== rest) moved.push(`${kind}, ${wait} ms on: ${rest} to ${now}`)
+      if (differs(now, rest))
+        moved.push(`${kind}, ${wait} ms on: ${say(rest)} to ${say(now)}`)
     }
     await act("escape")
     await page.waitForTimeout(500)
     const after = await place()
-    if (after !== rest) moved.push(`${kind}, then Escape: ${rest} to ${after}`)
+    if (differs(after, rest))
+      moved.push(`${kind}, then Escape: ${say(rest)} to ${say(after)}`)
     // A press that opened nothing Escape closes (a toggle) is pressed back.
     if (kind === "press") {
       await act("press")
