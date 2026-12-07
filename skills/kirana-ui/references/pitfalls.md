@@ -54,8 +54,9 @@ In your own code, prefer logical properties (`paddingInlineStart`, `insetInlineE
 
 ## `format:check` fails on a new project
 
-`init` and `ui add` write files in the installer's layout, not the formatter's. Run the project's
-`format` script once after `init` and after each `add`. It is safe: `ui add`, `ui update` and
+From Kirana 0.4.6 `init` and `ui add` run the project's formatter on what they write, so this means
+an older `kirana-style`, a formatter the project lists and has not installed (the command names
+it), or `--no-format`. Run the project's `format` script. It is safe: `ui add`, `ui update` and
 `ui preset` compare a file with its formatting set aside, and report one that differs only so as
 "kept as the project has them". Only a real change stops them: run `npx kirana-style ui diff
 <item>`, then merge by hand or `ui update`, never `--overwrite` over a change the project made.

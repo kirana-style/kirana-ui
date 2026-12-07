@@ -71,7 +71,7 @@ export function projectSteps(
 ): Step[] {
   return [
     {
-      run: `${REGISTRY_PACKAGE} init --template ${templateReference(choices)} ${projectFolder(choices.directory)} ${initArguments(choices, design, registry)}`,
+      run: `${REGISTRY_PACKAGE} init --template ${templateReference(choices)} ${projectFolder(choices.directory)} ${choices.ci ? "--with ci " : ""}${initArguments(choices, design, registry)}`,
     },
   ]
 }

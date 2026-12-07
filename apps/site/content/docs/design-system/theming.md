@@ -56,6 +56,11 @@ section must differ, draw its popups inside it:
   popups those open, is drawn there.
 - **The other bases:** their popups follow `<html>`; give the section's theme to the page.
 
+Inside the section, the shades mixed from a token the theme overrides follow it: a themed
+button's hover (`alpha.primary80`) is mixed from the section's `primary`, not the page's. Kirana
+declares those tokens again on the element the theme is applied to, so a theme states only the
+colours it changes.
+
 ## In your project
 
 A project has its own design's colours only. Each colour axis is two files in

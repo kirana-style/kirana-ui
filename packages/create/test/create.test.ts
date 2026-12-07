@@ -208,12 +208,8 @@ describe("compose", () => {
           /"\*\*\/\.agents\/\*\*","\*\*\/\.claude\/\*\*","\*\*\/skills-lock\.json"/g
         )
       ).toHaveLength(2)
-      // In a workspace the root has no kirana.config.ts, so the check names its packages.
-      expect(root.scripts.styles).toBe(
-        monorepo === "none"
-          ? "kirana-style check"
-          : "kirana-style check apps packages"
-      )
+      // At a workspace's root the check reads each package under its own kirana.config.ts.
+      expect(root.scripts.styles).toBe("kirana-style check")
       expect(root.devDependencies["kirana-style"]).toBe(versions.kirana)
     }
     // Every app at once from a monorepo's root, and one by its name.
@@ -282,7 +278,8 @@ describe("compose", () => {
       expect(page).toContain("through every line of your styles.")
       expect(content).toContain('"https://github.com/kirana-style/kirana"')
       expect(content).toContain('"https://github.com/kirana-style/kirana-ui"')
-      expect(content).toContain("kirana-style.kirana")
+      // The extension by what a reader does to get it, not by its id.
+      expect(content).toContain('Extensions: search "Kirana"')
       expect(page.search(/href[^\n]*[={"](KIRANA|kirana)["}]/)).toBeGreaterThan(
         0
       )
@@ -664,8 +661,8 @@ describe("compose", () => {
       expect(files.get("README.md")!).toMatch(/ format\n\S+ styles\n/)
       // The guide to a mode switch, so an agent does not write its own.
       expect(agents).toContain("/docs/design-system/dark-mode")
-      // The title is the project's kind, not the placeholder folder's name.
-      expect(files.get("README.md")!).toMatch(/^# Kirana UI on /)
+      // The title is the project's name, which `init` writes in the placeholder's place.
+      expect(files.get("README.md")!).toMatch(/^# \{name\}\n/)
       // `prepush` is Vite+'s task, in `vite.config.ts`; every other name is a script.
       for (const script of named.filter((name) => name !== "prepush"))
         expect(
@@ -870,9 +867,9 @@ describe("commands", () => {
     ).toContain(
       "npx skills add kirana-style/kirana-ui --skill kirana-ui-primitives --yes"
     )
-    // Format first: what the installer wrote is not in the formatter's layout.
+    // Format first, then the rest in the guide's order.
     expect(prompt).toMatch(
-      /`format` .+`styles`, `lint`, `typecheck` and `build`/
+      /`format`, then `styles`, `lint`, `typecheck` and `build`/
     )
     // On Vite+ in its monorepo: from the root, and the checks as one task.
     const onVitePlus = agentPrompt(
@@ -929,6 +926,54 @@ describe("commands", () => {
     expect(switches).toContain("--pointer --rtl")
     expect(switches).toContain("Base UI's DirectionProvider")
     expect(prompt).not.toContain("right to left")
+  })
+
+  it("offers a CI workflow as an option of a project Vite+ checks", () => {
+    const vitePlus = resolveChoices({ tooling: "vite-plus", ci: true })
+    expect(vitePlus.ci).toBe(true)
+    const [line] = commandLines(
+      projectSteps(vitePlus, DEFAULT_DESIGN_SYSTEM),
+      "npm"
+    )
+    expect(line).toContain("--none--vite-plus my-app --with ci --framework")
+    // No other tooling's archive carries the workflow, so the choice does not stand there.
+    const eslint = resolveChoices({ tooling: "eslint", ci: true })
+    expect(eslint.ci).toBe(false)
+    expect(
+      commandLines(projectSteps(eslint, DEFAULT_DESIGN_SYSTEM), "npm")[0]
+    ).not.toContain("--with")
+    // The archive holds the file and its root package.json declares the option.
+    for (const monorepo of ["none", "vite-plus"] as const) {
+      const files = composeProject(
+        { template: "vite-react", monorepo, tooling: "vite-plus" },
+        versions
+      )
+      const workflow = files.get(".github/workflows/ci.yml")!
+      expect(workflow).toContain("- run: vp run prepush")
+      expect(workflow).toContain("group: ci-${{ github.ref }}")
+      // Every action at a release's commit, the runner an image.
+      for (const [, pin] of workflow.matchAll(/uses: \S+@(\S+)/g))
+        expect(pin).toMatch(/^[0-9a-f]{40}$/)
+      expect(workflow).not.toContain("-latest")
+      const root = JSON.parse(files.get("package.json")!) as {
+        "kirana-template": {
+          options: Record<string, { title: string; files: string[] }>
+        }
+      }
+      expect(root["kirana-template"].options).toEqual({
+        ci: {
+          title: "CI workflow",
+          description: expect.any(String),
+          files: [".github/workflows/ci.yml"],
+        },
+      })
+    }
+    const plain = composeProject(
+      { template: "vite-react", monorepo: "none", tooling: "eslint" },
+      versions
+    )
+    expect(plain.has(".github/workflows/ci.yml")).toBe(false)
+    expect(plain.get("package.json")!).not.toContain('"options"')
   })
 
   it("offers the runners a skeleton can start with", () => {

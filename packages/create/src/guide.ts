@@ -103,12 +103,13 @@ function places({ app, monorepo }: Project) {
 
 /** The README of a single app; a workspace's root has its own, with these sections after it. */
 export function readme(project: Project, lead: string): string {
-  const { app, tooling } = project
+  const { tooling } = project
   const { run, exec, dlx, enter } = runner(project)
   const at = places(project)
   const add = exec("kirana-style ui add button dialog")
   const vitePlus = tooling === "vite-plus"
-  return `# ${app.title.replace("Kirana on ", "Kirana UI on ")}
+  // `{name}` is the project's name, which `init` writes as it names the package.
+  return `# {name}
 
 ${lead}
 
@@ -118,7 +119,7 @@ ${block([run("dev"), run("build")])}
 
 ## Check it
 
-Run these in this order after a change. All of them pass in a new project once \`format\` has run:
+Run these in this order after a change. All of them pass in a new project:
 
 ${block(CHECKS[tooling].map(run))}
 
@@ -131,8 +132,9 @@ in \`.vite-hooks/\`, which format and lint what a commit stages and run \`prepus
       : ""
   }
 
-The installer writes the components in its own layout, so run \`format\` once after \`init\` and
-after each \`ui add\`. A file that differs only in formatting still counts as unchanged to
+\`init\` and \`ui add\` run the project's formatter on what they write (\`--no-format\` skips it),
+so \`format\` is for your own changes, and for after \`ui preset\`, which writes the design's
+files in its own layout. A file that differs only in formatting still counts as unchanged to
 \`ui add\`, \`ui update\` and \`ui preset\`.
 
 ## Add components
@@ -252,14 +254,13 @@ ${
     : `\`styles\` is \`kirana-style check\` over every style.`
 }${
     at.workspace
-      ? ` Run it from the root, as written: the root has no \`kirana.config.ts\`, so a bare
-\`kirana-style check\` there reads nothing and still reports no errors.`
+      ? ` From the root it checks each package under its own \`kirana.config.ts\`.`
       : ""
   }
 
-Run \`format\` after \`init\` and after each \`ui add\`: the installer writes files in its own
-layout, and a file that differs only in formatting still counts as unchanged to \`ui add\`,
-\`ui update\` and \`ui preset\`. If a step fails, stop and show its output; do not change a version
+\`init\` and \`ui add\` format what they write with the project's formatter; \`ui preset\` does
+not, so run \`format\` after it. A file that differs only in formatting still counts as unchanged
+to \`ui add\`, \`ui update\` and \`ui preset\`. If a step fails, stop and show its output; do not change a version
 or silence a diagnostic to get past it.
 
 Docs written for agents: ${SITE}/llms.txt

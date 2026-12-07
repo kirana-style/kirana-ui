@@ -84,14 +84,15 @@ const STATIC = join(ROOT, "apps", "site", "dist", "client")
  * framework's own), across the templates, the toolings and the workspaces (a Turborepo, a Vite+
  * monorepo, each with `packages/ui`), each in another style; Solid on ui-sdk and on Kirana Primitives on
  * the one template on Solid 2, which those bases need. Biome reads a React, a Solid and an Angular
- * project, whose ports trip its rules differently, and one Svelte project has an icon library
- * other than Lucide, whose icons take other props.
+ * project, whose ports trip its rules differently, and a Svelte and a Vue project have an icon
+ * library other than Lucide (Tabler, whose icons take other props; Phosphor, whose package names
+ * them otherwise on Vue).
  */
 const DEFAULT = [
   "react-base-nova@vite-react--none--eslint",
   "react-aria-lyra@react-router--turbo--oxlint",
   "vue-ark-vega@nuxt--none--biome",
-  "vue-reka-rhea@vite-vue--none--oxlint",
+  "vue-reka-rhea@vite-vue--none--oxlint/phosphor",
   "svelte-ark-maia@sveltekit--vite-plus--vite-plus",
   "svelte-bits-lyra@vite-svelte--none--oxlint",
   "svelte-ark-nova@vite-svelte--none--oxlint/tabler",
@@ -534,7 +535,13 @@ async function install(asked: string): Promise<Outcome> {
   )
 
   const folder = mkdtempSync(join(tmpdir(), `kirana-ui-${combination}-`))
-  const choices = { ...skeleton, base: system.base, pointer: true, rtl: false }
+  const choices = {
+    ...skeleton,
+    base: system.base,
+    pointer: true,
+    rtl: false,
+    ci: skeleton.tooling === "vite-plus",
+  }
   // Get Code's command: the skeleton fetched from this checkout's templates, installed, the design
   // system installed with the preset, `data-pointer` on `<html>`. With a runner, the line Get Code
   // writes for it, the registry package at this checkout's Kirana; else under Bun.
@@ -558,6 +565,7 @@ async function install(asked: string): Promise<Outcome> {
       "--template",
       templateReference(skeleton),
       PROJECT.directory,
+      ...(choices.ci ? ["--with", "ci"] : []),
       ...initArguments(choices, system, registry).split(" ")
     )
   const root = join(folder, PROJECT.directory)
@@ -666,6 +674,10 @@ async function install(asked: string): Promise<Outcome> {
   if (scripts.typecheck) await script(root, "typecheck")
   await script(root, "build")
   console.log(`install: stylesheets ${stylesheetSize(app, example.output)}`)
+  // `init` and `ui add` format what they write, so the project is in its formatter's layout
+  // before `format` has run. Before the presets: `ui preset` writes the configuration and the
+  // colour modules in its own layout (KF-181), which `format` below puts right.
+  if (scripts["format:check"]) await script(root, "format:check")
   // Another design's colours replace the modules, and coming back leaves none of them. Before the
   // formatter runs: `ui preset` stops at a file the reader changed, and a formatter's pass counts.
   const colours = encodePreset(
@@ -700,6 +712,9 @@ async function install(asked: string): Promise<Outcome> {
   // The skeleton's own scripts, from the root, in the one order its README and `AGENTS.md` give
   // (`CHECKS`): the installed files formatted first, so the checks read them as the reader would
   // commit them. Then `prepush`, the one task a project Vite+ checks runs before a push.
+  // The template's option asked for with `--with ci`.
+  if (choices.ci && !existsSync(join(root, ".github", "workflows", "ci.yml")))
+    fail(`${asked}: --with ci wrote no .github/workflows/ci.yml`)
   for (const name of CHECKS[skeleton.tooling]) {
     if (!scripts[name])
       fail(`${asked} has no "${name}" script, which its README names`)

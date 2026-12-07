@@ -365,14 +365,7 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
           // be turned off once a preset lists it. Biome's recommended lint rules are its default.
           "biome.json": renderJson({
             $schema: BIOME_SCHEMA,
-            // On Solid, `no-conflicting-props` is left out until Kirana's fix (KF-168, after
-            // 0.4.5): the Biome rule reports a `style` beside a `class` read from `styleProps()`
-            // and a `style` on a part whose child spreads `styleProps()`, neither of which
-            // drops a compiled style; ESLint's rule of the same name reports neither.
-            plugins: [
-              "sx-last",
-              ...(app.framework === "solid" ? [] : ["no-conflicting-props"]),
-            ].map(
+            plugins: ["sx-last", "no-conflicting-props"].map(
               (rule) =>
                 `./node_modules/@kirana-style/biome-plugin/rules/${rule}.grit`
             ),
@@ -396,15 +389,12 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
             // input takes the keys), and an `aria-label` on an element whose role the headless
             // library spreads onto it, a calendar's table as a grid of cells (the pattern a date
             // grid is built by), and upstream's `role="navigation"` on a pagination's `nav`.
-            // `@kirana` is the at-rule Kirana's stylesheet is placed by. `noSvgWithoutTitle` is off
-            // until Kirana's fix (KF-169, after 0.4.5): an icon the installer writes into a file
-            // as an `<svg>` carries no `aria-hidden`, so Biome asks each one for a title.
+            // `@kirana` is the at-rule Kirana's stylesheet is placed by.
             linter: {
               rules: {
                 a11y: {
                   useKeyWithClickEvents: "off",
                   useAriaPropsSupportedByRole: "off",
-                  noSvgWithoutTitle: "off",
                   noNoninteractiveElementToInteractiveRole: "off",
                   noRedundantRoles: "off",
                   useFocusableInteractive: "off",
@@ -441,6 +431,7 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
         scripts: {
           lint: "biome lint .",
           format: "biome format --write .",
+          "format:check": "biome format .",
           check: "biome check .",
         },
         devDependencies: [
