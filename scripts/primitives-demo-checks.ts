@@ -68,7 +68,8 @@ const server = createServer((request, response) => {
   const url = new URL(request.url ?? "/", "http://localhost")
   if (url.pathname === "/__frames") {
     // Nothing of the request is written into the page: the demo and the stylings are the entries
-    // of this script's own lists that the request names, and anything else is refused.
+    // of this script's own lists that the request names, and anything else is refused. The demo
+    // is a folder's name, so it is written encoded all the same.
     const asked = url.searchParams.get("demo")
     const demo = every.find((slug) => slug === asked)
     const wanted = (url.searchParams.get("stylings") ?? "").split(",")
@@ -82,7 +83,7 @@ const server = createServer((request, response) => {
       `<!doctype html><body style="margin:0;display:grid;grid-template-columns:repeat(${stylings.length},1fr);gap:6px">${stylings
         .map(
           (styling) =>
-            `<iframe name="${styling}" src="/preview/primitives/?demo=${demo}&style=${styling}" style="width:100%;height:400px;border:0;background:#fff"></iframe>`
+            `<iframe name="${styling}" src="/preview/primitives/?demo=${encodeURIComponent(demo)}&style=${styling}" style="width:100%;height:400px;border:0;background:#fff"></iframe>`
         )
         .join("")}</body>`
     )
