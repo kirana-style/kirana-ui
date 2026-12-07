@@ -1,0 +1,368 @@
+/**
+ * The two checks a demo of Kirana Primitives is held to (`apps/preview-primitives/DEMOS.md`), run
+ * against the built preview in a real browser:
+ *
+ * - **same**: the three stylings (CSS Modules, Tailwind, Kirana) compute the same, element for
+ *   element, at rest and after the demo's first control is pressed;
+ * - **still**: nothing moves when that control is pressed, hovered or right-clicked, nor after
+ *   Escape.
+ *
+ *   bun scripts/primitives-demo-checks.ts [<slug> …] [--only same|still]
+ *
+ * Every demo unless some are named (`vp run primitives:demos` builds the preview and runs them
+ * all). Needs `vp run build:primitives` first (the preview in
+ * `apps/site/dist/client/preview/primitives/`); it serves that folder itself and stops with it.
+ */
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { createServer } from "node:http"
+import type { AddressInfo } from "node:net"
+import { extname, join } from "node:path"
+import { parseArgs } from "node:util"
+
+import { chromium } from "playwright"
+import type { Frame, Page } from "playwright"
+
+const ROOT = join(import.meta.dirname, "..")
+const DEMOS = join(ROOT, "apps", "preview-primitives", "src", "demos")
+const SITE = join(ROOT, "apps", "site", "dist", "client")
+const STYLINGS = ["css", "tailwind", "kirana"] as const
+/** Pages open at once: each check waits more than it works. */
+const CONCURRENCY = 4
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { only: { type: "string" } },
+})
+if (values.only && values.only !== "same" && values.only !== "still") {
+  console.error("primitives-demo-checks: --only takes same or still")
+  process.exit(2)
+}
+if (!existsSync(join(SITE, "preview", "primitives", "index.html"))) {
+  console.error(
+    "primitives-demo-checks: no built preview (apps/site/dist/client/preview/primitives): run `vp run build:primitives`"
+  )
+  process.exit(2)
+}
+const every = readdirSync(DEMOS, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort()
+const unknown = positionals.filter((slug) => !every.includes(slug))
+if (unknown.length > 0) {
+  console.error(`primitives-demo-checks: no demo named ${unknown.join(", ")}`)
+  process.exit(2)
+}
+const slugs = positionals.length > 0 ? positionals : every
+
+const TYPES: Record<string, string> = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+}
+
+/** The built site, and a page of frames: one demo in each styling, side by side. */
+const server = createServer((request, response) => {
+  const url = new URL(request.url ?? "/", "http://localhost")
+  if (url.pathname === "/__frames") {
+    const demo = url.searchParams.get("demo") ?? ""
+    const stylings = (url.searchParams.get("stylings") ?? "").split(",")
+    response.writeHead(200, { "content-type": "text/html" })
+    response.end(
+      `<!doctype html><body style="margin:0;display:grid;grid-template-columns:repeat(${stylings.length},1fr);gap:6px">${stylings
+        .map(
+          (styling) =>
+            `<iframe name="${styling}" src="/preview/primitives/?demo=${demo}&style=${styling}" style="width:100%;height:400px;border:0;background:#fff"></iframe>`
+        )
+        .join("")}</body>`
+    )
+    return
+  }
+  const path = decodeURIComponent(url.pathname)
+  const file = [path, `${path}.html`, join(path, "index.html")]
+    .map((candidate) => join(SITE, candidate))
+    .find(
+      (candidate) =>
+        candidate.startsWith(SITE) &&
+        existsSync(candidate) &&
+        statSync(candidate).isFile()
+    )
+  if (!file) {
+    response.writeHead(404).end("not found")
+    return
+  }
+  response.writeHead(200, {
+    "content-type": TYPES[extname(file)] ?? "application/octet-stream",
+  })
+  response.end(readFileSync(file))
+})
+await new Promise<void>((resolve) => server.listen(0, resolve))
+const origin = `http://localhost:${(server.address() as AddressInfo).port}`
+
+/** The properties the three stylings must agree on; an element's box is compared too. */
+const PROPERTIES = [
+  "display",
+  "position",
+  "padding",
+  "margin",
+  "border",
+  "border-radius",
+  "background-color",
+  "color",
+  "font-size",
+  "font-weight",
+  "line-height",
+  "opacity",
+  "box-shadow",
+  "gap",
+  "align-items",
+  "justify-content",
+  "cursor",
+  "outline",
+  "transform",
+  "overflow",
+  "flex-direction",
+  "text-align",
+  "inset",
+]
+
+/** A demo's first control: what a reader would press first. */
+const CONTROL =
+  "#app button, #app [role=button], #app [role=switch], #app [role=checkbox], #app [role=combobox], #app [role=tab]:not([aria-selected=true]), #app input"
+/** For stillness, anything that takes focus counts. */
+const FOCUSABLE = `${CONTROL}, #app a, #app [tabindex]`
+
+type Read = { error: string; elements: [string, string[]][] }
+
+/** Every element of the demo with its computed values and box; hidden form inputs left out. */
+function read(frame: Frame): Promise<Read> {
+  return frame.evaluate((properties) => {
+    const app = document.getElementById("app")
+    const elements = [...document.body.querySelectorAll("*")].filter(
+      (element) =>
+        !["SCRIPT", "STYLE"].includes(element.tagName) &&
+        // The frame's own box, which the preview holds by its top edge from the first use.
+        element !== app &&
+        !(
+          element instanceof HTMLInputElement &&
+          (element.type === "hidden" ||
+            element.getAttribute("aria-hidden") === "true" ||
+            (element.tabIndex < 0 &&
+              element.getBoundingClientRect().width <= 1))
+        )
+    )
+    const tidy = (property: string, value: string) =>
+      property === "border-radius" && parseFloat(value) >= 9999
+        ? "full"
+        : (property === "border" && value.startsWith("0px")) ||
+            (property === "outline" && / none /.test(` ${value} `))
+          ? "none"
+          : value
+    return {
+      error: app?.childElementCount
+        ? ""
+        : document.body.innerText.slice(0, 120) || "empty",
+      elements: elements.map((element): [string, string[]] => {
+        const computed = getComputedStyle(element)
+        const box = element.getBoundingClientRect()
+        const role = element.getAttribute("role")
+        return [
+          element.tagName.toLowerCase() + (role ? `[${role}]` : ""),
+          [
+            ...properties.map((property) =>
+              tidy(property, computed.getPropertyValue(property))
+            ),
+            `${Math.round(box.width)}x${Math.round(box.height)}`,
+          ],
+        ]
+      }),
+    }
+  }, PROPERTIES)
+}
+
+/** The page of frames for a demo, each frame's demo drawn. */
+async function open(page: Page, slug: string, stylings: readonly string[]) {
+  await page.goto(
+    `${origin}/__frames?demo=${slug}&stylings=${stylings.join(",")}`,
+    { waitUntil: "load" }
+  )
+  const frames = stylings.map((styling) => page.frame({ name: styling })!)
+  await Promise.all(
+    frames.map((frame) =>
+      frame
+        .waitForFunction(
+          () => document.getElementById("app")?.childElementCount,
+          undefined,
+          { timeout: 10_000 }
+        )
+        .catch(() => undefined)
+    )
+  )
+  // Fonts and the first transitions settle.
+  await page.waitForTimeout(600)
+  return frames
+}
+
+async function same(page: Page, slug: string): Promise<string[]> {
+  const frames = await open(page, slug, STYLINGS)
+  const report: string[] = []
+  for (const state of ["at rest", "pressed"]) {
+    if (state === "pressed") {
+      for (const frame of frames)
+        await frame.evaluate(
+          (selector) => document.querySelector<HTMLElement>(selector)?.click(),
+          CONTROL
+        )
+      await page.waitForTimeout(700)
+    }
+    const [css, ...others] = await Promise.all(frames.map(read))
+    ;[css!, ...others].forEach(({ error }, at) => {
+      if (error) report.push(`${state}: ${STYLINGS[at]} did not draw: ${error}`)
+    })
+    others.forEach(({ elements }, other) => {
+      const styling = STYLINGS[other + 1]!
+      if (elements.length !== css!.elements.length) {
+        report.push(
+          `${state}: ${styling} draws ${elements.length} elements, css ${css!.elements.length}`
+        )
+        return
+      }
+      elements.forEach(([tag, found], index) =>
+        found.forEach((value, at) => {
+          const wanted = css!.elements[index]![1][at]
+          // Focus stays in the frame pressed last, so its ring is read at rest only.
+          if (
+            value !== wanted &&
+            !(state === "pressed" && PROPERTIES[at] === "outline")
+          )
+            report.push(
+              `${state}: ${styling} ${tag} ${PROPERTIES[at] ?? "box"}: ${value} (css: ${wanted})`
+            )
+        })
+      )
+    })
+  }
+  return [...new Set(report)]
+}
+
+async function still(page: Page, slug: string): Promise<string[]> {
+  const [frame] = await open(page, slug, ["css"])
+  const place = () =>
+    frame!.evaluate((selector) => {
+      const element = document.querySelector(selector)
+      if (!element) return "none"
+      const box = element.getBoundingClientRect()
+      return `${Math.round(box.left)},${Math.round(box.top)}`
+    }, FOCUSABLE)
+  const act = (kind: "press" | "hover" | "context" | "escape") =>
+    frame!.evaluate(
+      ([selector, action]) => {
+        const element = document.querySelector<HTMLElement>(selector!)
+        if (!element) return
+        const box = element.getBoundingClientRect()
+        const at = {
+          bubbles: true,
+          clientX: box.left + 4,
+          clientY: box.top + 4,
+          pointerType: "mouse",
+        }
+        if (action === "hover") {
+          element.dispatchEvent(new PointerEvent("pointerenter", at))
+          element.dispatchEvent(new PointerEvent("pointermove", at))
+          element.dispatchEvent(new MouseEvent("mouseenter", at))
+          element.dispatchEvent(new MouseEvent("mousemove", at))
+          element.focus()
+        } else if (action === "context")
+          element.dispatchEvent(
+            new MouseEvent("contextmenu", { ...at, button: 2 })
+          )
+        else if (action === "escape")
+          (document.activeElement ?? document.body).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+          )
+        else element.click()
+      },
+      [FOCUSABLE, kind] as const
+    )
+  const moved: string[] = []
+  const rest = await place()
+  for (const kind of ["press", "hover", "context"] as const) {
+    await act(kind)
+    for (const wait of [150, 800]) {
+      await page.waitForTimeout(wait)
+      const now = await place()
+      if (now !== rest) moved.push(`${kind}, ${wait} ms on: ${rest} to ${now}`)
+    }
+    await act("escape")
+    await page.waitForTimeout(500)
+    const after = await place()
+    if (after !== rest) moved.push(`${kind}, then Escape: ${rest} to ${after}`)
+    // A press that opened nothing Escape closes (a toggle) is pressed back.
+    if (kind === "press") {
+      await act("press")
+      await page.waitForTimeout(400)
+      await act("escape")
+      await page.waitForTimeout(300)
+    }
+  }
+  return [...new Set(moved)]
+}
+
+// Without the GPU, so headless Chrome keeps drawing frames; the installed Chrome where
+// Playwright's own is not.
+const args = ["--disable-gpu", "--disable-software-rasterizer"]
+const browser = await chromium
+  .launch({ args })
+  .catch(() => chromium.launch({ channel: "chrome", args }))
+let failed = 0
+try {
+  const checks = [
+    ...(values.only === "still" ? [] : [["same", same] as const]),
+    ...(values.only === "same" ? [] : [["still", still] as const]),
+  ]
+  const jobs = slugs.flatMap((slug) =>
+    checks.map(([name, check]) => ({ slug, name, check }))
+  )
+  // A few pages at a time, each check on a page of its own; reported in the demos' order.
+  const reports: string[][] = []
+  let next = 0
+  let printed = 0
+  const print = () => {
+    for (; printed < jobs.length && reports[printed]; printed++) {
+      const { slug, name } = jobs[printed]!
+      const report = reports[printed]!
+      if (report.length === 0) console.log(`${name} ${slug}`)
+      else {
+        failed++
+        console.log(
+          `NOT ${name.toUpperCase()} ${slug}\n  ${report.slice(0, 30).join("\n  ")}${report.length > 30 ? `\n  … ${report.length - 30} more` : ""}`
+        )
+      }
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, async () => {
+      while (next < jobs.length) {
+        const index = next++
+        const { slug, check } = jobs[index]!
+        const page = await browser.newPage({
+          viewport: { width: 1200, height: 760 },
+        })
+        reports[index] = await check(page, slug).catch((error: unknown) => [
+          String(error).slice(0, 200),
+        ])
+        await page.close()
+        print()
+      }
+    })
+  )
+} finally {
+  await browser.close()
+  server.close()
+}
+console.log(
+  `primitives-demo-checks: ${slugs.length} demo(s), ${failed} check(s) failed`
+)
+process.exit(failed === 0 ? 0 : 1)

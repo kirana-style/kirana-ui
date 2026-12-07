@@ -79,8 +79,8 @@ export function agentPrompt(
   const vitePlus = choices.tooling === "vite-plus"
   const first =
     vitePlus && workspace
-      ? [`vp -C apps/${PROJECT.app} exec kirana-style ui add button`]
-      : lines([{ exec: "kirana-style ui add button" }])
+      ? [`vp -C apps/${PROJECT.app} exec kirana-style ui add card`]
+      : lines([{ exec: "kirana-style ui add card" }])
   return [
     `Set up Kirana UI for me: ${FRAMEWORK_LABELS[choices.framework]} on ${TEMPLATE_LABELS[choices.template]}, with ${BASE_LABELS[choices.base]} as its headless library, ${workspace ? `in a ${MONOREPO_LABELS[choices.monorepo]}` : "as a single app"}, checked with ${TOOLING_LABELS[choices.tooling]}, its icons ${ICON_LIBRARY_LABELS[design.iconLibrary]}.`,
     "",

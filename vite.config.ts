@@ -269,6 +269,13 @@ export default defineConfig({
         command: "bun run --cwd registry styles",
         cache: { input: sourcesIn("registry"), output: [] },
       },
+      // The primitives' demos in a real browser (`scripts/primitives-demo-checks.ts`): each one's three
+      // stylings compute the same, and nothing moves when its first control is used.
+      "primitives:demos": {
+        command: "bun scripts/primitives-demo-checks.ts",
+        dependsOn: ["build:primitives"],
+        cache: false,
+      },
       // Vitest: the registry's codec, configuration and palettes, the builder, Get Code's
       // composer, the docs framework and the site's own helpers (each folder's `*.test.ts`).
       test: {

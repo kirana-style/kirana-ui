@@ -86,7 +86,7 @@ See the [React Aria Separator](https://react-aria.adobe.com/Separator#api) docum
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 See the primitives' [Separator](/docs/primitives/components/separator) page.
 

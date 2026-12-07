@@ -4,9 +4,11 @@
  * a chart colour, three first steps each with an icon, every colour as a strip of dots), links
  * to the site's docs, to Kirana and to Kirana UI, a light, dark and system menu (a popover drawn
  * as the design's menus are, solid, inverted or glass) kept in a cookie as the site's dark-mode
- * guide keeps it, and a favicon. It uses no component, since none is installed when `init` ends,
- * and draws its few icons itself (`home.icons.ts`), since the icon library comes with the first
- * component; a file of the project's own imports another by a relative path, so a workspace's
+ * guide keeps it, and a favicon. Its calls to action wear the design's own Button (`STARTER_ITEMS`,
+ * which `init` adds with the design system): the look alone, from `button.styles.ts`, on a link,
+ * since how a Button becomes a link differs by base and the page is written once per framework.
+ * It draws its few icons itself (`home.icons.ts`), since a template does not know the icon
+ * library; a file of the project's own imports another by a relative path, so a workspace's
  * aliases leave it alone (`compose.ts`).
  *
  * Everything but the markup is plain TypeScript, the same on every framework: the styles, the
@@ -16,6 +18,9 @@
  * installed project's formatter, linter, type checker and build passed it.
  */
 import { SITE } from "./catalog.ts"
+
+/** The registry items the page's files import, which `init --template` adds (`kirana-template.items`). */
+export const STARTER_ITEMS = ["button"] as const
 
 /** `lib/theme.ts`: the guide's step 2, and the script its step 5 puts in a static document. */
 export const THEME = `/** The three colour modes: \`system\` follows the operating system, \`light\` and \`dark\` pin it. */
@@ -71,7 +76,8 @@ import {
   shadow,
   space,
 } from "@/lib/kirana/scales"
-import { alpha, font, radius, theme } from "@/lib/kirana/tokens"
+import { font, radius, theme } from "@/lib/kirana/tokens"
+import { button } from "@/components/ui/button.styles"
 
 /** A colour at a tenth and a bit of its strength: the glows behind the page. */
 const soft = (color: string) => \`color-mix(in oklab, \${color} 14%, transparent)\`
@@ -96,23 +102,8 @@ const focus = {
   outlineOffset: { ":focus-visible": "2px" },
 } as const
 
-/** A link drawn as a button: the two calls to action. */
-const action = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: space[2],
-  height: space[10],
-  paddingInline: space[5],
-  borderRadius: radius.lg,
-  borderWidth: "1px",
-  fontSize: fontSize.sm,
-  lineHeight: lineHeight.sm,
-  fontWeight: fontWeight.medium,
-  textDecoration: "none",
-  transitionProperty: "background-color",
-  transitionDuration: "150ms",
-  ...focus,
-} as const
+/** What a link needs over the Button's look: no underline. */
+const link = css({ textDecoration: "none" })
 
 /** A square the header draws an icon in: a link, or one of the switch's three buttons. */
 const square = {
@@ -329,18 +320,10 @@ export const home = {
     justifyContent: "center",
     gap: space[3],
   }),
-  primary: css({
-    ...action,
-    borderColor: "transparent",
-    backgroundColor: { base: theme.primary, ":hover": alpha.primary80 },
-    color: theme.primaryForeground,
-  }),
-  secondary: css({
-    ...action,
-    borderColor: theme.border,
-    backgroundColor: { base: theme.background, ":hover": theme.muted },
-    color: theme.foreground,
-  }),
+  // The calls to action are links in the look of the design's own Button, which \`init\` added
+  // with the design system (\`button.styles.ts\`): the style's shape, sizes and states.
+  primary: [button({ variant: "default", size: "lg" }), link],
+  secondary: [button({ variant: "outline", size: "lg" }), link],
   // Three cells split by 1px gutters: the border's colour shows through the gaps.
   steps: css({
     display: "grid",
@@ -647,7 +630,7 @@ export const STEPS: {
     title: "Add a component",
     href: \`\${SITE}/docs/components\`,
     text: "It arrives as source in this project, yours to edit.",
-    code: "kirana-style ui add button",
+    code: "kirana-style ui add card",
   },
   {
     icon: "palette",

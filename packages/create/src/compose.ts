@@ -9,6 +9,7 @@ import type { AppSkeleton, Dependency, ViteConfig } from "./app.ts"
 import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
 import { APPS } from "./apps/index.ts"
 import { declaredOptions, templateOptions } from "./options.ts"
+import { STARTER_ITEMS } from "./starter.ts"
 import { PROJECT, WORKSPACE } from "./catalog.ts"
 import type { Monorepo, Tooling } from "./catalog.ts"
 import { skeletonId } from "./choices.ts"
@@ -223,6 +224,7 @@ function appFiles(
       ? {
           "kirana-template": {
             substitute: SUBSTITUTED,
+            items: STARTER_ITEMS,
             ...declaredOptions(skeleton.tooling),
           },
         }

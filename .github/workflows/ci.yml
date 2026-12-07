@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       frameworks: ${{ steps.frameworks.outputs.frameworks }}
+      demos: ${{ steps.frameworks.outputs.demos }}
       matrix: ${{ steps.frameworks.outputs.matrix }}
 
     steps:
@@ -270,12 +271,33 @@ jobs:
       - name: Installs with kirana-style ui
         run: bun scripts/install-smoke.ts --shard ${{ matrix.shard }}/4
 
+  # The primitives' demos (`apps/preview-primitives`) in the runner's Chrome: each demo's three
+  # stylings compute the same, and nothing moves when its first control is used
+  # (`scripts/primitives-demo-checks.ts`). Only when their app or something shared changed.
+  demos:
+    runs-on: ubuntu-26.04
+    name: primitives' demos
+    needs: changes
+    if: needs.changes.outputs.demos == 'true'
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      # Builds the site and the demos' preview first (the task's dependencies).
+      - name: Same in three stylings, still when used
+        run: vp run primitives:demos
+
   # The one check branch protection requires from this workflow, so adding or renaming a job never
   # changes the ruleset. It always runs, and passes when every job passed or was skipped.
   result:
     name: ci result
     if: always()
-    needs: [changes, check, browser, build, install]
+    needs: [changes, check, browser, build, install, demos]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
 

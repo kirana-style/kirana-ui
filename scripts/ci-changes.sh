@@ -2,7 +2,8 @@
 # Which frameworks' browser tests a change needs, for ci.yml's browser jobs: the frameworks as a
 # JSON list (`frameworks=`), and the jobs as a matrix (`matrix=`, one per engine and framework, the
 # longest split by base: React and Svelte in WebKit, Vue in Firefox and WebKit, two bases a job),
-# written to $GITHUB_OUTPUT.
+# written to $GITHUB_OUTPUT, with `demos=` (`true` or `false`): whether the primitives' demos are
+# checked (`vp run primitives:demos`), which a change to their app or to anything shared asks for.
 #
 # A pull request runs the frameworks whose files it touches: a base (`registry/bases/vue-*`), a
 # framework's helpers (`registry/lib/vue/`) or its preview app. What no browser test reads (the
@@ -51,7 +52,9 @@ emit() {
   jobs=$(matrix "$1")
   echo "frameworks: $1"
   echo "matrix: $jobs"
+  echo "demos: ${2:-true}"
   if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    echo "demos=${2:-true}" >>"$GITHUB_OUTPUT"
     echo "frameworks=$1" >>"$GITHUB_OUTPUT"
     echo "matrix=$jobs" >>"$GITHUB_OUTPUT"
   fi
@@ -64,6 +67,7 @@ fi
 
 declare -A wanted=()
 every=0
+demos=false
 while IFS= read -r file; do
   [ -z "$file" ] && continue
   case "$file" in
@@ -74,8 +78,10 @@ while IFS= read -r file; do
     # before Solid's other base.
     registry/bases/solid-uisdk/* | registry/bases/solid-kirana/* | registry/lib/solid2/* | apps/preview-solid2/*) wanted[solid2]=1 ;;
     registry/bases/solid-* | registry/lib/solid/* | apps/preview-solid/*) wanted[solid]=1 ;;
-    # Angular's preview and the primitives' demos have no browser tests here.
-    registry/bases/angular-* | registry/lib/angular/* | apps/preview-angular/* | apps/preview-primitives/*) ;;
+    # The primitives' demos have a check of their own, not a browser test.
+    apps/preview-primitives/* | scripts/primitives-demo-checks.ts) demos=true ;;
+    # Angular's preview has no browser tests here.
+    registry/bases/angular-* | registry/lib/angular/* | apps/preview-angular/*) ;;
     # Read by no browser test.
     apps/site/* | docs/* | conformance/* | upstream/* | scripts/* | packages/create/* | \
       packages/builder/* | packages/docs-core/* | packages/docs-ui/* | budgets.json | *.md | \
@@ -96,4 +102,4 @@ done
 emit "[$(
   IFS=,
   echo "${list[*]}"
-)]"
+)]" "$demos"

@@ -199,7 +199,13 @@ InputOTP
 
 ## Pattern
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+
 Use the `pattern` prop to define a custom pattern for the OTP input.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
 
 ```tsx
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
@@ -208,6 +214,20 @@ import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
   ...
 </InputOTP>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana -->
+
+On Kirana Primitives the input takes `type` in place of `pattern` (`numeric`, `alphabetic` or `alphanumeric`, the primitive's `validationType`), letters and digits when it is left out.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+On Kirana Primitives the input takes `type` in place of `pattern` (`numeric`, `alphabetic` or `alphanumeric`, the primitive's `validationType`), any character when it is left out (`text`).
+
+<!-- ::end:only -->
 
 <!-- ::start:only react/kirana -->
 

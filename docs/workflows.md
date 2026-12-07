@@ -1561,7 +1561,9 @@ from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
   so what a reader copies is what the frame draws. The styled demo is React's; another
   framework's code in that block is the library's own tested example of the component. The
   three stylings are held to the same computed styles and boxes, element for element, and a
-  demo is held still: nothing above a popup moves when it opens.
+  demo is held still: nothing above a popup moves when it opens. `vp run primitives:demos`
+  builds the preview and checks both in a real browser (`scripts/primitives-demo-checks.ts`);
+  CI runs it when the demos' app changes.
 - **The anatomy has a picture and a structure.** The picture is the demo itself, opened, with a
   named line to each part (`?view=anatomy`), read from the elements the component draws; the
   structure is the nested frames the generator reads from the custom-element example. Both name

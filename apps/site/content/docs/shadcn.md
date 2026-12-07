@@ -9,8 +9,8 @@ keywords: [shadcn, shadcn add, components.json, export, registry]
 # shadcn/ui's CLI
 
 The same registry is also written in shadcn/ui's format, for its CLI. Each item is
-there once for every React combination: Base UI or React Aria, in each of the eight
-styles, its style modules flattened for that style.
+there once for every React combination but those on Kirana Primitives: Base UI, React
+Aria or UI SDK, in each of the eight styles, its style modules flattened for that style.
 
 ```text
 /r/shadcn/<base>-<style>/<item>.json      react-base-nova, react-aria-lyra …
