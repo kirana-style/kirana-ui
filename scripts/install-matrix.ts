@@ -9,6 +9,7 @@
  *
  *   bun scripts/install-matrix.ts                  # the numbers, and the entries one per line
  *   bun scripts/install-matrix.ts --list           # the entries alone, for `install-smoke.ts`
+ *   bun scripts/install-matrix.ts --groups [--filter <globs>]  # the entries' groups, one per template, as JSON
  *   bun scripts/install-matrix.ts --summary <json>…  # the summaries `install-smoke.ts --summary` wrote, per option value
  *
  * An entry is `<framework>-<base>-<style>@<skeleton>[/<icons>][/<runner>]`, as
@@ -21,6 +22,7 @@ import {
   FRAMEWORKS,
   FRAMEWORK_BASES,
   TEMPLATES,
+  TEMPLATE_LABELS,
 } from "../packages/create/src/catalog"
 import type { Framework, Runner } from "../packages/create/src/catalog"
 import {
@@ -221,12 +223,79 @@ export function shard<T>(list: T[], spec: string | undefined): T[] {
   return list.filter((_, position) => position % count === index - 1)
 }
 
+/**
+ * The matrix in groups a person can name: one per template, in the catalog's order, which CI runs
+ * as one job each (`install (React · Vite, 19 entries)`) and `install-smoke.ts --group <id>` selects.
+ */
+export function groups(
+  entries: readonly Pick<Entry, "framework" | "template">[]
+): { id: string; label: string }[] {
+  const counts = new Map<string, number>()
+  for (const entry of entries)
+    counts.set(entry.template, (counts.get(entry.template) ?? 0) + 1)
+  return FRAMEWORKS.flatMap((framework) =>
+    (TEMPLATES[framework] as readonly (keyof typeof TEMPLATE_LABELS)[])
+      .filter((template) => counts.has(template))
+      .map((template) => ({
+        id: template,
+        label: `${framework[0]!.toUpperCase()}${framework.slice(1)} · ${TEMPLATE_LABELS[template]}, ${counts.get(template)} ${counts.get(template) === 1 ? "entry" : "entries"}`,
+      }))
+  )
+}
+
+/** The template an entry's name asks for, which is its group. */
+export const groupOf = (name: string) => optionsOf(name).template
+
+/** Colour codes and the like, which a log line carries and a summary should not. */
+const plain = (text: string) =>
+  // oxlint-disable-next-line no-control-regex
+  text.replace(/\u001B\[[0-9;]*[A-Za-z]/g, "")
+
+/**
+ * Why a command failed, read from what it printed: a cause this check knows by name, with whether
+ * running it again helps, else the last line that reads as an error. Empty when nothing does.
+ */
+export function reasonOf(output: string): string {
+  const text = plain(output)
+  if (
+    /quarantined|NO_MATURE_MATCHING_VERSION|minimumReleaseAge|npmMinimalAgeGate/.test(
+      text
+    )
+  )
+    return "the package manager holds a new release back for its first days (Yarn's npmMinimalAgeGate, pnpm's minimumReleaseAge): nothing to fix, it passes once the release is older"
+  if (/YN0028/.test(text))
+    return "Yarn would not write a lockfile: installs are immutable where CI is set (enableImmutableInstalls)"
+  if (
+    /could not be fetched|took longer than \d+ seconds|answered (?:429|5\d\d)|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|socket hang up|ConnectionRefused|FailedToOpenSocket|\b(429|502|503|504)\b/.test(
+      text
+    )
+  )
+    return "the network: a registry or a download did not answer; run the entry again"
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const error = [...lines]
+    .reverse()
+    .find((line) =>
+      /\berror\b|\bERR_|✖|\bTS\d{4}\b|\[warn\]|YN\d{4}: [^·]*\b(fail|forbidden|cannot)/i.test(
+        line
+      )
+    )
+  return (error ?? "").slice(0, 200)
+}
+
+/** A reason a second run answers: the network's (`reasonOf`), which `install-smoke.ts` retries once. */
+export const passing = (reason: string) => reason.startsWith("the network")
+
 /** What `install-smoke.ts --summary` writes, one per entry run. */
 export type Outcome = {
   name: string
   /** `ok`, `findings` (audit only), or `failed` (the install or a build stopped). */
   status: "ok" | "findings" | "failed"
   error?: string
+  /** Why it failed, as far as the command's output says (`reasonOf`). */
+  reason?: string
   /** Findings per rule. */
   rules: Record<string, number>
   /** Each finding of the rules this report is about, `rule file: detail`. */
@@ -386,6 +455,19 @@ if (import.meta.main) {
       "tooling",
       "leftover",
     ])
+    // What failed and why comes first: it is what a failed run is opened for.
+    const failed = outcomes.filter((outcome) => outcome.status === "failed")
+    if (failed.length) {
+      console.log(
+        `### Failed: ${failed.length} of ${outcomes.length}\n\n| Entry | Step | Why |\n| --- | --- | --- |`
+      )
+      const cell = (text: string) => text.replaceAll("|", "\\|")
+      for (const outcome of failed)
+        console.log(
+          `| ${outcome.name} | ${cell((outcome.error ?? "").replace(/ in \/\S+$/, ""))} | ${cell(outcome.reason || "see the job's log")} |`
+        )
+      console.log("\n### Per option value\n")
+    }
     console.log(
       "| Option | Value | Runs | Failed | Choice findings | Entries with findings |"
     )
@@ -401,11 +483,6 @@ if (import.meta.main) {
         ? `\nChoices that do not change the project:\n${same.map((line) => `- ${line}`).join("\n")}`
         : "\nEvery value of every option gives its own project."
     )
-    const failed = outcomes.filter((outcome) => outcome.status === "failed")
-    if (failed.length)
-      console.log(
-        `\nFailed:\n${failed.map((outcome) => `- ${outcome.name}: ${outcome.error ?? ""}`).join("\n")}`
-      )
     // The pictures are files of an artifact: a job's summary draws an image only from an
     // address, and an artifact has none per file, so the summary names each and links the whole.
     const pictured = outcomes.filter((outcome) => outcome.screenshot)
@@ -422,6 +499,18 @@ if (import.meta.main) {
     process.exit(0)
   }
   const entries = matrix()
+  // The groups as CI's job matrix reads them, of the entries `--filter` leaves.
+  if (argv.includes("--groups")) {
+    const filter = argv[argv.indexOf("--filter") + 1]
+    console.log(
+      JSON.stringify(
+        groups(
+          filtered(entries, argv.includes("--filter") ? filter : undefined)
+        )
+      )
+    )
+    process.exit(0)
+  }
   if (argv.includes("--list")) {
     for (const entry of entries) console.log(entry.name)
     process.exit(0)
