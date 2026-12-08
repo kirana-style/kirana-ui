@@ -366,6 +366,15 @@ function fail(message: string): never {
 }
 
 /**
+ * Yarn holds back a release for its first days (`npmMinimalAgeGate`), and so every Yarn entry on
+ * the days after a Kirana release, which is when this check matters most. Kirana's own packages
+ * are let past it; every other package keeps the rule.
+ */
+const YARN_ENV = {
+  YARN_NPM_PREAPPROVED_PACKAGES: "@kirana-style/*,kirana-style",
+}
+
+/**
  * Asynchronous, so the server above keeps answering while the command runs; the output is
  * shown and given back.
  */
@@ -375,6 +384,7 @@ async function run(cwd: string, command: string, ...args: string[]) {
   const status = await new Promise<number | null>((resolve) => {
     const child = spawn(command, args, {
       cwd,
+      env: { ...process.env, ...YARN_ENV },
       stdio: ["inherit", "pipe", "inherit"],
     })
     child.stdout.on("data", (chunk: Buffer) => {
@@ -669,15 +679,17 @@ async function install(asked: string): Promise<Outcome> {
       scripts: Record<string, string>
     }
   ).scripts
+  // `init` and `ui add` format what they write, so the project is in its formatter's layout
+  // before `format` has run. Before the first build, since a framework may rewrite a file of the
+  // project's in a layout of its own (Next.js adds to `tsconfig.json`); and before the presets:
+  // `ui preset` writes the configuration and the colour modules in its own layout (KF-181),
+  // which `format` below puts right.
+  if (scripts["format:check"]) await script(root, "format:check")
   // Types before the first build, as a reader's editor reads them: a framework that writes its
   // types while it builds (a route tree, a generated `env.d.ts`) must ship what `typecheck` needs.
   if (scripts.typecheck) await script(root, "typecheck")
   await script(root, "build")
   console.log(`install: stylesheets ${stylesheetSize(app, example.output)}`)
-  // `init` and `ui add` format what they write, so the project is in its formatter's layout
-  // before `format` has run. Before the presets: `ui preset` writes the configuration and the
-  // colour modules in its own layout (KF-181), which `format` below puts right.
-  if (scripts["format:check"]) await script(root, "format:check")
   // Another design's colours replace the modules, and coming back leaves none of them. Before the
   // formatter runs: `ui preset` stops at a file the reader changed, and a formatter's pass counts.
   const colours = encodePreset(

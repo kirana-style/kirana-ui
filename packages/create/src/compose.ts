@@ -137,6 +137,23 @@ function appFiles(
     files.set(prefix + path, alone ? content : workspaceAliases(content))
   for (const [path, content] of Object.entries(tooling.files))
     files.set(prefix + path, content)
+  // KF-183 (Kirana 0.4.6): `init --workspace` maps the package in `.nuxt/tsconfig.app.json`, which
+  // `nuxt prepare` writes again without it. Nuxt's own alias is what its tsconfigs and Vite read.
+  const nuxtConfig = files.get(`${prefix}nuxt.config.ts`)
+  if (!alone && nuxtConfig !== undefined)
+    files.set(
+      `${prefix}nuxt.config.ts`,
+      nuxtConfig.replace(
+        "export default defineNuxtConfig({\n",
+        `export default defineNuxtConfig({
+  // The workspace's components, as the app imports them.
+  alias: {
+    "${WORKSPACE.ui}": new URL("../../${WORKSPACE.uiPath}/src", import.meta.url)
+      .pathname,
+  },
+`
+      )
+    )
   // The alias every installed file imports by, and Vite told to read it; a framework that maps it
   // itself keeps its generated tsconfig's paths.
   files.set(
@@ -179,7 +196,9 @@ function appFiles(
   if (alone && manager === "pnpm")
     files.set("pnpm-workspace.yaml", pnpmWorkspace(false))
   const dependencies: Dependency[] = [
-    ...app.dependencies,
+    // Under Vite+ `vite` is its core, below: a second entry here would install Vite itself
+    // beside it, and a plugin typed by the one is not the other's.
+    ...app.dependencies.filter((entry) => !(vitePlus && entry === "vite")),
     ...kiranaPackages(
       ["@kirana-style/core", ...(app.kirana.dependencies ?? [])],
       versions.kirana

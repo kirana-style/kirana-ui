@@ -86,14 +86,20 @@ export function ignored(app: AppSkeleton): string[] {
 const VENDORED = [".agents", ".claude"]
 const VENDORED_FILES = ["skills-lock.json"]
 
-/** Everything a linter or a formatter leaves alone: what the app writes, and the vendored skills. */
+/**
+ * What pnpm writes in its own layout and writes again on the next install: its lockfile, and its
+ * workspace file, where it records the packages a reader let past its release-age rule.
+ */
+const PNPM_FILES = ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
+
+/** Everything a linter or a formatter leaves alone: what the app writes, the vendored skills, pnpm's files. */
 export function unchecked(app: AppSkeleton): string[] {
-  return [...ignored(app), ...VENDORED, ...VENDORED_FILES]
+  return [...ignored(app), ...VENDORED, ...VENDORED_FILES, ...PNPM_FILES]
 }
 
 /** Which of `unchecked`'s names are files, matched by their own name (`anywhere`). */
 export function uncheckedFiles(app: AppSkeleton): string[] {
-  return [...(app.generated ?? []), ...VENDORED_FILES]
+  return [...(app.generated ?? []), ...VENDORED_FILES, ...PNPM_FILES]
 }
 
 /**
@@ -208,6 +214,9 @@ export default defineConfig([
   {
     files: ["**/*.svelte", "**/*.svelte.ts"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
+    // A link's address here is data (a navigation's items, an address outside the site), which
+    // the rule cannot tell from a route of the app's own that SvelteKit's resolve() should wrap.
+    rules: { "svelte/no-navigation-without-resolve": "off" },
   },
 ])
 `
