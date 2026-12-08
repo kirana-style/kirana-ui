@@ -1337,6 +1337,7 @@ Yarn on a single app and on a Turborepo, and Yarn on a Turborepo once more per o
 | ------------------------------------------------- | ---------------------------------------------------------------- |
 | `bun scripts/install-smoke.ts --matrix`           | Installs them, each with the line Get Code writes for its runner |
 | `… --filter <globs>`, `--shard i/n`               | A part of the list                                               |
+| `… --matrix --group <template>`                   | The matrix's entries of one template                             |
 | `… --summary <file>`                              | Writes each outcome and lets every entry run to its end          |
 | `… --audit`                                       | Reads each project, builds nothing                               |
 | `bun scripts/install-matrix.ts --summary <files>` | A table per option value, and any two values giving one project  |
@@ -1357,8 +1358,12 @@ entry on the days after a Kirana release: the install check lets Kirana's own pa
 rule reports a Yarn project without the setting, and Yarn's files in a project another runner
 started. A workspace app's `tsconfig` sets no `outDir` without a `rootDir`, or TypeScript takes the
 app as the root and refuses the components' package. Get Code offers a runner for a skeleton through `runnersFor`
-(`packages/create/src/choices.ts`): `vp` alone on Vite+, and no Deno on a Turborepo. The `install matrix` workflow runs the whole list weekly, with builds, in
-16 shards; it is not a required check.
+(`packages/create/src/choices.ts`): `vp` alone on Vite+, and no Deno on a Turborepo. The `install matrix` workflow runs the whole list weekly, with builds, one
+job per template, named for it (`install (Vue · Nuxt, 6 entries)`; `install-matrix.ts --groups`,
+`install-smoke.ts --group <template>`); it is not a required check. Its summary opens with what
+failed and why: the cause where the check knows it by name (a package manager holding a new
+release back, which passes by itself once the release is older; the network, which the check
+answers itself by installing the entry once more), else the last line of the failed command that reads as an error (`reasonOf`).
 
 ## Tasks and their cache
 

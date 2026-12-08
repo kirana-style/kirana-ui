@@ -33,13 +33,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The registry and the templates, built once and handed to every shard, as `ci.yml`'s build
+  # The registry and the templates, built once and handed to every install job, as `ci.yml`'s build
   # job hands them to its installs. Only the registry's files are served to the installer, so the
   # site itself is not built.
   registry:
     runs-on: ubuntu-26.04
     name: registry
     timeout-minutes: 20
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,6 +61,16 @@ jobs:
       - name: The entries
         run: bun scripts/install-matrix.ts
 
+      # One install job per template, named for it, of the entries the filter leaves.
+      - name: The groups
+        id: groups
+        env:
+          FILTER: ${{ inputs.filter }}
+        run: |
+          groups=$(bun scripts/install-matrix.ts --groups ${FILTER:+--filter "$FILTER"})
+          echo "$groups"
+          echo "groups=$groups" >>"$GITHUB_OUTPUT"
+
       - name: Hand the registry to the installs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -69,15 +81,17 @@ jobs:
 
   install:
     runs-on: ubuntu-26.04
-    name: install (${{ matrix.shard }}/16)
+    name: install (${{ matrix.group.label }})
     needs: registry
+    # A filter that leaves no entry leaves no job.
+    if: needs.registry.outputs.groups != '[]'
     timeout-minutes: 150
 
     strategy:
-      # Every shard says what it found, whatever another found.
+      # Every group says what it found, whatever another found.
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        group: ${{ fromJSON(needs.registry.outputs.groups) }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,17 +117,17 @@ jobs:
         env:
           FILTER: ${{ inputs.filter }}
           AUDIT: ${{ inputs.audit && '--audit' || '' }}
-          SHARD: ${{ matrix.shard }}/16
+          GROUP: ${{ matrix.group.id }}
         run: |
           bun scripts/install-smoke.ts --matrix $AUDIT ${FILTER:+--filter "$FILTER"} \
-            --shard "$SHARD" --summary "summary-${{ matrix.shard }}.json" \
+            --group "$GROUP" --summary "summary-$GROUP.json" \
             --screenshots screenshots
 
       - name: Hand the pictures on
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: install-screenshots-${{ matrix.shard }}
+          name: install-screenshots-${{ matrix.group.id }}
           path: screenshots
           retention-days: 1
           if-no-files-found: ignore
@@ -122,13 +136,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: install-matrix-${{ matrix.shard }}
-          path: summary-${{ matrix.shard }}.json
+          name: install-matrix-${{ matrix.group.id }}
+          path: summary-${{ matrix.group.id }}.json
           retention-days: 30
           if-no-files-found: warn
 
-  # The shards' outcomes in one table per option value, in the run's summary, with the pictures of
-  # the projects' first pages as one artifact; fails when a shard did.
+  # What failed and why, then the outcomes in one table per option value, in the run's summary, with the pictures of
+  # the projects' first pages as one artifact; fails when a job did.
   result:
     name: install matrix result
     if: always()
@@ -157,7 +171,7 @@ jobs:
           path: screenshots
           merge-multiple: true
 
-      # Every shard's pictures as one download, which the summary links.
+      # Every job's pictures as one download, which the summary links.
       - name: The pictures
         id: pictures
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -176,10 +190,10 @@ jobs:
           if [ ${#files[@]} -gt 0 ]; then
             bun scripts/install-matrix.ts --summary "${files[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "No shard wrote a summary." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "No install job wrote a summary." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Every shard passed
+      - name: Every job passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |

@@ -13,6 +13,7 @@
  *   bun scripts/install-smoke.ts [<framework>-<base>-<style>[@<skeleton>] …]   # what `vp run install` runs
  *   bun scripts/install-smoke.ts react-base-nova@next-turbopack--turbo--biome    # one skeleton
  *   bun scripts/install-smoke.ts --shard 2/4      # every fourth of the default list, from the second
+ *   bun scripts/install-smoke.ts --matrix --group nuxt   # the matrix's entries of one template
  *   bun scripts/install-smoke.ts --audit --icons hugeicons --all react-kirana-nova
  *       # what the project holds alone (`scripts/install-audit.ts`): installed with that icon
  *       # library and every item its base has, read, every finding reported, nothing built
@@ -72,7 +73,15 @@ import { ICON_LIBRARIES } from "../registry/core/config"
 import { encodePreset, readDesignSystem } from "../registry/core/preset"
 import { ENFORCED, audit, choicesAsAsked, report } from "./install-audit"
 import type { Finding } from "./install-audit"
-import { filtered, matrix, shard, signatureOf } from "./install-matrix"
+import {
+  filtered,
+  groupOf,
+  matrix,
+  passing,
+  reasonOf,
+  shard,
+  signatureOf,
+} from "./install-matrix"
 import { screenshot } from "./install-shot"
 import type { Outcome } from "./install-matrix"
 
@@ -360,9 +369,16 @@ function stylesheetSize(app: string, output: string) {
 }
 
 /** A step that failed: the entry stops, and the run with it unless it keeps going. */
-class Failure extends Error {}
-function fail(message: string): never {
-  throw new Failure(message)
+class Failure extends Error {
+  /** Why, as far as the failed command's output says (`reasonOf`). */
+  reason: string
+  constructor(message: string, reason = "") {
+    super(message)
+    this.reason = reason
+  }
+}
+function fail(message: string, reason = ""): never {
+  throw new Failure(message, reason)
 }
 
 /**
@@ -372,7 +388,12 @@ function fail(message: string): never {
  */
 const YARN_ENV = {
   YARN_NPM_PREAPPROVED_PACKAGES: "@kirana-style/*,kirana-style",
+  // A new project has no lockfile yet, and where `CI` is set Yarn refuses to write one.
+  YARN_ENABLE_IMMUTABLE_INSTALLS: "false",
 }
+
+/** How long a command may print nothing before it is stopped as stalled. */
+const QUIET = 20 * 60_000
 
 /**
  * Asynchronous, so the server above keeps answering while the command runs; the output is
@@ -381,19 +402,53 @@ const YARN_ENV = {
 async function run(cwd: string, command: string, ...args: string[]) {
   console.log(`$ ${[command, ...args].join(" ")}`)
   let output = ""
+  // Both streams, for the reason of a failure; what is given back is the output alone.
+  let said = ""
+  let stalled = false
   const status = await new Promise<number | null>((resolve) => {
     const child = spawn(command, args, {
       cwd,
       env: { ...process.env, ...YARN_ENV },
-      stdio: ["inherit", "pipe", "inherit"],
+      stdio: ["inherit", "pipe", "pipe"],
+      // A group of its own, so a command that stalls is stopped with everything it started.
+      detached: true,
     })
+    const stop = () => {
+      stalled = true
+      try {
+        process.kill(-child.pid!, "SIGKILL")
+      } catch {
+        child.kill("SIGKILL")
+      }
+    }
+    // Stopped once it has said nothing for `QUIET`: a stalled download otherwise holds the job
+    // to its own limit, hours later (KF-184).
+    let timer = setTimeout(stop, QUIET)
+    const heard = () => {
+      clearTimeout(timer)
+      timer = setTimeout(stop, QUIET)
+    }
+    child.stdout.on("data", heard)
+    child.stderr.on("data", heard)
+    child.on("close", () => clearTimeout(timer))
     child.stdout.on("data", (chunk: Buffer) => {
       output += chunk.toString()
+      said += chunk.toString()
       process.stdout.write(chunk)
+    })
+    child.stderr.on("data", (chunk: Buffer) => {
+      said += chunk.toString()
+      process.stderr.write(chunk)
     })
     child.on("close", resolve)
   })
-  if (status !== 0) fail(`${command} ${args[0] ?? ""} failed in ${cwd}`)
+  if (stalled)
+    fail(
+      `${command} ${args[0] ?? ""} stalled in ${cwd}`,
+      `the network: nothing printed for ${QUIET / 60_000} minutes, stopped; ${reasonOf(said) || "a download most likely"}`
+    )
+  if (status !== 0)
+    fail(`${command} ${args[0] ?? ""} failed in ${cwd}`, reasonOf(said))
   return output
 }
 
@@ -424,6 +479,8 @@ const MATRIX = flag(ARGV, "--matrix")
 const FILTER = option(ARGV, "--filter")
 /** Every n-th entry from the i-th, so CI installs the list on n runners side by side. */
 const SHARD = option(ARGV, "--shard")
+/** The entries of one template (`install-matrix.ts --groups`), which CI runs as one job. */
+const GROUP = option(ARGV, "--group")
 /** Where each entry's outcome is written, as JSON; every entry then runs to its end. */
 const SUMMARY = option(ARGV, "--summary")
 /** A folder for a picture of each built project's first page (`scripts/install-shot.ts`). */
@@ -449,7 +506,10 @@ function selected(argv: string[]): string[] {
         FILTER
       ).map((entry) => entry.name)
     : list
-  return shard(names, SHARD)
+  return shard(
+    GROUP ? names.filter((name) => groupOf(name) === GROUP) : names,
+    SHARD
+  )
 }
 
 /** An entry asked for: the combination, the skeleton, and its icon library and runner if named. */
@@ -764,14 +824,27 @@ const list = selected(ARGV)
 console.log(`install: ${list.length} entr${list.length === 1 ? "y" : "ies"}`)
 for (const asked of list) {
   try {
-    outcomes.push(await install(asked))
+    outcomes.push(
+      await install(asked).catch((error: unknown) => {
+        // The network's failure is not the project's: the entry is installed once more, and
+        // what the second run finds stands.
+        if (!(error instanceof Failure && passing(error.reason))) throw error
+        console.error(
+          `install: ${asked}: ${error.message}\n  why: ${error.reason}\n  once more`
+        )
+        return install(asked)
+      })
+    )
   } catch (error) {
     if (!(error instanceof Failure)) throw error
-    console.error(`install: ${asked}: ${error.message}`)
+    console.error(
+      `install: ${asked}: ${error.message}${error.reason ? `\n  why: ${error.reason}` : ""}`
+    )
     outcomes.push({
       name: asked,
       status: "failed",
       error: error.message,
+      ...(error.reason ? { reason: error.reason } : {}),
       rules: {},
     })
     if (!KEEP_GOING) {
@@ -786,7 +859,7 @@ server.close()
 const failed = outcomes.filter((outcome) => outcome.status === "failed")
 if (failed.length)
   console.log(
-    `\ninstall: ${failed.length} of ${outcomes.length} failed\n${failed.map((outcome) => `  ${outcome.name}: ${outcome.error}`).join("\n")}`
+    `\ninstall: ${failed.length} of ${outcomes.length} failed\n${failed.map((outcome) => `  ${outcome.name}: ${outcome.error}${outcome.reason ? `\n    why: ${outcome.reason}` : ""}`).join("\n")}`
   )
 if (AUDIT_ONLY) {
   console.log("\ninstall: what each project holds that it did not choose")
