@@ -11,13 +11,15 @@ Built on [`@tanstack/markdown`](https://tanstack.com) (parsing, the docs extensi
 
 From `content/docs/**.md` (plus `sections.json`) and `content/blog/*.md`:
 
-| Output                                    | For                                                       |
-| ----------------------------------------- | --------------------------------------------------------- |
-| `src/generated/content.gen.ts`            | `PAGES`, `NAV`, `ORDER`, `SEARCH`, `POSTS` — the manifest |
-| `src/generated/pages/**.json`             | one parsed document per page, loaded lazily               |
-| `src/generated/highlight.css`             | code colours as `--th-*` light-dark pairs                 |
-| `public/llms.txt`, `public/llms-full.txt` | the docs for language models                              |
-| `public/docs/<slug>.md`                   | a markdown twin of every page                             |
+| Output                                    | For                                                 |
+| ----------------------------------------- | --------------------------------------------------- |
+| `src/generated/content.gen.ts`            | `PAGES`, `NAV`, `ORDER`, `POSTS` — the manifest     |
+| `src/generated/search.gen.ts`             | `SEARCH`, loaded when search first opens            |
+| `src/generated/links.gen.ts`              | `VARIANT_LINKS`, for a link to a URL variants share |
+| `src/generated/pages/**.json`             | one parsed document per page, loaded lazily         |
+| `src/generated/highlight.css`             | code colours as `--th-*` light-dark pairs           |
+| `public/llms.txt`, `public/llms-full.txt` | the docs for language models                        |
+| `public/docs/<slug>.md`                   | a markdown twin of every page                       |
 
 It fails the build on unknown sections or groups, missing frontmatter, and `sx=` in prose (markdown is not
 compiled by Kirana, so it would be silently unstyled).

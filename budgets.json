@@ -1,99 +1,99 @@
 {
   "home.js": {
-    "budget": 298,
+    "budget": 261,
     "unit": "KB",
-    "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, the docs' page list and nav that the header's search and every docs link read, and the icon map every placeholder reads. A docs page's document and the search index load when wanted; the other frameworks' showcases load in their frames.",
-    "measured": 285.9
+    "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, each component's variants that every docs link reads, and the icon map every placeholder reads. The docs' page list and nav load on docs pages and when search opens, a docs page's document and the search index when wanted; the other frameworks' showcases load in their frames.",
+    "measured": 251.1
   },
   "home.css": {
     "budget": 56,
     "unit": "KB",
     "why": "The stylesheets the home page loads, gzip: Kirana's compiled stylesheet for the site's own pages, the registry's reset, and the fonts.",
-    "measured": 32.3
+    "measured": 35.8
   },
   "docs.js": {
-    "budget": 354,
+    "budget": 336,
     "unit": "KB",
-    "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework, its markdown components and the page's preview frame. Another page's document loads when the reader goes to it, and the previews' own code is in their frames.",
-    "measured": 340.1
+    "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework with the docs' page list and nav, its markdown components and the page's preview frame. Another page's document loads when the reader goes to it, and the previews' own code is in their frames.",
+    "measured": 323.2
   },
   "create.js": {
-    "budget": 322,
+    "budget": 279,
     "unit": "KB",
     "why": "/create's JavaScript, gzip: what every page loads (as `home.js`), the editor, its pickers and dialogs.",
-    "measured": 309.4
+    "measured": 268.5
   },
   "blocks.js": {
-    "budget": 323,
+    "budget": 286,
     "unit": "KB",
     "why": "/blocks' JavaScript, gzip: what every page loads (as `home.js`), the viewers' toolbars and frames. A block's own code is in its frame, and the code view loads its highlighter on demand.",
-    "measured": 310
+    "measured": 275.4
   },
   "charts.js": {
-    "budget": 322,
+    "budget": 285,
     "unit": "KB",
     "why": "A charts page's JavaScript, gzip: what every page loads (as `home.js`), the type navigation and each chart's toolbar. The charts are in their frames, and the code sheet loads its highlighter on demand.",
-    "measured": 308.8
+    "measured": 274.2
   },
   "colors.js": {
-    "budget": 303,
+    "budget": 266,
     "unit": "KB",
     "why": "/colors' JavaScript, gzip: what every page loads (as `home.js`), the format picker and the palettes, whose values are in the page.",
-    "measured": 290.7
+    "measured": 255.9
   },
   "typeset.js": {
-    "budget": 287,
+    "budget": 246,
     "unit": "KB",
     "why": "/typeset's JavaScript, gzip: what every page loads (as `home.js`), the builder, its pickers and docs panel, Base UI's Dialog and Tabs. Its preview's fonts load in the frame, not here.",
-    "measured": 275.2
+    "measured": 236.3
   },
   "preview.dialog-demo.js": {
-    "budget": 110,
+    "budget": 100,
     "unit": "KB",
     "why": "A React preview page, the dialog demo, gzip: React, the bases' providers, the icon map every placeholder reads, the design's decoder and the item's chunks. The previews are their own app (`apps/preview-react`), so a page carries one item, not the site.",
-    "measured": 102.4
+    "measured": 95.4
   },
   "preview-react.css": {
     "budget": 90,
     "unit": "KB",
     "why": "The React preview's stylesheets, gzip, as a page links them: Kirana's compiled stylesheet for every React item (the components, charts and blocks) in every style and axis value, Kirana's base sheet, the registry's reset, and Inter and Geist. One sheet for every preview, so each frame on a page loads the same cached file.",
-    "measured": 76.8
+    "measured": 85.1
   },
   "site.css": {
     "budget": 56,
     "unit": "KB",
     "why": "Kirana's compiled stylesheet for the site, gzip: every style and axis value of the components the site's own pages draw. The previews carry their own (`preview-react.css`, `preview-vue.css`).",
-    "measured": 30.7
+    "measured": 34.5
   },
   "preview-vue.css": {
     "budget": 85,
     "unit": "KB",
     "why": "The Vue preview app's stylesheet, gzip: every Vue item (the components, charts and blocks) in every style and axis value, as `preview-react.css` is for React.",
-    "measured": 73.2
+    "measured": 82.3
   },
   "preview-vue.js": {
-    "budget": 57,
-    "unit": "KB",
-    "why": "The Vue preview frame before its item, gzip: Vue, the app with each base's provider, and the design's tokens. The page's base's map and its item load after it, the showcase and `/create`'s charts on their own pages, so an item's frame carries no other base's map and none of the showcase's cards (`apps/preview-vue/src/App.vue`).",
-    "measured": 54.6
-  },
-  "preview-svelte.js": {
     "budget": 51,
     "unit": "KB",
-    "why": "The Svelte preview frame before its item, gzip: Svelte and the app. As `preview-vue.js`, the base's map, the item, the showcase and the charts load on the pages that show them (`apps/preview-svelte/src/App.svelte`).",
+    "why": "The Vue preview frame before its item, gzip: Vue, the app with each base's provider, and the design's tokens. The page's base's map and its item load after it, the showcase and `/create`'s charts on their own pages, so an item's frame carries no other base's map and none of the showcase's cards (`apps/preview-vue/src/App.vue`).",
     "measured": 48.4
   },
+  "preview-svelte.js": {
+    "budget": 44,
+    "unit": "KB",
+    "why": "The Svelte preview frame before its item, gzip: Svelte and the app. As `preview-vue.js`, the base's map, the item, the showcase and the charts load on the pages that show them (`apps/preview-svelte/src/App.svelte`).",
+    "measured": 42
+  },
   "preview-solid.js": {
-    "budget": 60,
+    "budget": 54,
     "unit": "KB",
     "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The showcase and the charts load on their own pages (`apps/preview-solid/src/main.tsx`).",
-    "measured": 57.2
+    "measured": 51.5
   },
   "preview-solid2.js": {
-    "budget": 70,
+    "budget": 63,
     "unit": "KB",
     "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it (`apps/preview-solid2/src/main.tsx`).",
-    "measured": 67.0
+    "measured": 60.6
   },
   "preview-angular.js": {
     "budget": 84,
@@ -105,84 +105,84 @@
     "budget": 15000,
     "unit": "files",
     "why": "The registry's JSON files under /r: with the rest of the site they must stay under the Worker's 20,000 static files per version.",
-    "measured": 4424
+    "measured": 4785
   },
   "registry.bytes": {
     "budget": 125000,
     "unit": "KB",
     "why": "The registry's JSON, total: it grows with items × combinations (every style and base of every framework; the shadcn/ui export for React's combinations alone). The Worker limits a file's size and the number of files (`registry.largest`, `registry.files`), not their total: this budget catches a change that multiplies the output unexpectedly.",
-    "measured": 96139.9
+    "measured": 97280.4
   },
   "registry.largest": {
     "budget": 25600,
     "unit": "KB",
     "why": "The largest registry file: the Worker serves no static file over 25 MiB.",
-    "measured": 1963.9
+    "measured": 1881.7
   },
   "demos.bytes": {
     "budget": 21000,
     "unit": "KB",
     "why": "Each docs demo's code as a project writes it, the panels under the docs' previews (`r/demos`, the builder's `demos.ts`): one file per demo, its source per framework and base, and per icon library where it draws icons. The chat demos are the longest, their scripted conversations in the code.",
-    "measured": 19773.8
+    "measured": 20899.3
   },
   "static.files": {
     "budget": 20000,
     "unit": "files",
     "why": "Every static file the Worker serves: its limit is 20,000 per version. What keeps it under: the shadcn/ui export is written for React's combinations alone, the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), and no app publishes source maps.",
-    "measured": 17705
+    "measured": 18204
   },
   "style.nova": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Nova style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.4
+    "measured": 36.7
   },
   "style.vega": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Vega style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.5
+    "measured": 36.9
   },
   "style.lyra": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Lyra style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.8
+    "measured": 36.1
   },
   "style.maia": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Maia style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.6
+    "measured": 36.9
   },
   "style.mira": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Mira style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.4
+    "measured": 36.7
   },
   "style.luma": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Luma style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.1
+    "measured": 37.6
   },
   "style.rhea": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Rhea style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.3
+    "measured": 37.7
   },
   "style.sera": {
     "budget": 39,
     "unit": "KB",
     "why": "What the Sera style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.7
+    "measured": 37
   },
   "design-system": {
     "budget": 46,
     "unit": "KB",
     "why": "The design system's item, `kirana`, gzip: the tokens, axes, palettes and the root that puts them on `<html>`, with every style's and base's builds, and each colour axis built per value so a project installs its own design's colours alone.",
-    "measured": 42.2
+    "measured": 31.6
   }
 }

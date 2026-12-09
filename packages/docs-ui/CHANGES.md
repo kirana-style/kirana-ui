@@ -35,6 +35,11 @@ it was, names included.
   `documents` and `prefix`. The app calls the first from a module its docs route's loader imports
   when it runs, so the glob's map (an entry per page, 18 KB gzip for this site's 1,629) is out of
   every page's first chunk. A candidate for the Kirana copy.
+- `generate.ts`: `links.gen.ts` (new), each variant source's variant ids by the URL they share,
+  the default first; a variant's page is `variantHref(url, id)`. A link to a shared URL on a
+  page outside the docs reads this (0.9 KB gzip) instead of the manifest (19 KB gzip), which the
+  app now loads on docs pages and when search opens. A candidate for the Kirana copy once it has
+  variants.
 - `package.json`: no `test` script or coverage dependencies. The workspace's `vp run test` runs
   `test/`; `vitest.config.ts` (the coverage floor) is not copied.
 - `tsconfig.json`: no `vitest.config.ts` in `include`.

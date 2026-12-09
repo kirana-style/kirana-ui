@@ -1480,11 +1480,25 @@ and publishes the results as releases of its own.
 **Budgets.** `vp run budgets` (`scripts/budgets.ts`, in `prepush` and CI) measures the built
 site against `budgets.json`: each page's JavaScript and stylesheets, gzip at level 9, as its
 prerendered HTML loads and preloads them (home, a docs page, `/create`, `/blocks`, `/charts`, `/colors`, `/typeset`, a React preview page),
-Kirana's compiled stylesheet for the site, the React and Vue previews' own, and the registry's files against the Worker's
+Kirana's compiled stylesheet for the site, the React and Vue previews' own, each other preview frame's first load, and the registry's files against the Worker's
 static file limits. Each entry says why it has its budget; `measured` is the last build's value,
 written with `bun scripts/budgets.ts --write`. A budget changes only in the pull request that
-explains why. What keeps a page under its budget: code that only some readers need loads on
-demand (the search dialog and cmdk on first open, the home page's chart card in its own chunk).
+explains why. What keeps a page under its budget:
+
+- Code that only some readers need loads on demand: the search dialog and cmdk on first open, the
+  home page's chart card in its own chunk.
+- The registry's `core/` and its top-level modules (`blocks.ts`, `charts.ts`) declare no side
+  effects: `sideEffects` in `registry/package.json` lists every other folder. A module a page
+  imports but never reads from is dropped. One such module is `core/states.ts`, whose keys the
+  compiler has already written into class names; without the declaration, its property reads and
+  every state vocabulary it names would stay in the page. The other folders keep the bundler's
+  default on purpose. With `styles/` or `bases/` declared free too, a component's parts would no
+  longer share one chunk: Rolldown would split each part (`Card`, `CardTitle` …) into a chunk of
+  its own, some 400 to 500 more static files for each of Vue and Svelte, for no lighter page.
+- The docs' manifest (`content.gen.ts`) loads on docs pages and when search opens. A link
+  elsewhere to a URL a component's variants share reads `links.gen.ts`, which lists each one's
+  variants in under 1 KB gzip.
+- A logo imported with `?url` is a file an `<img>` fetches, never text inlined in a chunk.
 
 Runtime cost is the 1 kB private runtime merging class strings where something
 is only known at render time — a prop's `sx`, a spread `className`, a bridged

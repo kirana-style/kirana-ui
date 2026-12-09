@@ -1,28 +1,24 @@
 import { Link, useRouterState } from "@tanstack/react-router"
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@workspace/registry/lib/sx"
+import { variantHref } from "@workspace/docs-core/variants.ts"
 import { useSavedCombination } from "@workspace/docs-ui/combination.ts"
 
-import { PAGES } from "@/generated/content.gen"
+import { VARIANT_LINKS } from "@/generated/links.gen"
 import { variantOfPath } from "@/lib/variants"
 
-/** Each component's variants by the URL they share: `/docs/components/button` → `vue/ark` → its page. */
-const VARIANT_PAGES = new Map<string, Map<string, string>>()
-for (const page of PAGES) {
-  const variant = page.variant
-  if (!variant) continue
-  const pages = VARIANT_PAGES.get(variant.of) ?? new Map<string, string>()
-  pages.set(variant.id, page.href)
-  if (variant.default) pages.set("default", page.href)
-  VARIANT_PAGES.set(variant.of, pages)
-}
-
-/** A component's page for one variant (`/docs/components/button`, `vue/reka`), if it has one. */
+/**
+ * A component's page for one variant (`/docs/components/button`, `vue/reka`), if it has one. From
+ * the variants' index, not the docs' manifest: every page draws these links, and only the docs
+ * need the manifest.
+ */
 export function variantPage(
   shared: string,
   variant: string
 ): string | undefined {
-  return VARIANT_PAGES.get(shared)?.get(variant)
+  return VARIANT_LINKS[shared]?.includes(variant)
+    ? variantHref(shared, variant)
+    : undefined
 }
 
 /**
@@ -31,14 +27,17 @@ export function variantPage(
  * where it has no page for that one.
  */
 function useVariantHref(path: string): string {
-  const pages = VARIANT_PAGES.get(path)
+  const variants = VARIANT_LINKS[path]
   const here = useRouterState({
     select: (state) => variantOfPath(state.location.pathname),
   })
   const saved = useSavedCombination()
-  if (!pages) return path
+  if (!variants?.length) return path
   const chosen = here ?? saved
-  return (chosen && pages.get(chosen)) ?? pages.get("default") ?? path
+  return variantHref(
+    path,
+    chosen && variants.includes(chosen) ? chosen : variants[0]!
+  )
 }
 
 /**

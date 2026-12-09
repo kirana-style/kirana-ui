@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "type": "module",
   "private": true,
+  "sideEffects": [
+    "**/*.css",
+    "./a2ui/**",
+    "./bases/**",
+    "./icons/**",
+    "./lib/**",
+    "./styles/**"
+  ],
   "scripts": {
     "styles": "kirana-style check . --max-warnings 0"
   },
