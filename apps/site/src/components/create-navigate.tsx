@@ -23,10 +23,10 @@ const BLOCK_TITLES: Readonly<Record<string, string>> = {
   ...Object.fromEntries(BLOCKS.map((block) => [block.name, block.title])),
 }
 
-/** A component's title, from its docs page (`content/docs/components/<name>.md`). */
+/** A component's title, from its docs page (`/docs/components/<name>`, the URL its variants share). */
 const COMPONENT_TITLES = new Map(
   PAGES.filter((page) => page.section === "components").map((page) => [
-    page.file.replace(/^content\/docs\/components\/|\.md$/g, ""),
+    (page.variant?.of ?? page.href).split("/").pop()!,
     page.title,
   ])
 )

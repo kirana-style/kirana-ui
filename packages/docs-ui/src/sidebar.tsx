@@ -4,7 +4,7 @@
  * reference pages with a kind tag.
  *
  * One highlight slides to the hovered row and settles on the current page when
- * the pointer leaves — measured from the DOM, moved with a spring, jumping
+ * the pointer leaves — measured from the DOM, moved by a CSS transition, jumping
  * under reduced motion. The scroll position survives reloads for the session.
  */
 import {
@@ -22,7 +22,6 @@ import {
   Cancel01Icon,
   FilterIcon,
 } from "@hugeicons/core-free-icons"
-import { motion, useReducedMotion } from "motion/react"
 
 import type { NavBranch, NavItem } from "@workspace/docs-core/types.ts"
 import { isBranch } from "@workspace/docs-core/types.ts"
@@ -42,6 +41,8 @@ import {
   theme,
   lineHeight,
   radius,
+  reduced,
+  slide,
   spacing,
   textLeading,
   textSize,
@@ -147,11 +148,21 @@ const styles = {
   list: css({ position: "relative" }),
   highlight: css({
     position: "absolute",
+    insetBlockStart: 0,
     insetInline: 0,
-    // A quiet plate: it rests on the page you are on and slides under the pointer.
+    // A quiet plate: it rests on the page you are on and slides under the pointer. Placed by its
+    // `translate` and `height`, measured; it slides once it has been drawn somewhere, so its first
+    // place is not slid into.
     borderRadius: "0.5rem",
     backgroundColor: theme.muted,
     pointerEvents: "none",
+    opacity: { base: 0, "[data-shown]": 1 },
+    transitionProperty: {
+      base: "opacity",
+      "[data-placed]": "translate, height, opacity",
+    },
+    transitionDuration: { base: "250ms", [reduced]: "0s" },
+    transitionTimingFunction: slide,
   }),
   group: css({ display: "grid", paddingBlockStart: spacing[6] }),
   // The site's label voice: mono, uppercase, the section's name, in the tab's hue and weight so
@@ -379,7 +390,6 @@ export function DocsSidebar({
           const text = `${item.title} ${trail}`.toLowerCase()
           return terms.every((term) => text.includes(term))
         })
-  const reduce = useReducedMotion()
   const tab = tabFor(tabs, section)
   const way = wayOfTab(tabs, tab)
   const header = sidebarHeader?.(tab?.id)
@@ -389,19 +399,32 @@ export function DocsSidebar({
 
   const scroller = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
+  const plate = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<string | null>(null)
-  const [box, setBox] = useState<{ top: number; height: number } | null>(null)
 
+  // Written onto the plate, not kept in state: a hover moves it without rendering the sidebar.
   const measure = useCallback(() => {
     const root = list.current
+    const box = plate.current
+    if (!root || !box) return
     const key = hover ?? current
-    const row = root?.querySelector<HTMLElement>(
+    const row = root.querySelector<HTMLElement>(
       `[data-row="${CSS.escape(key)}"]`
     )
-    if (!root || !row || row.offsetParent === null) return setBox(null)
+    if (!row || row.offsetParent === null) {
+      delete box.dataset.shown
+      return
+    }
     const outer = root.getBoundingClientRect()
     const inner = row.getBoundingClientRect()
-    setBox({ top: inner.top - outer.top, height: inner.height })
+    box.style.translate = `0 ${inner.top - outer.top}px`
+    box.style.height = `${inner.height}px`
+    box.dataset.shown = ""
+    if (box.dataset.placed === undefined) {
+      // Drawn at its first place before it may slide from there.
+      void box.offsetWidth
+      box.dataset.placed = ""
+    }
   }, [hover, current])
 
   useLayoutEffect(() => measure(), [measure])
@@ -492,21 +515,7 @@ export function DocsSidebar({
             }}
             onPointerLeave={() => setHover(null)}
           >
-            <motion.div
-              aria-hidden="true"
-              initial={false}
-              animate={
-                box
-                  ? { top: box.top, height: box.height, opacity: 1 }
-                  : { opacity: 0 }
-              }
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : { type: "spring", bounce: 0, duration: 0.25 }
-              }
-              {...styleProps(styles.highlight)}
-            />
+            <div ref={plate} aria-hidden="true" sx={styles.highlight} />
             {terms.length > 0 ? (
               results.length > 0 ? (
                 <>

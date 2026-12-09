@@ -21,6 +21,15 @@ export {
 
 export const pointer = { coarse: "@media (pointer: coarse)" } as const
 
+/** Where a reader asked for less motion: a mark that slides is drawn in its place. */
+export const reduced = "@media (prefers-reduced-motion: reduce)"
+
+/**
+ * How the docs' marks slide (the active tab's plate, the sidebar's, the contents' mark): a spring's
+ * settle without its bounce, as a CSS curve.
+ */
+export const slide = "cubic-bezier(0.22, 1, 0.36, 1)"
+
 /** The design's body and heading families; code in Tailwind's mono stack, as shadcn/ui's docs. */
 export const fontFamily = {
   sans: font.sans,

@@ -49,8 +49,8 @@ section.
 
 ## Styling decisions
 
-- **Kirana throughout.** Components take `sx`; Base UI parts and `motion` elements get
-  `{...styleProps(…)}`, since installed components do not read `sx`.
+- **Kirana throughout.** Components take `sx`; Base UI parts get `{...styleProps(…)}`, since
+  installed components do not read `sx`.
 - **Accents are one variable token.** `accent.base` is assigned on a subtree (`sx={accents.forest}`); the
   frame takes the active tab's accent, and every shade is mixed where it is used (`tint(percent)`), because
   a variable token's default is resolved on `:root` and cannot be pre-mixed per subtree. shadcn/ui's docs
@@ -75,9 +75,10 @@ section.
 
 ## Motion
 
-`motion` moves three things: the active tab's underline (shared layout), the sidebar's highlight (a spring
-to a measured row) and the table-of-contents marker. Every one reads `useReducedMotion()` and uses a zero-length
-transition when it is set. Nothing animates on its own.
+Three things slide, each by a CSS transition on the `slide` curve (`tokens.ts`), measured from the
+DOM: the active tab's plate (from the last tab's box to its own), the sidebar's highlight (to the
+hovered row, back to the current page) and the table of contents' mark. Under `reduced`
+(`prefers-reduced-motion`) each is drawn in its place. Nothing animates on its own.
 
 ## Accessibility
 

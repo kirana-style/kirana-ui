@@ -11,13 +11,7 @@ import { DocsPage } from "@workspace/docs-ui/docs-page.tsx"
 
 import { markdownComponents } from "@/components/markdown"
 import { readerCombination } from "@/lib/reader-combination"
-import {
-  defaultVariant,
-  findPage,
-  loadDocument,
-  neighbours,
-  pageHref,
-} from "@/lib/pages"
+import { defaultVariant, findPage, neighbours, pageHref } from "@/lib/pages"
 
 const SITE = "https://ui.kirana.style"
 
@@ -65,6 +59,8 @@ export const Route = createFileRoute("/docs/$")({
       if (variant) throw redirect({ href: variant.href, statusCode: 302 })
       throw notFound()
     }
+    // Imported here, not at the top: its map of every page's document stays out of the first chunk.
+    const { loadDocument } = await import("@/lib/documents")
     return { meta, document: await loadDocument(href) }
   },
   head: ({ loaderData }) => {

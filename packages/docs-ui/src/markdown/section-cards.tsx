@@ -2,7 +2,7 @@
  * `<!-- ::section-cards section="ai-elements" -->`: every page of a section but its index, each a
  * card with its title and description, as shadcn/ui's AI Elements page lists its patterns
  * (`LinkedCard`s in a grid). It reads the navigation the sidebar draws, so a page is listed the day
- * it is written. `index="/docs/primitives/components"` names the index where it is not at the
+ * it is written, and each page's description from the pages. `index="/docs/primitives/components"` names the index where it is not at the
  * section's slug, and `columns="3"` draws a long list as smaller cards, three to a row.
  */
 import { css } from "@kirana-style/core"
@@ -82,7 +82,14 @@ export function SectionCards({
   columns?: string
 }) {
   const dense = columns === "3"
-  const { nav, Link } = useDocs()
+  const { nav, pages: all, Link } = useDocs()
+  // A variant source's description, at the URL its variants share, is its default variant's.
+  const description = (href: string) =>
+    all.find(
+      (page) =>
+        page.href === href ||
+        (page.variant?.default === true && page.variant.of === href)
+    )?.description
   const pages = (nav.find((group) => group.slug === section)?.items ?? [])
     .flatMap((node): readonly NavItem[] =>
       isBranch(node) ? node.items : [node]
@@ -95,18 +102,19 @@ export function SectionCards({
       sx={[styles.grid, dense ? styles.grid3 : null]}
       data-slot="section-cards"
     >
-      {pages.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          sx={[styles.card, dense ? styles.card3 : null]}
-        >
-          <span sx={styles.title}>{item.title}</span>
-          {item.description ? (
-            <span sx={styles.description}>{item.description}</span>
-          ) : null}
-        </Link>
-      ))}
+      {pages.map((item) => {
+        const text = description(item.href)
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            sx={[styles.card, dense ? styles.card3 : null]}
+          >
+            <span sx={styles.title}>{item.title}</span>
+            {text ? <span sx={styles.description}>{text}</span> : null}
+          </Link>
+        )
+      })}
     </div>
   )
 }

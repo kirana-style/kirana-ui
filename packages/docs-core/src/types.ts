@@ -4,8 +4,6 @@
 export type PageMeta = {
   /** Route path, `/docs/styling/conditions`. */
   readonly href: string
-  /** Source file relative to the app, for "Edit this page". */
-  readonly file: string
   readonly title: string
   readonly description: string
   /** The sidebar group this page belongs to. */
@@ -16,7 +14,6 @@ export type PageMeta = {
   readonly order: number
   /** Stated on the page when it is not the finished story. */
   readonly status?: "planned" | "partial"
-  readonly keywords?: readonly string[]
   /**
    * What a reference page documents, shown as a badge in the sidebar:
    * `api`, `config`, `cli`, `diagnostics` — free text, the layout picks the tint.
@@ -53,11 +50,10 @@ export type PageHeading = {
   readonly level: number
 }
 
+/** A page as the nav lists it; its description is its page's (`PAGES`), not repeated here. */
 export type NavItem = {
   readonly title: string
   readonly href: string
-  readonly description?: string
-  readonly keywords?: readonly string[]
   readonly kind?: string
   readonly new?: boolean
 }

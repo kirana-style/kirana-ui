@@ -13,7 +13,6 @@
     "@workspace/docs-core": "workspace:*",
     "@workspace/registry": "workspace:*",
     "@workspace/shell": "workspace:*",
-    "motion": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
