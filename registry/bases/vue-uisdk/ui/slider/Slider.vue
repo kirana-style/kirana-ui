@@ -46,6 +46,7 @@ const { sx, attrs } = useSx()
     :model-value="value"
     :min="min"
     :max="max"
+    thumb-alignment="edge"
     @update:model-value="(next: number | number[]) => (value = next)"
     v-bind="attrs"
     :sx="[slider.root, sx]"

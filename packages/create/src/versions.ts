@@ -70,17 +70,17 @@ export const VERSIONS = {
   "eslint-plugin-svelte": "^3.24.1",
   "eslint-plugin-solid": "^0.19.0",
   "angular-eslint": "^22.6.0",
-  prettier: "^3.9.10",
-  "prettier-plugin-svelte": "^4.1.1",
-  // Oxlint and Oxfmt at the releases Vite+ 1.9.0 runs, which this repository's own checks pass on.
-  oxlint: "~1.96.0",
-  oxfmt: "~0.81.0",
-  "@biomejs/biome": "^2.6.6",
+  prettier: "^3.10.2",
+  "prettier-plugin-svelte": "^4.2.0",
+  // Oxlint and Oxfmt at the releases Vite+ 1.10.0 runs, which this repository's own checks pass on.
+  oxlint: "~1.97.0",
+  oxfmt: "~0.82.0",
+  "@biomejs/biome": "^2.6.10",
   turbo: "^2.11.10",
   // Moves with each Vite+ release, as this repository does (`vp migrate` here, then these two).
-  "vite-plus": "1.9.0",
-  // From 1.7.0 the core's version names the Vite it bundles (8.4.0), no longer Vite+'s own.
-  "@voidzero-dev/vite-plus-core": "8.4.0",
+  "vite-plus": "1.10.0",
+  // From 1.7.0 the core's version names the Vite it bundles (8.4.2000 for 8.4.2), no longer Vite+'s own.
+  "@voidzero-dev/vite-plus-core": "8.4.2000",
 } as const
 
 export type Versioned = keyof typeof VERSIONS
@@ -97,8 +97,8 @@ export const VITE_PLUS_VITE = `npm:@voidzero-dev/vite-plus-core@${VERSIONS["@voi
  * (`solid2("solid-js")`). Looked up on 2026-11-20.
  */
 export const SOLID_2 = {
-  "solid-js": "^2.0.3",
-  "@solidjs/web": "^2.0.3",
+  "solid-js": "^2.0.5",
+  "@solidjs/web": "^2.0.5",
   "@solidjs/vite-plugin": "^3.0.1",
 } as const
 
@@ -120,5 +120,5 @@ export const PACKAGE_MANAGER = "{packageManager}"
 export const NODE_VERSION = "24.21.0"
 
 /** Biome's schema is per release, so the package is pinned to the schema `biome.json` names. */
-export const BIOME_VERSION = "2.6.6"
+export const BIOME_VERSION = "2.6.10"
 export const BIOME_SCHEMA = `https://biomejs.dev/schemas/${BIOME_VERSION}/schema.json`

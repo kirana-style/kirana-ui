@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { SelectContent } from "@ui-sdk/vue/select"
+import { SelectContent, SelectList } from "@ui-sdk/vue/select"
 import { useSx } from "@kirana-style/core/vue"
 
-import { UisdkPart, sideOf } from "../../../../lib/vue/uisdk-slot"
+import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
 import { popupMotion } from "../../../../styles/overlay.styles"
 import { select } from "../../../../styles/select.styles"
+import SelectScrollButton from "./SelectScrollButton.vue"
 
 defineOptions({ inheritAttrs: false })
 
@@ -37,7 +38,7 @@ const { sx, attrs } = useSx()
     slot-name="select-content"
     tag="div"
     :data-align-trigger="false"
-    :side="sideOf(side)"
+    :side="side"
     :side-offset="sideOffset"
     :align="align"
     :align-offset="alignOffset"
@@ -51,9 +52,16 @@ const { sx, attrs } = useSx()
       sx,
     ]"
   >
-    <!-- ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so the popup's scroll buttons and edges stay where they are. -->
-    <div role="presentation" data-slot="select-list" :sx="select.list">
+    <SelectScrollButton direction="up" />
+    <!-- ui-sdk's list part: the list box inside the popup, as Base UI's List is. It scrolls, not the popup, so the scroll arrows and the popup's edges stay where they are. -->
+    <UisdkPart
+      :part="SelectList"
+      slot-name="select-list"
+      tag="div"
+      :sx="select.list"
+    >
       <slot />
-    </div>
+    </UisdkPart>
+    <SelectScrollButton direction="down" />
   </UisdkPart>
 </template>

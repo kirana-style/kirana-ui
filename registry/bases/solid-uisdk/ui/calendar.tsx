@@ -17,6 +17,7 @@ import {
   CalendarNext,
   CalendarPrevious,
 } from "@ui-sdk/solid/calendar"
+import { weekdayNames } from "@ui-sdk/core/date"
 import type { JSX } from "@solidjs/web"
 import { createMemo, createSignal, For, omit, Show, untrack } from "solid-js"
 
@@ -252,10 +253,15 @@ function Calendar<
   /** The month and its year, as day-picker's caption (date-fns' `LLLL y`). */
   const caption = (date: Date) =>
     `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
-  /** A weekday's name, two letters of it by default, as date-fns' `cccccc` in English. */
+  /**
+   * A weekday's name: two letters by default, as date-fns' `cccccc` in English, and the short
+   * name in a language whose two letters would repeat (Arabic's `ال`).
+   */
+  const weekdays = createMemo(() =>
+    weekdayNames(local.locale ?? "en-US", "two-letter")
+  )
   const weekdayName = (date: Date) =>
-    local.formatters?.formatWeekdayName?.(date) ??
-    format(date, { weekday: "long" }).slice(0, 2)
+    local.formatters?.formatWeekdayName?.(date) ?? weekdays()[date.getDay()]
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
     return (

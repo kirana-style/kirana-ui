@@ -2,7 +2,7 @@
 import { MenuSubContent } from "@ui-sdk/vue/menu"
 import { useSx } from "@kirana-style/core/vue"
 
-import { UisdkPart, sideOf } from "../../../../lib/vue/uisdk-slot"
+import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
 import { contextMenu } from "../../../../styles/context-menu.styles"
 import { popupMotion } from "../../../../styles/overlay.styles"
@@ -33,7 +33,7 @@ const { sx, attrs } = useSx()
     :part="MenuSubContent"
     slot-name="context-menu-sub-content"
     tag="div"
-    :side="sideOf(side)"
+    :side="side"
     :side-offset="sideOffset"
     :align="align"
     :align-offset="alignOffset"

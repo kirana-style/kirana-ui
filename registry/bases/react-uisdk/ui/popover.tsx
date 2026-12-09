@@ -5,12 +5,7 @@ import * as PopoverPrimitive from "@ui-sdk/react/popover"
 import { props as styleProps } from "@kirana-style/core"
 
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotRender,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { popover } from "../../../styles/popover.styles"
@@ -64,7 +59,7 @@ function PopoverContent({
       alignOffset={alignOffset}
       sideOffset={sideOffset}
       {...props}
-      side={sideOf(side)}
+      side={side}
       render={slotRender(slotOf(props, "popover-content"), "div", props.render)}
       {...styleProps(popover.positioner, popupMotion, popover.content, sx)}
     />

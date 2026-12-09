@@ -6,12 +6,7 @@ import * as HoverCardPrimitive from "@ui-sdk/react/hover-card"
 import { props as styleProps } from "@kirana-style/core"
 
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotRender,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import { hoverCard } from "../../../styles/hover-card.styles"
 import { popupMotion } from "../../../styles/overlay.styles"
@@ -81,7 +76,7 @@ function HoverCardContent({
       align={align}
       alignOffset={alignOffset}
       {...props}
-      side={sideOf(side)}
+      side={side}
       render={slotRender(
         slotOf(props, "hover-card-content"),
         "div",

@@ -5,7 +5,6 @@
   import { MenuContent } from "@ui-sdk/svelte/menu"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
   import { contextMenu } from "../../../../styles/context-menu.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
@@ -31,6 +30,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={MenuContent} slotName="context-menu-content" tag="div" side={sideOf(side)} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[menuPositioner, popupMotion, menuSurface, contextMenu.content, className as Sx]}>
+<UisdkPart part={MenuContent} slotName="context-menu-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[menuPositioner, popupMotion, menuSurface, contextMenu.content, className as Sx]}>
   {@render children?.()}
 </UisdkPart>

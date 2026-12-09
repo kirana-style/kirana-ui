@@ -3,7 +3,7 @@
     "budget": 261,
     "unit": "KB",
     "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, each component's variants that every docs link reads, and the icon map every placeholder reads. The docs' page list and nav load on docs pages and when search opens, a docs page's document and the search index when wanted; the other frameworks' showcases load in their frames.",
-    "measured": 251.1
+    "measured": 251.3
   },
   "home.css": {
     "budget": 56,
@@ -15,43 +15,43 @@
     "budget": 336,
     "unit": "KB",
     "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework with the docs' page list and nav, its markdown components and the page's preview frame. Another page's document loads when the reader goes to it, and the previews' own code is in their frames.",
-    "measured": 323.2
+    "measured": 323.4
   },
   "create.js": {
     "budget": 279,
     "unit": "KB",
     "why": "/create's JavaScript, gzip: what every page loads (as `home.js`), the editor, its pickers and dialogs.",
-    "measured": 268.5
+    "measured": 268.6
   },
   "blocks.js": {
     "budget": 286,
     "unit": "KB",
     "why": "/blocks' JavaScript, gzip: what every page loads (as `home.js`), the viewers' toolbars and frames. A block's own code is in its frame, and the code view loads its highlighter on demand.",
-    "measured": 275.4
+    "measured": 275.5
   },
   "charts.js": {
     "budget": 285,
     "unit": "KB",
     "why": "A charts page's JavaScript, gzip: what every page loads (as `home.js`), the type navigation and each chart's toolbar. The charts are in their frames, and the code sheet loads its highlighter on demand.",
-    "measured": 274.2
+    "measured": 274.3
   },
   "colors.js": {
     "budget": 266,
     "unit": "KB",
     "why": "/colors' JavaScript, gzip: what every page loads (as `home.js`), the format picker and the palettes, whose values are in the page.",
-    "measured": 255.9
+    "measured": 256
   },
   "typeset.js": {
     "budget": 246,
     "unit": "KB",
     "why": "/typeset's JavaScript, gzip: what every page loads (as `home.js`), the builder, its pickers and docs panel, Base UI's Dialog and Tabs. Its preview's fonts load in the frame, not here.",
-    "measured": 236.3
+    "measured": 236.4
   },
   "preview.dialog-demo.js": {
     "budget": 100,
     "unit": "KB",
     "why": "A React preview page, the dialog demo, gzip: React, the bases' providers, the icon map every placeholder reads, the design's decoder and the item's chunks. The previews are their own app (`apps/preview-react`), so a page carries one item, not the site.",
-    "measured": 95.4
+    "measured": 95.3
   },
   "preview-react.css": {
     "budget": 90,
@@ -75,31 +75,31 @@
     "budget": 51,
     "unit": "KB",
     "why": "The Vue preview frame before its item, gzip: Vue, the app with each base's provider, and the design's tokens. The page's base's map and its item load after it, the showcase and `/create`'s charts on their own pages, so an item's frame carries no other base's map and none of the showcase's cards (`apps/preview-vue/src/App.vue`).",
-    "measured": 48.4
+    "measured": 48.6
   },
   "preview-svelte.js": {
     "budget": 44,
     "unit": "KB",
     "why": "The Svelte preview frame before its item, gzip: Svelte and the app. As `preview-vue.js`, the base's map, the item, the showcase and the charts load on the pages that show them (`apps/preview-svelte/src/App.svelte`).",
-    "measured": 42
+    "measured": 41.2
   },
   "preview-solid.js": {
     "budget": 54,
     "unit": "KB",
     "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The showcase and the charts load on their own pages (`apps/preview-solid/src/main.tsx`).",
-    "measured": 51.5
+    "measured": 51.4
   },
   "preview-solid2.js": {
     "budget": 63,
     "unit": "KB",
     "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it (`apps/preview-solid2/src/main.tsx`).",
-    "measured": 60.6
+    "measured": 60.3
   },
   "preview-angular.js": {
     "budget": 84,
     "unit": "KB",
     "why": "The Angular preview frame before its item, gzip: Angular's core and the app. The base's map and the item load after it, the showcase and the charts in `@defer` blocks on their own pages (`apps/preview-angular/src/app.ts`).",
-    "measured": 80.8
+    "measured": 81
   },
   "registry.files": {
     "budget": 15000,
@@ -111,7 +111,7 @@
     "budget": 125000,
     "unit": "KB",
     "why": "The registry's JSON, total: it grows with items × combinations (every style and base of every framework; the shadcn/ui export for React's combinations alone). The Worker limits a file's size and the number of files (`registry.largest`, `registry.files`), not their total: this budget catches a change that multiplies the output unexpectedly.",
-    "measured": 97280.4
+    "measured": 97296.2
   },
   "registry.largest": {
     "budget": 25600,
@@ -129,7 +129,7 @@
     "budget": 20000,
     "unit": "files",
     "why": "Every static file the Worker serves: its limit is 20,000 per version. What keeps it under: the shadcn/ui export is written for React's combinations alone, the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), and no app publishes source maps.",
-    "measured": 18204
+    "measured": 18203
   },
   "style.nova": {
     "budget": 39,

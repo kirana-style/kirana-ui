@@ -5,7 +5,6 @@
   import { ComboboxContent } from "@ui-sdk/svelte/combobox"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import type { BaseSide } from "../../../../lib/svelte/uisdk-slot"
   import { combobox } from "../../../../styles/combobox.styles"
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
@@ -53,7 +52,7 @@
   part={ComboboxContent}
   slotName="combobox-content"
   data-chips={String(!!(given ?? anchors?.chips))}
-  side={sideOf(side)}
+  side={side}
   {sideOffset}
   {align}
   {alignOffset}

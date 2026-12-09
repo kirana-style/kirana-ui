@@ -10,11 +10,7 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 import type { AsChild } from "../../../lib/solid2/element"
-import {
-  popupContainer,
-  sideOf,
-  UisdkPart,
-} from "../../../lib/solid2/uisdk-part"
+import { popupContainer, UisdkPart } from "../../../lib/solid2/uisdk-part"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { tooltip } from "../../../styles/tooltip.styles"
 
@@ -81,7 +77,7 @@ function TooltipContent(props: {
       part={TooltipContentPrimitive}
       slotName="tooltip-content"
       tag="div"
-      side={sideOf(props.side ?? "top")}
+      side={props.side ?? "top"}
       sideOffset={props.sideOffset ?? 4}
       align={props.align ?? "center"}
       alignOffset={props.alignOffset ?? 0}

@@ -464,6 +464,15 @@ export const placeholder = {
   value: { aria: Aria.SelectValue.placeholder },
 } as const satisfies Record<string, StateKeys>
 
+/**
+ * A select's scroll arrow while its list cannot scroll further its way. ui-sdk's arrow says so with
+ * the platform's `hidden` attribute, which the arrow's own `display` would override; Base UI's
+ * unmounts instead.
+ */
+export const scrollArrow = {
+  hidden: { uisdk: "[hidden]" },
+} as const satisfies Record<string, StateKeys>
+
 /** A separator's direction, declared beside the configuration that makes its keys exclusive. */
 export { orientation } from "./kirana"
 

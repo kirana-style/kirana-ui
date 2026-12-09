@@ -9,6 +9,9 @@ import {
   SelectItem as UisdkSelectItem,
   SelectItemIndicator,
   SelectItemText,
+  SelectList as UisdkSelectList,
+  SelectScrollDownArrow,
+  SelectScrollUpArrow,
   SelectSeparator as UisdkSelectSeparator,
   SelectTrigger as UisdkSelectTrigger,
   SelectValue as UisdkSelectValue,
@@ -47,10 +50,6 @@ const ItemsContext = createContext<(() => readonly Entry[] | undefined) | null>(
  */
 const popupContainer = () =>
   typeof document === "undefined" ? undefined : document.body
-
-/** A Base UI side as ui-sdk's: `inline-start` and `inline-end` are its `start` and `end`. */
-const sideOf = (side: Side) =>
-  side === "inline-start" ? "start" : side === "inline-end" ? "end" : side
 
 /** A value as a list: none, one, or several in a `multiple` select. */
 const listOf = (value: unknown): string[] =>
@@ -144,7 +143,7 @@ function SelectContent(props: {
       slotName="select-content"
       tag="div"
       data-align-trigger={false}
-      side={sideOf(props.side ?? "bottom")}
+      side={props.side ?? "bottom"}
       sideOffset={props.sideOffset ?? 4}
       align={props.align ?? "center"}
       alignOffset={props.alignOffset ?? 0}
@@ -159,10 +158,55 @@ function SelectContent(props: {
         props.sx
       )}
     >
-      {/* ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so the popup's scroll buttons and edges stay where they are. */}
-      <div role="presentation" data-slot="select-list" sx={select.list}>
+      <SelectScrollButton direction="up" />
+      {/* ui-sdk's list part: the list box inside the popup, as Base UI's List is. It scrolls, not the popup, so the scroll arrows and the popup's edges stay where they are. */}
+      <UisdkPart
+        part={UisdkSelectList}
+        slotName="select-list"
+        tag="div"
+        {...styleProps(select.list)}
+      >
         {props.children}
-      </div>
+      </UisdkPart>
+      <SelectScrollButton direction="down" />
+    </UisdkPart>
+  )
+}
+
+/**
+ * Base UI's `ScrollUpArrow` and `ScrollDownArrow`, as ui-sdk's arrows: at the popup's top or bottom
+ * while the list can scroll that way (ui-sdk hides it otherwise), scrolling it while the pointer
+ * rests on it. `SelectContent` mounts one per direction.
+ */
+function SelectScrollButton(props: { direction: "up" | "down" }) {
+  const up = () => props.direction === "up"
+  return (
+    <UisdkPart
+      part={up() ? SelectScrollUpArrow : SelectScrollDownArrow}
+      slotName={up() ? "select-scroll-up-button" : "select-scroll-down-button"}
+      tag="div"
+      {...styleProps(
+        select.scrollButton,
+        up() ? select.scrollUp : select.scrollDown
+      )}
+    >
+      {up() ? (
+        <IconPlaceholder
+          lucide="ChevronUpIcon"
+          tabler="IconChevronUp"
+          hugeicons="ArrowUp01Icon"
+          phosphor="CaretUpIcon"
+          remixicon="RiArrowUpSLine"
+        />
+      ) : (
+        <IconPlaceholder
+          lucide="ChevronDownIcon"
+          tabler="IconChevronDown"
+          hugeicons="ArrowDown01Icon"
+          phosphor="CaretDownIcon"
+          remixicon="RiArrowDownSLine"
+        />
+      )}
     </UisdkPart>
   )
 }

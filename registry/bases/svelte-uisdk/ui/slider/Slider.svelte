@@ -51,6 +51,7 @@
   {value}
   {min}
   {max}
+  thumbAlignment="edge"
   {...rest}
   onValueChange={(next: number | number[]) => {
     value = next

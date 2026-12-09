@@ -25,7 +25,7 @@
     "@vitest/browser-playwright": "catalog:",
     "@workspace/vite-config": "workspace:*",
     "playwright": "catalog:",
-    "svelte-check": "4.7.8",
+    "svelte-check": "4.7.9",
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:",

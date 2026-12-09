@@ -805,19 +805,24 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
     does; a navigation menu's viewport is Base UI's
     positioner, popup and viewport in one, after their styles
     (`navigationMenu.viewportUisdk`, its own `--viewport-*` sizes). Base UI's
-    logical sides (`inline-start`) are ui-sdk's `start` and `end`.
+    logical sides (`inline-start`) pass as written: ui-sdk takes them as its
+    `start` and `end`. A select's rows go in ui-sdk's list part, the list box
+    inside the popup as Base UI's `List` is, and its scroll arrows are ui-sdk's,
+    hidden with the `hidden` attribute while the list cannot scroll their way
+    (`scrollArrow.hidden`). A slider's thumbs keep inside the track
+    (`thumbAlignment="edge"`, as Base UI's).
   - **What it has no part for**: a Tooltip provider (a context handing its
     tooltips their delays), a Direction provider (ui-sdk reads the `dir` an
-    element is laid out in), Select's scroll arrows and its item over the
-    trigger (`alignItemWithTrigger`). Base UI's props it names or types differently
+    element is laid out in), and Select's item over the trigger
+    (`alignItemWithTrigger`). Base UI's props it names or types differently
     are turned into its own in the part: a checkbox's `indeterminate`, a
     select's `items` record, `null` placeholder, object values
     (`itemToStringValue`, its `itemToValue`) and value type, a radio group's
     value type, a drawer's `swipeDirection` (its `side`), snap points and
     `disablePointerDismissal` (`closeOnOutsidePress`), a hover card's delays
     on its trigger (ui-sdk's root takes them), a progress value's function
-    child, a menu checkbox item's `value` (an id when none is given), the
-    logical sides (`sideOf()`), a link's `active` (`current`), an input's
+    child, a menu checkbox item's `value` (an id when none is given), a
+    link's `active` (`current`), an input's
     numeric value, an accordion's numeric values, a menu item's
     `closeOnClick` (`closeOnSelect`). A combobox keeps Base UI's function
     children: the root hands its `items` to the list's, a group's to its
@@ -863,8 +868,8 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   child sits under a node of its own: a component's `el` is an anchor when
   its root is a fragment (a template comment before the root makes one in
   development), which ui-sdk would skip or take for the element. `Element` gives the parts on Ark's factory (Button, Badge, Item …) an
-  `as-child` element; `popupContainer()`, `sideOf()` and
-  `endScrollAnimations()` are React's. The input OTP and the resizable are
+  `as-child` element; `popupContainer()` and `endScrollAnimations()` are
+  React's. The input OTP and the resizable are
   ui-sdk's own (Vue has no `input-otp` or `react-resizable-panels`): the
   resizable writes react-resizable-panels' `data-group` and `data-separator`,
   so the shared `uisdk:` keys hold, and both carry `*Uisdk` handles for what
@@ -883,8 +888,11 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
     it writes day-picker's attributes from the part's state, and the month
     steps and grid carry no slot. ui-sdk hides the outside days between two
     months, and a fixed week's there, which day-picker shows, so the calendar
-    draws them as outside days. It counts Gregorian dates alone: the Persian
-    demo's `createCalendar` is taken and unused.
+    draws them as outside days. Its weekday headers are ui-sdk's two-letter
+    names (`weekdayNames` from `@ui-sdk/core/date`): date-fns' `cccccc` in
+    English, the short names where two letters would repeat (Arabic). It
+    counts Gregorian dates alone: the Persian demo's `createCalendar` is taken
+    and unused.
   - **Combobox** keeps Base UI's API as React's ui-sdk one does: its list and
     collections draw every item through their slot and ui-sdk filters them,
     its popup is placed against the chips, the input's group or the trigger,
@@ -971,7 +979,7 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   `asChild`, the caller's element through `propsFn`. The content passes
   through, so ui-sdk's own (a progress value's text) shows when the caller gives
   none. The input OTP and the resizable are ui-sdk's own, as on Vue. Its
-  helpers (`popupContainer()`, `sideOf()`, `endScrollAnimations()`) are
+  helpers (`popupContainer()`, `endScrollAnimations()`) are
   `uisdk-slot.ts` beside it. ui-sdk's Svelte select mounts its closed content,
   hidden, to read the chosen label when it has no `items`, a reviewed
   difference; the others of ui-sdk's core cover `(react|vue|svelte)/uisdk/`.

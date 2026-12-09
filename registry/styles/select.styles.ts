@@ -35,7 +35,7 @@ import {
   space,
   zIndex,
 } from "../core/scales"
-import { placeholder, presence, when } from "../core/states"
+import { placeholder, presence, scrollArrow, when } from "../core/states"
 import { alpha, radius, surface, theme } from "../core/tokens"
 import { ANCHOR_WIDTH } from "./overlay.styles"
 import {
@@ -411,10 +411,12 @@ export const select = {
     },
   }),
 
-  // cn-select-scroll-up-button and cn-select-scroll-down-button.
+  // cn-select-scroll-up-button and cn-select-scroll-down-button. Base UI places its arrows over the
+  // list with an inline `position: absolute`; ui-sdk's are placed here.
   scrollButton: css({
+    position: "absolute",
     zIndex: zIndex.raised,
-    display: "flex",
+    display: { base: "flex", ...when(scrollArrow.hidden, "none") },
     width: "100%",
     cursor: "default",
     alignItems: "center",

@@ -6,12 +6,7 @@ import * as TooltipPrimitive from "@ui-sdk/react/tooltip"
 import { props as styleProps } from "@kirana-style/core"
 
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotRender,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { tooltip } from "../../../styles/tooltip.styles"
@@ -82,7 +77,7 @@ function TooltipContent({
       align={align}
       alignOffset={alignOffset}
       {...props}
-      side={sideOf(side)}
+      side={side}
       render={slotRender(slotOf(props, "tooltip-content"), "div", props.render)}
       {...styleProps(tooltip.positioner, popupMotion, tooltip.content, sx)}
     >

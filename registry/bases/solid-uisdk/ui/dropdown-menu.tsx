@@ -47,10 +47,6 @@ type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
 const popupContainer = () =>
   typeof document === "undefined" ? undefined : document.body
 
-/** A Base UI side as ui-sdk's: `inline-start` and `inline-end` are its `start` and `end`. */
-const sideOf = (side: Side) =>
-  side === "inline-start" ? "start" : side === "inline-end" ? "end" : side
-
 /**
  * ui-sdk's menu, as the dropdown menu's root. It renders no element: `open`, `defaultOpen` and the
  * rest go to ui-sdk's root, and `onOpenChange` is called with `{ open }`, as the Ark UI part's.
@@ -174,7 +170,7 @@ function DropdownMenuContent(props: {
       part={MenuContent}
       slotName="dropdown-menu-content"
       tag="div"
-      side={sideOf(props.side ?? "bottom")}
+      side={props.side ?? "bottom"}
       sideOffset={props.sideOffset ?? 4}
       align={props.align ?? "start"}
       alignOffset={props.alignOffset ?? 0}
@@ -469,7 +465,7 @@ function DropdownMenuSubContent(props: {
       part={MenuSubContent}
       slotName="dropdown-menu-sub-content"
       tag="div"
-      side={sideOf(props.side ?? "inline-end")}
+      side={props.side ?? "inline-end"}
       sideOffset={props.sideOffset ?? 0}
       align={props.align ?? "start"}
       alignOffset={props.alignOffset ?? -3}
