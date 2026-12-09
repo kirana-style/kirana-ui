@@ -13,12 +13,10 @@ import { css } from "@kirana-style/core"
 import {
   ArrowLeft01Icon,
   Cancel01Icon,
-  Copy01Icon,
   MoreHorizontalIcon,
   PaintBoardIcon,
   RefreshIcon,
   ShuffleIcon,
-  Tick02Icon,
 } from "@hugeicons/core-free-icons"
 
 import { DesignPickers } from "@/components/design-pickers"
@@ -39,6 +37,7 @@ import {
 } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 
 /** A choice of the reader's kept in localStorage: the bar open or folded, every axis or the quick set. */
@@ -141,20 +140,16 @@ const styles = {
 }
 
 function CopyCode({ code }: { code: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copied, copy] = useCopied(1500)
   return (
     <Button
       variant="outline"
       size="sm"
       sx={[styles.action, styles.code]}
-      onClick={() =>
-        void navigator.clipboard.writeText(`--preset ${code}`).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1500)
-        })
-      }
+      aria-label={copied ? "Copied" : `Copy --preset ${code}`}
+      onClick={() => copy(`--preset ${code}`)}
     >
-      <Icon icon={copied ? Tick02Icon : Copy01Icon} />
+      <CopyMark copied={copied} size="1rem" />
       --preset {code}
     </Button>
   )

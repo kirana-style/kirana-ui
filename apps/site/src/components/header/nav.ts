@@ -36,9 +36,9 @@ import type { HueName } from "@/components/page/hue"
 type IconData = typeof BookOpen01Icon
 
 /**
- * The landscapes the site's pages stand in, from the Kirana site's scenery: each gives its page a
- * picture (the hero and the footer draw it in pixels) and a hue (`page/hue.ts`), and each menu
- * link the hue of the page it leads to.
+ * The places the site's pages stand in, named after the Kirana site's scenery: each gives its page
+ * a colourway (`wayOf` in docs-ui's `kit/bloom.ts`, the field its hero and cards draw) and a hue
+ * (`page/hue.ts`), and each menu link the colourway of the page it leads to. No picture is drawn.
  */
 export type SceneId =
   | "highlands"
@@ -51,27 +51,25 @@ export type SceneId =
   | "misty-hills"
   | "turquoise-lake"
 
-export const SCENES: Record<SceneId, { position: string; hue: HueName }> = {
+export const SCENES: Record<SceneId, { hue: HueName }> = {
   // The docs, and the menus' first steps.
-  highlands: { position: "50% 40%", hue: "forest" },
+  highlands: { hue: "forest" },
   // The home page, and how the styles are built.
-  "heritage-street": { position: "50% 55%", hue: "terracotta" },
+  "heritage-street": { hue: "terracotta" },
   // The project: open source, the licence, the partners.
-  "old-hall": { position: "50% 50%", hue: "ochre" },
-  "golden-fields": { position: "50% 50%", hue: "ochre" },
+  "old-hall": { hue: "ochre" },
+  "golden-fields": { hue: "ochre" },
   // Many stones, one garden: the blocks.
-  "rock-garden": { position: "50% 50%", hue: "tea" },
+  "rock-garden": { hue: "tea" },
   // The charts.
-  "still-water": { position: "50% 50%", hue: "lake" },
+  "still-water": { hue: "lake" },
   // The colours.
-  "city-dusk": { position: "50% 45%", hue: "dusk" },
+  "city-dusk": { hue: "dusk" },
   // The Docs menu's featured cards, none of them a scene the Kirana site's menus show: a sunrise
   // over tea rows for a start, a clear lake for how the styles are built.
-  "misty-hills": { position: "50% 45%", hue: "tea" },
-  "turquoise-lake": { position: "50% 55%", hue: "crater" },
+  "misty-hills": { hue: "tea" },
+  "turquoise-lake": { hue: "crater" },
 }
-
-export const sceneImage = (id: SceneId) => `/scenes/${id}-800.webp`
 
 export type NavLinkItem = {
   title: string

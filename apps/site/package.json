@@ -15,10 +15,9 @@
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
-    "@fontsource-variable/crimson-pro": "catalog:",
-    "@fontsource-variable/eb-garamond": "catalog:",
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/oxanium": "catalog:",
     "@hugeicons/core-free-icons": "catalog:",
     "@kirana-style/core": "catalog:",
     "@kirana-style/preset-scales": "catalog:",

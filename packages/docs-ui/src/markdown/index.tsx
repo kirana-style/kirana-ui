@@ -1,4 +1,4 @@
-import { Children, Suspense, createContext, lazy, use } from "react"
+import { Children, createContext, lazy, Suspense, use } from "react"
 import { css } from "@kirana-style/core"
 import type { MarkdownComponents } from "@tanstack/markdown/react"
 
@@ -17,13 +17,13 @@ import {
   fontFamily,
   fontSize,
   fontWeight,
+  theme,
   letterSpacing,
   lineHeight,
   radius,
   spacing,
   textLeading,
   textSize,
-  theme,
 } from "../tokens.ts"
 
 import { accent, tint } from "../accent.ts"
@@ -73,8 +73,8 @@ const styles = {
     fontFamily: fontFamily.heading,
     fontSize: { base: fontSize["3xl"], [breakpoint.xl]: fontSize["4xl"] },
     lineHeight: { base: lineHeight["3xl"], [breakpoint.xl]: lineHeight["4xl"] },
-    fontWeight: fontWeight.semibold,
-    letterSpacing: letterSpacing.tight,
+    fontWeight: fontWeight.medium,
+    letterSpacing: "-0.03em",
     marginBlockEnd: spacing[4],
     scrollMarginBlockStart: ANCHOR,
   }),
@@ -159,7 +159,7 @@ const styles = {
   h3: css({
     fontSize: fontSize.lg,
     lineHeight: lineHeight.lg,
-    fontWeight: fontWeight.semibold,
+    fontWeight: fontWeight.medium,
     marginBlockStart: spacing[8],
     marginBlockEnd: spacing[2],
     scrollMarginBlockStart: ANCHOR,
@@ -190,9 +190,9 @@ const styles = {
     fontWeight: fontWeight.medium,
     color: { base: theme.foreground, ":hover": accent.base },
     textDecorationLine: "underline",
-    textDecorationStyle: "dashed",
+    textDecorationThickness: "1px",
     textUnderlineOffset: "4px",
-    textDecorationColor: { base: alpha.foreground10, ":hover": accent.base },
+    textDecorationColor: { base: theme.border, ":hover": accent.base },
     transitionProperty: "color, text-decoration-color",
     transitionDuration: "150ms",
   }),

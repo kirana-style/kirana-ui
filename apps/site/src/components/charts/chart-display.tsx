@@ -16,6 +16,7 @@ import {
   Cursor02Icon,
   PieChartIcon,
 } from "@hugeicons/core-free-icons"
+import { field, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { useInstalledFiles } from "@/lib/installed-files"
 import { CHART_TYPES } from "@workspace/registry/charts"
@@ -25,7 +26,7 @@ import {
   CopyButton,
 } from "@workspace/docs-ui/markdown/code-block.tsx"
 import { fontSize, lineHeight, space } from "@workspace/registry/core/scales"
-import { radius, theme } from "@workspace/registry/core/tokens"
+import { theme, radius } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
   Sheet,
@@ -55,11 +56,22 @@ const isServer = () => false
 const styles = {
   // `group relative flex flex-col overflow-hidden rounded-xl`.
   root: css({
+    position: "relative",
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    borderRadius: radius.xl,
+    borderRadius: "1.25rem",
+    boxShadow: `inset 0 0 0 1px ${theme.border}`,
   }),
+  // A band of field across the card's top, run out to nothing so the card's own ground takes over.
+  band: css({
+    display: "block",
+    flexShrink: 0,
+    height: "4.5rem",
+    maskImage: "linear-gradient(#000 20%, transparent 100%)",
+  }),
+  // The toolbar sits up in the foot of the band.
+  onBand: css({ position: "relative", marginBlockStart: "-2.25rem" }),
   // `flex justify-end px-3 py-2.5`.
   toolbar: css({
     display: "flex",
@@ -165,7 +177,11 @@ export function ChartDisplay({
   const icon = ICONS[chart.type as keyof typeof ICONS]
   return (
     <article sx={styles.root} aria-label={chart.title} id={chart.name}>
-      <div sx={styles.toolbar}>
+      <span
+        aria-hidden="true"
+        sx={[field.base, wayOf(chart.name), styles.band]}
+      />
+      <div sx={[styles.toolbar, styles.onBand]}>
         <div sx={styles.title}>
           {icon ? <Icon icon={icon} sx={styles.titleIcon} /> : null}
           {type?.label ?? chart.name}

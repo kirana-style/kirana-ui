@@ -10,9 +10,17 @@
 import { css, keyframes } from "@kirana-style/core"
 
 import { KiranaMark } from "@/components/header/brand"
+import {
+  field as bloomField,
+  PANE,
+  TILE_RIM,
+  tone as bloomTone,
+} from "@workspace/docs-ui/kit/bloom.ts"
+import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
+
 import { hue } from "@/components/page/hue"
 import { fontFamily, fontWeight, space } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { alpha, theme, radius } from "@workspace/registry/core/tokens"
 import type { Sx } from "@workspace/registry/lib/sx"
 import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
 import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
@@ -50,7 +58,11 @@ const DANGER = theme.destructive
 const SUCCESS = "light-dark(oklch(0.55 0.14 155), oklch(0.76 0.15 160))"
 
 /** The halo and the lift every floating piece shares. */
-const LIFT = `0 0 0 2px ${theme.background}, 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 24px -12px rgb(0 0 0 / 0.22)`
+// A tile's rim is thin, so two tiles side by side keep a gap between them.
+const LIFT = TILE_RIM
+/** A line on a field: fine and dark, the same on every colourway. */
+const WIRE = "oklch(0.24 0.02 270 / 0.3)"
+const WIRE_LIVE = "oklch(0.24 0.02 270 / 0.55)"
 
 const styles = {
   stage: css({
@@ -64,30 +76,6 @@ const styles = {
     paddingInline: space[4],
     paddingBlock: space[6],
   }),
-  grid: css({
-    position: "absolute",
-    inset: 0,
-    zIndex: -1,
-    pointerEvents: "none",
-    backgroundImage: `linear-gradient(to right, ${alpha.foreground5} 1px, transparent 1px), linear-gradient(to bottom, ${alpha.foreground5} 1px, transparent 1px)`,
-    backgroundSize: "28px 28px",
-    maskImage:
-      "radial-gradient(ellipse 55% 55% at 50% 50%, black 40%, transparent 100%)",
-  }),
-  glow: css({
-    position: "absolute",
-    top: "50%",
-    left: "50%",
-    width: "18rem",
-    height: "18rem",
-    translate: "-50% -50%",
-    zIndex: -1,
-    pointerEvents: "none",
-    borderRadius: "9999px",
-    backgroundImage: `radial-gradient(circle, ${hue.base}, transparent 68%)`,
-    opacity: 0.18,
-    filter: "blur(48px)",
-  }),
   scene: css({ position: "relative", flexShrink: 0 }),
   wires: css({
     position: "absolute",
@@ -97,11 +85,11 @@ const styles = {
     overflow: "visible",
     pointerEvents: "none",
   }),
-  wire: css({ fill: "none", stroke: alpha.foreground10, strokeWidth: 1.25 }),
-  wireLive: css({ stroke: mix(hue.base, 55) }),
+  wire: css({ fill: "none", stroke: WIRE, strokeWidth: 1 }),
+  wireLive: css({ stroke: WIRE_LIVE }),
   spark: css({
     fill: "none",
-    stroke: hue.base,
+    stroke: "oklch(0.2 0.02 270)",
     strokeWidth: 2,
     strokeLinecap: "round",
     strokeDasharray: "10 100",
@@ -120,16 +108,17 @@ const styles = {
     borderRadius: radius.xl,
     borderWidth: "1px",
     borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
+    borderColor: "transparent",
+    backgroundColor: PANE.fill,
     color: theme.foreground,
     boxShadow: LIFT,
   }),
-  // The primary tile: the design's primary, lit from above, a ring leaving it.
+  // The leading tile: ink on every colourway, a ring leaving it. The design's primary is a
+  // colour of its own, and beside a field it is one colour too many.
   primary: css({
     borderColor: "transparent",
-    backgroundImage: `linear-gradient(to bottom, ${mix(hue.base, 80)}, ${hue.base})`,
-    color: hue.on,
+    backgroundColor: bloomTone.ink,
+    color: bloomTone.onInk,
   }),
   ring: css({
     position: "absolute",
@@ -138,7 +127,7 @@ const styles = {
     borderRadius: "inherit",
     borderWidth: "2px",
     borderStyle: "solid",
-    borderColor: hue.base,
+    borderColor: bloomTone.ink,
     pointerEvents: "none",
     opacity: 0,
     animationName: { base: ping, [REDUCED]: "none" },
@@ -298,16 +287,20 @@ const TEXT = {
 
 /** The ground a scene stands on: a faint grid and a glow in the primary colour. */
 export function Stage({
+  way = "dawn",
   sx,
   children,
 }: {
+  /** The field's colourway. */
+  way?: Colourway
   sx?: Sx
   children: React.ReactNode
 }) {
   return (
-    <div sx={[styles.stage, sx]} aria-hidden="true">
-      <span sx={styles.grid} />
-      <span sx={styles.glow} />
+    <div
+      sx={[bloomField.base, bloomField[way], styles.stage, sx]}
+      aria-hidden="true"
+    >
       {children}
     </div>
   )
@@ -406,7 +399,7 @@ export function Tile({
     >
       {primary ? <span sx={styles.ring} /> : null}
       {mark ? (
-        <KiranaMark sx={styles.mark} />
+        <KiranaMark variant="solid" sx={styles.mark} />
       ) : brand ? (
         <BrandIcon icon={brand} size={glyph} />
       ) : icon ? (

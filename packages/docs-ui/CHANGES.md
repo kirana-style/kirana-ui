@@ -74,12 +74,38 @@ kirana-ui's look follows shadcn/ui, not kirana.style's brand:
 - `accent.ts`: every accent name (`forest`, `lake` …) is the design's foreground; the scene hues and
   the brand's gold (`SUN`) are gone. The names and `tint()` are kept, so the API is the same.
 - `markdown/code-block.tsx`: "Do" in Tailwind's green, not the brand's forest.
-- `markdown/callout.tsx`: the comment on caution, no longer a scene hue.
-- `docs-page.tsx`: the pager's hover fills with `muted`, as shadcn/ui's quiet hovers do, instead of
-  the brand's lift (`@workspace/ui/recipes/lift`, which kirana-ui does not have).
 - `markdown/index.tsx`: the title and section headings in shadcn/ui's docs weights (`h1`
   `text-3xl font-semibold tracking-tight xl:text-4xl`, `h2` `text-xl font-medium tracking-tight`),
   where the Kirana copy sets its serif heading face in the normal weight.
+
+### The Bloom frame
+
+The sites' design, Bloom (a plain page, colour only inside fields), as the design system has it;
+the Kirana copy takes the same. The design's tokens still decide the components and the reading
+column, so the customizer changes them as before:
+
+- `kit/bloom.ts` (new): the fields (`field.base`, nine colourways from `field.ember` to
+  `field.night`, `wayOf(name)` to pick one by a name), the pane and its rim of glass (`pane`,
+  `PANE`, `RIM`, `TILE_RIM`), the page's tones and a hue per colourway. Its imports are this copy's
+  (`./tokens.ts`, the registry's `radiusBase`).
+- `kit/copy-mark.tsx` (new): one copy glyph for every copy control, which turns to a tick
+  (`CopyMark`, `useCopied`); the code block's, the copy-page menu's and the site's use it.
+- `kit/switch.tsx` (new): `SwitchList` and `SwitchTab`, the pill switch every choice of tabs in a
+  page is drawn as (install tabs, frameworks, runtimes, component code, tabs blocks, the
+  components matrix), in place of the Tabs' own list and triggers.
+- `chrome.ts`, `docs-layout.tsx`: the sections are tabs in the bar itself, 4rem tall, with no tab
+  row under it (`TABS` is `0rem`); each section a small field of its colourway.
+- `provider.tsx`: `wayOfTab` (a colourway a section, neighbours never sharing one) and
+  `SectionWay`; the breadcrumb, the sidebar's labels and current page and the contents' current
+  heading carry the section's field (`docs-page.tsx`, `sidebar.tsx`, `toc.tsx`).
+- `markdown/callout.tsx`: a white card in a rim of its kind's colourway (note azure, tip lagoon,
+  important orchid, warning citrus, caution garnet), its title at the body's size.
+- `docs-page.tsx`: the pager's two links each a card with a small field for the page it leads to.
+- `markdown/code-block.tsx`, `install-tabs.tsx`, `installation.tsx`, `components-matrix.tsx`,
+  `search.tsx`, `search-dialog.tsx`, `copy-page.tsx`: code on a quiet tile, the pane's rim of glass
+  round the command palette, the matrix a framework at a time.
+- `accent.ts` keeps every accent the design's foreground: the Kirana copy makes them the brand's
+  blue, which here would stand against the design the reader chose.
 
 ### Added for kirana-ui
 

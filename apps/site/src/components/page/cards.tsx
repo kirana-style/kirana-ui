@@ -1,67 +1,98 @@
 /**
- * The project pages' cards, as the Kirana site's `cards.tsx`: a grid, and a card with its glyph,
- * a title and a line, a link when it has somewhere to go, lifting on hover.
+ * The project pages' cards: a grid, and a card. A card with a glyph opens with a band of field
+ * in its own colourway, the glyph on a tile in it; a card without one, in a long list, is a
+ * quiet tile. A card that leads somewhere rises a step under the pointer.
  */
 import { css } from "@kirana-style/core"
 
 import { DocsLink } from "@/components/docs-link"
-import { IconTile } from "@/components/header/icon-tile"
 import {
   breakpoint,
   fontFamily,
   fontSize,
   fontWeight,
-  lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { radius, theme } from "@workspace/registry/core/tokens"
+import { theme } from "@workspace/registry/core/tokens"
+import { pane, field, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
+import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
-import { hue } from "./hue"
 
-const LIFT =
-  "0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4)), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.75))"
+const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
 const styles = {
   grid: css({
     display: "grid",
-    gap: space[4],
+    gap: { base: space[3], [breakpoint.md]: space[4] },
     gridTemplateColumns: {
       base: "minmax(0, 1fr)",
       [breakpoint.md]: "repeat(2, minmax(0, 1fr))",
       [breakpoint.lg]: "repeat(var(--cols, 3), minmax(0, 1fr))",
     },
   }),
+  // A card with a glyph: a band of field across its top, run out into the card's own ground,
+  // with the glyph on a tile in the band.
   card: css({
+    position: "relative",
     display: "grid",
-    gap: space[3],
     alignContent: "start",
-    justifyItems: "start",
-    borderRadius: radius.xl,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    boxShadow: { base: "0 0 0 0 transparent", ":is(a):hover": LIFT },
-    backgroundColor: theme.card,
-    padding: space[6],
+    overflow: "hidden",
+    borderRadius: "1.25rem",
+    boxShadow: `inset 0 0 0 1px ${theme.border}`,
+    backgroundColor: theme.background,
     textDecorationLine: "none",
     color: theme.foreground,
-    transitionProperty: "box-shadow",
-    transitionDuration: "200ms",
+    translate: { base: "0 0", ":is(a):hover": "0 -3px" },
+    transitionProperty: "translate",
+    transitionDuration: { base: "260ms", [REDUCED]: "0s" },
+    transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
   }),
+  // A card with no glyph, in a long list: a quiet tile.
+  plain: css({
+    boxShadow: "none",
+    backgroundColor: theme.muted,
+  }),
+  band: css({
+    display: "block",
+    height: "6.5rem",
+    maskImage: "linear-gradient(#000 30%, transparent 100%)",
+  }),
+  tile: css({
+    position: "absolute",
+    insetBlockStart: space[5],
+    insetInlineStart: space[5],
+    display: "grid",
+    placeItems: "center",
+    width: "2.5rem",
+    height: "2.5rem",
+    borderRadius: "0.75rem",
+  }),
+  body: css({
+    position: "relative",
+    display: "grid",
+    alignContent: "start",
+    justifyItems: "start",
+    gap: space[2],
+    padding: space[5],
+  }),
+  // Up into the foot of the band, where it has already run out.
+  bodyOnBand: css({ marginBlockStart: `calc(${space[8]} * -1)` }),
   title: css({
-    fontSize: fontSize.lg,
-    lineHeight: lineHeight.lg,
-    fontWeight: fontWeight.semibold,
+    fontSize: "1.1875rem",
+    lineHeight: "1.35",
+    fontWeight: fontWeight.medium,
+    letterSpacing: "-0.02em",
   }),
   meta: css({
     fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
-    color: hue.base,
+    color: theme.mutedForeground,
   }),
   text: css({
     fontSize: fontSize.sm,
     lineHeight: "1.65",
     color: theme.mutedForeground,
+    textWrap: "pretty",
   }),
 }
 
@@ -92,19 +123,35 @@ export function Card({
   href?: string
   children?: React.ReactNode
 }) {
+  const name = typeof title === "string" ? title : ""
   const body = (
     <>
-      {icon ? <IconTile icon={icon} /> : null}
-      <span sx={styles.title}>{title}</span>
-      {meta ? <span sx={styles.meta}>{meta}</span> : null}
-      {children ? <span sx={styles.text}>{children}</span> : null}
+      {icon ? (
+        <>
+          <span
+            aria-hidden="true"
+            sx={[field.base, wayOf(name), styles.band]}
+          />
+          <span sx={[pane, styles.tile]} aria-hidden="true">
+            <Icon icon={icon} size="1.125rem" />
+          </span>
+        </>
+      ) : null}
+      <span sx={[styles.body, icon ? styles.bodyOnBand : null]}>
+        <span sx={styles.title}>{title}</span>
+        {meta ? <span sx={styles.meta}>{meta}</span> : null}
+        {children ? <span sx={styles.text}>{children}</span> : null}
+      </span>
     </>
   )
+  const look = [styles.card, icon ? null : styles.plain]
   return href ? (
-    <DocsLink href={href} sx={styles.card}>
+    <DocsLink href={href} sx={look} data-card="">
       {body}
     </DocsLink>
   ) : (
-    <div sx={styles.card}>{body}</div>
+    <div sx={look} data-card="">
+      {body}
+    </div>
   )
 }

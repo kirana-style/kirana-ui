@@ -18,10 +18,10 @@ import {
   ShuffleIcon,
   TextFontIcon,
   TextSmallcapsIcon,
-  Tick02Icon,
 } from "@hugeicons/core-free-icons"
+import { field, RIM } from "@workspace/docs-ui/kit/bloom.ts"
 
-import { GLASS_EDGE, glass } from "@/components/glass"
+import { glass, GLASS_EDGE } from "@/components/glass"
 import {
   Picker,
   PickerContent,
@@ -36,6 +36,9 @@ import {
 } from "@/components/picker"
 import { DocsLink } from "@/components/docs-link"
 import {
+  titleOf,
+  typesetSearch,
+  shuffleTypeset,
   TYPESET_COMMAND,
   TYPESET_DEFAULTS,
   TYPESET_FLOWS,
@@ -46,9 +49,6 @@ import {
   TYPESET_MESSAGE,
   TYPESET_MONO_FONTS,
   TYPESET_SIZES,
-  shuffleTypeset,
-  titleOf,
-  typesetSearch,
 } from "@/lib/typeset"
 import type { TypesetCommand, TypesetParams } from "@/lib/typeset"
 
@@ -62,7 +62,7 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { alpha, theme, radius } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
   Dialog,
@@ -77,6 +77,7 @@ import {
   TabsTrigger,
 } from "@workspace/registry/bases/react-base/ui/tabs"
 import { visuallyHidden } from "@workspace/registry/styles/visually-hidden.styles"
+import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
 
@@ -166,11 +167,18 @@ const styles = {
     minWidth: 0,
     minHeight: "32rem",
     overflow: "hidden",
-    borderRadius: radius["2xl"],
-    boxShadow: `0 0 0 1px ${alpha.foreground10}`,
-    backgroundColor: theme.background,
+    borderRadius: "1.5rem",
   }),
-  frame: css({ display: "block", width: "100%", height: "100%", border: 0 }),
+  // The preview itself: a pane inset in the field, with the pane's rim of glass.
+  frame: css({
+    position: "absolute",
+    inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
+    display: "block",
+    border: 0,
+    borderRadius: "0.875rem",
+    backgroundColor: theme.background,
+    boxShadow: RIM,
+  }),
   // Upstream's toolbar: the content, and opening it on its own, over the preview's foot.
   toolbar: css({
     position: "absolute",
@@ -479,7 +487,10 @@ export function TypesetPage({
         </DocsLink>
       </div>
 
-      <section sx={styles.preview} aria-label="The preview">
+      <section
+        sx={[field.base, field.lagoon, styles.preview]}
+        aria-label="The preview"
+      >
         {hydrated ? (
           <iframe
             ref={frame}
@@ -723,23 +734,16 @@ function OptionPicker<Value extends string>({
 }
 
 function CopyButton({ text }: { text: () => Promise<string> | string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copied, copy] = useCopied(1500)
   return (
     <Button
       variant="ghost"
       size="icon-xs"
       sx={styles.copy}
-      aria-label="Copy"
-      onClick={() =>
-        void Promise.resolve(text())
-          .then((value) => navigator.clipboard.writeText(value))
-          .then(() => {
-            setCopied(true)
-            setTimeout(() => setCopied(false), 1500)
-          })
-      }
+      aria-label={copied ? "Copied" : "Copy"}
+      onClick={() => void Promise.resolve(text()).then(copy)}
     >
-      <Icon icon={copied ? Tick02Icon : Copy01Icon} />
+      <CopyMark copied={copied} />
     </Button>
   )
 }

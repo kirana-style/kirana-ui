@@ -10,21 +10,15 @@
  */
 import { use } from "react"
 import { css } from "@kirana-style/core"
-
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
 import type { Base } from "@workspace/registry/core/config"
-
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import { BaseLogo, hasBaseLogo } from "../base-logos.tsx"
 import { chooseCombination } from "../combination.ts"
 import { PageContext } from "../page-context.ts"
 import { useDocs } from "../provider.tsx"
 import { RuntimePicker } from "./runtime.tsx"
-import { spacing, theme } from "../tokens.ts"
+import { theme, spacing } from "../tokens.ts"
 
 const styles = {
   row: css({
@@ -77,9 +71,9 @@ export function MarkdownFrameworks({
     <div sx={styles.row} data-slot="frameworks">
       {bases.length > 1 ? (
         <Tabs value={variant.id} sx={styles.root}>
-          <TabsList aria-label={`${frameworkLabel} base`}>
+          <SwitchList aria-label={`${frameworkLabel} base`}>
             {bases.map((sibling) => (
-              <TabsTrigger
+              <SwitchTab
                 key={sibling.id}
                 value={sibling.id}
                 nativeButton={false}
@@ -91,9 +85,9 @@ export function MarkdownFrameworks({
                 }
               >
                 {named(sibling.id)?.base ?? sibling.label}
-              </TabsTrigger>
+              </SwitchTab>
             ))}
-          </TabsList>
+          </SwitchList>
         </Tabs>
       ) : null}
       {runtimes ? <RuntimePicker sx={styles.runtime} /> : null}

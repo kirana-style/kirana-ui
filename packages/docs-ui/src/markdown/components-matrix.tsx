@@ -1,46 +1,45 @@
 /**
- * `<!-- ::components-matrix -->`: where each component is, as a table. A row per component, a
- * column per variant its section publishes (a framework and a headless library), grouped by
- * framework: a dot where the component has a page there, linking to it, and nothing where it has
- * none. A component every one of whose pages is on the same library is marked as that library's
- * alone.
+ * `<!-- ::components-matrix -->`: where each component is, as a table read one framework at a
+ * time. A row is a component; with a framework chosen, a column is one of its headless libraries,
+ * named in words, and a cell a tick that opens the component's page there, or a dash. "All
+ * frameworks" is the overview: a column a framework, and in a cell one mark a library, filled
+ * where the component has a page, with the count beside them. A component every one of whose pages
+ * is on the same library is marked as that library's alone.
  *
  * It reads the pages the site hands the provider (each variant page names the URL its siblings
- * share), so a component or a library is listed the day its page is written. Two choices narrow
- * it: one framework's columns, and the components that are one library's alone or missing
- * somewhere.
+ * share), so a component or a library is listed the day its page is written. A second choice
+ * narrows the rows to the components that are one library's alone, or missing somewhere.
  */
 import { useMemo, useState, useSyncExternalStore } from "react"
 import { css } from "@kirana-style/core"
-
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@workspace/registry/bases/react-base/ui/tooltip"
 import type { Base } from "@workspace/registry/core/config"
-
+import { Tick02Icon } from "@hugeicons/core-free-icons"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import { BaseLogo, hasBaseLogo } from "../base-logos.tsx"
 import { BrandIcon } from "../brand-icon.tsx"
 import { FRAMEWORK_LOGOS } from "../framework-logos.ts"
 import { NewDot } from "../new-dot.tsx"
 import { useDocs } from "../provider.tsx"
+import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
   textSize,
-  theme,
 } from "../tokens.ts"
+
+/** The choice that shows every framework at once. */
+const ALL = "all"
 
 type Column = {
   id: string
@@ -69,6 +68,7 @@ const styles = {
     gridTemplateColumns: "minmax(0, 1fr)",
     marginBlock: spacing[8],
   }),
+  // What the table holds, a tile a figure.
   stats: css({
     display: "grid",
     gridTemplateColumns: "repeat(auto-fit, minmax(7.5rem, 1fr))",
@@ -125,7 +125,7 @@ const styles = {
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
   }),
-  // The names stay while the libraries scroll under them.
+  // The names stay while the columns scroll under them.
   nameHead: css({
     position: "sticky",
     insetInlineStart: 0,
@@ -133,7 +133,7 @@ const styles = {
     minWidth: "10rem",
     backgroundColor: theme.background,
     paddingInline: spacing[4],
-    paddingBlock: spacing[2],
+    paddingBlock: spacing[3],
     textAlign: "start",
     verticalAlign: "bottom",
     fontWeight: fontWeight.medium,
@@ -142,64 +142,63 @@ const styles = {
     borderBlockEndStyle: "solid",
     borderBlockEndColor: theme.border,
   }),
-  framework: css({
-    paddingInline: spacing[2],
-    paddingBlockStart: spacing[3],
-    paddingBlockEnd: spacing[1],
-    textAlign: "center",
+  // A column's head: a mark, its name in words, and how many components it has.
+  head: css({
+    minWidth: "6.5rem",
+    paddingInline: spacing[3],
+    paddingBlock: spacing[3],
+    verticalAlign: "bottom",
+    textAlign: "start",
     fontWeight: fontWeight.medium,
-    whiteSpace: "nowrap",
-  }),
-  // A line where a framework's columns begin.
-  groupStart: css({
+    borderBlockEndWidth: "1px",
+    borderBlockEndStyle: "solid",
+    borderBlockEndColor: theme.border,
     borderInlineStartWidth: "1px",
     borderInlineStartStyle: "solid",
     borderInlineStartColor: theme.border,
   }),
-  base: css({
-    paddingInline: 0,
-    paddingBlockStart: spacing[1],
-    paddingBlockEnd: spacing[2],
-    verticalAlign: "bottom",
-    textAlign: "center",
-    fontWeight: fontWeight.normal,
-    borderBlockEndWidth: "1px",
-    borderBlockEndStyle: "solid",
-    borderBlockEndColor: theme.border,
-  }),
-  // A library is its mark; its name and count are in the tooltip, and read to assistive tech.
-  mark: css({
-    display: "inline-flex",
+  headName: css({
+    display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-    width: spacing[6],
-    height: spacing[6],
-    borderRadius: radius.md,
+    gap: spacing[2],
     color: theme.foreground,
-    backgroundColor: { base: "transparent", ":hover": theme.muted },
-    cursor: "default",
+  }),
+  // In the overview a framework's head opens that framework's own table.
+  headButton: css({
+    display: "flex",
+    alignItems: "center",
+    gap: spacing[2],
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    fontFamily: "inherit",
+    fontSize: "inherit",
+    lineHeight: "inherit",
+    fontWeight: fontWeight.medium,
+    color: theme.foreground,
+    cursor: "pointer",
+    textDecorationLine: { base: "none", ":hover": "underline" },
+    textUnderlineOffset: "4px",
   }),
   markBox: css({
     display: "inline-flex",
+    flexShrink: 0,
     width: spacing[4],
     height: spacing[4],
     alignItems: "center",
     justifyContent: "center",
+    color: theme.foreground,
   }),
   // A library with no mark: its initials.
   initials: css({
     fontSize: textSize.micro,
     fontWeight: fontWeight.medium,
   }),
-  frameworkName: css({
-    display: "inline-flex",
-    alignItems: "center",
-    gap: spacing["1.5"],
-  }),
   count: css({
     display: "block",
     marginBlockStart: spacing[1],
     fontSize: textSize.micro,
+    fontWeight: fontWeight.normal,
     color: theme.mutedForeground,
     fontVariantNumeric: "tabular-nums",
   }),
@@ -211,7 +210,7 @@ const styles = {
     insetInlineStart: 0,
     zIndex: 1,
     backgroundColor: theme.background,
-    paddingInline: spacing[3],
+    paddingInline: spacing[4],
     paddingBlock: spacing[2],
     textAlign: "start",
     fontWeight: fontWeight.medium,
@@ -231,6 +230,9 @@ const styles = {
     width: spacing[3],
     height: spacing[3],
     marginInlineStart: spacing[2],
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
     verticalAlign: "middle",
     color: theme.foreground,
     cursor: "default",
@@ -249,44 +251,65 @@ const styles = {
   }),
   cell: css({
     padding: 0,
-    textAlign: "center",
     borderBlockEndWidth: "1px",
     borderBlockEndStyle: "solid",
     borderBlockEndColor: theme.border,
+    borderInlineStartWidth: "1px",
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: theme.border,
   }),
   lastRow: css({ borderBlockEndWidth: 0 }),
-  // The whole cell is the link, so a dot is easy to press.
+  // With a framework chosen the whole cell is the link, so a tick is easy to press.
   yes: css({
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-    minWidth: spacing[6],
+    gap: spacing[2],
     height: spacing[9],
-    "::before": {
-      content: '""',
-      width: spacing[2],
-      height: spacing[2],
-      borderRadius: "9999px",
-      backgroundColor: theme.foreground,
-      scale: { ":hover": "1.5" },
-      transitionProperty: "scale",
-      transitionDuration: "150ms",
-    },
+    paddingInline: spacing[3],
+    color: { base: theme.foreground, ":is(a):hover": theme.foreground },
+    backgroundColor: { base: "transparent", ":is(a):hover": theme.muted },
+    textDecorationLine: "none",
     outlineOffset: "-2px",
+    transitionProperty: "background-color",
+    transitionDuration: "150ms",
   }),
   no: css({
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-    minWidth: spacing[6],
     height: spacing[9],
-    "::before": {
-      content: '""',
-      width: spacing[2],
-      height: "1px",
-      backgroundColor: theme.border,
-    },
+    paddingInline: spacing[3],
+    color: theme.mutedForeground,
+    opacity: 0.6,
   }),
+  // In the overview: a mark a library of the framework, filled where the component has a page,
+  // and the count beside them. A full cell is quiet; one with a library missing is in ink.
+  cover: css({
+    display: "flex",
+    alignItems: "center",
+    gap: spacing[3],
+    height: spacing[9],
+    paddingInline: spacing[3],
+    color: theme.mutedForeground,
+    fontSize: textSize.micro,
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: "nowrap",
+  }),
+  coverPartial: css({ color: theme.foreground, fontWeight: fontWeight.medium }),
+  segments: css({ display: "inline-flex", gap: "3px" }),
+  segment: css({
+    width: "0.625rem",
+    height: "0.375rem",
+    borderRadius: "9999px",
+    backgroundColor: "transparent",
+    boxShadow: `inset 0 0 0 1px ${theme.border}`,
+  }),
+  segmentOn: css({
+    backgroundColor: theme.foreground,
+    boxShadow: "none",
+    opacity: 0.28,
+  }),
+  // Beside a missing library the ones present are drawn in full ink, so the gap is what is seen.
+  segmentOnPartial: css({ opacity: 1 }),
   hidden: css({
     position: "absolute",
     width: "1px",
@@ -299,7 +322,8 @@ const styles = {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: spacing[4],
+    columnGap: spacing[5],
+    rowGap: spacing[2],
     marginBlockStart: spacing[3],
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
@@ -310,22 +334,11 @@ const styles = {
     alignItems: "center",
     gap: spacing[2],
   }),
-  legendDot: css({
-    width: spacing[2],
-    height: spacing[2],
-    borderRadius: "9999px",
-    backgroundColor: theme.foreground,
-  }),
   legendMark: css({
     display: "inline-flex",
     width: spacing[3],
     height: spacing[3],
     color: theme.foreground,
-  }),
-  legendDash: css({
-    width: spacing[2],
-    height: "1px",
-    backgroundColor: theme.mutedForeground,
   }),
   empty: css({
     padding: spacing[6],
@@ -348,7 +361,9 @@ export function ComponentsMatrix({
   section?: string
 }) {
   const { pages, nav, Link } = useDocs()
-  const [framework, setFramework] = useState("all")
+  // A framework's own table is the one that reads at a glance, so the first framework is open;
+  // `undefined` until the reader chooses, since the frameworks are only known below.
+  const [chosen, setFramework] = useState<string>()
   const [show, setShow] = useState("all")
   // A dot becomes its link once the page runs. A site that prerenders what its pages link to
   // would otherwise write a file for every variant page from this one table, where it serves them
@@ -431,8 +446,10 @@ export function ComponentsMatrix({
   if (!rows.length) return null
 
   const frameworks = [...new Set(columns.map((column) => column.framework))]
+  const framework = chosen ?? frameworks[0] ?? ALL
+  const overview = framework === ALL
   const shown = columns.filter(
-    (column) => framework === "all" || column.framework === framework
+    (column) => overview || column.framework === framework
   )
   const exclusive = rows.filter((row) => row.only)
   const everywhere = rows.filter((row) =>
@@ -449,6 +466,8 @@ export function ComponentsMatrix({
     return true
   })
   const libraries = new Set(columns.map((column) => column.base)).size
+  const has = (column: Column) =>
+    rows.filter((row) => row.pages.has(column.id)).length
 
   return (
     <div sx={styles.root} data-slot="components-matrix">
@@ -479,102 +498,85 @@ export function ComponentsMatrix({
 
       <div sx={styles.controls}>
         <Tabs value={framework} onValueChange={setFramework} sx={styles.tabs}>
-          <TabsList aria-label="Framework">
-            <TabsTrigger value="all">All</TabsTrigger>
+          <SwitchList aria-label="Framework">
             {frameworks.map((name) => (
-              <TabsTrigger key={name} value={name}>
+              <SwitchTab key={name} value={name}>
                 {capital(name)}
-              </TabsTrigger>
+              </SwitchTab>
             ))}
-          </TabsList>
+            <SwitchTab value={ALL}>All frameworks</SwitchTab>
+          </SwitchList>
         </Tabs>
         <Tabs value={show} onValueChange={setShow} sx={styles.tabs}>
-          <TabsList aria-label="Components shown">
-            <TabsTrigger value="all">All</TabsTrigger>
+          <SwitchList aria-label="Components shown">
+            <SwitchTab value="all">All</SwitchTab>
             {exclusive.length ? (
-              <TabsTrigger value="only">{onlyLabel}</TabsTrigger>
+              <SwitchTab value="only">{onlyLabel}</SwitchTab>
             ) : null}
-            <TabsTrigger value="partial">Missing somewhere</TabsTrigger>
-          </TabsList>
+            <SwitchTab value="partial">Missing somewhere</SwitchTab>
+          </SwitchList>
         </Tabs>
       </div>
 
       <div sx={styles.scroll}>
         <table sx={styles.table}>
           <caption sx={styles.hidden}>
-            Each component and the libraries it is on
+            {overview
+              ? "Each component, and how many of each framework's libraries it is on"
+              : `Each component, and the libraries it is on with ${capital(framework)}`}
           </caption>
           <thead>
             <tr>
-              <th scope="col" rowSpan={2} sx={styles.nameHead}>
+              <th scope="col" sx={styles.nameHead}>
                 Component
               </th>
-              {frameworks
-                .filter((name) => framework === "all" || name === framework)
-                .map((name) => (
-                  <th
-                    key={name}
-                    scope="colgroup"
-                    colSpan={
-                      shown.filter((column) => column.framework === name).length
-                    }
-                    sx={[styles.framework, styles.groupStart]}
-                  >
-                    <span sx={styles.frameworkName}>
-                      {FRAMEWORK_LOGOS[name] ? (
-                        <BrandIcon
-                          icon={FRAMEWORK_LOGOS[name]}
-                          size="0.875rem"
-                        />
-                      ) : null}
-                      {capital(name)}
-                    </span>
-                  </th>
-                ))}
-            </tr>
-            <tr>
-              {shown.map((column, at) => (
-                <th
-                  key={column.id}
-                  scope="col"
-                  sx={[
-                    styles.base,
-                    shown[at - 1]?.framework !== column.framework
-                      ? styles.groupStart
-                      : null,
-                  ]}
-                >
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
+              {overview
+                ? frameworks.map((name) => {
+                    const mine = columns.filter(
+                      (column) => column.framework === name
+                    )
+                    return (
+                      <th key={name} scope="col" sx={styles.head}>
                         <button
                           type="button"
-                          sx={styles.mark}
-                          aria-label={`${column.base} on ${capital(column.framework)}`}
-                        />
-                      }
-                    >
-                      {hasBaseLogo(column.mark as Base) ? (
-                        <span sx={styles.markBox}>
-                          <BaseLogo base={column.mark as Base} />
+                          sx={styles.headButton}
+                          onClick={() => setFramework(name)}
+                          title={`Show ${capital(name)}'s libraries`}
+                        >
+                          {FRAMEWORK_LOGOS[name] ? (
+                            <BrandIcon
+                              icon={FRAMEWORK_LOGOS[name]}
+                              size="0.875rem"
+                            />
+                          ) : null}
+                          {capital(name)}
+                        </button>
+                        <span sx={styles.count}>
+                          {mine.length}{" "}
+                          {mine.length === 1 ? "library" : "libraries"}
                         </span>
-                      ) : (
-                        <span sx={styles.initials}>
-                          {column.base.slice(0, 2)}
-                        </span>
-                      )}
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      {column.base} on {capital(column.framework)}:{" "}
-                      {rows.filter((row) => row.pages.has(column.id)).length} of{" "}
-                      {rows.length} components
-                    </TooltipContent>
-                  </Tooltip>
-                  <span sx={styles.count}>
-                    {rows.filter((row) => row.pages.has(column.id)).length}
-                  </span>
-                </th>
-              ))}
+                      </th>
+                    )
+                  })
+                : shown.map((column) => (
+                    <th key={column.id} scope="col" sx={styles.head}>
+                      <span sx={styles.headName}>
+                        {hasBaseLogo(column.mark as Base) ? (
+                          <span sx={styles.markBox} aria-hidden="true">
+                            <BaseLogo base={column.mark as Base} />
+                          </span>
+                        ) : (
+                          <span sx={styles.initials} aria-hidden="true">
+                            {column.base.slice(0, 2)}
+                          </span>
+                        )}
+                        {column.base}
+                      </span>
+                      <span sx={styles.count}>
+                        {has(column)} of {rows.length}
+                      </span>
+                    </th>
+                  ))}
             </tr>
           </thead>
           <tbody>
@@ -608,39 +610,90 @@ export function ComponentsMatrix({
                       )
                     ) : null}
                   </th>
-                  {shown.map((column, at) => {
-                    const href = row.pages.get(column.id)
-                    const on = `${capital(column.framework)} with ${column.base}`
-                    return (
-                      <td
-                        key={column.id}
-                        sx={[
-                          styles.cell,
-                          last,
-                          shown[at - 1]?.framework !== column.framework
-                            ? styles.groupStart
-                            : null,
-                        ]}
-                      >
-                        {href && linked ? (
-                          <Link
-                            href={href}
-                            sx={styles.yes}
-                            title={`${row.title} on ${on}`}
-                            aria-label={`${row.title} on ${on}`}
-                          />
-                        ) : href ? (
-                          <span sx={styles.yes}>
-                            <span sx={styles.hidden}>On {on}</span>
-                          </span>
-                        ) : (
-                          <span sx={styles.no}>
-                            <span sx={styles.hidden}>Not on {on}</span>
-                          </span>
-                        )}
-                      </td>
-                    )
-                  })}
+                  {overview
+                    ? frameworks.map((name) => {
+                        const mine = columns.filter(
+                          (column) => column.framework === name
+                        )
+                        const on = mine.filter((column) =>
+                          row.pages.has(column.id)
+                        )
+                        const partial = on.length > 0 && on.length < mine.length
+                        const said =
+                          on.length === 0
+                            ? `Not on ${capital(name)}`
+                            : `On ${capital(name)} with ${on
+                                .map((column) => column.base)
+                                .join(", ")}${
+                                partial
+                                  ? `; not with ${mine
+                                      .filter((column) => !on.includes(column))
+                                      .map((column) => column.base)
+                                      .join(", ")}`
+                                  : ""
+                              }`
+                        return (
+                          <td key={name} sx={[styles.cell, last]} title={said}>
+                            <span
+                              sx={[
+                                styles.cover,
+                                partial ? styles.coverPartial : null,
+                              ]}
+                            >
+                              <span sx={styles.segments} aria-hidden="true">
+                                {mine.map((column) => (
+                                  <span
+                                    key={column.id}
+                                    sx={[
+                                      styles.segment,
+                                      row.pages.has(column.id)
+                                        ? styles.segmentOn
+                                        : null,
+                                      row.pages.has(column.id) && partial
+                                        ? styles.segmentOnPartial
+                                        : null,
+                                    ]}
+                                  />
+                                ))}
+                              </span>
+                              <span aria-hidden="true">
+                                {on.length === 0
+                                  ? "none"
+                                  : `${on.length} of ${mine.length}`}
+                              </span>
+                              <span sx={styles.hidden}>{said}</span>
+                            </span>
+                          </td>
+                        )
+                      })
+                    : shown.map((column) => {
+                        const href = row.pages.get(column.id)
+                        const on = `${capital(column.framework)} with ${column.base}`
+                        return (
+                          <td key={column.id} sx={[styles.cell, last]}>
+                            {href && linked ? (
+                              <Link
+                                href={href}
+                                sx={styles.yes}
+                                title={`${row.title} on ${on}`}
+                                aria-label={`${row.title} on ${on}`}
+                              >
+                                <Icon icon={Tick02Icon} size="0.875rem" />
+                              </Link>
+                            ) : href ? (
+                              <span sx={styles.yes}>
+                                <Icon icon={Tick02Icon} size="0.875rem" />
+                                <span sx={styles.hidden}>On {on}</span>
+                              </span>
+                            ) : (
+                              <span sx={styles.no}>
+                                <span aria-hidden="true">–</span>
+                                <span sx={styles.hidden}>Not on {on}</span>
+                              </span>
+                            )}
+                          </td>
+                        )
+                      })}
                 </tr>
               )
             })}
@@ -654,13 +707,23 @@ export function ComponentsMatrix({
       </div>
 
       <div sx={styles.legend}>
-        <span sx={styles.legendItem}>
-          <span sx={styles.legendDot} aria-hidden /> Has a page there: press it
-          to open it
-        </span>
-        <span sx={styles.legendItem}>
-          <span sx={styles.legendDash} aria-hidden /> Not on that library
-        </span>
+        {overview ? (
+          <span>
+            A mark is one of the framework's libraries, filled where the
+            component has a page. Press a framework's name for its libraries by
+            name.
+          </span>
+        ) : (
+          <>
+            <span sx={styles.legendItem}>
+              <Icon icon={Tick02Icon} size="0.875rem" /> Has a page there: press
+              it to open it
+            </span>
+            <span sx={styles.legendItem}>
+              <span aria-hidden="true">–</span> Not on that library
+            </span>
+          </>
+        )}
         {owners.size === 1 && exclusive[0]?.onlyMark ? (
           <span sx={styles.legendItem}>
             <span sx={styles.legendMark} aria-hidden>
@@ -669,10 +732,6 @@ export function ComponentsMatrix({
             After a name: only on {exclusive[0].only}
           </span>
         ) : null}
-        <span>
-          A column is a headless library: point at its mark for its name. The
-          number under it is how many components it has.
-        </span>
       </div>
     </div>
   )

@@ -17,6 +17,7 @@ import {
   LinkSquare02Icon,
   Menu09Icon,
 } from "@hugeicons/core-free-icons"
+import { field, RIM } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { GetCodeDialog, OpenPresetDialog } from "@/components/create-dialogs"
 import { GLASS_EDGE } from "@/components/glass"
@@ -44,9 +45,10 @@ import {
   shadow,
   space,
 } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { theme, radius } from "@workspace/registry/core/tokens"
 import previewNames from "virtual:preview-names"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
 
@@ -89,19 +91,19 @@ const styles = {
     minWidth: 0,
     minHeight: "32rem",
     overflow: "hidden",
-    borderRadius: radius["2xl"],
-    boxShadow: `0 0 0 1px ${alpha.foreground10}`,
-    backgroundColor: theme.background,
+    borderRadius: "1.5rem",
   }),
   // Over the whole preview, whose height is the page's from md up and its `min-h` below: a
   // frame at `height: 100%` of an auto-height box falls back to the browser's 150px.
+  // The preview itself: a pane inset in the field, with the pane's rim of glass.
   frame: css({
     position: "absolute",
-    inset: 0,
+    inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
     display: "block",
-    width: "100%",
-    height: "100%",
     border: 0,
+    borderRadius: "0.875rem",
+    backgroundColor: theme.background,
+    boxShadow: RIM,
   }),
   // `dark … rounded-2xl bg-card/90 backdrop-blur-xl md:w-(--customizer-width)`.
   panel: css({
@@ -263,20 +265,17 @@ const typing = (target: EventTarget | null) =>
     ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
 
 function CopyPreset({ code }: { code: string }) {
-  const [copied, setCopied] = React.useState(false)
-  const label = copied ? "Copied" : `--preset ${code}`
+  const [copied, copy] = useCopied(2000)
+  const label = `--preset ${code}`
   return (
     <Button
       variant="outline"
       sx={styles.action}
       title={label}
-      onClick={() =>
-        void navigator.clipboard.writeText(`--preset ${code}`).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 2000)
-        })
-      }
+      aria-label={copied ? "Copied" : `Copy ${label}`}
+      onClick={() => copy(label)}
     >
+      <CopyMark copied={copied} size="1rem" />
       <span sx={styles.label}>{label}</span>
     </Button>
   )
@@ -360,7 +359,10 @@ export function CreatePage() {
 
   return (
     <main sx={styles.page}>
-      <section sx={styles.preview} aria-label="The preview">
+      <section
+        sx={[field.base, field.orchid, styles.preview]}
+        aria-label="The preview"
+      >
         {hydrated ? (
           <iframe title={`${shown} preview`} src={src} sx={styles.frame} />
         ) : null}

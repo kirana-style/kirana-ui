@@ -17,22 +17,17 @@
  */
 import { useEffect, useState } from "react"
 import { css } from "@kirana-style/core"
-
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import { combinationList, useCombination } from "../combination.ts"
 import { useDocs } from "../provider.tsx"
 import {
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
-  theme,
 } from "../tokens.ts"
 import { CodeBlock } from "./code-block.tsx"
 import { installedFiles } from "./component-code.tsx"
@@ -40,7 +35,7 @@ import type { RegistryItem } from "./component-code.tsx"
 import { InstallTabs } from "./install-tabs.tsx"
 import { CombinationPicker } from "./preview.tsx"
 import { UNEXPORTED_BASES } from "@workspace/registry/core/config"
-import { RUNTIMES, runtimePackages, useRuntime } from "../runtime.ts"
+import { runtimePackages, RUNTIMES, useRuntime } from "../runtime.ts"
 import type { Runtime } from "../runtime.ts"
 
 /** What `kirana-style ui init` installs: never a manual step of its own. */
@@ -206,10 +201,10 @@ export function Installation({
         onValueChange={(value) => setTab(String(value))}
         sx={styles.tabs}
       >
-        <TabsList variant="line">
-          <TabsTrigger value="command">Command</TabsTrigger>
-          <TabsTrigger value="manual">Manual</TabsTrigger>
-        </TabsList>
+        <SwitchList>
+          <SwitchTab value="command">Command</SwitchTab>
+          <SwitchTab value="manual">Manual</SwitchTab>
+        </SwitchList>
       </Tabs>
       {tab === "command" ? (
         <>

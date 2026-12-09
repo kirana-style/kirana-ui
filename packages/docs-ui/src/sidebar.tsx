@@ -8,7 +8,9 @@
  * under reduced motion. The scroll position survives reloads for the session.
  */
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -37,17 +39,18 @@ import {
   fontFamily,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
   textLeading,
   textSize,
   textTracking,
-  theme,
 } from "./tokens.ts"
-
-import { accent, tint } from "./accent.ts"
-import { tabFor, useDocs, useDocsChrome } from "./provider.tsx"
+import { tint } from "./accent.ts"
+import { tabFor, useDocs, useDocsChrome, wayOfTab } from "./provider.tsx"
+import { field, inkSoft } from "./kit/bloom.ts"
+import type { Colourway } from "./kit/bloom.ts"
 import { DocsSearch } from "./search.tsx"
 import { NewDot } from "./new-dot.tsx"
 
@@ -64,12 +67,7 @@ const styles = {
   }),
   searchWrap: css({ padding: spacing[3], paddingBlockEnd: spacing[2] }),
   header: css({ padding: spacing[3], paddingBlockEnd: 0 }),
-  footer: css({
-    padding: spacing[3],
-    borderBlockStartWidth: "1px",
-    borderBlockStartStyle: "solid",
-    borderBlockStartColor: theme.border,
-  }),
+  footer: css({ padding: spacing[3] }),
 
   // The filter field: a plain input that narrows the list below it.
   filter: css({
@@ -78,12 +76,9 @@ const styles = {
     gap: spacing[2],
     height: spacing[9],
     paddingInline: spacing["2.5"],
-    borderRadius: radius.lg,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: { base: theme.border, ":focus-within": tint(55) },
-    boxShadow: { base: "none", ":focus-within": `0 0 0 3px ${tint(14)}` },
-    backgroundColor: theme.background,
+    borderRadius: "0.625rem",
+    boxShadow: { base: "none", ":focus-within": `0 0 0 2px ${tint(55)}` },
+    backgroundColor: theme.muted,
     color: theme.mutedForeground,
     transitionProperty: "border-color, box-shadow",
     transitionDuration: duration[150],
@@ -145,7 +140,7 @@ const styles = {
     overflowY: "auto",
     overscrollBehavior: "contain",
     // Labels and page names start on the logo's and the tabs' edge.
-    paddingInline: spacing["1.5"],
+    paddingInline: spacing[3],
     paddingBlockEnd: spacing[10],
     scrollbarWidth: "thin",
   }),
@@ -153,23 +148,22 @@ const styles = {
   highlight: css({
     position: "absolute",
     insetInline: 0,
-    borderRadius: radius.lg,
-    backgroundColor: alpha.muted50,
+    // A quiet plate: it rests on the page you are on and slides under the pointer.
+    borderRadius: "0.5rem",
+    backgroundColor: theme.muted,
     pointerEvents: "none",
   }),
-  group: css({ display: "grid", paddingBlockStart: spacing[4] }),
+  group: css({ display: "grid", paddingBlockStart: spacing[6] }),
   // The site's label voice: mono, uppercase, the section's name, in the tab's hue and weight so
   // it never reads as one more page among the links under it.
   groupLabel: css({
-    paddingInline: spacing["2.5"],
+    paddingInline: spacing[3],
     paddingBlockEnd: spacing[2],
-    fontFamily: fontFamily.mono,
-    fontSize: textSize.label,
-    lineHeight: textLeading.label,
-    letterSpacing: textTracking.label,
-    fontWeight: fontWeight.semibold,
-    textTransform: "uppercase",
-    color: accent.base,
+    // A group's name in its section's colour, let down towards grey (the caller adds
+    // `inkSoft[way]`): read apart from the pages under it, without leading the column.
+    fontSize: "0.75rem",
+    lineHeight: "1rem",
+    fontWeight: fontWeight.medium,
   }),
   row: css({
     position: "relative",
@@ -178,16 +172,13 @@ const styles = {
     gap: spacing[2],
     minHeight: spacing[8],
     width: "100%",
-    borderRadius: radius.lg,
-    paddingInline: spacing["2.5"],
+    borderRadius: "0.5rem",
+    paddingInline: spacing[3],
     // Only a two-line row (a filter result) is tall enough to feel this.
     paddingBlock: spacing["1.5"],
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
-    fontWeight: {
-      base: fontWeight.medium,
-      '[aria-current="page"]': fontWeight.semibold,
-    },
+    fontWeight: fontWeight.normal,
     textAlign: "start",
     textDecorationLine: "none",
     color: {
@@ -195,12 +186,16 @@ const styles = {
       ":hover": theme.foreground,
       '[aria-current="page"]': theme.foreground,
     },
-    // The current page keeps a fill in the tab's hue under the sliding hover highlight, so it
-    // stays marked in both schemes while the pointer is elsewhere: a light 9 % tint, its name in
-    // full ink, which every hue's tint leaves well above AA.
-    backgroundColor: { '[aria-current="page"]': tint(9) },
     transitionProperty: "color, background-color",
     transitionDuration: duration[150],
+  }),
+  // The current page is marked with a small field before its name, in its section's colourway:
+  // the same bud as the section's tab and the page's breadcrumb.
+  rowBud: css({
+    flexShrink: 0,
+    width: "0.5rem",
+    height: "0.5rem",
+    borderRadius: "0.1875rem",
   }),
   rowLabel: css({ flex: 1, minWidth: 0 }),
   // What a reference page documents: a quiet mono tag, the same on every tab.
@@ -231,6 +226,9 @@ const styles = {
   }),
 }
 
+/** The section's colourway, which the group labels and the current page's mark take. */
+const Way = createContext<Colourway>("orchid")
+
 function Row({
   item,
   current,
@@ -245,6 +243,7 @@ function Row({
   trail?: string
 }) {
   const { Link, pageIcon } = useDocs()
+  const way = useContext(Way)
   const active = item.href === current
   return (
     <Link
@@ -253,6 +252,9 @@ function Row({
       aria-current={active ? "page" : undefined}
       sx={styles.row}
     >
+      {active ? (
+        <span sx={[field.base, field[way], styles.rowBud]} aria-hidden="true" />
+      ) : null}
       {pageIcon?.(item.href)}
       <span sx={styles.rowLabel}>
         {label ?? item.title}
@@ -379,6 +381,7 @@ export function DocsSidebar({
         })
   const reduce = useReducedMotion()
   const tab = tabFor(tabs, section)
+  const way = wayOfTab(tabs, tab)
   const header = sidebarHeader?.(tab?.id)
   const groups = (tab?.sections ?? [])
     .map((slug) => nav.find((group) => group.slug === slug))
@@ -428,127 +431,133 @@ export function DocsSidebar({
   }, [])
 
   return (
-    <div sx={[styles.root, sx]}>
-      {search === "filter" ? (
-        <div sx={styles.searchWrap}>
-          <label sx={styles.filter}>
-            <Icon icon={FilterIcon} size="0.875rem" />
-            <input
-              type="text"
-              inputMode="search"
-              enterKeyHint="go"
-              autoComplete="off"
-              sx={styles.filterInput}
-              placeholder="Filter pages…"
-              aria-label="Filter pages"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && query) {
-                  event.stopPropagation()
-                  setQuery("")
-                }
-                if (event.key === "Enter" && results[0]) {
-                  navigate(results[0].item.href)
-                  setQuery("")
-                  onNavigate?.()
-                }
-              }}
+    <Way value={way}>
+      <div sx={[styles.root, sx]}>
+        {search === "filter" ? (
+          <div sx={styles.searchWrap}>
+            <label sx={styles.filter}>
+              <Icon icon={FilterIcon} size="0.875rem" />
+              <input
+                type="text"
+                inputMode="search"
+                enterKeyHint="go"
+                autoComplete="off"
+                sx={styles.filterInput}
+                placeholder="Filter pages…"
+                aria-label="Filter pages"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && query) {
+                    event.stopPropagation()
+                    setQuery("")
+                  }
+                  if (event.key === "Enter" && results[0]) {
+                    navigate(results[0].item.href)
+                    setQuery("")
+                    onNavigate?.()
+                  }
+                }}
+              />
+              {query ? (
+                <button
+                  type="button"
+                  sx={styles.filterClear}
+                  aria-label="Clear the filter"
+                  onClick={() => setQuery("")}
+                >
+                  <Icon icon={Cancel01Icon} size="0.75rem" />
+                </button>
+              ) : null}
+            </label>
+          </div>
+        ) : search ? (
+          <div sx={styles.searchWrap}>
+            <DocsSearch />
+          </div>
+        ) : null}
+        {header ? <div sx={styles.header}>{header}</div> : null}
+        <div ref={scroller} sx={styles.scroller}>
+          <nav
+            ref={list}
+            aria-label="Documentation"
+            sx={styles.list}
+            // Between rows (a group's label, the gap above it) nothing is hovered, so the
+            // highlight goes back to the current page instead of staying on the last row.
+            onPointerOver={(event) => {
+              const row = (event.target as HTMLElement).closest<HTMLElement>(
+                "[data-row]"
+              )
+              setHover(row?.dataset.row ?? null)
+            }}
+            onPointerLeave={() => setHover(null)}
+          >
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={
+                box
+                  ? { top: box.top, height: box.height, opacity: 1 }
+                  : { opacity: 0 }
+              }
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { type: "spring", bounce: 0, duration: 0.25 }
+              }
+              {...styleProps(styles.highlight)}
             />
-            {query ? (
-              <button
-                type="button"
-                sx={styles.filterClear}
-                aria-label="Clear the filter"
-                onClick={() => setQuery("")}
-              >
-                <Icon icon={Cancel01Icon} size="0.75rem" />
-              </button>
-            ) : null}
-          </label>
-        </div>
-      ) : search ? (
-        <div sx={styles.searchWrap}>
-          <DocsSearch />
-        </div>
-      ) : null}
-      {header ? <div sx={styles.header}>{header}</div> : null}
-      <div ref={scroller} sx={styles.scroller}>
-        <nav
-          ref={list}
-          aria-label="Documentation"
-          sx={styles.list}
-          // Between rows (a group's label, the gap above it) nothing is hovered, so the
-          // highlight goes back to the current page instead of staying on the last row.
-          onPointerOver={(event) => {
-            const row = (event.target as HTMLElement).closest<HTMLElement>(
-              "[data-row]"
-            )
-            setHover(row?.dataset.row ?? null)
-          }}
-          onPointerLeave={() => setHover(null)}
-        >
-          <motion.div
-            aria-hidden="true"
-            initial={false}
-            animate={
-              box
-                ? { top: box.top, height: box.height, opacity: 1 }
-                : { opacity: 0 }
-            }
-            transition={
-              reduce
-                ? { duration: 0 }
-                : { type: "spring", bounce: 0, duration: 0.25 }
-            }
-            {...styleProps(styles.highlight)}
-          />
-          {terms.length > 0 ? (
-            results.length > 0 ? (
-              <>
-                <p sx={styles.count} aria-live="polite">
-                  {results.length === 1 ? "1 page" : `${results.length} pages`}{" "}
-                  in every section
-                </p>
-                {results.map(({ item, trail }) => (
-                  <Row
-                    key={item.href}
-                    item={item}
-                    current={current}
-                    label={highlight(item.title, terms)}
-                    trail={trail}
-                  />
-                ))}
-              </>
-            ) : (
-              <p sx={styles.empty} aria-live="polite">
-                <span sx={styles.emptyTitle}>No page titles match</span>
-                Try fewer words, or the search in the bar for the text of every
-                page.
-              </p>
-            )
-          ) : (
-            groups.map((group) => (
-              <div key={group.slug} sx={styles.group}>
-                <span sx={styles.groupLabel}>{group.label}</span>
-                {group.items.map((node) =>
-                  isBranch(node) ? (
-                    <Branch
-                      key={node.label}
-                      branch={node}
+            {terms.length > 0 ? (
+              results.length > 0 ? (
+                <>
+                  <p sx={styles.count} aria-live="polite">
+                    {results.length === 1
+                      ? "1 page"
+                      : `${results.length} pages`}{" "}
+                    in every section
+                  </p>
+                  {results.map(({ item, trail }) => (
+                    <Row
+                      key={item.href}
+                      item={item}
                       current={current}
-                      onToggle={measure}
+                      label={highlight(item.title, terms)}
+                      trail={trail}
                     />
-                  ) : (
-                    <Row key={node.href} item={node} current={current} />
-                  )
-                )}
-              </div>
-            ))
-          )}
-        </nav>
+                  ))}
+                </>
+              ) : (
+                <p sx={styles.empty} aria-live="polite">
+                  <span sx={styles.emptyTitle}>No page titles match</span>
+                  Try fewer words, or the search in the bar for the text of
+                  every page.
+                </p>
+              )
+            ) : (
+              groups.map((group) => (
+                <div key={group.slug} sx={styles.group}>
+                  <span sx={[styles.groupLabel, inkSoft[way]]}>
+                    {group.label}
+                  </span>
+                  {group.items.map((node) =>
+                    isBranch(node) ? (
+                      <Branch
+                        key={node.label}
+                        branch={node}
+                        current={current}
+                        onToggle={measure}
+                      />
+                    ) : (
+                      <Row key={node.href} item={node} current={current} />
+                    )
+                  )}
+                </div>
+              ))
+            )}
+          </nav>
+        </div>
+        {sidebarFooter ? <div sx={styles.footer}>{sidebarFooter}</div> : null}
       </div>
-      {sidebarFooter ? <div sx={styles.footer}>{sidebarFooter}</div> : null}
-    </div>
+    </Way>
   )
 }

@@ -1,4 +1,4 @@
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router"
 import { css } from "@kirana-style/core"
 
 import { ChartsCombination } from "@/components/charts/chart-grid"
@@ -7,6 +7,7 @@ import { Customizer } from "@/components/customizer"
 import { SiteDocsProvider } from "@/components/docs-config"
 import { PrimaryCta, SecondaryCta } from "@/components/cta"
 import { Accent, Page, PageHero } from "@/components/page/page"
+import { ChartsArt } from "@/components/page/hero-art"
 import { Rail } from "@/components/page/rail"
 // The reset and fonts, with the code colours the code sheets need.
 import docsCss from "@/styles/docs.css?url"
@@ -80,6 +81,7 @@ function Charts() {
             </>
           }
           lede={DESCRIPTION}
+          art={<ChartsArt />}
           actions={
             <>
               <PrimaryCta render={<a href="#charts" />}>

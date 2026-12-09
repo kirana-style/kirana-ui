@@ -1,12 +1,13 @@
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router"
 import { css } from "@kirana-style/core"
 
 import { BlocksCombination } from "@/components/blocks/block-viewer"
-import { LISTED_CATEGORIES, BlocksNav } from "@/components/blocks/blocks-nav"
+import { BlocksNav, LISTED_CATEGORIES } from "@/components/blocks/blocks-nav"
 import { Customizer } from "@/components/customizer"
 import { SiteDocsProvider } from "@/components/docs-config"
 import { PrimaryCta, SecondaryCta } from "@/components/cta"
 import { Accent, Page, PageHero } from "@/components/page/page"
+import { BlocksArt } from "@/components/page/hero-art"
 import { Rail } from "@/components/page/rail"
 // The reset and fonts, with the code colours the viewers need for their code.
 import docsCss from "@/styles/docs.css?url"
@@ -101,6 +102,7 @@ function Blocks() {
             </>
           }
           lede={DESCRIPTION}
+          art={<BlocksArt />}
           actions={
             <>
               <PrimaryCta render={<a href="#blocks" />}>

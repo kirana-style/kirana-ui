@@ -23,6 +23,7 @@ import {
   CommandList,
 } from "@workspace/registry/bases/react-base/ui/command"
 import { Kbd, KbdGroup } from "@workspace/registry/bases/react-base/ui/kbd"
+import { PANE } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
@@ -30,10 +31,10 @@ import {
   fontFamily,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
-  theme,
 } from "./tokens.ts"
 
 import { accents, tint } from "./accent.ts"
@@ -63,7 +64,8 @@ const styles = {
     maxWidth: { base: "calc(100% - 2rem)", [breakpoint.sm]: "44rem" },
     gap: 0,
     borderRadius: "1rem",
-    boxShadow: "0 24px 60px -24px rgb(0 0 0 / 0.45)",
+    // The palette is a pane: six pixels of glass round it, a hairline of light, one fall.
+    boxShadow: `0 0 0 6px ${PANE.glass}, 0 0 0 7px ${PANE.edge}, 0 24px 60px -24px rgb(0 0 0 / 0.45)`,
   }),
   // The palette's head and foot run edge to edge, so the kit's inset (its padding, and a radius
   // smaller than the dialog's) would leave a band around them: the dialog's rounding clips instead.

@@ -10,6 +10,8 @@ import { css } from "@kirana-style/core"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import { DocsLink } from "@/components/docs-link"
+import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
+
 import { Stage } from "@/components/scenery/kit"
 import {
   breakpoint,
@@ -19,7 +21,7 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { radius, theme } from "@workspace/registry/core/tokens"
+import { theme, radius } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
 import { hue } from "./hue"
 
@@ -30,24 +32,16 @@ const mix = (color: string, percent: number) =>
 
 /** The gap between a card's edge and its picture. */
 const INSET = space[2]
-const REST = "0 0 0 0 transparent"
-const LIFT =
-  "0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4)), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.75))"
 
 const styles = {
+  // A quiet tile holding a picture and its caption: the picture is a field with a pane on it.
   card: css({
     display: "grid",
     gridTemplateRows: "auto 1fr",
     overflow: "hidden",
     padding: INSET,
-    borderRadius: radius["3xl"],
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    boxShadow: { base: REST, ":hover": LIFT },
-    backgroundColor: theme.card,
-    transitionProperty: "box-shadow",
-    transitionDuration: "200ms",
+    borderRadius: "1.375rem",
+    backgroundColor: theme.muted,
   }),
   // Three in a row from `xl`; from `md` up to it, the picture beside the words.
   row: css({
@@ -67,12 +61,8 @@ const styles = {
   }),
   picture: css({
     overflow: "hidden",
-    height: "13rem",
-    borderRadius: `calc(${radius["3xl"]} - ${INSET})`,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    height: { base: "13rem", [breakpoint.xl]: "17rem" },
+    borderRadius: "1rem",
   }),
   rise: css({
     transitionProperty: "translate",
@@ -143,6 +133,7 @@ const styles = {
 export type CardLink = { title: string; href: string }
 
 export function IllustratedCard({
+  way,
   art,
   title,
   note,
@@ -150,7 +141,9 @@ export function IllustratedCard({
   links,
   row,
 }: {
-  /** The scene, drawn on the stage's grid and glow. */
+  /** The colourway of the field the scene stands on. */
+  way?: Colourway
+  /** The scene, on a pane in front of the field. */
   art: React.ReactNode
   title: React.ReactNode
   /** A quiet mono note at the title's end: a count, a status. */
@@ -163,7 +156,7 @@ export function IllustratedCard({
   return (
     <section data-card="" sx={[styles.card, row && styles.row]}>
       <div sx={styles.picture}>
-        <Stage>
+        <Stage way={way}>
           <div sx={styles.rise}>{art}</div>
         </Stage>
       </div>

@@ -16,8 +16,8 @@ import {
   RefreshIcon,
   SmartPhone01Icon,
   Tablet01Icon,
-  Tick02Icon,
 } from "@hugeicons/core-free-icons"
+import { field, RIM, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { BlockCode } from "@/components/blocks/block-code"
 import { useCombination } from "@workspace/docs-ui/combination.ts"
@@ -32,19 +32,20 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { theme, radius } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
   Tabs,
   TabsList,
   TabsTrigger,
 } from "@workspace/registry/bases/react-base/ui/tabs"
+import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 
 import blockNames from "virtual:block-names"
 
 import { frameQuery } from "@/lib/page-design"
-import { VARIANTS, defaultOf } from "@/lib/variants"
+import { defaultOf, VARIANTS } from "@/lib/variants"
 
 /**
  * The frameworks and bases the site documents (`lib/variants.ts`); a block not on the chosen one
@@ -125,26 +126,25 @@ const styles = {
   }),
   command: css({ fontFamily: fontFamily.mono }),
   // The stage: a dotted ground under the frame, as upstream's `radial-gradient` grid.
+  // The preview's ground: a field in the block's own colourway, with the preview on a pane.
   stage: css({
     position: "relative",
+    isolation: "isolate",
+    overflow: "hidden",
     display: "flex",
-    height: { [breakpoint.lg]: "var(--block-height)" },
+    height: { [breakpoint.lg]: "calc(var(--block-height) + 3.5rem)" },
+    padding: { base: space[3], [breakpoint.lg]: "1.75rem" },
     paddingInlineEnd: { [breakpoint.lg]: space[4] },
-    backgroundImage: {
-      [breakpoint.lg]: `radial-gradient(${alpha.foreground10} 1px, transparent 1px)`,
-    },
-    backgroundSize: "20px 20px",
+    borderRadius: { base: "1.25rem", [breakpoint.md]: "1.5rem" },
   }),
   frameBox: css({
     position: "relative",
     flexShrink: 0,
     overflow: "hidden",
     height: { base: "36rem", [breakpoint.lg]: "100%" },
-    borderRadius: radius.xl,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
+    borderRadius: "0.875rem",
     backgroundColor: theme.background,
+    boxShadow: RIM,
   }),
   frame: css({ display: "block", width: "100%", height: "100%", border: 0 }),
   // The handle on the frame's edge: drag to resize, as upstream's `ResizableHandle`.
@@ -174,21 +174,17 @@ const styles = {
 }
 
 function CopyCommand({ name }: { name: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copied, copy] = useCopied(1500)
   const command = `npx kirana-style ui add ${name}`
   return (
     <Button
       variant="outline"
       size="sm"
       sx={styles.command}
-      onClick={() =>
-        void navigator.clipboard.writeText(command).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1500)
-        })
-      }
+      aria-label={copied ? "Copied" : `Copy the command: ${command}`}
+      onClick={() => copy(command)}
     >
-      <Icon icon={copied ? Tick02Icon : CommandLineIcon} />
+      <CopyMark copied={copied} icon={CommandLineIcon} size="1rem" />
       {command}
     </Button>
   )
@@ -316,7 +312,7 @@ export function BlockViewer({ block }: { block: Block }) {
       {view === "code" ? (
         <BlockCode name={block.name} combination={combination} />
       ) : (
-        <div ref={stage} sx={styles.stage}>
+        <div ref={stage} sx={[field.base, wayOf(block.name), styles.stage]}>
           <div sx={styles.frameBox} style={{ width: `${width}%` }}>
             {hydrated ? (
               <iframe

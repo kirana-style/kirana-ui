@@ -20,19 +20,20 @@ import type { Framework } from "@/components/frameworks"
 import { FRAMEWORKS } from "@/lib/variants"
 import { hues } from "@/components/page/hue"
 import {
-  duration,
   easing,
+  duration,
   fontSize,
   fontWeight,
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { alpha, theme, radius } from "@workspace/registry/core/tokens"
 import { NavigationMenuLink } from "@workspace/registry/bases/react-base/ui/navigation-menu"
 
 import { IconTile } from "./icon-tile"
 import { MenuArt } from "./menu-art"
-import { LINKS, MENUS, SCENES, sceneImage } from "./nav"
+import { LINKS, MENUS, SCENES } from "./nav"
+import { ScenePixels } from "@/components/scenery/scene-pixels"
 import type { Featured, Menu, NavLinkItem } from "./nav"
 
 const LIFT =
@@ -219,14 +220,7 @@ function FeaturedCard({ item }: { item: Featured }) {
       data-featured=""
     >
       <span sx={styles.art} aria-hidden="true">
-        <img
-          src={sceneImage(item.scene)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style={{ objectPosition: SCENES[item.scene].position }}
-          sx={styles.artPhoto}
-        />
+        <ScenePixels scene={item.scene} sx={styles.artPhoto} />
         <span sx={styles.artVeil} />
         <span sx={styles.artScene}>
           <MenuArt kind={item.art} />

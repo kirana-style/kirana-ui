@@ -9,12 +9,7 @@
 import { createContext, use, useState, useSyncExternalStore } from "react"
 import { css } from "@kirana-style/core"
 
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
+import { Tabs, TabsContent } from "@workspace/registry/bases/react-base/ui/tabs"
 import {
   Select,
   SelectContent,
@@ -22,11 +17,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/registry/bases/react-base/ui/select"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
+import { spacing } from "../tokens.ts"
 import { BrandIcon } from "../brand-icon.tsx"
 import { chooseCombination, useCombination } from "../combination.ts"
 import { FRAMEWORK_LOGOS } from "../framework-logos.ts"
 import { useDocs } from "../provider.tsx"
-import { spacing, theme } from "../tokens.ts"
 
 const styles = {
   root: css({ marginBlockEnd: spacing[8] }),
@@ -37,9 +33,6 @@ const styles = {
     overflowY: "hidden",
     scrollbarWidth: "none",
     maxWidth: "100%",
-    borderBlockEndWidth: "1px",
-    borderBlockEndStyle: "solid",
-    borderBlockEndColor: theme.border,
   }),
   panel: css({ paddingBlockStart: spacing[6] }),
   // The picker (`kind="select"`): as wide as the text, each choice with its mark.
@@ -143,13 +136,13 @@ export function MarkdownTabs({
           </SelectContent>
         </Select>
       ) : (
-        <TabsList variant="line" sx={styles.list}>
+        <SwitchList sx={styles.list}>
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.slug} value={tab.slug}>
+            <SwitchTab key={tab.slug} value={tab.slug}>
               {tab.name}
-            </TabsTrigger>
+            </SwitchTab>
           ))}
-        </TabsList>
+        </SwitchList>
       )}
       {children}
     </Tabs>

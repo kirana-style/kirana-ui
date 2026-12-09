@@ -1,7 +1,8 @@
 /**
  * The frame the site's pages outside the docs share, as the Kirana site's `page.tsx`: the page
- * names its scene once (its picture, its hue, its footer's landscape), the header and the footer, a hero with the page's scene dissolving into the page beside the words, and numbered
- * chapters below (`chapter.tsx`), the headlines in Kirana's display face. Not the docs layout: these
+ * names its scene once (its colourway and its hue), the header and the footer, a hero with the
+ * page's own picture on a pane in front of a field beside the words (`hero-art.tsx`), and numbered
+ * chapters below (`chapter.tsx`), the headlines in Geist with the second thought in grey. Not the docs layout: these
  * pages are the project's, read once, not looked up.
  */
 import { css } from "@kirana-style/core"
@@ -16,7 +17,7 @@ import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 
 import { Chapter } from "./chapter"
-import { hue, hues } from "./hue"
+import { hues } from "./hue"
 import { Rail } from "./rail"
 import { SceneProvider, useScene } from "./scene-context"
 
@@ -26,25 +27,34 @@ const styles = {
   hero: css({
     position: "relative",
     overflow: "hidden",
-    borderBlockEndWidth: "1px",
-    borderBlockEndStyle: "solid",
-    borderBlockEndColor: theme.border,
   }),
   heroRail: css({ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }),
-  // Beside the words from `lg` up, dissolving left into them; a band under them on a phone.
-  scene: css({
-    position: { base: "relative", [breakpoint.lg]: "absolute" },
-    order: { base: 2, [breakpoint.lg]: 0 },
-    insetBlock: { [breakpoint.lg]: 0 },
-    insetInlineEnd: { [breakpoint.lg]: 0 },
-    insetInlineStart: { [breakpoint.lg]: "auto" },
-    width: { base: "100%", [breakpoint.lg]: "50%", [breakpoint.xl]: "54%" },
-    height: {
-      base: "12rem",
-      [breakpoint.sm]: "15rem",
-      [breakpoint.lg]: "auto",
+  // With a picture: the words and the field side by side from `lg`.
+  heroWithArt: css({
+    alignItems: "center",
+    gridTemplateColumns: {
+      base: "minmax(0, 1fr)",
+      [breakpoint.lg]: "minmax(0, 1fr) minmax(0, 1fr)",
     },
   }),
+  innerWithArt: css({
+    maxWidth: { [breakpoint.lg]: "none", [breakpoint.xl]: "none" },
+  }),
+  artBox: css({
+    position: "relative",
+    isolation: "isolate",
+    display: "grid",
+    placeItems: "center",
+    overflow: "hidden",
+    minHeight: { base: "16rem", [breakpoint.lg]: "22rem" },
+    marginInline: { base: space[5], [breakpoint.md]: space[10] },
+    marginBlockEnd: { base: space[8], [breakpoint.lg]: 0 },
+    marginInlineStart: { [breakpoint.lg]: 0 },
+    padding: { base: space[5], [breakpoint.md]: space[8] },
+    borderRadius: { base: "1.25rem", [breakpoint.md]: "1.75rem" },
+  }),
+  artField: css({ position: "absolute", inset: 0, zIndex: -1 }),
+  art: css({ display: "grid", justifyItems: "center", width: "100%" }),
   inner: css({
     position: "relative",
     display: "grid",
@@ -71,19 +81,20 @@ const styles = {
     color: theme.foreground,
   }),
   pixel: css({
-    width: "0.5rem",
-    height: "0.5rem",
-    backgroundColor: hue.base,
+    width: "0.75rem",
+    height: "0.75rem",
+    borderRadius: "0.25rem",
   }),
   title: css({
     fontFamily: SERIF,
     fontSize: DISPLAY.display2.fontSize,
     lineHeight: DISPLAY.display2.lineHeight,
     letterSpacing: DISPLAY.display2.letterSpacing,
-    fontWeight: 400,
+    fontWeight: 500,
     textWrap: "balance",
   }),
-  accent: css({ fontStyle: "italic", color: hue.base }),
+  // The second thought of a headline, in grey.
+  accent: css({ fontStyle: "normal", color: theme.mutedForeground }),
   lede: css({
     fontSize: DISPLAY.lede.fontSize,
     lineHeight: DISPLAY.lede.lineHeight,
@@ -93,9 +104,6 @@ const styles = {
   actions: css({ display: "flex", flexWrap: "wrap", gap: space[3] }),
   section: css({
     scrollMarginBlockStart: "4rem",
-    borderBlockEndWidth: "1px",
-    borderBlockEndStyle: "solid",
-    borderBlockEndColor: theme.border,
   }),
   sectionInner: css({
     display: "grid",
@@ -130,7 +138,10 @@ export function PageHero({
   title,
   lede,
   actions,
+  art,
 }: {
+  /** The page's picture: a pane, shown on a field in the page's colourway beside the words. */
+  art?: React.ReactNode
   /** The page's name, above its headline. */
   label: string
   title: React.ReactNode
@@ -140,22 +151,24 @@ export function PageHero({
   const scene = useScene()
   return (
     <header sx={styles.hero}>
-      <Rail sx={styles.heroRail}>
-        <ScenePixels
-          scene={scene}
-          dissolve="hero"
-          fade={0.72}
-          sx={styles.scene}
-        />
-        <div sx={styles.inner}>
+      <Rail sx={[styles.heroRail, art ? styles.heroWithArt : null]}>
+        <div sx={[styles.inner, art ? styles.innerWithArt : null]}>
           <p sx={styles.label}>
-            <span sx={styles.pixel} aria-hidden="true" />
+            <ScenePixels scene={scene} sx={styles.pixel} />
             {label}
           </p>
           <h1 sx={styles.title}>{title}</h1>
           {lede ? <p sx={styles.lede}>{lede}</p> : null}
           {actions ? <div sx={styles.actions}>{actions}</div> : null}
         </div>
+        {art ? (
+          <div sx={styles.artBox}>
+            <ScenePixels scene={scene} sx={styles.artField} />
+            <div sx={styles.art} aria-hidden="true">
+              {art}
+            </div>
+          </div>
+        ) : null}
       </Rail>
     </header>
   )
