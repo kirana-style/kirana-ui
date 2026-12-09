@@ -12,6 +12,7 @@ import {
   SparklesIcon,
 } from "@hugeicons/core-free-icons"
 import { useRouter } from "@tanstack/react-router"
+import { useState } from "react"
 
 import { DocsProvider } from "@workspace/docs-ui/provider.tsx"
 import type {
@@ -22,7 +23,7 @@ import type {
 
 import { DocsLink } from "@/components/docs-link"
 import { FrameworkMenu } from "@/components/frameworks"
-import { NAV, PAGES } from "@/generated/content.gen"
+import type { NavGroup, PageMeta } from "@/lib/content"
 import { FRAMEWORKS, VARIANTS, defaultOf, frameworkOf } from "@/lib/variants"
 import { frameQuery, usePageDesign } from "@/lib/page-design"
 import { loadSearch, search } from "@/lib/search"
@@ -117,17 +118,54 @@ const COMBINATIONS = VARIANTS.map(({ id, label, base }) => {
   }
 })
 
-export function SiteDocsProvider({ children }: { children: React.ReactNode }) {
+/** The docs' manifest: their sections and every page. */
+export type DocsManifest = {
+  nav: readonly NavGroup[]
+  pages: readonly PageMeta[]
+}
+
+let manifest: Promise<DocsManifest> | undefined
+
+/** Loads the manifest, once, for a page outside the docs whose search opens. */
+function loadManifest(): Promise<DocsManifest> {
+  manifest ??= import("@/generated/content.gen").then((module) => ({
+    nav: module.NAV,
+    pages: module.PAGES,
+  }))
+  return manifest
+}
+
+/**
+ * docs-ui's context. The docs pass their manifest (`routes/docs.tsx`). Outside them (the header's
+ * search, the blocks and charts pages) there is none until search opens, which loads it with the
+ * search records: the manifest is some 20 KB gzip that only the docs and search read.
+ */
+export function SiteDocsProvider({
+  children,
+  manifest: given,
+}: {
+  children: React.ReactNode
+  manifest?: DocsManifest
+}) {
   const router = useRouter()
   const design = usePageDesign()
+  const [loaded, setLoaded] = useState<DocsManifest>()
+  // One function for the provider's life: the search dialog reloads when it changes.
+  const [loadAll] = useState(
+    () => () =>
+      Promise.all([loadSearch(), loadManifest().then(setLoaded)]).then(
+        () => undefined
+      )
+  )
+  const docs = given ?? loaded
   const value: DocsConfig = {
     Link: DocsLink,
-    nav: NAV,
-    pages: PAGES,
+    nav: docs?.nav ?? [],
+    pages: docs?.pages ?? [],
     tabs: TABS,
     tabGroups: TAB_GROUPS,
     search: (query) => search(query),
-    loadSearch,
+    loadSearch: given ? loadSearch : loadAll,
     navigate: (href) => {
       const [path = "", hash] = href.split("#")
       void router.navigate({

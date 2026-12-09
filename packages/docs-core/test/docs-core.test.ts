@@ -432,6 +432,35 @@ describe("generate", () => {
     await readFile(join(root, "src/generated/pages/blog/hello.json"), "utf8")
   })
 
+  it("lists each variant source's variants for links, the default first", async () => {
+    await writeFile(
+      join(root, "content/docs/start/button.md"),
+      "---\ntitle: Button\ndescription: Press it.\nsection: start\norder: 3\nvariants: [react/base, vue/ark]\n---\n\n# Button\n\nText.\n"
+    )
+    await generate({
+      ...config(),
+      variants: [
+        { id: "react/base", label: "Base UI", name: "React with Base UI" },
+        { id: "vue/ark", label: "Vue", name: "Vue" },
+      ],
+      defaultVariant: () => "vue/ark",
+    })
+    const links = await readFile(
+      join(root, "src/generated/links.gen.ts"),
+      "utf8"
+    )
+    expect(links).toContain("export const VARIANT_LINKS")
+    expect(links.replace(/\s+/g, "")).toContain(
+      '"/docs/start/button":["vue/ark","react/base"]'
+    )
+    expect(links).not.toContain("/docs/start/install")
+    // The pages the links lead to are where `variantHref` says.
+    await readFile(
+      join(root, "src/generated/pages/start/vue/ark/button.json"),
+      "utf8"
+    )
+  })
+
   it("check mode passes when fresh and fails when a file is stale", async () => {
     await generate(config())
     process.exitCode = 0

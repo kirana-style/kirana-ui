@@ -11,7 +11,8 @@ import { DocsPage } from "@workspace/docs-ui/docs-page.tsx"
 
 import { markdownComponents } from "@/components/markdown"
 import { readerCombination } from "@/lib/reader-combination"
-import { defaultVariant, findPage, neighbours, pageHref } from "@/lib/pages"
+import { neighbours } from "@/lib/pages"
+import type * as PageLookups from "@/lib/pages"
 
 const SITE = "https://ui.kirana.style"
 
@@ -22,8 +23,20 @@ const SITE = "https://ui.kirana.style"
  * as shadcn/ui's `/docs/components/<name>` does to its Base UI page. Temporarily: where it leads
  * depends on the reader.
  */
+type Pages = typeof PageLookups
+
+/**
+ * The manifest's lookups, imported when the loader or the server's handler runs: imported at the
+ * top, the manifest would be in the chunk every page of the site loads, the docs' or not.
+ */
+const loadPages = (): Promise<Pages> => import("@/lib/pages")
+
 /** Where a shared URL leads: the variant the reader chose (`vue/ark`) when there is one, else the default. */
-function variantFor(href: string, chosen: string | undefined) {
+function variantFor(
+  { findPage, defaultVariant }: Pages,
+  href: string,
+  chosen: string | undefined
+) {
   const own = chosen
     ? findPage(href.replace(/\/([^/]+)$/, `/${chosen}/$1`))
     : undefined
@@ -37,10 +50,11 @@ export const Route = createFileRoute("/docs/$")({
       // leaves these URLs to the server (`dynamic` in `vite.config.ts`): a file written for one was
       // the default variant's page served at the shared URL, which the client then moved to the
       // reader's variant after hydrating from the wrong location (React's error #418).
-      GET: ({ request, params, next }) => {
-        const href = pageHref(params._splat)
-        if (findPage(href)) return next()
-        const variant = variantFor(href, readerCombination())
+      GET: async ({ request, params, next }) => {
+        const pages = await loadPages()
+        const href = pages.pageHref(params._splat)
+        if (pages.findPage(href)) return next()
+        const variant = variantFor(pages, href, readerCombination())
         if (!variant) return next()
         const url = new URL(request.url)
         return new Response(null, {
@@ -51,11 +65,12 @@ export const Route = createFileRoute("/docs/$")({
     },
   },
   loader: async ({ params }) => {
-    const href = pageHref(params._splat)
-    const meta = findPage(href)
+    const pages = await loadPages()
+    const href = pages.pageHref(params._splat)
+    const meta = pages.findPage(href)
     if (!meta) {
       // Followed in the app (a link's navigation); a document's request was redirected above.
-      const variant = variantFor(href, readerCombination())
+      const variant = variantFor(pages, href, readerCombination())
       if (variant) throw redirect({ href: variant.href, statusCode: 302 })
       throw notFound()
     }

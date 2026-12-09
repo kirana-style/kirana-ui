@@ -90,6 +90,10 @@ export function defineAppConfig(options = {}) {
       // `light-dark()` in plain stylesheets into `--lightningcss-light/dark` switches that nothing
       // sets, and every colour written there would vanish in production only.
       cssTarget: ["chrome123", "safari17.5", "firefox120"],
+      // An SVG imported with `?url` (a product's logo) stays a file: an
+      // `<img>` fetches it once, cached for every page, where inlined it would be text in a chunk
+      // every page parses whether it draws the logo or not. Other assets under 4 KB inline.
+      assetsInlineLimit: (file) => (file.endsWith(".svg") ? false : undefined),
     },
   }))
 }

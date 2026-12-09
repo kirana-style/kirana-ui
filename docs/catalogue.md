@@ -614,8 +614,9 @@ the browser. Under the title, `::frameworks`: the page's other variants as tabs,
 (prerendered from them). Its `<title>` names the framework (`Button for Vue · Kirana Primitives`) and it
 has a canonical link to itself. The sidebar, search, the pager and `llms.txt` list a component once,
 by the URL its variants share, `/docs/components/<item>`, which `DocsLink` sends to the reader's
-framework (the page's, else their choice, else React with Base UI) and which answers with a 301 to
-React with Base UI, as shadcn/ui's does to its Base UI page. Each variant has its markdown twin,
+framework (the page's, else their choice, else React with Base UI; it reads each one's variants from
+`links.gen.ts`, not from the docs' manifest) and which answers with a 302 to the same page (React
+with Base UI for a reader who has chosen nothing), as shadcn/ui's does to its Base UI page. Each variant has its markdown twin,
 whose header names the framework and links the others, and the shared URL has the default
 variant's. A component without an upstream demo the registry can draw shows
 another item's (Label the Card's, Field the Input's, Sidebar `sidebar-07`). A demo's frame
