@@ -5,21 +5,24 @@
  *
  * The engines are `BROWSERS` (`chromium,firefox,webkit`, default `chromium`): CI runs each in a job
  * of its own. Chromium runs without the GPU: headless, it can stop drawing frames, and an animation
- * then never ends. Firefox runs without its script caches (`FIREFOX_PREFS`).
+ * then never ends. Firefox keeps to one import map per page (`FIREFOX_PREFS`).
  */
 
 /**
- * Firefox without its script caches and its module preloads. On CI's runners Firefox's
- * page dies as the tests' modules load: its content process aborts on a check of its own module
- * loader (`MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))`, read from the kernel's log and the
- * build's library), with memory to spare. The checks that fail there are about a module record met
- * twice, which these caches and preloads are how a page gets. Nothing a test asserts depends on
- * them. Remove them when a Firefox build ends the crash.
+ * Firefox with one import map per page, its default. Vitest's Playwright provider turns on
+ * `dom.multiple_import_maps.enabled`, and its orchestrator page then appends an import map as it
+ * connects, to learn whether late import maps work (`supportsLateImportMaps`). With the pref on,
+ * Firefox answers that import map by clearing the graph of every module preload the page still
+ * holds, here the orchestrator's `<link rel="modulepreload">` of a module its own script imports.
+ * When that module is linked by then, Firefox stops its content process on a release assertion
+ * (`MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))` in `JS::ResetPreloadedModule`): Vitest reports a
+ * crashed page, "out of memory", with memory to spare. Whether it is linked first is a race, so
+ * the crash comes now and then, more on CI's runners. With the pref off, Firefox never clears a
+ * preloaded graph, and Vitest finds late import maps unsupported, which only changes how it would
+ * mock modules: no test here mocks one. These prefs come after Vitest's, so this one wins.
  */
 const FIREFOX_PREFS = {
-  "dom.script_loader.experimental.navigation_cache": false,
-  "dom.script_loader.bytecode_cache.enabled": false,
-  "network.modulepreload": false,
+  "dom.multiple_import_maps.enabled": false,
 }
 
 /** The engines `BROWSERS` names. */
