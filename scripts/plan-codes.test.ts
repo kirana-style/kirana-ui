@@ -10,7 +10,10 @@ import { expect, it } from "vite-plus/test"
 
 const ROOT = new URL("..", import.meta.url).pathname
 
-/** The logs' codes (`KF-123`), the decisions' (`U-025`), the experiments' and phases' items. */
+/**
+ * The feedback logs' codes (a prefix, a hyphen, three digits), the decisions', and the experiments'
+ * and phases' items. None is written out here, since this file is tracked too.
+ */
 const CODE = new RegExp(
   [
     String.raw`\b(KF|LF|PF|UF|MC)-\d{3}\b`,
