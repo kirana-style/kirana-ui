@@ -1,6 +1,6 @@
 /**
  * The scene the page stands in, as the Kirana site's `scene-context.tsx`: `Page` names it once,
- * and the hero's picture, the page's hue and the footer's landscape follow from it.
+ * and the colourway of its fields and the page's hue follow from it.
  */
 import { createContext, useContext } from "react"
 

@@ -2,7 +2,7 @@
  * The small illustrations on the mega menu's featured cards, from the Kirana site's illustration
  * kit (`visuals.tsx`), the pieces they use only: a terminal card whose lines type in, and pills
  * with a tag; and two in the same pieces for the headless library, a window of a component's
- * unstyled parts and an agent's call turning a switch on. Each stands on its card's landscape; all of it follows the design's tokens and stops
+ * unstyled parts and an agent's call turning a switch on. Each stands on its card's field; all of it follows the design's tokens and stops
  * moving under reduced motion.
  */
 import { Fragment } from "react"
@@ -18,7 +18,7 @@ const REDUCED = "@media (prefers-reduced-motion: reduce)"
 const mix = (color: string, percent: number) =>
   `color-mix(in oklab, ${color} ${percent}%, transparent)`
 
-/** A card's shadow on the landscape: Kirana's lift. */
+/** A card's shadow on the field: Kirana's lift. */
 const LIFT =
   "0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4)), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.75))"
 

@@ -4,7 +4,7 @@
  * of the header's own (Base UI's), which morphs between panels as the content slides in from the
  * side the pointer came from, with
  * one pill over the triggers gliding to the one under the pointer, or the open one. Each panel is
- * a card in a frame of frosted glass: the featured destinations on their landscapes, then a column
+ * a card in a frame of frosted glass: the featured destinations on their fields, then a column
  * of links with their glyphs. Below `lg` the same links are in a sheet.
  */
 import {
