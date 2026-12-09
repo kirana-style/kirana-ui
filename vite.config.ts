@@ -140,9 +140,11 @@ export default defineConfig({
   run: {
     tasks: {
       // Every app into its dist/: the site, then the previews side by side. The build prints
-      // Kirana's diagnostics as file:line:column; an error fails it.
+      // Kirana's diagnostics as file:line:column; an error fails it. Then the site's `_redirects`
+      // takes the React preview's rewrites (`scripts/redirects.ts`), after both builds, either of
+      // which may replay from the cache.
       build: {
-        command: "echo Every app built.",
+        command: "bun scripts/redirects.ts",
         dependsOn: PREVIEWS.map((framework) => `build:${framework}`),
         cache: false,
       },

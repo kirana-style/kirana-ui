@@ -1378,6 +1378,12 @@ for the one you changed.
 previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `dist/client/preview/<framework>/`. The
 site's task runs after `content` and reads what it generated, so a change to the
 registry or the docs rebuilds the site only when the generated content differs.
+`build` itself then runs `scripts/redirects.ts`, never cached: the React preview
+leaves out a page byte for byte the same as another base's and lists a rewrite for
+it (`apps/preview-react/dist/rewrites`), which joins the site's `_redirects` as its
+last section, after both builds, either of which may have replayed. It fails on a
+rewrite to a page the build has not written, or on more rules than Cloudflare takes
+(2,000 static, 100 dynamic).
 
 Two things to know when changing a task:
 

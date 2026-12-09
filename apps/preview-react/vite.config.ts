@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { fileURLToPath, pathToFileURL } from "node:url"
 
@@ -16,6 +17,11 @@ import { playwright } from "vite-plus/test/browser-playwright"
 
 const OUT = previewOutDir("react")
 const SERVER = fileURLToPath(new URL("dist/server/", import.meta.url))
+/**
+ * The rewrites for the pages left out because another base's page is the same, one
+ * `_redirects` rule a line, which the `build` task adds to the site's (`scripts/redirects.ts`).
+ */
+const REWRITES = fileURLToPath(new URL("dist/rewrites", import.meta.url))
 const SCRIPT = fileURLToPath(
   new URL("../../registry/core/preview-script.ts", import.meta.url)
 )
@@ -23,21 +29,37 @@ const SCRIPT = fileURLToPath(
 /**
  * Every item's page, `<base>/<item>.html`, which Cloudflare serves at `/preview/react/<base>/<item>`
  * without running the Worker: the server build renders each into the built `index.html`, which is
- * then removed (a name no base has is the site's 404).
+ * then removed (a name no base has is the site's 404). A page byte for byte the same as an earlier
+ * base's for the item (a chart, a typography demo: an item drawing no part a base differs in) is
+ * not written: a rewrite serves that base's page at its URL, and the Worker's 20,000 static files
+ * hold some 700 fewer. The page reads its base and item from the URL, which a rewrite keeps.
  */
 async function prerender() {
   const server = (await import(
     pathToFileURL(`${SERVER}server.js`).href
   )) as typeof Server
   const template = readFileSync(`${OUT}index.html`, "utf8")
+  /** Each item's pages written, by their content's hash: the base that wrote each. */
+  const written = new Map<string, Map<string, string>>()
+  const rewrites: string[] = []
   for (const [base, item] of await server.previewPages()) {
+    const page = await server.renderPage(template, base, item)
+    const hash = createHash("sha256").update(page).digest("hex")
+    const pages = written.get(item) ?? new Map<string, string>()
+    written.set(item, pages)
+    const same = pages.get(hash)
+    if (same) {
+      rewrites.push(
+        `/preview/react/${base}/${item} /preview/react/${same}/${item} 200`
+      )
+      continue
+    }
+    pages.set(hash, base)
     mkdirSync(`${OUT}${base}`, { recursive: true })
-    writeFileSync(
-      `${OUT}${base}/${item}.html`,
-      await server.renderPage(template, base, item)
-    )
+    writeFileSync(`${OUT}${base}/${item}.html`, page)
   }
   rmSync(`${OUT}index.html`)
+  writeFileSync(REWRITES, rewrites.map((rule) => `${rule}\n`).join(""))
 }
 
 /**
