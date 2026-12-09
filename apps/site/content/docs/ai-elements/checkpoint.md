@@ -94,7 +94,7 @@ setMessages(messages.slice(0, index + 1))
 
 <!-- ::start:runtime ai-sdk -->
 
-To script a checkpoint with [`createChat`](https://ui.shadcn.com/docs/helpers/ai-sdk) (`@shadcn/helpers`), write it as a data part on the agent's turn. Send the same `id` again only when you mean to update that checkpoint.
+To script a checkpoint with [`createChat`](/docs/helpers/ai-sdk) (`@shadcn/helpers`), write it as a data part on the agent's turn. Send the same `id` again only when you mean to update that checkpoint.
 
 ```ts showLineNumbers
 const chat = createChat()
@@ -117,7 +117,7 @@ const chat = createChat()
 
 <!-- ::start:runtime tanstack-ai -->
 
-The [TanStack AI helper](https://ui.shadcn.com/docs/helpers/tanstack-ai) (`@shadcn/helpers`) streams no data parts, so the agent marks the checkpoint with a tool, and the marker reads the call's input.
+The [TanStack AI helper](/docs/helpers/tanstack-ai) (`@shadcn/helpers`) streams no data parts, so the agent marks the checkpoint with a tool, and the marker reads the call's input.
 
 ```ts showLineNumbers
 const saveCheckpoint = toolDefinition({

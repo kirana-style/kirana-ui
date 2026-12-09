@@ -4,7 +4,7 @@
  * on TanStack Charts' Vue `Chart`. Size it as TanStack Charts does: `initialWidth` with
  * `aspectRatio` (by default the box's) or `height`. The tooltip body is the `tooltip` slot (a
  * `ChartTooltipContent`), the legend under the chart the `legend` slot. Vue's `Chart` has no
- * renderer host, so the marks appear without React's entrance (LF-007).
+ * renderer host, so the marks appear without React's entrance.
  */
 import type { DomChartDefinition } from "@tanstack/charts"
 import { Chart } from "@tanstack/charts/vue"

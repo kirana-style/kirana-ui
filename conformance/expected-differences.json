@@ -1720,7 +1720,7 @@
       "element": "div[data-slot=\"chart\"]",
       "property": "height",
       "route": "/preview\\?",
-      "reason": "measured before the fonts settle: ChartContainer mounts the chart again at its measured width once they have (LF-005's workaround); settled, every chart's height agrees at 390px in every style"
+      "reason": "measured before the fonts settle: ChartContainer mounts the chart again at its measured width once they have; settled, every chart's height agrees at 390px in every style"
     },
     {
       "element": "",

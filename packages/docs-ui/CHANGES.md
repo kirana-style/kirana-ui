@@ -147,7 +147,7 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 
 - `docs-layout.tsx`: `links` (new, optional), links after the last tab drawn as tabs and never
   active (the site's New, to its editor). The collapsed sidebar is a rail holding the button that
-  opens it again, no longer a column of the tabs' icons, which repeated the tab row beside it.
+  opens it again, not the Kirana copy's column of the tabs' icons, which repeated the tabs in the bar.
 
 - `markdown/frameworks.tsx` (new), registered as `frameworks`: under a variant page's title, a
   switch of the page's framework's bases the page has (siblings of the same framework only,

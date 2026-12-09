@@ -4,7 +4,7 @@ import { TooltipTrigger } from "reka-ui"
 
 <template>
   <!-- `type="button"`: Reka's tooltip trigger is a `<button>` without one, which submits the form
-       it sits in, where its popover and dialog triggers say `type="button"` (LF-022). -->
+       it sits in, where its popover and dialog triggers say `type="button"`. -->
   <TooltipTrigger type="button" data-slot="tooltip-trigger">
     <slot />
   </TooltipTrigger>

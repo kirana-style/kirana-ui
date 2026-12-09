@@ -1,6 +1,6 @@
 ---
 title: shadcn/ui's CLI
-description: Kirana UI's registry also serves an export for shadcn/ui's own CLI, for the React components on Base UI and React Aria.
+description: Kirana UI's registry also serves an export for shadcn/ui's own CLI, for the React components on Base UI, React Aria and UI SDK.
 section: start
 order: 4
 keywords: [shadcn, shadcn add, components.json, export, registry]
@@ -38,11 +38,10 @@ combination as its `style`:
 The CLI replaces each icon with your library's, as it does for shadcn/ui's own
 components.
 
-## Before it works on its own
+## Setting the project up
 
 shadcn/ui's CLI copies files; it does not set Kirana up. The project needs Kirana's
 compiler, its stylesheet, the design system's reset and its styles on `<html>`,
-which `kirana-style ui init` writes for you. The export's own setup, an `init`
-route for shadcn/ui's CLI, comes with the site's launch. Until then, set the
-project up with [`kirana-style ui init`](/docs/installation), which installs the
-same components.
+which `kirana-style ui init` writes for you. The export has no `init` route for
+shadcn/ui's CLI: set the project up with
+[`kirana-style ui init`](/docs/installation), which installs the same components.

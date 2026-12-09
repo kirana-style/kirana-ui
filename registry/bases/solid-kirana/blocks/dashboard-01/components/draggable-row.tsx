@@ -1,5 +1,5 @@
 // A row dnd-kit sorts, dragged by the handle in its first cell (`DragHandle`).
-// LF-032: `@dnd-kit/solid` has no Solid 2 version, so the row is a `Sortable` of `@dnd-kit/dom`,
+// `@dnd-kit/solid` has no Solid 2 version, so the row is a `Sortable` of `@dnd-kit/dom`,
 // the framework-free core, on the table's manager (`DragDropContext`), as `useSortable` builds it.
 import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers"
 import type { DragDropManager } from "@dnd-kit/dom"
@@ -21,7 +21,7 @@ import { TableCell, TableRow } from "../../../ui/table"
 import { styles } from "./table"
 import type { Item, features } from "./table"
 
-/** The table's drag manager and the id of the row being dragged (LF-032). */
+/** The table's drag manager and the id of the row being dragged. */
 export const DragDropContext = createContext<{
   manager: DragDropManager
   dragging: Accessor<string | number | undefined>

@@ -114,7 +114,7 @@ export class Example {}
 
 ## Cursor
 
-Buttons keep the default cursor, as upstream's have since Tailwind v4. For `cursor: pointer` on
+Buttons keep the default cursor, as upstream's do. For `cursor: pointer` on
 every enabled button, put `data-pointer` on `<html>`: the registry's reset (`reset.css`, installed
 with the design system) gives them the pointer then.
 
@@ -164,7 +164,7 @@ Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attri
 
 ## Rounded
 
-Use the `rounded-full` class to make the button rounded.
+Pass a style with `borderRadius: { "*": null, base: radius.full }` as `sx` to make the button rounded: `"*": null` drops the button's own conditional corners, so none of them outranks yours.
 
 <!-- ::preview item="button-rounded" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
@@ -186,7 +186,7 @@ You can use the `buttonVariants` helper to make a link look like a button.
 
 <!-- ::start:only react/base -->
 
-**Do not use `<Button render={<a />} nativeButton={false} />` for links.** The Base UI `Button` component always applies `role="button"`, which overrides the semantic link role on `<a>` elements. Use `buttonVariants` with a plain `<a>` tag instead.
+Base UI's `Button` applies `role="button"`, which overrides the link role of an `<a>`. This one keeps the link's role when it is drawn on a link (`render={<a href="/" />}` with `nativeButton={false}`), and `buttonVariants` on a plain `<a>` does the same with no Button at all.
 
 <!-- ::end:only -->
 

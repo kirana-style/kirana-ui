@@ -38,8 +38,8 @@ written once for every framework; its markup per framework and base; its package
 and the items it needs; and a hash for every file. An item of type
 `design-system` also says how `init` wires it into a project.
 
-Kirana's [registry format](https://github.com/kirana-style/kirana) documents every
-field, with the schemas.
+Kirana's [registry format](https://github.com/kirana-style/kirana/blob/main/spec/12-tooling-and-dx.md#component-registry)
+documents every field, with the schemas.
 
 ## Checking
 

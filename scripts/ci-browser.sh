@@ -7,7 +7,7 @@
 #
 # A page crash is the engine's, not a test's: Vitest ends the run with
 # `VITEST_BROWSER_CONNECTION_CLOSED` and the usual reporter has named no test by then. Firefox's
-# page does this on CI's runners (LF-045), for a cause not yet found. So a run that crashed is
+# page does this on CI's runners, for a cause not yet found. So a run that crashed is
 # run a second time with every test named as it finishes (`--reporter=verbose`), and what the
 # engine itself said (Playwright's `pw:browser` log) is printed after it: the last test named and
 # those lines are where the cause is, with the machine's memory and the kernel's log after them. The second run also passes when the crash was a passing

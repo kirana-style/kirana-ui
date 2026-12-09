@@ -30,8 +30,8 @@ type GroupContext = {
 const TOGGLE_GROUP = new InjectionToken<GroupContext>("kui toggle group")
 
 /**
- * ng-primitives reads whether a group presses one item or several (`type`) from its config (LF-014,
- * as the accordion's): set per group from its `multiple` attribute, Base UI's.
+ * ng-primitives reads whether a group presses one item or several (`type`) from its config (as the
+ * accordion's): set per group from its `multiple` attribute, Base UI's.
  */
 const TOGGLE_GROUP_CONFIG = (
   provideToggleGroupConfig({}) as { provide: unknown }[]

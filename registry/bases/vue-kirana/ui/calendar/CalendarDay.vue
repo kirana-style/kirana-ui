@@ -83,7 +83,7 @@ const cell = computed(() => ({
 /**
  * The cell and the button, each given its part's attributes and writing day-picker's over them:
  * a component, since a part as its child writes its own attributes over the element the child
- * draws itself (PF-048), not over one a component inside it draws.
+ * draws itself, not over one a component inside it draws.
  */
 const DayCell = defineComponent({
   inheritAttrs: false,

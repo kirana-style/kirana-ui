@@ -131,7 +131,7 @@ function TooltipTrigger(props: {
     "children",
   ])
   // `type="button"`: Ark's tooltip trigger is a `<button>` without one, which submits the form it
-  // sits in (LF-021).
+  // sits in.
   return (
     <ArkTooltipTrigger
       asChild={local.asChild}

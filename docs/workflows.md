@@ -173,8 +173,6 @@ cascade does and Kirana's per-entry merge does not:
 - an upstream custom property a component reads through a context (`--cell-size`) is the context's
   key (`calendarCtx.cellSize`), and Recharts becomes TanStack Charts by hand.
 
-What the codemod should do itself is logged for Kirana.
-
 ### Adding a chat demo
 
 A chat demo (an AI Elements pattern, a Message Scroller or Trace demo) streams a scripted
@@ -321,9 +319,7 @@ The harness lives in [kirana-lab](https://github.com/kirana-style/kirana-lab)
 (`packages/harness/conformance`); here it compares the site's preview pages with
 the same pages on shadcn/ui's own site, element by element, in Chrome through
 Playwright (`vp run conformance`, [below](#against-shadcnuis-own-site)). The full
-method, what to prepare and how to read a report are in its README. kirana-lab
-also keeps its own copies of the apps this repository started from, with their
-StyleX port and Tailwind original, as its baselines.
+method, what to prepare and how to read a report are in its README.
 
 It walks every `[data-slot]` element, portals included, at three widths in light
 and dark, and reads the property list below plus `::before` and `::after`.
@@ -349,8 +345,7 @@ flowchart TD
 
 The harness covers pages at rest and, with `--states`, 20 interactive states on
 any route that has their trigger: overlays open, highlighted rows, menus, hover,
-focus and a toggled sidebar. Motion is still checked by hand (tracked in the
-implementation tracker). Read more than box
+focus and a toggled sidebar. Motion is checked by hand. Read more than box
 and colour. A sweep that compared layout, spacing, colour and type at 1400px still
 missed six visible bugs, each in a property it never read:
 
@@ -383,7 +378,7 @@ site, a production build of its `apps/v4` at the manifest's commit (`next
 build` once, then `next start` on port 4000, from a clone of shadcn/ui kept for
 it), by the same harness in URL-pair mode: each route is loaded from both sites, with the
 expected site's path rewritten. `scripts/conformance.ts` compares only the
-pages a run names, on both React bases: `vp run conformance -- --pages
+pages a run names, on both of upstream's React bases (Base UI and React Aria): `vp run conformance -- --pages
 tabs-example,login-01`, in Nova and at rest unless `--styles lyra,sera` (`all`
 for the eight) and `--states` ask for more. A page an earlier run compared is
 not compared again unless the change concerns it. `vp run conformance:pr`
@@ -412,8 +407,8 @@ bun conformance/compare.ts --actual http://localhost:8787 --expected http://loca
   radius), Maia `bbVJxYW`. The site reads the same codes.
 - **Upstream's examples are ported with their layout**, in
   `components/example.tsx`'s frame. `--group` pairs elements within each titled
-  example rather than across the page, so a section whose components do not exist
-  yet is left out and reported once, by its title, instead of shifting every pair
+  example rather than across the page, so a section whose components the registry
+  lacks is left out and reported once, by its title, instead of shifting every pair
   after it.
 - **React Aria's `DialogTrigger` and `MenuTrigger` render no element**, so the
   harness's `dialog-open` and `dropdown-open` states find no trigger slot there:
@@ -424,33 +419,24 @@ On the slice (`button-example`, `dialog-example`, `select-example`,
 `dropdown-menu-example` and `login-01`, on Base UI and React Aria, in Nova and
 Lyra, at rest and in every state), nothing differs beyond these, each reviewed:
 
-| Difference                                               | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `font-family`                                            | Next.js's `next/font` names Inter `Inter, "Inter Fallback"` ahead of the shared `"Inter Variable"`; the same face, as every width shows                                                                                                                                                                                                                                                                                                                                                                    |
-| `transition-property`                                    | `transition-all` is written as the properties that change                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `span[data-slot="button-label"]`                         | Button trims its text to its capitals in a label element                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| The line height of FieldLabel and of Nova's small Button | upstream's site and the copy its CLI installs disagree: the site's stylesheet keeps a line height that `cn` drops from the installed classes. The registry follows the installed copy                                                                                                                                                                                                                                                                                                                      |
-| `scale: 1` and `translate: 0px` against `none`           | a dialog or popup at rest after its transition, where upstream's keyframes leave none                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `text-align: start` against `left`                       | the same in left-to-right text, and what upstream's right-to-left install writes                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| The select value's `text-overflow`                       | upstream's `line-clamp-1` is written as an ellipsis on one line: the same drawing, computed as `ellipsis` where line-clamp leaves `clip`                                                                                                                                                                                                                                                                                                                                                                   |
-| A toast viewport                                         | upstream's preview page mounts its toaster around every item                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| The heights of examples, and React Aria popups' `bottom` | an example stretches to its grid row and a React Aria popup is placed from the page's end, so both move where a section is left out; what is inside is compared one by one                                                                                                                                                                                                                                                                                                                                 |
-| A closed select popup's `max-height`                     | Base UI mounts it ahead, 0×0: version 1.9 gives it the available height, upstream's 1.6 none                                                                                                                                                                                                                                                                                                                                                                                                               |
-| The pages' left-out sections                             | each is named in the exceptions by its title (`Area Chart › `), with what it waits for                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| A chart's drawing                                        | upstream draws with Recharts, the registry with TanStack Charts: the harness compares the chart's box, and the drawing is checked apart (bar, tick and grid colours, the tooltip in every style). Two differences there are on purpose: the month labels are the muted foreground, where upstream's `[&_.recharts-cartesian-axis-tick_text]` no longer matches Recharts 3's tick classes and leaves them `#666`; and a tooltip's figures are Tailwind's `font-mono`, where upstream's site sets Geist Mono |
-| A highlighted React Aria menu row's background           | upstream's React Aria menus always carry `cn-menu-translucent-aria`, which its menu-colour switch never removes, so their rows highlight translucent in the default colour. Ours follow the menu colour, as Base UI's do upstream                                                                                                                                                                                                                                                                          |
-| sidebar-07's avatar                                      | the block's `/avatars/shadcn.jpg` is a picture upstream's site serves and the site does not, so the avatar shows its fallback                                                                                                                                                                                                                                                                                                                                                                              |
-| The sidebar collapsed to icons                           | upstream's bug: its sub-list stays drawn, a 12px stub with its border under the first section, because the style file's `group-data-[collapsible=icon]:hidden` loses to the component's own `flex`. Ours hides it, as the rule means; the heights above it follow                                                                                                                                                                                                                                          |
-| The header separator of sidebar-07 on React Aria         | upstream's bug: the page's `data-vertical:h-4 data-vertical:self-auto` never holds on React Aria, whose separator writes `aria-orientation`, so it stretches to the header's height there. Ours is 1rem tall on both bases, as on Base UI upstream                                                                                                                                                                                                                                                         |
-
-The first run found a real bug: Button gave a lone `" "` child (`Default{" "}`
-before an icon) a label of its own, an empty flex item one gap wide. Adjacent
-strings are now one label, and white space alone stays bare text, which the flex
-container drops. The select and dropdown examples found two more port slips: a
-select trigger inside a vertical Field stayed as wide as its text, where
-upstream's `*:w-full` fills the field (the trigger, and React Aria's root, take
-`fillInField` now); and the shared menu separator ignored the pointer, which only
-upstream's select separator does.
+| Difference                                               | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `font-family`                                            | Next.js's `next/font` names Inter `Inter, "Inter Fallback"` ahead of the shared `"Inter Variable"`; the same face, as every width shows                                                                                                                                                                                                                                                                                                                                                                 |
+| `transition-property`                                    | `transition-all` is written as the properties that change                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `span[data-slot="button-label"]`                         | Button trims its text to its capitals in a label element                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| The line height of FieldLabel and of Nova's small Button | upstream's site and the copy its CLI installs disagree: the site's stylesheet keeps a line height that `cn` drops from the installed classes. The registry follows the installed copy                                                                                                                                                                                                                                                                                                                   |
+| `scale: 1` and `translate: 0px` against `none`           | a dialog or popup at rest after its transition, where upstream's keyframes leave none                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `text-align: start` against `left`                       | the same in left-to-right text, and what upstream's right-to-left install writes                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| The select value's `text-overflow`                       | upstream's `line-clamp-1` is written as an ellipsis on one line: the same drawing, computed as `ellipsis` where line-clamp leaves `clip`                                                                                                                                                                                                                                                                                                                                                                |
+| A toast viewport                                         | upstream's preview page mounts its toaster around every item                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| The heights of examples, and React Aria popups' `bottom` | an example stretches to its grid row and a React Aria popup is placed from the page's end, so both move where a section is left out; what is inside is compared one by one                                                                                                                                                                                                                                                                                                                              |
+| A closed select popup's `max-height`                     | Base UI mounts it ahead, 0×0: version 1.9 gives it the available height, upstream's 1.6 none                                                                                                                                                                                                                                                                                                                                                                                                            |
+| The pages' left-out sections                             | each is named in the exceptions by its title (`Area Chart › `), with what it waits for                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| A chart's drawing                                        | upstream draws with Recharts, the registry with TanStack Charts: the harness compares the chart's box, and the drawing is checked apart (bar, tick and grid colours, the tooltip in every style). Two differences there are on purpose: the month labels are the muted foreground, where upstream's `[&_.recharts-cartesian-axis-tick_text]` does not match Recharts 3's tick classes and leaves them `#666`; and a tooltip's figures are Tailwind's `font-mono`, where upstream's site sets Geist Mono |
+| A highlighted React Aria menu row's background           | upstream's React Aria menus always carry `cn-menu-translucent-aria`, which its menu-colour switch never removes, so their rows highlight translucent in the default colour. Ours follow the menu colour, as Base UI's do upstream                                                                                                                                                                                                                                                                       |
+| sidebar-07's avatar                                      | the block's `/avatars/shadcn.jpg` is a picture upstream's site serves and the site does not, so the avatar shows its fallback                                                                                                                                                                                                                                                                                                                                                                           |
+| The sidebar collapsed to icons                           | upstream's bug: its sub-list stays drawn, a 12px stub with its border under the first section, because the style file's `group-data-[collapsible=icon]:hidden` loses to the component's own `flex`. Ours hides it, as the rule means; the heights above it follow                                                                                                                                                                                                                                       |
+| The header separator of sidebar-07 on React Aria         | upstream's bug: the page's `data-vertical:h-4 data-vertical:self-auto` never holds on React Aria, whose separator writes `aria-orientation`, so it stretches to the header's height there. Ours is 1rem tall on both bases, as on Base UI upstream                                                                                                                                                                                                                                                      |
 
 ### Another framework against React
 
@@ -460,8 +446,8 @@ compare with. `vp run conformance -- --framework vue --pages button-example`
 loads each page from `/preview/vue/ark/` and from `/preview/react/base/` on the
 same site and compares them as above; `--all` takes every page the framework has
 that React's Base UI has too, docs demos and `-example` pages alike. A
-framework's second base is named after a slash (`--framework vue/reka` loads
-`/preview/vue/reka/`). Its reviewed differences are
+framework's other base is named after a slash (`--framework vue/reka` loads
+`/preview/vue/reka/`, `--framework react/uisdk` React's ui-sdk pages). Its reviewed differences are
 `conformance/framework-differences.json`.
 
 A right-to-left demo (`avatar-rtl`) is left to right until its preview is given
@@ -521,10 +507,10 @@ Svelte and Solid):
   (`data-open` on a trigger), the copy keeps it, so it draws nothing there
   either.
 - **Svelte merges the caller's `class` last.** A Svelte part writes
-  `sx={[own, className as Sx]}`. Since Kirana 0.4.0 `class={className}` beside
-  its `sx` merges after it too, and a spread's class and style reach an `sx`
-  beside them; the registry keeps the first form, and its `asChild` children
-  still name `class={props().class} style={props().style}`, which is harmless
+  `sx={[own, className as Sx]}`. Kirana merges a `class={className}` beside an
+  `sx` after it too, and a spread's class and style reach an `sx` beside them,
+  but the registry keeps the one form; its `asChild` children name
+  `class={props().class} style={props().style}`, which is harmless
   (`docs/architecture.md`).
 - **Ark's motion is keyframes.** Ark keeps a closing popup mounted only while
   an animation runs, so where Base UI's motion is a transition on its first
@@ -745,7 +731,7 @@ On Angular (ng-primitives):
   interactive ones' series, range or month) is a signal on the component, its definition a
   `computed` of it.
 
-On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
+On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
 
 - **The same public API as the framework's first base.** A part on Reka UI
   takes what its Ark UI twin takes (`default-value`, `v-model:checked`,
@@ -771,6 +757,10 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
   `AVAILABLE_HEIGHT`, `AVAILABLE_WIDTH` and `TRANSFORM_ORIGIN`
   (`overlay.styles.ts`), and a panel's height, `--reka-*-content-height`, is
   handed to the motion as Ark UI's `--height` on the part.
+- **Radix's placement.** A content takes Base UI's `side`, `align` and
+  offsets, and passes Reka a physical side (`physicalSide()`,
+  `registry/lib/placement.ts`); Reka's own content is placed by its own props,
+  with no positioner or root to hand them to.
 - **A closed panel leaves the page**, as Base UI's: Reka keeps a closed
   collapsible's, accordion's or tab's element, `hidden`, and skips the opening
   motion of a panel mounted open. The collapsible and the accordion keep their
@@ -799,8 +789,8 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
 - **React on ui-sdk** keeps Base UI's API on ui-sdk's parts, which already
   write Base UI's attribute names nearly everywhere (`data-open`,
   `data-starting-style`, `data-checked`), so its `uisdk:` keys in
-  `core/states.ts` are mostly Base UI's strings, written as selectors until
-  Kirana has a ui-sdk vocabulary. Three things differ from Base UI:
+  `core/states.ts` (from `@kirana-style/states/ui-sdk`) are mostly Base UI's
+  strings. Three things differ from Base UI:
   - **Its own `data-slot`.** ui-sdk writes a slot on every part (`tabs-tab`,
     `accordion-panel`), which a prop cannot replace but an element passed as
     `render` can: each part renders under the registry's slot, in the tag Base
@@ -1030,10 +1020,6 @@ On a framework's second base (Vue on Reka UI, Svelte on Bits UI):
     UI's manager (`toast.add`, `promise`, `close`, `actionProps`, `priority`)
     over the primitives' `createToaster`, whose options take nodes and an
     `action`; Base UI's action leaves the toast open, so its press keeps it.
-- **Radix's placement.** A content takes Base UI's `side`, `align` and
-  offsets, and passes Reka a physical side (`physicalSide()`,
-  `registry/lib/placement.ts`); Reka's own content is placed by its own props,
-  with no positioner or root to hand them to.
 
 Each framework's preview loads an example only when its page asks for it
 (`import.meta.glob`), so a page fetches its own chunk and no other.
@@ -1069,9 +1055,8 @@ and without one a blobless clone is kept in `node_modules/.cache/upstream`.
 
 ### What the merge changes
 
-The first port of these components came from a StyleX port, and its conformance
-run found every class of difference below; each is a habit of a whole-property
-merge (StyleX's, and `twMerge`'s) that Kirana's per-entry merge turns into a bug.
+Each habit below comes from a whole-property merge (StyleX's, and `twMerge`'s),
+which Kirana's per-entry merge turns into a bug.
 
 | Habit                                                                                                | Why it breaks                                                                                                              | Kirana form                                                                                                  |
 | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -1092,16 +1077,16 @@ check (tsgolint) across the workspace, from the `fmt` and `lint` blocks of the
 root `vite.config.ts`. The compiler is installed from npm with its native engine,
 so nothing needs building first.
 
-The design system's bug classes are compiler diagnostics now, not a script:
+The design system's bug classes are compiler diagnostics, not a script:
 
-| StyleX-era check                                 | Kirana diagnostic                                              |
-| ------------------------------------------------ | -------------------------------------------------------------- |
-| markers read but never applied, or the reverse   | `relation-without-anchor` (error), `relation-unused` (warning) |
-| a relationship query on the wrong element        | `relation-placement` (error), within one JSX tree              |
-| breakpoints outranking variants beside them      | the ladder: state conditions beat at-rules                     |
-| an unlayered custom-property default             | nothing to check: every rule is layered                        |
-| `sx` in a file that never imports the compiler   | nothing to check: `sx` compiles in any module                  |
-| `defineVars` defaults reading a library variable | `variable-default-scope` — catalogued, not implemented yet     |
+| Bug class                                       | Kirana diagnostic                                                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| markers read but never applied, or the reverse  | `relation-without-anchor` (error), `relation-unused` (warning)                                          |
+| a relationship query on the wrong element       | `relation-placement` (error), within one JSX tree                                                       |
+| breakpoints outranking variants beside them     | the ladder: state conditions beat at-rules                                                              |
+| an unlayered custom-property default            | nothing to check: every rule is layered                                                                 |
+| `sx` in a file that never imports the compiler  | nothing to check: `sx` compiles in any module                                                           |
+| a variable default reading a library's variable | nothing the compiler can see: assign the value on the element that owns it (`porting-from-tailwind.md`) |
 
 The lint plugin (`@kirana-style/eslint-plugin`, loaded by Oxlint in `vp run check`)
 catches the classes the compiler cannot, because they are about how source is
@@ -1142,8 +1127,8 @@ Attributes a library never sets together are declared once in
 `registry/core/kirana.ts` (`conditions.exclusive`, and `exclusiveAcross` for one
 vocabulary per base), which every app spreads into its `kirana.config.ts`; add a
 group there when a component reads a new pair. Check the Tailwind original before picking a winner: its compound variants
-(`data-ending-style:data-swiping:`) say which state was meant to win, and twice
-the tie-break had silently picked the other one. Any change made to silence a
+(`data-ending-style:data-swiping:`) say which state was meant to win, where the
+tie-break can silently pick the other one. Any change made to silence a
 warning still goes through the conformance run.
 
 To hide or promote a warning project-wide, re-level it in the app's
@@ -1346,12 +1331,10 @@ A skeleton is packed once for npm and Bun and once for pnpm, whose archive alone
 `pnpm-workspace.yaml`. A Turborepo's README names the root scripts and the line that adds a
 component as `{run} dev` and `{exec} kirana-style ui add button`, which `init` writes in the
 commands of the package manager that starts the project. Every skeleton Get Code offers Yarn on has a Yarn archive (`<id>.yarn.tgz`), whose
-`.yarnrc.yml` sets `nodeLinker: node-modules`. Kirana's compiler reads Yarn's default, Plug'n'Play,
-since 0.4.4, but the skeletons' other tools mostly do not. Run on Plug'n'Play with Yarn 4.19, only
-the Vite React and Vite Vue apps with ESLint installed, linted, type-checked and built, and Vite
-warns there that Plug'n'Play is discouraged. Next.js's Turbopack does not support it, Oxlint loads
-no JS plugin from it, and Astro, Analog, Nuxt and SvelteKit each miss a package or a file that
-hoisting provides (Kirana's Angular CLI builders run on it since 0.4.5). So every Yarn archive keeps the setting. Yarn
+`.yarnrc.yml` sets `nodeLinker: node-modules`. Kirana reads Yarn's default, Plug'n'Play, but the
+skeletons' other tools mostly do not: Next.js's Turbopack does not support it, Oxlint loads no JS
+plugin from it, Vite warns that it is discouraged, and Astro, Analog, Nuxt and SvelteKit each miss
+a package or a file that hoisting provides. So every Yarn archive keeps the setting. Yarn
 also holds a release back for its first days (`npmMinimalAgeGate`), which would fail every Yarn
 entry on the days after a Kirana release: the install check lets Kirana's own packages past it
 (`YARN_NPM_PREAPPROVED_PACKAGES`), and a reader starting a project on those days sets the same. The audit's `choices`
@@ -1383,8 +1366,8 @@ for the one you changed.
 | `licenses`                                  | The lockfile                                                                           |
 | `budgets`, `install`                        | Always run                                                                             |
 
-`vp run build` is the site first, which empties `apps/site/dist`, then the five
-previews side by side, each writing its own `dist/client/preview/<framework>/`. The
+`vp run build` is the site first, which empties `apps/site/dist`, then the
+previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `dist/client/preview/<framework>/`. The
 site's task runs after `content` and reads what it generated, so a change to the
 registry or the docs rebuilds the site only when the generated content differs.
 
@@ -1431,7 +1414,7 @@ file limit count.
 ## Browser tests
 
 `vp run browser` runs each preview app's tests (`apps/preview-react`, `-vue`,
-`-svelte`, `-solid`, their `test/` folders) in a real browser: Vitest's browser
+`-svelte`, `-solid`, `-solid2`, their `test/` folders) in a real browser: Vitest's browser
 mode through Vite+'s Playwright provider, each app's project compiled with that
 app's own plugins, so the registry's components compile with Kirana as on the
 site. They hold what neither types nor JSDOM can:
@@ -1444,17 +1427,18 @@ site. They hold what neither types nor JSDOM can:
 
 The first catches what a port from Radix carries: Base UI's label parts
 (`DropdownMenuLabel`, `SelectLabel` …) throw when their menu opens unless they sit
-in their group. The second found the Ark UI and Reka UI tooltip triggers
-submitting their form; their `TooltipTrigger` passes `type="button"`.
+in their group. The second holds every trigger part to `type="button"`, the Ark UI
+and Reka UI tooltip triggers among them.
 
 The engines are `BROWSERS` (`chromium` unless it says otherwise): the pre-push
 hook runs Chromium. `vp run browser:<framework>` runs one app's tests
 (`browser:vue`), and CI runs one job per engine and framework, Chromium, Firefox
 and WebKit, for the frameworks the change needs: `scripts/ci-changes.sh` picks
 those whose bases, helpers or preview app it touches, none for the docs alone,
-and every one for anything shared or on a push to `main`. The longest jobs, React's and Svelte's in WebKit,
-are split in two by base (`vp test run --project browser-react -t "^(base|aria) > "`,
-the bases' `describe`). CI runs each through `scripts/ci-browser.sh`: when an
+and every one for anything shared or on a push to `main`. The longest runs are split by base
+(`matrix` in `scripts/ci-changes.sh`): React's, Vue's and Svelte's in WebKit two bases a job,
+Vue's in Firefox one, each job loading its bases' own `examples.<base>.` files with a `-t` filter
+on their `describe`. CI runs each through `scripts/ci-browser.sh`: when an
 engine's page crashes (Vitest ends with `VITEST_BROWSER_CONNECTION_CLOSED`, and
 its usual reporter has named no test by then), the tests run a second time with
 each test named as it finishes, and the engine's own last lines are printed, so
@@ -1481,24 +1465,21 @@ a test:
 Kirana's output is atomic and deduplicated, so CSS size plateaus as the codebase
 grows. The things that actually cost bytes here:
 
-| Lever                          | Effect                                                                                                                                                                                                           |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Constants over variable tokens | Constants are inlined and emit nothing. A variable token emits one custom property when a compiled style references it                                                                                           |
-| Every style compiled in        | Each style's overrides are in the stylesheet for every component a page draws, so choosing one writes no CSS; a style adds about 0.6 KB gzip to the first slice's components. Keep each override to what differs |
-| Shorthands                     | A single-component box shorthand is one rule (`padding: spacing[4]`); a multi-component one expands (`border: "1px solid …"` is 12 atoms). Prefer `borderWidth`/`borderStyle`/`borderColor` with one value each  |
-| Dynamic values                 | `css({ width: \`${n}%\` })` bridges through one custom property; a fixed set of values belongs in a lookup table                                                                                                 |
+| Lever                          | Effect                                                                                                                                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Constants over variable tokens | Constants are inlined and emit nothing. A variable token emits one custom property when a compiled style references it                                                                                                                            |
+| Every style compiled in        | Each style's overrides are in the stylesheet for every component a page draws, so choosing one writes no CSS; a style adds about 0.6 KB gzip to Button, Dialog, Select, Dropdown Menu and `login-01` together. Keep each override to what differs |
+| Shorthands                     | A single-component box shorthand is one rule (`padding: spacing[4]`); a multi-component one expands (`border: "1px solid …"` is 12 atoms). Prefer `borderWidth`/`borderStyle`/`borderColor` with one value each                                   |
+| Dynamic values                 | `css({ width: \`${n}%\` })` bridges through one custom property; a fixed set of values belongs in a lookup table                                                                                                                                  |
 
 [kirana-lab](https://github.com/kirana-style/kirana-lab) measures build time and
-the client CSS and JavaScript sizes of its copies of the apps this repository
-started from against their StyleX and Tailwind baselines for every Kirana release,
-and publishes the results as releases of its own. When the apps were measured in
-the Kirana repository: Kirana built the demo
-in 1.6 s against StyleX's 3.4 s and Tailwind's 1.7 s; its CSS was 17.2 kB gzip
-against StyleX's 17.6 kB, and its client JavaScript 7 kB gzip smaller.
+the client CSS and JavaScript sizes of its copies of the apps the registry was
+ported from against their StyleX and Tailwind baselines for every Kirana release,
+and publishes the results as releases of its own.
 
 **Budgets.** `vp run budgets` (`scripts/budgets.ts`, in `prepush` and CI) measures the built
 site against `budgets.json`: each page's JavaScript and stylesheets, gzip at level 9, as its
-prerendered HTML loads and preloads them (home, a docs page, `/create`, `/blocks`, `/charts`, `/colors`, a React preview page),
+prerendered HTML loads and preloads them (home, a docs page, `/create`, `/blocks`, `/charts`, `/colors`, `/typeset`, a React preview page),
 Kirana's compiled stylesheet for the site, the React and Vue previews' own, and the registry's files against the Worker's
 static file limits. Each entry says why it has its budget; `measured` is the last build's value,
 written with `bun scripts/budgets.ts --write`. A budget changes only in the pull request that
@@ -1576,7 +1557,6 @@ from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
   named line to each part (`?view=anatomy`), read from the elements the component draws; the
   structure is the nested frames the generator reads from the custom-element example. Both name
   the parts they do not show.
-- **Their docs have three tabs**: Primitives (the guides), Components, and AI.
 - **A component's one-line description** is in `generate-primitives.ts` (`DESCRIPTIONS`); a new
   component without one fails the generation.
 - The guides (`content/docs/primitives/*.md`) and the AI pages (`content/docs/ai/`) are written by

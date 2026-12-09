@@ -3,7 +3,7 @@
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
 
-  // Ark's Svelte package exports these Dialog parts only as `Dialog.*` (LF-009).
+  // Ark's Svelte package exports these Dialog parts only as `Dialog.*`.
   import { Dialog } from "@ark-ui/svelte"
 
   import { sheet } from "../../../../styles/sheet.styles"

@@ -10,8 +10,7 @@
  * (`v-model:selected`), `defaultMonth`, `month` (`v-model:month`), `numberOfMonths`,
  * `captionLayout`, `disabled` (dates, ranges or a test), `modifiers` with their classes,
  * `showOutsideDays`, `showWeekNumber` and `fixedWeeks`. A `#day` slot draws a day's button content.
- * ui-sdk counts Gregorian ISO dates alone, so `createCalendar` (a Persian calendar) is not taken
- * (LF-027).
+ * ui-sdk counts Gregorian ISO dates alone, so `createCalendar` (a Persian calendar) is not taken.
  */
 import { useSx } from "@kirana-style/core/vue"
 import {
@@ -58,7 +57,7 @@ const props = withDefaults(
     weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
     /**
      * React DayPicker's add-on calendars (`@internationalized/date`'s `createCalendar`): taken for
-     * the API's sake, unused, since ui-sdk counts Gregorian dates alone (LF-027).
+     * the API's sake, unused, since ui-sdk counts Gregorian dates alone.
      */
     createCalendar?: (identifier: never) => unknown
     dir?: "ltr" | "rtl"

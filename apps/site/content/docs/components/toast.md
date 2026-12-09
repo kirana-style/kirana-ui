@@ -228,7 +228,7 @@ toaster's own options and the parts.
 `description`, `type`, `timeout`, `priority` and `actionProps`), and `<kui-toast-toaster />` draws
 the toasts as Base UI's: at the bottom end, three at most, each gone after five seconds unless the
 stack is hovered or focused, swiped away down or to the right, closed by Escape; F6 moves the focus
-into them. Angular has no toast primitive, so this is the registry's own, written after Base UI's.
+into them. NG Primitives has no toast primitive, so this is the registry's own, written after Base UI's.
 See the [Base UI Toast documentation](https://base-ui.com/react/components/toast) for how it
 behaves.
 

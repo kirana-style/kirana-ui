@@ -99,7 +99,7 @@ export default function ConfirmationDemoTanstackAi() {
     })
     .assistant(({ writer, messages }) => {
       // The answer is the client tool's output, in the transcript the follow-up request carries
-      // (the helper's `toolCall` leaves a client tool's output out on TanStack AI, LF-037).
+      // (the helper's `toolCall` leaves a client tool's output out on TanStack AI).
       const approved = messages
         ?.at(-1)
         ?.parts.some(

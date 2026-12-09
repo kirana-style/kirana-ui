@@ -11,7 +11,7 @@ import { tooltip } from "../../../styles/tooltip.styles"
 
 /**
  * Base UI's provider, which gives its tooltips their delays: the primitives' tooltip has none, its
- * trigger taking its own `delay` and `closeDelay` (PF-011), so the registry's carries them to each
+ * trigger taking its own `delay` and `closeDelay`, so the registry's carries them to each
  * trigger inside it. `0`, as upstream's site opens a tooltip at once.
  */
 const Delays = React.createContext<{ delay?: number; closeDelay?: number }>({})

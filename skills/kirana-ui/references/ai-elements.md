@@ -35,7 +35,7 @@ Each pattern's docs page has an "AI SDK | TanStack AI" switch: its demo and its 
 route or network: `@shadcn/helpers/ai-sdk` and `@shadcn/helpers/tanstack-ai`
 (`createChat().user("…").assistant(({ writer }) => { writer.reasoning("…"); writer.text("…") })`).
 The TanStack AI helper declares TanStack AI 0.40 as its peer and works with 1.x: give the chat a
-`threadId`. It cannot script approvals or custom events yet; leave the call without an output and
+`threadId`. It cannot script approvals or custom events; leave the call without an output and
 answer it on the client (`addToolResult`, or a client tool with `needsApproval`).
 The site's Helpers pages (`/docs/helpers/ai-sdk`, `/docs/helpers/tanstack-ai`) have the full API.
 

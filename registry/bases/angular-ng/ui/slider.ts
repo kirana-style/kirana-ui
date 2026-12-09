@@ -33,7 +33,7 @@ const list = (value: number | readonly number[] | undefined) =>
  * A slider with one thumb or several: `<div kuiSlider [defaultValue]="[25, 50]" [max]="100">`.
  *
  * The registry's own, not ng-primitives': its sliders take one thumb (`NgpSlider`) or two
- * (`NgpRangeSlider`), and upstream's demos take three (LF-013). It draws Base UI's markup and
+ * (`NgpRangeSlider`), and upstream's demos take three. It draws Base UI's markup and
  * geometry: a control holding the track, its range and the thumbs, each thumb a native range input
  * inside (`role="slider"` and the keyboard come with it), the thumbs aligned to the track's edges as
  * Base UI's `thumbAlignment="edge"` places them, and the range from the first thumb to the last (from

@@ -2,7 +2,7 @@
  * Angular's popups (Popover, Tooltip, Hover Card, the menus, Select): the registry's own layer, on
  * `@floating-ui/dom`, drawing Base UI's markup. ng-primitives' overlays render a template the trigger
  * is bound to in the caller's template, which a part's code cannot set, and write `data-placement`
- * where Base UI writes `data-side` and `data-align` (LF-016); so these parts keep shadcn/ui's composition
+ * where Base UI writes `data-side` and `data-align`; so these parts keep shadcn/ui's composition
  * (`<button kuiPopoverTrigger>` beside `<div kuiPopoverContent>`) and Base UI's attributes.
  *
  * A root provides a `Popup` (`POPUP`): whether it is open, its trigger, its popup's id. The trigger

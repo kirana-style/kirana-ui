@@ -213,7 +213,7 @@ function SelectTrigger({
       {...styleProps(select.trigger, sx)}
     >
       {children}
-      {/* Base UI's `Select.Icon`, which the primitives do not have (PF-011): the icon itself. */}
+      {/* Base UI's `Select.Icon`, which the primitives do not have: the icon itself. */}
       <IconPlaceholder
         aria-hidden
         lucide="ChevronDownIcon"

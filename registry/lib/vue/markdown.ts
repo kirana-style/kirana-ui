@@ -1,6 +1,6 @@
 /**
  * TanStack Markdown on Vue: its React adapter (`@tanstack/markdown/react`, MIT) rendered with
- * Vue's `h()` over the same parser, since the package has none for Vue (LF-008). A page passes
+ * Vue's `h()` over the same parser, since the package has none for Vue. A page passes
  * `components` to draw an element its own way, as React's does; each is called with the element's
  * attributes and its children as the default slot.
  */

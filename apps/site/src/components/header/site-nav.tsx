@@ -55,10 +55,6 @@ const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
 const loadPanels = () => import("./menu-panels")
 const Panel = lazy(loadPanels)
-// The Frameworks menu is off (below): the docs' own framework switcher does this.
-// const FrameworksPanel = lazy(() =>
-//   loadPanels().then((module) => ({ default: module.FrameworksPanel }))
-// )
 const MobileGroups = lazy(() =>
   loadPanels().then((module) => ({ default: module.MobileGroups }))
 )
@@ -197,18 +193,6 @@ export function DesktopNav({ sx }: { sx?: Sx }) {
               </NavigationMenuLink>
             </NavigationMenuItem>
           ))}
-          {/* The Frameworks menu is off: the docs' own framework switcher does this.
-          <NavigationMenuItem value="Frameworks">
-            <NavigationMenuTrigger data-pill="Frameworks" sx={styles.trigger}>
-              Frameworks
-            </NavigationMenuTrigger>
-            <NavigationMenuContent sx={styles.frame}>
-              <Suspense fallback={null}>
-                <FrameworksPanel />
-              </Suspense>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          */}
           {MENUS.map((menu) => (
             <NavigationMenuItem key={menu.title} value={menu.title}>
               <NavigationMenuTrigger data-pill={menu.title} sx={styles.trigger}>

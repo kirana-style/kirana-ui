@@ -1,7 +1,7 @@
 /**
  * TanStack Markdown's document as a plain tree of elements and text, which Svelte's and Solid's
  * `Markdown` draw: its React adapter's output (`@tanstack/markdown/react`, MIT) written once
- * without a framework, since the package has an adapter for neither (LF-008). Vue's renderer
+ * without a framework, since the package has an adapter for neither. Vue's renderer
  * (`lib/vue/markdown.ts`) builds the same elements with Vue's `h()`. An element's tag is looked up
  * in the renderer's `components` first, so a page draws an element its own way, as React's does.
  */

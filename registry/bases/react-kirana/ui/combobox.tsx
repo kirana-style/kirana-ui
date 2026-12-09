@@ -34,7 +34,7 @@ const Items = React.createContext<readonly unknown[]>([])
 const GroupItems = React.createContext<readonly unknown[]>([])
 /**
  * The chosen value, or values with `multiple`, which Base UI's `Combobox.Value` hands its function
- * child: the primitives' combobox has no Value part (PF-011), so the root mirrors it.
+ * child: the root mirrors it for `ComboboxValue`.
  */
 const Chosen = React.createContext<{
   value: unknown
@@ -165,7 +165,7 @@ function withChipValues(node: React.ReactNode, values: readonly unknown[]) {
 
 /**
  * Base UI's Value: its function child takes the value (chips, one per value, with `multiple`);
- * with none, the chosen item's label. The primitives have no such part (PF-011).
+ * with none, the chosen item's label.
  */
 function ComboboxValue({
   children,
@@ -415,7 +415,7 @@ function ComboboxLabel({
   )
 }
 
-/** Base UI's Collection: its function child renders each of its group's items (PF-011). */
+/** Base UI's Collection: its function child renders each of its group's items. */
 function ComboboxCollection({
   children,
 }: {
@@ -491,7 +491,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
-      // Base UI's chip is a `div`, the primitives' a `span` (PF-022).
+      // Base UI's chip is a `div`, the primitives' a `span`.
       render={<div />}
       value={value}
       {...props}

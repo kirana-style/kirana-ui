@@ -92,7 +92,7 @@ const styles = {
 })
 export class CommandRow {
   readonly part = input.required<ToolPart>()
-  /** Its `tool-result` part, which carries a failed call's error (LF-039). */
+  /** Its `tool-result` part, which carries a failed call's error. */
   readonly result = input<ToolResultPart>()
   readonly streaming = input.required<boolean>()
   protected readonly command = computed<string | undefined>(

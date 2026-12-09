@@ -1,5 +1,5 @@
 /**
- * TanStack Charts' Solid `Chart` on Solid 2, in place of `@tanstack/charts/solid` (LF-032): that
+ * TanStack Charts' Solid `Chart` on Solid 2, in place of `@tanstack/charts/solid`: that
  * adapter (1.5.0, peer `solid-js ^1.8`) is compiled for Solid 1 (`solid-js/web`, `onMount`,
  * `splitProps`), and none is published for Solid 2. This is a port of it, the same props and
  * behaviour, on the same framework-free entries (`@tanstack/charts/adapter/renderer`, `/svg` and

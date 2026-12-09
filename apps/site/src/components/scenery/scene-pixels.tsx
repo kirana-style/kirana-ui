@@ -1,7 +1,7 @@
 /**
- * Where a page showed its landscape, it shows a field: several colours run into each other, drawn
- * in CSS (`kit/bloom.ts` in docs-ui), so no picture is fetched. The scene's name picks the
- * colourway, so a page keeps the same field every time it is drawn.
+ * A page's field: several colours run into each other, drawn in CSS (`kit/bloom.ts` in docs-ui),
+ * so no picture is fetched. The scene's name picks the colourway, so a page keeps the same field
+ * every time it is drawn.
  */
 import type { SceneId } from "@/components/header/nav"
 import type { Sx } from "@workspace/registry/lib/sx"

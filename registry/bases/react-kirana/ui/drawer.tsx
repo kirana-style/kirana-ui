@@ -124,7 +124,7 @@ function DrawerContent({
       {modal === true && (
         <DrawerOverlay data-snap-points={hasSnapPoints ? "" : undefined} />
       )}
-      {/* Base UI's Viewport and Content, which the primitives' drawer does not have (PF-011):
+      {/* Base UI's Viewport and Content, which the primitives' drawer does not have:
           the boxes themselves, with their styles. */}
       <div
         data-slot="drawer-viewport"

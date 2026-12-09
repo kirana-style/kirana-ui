@@ -23,7 +23,8 @@ for the framework and base those codes do not hold.
 
 ## Where a code comes from
 
-**Customize**, at the bottom of every page, changes the site's design as you point at each value.
+**Customize**, at the bottom of the pages that draw the registry's components, changes the site's
+design as you point at each value.
 [Create](/create), the **Create** button in the header, is the full editor, with the code at the
 bottom of its panel: lock axes and shuffle the rest, undo,
 open a code or a link, choose the framework, base and template, and get the commands that start a

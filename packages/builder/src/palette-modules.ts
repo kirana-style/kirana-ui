@@ -5,7 +5,7 @@
  * value's attribute on `<html>` (`base-colors.ts`, `themes.ts`, `chart-colors.ts`), which import
  * it. `scripts/import-palettes.ts` writes them with every value; the builder writes the entries for
  * one value at a time with that value's colours written in, the `kirana` item's `flattened.axes`,
- * so a project installs the colours of its own design only (KF-080) and no palette module. One
+ * so a project installs the colours of its own design only and no palette module. One
  * writer for both keeps a value's build the whole module with the other values left out.
  */
 

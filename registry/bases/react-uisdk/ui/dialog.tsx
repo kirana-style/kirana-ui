@@ -21,7 +21,7 @@ import { Button } from "./button"
 
 /**
  * Base UI's Dialog root on ui-sdk's, which renders its content in the body, as Base UI's portal
- * does, and ends the content's scroll-driven animations as it closes (LF-024).
+ * does, and ends the content's scroll-driven animations as it closes.
  */
 function Dialog({
   onOpenChange,

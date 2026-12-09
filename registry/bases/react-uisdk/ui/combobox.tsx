@@ -342,14 +342,14 @@ function ComboboxContent({
           props.render
         )}
         {...own}
-        // ui-sdk's room is not inherited (LF-025): the list reads it under a name that is.
+        // ui-sdk's room is not inherited: the list reads it under a name that is.
         style={{ ...ROOM, ...own.style }}
       />
     </InContent>
   )
 }
 
-/** ui-sdk's room on the popup, under names its descendants inherit (LF-025). */
+/** ui-sdk's room on the popup, under names its descendants inherit. */
 const ROOM = {
   "--uisdk-available-height": "var(--available-height)",
   "--uisdk-available-width": "var(--available-width)",

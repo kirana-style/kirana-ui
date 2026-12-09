@@ -140,7 +140,7 @@ export function Chat() {
 
 <!-- ::preview item="tanstack-ai-helper-demo" height="640" surface="true" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
-The demo and its code follow your framework, chosen above it: the same conversation, streamed through its TanStack AI package: `useChat` from `@tanstack/ai-vue` or `@tanstack/ai-solid`, `createChat` from `@tanstack/ai-svelte`, `injectChat` from `@tanstack/ai-angular`. On Solid 2 (Solid with UI SDK), where `@tanstack/ai-solid` does not run yet, the demo's `useChat` is a few lines over `@tanstack/ai-client`'s `ChatClient`, in its code.
+The demo and its code follow your framework, chosen above it: the same conversation, streamed through its TanStack AI package: `useChat` from `@tanstack/ai-vue` or `@tanstack/ai-solid`, `createChat` from `@tanstack/ai-svelte`, `injectChat` from `@tanstack/ai-angular`. On Solid 2 (Solid with UI SDK or Kirana Primitives), where `@tanstack/ai-solid` does not run, the demo's `useChat` is a few lines over `@tanstack/ai-client`'s `ChatClient`, in its code.
 
 ---
 

@@ -11,7 +11,7 @@
   /**
    * ui-sdk's alert dialog (it closes only by its buttons, as Base UI's): `open` bound, or given with `onOpenChange` called with
    * `{ open }`, as Svelte's Ark UI parts take it. Its popup renders in the body; as it closes, its
-   * content's scroll-driven animations end (LF-024).
+   * content's scroll-driven animations end.
    */
   let {
     open = $bindable(),

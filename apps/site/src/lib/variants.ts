@@ -137,8 +137,8 @@ export const defaultOf = (ids: readonly string[]): string | undefined =>
   DEFAULT_VARIANTS.find((id) => ids.includes(id)) ?? ids[0]
 
 /**
- * The frameworks, in the variants' order, each with its variants: the header's Frameworks menu
- * lists them, and a component page switches between the bases of its own (U-025's navigation).
+ * The frameworks, in the variants' order, each with its variants: the sidebar's framework
+ * picker lists them, and a component page switches between the bases of its own.
  */
 export const FRAMEWORKS = [
   { id: "react", label: "React" },

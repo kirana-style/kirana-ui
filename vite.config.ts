@@ -69,9 +69,12 @@ const previewOut = (framework: string) =>
 
 /**
  * The previews, one per framework, whose build is where the registry's components for it compile
- * (`react-base` and `react-aria`, `vue-ark` and `vue-reka`, `svelte-ark` and `svelte-bits`,
- * `solid-ark`, `angular-ng`). Each writes into the site's `dist/client/preview/<framework>/`, after
- * the site's build, which empties `dist`; they do not read one another, so they run side by side.
+ * (React's `react-base`, `react-aria`, `react-uisdk` and `react-kirana`; Vue's `vue-ark`, `vue-reka`,
+ * `vue-uisdk` and `vue-kirana`; Svelte's `svelte-ark`, `svelte-bits`, `svelte-uisdk` and
+ * `svelte-kirana`; Solid's `solid-ark`, and on Solid 2 `solid-uisdk` and `solid-kirana`; Angular's
+ * `angular-ng` and `angular-kirana`). Each writes into the site's `dist/client/preview/<framework>/`,
+ * after the site's build, which empties `dist`; they do not read one another, so they run side by
+ * side.
  */
 // `primitives` is not the registry's: Kirana Primitives' own components, raw and styled three
 // ways, for their docs (`apps/preview-primitives`).

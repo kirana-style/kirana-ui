@@ -141,12 +141,14 @@ After every change, in this order, the same one the project's `README.md` and `A
    In a workspace run it from the root: it checks each package under its own
    `kirana.config.ts`, and says so when it compiled nothing.
 3. The project's own `lint` (`check` on Vite+) and `typecheck` scripts, then `build`.
+4. Look at it in the browser, in light and dark, and right to left if the project is.
+5. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
+   rule wins and why.
 
 A project Vite+ checks runs its scripts as `vpr <script>` (`vp dev` at a monorepo's root is
 Vite+'s own dev server, not the script), has steps 2 and 3 as one task, `vpr prepush`, which its
 push hook runs too, and reaches the app's binaries from the root with
-`vp -C apps/web exec kirana-style …`, no `cd`. 4. Look at it in the browser, in light and dark, and right to left if the project is. 5. When it compiles but looks wrong: `npx kirana-style trace <file>:<line> <property>` says which
-rule wins and why.
+`vp -C apps/web exec kirana-style …`, no `cd`.
 
 ## Never
 

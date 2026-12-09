@@ -3,7 +3,7 @@
  * `@shadcn/helpers/tanstack-ai`'s scripted conversations (MIT), which stream through TanStack AI's
  * `useChat` (or its framework's equivalent) as AG-UI events, with no model, API route or network
  * request, and a message's text. The helper declares TanStack AI 0.40 as its peer and works with
- * 1.x (LF-004): a chat on 1.x needs a `threadId`.
+ * 1.x: a chat on 1.x needs a `threadId`.
  */
 import type { UIMessage } from "@tanstack/ai-client"
 

@@ -71,8 +71,8 @@ function NavigationMenuContent(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
-  // Drawn in the viewport every item shares. PF-124: sized by what it holds (`contentBits`), until
-  // the primitives' release that measures the content's own size.
+  // Drawn in the viewport every item shares, sized by what it holds (`contentBits`): the primitives
+  // size the viewport to it, as Bits UI does.
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"

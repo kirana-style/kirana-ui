@@ -161,9 +161,9 @@ function component(
 const PORTING: Framework[] = ["svelte", "solid", "angular"]
 
 // A base while it is ported against React's pages (`registry/core/config.ts`): its components
-// appear as their markup is written. Vue on Reka UI and Svelte on Bits UI are whole (P8; Bits UI
+// appear as their markup is written. Vue on Reka UI and Svelte on Bits UI are whole (Bits UI
 // has no toast, which the toast's item leaves out by its bases), and so are React, Vue and Svelte
-// on ui-sdk (P9-02 to P9-05), and every Kirana Primitives base (P10). None is being ported now.
+// on ui-sdk, and every Kirana Primitives base. None is being ported now.
 export { PORTING_BASES }
 
 function ported(name: string, combination: Combination): boolean {
@@ -622,13 +622,13 @@ const ALL_ITEMS: Item[] = [
             markupOf("chart", combination),
             "styles/chart.styles.ts",
             "lib/chart-helpers.ts",
-            // TanStack Charts' Solid adapter is Solid 1's; Solid 2's is the registry's (LF-032).
+            // TanStack Charts' Solid adapter is Solid 1's; Solid 2's is the registry's.
             ...(solid2(combination) ? ["lib/solid2/charts.tsx"] : []),
           ]
         : undefined,
   },
   {
-    // A data table's core on Solid 2, where `@tanstack/solid-table` is Solid 1's (LF-032).
+    // A data table's core on Solid 2, where `@tanstack/solid-table` is Solid 1's.
     name: "table-solid2",
     type: "registry:lib",
     title: "Table (Solid 2)",

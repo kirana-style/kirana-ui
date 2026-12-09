@@ -1,6 +1,6 @@
 /**
  * Chart's entrance: an area grows from its baseline over Recharts' 1.5s. TanStack Charts ends a
- * path's growth when a repaint falls inside it (LF-005), so `ChartContainer` mounts the chart again
+ * path's growth when a repaint falls inside it, so `ChartContainer` mounts the chart again
  * at its measured width once the fonts have come; these sample the area's height every frame.
  */
 import { areaY, defineChart } from "@tanstack/charts"
@@ -57,7 +57,7 @@ it("ChartContainer: the area grows through the entrance", async () => {
   const final = samples.at(-1)![1]
   expect(errors).toEqual([])
   expect(final).toBeGreaterThan(50)
-  // It grows rather than showing at full height (LF-005: a repaint ended the growth at once). Not
+  // It grows rather than showing at full height (a repaint ended the growth at once). Not
   // timed: a runner paints as often as it can (CI's WebKit a few frames a second), so the first
   // visible frame can be well into the 1.5s, but never at its end.
   const first = samples.find(([, h]) => h > 0)![1]
@@ -65,11 +65,11 @@ it("ChartContainer: the area grows through the entrance", async () => {
 })
 
 /**
- * LF-005's canary, on TanStack Charts itself: a repaint in the middle of the entrance (the box
+ * The canary, on TanStack Charts itself: a repaint in the middle of the entrance (the box
  * widened at 400ms) still snaps the area to its full height. When this fails, the library carries
  * the entrance through a repaint: remove `ChartContainer`'s remount and this test.
  */
-it("TanStack Charts: a repaint mid-entrance still ends a path's growth (LF-005)", async () => {
+it("TanStack Charts: a repaint mid-entrance still ends a path's growth", async () => {
   const rows = Array.from({ length: 12 }, (_, i) => ({
     x: String(i),
     y: 10 + ((i * 7) % 13),

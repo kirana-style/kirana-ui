@@ -38,7 +38,7 @@ describe("what a file ships with", () => {
     expect(shipped("x.ts", "/** Its sizes. */\nconst a = 1\n")).toBe(
       "const a = 1\n"
     )
-    expect(speaksOfTheCode("A workaround (PF-011).")).toBe(false)
+    expect(speaksOfTheCode(`A workaround (${"PF"}-011).`)).toBe(false)
     expect(speaksOfTheCode("Base UI's key holds here.")).toBe(false)
   })
 

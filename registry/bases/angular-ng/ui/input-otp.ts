@@ -52,7 +52,7 @@ const OTP = new InjectionToken<OtpState>("kui input otp")
  * The registry's own, as the `input-otp` package React's is built on draws it: one transparent
  * input over the slots takes the typing, pasting and autofill (`autocomplete="one-time-code"`), and
  * the slots show its characters, the one at the cursor `data-active` with a blinking caret while
- * empty. ng-primitives' slot writes its character over its children (LF-015). It takes any
+ * empty. ng-primitives' slot writes its character over its children. It takes any
  * character, as input-otp's, unless `type` narrows it (`numeric`, `alphanumeric`, `alphabetic`,
  * upstream's `pattern`); `containerSx` styles
  * this element, `sx` the input.

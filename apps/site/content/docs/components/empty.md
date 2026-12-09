@@ -194,7 +194,7 @@ Empty
 
 ## Outline
 
-Use the `border` utility class to create an outline empty state.
+Give the `Empty` a dashed border in its `sx` to create an outline empty state.
 
 <!-- ::preview item="empty-outline" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
@@ -234,9 +234,9 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 The main component of the empty state. Wraps the `EmptyHeader` and `EmptyContent` components.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ```tsx
 <Empty>
@@ -249,9 +249,9 @@ The main component of the empty state. Wraps the `EmptyHeader` and `EmptyContent
 
 The `EmptyHeader` component wraps the empty media, title, and description.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ```tsx
 <EmptyHeader>
@@ -265,10 +265,10 @@ The `EmptyHeader` component wraps the empty media, title, and description.
 
 Use the `EmptyMedia` component to display the media of the empty state such as an icon or an image. You can also use it to display other components such as an avatar.
 
-| Prop        | Type                  | Default   |
-| ----------- | --------------------- | --------- |
-| `variant`   | `"default" \| "icon"` | `default` |
-| `className` | `string`              |           |
+| Prop      | Type                  | Default   |
+| --------- | --------------------- | --------- |
+| `variant` | `"default" \| "icon"` | `default` |
+| `sx`      | `Sx`                  | -         |
 
 ```tsx
 <EmptyMedia variant="icon">
@@ -289,9 +289,9 @@ Use the `EmptyMedia` component to display the media of the empty state such as a
 
 Use the `EmptyTitle` component to display the title of the empty state.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ```tsx
 <EmptyTitle>No data</EmptyTitle>
@@ -301,9 +301,9 @@ Use the `EmptyTitle` component to display the title of the empty state.
 
 Use the `EmptyDescription` component to display the description of the empty state.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ```tsx
 <EmptyDescription>You do not have any notifications.</EmptyDescription>
@@ -313,9 +313,9 @@ Use the `EmptyDescription` component to display the description of the empty sta
 
 Use the `EmptyContent` component to display the content of the empty state such as a button, input or a link.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` |         |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ```tsx
 <EmptyContent>

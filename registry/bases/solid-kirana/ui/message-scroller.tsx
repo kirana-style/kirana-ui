@@ -310,7 +310,7 @@ function MessageScrollerRoot(props: RootProps) {
       {...styleProps(props.class, messageScroller.root, props.sx)}
       // Read as the element arrives, never while the part renders: an array built in the body
       // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
-      // takes only callbacks (LF-053).
+      // takes only callbacks.
       ref={(element: HTMLElement) => {
         root = element
         applyRef([props.ref] as ((element: HTMLElement) => void)[], element)
@@ -368,7 +368,7 @@ function MessageScrollerViewport(props: {
       {...styleProps(local.class, messageScroller.viewport, local.sx)}
       // Read as the element arrives, never while the part renders: an array built in the body
       // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
-      // takes only callbacks (LF-053).
+      // takes only callbacks.
       ref={(element: HTMLElement) => {
         applyRef([local.ref] as ((element: HTMLElement) => void)[], element)
       }}

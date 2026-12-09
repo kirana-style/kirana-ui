@@ -6,7 +6,7 @@
 
   /**
    * A ui-sdk part rendered under the registry's slot. ui-sdk writes its own `data-slot` on every
-   * part over the caller's (LF-023); its `render` snippet hands the part's attributes (the
+   * part over the caller's; its `render` snippet hands the part's attributes (the
    * attachment that binds its element included) to an element of the caller's. So the part renders
    * through it: as `tag` (the element Base UI's part renders) under `slotName`, or a slot the
    * caller hands it (`data-slot`), or, with `asChild` (the Ark UI parts' snippet), as the caller's

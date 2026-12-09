@@ -6,7 +6,7 @@
  * `captionLayout`, `disabled` (dates, ranges or a test), `modifiers` with their classes,
  * `showOutsideDays`, `showWeekNumber` and `fixedWeeks`. A `day` function draws a day's button
  * content. ui-sdk counts Gregorian ISO dates alone, so `createCalendar` (a Persian calendar) is not
- * taken (LF-027).
+ * taken.
  */
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
@@ -120,7 +120,7 @@ function Calendar<
   locale?: string
   /** The week's first day, 0 for Sunday. */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
-  /** React DayPicker's add-on calendars: taken for the API's sake, unused (LF-027). */
+  /** React DayPicker's add-on calendars: taken for the API's sake, unused. */
   createCalendar?: (identifier: never) => unknown
   dir?: "ltr" | "rtl"
   /**

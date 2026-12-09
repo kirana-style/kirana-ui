@@ -23,7 +23,7 @@ export const ANCHOR_WIDTH =
   "var(--anchor-width, var(--trigger-width, var(--reference-width, var(--reka-popper-anchor-width, var(--bits-floating-anchor-width)))))"
 /**
  * The room a popup has below or beside its trigger, under the same names. ui-sdk registers its
- * `--available-*` as not inherited (LF-025), so inside its popup they are handed on as
+ * `--available-*` as not inherited, so inside its popup they are handed on as
  * `--uisdk-available-*` (`ui/combobox.tsx` in `bases/react-uisdk`).
  */
 export const AVAILABLE_HEIGHT =

@@ -235,7 +235,7 @@ const DESIGN_SCRIPT = "virtual:design-script"
 /**
  * `virtual:design-script`: a script module (`registry/core/design-script.ts` on the site's pages,
  * `preview-script.ts` on the React previews) bundled on its own and minified, as a string the page
- * writes inline before the first paint (X-7). Bundled apart from the app so it carries the decoder
+ * writes inline before the first paint. Bundled apart from the app so it carries the decoder
  * and nothing else; bundled again when the script changes.
  * @param {string} entry the module's path
  * @returns {import("vite-plus").Plugin}

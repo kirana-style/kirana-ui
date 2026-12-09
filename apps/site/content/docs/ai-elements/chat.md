@@ -59,7 +59,7 @@ See [Message Scroller](/docs/components/message-scroller).
 
 <!-- ::start:runtime ai-sdk -->
 
-To build without a model, script the conversation with [`createChat`](https://ui.shadcn.com/docs/helpers/ai-sdk) (`@shadcn/helpers`). Each agent turn streams reasoning, a tool call and a reply. `chat.next()` fills the field with the next scripted message, and a string `fallback` replies once the script runs out.
+To build without a model, script the conversation with [`createChat`](/docs/helpers/ai-sdk) (`@shadcn/helpers`). Each agent turn streams reasoning, a tool call and a reply. `chat.next()` fills the field with the next scripted message, and a string `fallback` replies once the script runs out.
 
 ```ts showLineNumbers
 const chat = createChat()
@@ -84,7 +84,7 @@ const nextMessage = chat.next(messages)
 
 <!-- ::start:runtime tanstack-ai -->
 
-To build without a model, script the conversation with the [TanStack AI helper](https://ui.shadcn.com/docs/helpers/tanstack-ai) (`@shadcn/helpers`). Each agent turn streams thinking, a tool call and a reply. `chat.next()` fills the field with the next scripted message, `append` sends it, and a string `fallback` replies once the script runs out.
+To build without a model, script the conversation with the [TanStack AI helper](/docs/helpers/tanstack-ai) (`@shadcn/helpers`). Each agent turn streams thinking, a tool call and a reply. `chat.next()` fills the field with the next scripted message, `append` sends it, and a string `fallback` replies once the script runs out.
 
 ```ts showLineNumbers
 const chat = createChat()

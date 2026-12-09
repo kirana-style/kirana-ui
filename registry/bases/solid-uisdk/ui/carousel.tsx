@@ -1,5 +1,5 @@
 /**
- * shadcn/ui's carousel on ui-sdk's own (LF-032: `embla-carousel-solid` does not run on Solid 2),
+ * shadcn/ui's carousel on ui-sdk's own (`embla-carousel-solid` does not run on Solid 2),
  * keeping the Embla-based API the other Solid bases take: `opts` (Embla's `align`, `loop`,
  * `direction`, `dragFree`, `skipSnaps`, `slidesToScroll`, `startIndex`, `watchDrag`, which ui-sdk
  * names `align`, `loop`, `dir`, `dragFree`, `skipSnaps`, `slidesPerPage`, `defaultPage` and `drag`),
@@ -161,7 +161,7 @@ function Carousel(props: {
 
   // The API goes to `setApi` once ui-sdk has measured the slides, as Embla's once it has
   // initialised; `reInit` follows a change in the number of pages.
-  // LF-034: ui-sdk's carousel reports no measure or page-count change (its controller has no
+  // ui-sdk's carousel reports no measure or page-count change (its controller has no
   // `subscribe`, its events are page and playing changes), so the count is read each frame until
   // the slides are measured, then again on each resize.
   let root: HTMLElement | undefined
@@ -276,7 +276,7 @@ function CarouselContent(props: {
     let frame = 0
     const place = () => {
       if (!row) return
-      // Under a `<Loading>` boundary the row can settle before it is in the document (LF-035).
+      // Under a `<Loading>` boundary the row can settle before it is in the document.
       if (!row.isConnected) {
         frame = requestAnimationFrame(place)
         return

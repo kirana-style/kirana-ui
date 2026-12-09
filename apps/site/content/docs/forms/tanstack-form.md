@@ -320,11 +320,11 @@ const styles = {
 
 ### Select
 
-<!-- ::start:only react/base -->
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 - For select components, use `field.state.value` and `field.handleChange` on the `<Select />` component.
 - To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
-- Give the `<Select />` its `items`, each value's label, which Base UI's trigger shows.
+- Give the `<Select />` its `items`, each value's label, which the trigger shows.
 
 <!-- ::end:only -->
 

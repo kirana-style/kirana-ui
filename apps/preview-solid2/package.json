@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vp dev --port 3008",
+    "dev": "vp dev --port 3009",
     "build": "vp build"
   },
   "dependencies": {

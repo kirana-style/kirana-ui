@@ -26,11 +26,13 @@ trigger):
 
 When you install, each placeholder becomes your library's own component, imported
 from its package (`lucide-react` for Lucide on React, `@lucide/vue` on Vue), and
-the package is installed with it. Your project's library is `ui.iconLibrary` in
+the package is installed with it. Where the library has no package for your
+framework, and on Angular for every library, the icon is written into the file as
+an inline `<svg>`. Your project's library is `ui.iconLibrary` in
 `kirana.config.ts`, set from your preset.
 
 An icon's size is the control's: a button, a menu row or an input sizes the icons
 inside it, so an icon needs no size of its own.
 
-On this site, the previews draw Lucide and Hugeicons; a design with another library
-shows Lucide's icons until the site has that library's.
+On this site, the previews draw all five: Lucide at once, and each other library
+the first time a design names it, with Lucide's icons in its place while it loads.

@@ -1,7 +1,7 @@
 /**
  * A React preview page's design and colour mode, written on `<html>` before the first paint: the
  * page is prerendered in the default design and the system's mode, and this puts the URL's design
- * (or the reader's saved one) and mode (`?theme=`, or the site's cookie) on it first (X-7). What
+ * (or the reader's saved one) and mode (`?theme=`, or the site's cookie) on it first. What
  * `design-script.ts` is to the site's pages, where the site's own script writes the mode.
  */
 import {

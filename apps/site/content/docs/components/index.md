@@ -11,7 +11,7 @@ keywords: [components, list, all components]
 Each component has a page per framework and headless library it is on, at
 `/docs/components/<framework>/<library>/<name>` (`/docs/components/vue/ark/button`): the component
 live, how to install it, how to use it there, and the code installing it writes. Choose your
-framework in the Frameworks menu of the bar at the top; under a page's title, its framework's
+framework with the picker at the top of the sidebar; under a page's title, its framework's
 libraries lead to each other, and every link to a component follows the framework and library you
 are on.
 
@@ -21,10 +21,11 @@ are on.
 
 ## Where each component is
 
-A row is a component, a column a headless library on a framework: point at a library's mark for
-its name. A dot is a page: press it to open the component there. A component with Kirana's mark
-after its name is the registry's own, on Kirana Primitives alone: it is built on a part of Kirana
-Primitives that no other library here has as one part.
+A row is a component. With a framework chosen, a column is one of its headless libraries: a tick
+is a page, which opens the component there, and a dash a library it is not on. **All frameworks**
+gives each framework a column instead, with how many of its libraries the component is on. A
+component with Kirana's mark after its name is the registry's own, on Kirana Primitives alone.
+**Kirana Primitives only** and **Missing somewhere** narrow the rows.
 
 <!-- ::components-matrix -->
 

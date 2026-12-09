@@ -66,7 +66,7 @@ type ChatMessage = UIMessage<typeof tools>
 type ToolPart = Extract<ChatMessage["parts"][number], { type: "tool-call" }>
 
 // A denied call ends in an error, as a failed one does: TanStack AI 1.2 records no
-// `outcome: "denied"` on a call denied on the client, and this tool cannot fail (LF-042).
+// `outcome: "denied"` on a call denied on the client, and this tool cannot fail.
 const denied = (part: ToolPart) => part.state === "error"
 
 const chat = createChat<typeof tools>()
@@ -81,7 +81,7 @@ const chat = createChat<typeof tools>()
     writer.tool("runCommand", { input: { command: "rm -rf dist" } })
   })
   .assistant(({ writer, messages }) => {
-    // The helper's `toolCall` carries no result from TanStack AI's client yet, so read the call (LF-037).
+    // The helper's `toolCall` carries no result from TanStack AI's client yet, so read the call.
     const call = messages
       ?.at(-1)
       ?.parts.find(

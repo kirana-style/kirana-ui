@@ -422,7 +422,7 @@ async function run(cwd: string, command: string, ...args: string[]) {
       }
     }
     // Stopped once it has said nothing for `QUIET`: a stalled download otherwise holds the job
-    // to its own limit, hours later (KF-184).
+    // to its own limit, hours later.
     let timer = setTimeout(stop, QUIET)
     const heard = () => {
       clearTimeout(timer)
@@ -742,7 +742,7 @@ async function install(asked: string): Promise<Outcome> {
   // `init` and `ui add` format what they write, so the project is in its formatter's layout
   // before `format` has run. Before the first build, since a framework may rewrite a file of the
   // project's in a layout of its own (Next.js adds to `tsconfig.json`); and before the presets:
-  // `ui preset` writes the configuration and the colour modules in its own layout (KF-181),
+  // `ui preset` writes the configuration and the colour modules in its own layout,
   // which `format` below puts right.
   if (scripts["format:check"]) await script(root, "format:check")
   // Types before the first build, as a reader's editor reads them: a framework that writes its

@@ -62,7 +62,7 @@ export function DataTable(props: { data: Item[] }) {
     value: `${size}`,
   }))
 
-  // LF-032: `@dnd-kit/solid` has no Solid 2 version, so the table drives `@dnd-kit/dom`'s manager
+  // `@dnd-kit/solid` has no Solid 2 version, so the table drives `@dnd-kit/dom`'s manager
   // itself, as its `DragDropProvider` does: the rows register on it (`DraggableRow`), the dragged
   // row's id is a signal, and the row dnd-kit moved in the document goes back to its place before
   // the rows' order changes, so Solid moves it.

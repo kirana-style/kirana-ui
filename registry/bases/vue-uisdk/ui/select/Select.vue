@@ -39,7 +39,7 @@ const placeholder = computed(
 )
 // ui-sdk types the value by `multiple`, one signature each and a third for a `multiple` only known
 // when it runs. vue-tsc 3.3, which an installed project gets, refuses these three bound one by one
-// (3.2 passes them), so they are bound as one object it does not read against the select (LF-031).
+// (3.2 passes them), so they are bound as one object it does not read against the select.
 const selection = computed<Record<string, unknown>>(() => ({
   multiple,
   defaultValue,

@@ -49,7 +49,7 @@ change.
   | Vue       | Kirana Primitives, Ark UI, Reka UI, UI SDK     |
   | Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     |
   | Solid     | Kirana Primitives, Ark UI, UI SDK              |
-  | Angular   | Kirana Primitives, ng-primitives               |
+  | Angular   | Kirana Primitives, NG Primitives               |
 
   A component's page says which of them it is on.
 

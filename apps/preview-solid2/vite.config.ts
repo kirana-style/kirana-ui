@@ -52,7 +52,7 @@ export default defineConfig({
   ]),
   resolve: {
     // The table's core and dnd-kit's framework-free packages too, which the registry's Solid 2
-    // files use for want of Solid 2 adapters (LF-032).
+    // files use for want of Solid 2 adapters.
     dedupe: [
       "solid-js",
       "@solidjs/web",

@@ -30,7 +30,7 @@ let next = 0
 /**
  * ng-primitives reads whether an accordion opens one item or several (`type`) from its config, not
  * an input it can be handed later; its token is not exported, so it is taken from what
- * `provideAccordionConfig` provides, and set per accordion from its `multiple` attribute (LF-014).
+ * `provideAccordionConfig` provides, and set per accordion from its `multiple` attribute.
  */
 const ACCORDION_CONFIG = (
   provideAccordionConfig({}) as { provide: unknown }[]

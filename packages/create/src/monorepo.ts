@@ -270,10 +270,10 @@ export function packedManagers(skeleton: {
  * `.yarnrc.yml`: packages installed into `node_modules`, not Yarn's default Plug'n'Play. Kirana's
  * compiler reads Plug'n'Play, but most skeletons' other tools do not: measured on Yarn 4.19 with
  * the install test, Vite warns that Plug'n'Play is discouraged and its bugs are no longer worked
- * on; Next.js's Turbopack does not plan to support it; Oxlint loads no JS plugin from it (LF-049);
- * Astro's React integration (LF-050) and Analog's Nitro plugin (LF-051) miss a dependency; Nuxt's
+ * on; Next.js's Turbopack does not plan to support it; Oxlint loads no JS plugin from it;
+ * Astro's React integration and Analog's Nitro plugin miss a dependency; Nuxt's
  * `nuxt prepare` cannot find `@nuxt/kit`; and SvelteKit's tsconfig extends a package in
- * `node_modules` (LF-052). Only the Vite React and Vite Vue apps with ESLint passed every step,
+ * `node_modules`. Only the Vite React and Vite Vue apps with ESLint passed every step,
  * and Vite still warns there, so every skeleton keeps the setting.
  */
 export const YARNRC = `# Packages go in node_modules: Vite, Turbopack, Oxlint's plugins and several frameworks do

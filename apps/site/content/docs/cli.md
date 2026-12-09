@@ -81,6 +81,6 @@ changed stops it until you look, or pass `--overwrite`.
 
 ## Kirana's reference
 
-These are Kirana's commands, documented in full on
-[Kirana's site](https://github.com/kirana-style/kirana): their flags, their output
-and the registry format they read.
+These are Kirana's commands, documented in full in
+[Kirana's specification](https://github.com/kirana-style/kirana/blob/main/spec/12-tooling-and-dx.md#component-registry):
+their flags and the registry format they read.

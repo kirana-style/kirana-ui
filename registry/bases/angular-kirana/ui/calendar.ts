@@ -620,7 +620,7 @@ class Calendar {
   /**
    * day-picker's `data-selected="true"` on each chosen cell, and `data-range-start` and
    * `data-range-end` (`"true"` or `"false"`) on each day of a range, over the primitive's: a part's
-   * own attribute (`data-selected=""`) wins over the element's binding of the same name (PF-049).
+   * own attribute (`data-selected=""`) wins over the element's binding of the same name.
    * The bindings in the template hold where the part writes none (a copy of a day another month
    * shows).
    */

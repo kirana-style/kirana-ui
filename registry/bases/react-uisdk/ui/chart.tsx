@@ -134,7 +134,7 @@ function ChartContainer<
   // The server draws the chart at `initialWidth`. Once mounted, and once the page's fonts have
   // come, the box is measured and the chart mounted again at that width, so its entrance plays
   // through: a repaint (at the measured width, or for a font that arrives and re-measures the
-  // text) would end it, as a curve cannot morph from its baseline (LF-005). Until then the marks wait
+  // text) would end it, as a curve cannot morph from its baseline. Until then the marks wait
   // (`data-entering`, `chart.container`).
   const box = React.useRef<HTMLDivElement>(null)
   const [width, setWidth] = React.useState<number>()

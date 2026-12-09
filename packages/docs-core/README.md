@@ -69,4 +69,4 @@ sidebar), `keywords`. Blog posts: `title`, `summary`, `date`, `author`, `tags`, 
 - Any other HTML comment on a line of its own is a note for tools and is dropped before parsing —
   `<!-- prettier-ignore -->` above a code block keeps the formatter from inserting ASI semicolons.
 
-`bun run test` runs the unit tests with a coverage floor at today's level.
+`vp run test` at the repository's root runs its unit tests (`test/`).

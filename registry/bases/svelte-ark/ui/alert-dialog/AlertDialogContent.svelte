@@ -4,7 +4,7 @@
   import type { Snippet } from "svelte"
   import { Dialog, DialogContent, Portal } from "@ark-ui/svelte"
 
-  // Ark's Svelte package exports these Dialog parts only as `Dialog.*` (LF-009).
+  // Ark's Svelte package exports these Dialog parts only as `Dialog.*`.
 
   import { alertDialog } from "../../../../styles/alert-dialog.styles"
   import { modalMotion } from "../../../../styles/overlay.styles"

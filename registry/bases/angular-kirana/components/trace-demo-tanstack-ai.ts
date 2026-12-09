@@ -228,7 +228,7 @@ export class ThinkingRow {
 export class ToolRow {
   /** The `runCommand` call: `input` is `{ command }`, `output` `{ stdout }`. */
   readonly part = input.required<ToolPart>()
-  /** Its `tool-result` part, which carries a failed call's error (LF-039). */
+  /** Its `tool-result` part, which carries a failed call's error. */
   readonly result = input<ToolResultPart>()
   readonly streaming = input(false)
   readonly defaultOpen = input(false)

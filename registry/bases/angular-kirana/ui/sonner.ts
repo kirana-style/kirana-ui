@@ -17,7 +17,7 @@ type Position =
  * Sonner's toaster: `<kui-toaster position="top-center" />` once in the app, and `toast()` from
  * `ngx-sonner` wherever a toast is shown. `ngx-sonner`, Sonner's Angular port, draws Sonner's
  * markup inside an element of its own, and takes the registry's colours and radius as variables;
- * it has no way to give the toasts shadcn/ui's icons, so they keep Sonner's own (LF-017). It ports
+ * it has no way to give the toasts shadcn/ui's icons, so they keep Sonner's own. It ports
  * Sonner 1, whose toaster sat 32px from the edge; Sonner 2's, React's, sits 24px away.
  */
 @Component({

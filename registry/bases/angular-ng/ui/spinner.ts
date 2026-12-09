@@ -8,7 +8,7 @@ import { spinner } from "../../../styles/spinner.styles"
 /**
  * A spinner: the `<svg>` the caller writes (`<svg kuiSpinner>`), turning, with the loader icon
  * filling it. The icon is an `<svg>` of its own inside, so the installer writes it in the
- * project's library as it does every other icon (KF-148: a part drawn on its host has no
+ * project's library as it does every other icon (a part drawn on its host has no
  * placeholder form yet).
  */
 @Component({

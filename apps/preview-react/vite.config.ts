@@ -41,9 +41,9 @@ async function prerender() {
 }
 
 /**
- * The React preview: the registry's `react-base` and `react-aria` items on their own page, as the
- * other frameworks' previews are, apart from the site so its pages do not carry every item's styles
- * (KF-052). Unlike theirs, each page is prerendered: the client build, then a server build
+ * The React preview: the registry's React items, on every base, each on its own page, as the
+ * other frameworks' previews are, apart from the site so its pages do not carry every item's styles.
+ * Unlike theirs, each page is prerendered: the client build, then a server build
  * (`src/server.tsx`) that renders every item into the client's `index.html`. The client loads the
  * item before hydrating, so the prerendered item stays on screen. Built into the `ui` Worker's
  * static files (`@workspace/vite-config/preview`).
@@ -53,8 +53,7 @@ export default defineConfig({
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    // No source maps, as the other frameworks' previews: the Worker serves at most 20,000 static
-    // files per version, and these were 1,895 of them. The site's own pages keep theirs.
+    // No source maps, as every app: the Worker serves at most 20,000 static files per version.
     // Kirana's browser floor, as the site's (`@workspace/vite-config`): an older target would
     // rewrite `light-dark()` in plain stylesheets.
     cssTarget: ["chrome123", "safari17.5", "firefox120"],

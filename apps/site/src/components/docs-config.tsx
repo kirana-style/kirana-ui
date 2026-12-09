@@ -140,7 +140,7 @@ export function SiteDocsProvider({ children }: { children: React.ReactNode }) {
     siteName: "Kirana UI",
     // An item's preview page for a combination, Base UI's by default; it reads the reader's design
     // from the cookie, and takes a change from the customizer by message.
-    // The reader's framework, where pages differ by it (U-025's navigation): Components and AI
+    // The reader's framework, where pages differ by it: Components and AI
     // Elements; Docs, Kirana and Registry are the same for every framework, and the headless
     // pages (Primitives, AI) have no framework menu.
     sidebarHeader: (tab) =>

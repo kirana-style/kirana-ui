@@ -24,7 +24,7 @@ import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import type { button } from "../../../styles/button.styles"
 import { Button } from "./button"
 
-/** The open alert dialog's content, whose scroll-driven animations end as it closes (LF-024). */
+/** The open alert dialog's content, whose scroll-driven animations end as it closes. */
 type ContentHolder = { el: HTMLElement | null }
 
 const ContentContext = createContext<ContentHolder | null>(null)
@@ -33,7 +33,7 @@ const ContentContext = createContext<ContentHolder | null>(null)
  * ui-sdk's alert dialog, which an outside press does not close, taking Ark UI's root's props:
  * `open` is given with `onOpenChange` called with `{ open }`, as Solid's Ark UI parts take it. It
  * renders no element; its popup renders in the body, as Base UI's portal puts it, and as it closes
- * its content's scroll-driven animations end (LF-024).
+ * its content's scroll-driven animations end.
  */
 function AlertDialog(props: {
   open?: boolean
@@ -134,7 +134,7 @@ function AlertDialogContent(props: {
         data-size={props.size ?? "default"}
         // Read as the element arrives, never while the part renders: an array built in the body
         // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
-        // takes only callbacks (LF-053).
+        // takes only callbacks.
         ref={(el: HTMLElement) => {
           if (content) content.el = el
           applyRef([props.ref] as ((element: HTMLElement) => void)[], el)

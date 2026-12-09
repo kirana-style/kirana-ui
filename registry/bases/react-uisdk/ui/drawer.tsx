@@ -80,7 +80,7 @@ function Drawer({
         snapPoints={snapPoints as RootProps["snapPoints"]}
         side={SIDES[swipeDirection]}
         onOpenChange={(open, details) => {
-          // Before ui-sdk gathers what its exit waits for (LF-024).
+          // Before ui-sdk gathers what its exit waits for.
           if (!open) endScrollAnimations(content.current)
           onOpenChange?.(open, details)
         }}

@@ -10,7 +10,7 @@ import { CONTENT } from "./context"
 
 /**
  * ui-sdk's dialog, `v-model:open` passing through as Ark UI's part passes it. Its popup renders in
- * the body; as it closes, its content's scroll-driven animations end (LF-024).
+ * the body; as it closes, its content's scroll-driven animations end.
  */
 const content = reactive({ el: null as HTMLElement | null })
 provide(CONTENT, content)

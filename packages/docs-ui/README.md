@@ -4,11 +4,12 @@ The layout of the docs framework — the part that would be `fumadocs-ui`: React
 with Kirana, drawn with the registry's components and in its design, fed by `@workspace/docs-core`.
 A copy of the Kirana site's; `CHANGES.md` lists every change made here.
 
-Being built in phases (see the docs overhaul plan):
+What it holds:
 
 - `accent.ts` — the accent system: an `accent.base` variable token a wrapper assigns
-  (`sx={accents.blue}`), `tint(percent)` for shades mixed at the point of use, and a palette of
-  `light-dark()` pairs.
+  (`sx={accents.forest}`) and `tint(percent)` for shades mixed at the point of use. shadcn/ui's
+  docs have no hues, so every accent here is the design's foreground; the names are the Kirana
+  copy's.
 - `kit/bloom.ts` — the fields: several colours run into each other, drawn in CSS with film grain,
   nine colourways (`field.base` with `field.azure` …, `wayOf(name)` for the one a word stands for),
   the same by day and by night; `pane` and `RIM`, a white pane with six pixels of glass round it,
@@ -38,15 +39,15 @@ Being built in phases (see the docs overhaul plan):
 - `ThemeToggle`: the site footer's theme control, one pill stepping through System, Light and Dark,
   with the mode's name and the `D` key in a round chip at its end. `useThemeHotkey` is the key on its
   own; one per page.
-- `WidthToggle`: beside "Copy page" from `xl` up, a button the size of that one, filled in the page's
-  hue while the page fills the column. Full width sets `data-wide` on the frame and lifts the
+- `WidthToggle`: beside "Copy page" from `xl` up, a button the size of that one, filled in the
+  accent while the page fills the column. Full width sets `data-wide` on the frame and lifts the
   article's width cap.
 - `preferences.ts`: the page width and the collapsed sidebar, kept in `localStorage`
   (`docs-ui:wide`, `docs-ui:sidebar-collapsed`) and read with `useSyncExternalStore`, so the server
   renders the default and open tabs stay in step.
 - `DocsLayout`: the bar runs the full width with no rule under it, the page passing behind it
   blurred. Ctrl+B or the handle on the sidebar's edge folds it
-  to a rail of the tabs' icons; the bar has no button for it. The logo, the first tab and the sidebar's labels share
+  to a rail holding the button that opens it again. The logo, the first tab and the sidebar's labels share
   one left edge, and the sidebar's first label, the breadcrumb and "On this page" one top line.
 - `DocsSearch` — `variant="field"` (the bar's, from `lg`) or `variant="icon"` (the bar's below `lg`, where
   the sidebar lives in the menu sheet and would otherwise open search on top of it). `hotkey` says which

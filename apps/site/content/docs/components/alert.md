@@ -195,7 +195,7 @@ Use `AlertAction` to add a button or other action element to the alert.
 
 ## Custom Colors
 
-You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert` component.
+You can customize the alert colors by passing the `Alert` a style of your own as `sx`, each colour a `light-dark()` pair such as `light-dark(${color.amber[50]}, ${color.amber[950]})` for the background.
 
 <!-- ::preview item="alert-colors" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
@@ -219,24 +219,24 @@ The `Alert` component displays a callout for user attention.
 
 The `AlertTitle` component displays the title of the alert.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ### AlertDescription
 
 The `AlertDescription` component displays the description or content of the alert.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 ### AlertAction
 
 The `AlertAction` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.
 
-| Prop        | Type     | Default |
-| ----------- | -------- | ------- |
-| `className` | `string` | -       |
+| Prop | Type | Default |
+| ---- | ---- | ------- |
+| `sx` | `Sx` | -       |
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

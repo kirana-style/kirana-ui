@@ -6,7 +6,7 @@ const { selected, label } = useCombobox()
 </script>
 
 <template>
-  <!-- The selection, through the slot as Base UI's value calls its children; else its labels.
-       Kirana Primitives' combobox has no Value part: the root mirrors what is chosen. -->
+  <!-- The selection, through the slot as Base UI's value calls its children; else its labels,
+       from what the root mirrors as chosen. -->
   <slot v-bind="selected">{{ selected.map(label).join(", ") }}</slot>
 </template>
