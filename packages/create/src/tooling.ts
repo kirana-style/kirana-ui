@@ -397,8 +397,10 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
             // colour modules, an input group's addon that focuses its input on a click (the
             // input takes the keys), and an `aria-label` on an element whose role the headless
             // library spreads onto it, a calendar's table as a grid of cells (the pattern a date
-            // grid is built by), and upstream's `role="navigation"` on a pagination's `nav`.
-            // `@kirana` is the at-rule Kirana's stylesheet is placed by.
+            // grid is built by), upstream's `role="navigation"` on a pagination's `nav`, and a code
+            // block's `<pre>` in the tab order, so a keyboard can scroll it (Biome reads Solid's
+            // `tabindex` as React's `tabIndex`). `@kirana` is the at-rule Kirana's stylesheet is
+            // placed by.
             linter: {
               rules: {
                 a11y: {
@@ -410,6 +412,7 @@ export function toolingLayer(tooling: Tooling, app: AppSkeleton): Layer {
                   useSemanticElements: "off",
                   noLabelWithoutControl: "off",
                   useValidAnchor: "off",
+                  noNoninteractiveTabindex: "off",
                 },
                 suspicious: {
                   noArrayIndexKey: "off",
