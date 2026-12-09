@@ -7,7 +7,8 @@
 #
 # A page crash is the engine's, not a test's: Vitest ends the run with
 # `VITEST_BROWSER_CONNECTION_CLOSED` and the usual reporter has named no test by then. Firefox's
-# page does this on CI's runners, for a cause not yet found. So a run that crashed is
+# page did this on CI's runners when Vitest's import map probe met a linked module preload, which
+# `FIREFOX_PREFS` (`packages/vite-config/browser.js`) now keeps it from. So a run that crashed is
 # run a second time with every test named as it finishes (`--reporter=verbose`), and what the
 # engine itself said (Playwright's `pw:browser` log) is printed after it: the last test named and
 # those lines are where the cause is, with the machine's memory and the kernel's log after them. The second run also passes when the crash was a passing
