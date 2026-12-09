@@ -7,14 +7,19 @@
  * tab's underline, the table-of-contents marker and anything else that reads
  * `accent.base` change colour together when you move between tabs.
  */
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { css, props as styleProps } from "@kirana-style/core"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import { css } from "@kirana-style/core"
 import {
   ArrowDown01Icon,
   Menu01Icon,
   SidebarLeftIcon,
 } from "@hugeicons/core-free-icons"
-import { motion, useReducedMotion } from "motion/react"
 
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
@@ -36,6 +41,7 @@ import {
   lineHeight,
   pointer,
   radius,
+  slide,
   spacing,
 } from "./tokens.ts"
 
@@ -329,6 +335,51 @@ const styles = {
 }
 
 /**
+ * The active tab's plate slides over from the tab it was under. Each tab draws its own plate (so
+ * the server's page has it in place), so the new one is measured where it stands, drawn back over
+ * the old one's box with `translate` and its right edge, then let go to its own place by a
+ * transition. Under reduced motion it is drawn in place. Returns the ref the active tab's plate
+ * takes.
+ */
+function useSlidingPlate(
+  row: React.RefObject<HTMLElement | null>,
+  active: string | undefined
+) {
+  const plate = useRef<HTMLSpanElement>(null)
+  const last = useRef<{ left: number; width: number } | null>(null)
+  useLayoutEffect(() => {
+    const element = plate.current
+    const frame = row.current
+    if (!element || !frame) {
+      last.current = null
+      return
+    }
+    const box = {
+      // From the row's own start, so a row scrolled since the last move still measures true.
+      left:
+        element.getBoundingClientRect().left -
+        frame.getBoundingClientRect().left +
+        frame.scrollLeft,
+      width: element.offsetWidth,
+    }
+    const from = last.current
+    last.current = box
+    if (!from || (from.left === box.left && from.width === box.width)) return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const { style } = element
+    style.transition = "none"
+    style.translate = `${from.left - box.left}px 0`
+    style.right = `${box.width - from.width}px`
+    // Drawn at the old place before the transition takes it to the new one.
+    void element.offsetWidth
+    style.transition = `translate 300ms ${slide}, right 300ms ${slide}`
+    style.translate = ""
+    style.right = ""
+  }, [row, active])
+  return plate
+}
+
+/**
  * The sheet's section control: the current tab as one row; pressed, the other
  * tabs unfold under it as rows of their own.
  */
@@ -434,7 +485,6 @@ export function DocsLayout({
   children: React.ReactNode
 }) {
   const { pages, Link } = useDocs()
-  const reduce = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const wide = useSyncExternalStore(
     widePreference.subscribe,
@@ -493,6 +543,8 @@ export function DocsLayout({
   )?.section
   const { tabs, badge } = useDocsChrome(section)
   const active = tabFor(tabs, section)
+  const tabRow = useRef<HTMLElement>(null)
+  const plate = useSlidingPlate(tabRow, active?.id)
 
   return (
     <div
@@ -507,7 +559,11 @@ export function DocsLayout({
           <span sx={styles.badge}>{badge}</span>
         </div>
         <div sx={styles.tabRow}>
-          <nav sx={styles.tabs} aria-label="Documentation sections">
+          <nav
+            ref={tabRow}
+            sx={styles.tabs}
+            aria-label="Documentation sections"
+          >
             {tabs.map((tab) => {
               const isActive = tab.id === active?.id
               return (
@@ -517,17 +573,7 @@ export function DocsLayout({
                   data-active={isActive ? "" : undefined}
                   sx={[accents[tab.accent], styles.tab]}
                 >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="docs-ui-tab-line"
-                      transition={
-                        reduce
-                          ? { duration: 0 }
-                          : { type: "spring", bounce: 0, duration: 0.3 }
-                      }
-                      {...styleProps(styles.tabLine)}
-                    />
-                  ) : null}
+                  {isActive ? <span ref={plate} sx={styles.tabLine} /> : null}
                   <span sx={styles.tabContent}>
                     <span
                       sx={[

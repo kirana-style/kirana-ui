@@ -15,7 +15,7 @@ import {
 } from "../src/generate.ts"
 import type { DocsConfig } from "../src/generate.ts"
 import { installLines } from "../src/package-managers.ts"
-import { createPages } from "../src/pages.ts"
+import { createDocuments, createPages } from "../src/pages.ts"
 import { search } from "../src/search.ts"
 import { flattenNav, isBranch } from "../src/types.ts"
 import type { NavGroup, PageMeta, SearchRecord } from "../src/types.ts"
@@ -120,10 +120,10 @@ describe("nav helpers", () => {
         slug: "start",
         label: "Start",
         items: [
-          { title: "One", href: "/docs/one", description: "" },
+          { title: "One", href: "/docs/one" },
           {
             label: "More",
-            items: [{ title: "Two", href: "/docs/two", description: "" }],
+            items: [{ title: "Two", href: "/docs/two" }],
           },
         ],
       },
@@ -140,8 +140,8 @@ describe("createPages", () => {
     { href: "/docs/b", title: "B" },
   ] as PageMeta[]
   const document = { type: "root", children: [] } as never
-  const index = createPages({
-    pages,
+  const index = createPages({ pages })
+  const loadDocument = createDocuments({
     documents: { "./pages/index.json": async () => ({ default: document }) },
     prefix: "./pages/",
   })
@@ -153,8 +153,8 @@ describe("createPages", () => {
   })
 
   it("loads a document lazily and fails loudly for a missing one", async () => {
-    await expect(index.loadDocument("/docs")).resolves.toBe(document)
-    await expect(index.loadDocument("/docs/a")).rejects.toThrow(/no generated/)
+    await expect(loadDocument("/docs")).resolves.toBe(document)
+    await expect(loadDocument("/docs/a")).rejects.toThrow(/no generated/)
   })
 
   it("walks neighbours in reading order", () => {
@@ -331,6 +331,7 @@ describe("generate", () => {
         "section: start",
         "order: 2",
         "kind: cli",
+        "keywords: [setup, monorepo]",
         "---",
         "",
         "# Install",
@@ -393,12 +394,20 @@ describe("generate", () => {
     expect(manifest).toContain('"coverAlt": ""')
     expect(manifest).toContain('"coverAlt": "A picture"')
     expect(manifest).not.toContain("SEARCH")
+    // What only search reads stays out of the manifest every page loads.
+    expect(manifest).not.toContain("monorepo")
+    expect(manifest).not.toContain('"file": "content/docs')
+    // The nav lists a page by its title; its description is its page's alone.
+    expect(manifest.slice(manifest.indexOf("export const NAV"))).not.toContain(
+      "Get it."
+    )
     const records = await readFile(
       join(root, "src/generated/search.gen.ts"),
       "utf8"
     )
     expect(records).toContain("export const SEARCH")
     expect(records).toContain('"/docs/start/install"')
+    expect(records).toContain('"text": "Get it. setup monorepo ')
     const llms = await readFile(join(root, "public/llms.txt"), "utf8")
     expect(llms).toContain(
       "[Install](https://example.test/docs/start/install.md)"

@@ -24,8 +24,17 @@ it was, names included.
   URL and what only it has), and a group's pages read one `siblings` array. Written out, each
   variant page repeated its source and listed every sibling: 4.7 MB of source for 1,620 pages,
   in the chunk every page loads. `PAGES` itself is unchanged. What the pages share is typed as
-  partial: a field one variant's own document changes (its `file`) is in each page's entry, so
-  the generated module type-checks. A candidate for the Kirana copy once it has variants.
+  partial: a field one variant's override changes is in each page's entry, so the generated
+  module type-checks. A candidate for the Kirana copy once it has variants.
+- `generate.ts`, `types.ts`: the manifest every page loads holds only what the app reads.
+  `PageMeta` has no `file` (no page reads it) and no `keywords`, which go into the page's own
+  search record instead, so search finds a page by them (they reached nothing before); `NavItem`
+  has no `description` or `keywords`, its page's description being in `PAGES`. 14 KB gzip off
+  every page of this site.
+- `pages.ts`: `createDocuments()` (new) loads a page's document; `createPages()` no longer takes
+  `documents` and `prefix`. The app calls the first from a module its docs route's loader imports
+  when it runs, so the glob's map (an entry per page, 18 KB gzip for this site's 1,629) is out of
+  every page's first chunk. A candidate for the Kirana copy.
 - `package.json`: no `test` script or coverage dependencies. The workspace's `vp run test` runs
   `test/`; `vitest.config.ts` (the coverage floor) is not copied.
 - `tsconfig.json`: no `vitest.config.ts` in `include`.
@@ -302,3 +311,10 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   `deno task lint`), and `run` and `exec` take several commands separated by `;`, one line each.
   A page writes no `npm` or `npx` line in a shell fence: every command a reader runs in a project
   of their own is this block, so it follows their package manager.
+- **No `motion`**: the active tab's plate, the sidebar's highlight and the table of contents' mark
+  slide by CSS transitions (`tokens.ts`' `slide` curve, none under `reduced`), measured from the
+  DOM: the contents' mark and the sidebar's highlight are one element each, placed by `translate`;
+  the tab's plate, drawn in each active tab so the server's page has it in place, slides from the
+  last one's box (`useSlidingPlate`). The sidebar's highlight no longer renders the sidebar on
+  every hover. 44 KB gzip off every docs page.
+- **`::section-cards` reads each page's description from `pages`**, the nav listing titles alone.

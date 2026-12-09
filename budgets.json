@@ -1,9 +1,9 @@
 {
   "home.js": {
-    "budget": 330,
+    "budget": 298,
     "unit": "KB",
-    "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, the docs manifest and search index every page loads, and the icon map every placeholder reads. The other frameworks' showcases load in their frames, not here.",
-    "measured": 316.6
+    "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, the docs' page list and nav that the header's search and every docs link read, and the icon map every placeholder reads. A docs page's document and the search index load when wanted; the other frameworks' showcases load in their frames.",
+    "measured": 285.9
   },
   "home.css": {
     "budget": 56,
@@ -12,40 +12,40 @@
     "measured": 32.3
   },
   "docs.js": {
-    "budget": 430,
+    "budget": 354,
     "unit": "KB",
-    "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework, its markdown components and the page's preview frame. The previews' own code is in their frames.",
-    "measured": 415.6
+    "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework, its markdown components and the page's preview frame. Another page's document loads when the reader goes to it, and the previews' own code is in their frames.",
+    "measured": 340.1
   },
   "create.js": {
-    "budget": 352,
+    "budget": 322,
     "unit": "KB",
     "why": "/create's JavaScript, gzip: what every page loads (as `home.js`), the editor, its pickers and dialogs.",
-    "measured": 338.3
+    "measured": 309.4
   },
   "blocks.js": {
-    "budget": 353,
+    "budget": 323,
     "unit": "KB",
     "why": "/blocks' JavaScript, gzip: what every page loads (as `home.js`), the viewers' toolbars and frames. A block's own code is in its frame, and the code view loads its highlighter on demand.",
-    "measured": 339.3
+    "measured": 310
   },
   "charts.js": {
-    "budget": 352,
+    "budget": 322,
     "unit": "KB",
     "why": "A charts page's JavaScript, gzip: what every page loads (as `home.js`), the type navigation and each chart's toolbar. The charts are in their frames, and the code sheet loads its highlighter on demand.",
-    "measured": 338.1
+    "measured": 308.8
   },
   "colors.js": {
-    "budget": 334,
+    "budget": 303,
     "unit": "KB",
     "why": "/colors' JavaScript, gzip: what every page loads (as `home.js`), the format picker and the palettes, whose values are in the page.",
-    "measured": 320.5
+    "measured": 290.7
   },
   "typeset.js": {
-    "budget": 316,
+    "budget": 287,
     "unit": "KB",
     "why": "/typeset's JavaScript, gzip: what every page loads (as `home.js`), the builder, its pickers and docs panel, Base UI's Dialog and Tabs. Its preview's fonts load in the frame, not here.",
-    "measured": 302.5
+    "measured": 275.2
   },
   "preview.dialog-demo.js": {
     "budget": 110,

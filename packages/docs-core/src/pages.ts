@@ -13,15 +13,12 @@ export function pageHeadings(document: MarkdownDocument): PageHeading[] {
 }
 
 /**
- * Page lookup and lazy document loading, for an app that generated its content
- * with `generate()`.
- *
- * The app passes its own `import.meta.glob` of the generated page documents —
- * never eager, or every page of the site lands in the first chunk — and the
- * manifest's `PAGES`, which carries what the nav, search and pager need.
+ * A page's parsed document, loaded on demand, for an app that generated its content with
+ * `generate()`. The app passes its own `import.meta.glob` of the generated documents, never eager,
+ * and keeps the module that calls this out of its first chunk (a route's loader imports it): the
+ * glob's map has an entry per page, which grows with the site.
  */
-export function createPages(options: {
-  pages: readonly PageMeta[]
+export function createDocuments(options: {
   /** `import.meta.glob("<generatedDir>/pages/**\/*.json")`, lazy. */
   documents: Record<string, () => Promise<{ default: MarkdownDocument }>>
   /** The glob's key prefix, e.g. `"../generated/pages/"`. */
@@ -29,19 +26,33 @@ export function createPages(options: {
   /** The URL the docs live under. Default `/docs`. */
   basePath?: string
 }) {
-  const { pages, documents, prefix } = options
+  const { documents, prefix } = options
+  const base = options.basePath ?? "/docs"
+  return async function loadDocument(href: string): Promise<MarkdownDocument> {
+    const slug = href === base ? "index" : href.slice(base.length + 1)
+    const load = documents[`${prefix}${slug}.json`]
+    if (!load) throw new Error(`no generated document for ${href}`)
+    return (await load()).default
+  }
+}
+
+/**
+ * Page lookup, for an app that generated its content with `generate()`: from the manifest's
+ * `PAGES`, which carries what the nav, search and pager need. Documents load with
+ * `createDocuments()`.
+ */
+export function createPages(options: {
+  pages: readonly PageMeta[]
+  /** The URL the docs live under. Default `/docs`. */
+  basePath?: string
+}) {
+  const { pages } = options
   const base = options.basePath ?? "/docs"
   const byHref = new Map(pages.map((page) => [page.href, page]))
   /** A variant source once, at the URL its variants share, as the nav lists it. */
   const reading = pages
     .filter((page) => !page.variant || page.variant.default)
     .map((page) => (page.variant ? { ...page, href: page.variant.of } : page))
-
-  /** The file a page's document lives in, as the glob keys it. */
-  const moduleKey = (href: string) => {
-    const slug = href === base ? "index" : href.slice(base.length + 1)
-    return `${prefix}${slug}.json`
-  }
 
   return {
     findPage(href: string): PageMeta | undefined {
@@ -52,12 +63,6 @@ export function createPages(options: {
     pageHref(splat: string | undefined): string {
       const path = (splat ?? "").replace(/^\/+|\/+$/g, "")
       return path ? `${base}/${path}` : base
-    },
-
-    async loadDocument(href: string): Promise<MarkdownDocument> {
-      const load = documents[moduleKey(href)]
-      if (!load) throw new Error(`no generated document for ${href}`)
-      return (await load()).default
     },
 
     /**

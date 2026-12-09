@@ -160,8 +160,15 @@ export async function generate(config: DocsConfig): Promise<void> {
   const listed = (pages: readonly Built[]) =>
     pages.filter((page) => !page.meta.variant || page.meta.variant.default)
 
-  /** One search record per heading section, so a hit can link to the right anchor. */
-  function records(meta: PageMeta, document: MarkdownDocument): SearchRecord[] {
+  /**
+   * One search record per heading section, so a hit can link to the right anchor. The page's own
+   * record carries its description and its frontmatter's `keywords`, which only search reads.
+   */
+  function records(
+    meta: PageMeta,
+    document: MarkdownDocument,
+    keywords: readonly string[] = []
+  ): SearchRecord[] {
     const out: SearchRecord[] = []
     let heading: PageHeading | undefined
     let buffer: string[] = []
@@ -175,7 +182,10 @@ export async function generate(config: DocsConfig): Promise<void> {
         page: meta.title,
         section: meta.section,
         ...(heading ? { heading: heading.text } : {}),
-        text: `${heading ? "" : `${meta.description} `}${body}`.slice(0, 1200),
+        text: `${heading ? "" : `${[meta.description, ...keywords].join(" ")} `}${body}`.slice(
+          0,
+          1200
+        ),
       })
       buffer = []
     }
@@ -368,23 +378,24 @@ export async function generate(config: DocsConfig): Promise<void> {
       }
       const meta: PageMeta = {
         href: variant ? variantHref(variant.of, variant.id) : href(file),
-        file: relative(root, file),
         title: String(front.title),
         description: String(front.description),
         section,
         ...(parent ? { parent } : {}),
         order: typeof front.order === "number" ? front.order : 100,
         ...(front.status ? { status: front.status as PageMeta["status"] } : {}),
-        ...(Array.isArray(front.keywords) ? { keywords: front.keywords } : {}),
         ...(typeof front.kind === "string" ? { kind: front.kind } : {}),
         ...(front.new === true ? { new: true } : {}),
         ...(variant ? { variant } : {}),
       }
       // Search finds a variant source once, at the URL its variants share.
+      const keywords = Array.isArray(front.keywords)
+        ? front.keywords.map(String)
+        : []
       const found = !variant
-        ? records(meta, document)
+        ? records(meta, document, keywords)
         : variant.default
-          ? records({ ...meta, href: variant.of }, document)
+          ? records({ ...meta, href: variant.of }, document, keywords)
           : []
       pages.push({ meta, document, records: found, source })
     }
@@ -427,8 +438,6 @@ export async function generate(config: DocsConfig): Promise<void> {
     const item = (page: Built) => ({
       title: page.meta.title,
       href: page.meta.variant?.of ?? page.meta.href,
-      description: page.meta.description,
-      ...(page.meta.keywords ? { keywords: page.meta.keywords } : {}),
       ...(page.meta.kind ? { kind: page.meta.kind } : {}),
       ...(page.meta.new ? { new: true } : {}),
     })
@@ -478,8 +487,8 @@ type Packed =
   | {
       readonly of: string
       readonly default: string
-      // Partial: what a variant's own document changes (its \`file\`, where it has an override)
-      // is in that page's entry, not here.
+      // Partial: what a variant's override changes in its frontmatter is in that page's entry,
+      // not here.
       readonly shared: Partial<Omit<PageMeta, "href" | "variant">>
       readonly pages: readonly (readonly [
         id: string,

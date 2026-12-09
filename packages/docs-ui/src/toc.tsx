@@ -1,11 +1,10 @@
 /**
  * "On this page". The active entry is the last heading to have crossed near the
- * top of the viewport, so it follows reading position; a marker in the tab's
- * accent springs from entry to entry. Server-rendered with nothing active.
+ * top of the viewport, so it follows reading position; a mark in the section's
+ * colourway slides from entry to entry. Server-rendered with nothing active.
  */
-import { useEffect, useState } from "react"
-import { css, props as styleProps } from "@kirana-style/core"
-import { motion, useReducedMotion } from "motion/react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { css } from "@kirana-style/core"
 
 import type { PageHeading } from "@workspace/docs-core/types.ts"
 import {
@@ -14,6 +13,8 @@ import {
   fontWeight,
   theme,
   lineHeight,
+  reduced,
+  slide,
   spacing,
 } from "./tokens.ts"
 import { field } from "./kit/bloom.ts"
@@ -31,16 +32,21 @@ const styles = {
     color: theme.mutedForeground,
   }),
   // A plain list; a small field slides to the heading you are reading.
-  list: css({ display: "grid" }),
-  item: css({ position: "relative" }),
+  list: css({ position: "relative", display: "grid" }),
   // The mark that slides to the heading you are reading: a small field, the site's one ornament.
+  // Placed by its `translate` (the entry's middle, measured); it moves by transition once it has
+  // been drawn somewhere, so its first place is not slid into.
   marker: css({
     position: "absolute",
-    insetBlockStart: "calc(50% - 0.25rem)",
+    insetBlockStart: "-0.25rem",
     insetInlineStart: 0,
     width: "0.5rem",
     height: "0.5rem",
     borderRadius: "0.1875rem",
+    opacity: { base: 0, "[data-shown]": 1 },
+    transitionProperty: { base: "none", "[data-placed]": "translate" },
+    transitionDuration: { base: "350ms", [reduced]: "0s" },
+    transitionTimingFunction: slide,
   }),
   link: css({
     display: "block",
@@ -69,7 +75,8 @@ export function TableOfContents({
   way?: Colourway
 }) {
   const [active, setActive] = useState<string>()
-  const reduce = useReducedMotion()
+  const list = useRef<HTMLDivElement>(null)
+  const marker = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const elements = headings
@@ -90,33 +97,57 @@ export function TableOfContents({
     return () => window.removeEventListener("scroll", update)
   }, [headings])
 
+  // The mark to the active entry's middle, and again when the list's lines rewrap.
+  useLayoutEffect(() => {
+    const root = list.current
+    const mark = marker.current
+    if (!root || !mark) return
+    const place = () => {
+      const entry = active
+        ? root.querySelector<HTMLElement>(
+            `[data-heading="${CSS.escape(active)}"]`
+          )
+        : null
+      if (!entry) {
+        delete mark.dataset.shown
+        delete mark.dataset.placed
+        return
+      }
+      mark.style.translate = `0 ${entry.offsetTop + entry.offsetHeight / 2}px`
+      if (mark.dataset.placed === undefined) {
+        mark.dataset.shown = ""
+        // Drawn at its first place before it may slide from there.
+        void mark.offsetWidth
+        mark.dataset.placed = ""
+      }
+    }
+    place()
+    const observer = new ResizeObserver(place)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [active])
+
   if (headings.length === 0) return null
 
   return (
     <nav sx={styles.nav} aria-label="On this page">
       <p sx={styles.label}>On this page</p>
-      <div sx={styles.list}>
+      <div ref={list} sx={styles.list}>
+        <span
+          ref={marker}
+          aria-hidden="true"
+          sx={[field.base, field[way], styles.marker]}
+        />
         {headings.map((heading) => (
-          <div key={heading.id} sx={styles.item}>
-            {heading.id === active ? (
-              <motion.span
-                layoutId="docs-ui-toc-marker"
-                transition={
-                  reduce
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 350, damping: 30 }
-                }
-                {...styleProps(field.base, field[way], styles.marker)}
-              />
-            ) : null}
-            <a
-              href={`#${heading.id}`}
-              sx={[styles.link, heading.level > 2 ? styles.nested : null]}
-              data-active={heading.id === active ? "true" : undefined}
-            >
-              {heading.text}
-            </a>
-          </div>
+          <a
+            key={heading.id}
+            href={`#${heading.id}`}
+            sx={[styles.link, heading.level > 2 ? styles.nested : null]}
+            data-heading={heading.id}
+            data-active={heading.id === active ? "true" : undefined}
+          >
+            {heading.text}
+          </a>
         ))}
       </div>
     </nav>

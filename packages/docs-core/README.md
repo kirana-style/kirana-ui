@@ -45,11 +45,14 @@ await generate({
 At runtime:
 
 ```ts
-import { createPages } from "@workspace/docs-core/pages.ts"
+import { createDocuments, createPages } from "@workspace/docs-core/pages.ts"
 import { search } from "@workspace/docs-core/search.ts"
 
-export const { findPage, pageHref, loadDocument, neighbours } = createPages({
-  pages: PAGES,
+export const { findPage, pageHref, neighbours } = createPages({ pages: PAGES })
+
+// In a module of its own, which the docs route's loader imports when it runs: the glob's map has
+// an entry per page, so it stays out of every page's first chunk.
+export const loadDocument = createDocuments({
   documents: import.meta.glob("../generated/pages/**/*.json"),
   prefix: "../generated/pages/",
 })
@@ -59,7 +62,7 @@ export const { findPage, pageHref, loadDocument, neighbours } = createPages({
 
 Docs pages: `title`, `description`, `section` (required); `parent` (a group of the section), `order`,
 `status` (`planned` | `partial`), `kind` (`api` | `config` | `cli` | `diagnostics`, a badge in the
-sidebar), `keywords`. Blog posts: `title`, `summary`, `date`, `author`, `tags`, and optionally `cover`
+sidebar), `keywords` (words search finds the page by, in its search record alone). Blog posts: `title`, `summary`, `date`, `author`, `tags`, and optionally `cover`
 (an image URL) with `coverAlt`.
 
 ## Markdown
