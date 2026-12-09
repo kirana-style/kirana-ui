@@ -3,11 +3,11 @@
  * table of contents, and the headings a link scrolls to.
  */
 
-/** The bar: the logo, the search and the actions. */
-export const BAR = "3.5rem"
+/** The bar: the logo, the sections, the search and the actions. */
+export const BAR = "4rem"
 
-/** The tab row under the bar, from lg up; below lg the tabs are in the menu sheet. */
-export const TABS = "2.75rem"
+/** The sections are in the bar itself, so no second row: kept for what adds the two. */
+export const TABS = "0rem"
 
 /** Everything sticky at the top from lg up: the bar and the tab row. */
 export const DOCS_CHROME = `calc(${BAR} + ${TABS})`

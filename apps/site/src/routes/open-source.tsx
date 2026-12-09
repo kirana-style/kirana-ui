@@ -10,6 +10,7 @@ import {
 
 import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
+import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
 
 /** `/open-source`, as the Kirana site's: why Kirana UI is free, and how to take part. */
@@ -39,6 +40,18 @@ function OpenSource() {
           </>
         }
         lede="Kirana UI is MIT licensed and built in public, part of Kirana. Every component you install is a file in your project, yours to change."
+        art={
+          <ListArt
+            title="Four principles"
+            note="MIT"
+            rows={[
+              ["The code stays free", "01"],
+              ["Yours once installed", "02"],
+              ["Upstream, credited", "03"],
+              ["Checked in the open", "04"],
+            ]}
+          />
+        }
       />
       <PageSection number="01" label="Principles" title="Four principles">
         <CardGrid cols={4}>

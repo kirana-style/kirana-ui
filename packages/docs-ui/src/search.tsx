@@ -6,7 +6,7 @@
  * This module is the triggers and the hotkey; the dialog (`search-dialog.tsx`, with cmdk) loads on
  * the first open, and is fetched ahead when the pointer or the focus reaches a trigger.
  */
-import { Suspense, lazy, useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { css } from "@kirana-style/core"
 import { Search01Icon } from "@hugeicons/core-free-icons"
 
@@ -17,10 +17,10 @@ import {
   alpha,
   duration,
   fontSize,
+  theme,
   lineHeight,
   radius,
   spacing,
-  theme,
 } from "./tokens.ts"
 
 import { useDocs } from "./provider.tsx"
@@ -34,13 +34,13 @@ const styles = {
     width: "100%",
     alignItems: "center",
     gap: spacing[2],
-    height: spacing[8],
-    borderRadius: radius.lg,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: { base: theme.background, ":hover": alpha.muted50 },
-    paddingInline: spacing["2.5"],
+    height: "2.25rem",
+    borderRadius: "0.625rem",
+    backgroundColor: {
+      base: theme.muted,
+      ":hover": `color-mix(in oklab, ${theme.foreground} 6%, ${theme.muted})`,
+    },
+    paddingInline: spacing[3],
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
     color: theme.mutedForeground,

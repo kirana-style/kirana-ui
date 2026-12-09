@@ -9,16 +9,11 @@
  */
 import { useEffect, useState } from "react"
 import { css } from "@kirana-style/core"
-
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import { combinationList, useCombination } from "../combination.ts"
 import { useDocs } from "../provider.tsx"
-import { spacing, theme } from "../tokens.ts"
+import { theme, spacing } from "../tokens.ts"
 import { CombinationPicker } from "./preview.tsx"
 import { CodeBlock } from "./code-block.tsx"
 
@@ -150,13 +145,13 @@ export function ComponentCode({
           onValueChange={(value) => setChosen(Number(value))}
           sx={styles.files}
         >
-          <TabsList variant="line">
+          <SwitchList>
             {files.map((file, index) => (
-              <TabsTrigger key={file.file} value={String(index)}>
+              <SwitchTab key={file.file} value={String(index)}>
                 {file.file.split("/").pop()}
-              </TabsTrigger>
+              </SwitchTab>
             ))}
-          </TabsList>
+          </SwitchList>
         </Tabs>
       ) : null}
       {shown ? (

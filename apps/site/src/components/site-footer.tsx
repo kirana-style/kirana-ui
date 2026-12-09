@@ -11,8 +11,6 @@ import { KiranaMark, Wordmark } from "@/components/header/brand"
 import { FOOTER } from "@/components/header/nav"
 import { SERIF } from "@/components/kirana-type"
 import { Rail } from "@/components/page/rail"
-import { useScene } from "@/components/page/scene-context"
-import { ScenePixels } from "@/components/scenery/scene-pixels"
 import {
   breakpoint,
   fontFamily,
@@ -95,15 +93,9 @@ const styles = {
     textDecorationLine: "none",
     color: { base: theme.mutedForeground, ":hover": theme.foreground },
   }),
-  // The scene: the rail's width, dissolving up into the links.
-  scene: css({
-    position: "relative",
-    height: { base: "9rem", [breakpoint.md]: "13rem" },
-  }),
 }
 
 export function SiteFooter() {
-  const scene = useScene()
   return (
     <footer sx={styles.footer}>
       <Rail sx={styles.inner}>
@@ -135,9 +127,6 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
-      </Rail>
-      <Rail sx={styles.scene}>
-        <ScenePixels scene={scene} dissolve="up" fade={0.85} />
       </Rail>
     </footer>
   )

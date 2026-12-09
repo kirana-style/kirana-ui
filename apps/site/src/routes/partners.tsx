@@ -8,6 +8,7 @@ import {
 import { SecondaryCta } from "@/components/cta"
 import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
+import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
 
 /** `/partners`, as the Kirana site's: the services Kirana UI is built and served on. */
@@ -36,6 +37,17 @@ function Partners() {
           </>
         }
         lede="Kirana UI runs on the same services as Kirana. Kirana's partners, and how to become one, are on its own page."
+        art={
+          <ListArt
+            title="Runs on"
+            note="3 services"
+            rows={[
+              ["Cloudflare Workers", "serves"],
+              ["GitHub", "holds and checks"],
+              ["npm", "publishes"],
+            ]}
+          />
+        }
         actions={
           <SecondaryCta
             render={

@@ -5,44 +5,55 @@
  */
 import { css } from "@kirana-style/core"
 
+import { field } from "@workspace/docs-ui/kit/bloom.ts"
+
 import { DISPLAY, SERIF } from "@/components/kirana-type"
-import { fontFamily, fontWeight, space } from "@workspace/registry/core/scales"
+import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-import { hue } from "./hue"
 
 const styles = {
-  head: css({ display: "grid", gap: space[4] }),
+  // From `lg`, two columns: the chapter's name in the margin, its title and lede beside it.
+  head: css({
+    display: "grid",
+    alignItems: "start",
+    columnGap: space[8],
+    rowGap: space[4],
+    gridTemplateColumns: {
+      base: "minmax(0, 1fr)",
+      [breakpoint.lg]: "13rem minmax(0, 1fr)",
+    },
+  }),
+  body: css({ display: "grid", gap: space[4], minWidth: 0 }),
   labelRow: css({
     display: "flex",
     alignItems: "center",
-    gap: space[3],
+    gap: space["2.5"],
     minWidth: 0,
+    paddingBlockStart: { [breakpoint.lg]: "0.875rem" },
     fontFamily: fontFamily.mono,
     fontSize: "0.6875rem",
     lineHeight: "1.45",
-    letterSpacing: "0.04em",
+    letterSpacing: "0.08em",
     textTransform: "uppercase",
   }),
-  number: css({ color: hue.base, fontWeight: fontWeight.medium }),
+  // The mark beside a chapter's name: a small field of colour.
+  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: "0.25rem" }),
+  number: css({ color: theme.mutedForeground }),
   name: css({ color: theme.foreground, whiteSpace: "nowrap" }),
-  rule: css({
-    flex: "1 1 auto",
-    minWidth: space[6],
-    height: "1px",
-    backgroundColor: theme.border,
-  }),
   title: css({
-    maxWidth: "48rem",
+    margin: 0,
+    maxWidth: "46rem",
     fontFamily: SERIF,
     fontSize: DISPLAY.title.fontSize,
     lineHeight: DISPLAY.title.lineHeight,
     letterSpacing: DISPLAY.title.letterSpacing,
-    fontWeight: 400,
+    fontWeight: 500,
     color: theme.foreground,
     textWrap: "balance",
   }),
   lede: css({
-    maxWidth: "42rem",
+    margin: 0,
+    maxWidth: "40rem",
     fontSize: DISPLAY.lede.fontSize,
     lineHeight: DISPLAY.lede.lineHeight,
     color: theme.mutedForeground,
@@ -65,13 +76,17 @@ export function Chapter({
     <div sx={styles.head}>
       {label ? (
         <div sx={styles.labelRow}>
+          <span sx={[field.base, field.dawn, styles.bud]} aria-hidden="true" />
           {number ? <span sx={styles.number}>{number}</span> : null}
           <span sx={styles.name}>{label}</span>
-          <span sx={styles.rule} aria-hidden="true" />
         </div>
-      ) : null}
-      <h2 sx={styles.title}>{title}</h2>
-      {lede ? <p sx={styles.lede}>{lede}</p> : null}
+      ) : (
+        <span />
+      )}
+      <div sx={styles.body}>
+        <h2 sx={styles.title}>{title}</h2>
+        {lede ? <p sx={styles.lede}>{lede}</p> : null}
+      </div>
     </div>
   )
 }

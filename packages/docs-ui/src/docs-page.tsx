@@ -1,17 +1,18 @@
 /**
  * One docs page: where it sits (tab › section), the copy-page menu and the previous and next
  * pages' arrows above the article, those two pages again below it, the table of contents beside
- * it on wide screens. The arrows and the pager are shadcn/ui's: secondary buttons, the pager's
- * named.
+ * it on wide screens. The arrows are shadcn/ui's secondary icon buttons (kirana-ui's); the pager
+ * is the Kirana site's cards, which lift on hover.
  */
 import { css } from "@kirana-style/core"
 import {
+  ArrowLeft01Icon,
   ArrowLeft02Icon,
   ArrowRight01Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons"
-
 import type { PageHeading, PageMeta } from "@workspace/docs-core/types.ts"
+import { pane, field } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
@@ -19,28 +20,32 @@ import {
   duration,
   fontSize,
   fontWeight,
-  lineHeight,
-  radius,
-  spacing,
   theme,
+  lineHeight,
+  spacing,
 } from "./tokens.ts"
-
-import { accent } from "./accent.ts"
 import { CopyPage } from "./copy-page.tsx"
 import { WidthToggle } from "./width-toggle.tsx"
 import { DOCS_CHROME } from "./chrome.ts"
-import { tabFor, useDocs, useDocsChrome } from "./provider.tsx"
+import {
+  tabFor,
+  SectionWay,
+  useDocs,
+  useDocsChrome,
+  wayOfTab,
+} from "./provider.tsx"
 import { PageContext } from "./page-context.ts"
 import { TableOfContents } from "./toc.tsx"
 
 const styles = {
   grid: css({
     display: "grid",
-    gap: spacing[10],
-    paddingInline: { base: spacing[5], [breakpoint.md]: spacing[10] },
+    gap: spacing[12],
+    paddingInline: { base: spacing[5], [breakpoint.md]: spacing[12] },
     // The first line of each column (the sidebar's first label, the breadcrumb, "On this
     // page") sits the same distance under the chrome.
-    paddingBlock: spacing[8],
+    paddingBlockStart: spacing[6],
+    paddingBlockEnd: spacing[16],
     gridTemplateColumns: {
       base: "minmax(0, 1fr)",
       [breakpoint.xl]: "minmax(0, 1fr) 15rem",
@@ -59,7 +64,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     gap: spacing[3],
-    marginBlockEnd: spacing[4],
+    marginBlockEnd: spacing[8],
   }),
   lead: css({ display: "flex", alignItems: "center", gap: spacing[3] }),
   tools: css({ display: "flex", alignItems: "center", gap: spacing[2] }),
@@ -69,13 +74,11 @@ const styles = {
     placeItems: "center",
     width: spacing[10],
     height: spacing[10],
-    borderRadius: radius.lg,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    boxShadow: "0 1px 2px rgb(0 0 0 / 0.05)",
+    borderRadius: "0.625rem",
+    backgroundColor: theme.muted,
   }),
+  // The section's mark: a small field in the section's own colourway.
+  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: "0.25rem" }),
   // Tab › section: the tab links to its first page, the section is where you are.
   crumbs: css({
     display: "flex",
@@ -92,13 +95,13 @@ const styles = {
     transitionProperty: "color",
     transitionDuration: duration[150],
   }),
-  crumbHere: css({ fontWeight: fontWeight.medium, color: accent.base }),
+  crumbHere: css({ color: theme.foreground }),
   railFooter: css({ marginBlockStart: spacing[8] }),
   rail: css({
     display: { base: "none", [breakpoint.xl]: "block" },
     position: "sticky",
     // Under the bar and the tab row, which are both sticky from lg up.
-    insetBlockStart: `calc(${DOCS_CHROME} + ${spacing[6]})`,
+    insetBlockStart: `calc(${DOCS_CHROME} + ${spacing[4]})`,
     alignSelf: "start",
     // Centres "On this page" on the breadcrumb's row, which the copy button makes taller.
     paddingBlockStart: spacing[2],
@@ -106,33 +109,67 @@ const styles = {
     overflowY: "auto",
     scrollbarWidth: "thin",
   }),
-  // shadcn/ui's `hidden h-16 w-full items-center gap-2 sm:flex`, under the article.
   pager: css({
-    display: { base: "none", [breakpoint.sm]: "flex" },
-    alignItems: "center",
-    gap: spacing[2],
-    height: spacing[16],
-    marginBlockStart: spacing[6],
+    display: "grid",
+    gap: spacing[3],
+    marginBlockStart: spacing[14],
+    gridTemplateColumns: { base: "minmax(0, 1fr)", [breakpoint.sm]: "1fr 1fr" },
   }),
-  // A secondary button, `size="sm"`, without its shadow.
+  // The site's card hover: the border stays, the card lifts.
   pagerLink: css({
-    display: "inline-flex",
+    display: "grid",
+    gridTemplateColumns: "auto minmax(0, 1fr)",
     alignItems: "center",
-    gap: spacing["1.5"],
-    height: spacing[8],
-    paddingInline: spacing["2.5"],
-    borderRadius: radius.md,
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.sm,
-    fontWeight: fontWeight.medium,
-    color: theme.secondaryForeground,
-    backgroundColor: { base: theme.secondary, ":hover": alpha.secondary80 },
+    columnGap: spacing[4],
+    borderRadius: "1rem",
+    backgroundColor: theme.background,
+    boxShadow: `inset 0 0 0 1px ${theme.border}`,
+    padding: spacing[3],
     textDecorationLine: "none",
-    whiteSpace: "nowrap",
-    transitionProperty: "background-color",
-    transitionDuration: duration[150],
+    translate: { base: "0 0", ":hover": "0 -2px" },
+    transitionProperty: "translate",
+    transitionDuration: {
+      base: duration[200],
+      "@media (prefers-reduced-motion: reduce)": "0s",
+    },
   }),
-  pagerNext: css({ marginInlineStart: "auto" }),
+  // Where the link leads, as a small field in that page's colourway with the arrow on a tile.
+  pagerChip: css({
+    display: "grid",
+    placeItems: "center",
+    width: "3.5rem",
+    height: "3.5rem",
+    borderRadius: "0.75rem",
+  }),
+  pagerTile: css({
+    display: "grid",
+    placeItems: "center",
+    width: "1.75rem",
+    height: "1.75rem",
+    borderRadius: "0.5rem",
+  }),
+  pagerCopy: css({ display: "grid", gap: spacing[1], minWidth: 0 }),
+  pagerNext: css({
+    textAlign: "end",
+    gridColumn: { base: "auto", [breakpoint.sm]: "2" },
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+  }),
+  pagerLabel: css({
+    display: "flex",
+    alignItems: "center",
+    gap: spacing[1],
+    fontSize: "0.75rem",
+    lineHeight: "1rem",
+    color: theme.mutedForeground,
+  }),
+  pagerNextLabel: css({ justifyContent: "flex-end" }),
+  pagerTitle: css({
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
+    fontWeight: fontWeight.medium,
+    letterSpacing: "-0.015em",
+    color: theme.foreground,
+  }),
   // The arrows beside "Copy page": secondary icon buttons, `size-8 md:size-7`.
   arrows: css({ display: "flex", gap: spacing[2] }),
   arrow: css({
@@ -140,7 +177,7 @@ const styles = {
     placeItems: "center",
     width: { base: spacing[8], [breakpoint.md]: spacing[7] },
     height: { base: spacing[8], [breakpoint.md]: spacing[7] },
-    borderRadius: radius.md,
+    borderRadius: "0.5rem",
     color: theme.secondaryForeground,
     backgroundColor: { base: theme.secondary, ":hover": alpha.secondary80 },
     transitionProperty: "background-color",
@@ -174,6 +211,10 @@ export function DocsPage({
         <div sx={styles.top}>
           <span sx={styles.lead}>
             {logo ? <span sx={styles.logo}>{logo}</span> : null}
+            <span
+              sx={[field.base, field[wayOfTab(tabs, tab)], styles.bud]}
+              aria-hidden="true"
+            />
             <nav sx={styles.crumbs} aria-label="Breadcrumb">
               {/* A section named like its tab (Frameworks, Project) is said once. */}
               {tab && tab.label !== section ? (
@@ -214,24 +255,48 @@ export function DocsPage({
             </span>
           </span>
         </div>
-        <PageContext value={meta}>{children}</PageContext>
+        <SectionWay value={wayOfTab(tabs, tab)}>
+          <PageContext value={meta}>{children}</PageContext>
+        </SectionWay>
         <nav sx={styles.pager} aria-label="Pagination">
           {previous ? (
             <Link href={previous.href} sx={styles.pagerLink}>
-              <Icon icon={ArrowLeft02Icon} size="1rem" />
-              {previous.title}
+              <span
+                sx={[field.base, field[wayOfTab(tabs, tab)], styles.pagerChip]}
+                aria-hidden="true"
+              >
+                <span sx={[pane, styles.pagerTile]}>
+                  <Icon icon={ArrowLeft01Icon} size="0.875rem" />
+                </span>
+              </span>
+              <span sx={styles.pagerCopy}>
+                <span sx={styles.pagerLabel}>Previous</span>
+                <span sx={styles.pagerTitle}>{previous.title}</span>
+              </span>
             </Link>
           ) : null}
           {next ? (
             <Link href={next.href} sx={[styles.pagerLink, styles.pagerNext]}>
-              {next.title}
-              <Icon icon={ArrowRight02Icon} size="1rem" />
+              <span sx={styles.pagerCopy}>
+                <span sx={[styles.pagerLabel, styles.pagerNextLabel]}>
+                  Next
+                </span>
+                <span sx={styles.pagerTitle}>{next.title}</span>
+              </span>
+              <span
+                sx={[field.base, field[wayOfTab(tabs, tab)], styles.pagerChip]}
+                aria-hidden="true"
+              >
+                <span sx={[pane, styles.pagerTile]}>
+                  <Icon icon={ArrowRight01Icon} size="0.875rem" />
+                </span>
+              </span>
             </Link>
           ) : null}
         </nav>
       </article>
       <aside sx={styles.rail}>
-        <TableOfContents headings={headings} />
+        <TableOfContents headings={headings} way={wayOfTab(tabs, tab)} />
         {railFooter ? <div sx={styles.railFooter}>{railFooter}</div> : null}
       </aside>
     </div>

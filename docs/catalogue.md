@@ -483,47 +483,57 @@ Project (`kirana-style ui preset`). The bases' official marks are docs-ui's
 `base-logos.tsx`, shared with the docs' base switch; the frameworks' are its `framework-logos.ts`. A framed preview is created once the page
 has hydrated, so it loads once; it follows the colour mode through the theme provider's channel.
 `?theme=` is the colour mode when its value is `light`, `dark` or `system`, and the design's
-colour theme otherwise. The site's chrome is the Kirana site's, at the maintainer's call. The header: the petal K and
-the wordmark ("kirana ui", Crimson Pro's italic, where Kirana writes "kirana style"); Components,
+colour theme otherwise. The site's chrome is the Kirana site's, at the maintainer's call, in its Bloom design: a plain
+page in one neutral sans, and colour only inside cards, each a field of several colours run into
+each other with film grain, drawn in CSS (docs-ui's `kit/bloom.ts`: `field.<colourway>`, `wayOf`,
+`pane`, `tone`; nine colourways, ember to night), what the product does standing on a white pane in
+front of a field. The header: the petal K in the brand's blue (cyan, blue and indigo, a gradient a
+part, as the favicon) and the name ("kirana ui" in Oxanium, "kirana" semibold and "ui" muted,
+where Kirana writes "kirana style"; `components/header/brand.tsx`); Components,
 Blocks and Charts as links of their own (Kirana UI is its components); Frameworks (each framework
 with its mark and bases, the reader's ticked: choosing one saves it for the whole site and opens a
 component's page in it, `components/frameworks.tsx`); Docs (Colors with it) and Community
-as mega menus (`components/header/`, featured destinations on the Kirana site's landscapes,
-`public/scenes/`, titled columns of links, the panels loaded on demand); then search, the GitHub
+as mega menus (`components/header/`, featured destinations on fields, titled columns of links,
+the panels loaded on demand); then search, the GitHub
 mark, the sponsor heart and **Create**, the pill in the place of Kirana's Quick start
 (`components/cta.tsx`, the one label for starting a project); below `lg` a sheet. The docs bar
-keeps to the brand and its actions, as the Kirana site's docs do (no menus; its tab row is the
-docs' own sections), the reader's framework first among the actions (`FrameworkMenu`, a dropdown
+keeps to the brand, the docs' own sections and its actions, as the Kirana site's docs do (no
+menus, no second row: each section a tab in the bar with a small field of its colourway, which the
+breadcrumb, the sidebar's labels and current page and the contents' mark repeat; a callout is a
+white card in a rim of its kind's colourway; the pager's two links each carry a small field), the
+reader's framework first among the actions (`FrameworkMenu`, a dropdown
 with the header menu's rows). Under a component page's title: its framework, and a switch of that
 framework's bases the page has (docs-ui's `markdown/frameworks.tsx`). Outside the docs and `/create`, the header, every section and the footer
 stand in the page's rail (`components/page/rail.tsx`, Kirana's `Rail`: a centred column, 80rem at
 most, ruled on both sides from `md` up, each section's bottom border crossing the rules); the
 home page's showcase is the one band that runs across it, to the page's edges; the footer's top
 rule closes it. Each page stands in a scene (`components/header/nav.ts`'s
-`SCENES`, `Page`'s `scene`): its picture (the hero's and the footer's), and its hue
-(`components/page/hue.ts`, the Kirana site's scene hues), which tints the hero's pixel and italic
-word, the chapters' numbers, Create's chip and the engine's tile. The home page stands in the
+`SCENES`, `Page`'s `scene`), named after the Kirana site's places though no picture is drawn: its
+colourway (`wayOf`, the field of its hero and its mark) and its hue
+(`components/page/hue.ts`), which tints the chapters' numbers and Create's chip. The home page stands in the
 heritage street (terracotta), the blocks in the rock garden (tea), the charts by still water
 (lake), the colours at city dusk, the project pages in the old hall and the golden fields (ochre).
 Each menu glyph and featured card takes the hue of the page it leads to; the Docs menu's featured
 cards stand in misty hills and by the turquoise lake, scenes the Kirana site's menus do not show. The hue gives way to the
 design's primary once the customizer picks a hued colour theme (blue, rose …); under the greys it
-stays the page's. A scene's canvas is hidden when WebGL will not draw it (none, or in software),
-so the plain picture shows. The home page opens with Kirana's hero
-(`components/home/hero.tsx`: the claim in Kirana's display face, EB Garamond with its italic,
-`components/kirana-type.ts`; Create and Get started; the heritage street in pixels with Kirana's
-"one engine" drawing, `components/scenery/kit.tsx`: the engine on top and the frameworks only in
-a row under it, React, Vue, Svelte, Solid and Angular, each named and its tile's title naming its
-base, a wire fanning down to each, as the Kirana site's agent-skills drawing; a meta-framework is
-its framework's and a build tool belongs to none, so neither has a mark). Under the hero, the "for agents" chapter (`components/home/agents.tsx`): a picture card per thing an agent does with Kirana UI (Build, Drive, Compose), in the Kirana site's card (`components/page/illustrated-card.tsx`: the drawing inset in the card's frame, concentric corners, a title with a mono note at its end, a line of text, pill links; with `row`, the drawing beside the words between `md` and `xl`). The drawings use the kit's `Window` (a bar and rows; `glow`, or `dashed` for what is not built), `Row` (`typed` for a terminal's looping lines, `field` for a name and its value, `lit`), `T` for a tone, `Caret`, `Pill` and `Line`, and a `Tile` with an icon. A drawing wider than its card is shrunk with `zoom`, which shrinks its layout too. Every command and call drawn is on the docs page its card links to, and the terminal's JSON is what `kirana-style check --format json` prints. Under the cards the bridge runs: the registry's `agent-bridge-demo` (`registry/bases/react-kirana/examples`, a settings form beside what `snapshot()` reads from it, five fixed steps through `act`, a step marked `data-agent-confirm` that asks the person, Undo), framed in the reader's design like the showcase; the bridge's docs page opens with the same demo. Beside it, `agent-bridge-form` is the plain settings screen the bridge is measured on (`benchmarks/agent`: the task, the prompts for a browser tool and for the bridge's three tools, `bridge.ts` and `check.ts`, every run in `results.json` and what the numbers do not show in its README). `scripts/agent-bridge-bases.ts` adds the bridge to each base's own demos in the built site and prints, per framework and base, whether each kind of control is found, named and acted on: the table on the bridge's page. The builder also writes the registry as an A2UI catalog (`registry/a2ui/manifest.ts`, the components an agent may compose with their real props and variants, each checked against the markup and the style modules; `packages/builder/src/a2ui.ts` writes `/r/a2ui/manifest.json` and `/r/a2ui/catalog.json`, validated by A2UI's own schema, loader and payload validator): a catalog only, no renderer. Copy Prompt (`components/copy-prompt.tsx`; `<!-- ::copy-prompt -->` in a docs page) is a button on the hero and in the docs that opens `CopyPromptDialog` (`create-dialogs.tsx`, loaded when first pressed): Get Code's choices, every one (the framework, its template and its base, the monorepo, what lints, formats and type-checks it, the pointer and right-to-left, drawn by the `ProjectOptions` both dialogs share), and under them the prompt for a coding agent, per package manager, from `@workspace/create/prompt.ts` (`agentPrompt`: the one `init --template` command, the skills by name (the primitives' skill too on its base), the project's own `AGENTS.md` to read (every skeleton has one, and a `README.md`, from `@workspace/create/guide.ts`), a first component, the base's own direction provider when the project reads right to left (`RTL_PROVIDERS` in the catalog), the checks, and to stop where a step fails). It takes the page's design and changes no page. Both it and Get Code offer the package managers as docs-ui's `PackageManagerTabs` (the install blocks' pills, with their logos) and follow `usePackageManager`, the choice the install blocks remember; the catalog's `RUNNERS` is docs-core's `PACKAGE_MANAGERS`. The chrome's corners are the design's:
+stays the page's. The home page opens with its hero
+(`components/home/hero.tsx`: the headline in Geist with its second thought in grey,
+`components/kirana-type.ts`, the lede and the way in, Create, Copy Prompt and Get started, at the
+row's end; then one field with what a project gets on a pane in front of it: the command, the
+file it writes and the import, the same on every framework, and the five frameworks as tiles on
+the field, choosing one changing the file). The other pages' heroes show their own subject on a
+pane in front of a field (`components/page/hero-art.tsx`: a block in outline, a bar chart, the
+first palette's shades, a list); a block's preview is a pane on a field in that block's
+colourway, a chart's card opens with a band of field, and on `/create` and `/typeset` the preview
+is a pane inset in a field. Under the hero, the "for agents" chapter (`components/home/agents.tsx`): a picture card per thing an agent does with Kirana UI (Build, Drive, Compose), in the Kirana site's picture card (`components/page/illustrated-card.tsx`: a field of its own colourway with a pane on it, inset in the card's frame, concentric corners, a title with a mono note at its end, a line of text, pill links; with `row`, the drawing beside the words between `md` and `xl`). The drawings use the kit's `Window` (a bar and rows; `glow`, or `dashed` for what is not built), `Row` (`typed` for a terminal's looping lines, `field` for a name and its value, `lit`), `T` for a tone, `Caret`, `Pill` and `Line`, and a `Tile` with an icon. A drawing wider than its card is shrunk with `zoom`, which shrinks its layout too. Every command and call drawn is on the docs page its card links to, and the terminal's JSON is what `kirana-style check --format json` prints. Under the cards the bridge runs: the registry's `agent-bridge-demo` (`registry/bases/react-kirana/examples`, a settings form beside what `snapshot()` reads from it, five fixed steps through `act`, a step marked `data-agent-confirm` that asks the person, Undo), framed in the reader's design like the showcase; the bridge's docs page opens with the same demo. Beside it, `agent-bridge-form` is the plain settings screen the bridge is measured on (`benchmarks/agent`: the task, the prompts for a browser tool and for the bridge's three tools, `bridge.ts` and `check.ts`, every run in `results.json` and what the numbers do not show in its README). `scripts/agent-bridge-bases.ts` adds the bridge to each base's own demos in the built site and prints, per framework and base, whether each kind of control is found, named and acted on: the table on the bridge's page. The builder also writes the registry as an A2UI catalog (`registry/a2ui/manifest.ts`, the components an agent may compose with their real props and variants, each checked against the markup and the style modules; `packages/builder/src/a2ui.ts` writes `/r/a2ui/manifest.json` and `/r/a2ui/catalog.json`, validated by A2UI's own schema, loader and payload validator): a catalog only, no renderer. Copy Prompt (`components/copy-prompt.tsx`; `<!-- ::copy-prompt -->` in a docs page) is a button on the hero and in the docs that opens `CopyPromptDialog` (`create-dialogs.tsx`, loaded when first pressed): Get Code's choices, every one (the framework, its template and its base, the monorepo, what lints, formats and type-checks it, the pointer and right-to-left, drawn by the `ProjectOptions` both dialogs share), and under them the prompt for a coding agent, per package manager, from `@workspace/create/prompt.ts` (`agentPrompt`: the one `init --template` command, the skills by name (the primitives' skill too on its base), the project's own `AGENTS.md` to read (every skeleton has one, and a `README.md`, from `@workspace/create/guide.ts`), a first component, the base's own direction provider when the project reads right to left (`RTL_PROVIDERS` in the catalog), the checks, and to stop where a step fails). It takes the page's design and changes no page. Both it and Get Code offer the package managers as docs-ui's `PackageManagerTabs` (the install blocks' pills, with their logos) and follow `usePackageManager`, the choice the install blocks remember; the catalog's `RUNNERS` is docs-core's `PACKAGE_MANAGERS`. The chrome's corners are the design's:
 the pills keep the registry Button's corner, the menus, cards, tiles and pictures derive theirs
 from the radius tokens, concentric where one sits in another, square under Lyra and Sera. The project pages, `/open-source`,
 `/license`, `/sponsor` and `/partners`, are Kirana's page layout (`components/page/`: a hero with
 its scene, numbered chapters, cards), not the docs layout; Contributing is a docs page, and the home, blocks, charts and
 colours pages end with Kirana's footer (`components/site-footer.tsx`: the brand, the licence, the
-colour mode as Kirana's pill with its `D` chip, three link groups, the landscape dissolving up). The landscapes are drawn with
-`components/scenery/scene-pixels.tsx`, from the Kirana site's, in WebGL with the plain picture
-until it draws. The chrome carries the Kirana brand; the components and their pages still follow
+colour mode as Kirana's pill with its `D` chip, three link groups). Where a page showed its
+landscape it shows its field (`components/scenery/scene-pixels.tsx`, a field by the scene's name).
+The chrome carries the Kirana brand; the components and their pages still follow
 shadcn/ui. The header carries the docs' search on every page (⌘K; a field from `xl`, an icon below), its
 dialog loaded on first open. The home page is upstream's: the hero, its two calls to action (Get
 Started, New Project), and the showcase (`components/showcase/`): each framework's preview app's

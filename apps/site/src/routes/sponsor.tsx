@@ -8,6 +8,7 @@ import {
 import { SecondaryCta } from "@/components/cta"
 import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
+import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
 
 const KIRANA_SPONSORS = "https://kirana.style/sponsors"
@@ -39,6 +40,18 @@ function Sponsor() {
           </>
         }
         lede="Kirana UI is part of Kirana, built by the same people. Sponsoring Kirana supports both: the compiler, its installer and this registry."
+        art={
+          <ListArt
+            title="Sponsor Kirana"
+            note="4 channels"
+            rows={[
+              ["GitHub Sponsors", "01"],
+              ["Open Collective", "02"],
+              ["Polar", "03"],
+              ["Invoice", "04"],
+            ]}
+          />
+        }
         actions={
           <SecondaryCta
             render={

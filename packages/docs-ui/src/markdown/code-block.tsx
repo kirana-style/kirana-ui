@@ -20,11 +20,11 @@ import { css } from "@kirana-style/core"
 import {
   Cancel01Icon,
   CommandLineIcon,
-  Copy01Icon,
   File01Icon,
   SourceCodeIcon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons"
+import { CopyMark, useCopied } from "../kit/copy-mark.tsx"
 
 import type { Sx } from "@workspace/registry/lib/sx"
 import { Icon } from "@workspace/shell/icon"
@@ -35,10 +35,10 @@ import {
   fontFamily,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
-  theme,
 } from "../tokens.ts"
 
 const SHELL = new Set(["sh", "shell", "bash", "zsh", "console"])
@@ -47,12 +47,9 @@ const styles = {
   root: css({
     position: "relative",
     marginBlockEnd: spacing[5],
-    borderRadius: "1.125rem",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: alpha.muted50,
-    padding: "3px",
+    // A quiet tile on the page: the file's name over its code, with no frame.
+    borderRadius: "0.875rem",
+    backgroundColor: theme.muted,
   }),
   header: css({
     display: "flex",
@@ -88,11 +85,6 @@ const styles = {
   }),
   panel: css({
     overflowX: "auto",
-    borderRadius: "0.875rem",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.background,
     scrollbarWidth: "thin",
   }),
   // A terminal window: the site's card, a title bar with traffic lights.
@@ -101,12 +93,7 @@ const styles = {
     marginBlockEnd: spacing[5],
     overflow: "hidden",
     borderRadius: "0.875rem",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    boxShadow:
-      "0 1px 2px rgb(0 0 0 / 0.05), 0 16px 32px -20px rgb(0 0 0 / 0.28)",
+    backgroundColor: theme.muted,
   }),
   terminalBar: css({
     display: "flex",
@@ -118,7 +105,6 @@ const styles = {
     borderBlockEndWidth: "1px",
     borderBlockEndStyle: "solid",
     borderBlockEndColor: theme.border,
-    backgroundColor: alpha.muted50,
     color: theme.mutedForeground,
   }),
   lights: css({ display: "flex", gap: "6px", marginInlineEnd: spacing[1] }),
@@ -211,11 +197,11 @@ const styles = {
 }
 
 /** The three window controls, in macOS's colours. */
-const LIGHTS = [
-  css({ backgroundColor: "#ff5f57" }),
-  css({ backgroundColor: "#febc2e" }),
-  css({ backgroundColor: "#28c840" }),
-]
+// A window's three dots, uncoloured: colour on this site is the sky's.
+const DOT = css({
+  backgroundColor: "color-mix(in oklab, currentColor 28%, transparent)",
+})
+const LIGHTS = [DOT, DOT, DOT]
 
 export function TrafficLights() {
   return (
@@ -466,20 +452,15 @@ function TerminalBlock({
 }
 
 export function CopyButton({ source, sx }: { source: string; sx?: Sx }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, copy] = useCopied(1500)
   return (
     <button
       type="button"
       aria-label={copied ? "Copied" : "Copy code"}
       sx={[styles.copy, sx]}
-      onClick={() => {
-        void navigator.clipboard.writeText(source).then(() => {
-          setCopied(true)
-          setTimeout(() => setCopied(false), 1500)
-        })
-      }}
+      onClick={() => copy(source)}
     >
-      <Icon icon={copied ? Tick02Icon : Copy01Icon} size="0.875rem" />
+      <CopyMark copied={copied} />
     </button>
   )
 }

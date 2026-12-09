@@ -1,11 +1,12 @@
 import * as React from "react"
-import { Link, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { css } from "@kirana-style/core"
 
 import { ColorPalette } from "@/components/colors/color-palette"
 import { Customizer } from "@/components/customizer"
 import { PrimaryCta, SecondaryCta } from "@/components/cta"
 import { Accent, Page, PageHero } from "@/components/page/page"
+import { ColorsArt } from "@/components/page/hero-art"
 import { Rail } from "@/components/page/rail"
 import { PALETTES } from "@/lib/scale-colors"
 import registryCss from "@/styles/registry.css?url"
@@ -59,6 +60,7 @@ function Colors() {
             </>
           }
           lede={DESCRIPTION}
+          art={<ColorsArt />}
           actions={
             <>
               <PrimaryCta render={<a href="#colors" />}>

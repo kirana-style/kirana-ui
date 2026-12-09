@@ -23,6 +23,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/registry/bases/react-base/ui/sheet"
+import { field } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
 import {
@@ -31,17 +32,17 @@ import {
   duration,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   pointer,
   radius,
   spacing,
-  theme,
 } from "./tokens.ts"
 
 import { accent, accents, tint } from "./accent.ts"
-import { BAR, DOCS_CHROME, TABS } from "./chrome.ts"
+import { BAR, DOCS_CHROME } from "./chrome.ts"
 import { collapsedPreference, widePreference } from "./preferences.ts"
-import { tabFor, useDocs, useDocsChrome } from "./provider.tsx"
+import { tabFor, useDocs, useDocsChrome, wayOfTab } from "./provider.tsx"
 import type { DocsTab } from "./provider.tsx"
 import { DocsSearch } from "./search.tsx"
 import { DocsSidebar } from "./sidebar.tsx"
@@ -55,16 +56,16 @@ const RAIL = "3.25rem"
 
 const styles = {
   frame: css({ minHeight: "100dvh", backgroundColor: theme.background }),
-  // The bar and the tab row, sticky together.
+  // One bar, sticky, on the page itself: the logo over the sidebar's column, the sections, the
+  // search and the actions. No rule under it; the page passes behind it, blurred.
   header: css({
     position: "sticky",
     insetBlockStart: 0,
     zIndex: 30,
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: theme.border,
-    // Frosted, like the site's header: the page shows through, blurred. The blur is
-    // on a `::before` layer so the bar does not become the containing block of the
+    display: "flex",
+    alignItems: "center",
+    height: BAR,
+    // The blur is on a `::before` layer so the bar does not become the containing block of the
     // fixed popups inside it.
     isolation: "isolate",
     "::before": {
@@ -72,25 +73,23 @@ const styles = {
       position: "absolute",
       inset: 0,
       zIndex: -1,
-      backgroundColor: `color-mix(in oklab, ${theme.background} 72%, transparent)`,
-      backdropFilter: "blur(14px) saturate(1.5)",
+      backgroundColor: `color-mix(in oklab, ${theme.background} 80%, transparent)`,
+      backdropFilter: "blur(18px) saturate(1.4)",
     },
   }),
-  bar: css({ display: "flex", alignItems: "center", height: BAR }),
-  // The full-text search at the end of the tabs' row, as wide as its placeholder and shortcut
-  // need; below lg it is an icon among the bar's actions.
+  // The full-text search, a quiet field in the bar from xl up; below it an icon among the actions.
   search: css({
-    display: { base: "none", [breakpoint.lg]: "block" },
+    display: { base: "none", [breakpoint.xl]: "block" },
     flex: "0 1 15rem",
     minWidth: 0,
     marginInlineStart: "auto",
-    paddingInlineEnd: spacing[4],
   }),
-  // The tabs, then the search at the row's end.
+  // The sections, from lg up; below it the menu sheet lists them.
   tabRow: css({
     display: { base: "none", [breakpoint.lg]: "flex" },
+    flex: "0 1 auto",
+    minWidth: 0,
     alignItems: "center",
-    gap: spacing[4],
   }),
   brand: css({
     display: "flex",
@@ -119,15 +118,13 @@ const styles = {
     textTransform: "uppercase",
     color: theme.mutedForeground,
   }),
-  // From lg up, a row of its own with the search; below it the menu sheet lists the tabs.
+  // The sections as words in a row; a quiet plate slides under the one you are in.
   tabs: css({
     display: "flex",
     minWidth: 0,
     alignItems: "stretch",
     gap: spacing[1],
-    height: TABS,
-    // The first tab starts on the logo's edge.
-    paddingInline: spacing["1.5"],
+    height: "2.25rem",
     overflowX: "auto",
     scrollbarWidth: "none",
   }),
@@ -135,8 +132,8 @@ const styles = {
     position: "relative",
     display: "inline-flex",
     alignItems: "center",
-    gap: spacing["1.5"],
-    paddingInline: spacing["2.5"],
+    paddingInline: spacing[3],
+    borderRadius: "0.5rem",
     whiteSpace: "nowrap",
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
@@ -149,28 +146,33 @@ const styles = {
     },
     transitionProperty: "color",
     transitionDuration: duration[150],
+    outlineStyle: { base: "none", ":focus-visible": "solid" },
+    outlineWidth: "2px",
+    outlineOffset: "-2px",
+    outlineColor: theme.ring,
   }),
-  // The active tab's underline, in its hue, over the header's bottom border.
+  // The plate under the active section.
   tabLine: css({
     position: "absolute",
-    insetInline: spacing["2.5"],
-    insetBlockEnd: "-1px",
-    height: "2px",
-    borderRadius: radius.full,
-    backgroundColor: accent.base,
+    inset: 0,
+    borderRadius: "0.5rem",
+    backgroundColor: theme.muted,
+  }),
+  // Each section's mark: a small field in the section's own colourway.
+  tabBud: css({
+    width: "0.625rem",
+    height: "0.625rem",
+    borderRadius: "0.1875rem",
+    flexShrink: 0,
   }),
   tabContent: css({
     position: "relative",
     display: "inline-flex",
     alignItems: "center",
-    gap: spacing["1.5"],
-  }),
-  tabIcon: css({
-    opacity: { base: 0.6, ":is([data-active] *)": 1 },
-    color: { base: "currentColor", ":is([data-active] *)": accent.base },
+    gap: spacing[2],
   }),
   actions: css({
-    marginInlineStart: "auto",
+    marginInlineStart: { base: "auto", [breakpoint.xl]: 0 },
     display: "flex",
     alignItems: "center",
     gap: { base: spacing[1], [breakpoint.sm]: spacing[2] },
@@ -183,7 +185,7 @@ const styles = {
   }),
   // Below lg the sidebar, and its search field, are in the sheet.
   mobileSearch: css({
-    display: { base: "inline-grid", [breakpoint.lg]: "none" },
+    display: { base: "inline-grid", [breakpoint.xl]: "none" },
     minWidth: { [pointer.coarse]: "2.75rem" },
     minHeight: { [pointer.coarse]: "2.75rem" },
   }),
@@ -205,10 +207,7 @@ const styles = {
     insetBlockStart: DOCS_CHROME,
     height: `calc(100dvh - ${DOCS_CHROME} - var(--docs-banner, 0px))`,
     // The first label lines up with the breadcrumb and "On this page".
-    paddingBlockStart: spacing[6],
-    borderInlineEndWidth: "1px",
-    borderInlineEndStyle: "solid",
-    borderInlineEndColor: theme.border,
+    paddingBlockStart: spacing[4],
   }),
   main: css({ minWidth: 0 }),
   // The edge handle (shadcn's SidebarRail): a strip straddling the border that
@@ -237,7 +236,7 @@ const styles = {
     display: "flex",
     justifyContent: "center",
     // The open sidebar's first label sits here; the button takes its line.
-    marginBlockStart: `calc(${spacing[6]} * -1)`,
+    marginBlockStart: 0,
     paddingBlock: spacing[3],
   }),
 
@@ -503,60 +502,9 @@ export function DocsLayout({
     >
       {banner ? <div ref={bannerBox}>{banner}</div> : null}
       <header sx={styles.header}>
-        <div sx={styles.bar}>
-          <div sx={styles.brand} data-collapsed={collapsed ? "" : undefined}>
-            {logo}
-            <span sx={styles.badge}>{badge}</span>
-          </div>
-          <div sx={styles.actions}>
-            {actions}
-            <DocsSearch
-              variant="icon"
-              hotkey={false}
-              sx={styles.mobileSearch}
-            />
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Open the documentation menu"
-                    sx={styles.menuButton}
-                  />
-                }
-              >
-                <Icon icon={Menu01Icon} />
-              </SheetTrigger>
-              <SheetContent
-                side="left"
-                // The sheet is portalled out of the frame, so it takes the
-                // section's accent itself.
-                sx={[accents[active?.accent ?? "neutral"], styles.sheet]}
-              >
-                <SheetTitle sx={styles.sheetTitle}>Documentation</SheetTitle>
-                <SectionSwitcher
-                  tabs={tabs}
-                  active={active}
-                  onNavigate={() => setMenuOpen(false)}
-                />
-                <div
-                  sx={styles.sheetSidebar}
-                  onClick={(event) => {
-                    if ((event.target as HTMLElement).closest("a"))
-                      setMenuOpen(false)
-                  }}
-                >
-                  <DocsSidebar
-                    current={current}
-                    section={section}
-                    search="filter"
-                    onNavigate={() => setMenuOpen(false)}
-                  />
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+        <div sx={styles.brand} data-collapsed={collapsed ? "" : undefined}>
+          {logo}
+          <span sx={styles.badge}>{badge}</span>
         </div>
         <div sx={styles.tabRow}>
           <nav sx={styles.tabs} aria-label="Documentation sections">
@@ -581,13 +529,14 @@ export function DocsLayout({
                     />
                   ) : null}
                   <span sx={styles.tabContent}>
-                    {tab.icon ? (
-                      <Icon
-                        icon={tab.icon as IconProps["icon"]}
-                        size="0.875rem"
-                        sx={styles.tabIcon}
-                      />
-                    ) : null}
+                    <span
+                      sx={[
+                        field.base,
+                        field[wayOfTab(tabs, tab)],
+                        styles.tabBud,
+                      ]}
+                      aria-hidden="true"
+                    />
                     {tab.label}
                   </span>
                 </Link>
@@ -599,23 +548,59 @@ export function DocsLayout({
                 href={link.href}
                 sx={[accents.neutral, styles.tab]}
               >
-                <span sx={styles.tabContent}>
-                  {link.icon ? (
-                    <Icon
-                      icon={link.icon as IconProps["icon"]}
-                      size="0.875rem"
-                      sx={styles.tabIcon}
-                    />
-                  ) : null}
-                  {link.label}
-                </span>
+                <span sx={styles.tabContent}>{link.label}</span>
               </Link>
             ))}
           </nav>
-          {/* A wrapper takes the display: on the field itself it would replace the field's own flex. */}
-          <div sx={styles.search}>
-            <DocsSearch />
-          </div>
+        </div>
+        {/* A wrapper takes the display: on the field itself it would replace the field's own flex. */}
+        <div sx={styles.search}>
+          <DocsSearch />
+        </div>
+        <div sx={styles.actions}>
+          {actions}
+          <DocsSearch variant="icon" hotkey={false} sx={styles.mobileSearch} />
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open the documentation menu"
+                  sx={styles.menuButton}
+                />
+              }
+            >
+              <Icon icon={Menu01Icon} />
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              // The sheet is portalled out of the frame, so it takes the
+              // section's accent itself.
+              sx={[accents[active?.accent ?? "neutral"], styles.sheet]}
+            >
+              <SheetTitle sx={styles.sheetTitle}>Documentation</SheetTitle>
+              <SectionSwitcher
+                tabs={tabs}
+                active={active}
+                onNavigate={() => setMenuOpen(false)}
+              />
+              <div
+                sx={styles.sheetSidebar}
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest("a"))
+                    setMenuOpen(false)
+                }}
+              >
+                <DocsSidebar
+                  current={current}
+                  section={section}
+                  search="filter"
+                  onNavigate={() => setMenuOpen(false)}
+                />
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
       <div sx={styles.body} data-collapsed={collapsed ? "" : undefined}>

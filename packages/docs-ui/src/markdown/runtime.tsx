@@ -8,13 +8,9 @@
 import type { ReactNode } from "react"
 import { css } from "@kirana-style/core"
 import type { Sx } from "@workspace/registry/lib/sx"
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-
-import { RUNTIMES, chooseRuntime, useRuntime } from "../runtime.ts"
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
+import { chooseRuntime, RUNTIMES, useRuntime } from "../runtime.ts"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import type { Runtime } from "../runtime.ts"
 
 const styles = {
@@ -30,13 +26,13 @@ export function RuntimePicker({ sx }: { sx?: Sx }) {
       sx={[styles.root, sx]}
       data-slot="runtime-picker"
     >
-      <TabsList aria-label="Chat runtime">
+      <SwitchList aria-label="Chat runtime">
         {RUNTIMES.map((each) => (
-          <TabsTrigger key={each.id} value={each.id}>
+          <SwitchTab key={each.id} value={each.id}>
             {each.label}
-          </TabsTrigger>
+          </SwitchTab>
         ))}
-      </TabsList>
+      </SwitchList>
     </Tabs>
   )
 }

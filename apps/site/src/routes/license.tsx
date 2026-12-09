@@ -4,6 +4,7 @@ import { SecondaryCta } from "@/components/cta"
 import { REPOSITORY } from "@/components/header/nav"
 import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
+import { LicenceArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
 
 /** Each project Kirana UI builds on, with its licence, as each package declares it. */
@@ -57,7 +58,7 @@ const BUILDS_ON = [
     what: "The free icons",
   },
   {
-    name: "Inter, Geist, EB Garamond, Crimson Pro",
+    name: "Inter, Geist, Oxanium",
     license: "OFL-1.1",
     what: "The site's fonts",
   },
@@ -90,6 +91,7 @@ function License() {
           </>
         }
         lede="Kirana UI is released under the MIT License, copyright the Kirana authors. The components you install are files in your project, yours to change."
+        art={<LicenceArt />}
         actions={
           <SecondaryCta
             render={

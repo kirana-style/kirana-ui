@@ -40,7 +40,7 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { radius, theme } from "@workspace/registry/core/tokens"
+import { theme, radius } from "@workspace/registry/core/tokens"
 
 const subscribeNever = () => () => {}
 const isClient = () => true
@@ -256,6 +256,7 @@ export function Agents() {
       <div sx={styles.grid}>
         <IllustratedCard
           row
+          way="iris"
           art={<BuildArt />}
           title="Build"
           note="3 skills"
@@ -267,6 +268,7 @@ export function Agents() {
         />
         <IllustratedCard
           row
+          way="lagoon"
           art={<DriveArt />}
           title="Drive"
           note="no screenshots"
@@ -275,6 +277,7 @@ export function Agents() {
         />
         <IllustratedCard
           row
+          way="garnet"
           art={<ComposeArt />}
           title="Compose"
           note="being built"

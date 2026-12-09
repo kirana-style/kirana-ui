@@ -18,18 +18,14 @@ import { useSyncExternalStore } from "react"
 import { css } from "@kirana-style/core"
 
 import {
-  PACKAGE_MANAGERS,
   installLines,
+  PACKAGE_MANAGERS,
 } from "@workspace/docs-core/package-managers.ts"
 import type { PackageManager as Manager } from "@workspace/docs-core/package-managers.ts"
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/registry/bases/react-base/ui/tabs"
-import { tab, when } from "@workspace/registry/core/states"
+import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
+import { SwitchList, SwitchTab } from "../kit/switch.tsx"
+import { breakpoint, fontFamily, theme, spacing } from "../tokens.ts"
 import type { Sx } from "@workspace/registry/lib/sx"
-import { alpha, breakpoint, fontFamily, spacing, theme } from "../tokens.ts"
 
 import { BrandIcon, PACKAGE_MANAGER_ICONS } from "../brand-icon.tsx"
 import { CopyButton } from "./code-block.tsx"
@@ -38,21 +34,12 @@ const KEY = "docs-ui:package-manager"
 const EVENT = "docs-ui:package-manager"
 
 /**
- * The card's corner, and inside its 3px the code panel's and the pills' track's, and inside the
- * track's 3px the pills': each nested corner the one around it less the space between.
+ * The tile the command sits on has every code block's corner.
  */
-const CARD_RADIUS = "1.125rem"
-const PANEL_RADIUS = `calc(${CARD_RADIUS} - 3px)`
 
 const styles = {
   root: css({
     marginBlockEnd: spacing[5],
-    borderRadius: CARD_RADIUS,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: alpha.muted50,
-    padding: "3px",
   }),
   // The pills' track sits on the card's 3px inset, as the code panel does, with the same 3px
   // between them: their edges line up.
@@ -60,7 +47,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: spacing[2],
-    marginBlockEnd: "3px",
+    marginBlockEnd: spacing[2],
   }),
   // Six managers outgrow a phone: below `sm` each pill is its logo alone (named for assistive
   // technology and on hover), and if even that does not fit, the row scrolls; the copy button
@@ -70,36 +57,19 @@ const styles = {
     overflowX: "auto",
     scrollbarWidth: "none",
   }),
-  // The choice as pills, as the home page's framework switch: a track on the page's ground with a
-  // hairline, the chosen manager a muted pill in it. Rounded as the code beneath (the panel's
-  // radius, and inside its 3px the pills'), where the home page's switch is round.
-  pills: css({
-    borderRadius: { "*": null, base: PANEL_RADIUS },
-    backgroundColor: { "*": null, base: theme.background },
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    height: { "*": null, base: "auto" },
-    padding: { "*": null, base: "3px" },
-    gap: { "*": null, base: "2px" },
-  }),
+  // The choice as pills: a track on the page's ground with a hairline, rounded as the code
+  // beneath it, the chosen manager the tabs' own active pill.
+  pills: css({}),
   pill: css({
-    flex: { "*": null, base: "none" },
-    borderRadius: { "*": null, base: `calc(${PANEL_RADIUS} - 3px)` },
-    paddingInline: {
+    paddingInlineStart: {
       "*": null,
-      base: spacing["2"],
+      base: spacing[2],
       [breakpoint.sm]: spacing["2.5"],
     },
-    paddingBlock: { "*": null, base: spacing["1"] },
-    fontSize: { "*": null, base: "0.8125rem" },
-    boxShadow: { "*": null, base: "none" },
-    borderColor: { "*": null, base: "transparent" },
-    backgroundColor: {
+    paddingInlineEnd: {
       "*": null,
-      base: "transparent",
-      ":hover": `color-mix(in oklab, ${theme.muted} 60%, transparent)`,
-      ...when(tab.active, theme.muted),
+      base: spacing[2],
+      [breakpoint.sm]: spacing["2.5"],
     },
   }),
   label: css({ display: { base: "none", [breakpoint.sm]: "inline" } }),
@@ -110,11 +80,8 @@ const styles = {
   }),
   panel: css({
     overflowX: "auto",
-    borderRadius: PANEL_RADIUS,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderRadius: "0.875rem",
+    backgroundColor: theme.muted,
     paddingInline: spacing[4],
     paddingBlock: spacing["3.5"],
     fontFamily: fontFamily.mono,
@@ -172,9 +139,9 @@ export function PackageManagerTabs({
       onValueChange={(next) => choose(next as Manager)}
       sx={[styles.tabs, sx]}
     >
-      <TabsList aria-label="Package manager" sx={styles.pills}>
+      <SwitchList aria-label="Package manager" sx={styles.pills}>
         {managers.map((name) => (
-          <TabsTrigger
+          <SwitchTab
             key={name}
             value={name}
             aria-label={name}
@@ -187,9 +154,9 @@ export function PackageManagerTabs({
               scheme={scheme}
             />
             <span sx={styles.label}>{name}</span>
-          </TabsTrigger>
+          </SwitchTab>
         ))}
-      </TabsList>
+      </SwitchList>
     </Tabs>
   )
 }

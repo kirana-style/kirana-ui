@@ -14,9 +14,7 @@ import {
   ClaudeIcon,
   Copy01Icon,
   FileScriptIcon,
-  Tick02Icon,
 } from "@hugeicons/core-free-icons"
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,21 +22,32 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/registry/bases/react-base/ui/dropdown-menu"
+import { CopyMark } from "./kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
   duration,
   fontSize,
   fontWeight,
+  theme,
   lineHeight,
   radius,
   spacing,
-  theme,
 } from "./tokens.ts"
 
 import { useDocs } from "./provider.tsx"
 
 const styles = {
+  // Said to assistive technology only: the mark says "copied" to the eye, and the button keeps
+  // its words, so its width does not change.
+  said: css({
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    overflow: "hidden",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
+  }),
   group: css({
     display: "inline-flex",
     alignItems: "stretch",
@@ -132,8 +141,11 @@ export function CopyPage({ href }: { href: string }) {
   return (
     <div sx={styles.group}>
       <button type="button" sx={styles.button} onClick={() => void copy()}>
-        <Icon icon={copied ? Tick02Icon : Copy01Icon} size="0.875rem" />
-        {copied ? "Copied" : "Copy page"}
+        <CopyMark copied={copied} />
+        Copy page
+        <span sx={styles.said} aria-live="polite">
+          {copied ? "Copied" : ""}
+        </span>
       </button>
       <span sx={styles.divider} aria-hidden="true" />
       <DropdownMenu>

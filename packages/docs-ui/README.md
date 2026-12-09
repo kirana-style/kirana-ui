@@ -9,15 +9,24 @@ Being built in phases (see the docs overhaul plan):
 - `accent.ts` — the accent system: an `accent.base` variable token a wrapper assigns
   (`sx={accents.blue}`), `tint(percent)` for shades mixed at the point of use, and a palette of
   `light-dark()` pairs.
-- Docs shell: a bar (logo, search, actions) over a row of section tabs, each tab underlined in its
-  accent; a sidebar of labelled groups with a sliding highlight; a breadcrumb (tab › section) and the
-  copy-page menu above the page; a pager that lifts on hover; a table of contents with a moving marker.
+- `kit/bloom.ts` — the fields: several colours run into each other, drawn in CSS with film grain,
+  nine colourways (`field.base` with `field.azure` …, `wayOf(name)` for the one a word stands for),
+  the same by day and by night; `pane` and `RIM`, a white pane with six pixels of glass round it,
+  which stands only on a field. `kit/copy-mark.tsx` is the one mark every copy control shows (the
+  glyph turning into a tick); `kit/switch.tsx` is every choice between a few views (a quiet track,
+  the chosen position a plate of the page's white).
+- Docs shell: one bar (logo, section tabs, search, actions), each tab marked with a small field of
+  its own colourway; a sidebar of labelled groups, its current page marked with a
+  small field; a breadcrumb (tab › section) with the section's mark and the copy-page menu above
+  the page; a pager whose two links each carry a small field for the page they lead to; a table of
+  contents whose current heading is marked with one.
 - `page-context.ts`: the page being rendered, so the markdown title can show its `description` as
   the lede; a blog post provides none.
-- `chrome.ts`: the bar's and the tab row's heights (`DOCS_CHROME`), for anything sticky or scrolled to
+- `chrome.ts`: the bar's height (`DOCS_CHROME`; the sections are in the bar, so `TABS` is 0), for anything sticky or scrolled to
   under them.
-- Markdown: code blocks with install tabs; callouts with a hue per kind (note lake, tip forest,
-  important dusk, warning ochre, caution red) tinting the whole surface, never one side; a numbered
+- Markdown: code blocks and install tabs on quiet tiles; callouts as a card of the page's white
+  with a rim of a field all round, a colourway per kind (note azure, tip lagoon, important orchid,
+  warning citrus, caution garnet), never one side; a numbered
   heading (`## 2. Add the plugin`) drawn as a step with its number in a marker. `MarkdownLink` and
   `MarkdownParagraph` let an embed write a sentence the way the page's prose does.
 - `brand-icon.tsx` — `BrandIcon` draws a [simple-icons](https://simpleicons.org) logo (CC0) in its
@@ -35,8 +44,8 @@ Being built in phases (see the docs overhaul plan):
 - `preferences.ts`: the page width and the collapsed sidebar, kept in `localStorage`
   (`docs-ui:wide`, `docs-ui:sidebar-collapsed`) and read with `useSyncExternalStore`, so the server
   renders the default and open tabs stay in step.
-- `DocsLayout`: the bar and the tab row run the full width with no rule between the logo and the
-  search; the sidebar's rule starts under them. Ctrl+B or the handle on the sidebar's edge folds it
+- `DocsLayout`: the bar runs the full width with no rule under it, the page passing behind it
+  blurred. Ctrl+B or the handle on the sidebar's edge folds it
   to a rail of the tabs' icons; the bar has no button for it. The logo, the first tab and the sidebar's labels share
   one left edge, and the sidebar's first label, the breadcrumb and "On this page" one top line.
 - `DocsSearch` — `variant="field"` (the bar's, from `lg`) or `variant="icon"` (the bar's below `lg`, where
