@@ -64,6 +64,7 @@ function Slider<V extends Value = Value>(props: {
       value={props.value}
       min={min()}
       max={max()}
+      thumbAlignment="edge"
       {...rest}
       onValueChange={(next: Value) =>
         props.onValueChange?.({ value: next as V })

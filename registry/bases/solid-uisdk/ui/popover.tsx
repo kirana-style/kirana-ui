@@ -11,11 +11,7 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 import type { AsChild } from "../../../lib/solid2/element"
-import {
-  popupContainer,
-  sideOf,
-  UisdkPart,
-} from "../../../lib/solid2/uisdk-part"
+import { popupContainer, UisdkPart } from "../../../lib/solid2/uisdk-part"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { popover } from "../../../styles/popover.styles"
 
@@ -72,7 +68,7 @@ function PopoverContent(props: {
       part={PopoverContentPrimitive}
       slotName="popover-content"
       tag="div"
-      side={sideOf(props.side ?? "bottom")}
+      side={props.side ?? "bottom"}
       sideOffset={props.sideOffset ?? 4}
       align={props.align ?? "center"}
       alignOffset={props.alignOffset ?? 0}

@@ -6,12 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotRender,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import { contextMenu } from "../../../styles/context-menu.styles"
 import {
@@ -90,7 +85,7 @@ function ContextMenuContent({
       )}
       align={align}
       alignOffset={alignOffset}
-      side={sideOf(side)}
+      side={side}
       sideOffset={sideOffset}
       {...styleProps(
         menuPositioner,
@@ -237,7 +232,7 @@ function ContextMenuSubContent({
         "div",
         props.render
       )}
-      side={sideOf(side)}
+      side={side}
       {...styleProps(
         menuPositioner,
         popupMotion,

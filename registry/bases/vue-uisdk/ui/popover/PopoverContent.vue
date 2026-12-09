@@ -2,7 +2,7 @@
 import { PopoverContent } from "@ui-sdk/vue/popover"
 import { useSx } from "@kirana-style/core/vue"
 
-import { UisdkPart, sideOf } from "../../../../lib/vue/uisdk-slot"
+import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { popover } from "../../../../styles/popover.styles"
 import { popupMotion } from "../../../../styles/overlay.styles"
 
@@ -31,7 +31,7 @@ const { sx, attrs } = useSx()
     :part="PopoverContent"
     slot-name="popover-content"
     tag="div"
-    :side="sideOf(side)"
+    :side="side"
     :side-offset="sideOffset"
     :align="align"
     :align-offset="alignOffset"

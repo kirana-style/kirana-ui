@@ -5,7 +5,6 @@
   import { PopoverContent } from "@ui-sdk/svelte/popover"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import { popover } from "../../../../styles/popover.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
 
@@ -30,6 +29,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={PopoverContent} slotName="popover-content" tag="div" side={sideOf(side)} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[popover.positioner, popupMotion, popover.content, className as Sx]}>
+<UisdkPart part={PopoverContent} slotName="popover-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[popover.positioner, popupMotion, popover.content, className as Sx]}>
   {@render children?.()}
 </UisdkPart>

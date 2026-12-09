@@ -8,7 +8,6 @@ import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import {
   popupContainer,
-  sideOf,
   slotRender,
   slotOf,
   refInto,
@@ -335,7 +334,7 @@ function ComboboxContent({
           undefined
         }
         {...props}
-        side={sideOf(side)}
+        side={side}
         render={slotRender(
           slotOf(props, "combobox-content"),
           "div",

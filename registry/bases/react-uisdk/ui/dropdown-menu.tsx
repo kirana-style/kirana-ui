@@ -6,12 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotOf,
-  slotRender,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotOf, slotRender } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import { dropdownMenu } from "../../../styles/dropdown-menu.styles"
 import {
@@ -86,7 +81,7 @@ function DropdownMenuContent({
       )}
       align={align}
       alignOffset={alignOffset}
-      side={sideOf(side)}
+      side={side}
       sideOffset={sideOffset}
       {...styleProps(
         menuPositioner,
@@ -239,7 +234,7 @@ function DropdownMenuSubContent({
         "div",
         props.render
       )}
-      side={sideOf(side)}
+      side={side}
       {...styleProps(
         menuPositioner,
         popupMotion,

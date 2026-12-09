@@ -5,7 +5,6 @@
   import { TooltipContent, TooltipArrow } from "@ui-sdk/svelte/tooltip"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import { tooltip } from "../../../../styles/tooltip.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
 
@@ -30,7 +29,7 @@
   } = $props()
 </script>
 
-<UisdkPart part={TooltipContent} slotName="tooltip-content" tag="div" side={sideOf(side)} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[tooltip.positioner, popupMotion, tooltip.content, className as Sx]}>
+<UisdkPart part={TooltipContent} slotName="tooltip-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[tooltip.positioner, popupMotion, tooltip.content, className as Sx]}>
   {@render children?.()}
   <TooltipArrow sx={tooltip.arrow} />
 </UisdkPart>

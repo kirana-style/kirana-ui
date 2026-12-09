@@ -13,7 +13,7 @@ export function popupContainer(): HTMLElement | undefined {
   return typeof document === "undefined" ? undefined : document.body
 }
 
-/** Base UI's sides: the physical four and the logical two, which ui-sdk names `start` and `end`. */
+/** Base UI's sides: the physical four and the logical two, which ui-sdk takes as written. */
 export type BaseSide =
   | "top"
   | "bottom"
@@ -21,15 +21,6 @@ export type BaseSide =
   | "right"
   | "inline-start"
   | "inline-end"
-
-/** A Base UI side as ui-sdk's: `inline-start` and `inline-end` are its `start` and `end`. */
-export function sideOf(side: BaseSide | undefined) {
-  return side === "inline-start"
-    ? "start"
-    : side === "inline-end"
-      ? "end"
-      : side
-}
 
 /**
  * Cancels the animations a scroll drives inside `el` (a scroll fade's), as a popup starts to close.

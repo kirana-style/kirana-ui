@@ -6,12 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
-import {
-  popupContainer,
-  sideOf,
-  slotRender,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import type { BaseSide } from "../../../lib/uisdk-slot"
 import {
   menuCheckableRowPadding,
@@ -252,7 +247,7 @@ function SelectContent({
   return (
     <SelectPrimitive.SelectContent
       data-align-trigger={false}
-      side={sideOf(side)}
+      side={side}
       sideOffset={sideOffset}
       align={align}
       alignOffset={alignOffset}
@@ -267,7 +262,6 @@ function SelectContent({
         sx
       )}
     >
-      {/* ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so the popup's scroll buttons and edges stay where they are. */}
       {typeof children === "function" ? (
         (state) => <SelectList>{children(state)}</SelectList>
       ) : (
@@ -277,11 +271,22 @@ function SelectContent({
   )
 }
 
+/**
+ * ui-sdk's list part: the list box inside the popup, as Base UI's `List` is. It scrolls, not the
+ * popup, so the scroll arrows and the popup's edges stay where they are.
+ */
 function SelectList({ children }: { children?: React.ReactNode }) {
   return (
-    <div role="presentation" data-slot="select-list" sx={select.list}>
-      {children}
-    </div>
+    <>
+      <SelectScrollUpButton />
+      <SelectPrimitive.SelectList
+        render={slotRender("select-list", "div")}
+        {...styleProps(select.list)}
+      >
+        {children}
+      </SelectPrimitive.SelectList>
+      <SelectScrollDownButton />
+    </>
   )
 }
 
@@ -347,13 +352,55 @@ function SelectSeparator({
   )
 }
 
-/**
- * Base UI's scroll arrows, which ui-sdk has no part for: its list scrolls as a scroll area does.
- * Kept so an example that names them builds; they draw nothing.
- */
-const SelectScrollUpButton: (props: { sx?: Sx }) => null = () => null
+function SelectScrollUpButton({
+  sx,
+  ...props
+}: Props<React.ComponentProps<typeof SelectPrimitive.SelectScrollUpArrow>>) {
+  return (
+    <SelectPrimitive.SelectScrollUpArrow
+      {...props}
+      render={slotRender(
+        slotOf(props, "select-scroll-up-button"),
+        "div",
+        props.render
+      )}
+      {...styleProps(select.scrollButton, select.scrollUp, sx)}
+    >
+      <IconPlaceholder
+        lucide="ChevronUpIcon"
+        tabler="IconChevronUp"
+        hugeicons="ArrowUp01Icon"
+        phosphor="CaretUpIcon"
+        remixicon="RiArrowUpSLine"
+      />
+    </SelectPrimitive.SelectScrollUpArrow>
+  )
+}
 
-const SelectScrollDownButton: (props: { sx?: Sx }) => null = () => null
+function SelectScrollDownButton({
+  sx,
+  ...props
+}: Props<React.ComponentProps<typeof SelectPrimitive.SelectScrollDownArrow>>) {
+  return (
+    <SelectPrimitive.SelectScrollDownArrow
+      {...props}
+      render={slotRender(
+        slotOf(props, "select-scroll-down-button"),
+        "div",
+        props.render
+      )}
+      {...styleProps(select.scrollButton, select.scrollDown, sx)}
+    >
+      <IconPlaceholder
+        lucide="ChevronDownIcon"
+        tabler="IconChevronDown"
+        hugeicons="ArrowDown01Icon"
+        phosphor="CaretDownIcon"
+        remixicon="RiArrowDownSLine"
+      />
+    </SelectPrimitive.SelectScrollDownArrow>
+  )
+}
 
 export {
   Select,

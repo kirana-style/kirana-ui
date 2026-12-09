@@ -31,6 +31,7 @@ function Slider({
       value={value}
       min={min}
       max={max}
+      thumbAlignment="edge"
       {...props}
       render={slotRender(slotOf(props, "slider"), "div", props.render)}
       {...styleProps(slider.root, sx)}

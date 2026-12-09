@@ -150,9 +150,17 @@ function Combobox(props: {
     get items() {
       return props.items ?? []
     },
-    chips: createSignal<HTMLElement>(),
-    input: createSignal<HTMLElement>(),
-    trigger: createSignal<HTMLElement>(),
+    // Cleared as their part leaves (`useAnchor`'s cleanup), a write inside the part's own scope,
+    // which Solid 2 refuses in development unless the signal allows it.
+    chips: createSignal<HTMLElement | undefined>(undefined, {
+      ownedWrite: true,
+    }),
+    input: createSignal<HTMLElement | undefined>(undefined, {
+      ownedWrite: true,
+    }),
+    trigger: createSignal<HTMLElement | undefined>(undefined, {
+      ownedWrite: true,
+    }),
   }
   return (
     <ComboboxContext value={context}>

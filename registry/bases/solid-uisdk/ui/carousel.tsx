@@ -160,34 +160,19 @@ function Carousel(props: {
   }
 
   // The API goes to `setApi` once ui-sdk has measured the slides, as Embla's once it has
-  // initialised; `reInit` follows a change in the number of pages.
-  // ui-sdk's carousel reports no measure or page-count change (its controller has no
-  // `subscribe`, its events are page and playing changes), so the count is read each frame until
-  // the slides are measured, then again on each resize.
-  let root: HTMLElement | undefined
+  // initialised; `reInit` follows a change in the number of pages. The controller calls its
+  // subscribers on every change, the slides' measure among them.
   onSettled(() => {
     let count: number | null = null
-    let frame = 0
     const measure = () => {
       const next = controller.getPageCount()
-      if (next === null) {
-        frame = requestAnimationFrame(measure)
-        return
-      }
+      if (next === null) return
       if (count === null) local.setApi?.(api)
       else if (next !== count) emit("reInit")
       count = next
     }
     measure()
-    const observer = new ResizeObserver(() => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(measure)
-    })
-    if (root) observer.observe(root)
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-    }
+    return controller.subscribe(measure)
   })
 
   // shadcn/ui's arrow keys anywhere in the carousel; the viewport handles its own.
@@ -230,7 +215,6 @@ function Carousel(props: {
         dir={local.opts?.direction}
         onPageChange={() => queueMicrotask(() => emit("select"))}
         onPageChangeComplete={() => emit("settle")}
-        ref={(el: HTMLElement) => (root = el)}
         role="region"
         aria-roledescription="carousel"
         {...rest}

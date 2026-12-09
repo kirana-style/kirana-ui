@@ -2,13 +2,13 @@
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
-  import { SelectContent } from "@ui-sdk/svelte/select"
+  import { SelectContent, SelectList } from "@ui-sdk/svelte/select"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
   import { select } from "../../../../styles/select.styles"
+  import SelectScrollButton from "./SelectScrollButton.svelte"
 
   /**
    * The list. ui-sdk's content places itself (no positioner: its styles join the content's), and has
@@ -38,9 +38,11 @@
   } = $props()
 </script>
 
-<UisdkPart part={SelectContent} slotName="select-content" tag="div" data-align-trigger={false} side={sideOf(side)} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[menuPositioner, popupMotion, menuSurface, select.content, select.popover, className as Sx]}>
-  <!-- ui-sdk's content is one element, popup and list box: the rows go in a list of the registry's own, which scrolls, so the popup's scroll buttons and edges stay where they are. -->
-  <div role="presentation" data-slot="select-list" sx={select.list}>
+<UisdkPart part={SelectContent} slotName="select-content" tag="div" data-align-trigger={false} side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[menuPositioner, popupMotion, menuSurface, select.content, select.popover, className as Sx]}>
+  <SelectScrollButton direction="up" />
+  <!-- ui-sdk's list part: the list box inside the popup, as Base UI's List is. It scrolls, not the popup, so the scroll arrows and the popup's edges stay where they are. -->
+  <UisdkPart part={SelectList} slotName="select-list" tag="div" sx={select.list}>
     {@render children?.()}
-  </div>
+  </UisdkPart>
+  <SelectScrollButton direction="down" />
 </UisdkPart>

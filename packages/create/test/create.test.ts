@@ -172,7 +172,7 @@ describe("compose", () => {
       check: "vp check",
     })
     expect(manifest.devDependencies.vite).toBe(
-      "npm:@voidzero-dev/vite-plus-core@8.4.0"
+      "npm:@voidzero-dev/vite-plus-core@8.4.2000"
     )
     expect(vitePlus.get("vite.config.ts")).toContain('from "vite-plus"')
     expect(vitePlus.get("vite.config.ts")).toContain("kirana/diagnostics")

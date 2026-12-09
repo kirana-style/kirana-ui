@@ -46,10 +46,6 @@ type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
 const popupContainer = () =>
   typeof document === "undefined" ? undefined : document.body
 
-/** A Base UI side as ui-sdk's: `inline-start` and `inline-end` are its `start` and `end`. */
-const sideOf = (side: Side) =>
-  side === "inline-start" ? "start" : side === "inline-end" ? "end" : side
-
 /**
  * ui-sdk's menu, as the context menu's root (its trigger opens it on a right click). It renders no
  * element: `open`, `defaultOpen` and the rest go to ui-sdk's root, and `onOpenChange` is called
@@ -172,7 +168,7 @@ function ContextMenuContent(props: {
       part={MenuContent}
       slotName="context-menu-content"
       tag="div"
-      side={sideOf(props.side ?? "right")}
+      side={props.side ?? "right"}
       sideOffset={props.sideOffset ?? 0}
       align={props.align ?? "start"}
       alignOffset={props.alignOffset ?? 4}
@@ -468,7 +464,7 @@ function ContextMenuSubContent(props: {
       part={MenuSubContent}
       slotName="context-menu-sub-content"
       tag="div"
-      side={sideOf(props.side ?? "inline-end")}
+      side={props.side ?? "inline-end"}
       sideOffset={props.sideOffset ?? 0}
       align={props.align ?? "start"}
       alignOffset={props.alignOffset ?? -3}

@@ -5,7 +5,6 @@
   import { HoverCardContent } from "@ui-sdk/svelte/hover-card"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
-  import { sideOf } from "../../../../lib/svelte/uisdk-slot"
   import { hoverCard } from "../../../../styles/hover-card.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
 
@@ -30,6 +29,6 @@
   } = $props()
 </script>
 
-<UisdkPart part={HoverCardContent} slotName="hover-card-content" tag="div" side={sideOf(side)} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[hoverCard.positioner, popupMotion, hoverCard.content, className as Sx]}>
+<UisdkPart part={HoverCardContent} slotName="hover-card-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[hoverCard.positioner, popupMotion, hoverCard.content, className as Sx]}>
   {@render children?.()}
 </UisdkPart>
