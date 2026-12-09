@@ -579,7 +579,10 @@ and the design system's classes on `<html>` and `<body>`.
 
 **A preview is the item alone, in the design its URL names, on every framework.**
 `/preview/react/<base>/<item>` is a page of the React preview app, prerendered
-for every item and base and given the design by the inline script;
+for every item and base and given the design by the inline script (a page byte
+for byte the same as an earlier base's, some 700 of them, is not written: the
+`_redirects` rule the build adds serves that base's page at its URL, and the page
+reads its base from the URL as the original did);
 `/preview/vue/ark/<item>` is a page of the Vue preview app, and so on for each
 framework, each built into the same Worker's static files. Each non-React preview is one
 page, its app's, which reads the item from the path: the site's `_redirects`

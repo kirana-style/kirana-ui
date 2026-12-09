@@ -302,6 +302,64 @@ function isSharedUrl(path: string) {
   return existsSync(source) && /^variants:/m.test(readFileSync(source, "utf8"))
 }
 
+/** A docs page published per variant: `<section>/<framework>/<base>/<name>.json`. */
+const VARIANT_DOCUMENT =
+  /\/generated\/pages\/(.+)\/(?:react|vue|svelte|solid|angular)\/[\w-]+\/([\w-]+)\.json$/
+const DOCS_GROUP = "virtual:docs-group:"
+
+/**
+ * A component's documents in one chunk, its variants together (`/docs/components/<framework>/
+ * <base>/<item>`, the AI Elements' and the Forms guides' alike): a reader who changes framework or
+ * base reads a document already loaded, and the Worker's static files hold one chunk per component
+ * where they held one per variant, some 1,400 fewer. A docs page reached in the app loads about
+ * 4 KB gzip more; one opened directly loads none of it, its document being in its HTML.
+ *
+ * Each variant's loader in `lib/documents.ts` (the glob's `() => import(…)`) imports its group, a
+ * module re-exporting the group's documents, as `previewGroups` does for the React previews. A
+ * Rolldown chunk group would do it in the config, but changes how every other chunk is split: the
+ * home page loaded 42 files for 29, 8.7 KB gzip more.
+ */
+function docsGroups(): Plugin {
+  /** Each group's documents, by the group's name. */
+  const groups = new Map<string, string[]>()
+  return {
+    name: "docs-groups",
+    apply: "build",
+    enforce: "post",
+    transform(code, id) {
+      const file = id.split("?")[0]!.replaceAll("\\", "/")
+      if (!file.endsWith("/src/lib/documents.ts")) return
+      const folder = file.slice(0, file.lastIndexOf("/") + 1)
+      const out = code.replace(
+        /\(\)\s*=>\s*import\(\s*["']([^"']+\.json)["']\s*\)/g,
+        (whole, relative: string) => {
+          const target = join(folder, relative)
+          const match = VARIANT_DOCUMENT.exec(target)
+          if (!match) return whole
+          const group = `${match[1]!.replaceAll("/", "-")}-${match[2]}`
+          const documents = groups.get(group) ?? []
+          if (!documents.includes(target)) documents.push(target)
+          groups.set(group, documents)
+          return `() => import(${JSON.stringify(DOCS_GROUP + group)}).then((m) => ({ default: m.d${documents.indexOf(target)} }))`
+        }
+      )
+      return out === code ? undefined : { code: out, map: null }
+    },
+    resolveId(id) {
+      return id.startsWith(DOCS_GROUP) ? `\0${id}` : undefined
+    },
+    load(id) {
+      if (!id.startsWith(`\0${DOCS_GROUP}`)) return
+      return (groups.get(id.slice(DOCS_GROUP.length + 1)) ?? [])
+        .map(
+          (file, index) =>
+            `export { default as d${index} } from ${JSON.stringify(file)}`
+        )
+        .join("\n")
+    },
+  }
+}
+
 export default defineAppConfig({
   cloudflare: true,
   prerender: true,
@@ -320,6 +378,7 @@ export default defineAppConfig({
   plugins: [
     designScript(`${REGISTRY}core/design-script.ts`),
     previewNames(),
+    docsGroups(),
     registryInDev(),
     previewsInDev(),
   ],

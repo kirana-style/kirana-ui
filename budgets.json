@@ -111,7 +111,7 @@
     "budget": 125000,
     "unit": "KB",
     "why": "The registry's JSON, total: it grows with items × combinations (every style and base of every framework; the shadcn/ui export for React's combinations alone). The Worker limits a file's size and the number of files (`registry.largest`, `registry.files`), not their total: this budget catches a change that multiplies the output unexpectedly.",
-    "measured": 97296.2
+    "measured": 97297
   },
   "registry.largest": {
     "budget": 25600,
@@ -128,8 +128,8 @@
   "static.files": {
     "budget": 20000,
     "unit": "files",
-    "why": "Every static file the Worker serves: its limit is 20,000 per version. What keeps it under: the shadcn/ui export is written for React's combinations alone, the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), and no app publishes source maps.",
-    "measured": 18203
+    "why": "Every static file the Worker serves: its limit is 20,000 per version. What keeps it under: the shadcn/ui export is written for React's combinations alone, the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), the React preview leaves out a page the same as another base's and the `build` task rewrites its URL to that one (`scripts/redirects.ts`), a component's docs documents are one chunk for all its variants (`docsGroups` in the site's config), and no app publishes source maps.",
+    "measured": 16086
   },
   "style.nova": {
     "budget": 39,
