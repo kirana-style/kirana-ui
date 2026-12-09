@@ -6,10 +6,8 @@ import "@workspace/registry/styles/reset.css"
 import "@workspace/registry/styles/typeset.css"
 import { css, props } from "@kirana-style/core"
 import { LanguageContext as KiranaLanguageContext } from "@workspace/registry/bases/solid-kirana/components/language-selector.tsx"
-import { previews as kiranaPreviews } from "@workspace/registry/bases/solid-kirana/previews.ts"
 import { IconLibraryContext as KiranaIconLibraryContext } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
 import { LanguageContext } from "@workspace/registry/bases/solid-uisdk/components/language-selector.tsx"
-import { previews as uisdkPreviews } from "@workspace/registry/bases/solid-uisdk/previews.ts"
 import { IconLibraryContext } from "@workspace/registry/bases/solid-uisdk/ui/icon-placeholder.tsx"
 import { axes } from "@workspace/registry/core/axes.ts"
 import { root } from "@workspace/registry/core/root.ts"
@@ -17,6 +15,7 @@ import { space } from "@workspace/registry/core/scales.ts"
 import { page } from "@workspace/registry/styles/page.styles.ts"
 import { render } from "@solidjs/web"
 import { For, Loading, lazy } from "solid-js"
+import type { Component } from "solid-js"
 
 import { design, followDesign } from "./design"
 
@@ -46,9 +45,19 @@ const route = location.pathname.match(
 )
 const base = route?.[1] === "kirana" ? "kirana" : "uisdk"
 const item = route?.[2]
-const previews = base === "kirana" ? kiranaPreviews : uisdkPreviews
-const load = item ? previews[item] : undefined
-const Current = load ? lazy(load) : undefined
+/**
+ * The base's map of items, loaded by the page that names the base: a map holds a loader per item,
+ * hundreds of them, so a frame that carried both bases' would load two maps to show one item.
+ */
+const BASES: Record<
+  typeof base,
+  () => Promise<{
+    previews: Record<string, () => Promise<{ default: Component }>>
+  }>
+> = {
+  uisdk: () => import("@workspace/registry/bases/solid-uisdk/previews.ts"),
+  kirana: () => import("@workspace/registry/bases/solid-kirana/previews.ts"),
+}
 // Sonner's toaster (`top-center`, as upstream's site mounts it) and the toast's, after the page:
 // each base's own, since its items call their own `toast()`.
 const Toaster = lazy(() =>
@@ -67,27 +76,34 @@ const ToastToaster = lazy(() =>
 const Icons = base === "kirana" ? KiranaIconLibraryContext : IconLibraryContext
 const Language = base === "kirana" ? KiranaLanguageContext : LanguageContext
 
-render(
-  () => (
-    <Icons value={() => design().system.iconLibrary}>
-      {/* A right-to-left demo's language, from `?lang=` and the docs page's selector. */}
-      <Language value={() => design().options.language}>
-        {Current ? (
-          // Solid 2 reads a lazy component's module as an async value, which needs a boundary.
-          <Loading>
-            <Current />
-            <Toaster position="top-center" />
-            <ToastToaster />
-          </Loading>
-        ) : (
-          <nav sx={list}>
-            <For each={Object.keys(previews)}>
-              {(name) => <a href={`/preview/solid/${base}/${name}`}>{name}</a>}
-            </For>
-          </nav>
-        )}
-      </Language>
-    </Icons>
-  ),
-  document.getElementById("app")!
-)
+// Rendered once the map has loaded, not awaited at the module's top (`previewChunks` says why).
+void BASES[base]().then(({ previews }) => {
+  const load = item ? previews[item] : undefined
+  const Current = load ? lazy(load) : undefined
+  render(
+    () => (
+      <Icons value={() => design().system.iconLibrary}>
+        {/* A right-to-left demo's language, from `?lang=` and the docs page's selector. */}
+        <Language value={() => design().options.language}>
+          {Current ? (
+            // Solid 2 reads a lazy component's module as an async value, which needs a boundary.
+            <Loading>
+              <Current />
+              <Toaster position="top-center" />
+              <ToastToaster />
+            </Loading>
+          ) : (
+            <nav sx={list}>
+              <For each={Object.keys(previews)}>
+                {(name) => (
+                  <a href={`/preview/solid/${base}/${name}`}>{name}</a>
+                )}
+              </For>
+            </nav>
+          )}
+        </Language>
+      </Icons>
+    ),
+    document.getElementById("app")!
+  )
+})

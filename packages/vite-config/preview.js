@@ -29,13 +29,13 @@ export function previewOutDir(framework) {
  * its own. The Worker serves at most 20,000 static files per version, and a chunk per item per base
  * was most of them (8,400 of 19,964 with three React and three Vue bases). A page loads its item's
  * siblings with it, a few kilobytes; the parts they share stay chunks of their own. Vue's, Svelte's,
- * Solid's and Angular's previews take it; React's does not: its maps load per base through a dynamic
- * import, and Rolldown kept a facade chunk per item (2,188 of 58 bytes), so grouping saved nothing.
- * React's takes `previewGroups()` instead.
+ * Solid's and Angular's previews take it; React's does not: Rolldown kept a facade chunk per item
+ * there (2,188 of 58 bytes), so grouping saved nothing. React's takes `previewGroups()` instead.
  * Rolldown keeps the chunks valid without each group pulling its dependencies in when entries may
  * export more than their own signature and modules run in their order (`allow-extension`, its
  * `strictExecutionOrder`), and the map imports an item from its group rather than through a facade
- * chunk per item.
+ * chunk per item. An app's entry never awaits at its top level: a top-level `await` makes Rolldown
+ * write that facade chunk per item again (some 1,460 more static files for Solid 2's two bases).
  * @returns {{ preserveEntrySignatures: "allow-extension", output: { strictExecutionOrder: boolean, codeSplitting: { includeDependenciesRecursively: boolean, groups: { name: (id: string) => string | null, debugName: string }[] } } }}
  */
 export function previewChunks() {

@@ -16,8 +16,6 @@ import { For, lazy, Show } from "solid-js"
 import { render } from "solid-js/web"
 
 import { design, followDesign } from "./design"
-import { Charts } from "./charts"
-import { Showcase } from "./showcase"
 
 // The design system lives on `<html>`: its tokens (`root`), the anchor the styles read the visual
 // style through, the colour scheme, and the attributes the design names.
@@ -45,6 +43,16 @@ const previews = arkPreviews
 // Loaded only on its own page, as the Svelte preview's.
 const load = item ? previews[item] : undefined
 const Current = load ? lazy(load) : undefined
+/**
+ * The app's own pages, the home page's showcase and `/create`'s charts, each loaded on its own page
+ * alone: the showcase's cards bring the AI SDK and a dozen components no item page needs.
+ */
+const Showcase = lazy(() =>
+  import("./showcase").then((module) => ({ default: module.Showcase }))
+)
+const Charts = lazy(() =>
+  import("./charts").then((module) => ({ default: module.Charts }))
+)
 // Sonner's toaster, as upstream's site mounts it on every page (`top-center`): loaded after the
 // page, since only the items that call `toast()` need it.
 const Toaster = lazy(() =>
