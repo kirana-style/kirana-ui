@@ -95,7 +95,7 @@ function Button(props: ButtonProps) {
   // in the body reads it as the button renders, and a ref handed down in a part's render props
   // (a trigger's `asChild`) is then Solid 2's `STRICT_READ_UNTRACKED`.
   // `applyRef` skips what is unset and flattens nested arrays, as Solid's own `ref()` relies on,
-  // but its type takes only callbacks (LF-053).
+  // but its type takes only callbacks.
   const refs = (element: HTMLButtonElement) =>
     applyRef([local.ref, label] as RefCallbacks, element)
   // A part rendered as the button (a dialog's Close) hands its own `ref` in the props: the part's

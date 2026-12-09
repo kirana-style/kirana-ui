@@ -1,7 +1,7 @@
 /**
  * TanStack Markdown on Angular: `<div [kuiMarkdown]="text" [components]="…" [extensions]="…">`,
  * React's `<Markdown>{text}</Markdown>`, drawn from the framework-free tree
- * (`lib/markdown-tree.ts`), since the package has no Angular adapter (LF-008). It fills the element
+ * (`lib/markdown-tree.ts`), since the package has no Angular adapter. It fills the element
  * it is on, adding no element of its own, so a container's rules reach the blocks as its children.
  *
  * Angular's templates cannot name a tag at run time, so the tree is drawn with the DOM; an element

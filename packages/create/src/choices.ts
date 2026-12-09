@@ -125,7 +125,7 @@ export function toolingsFor(
  * The runners Get Code writes the command for: Vite+ alone for a project Vite+ checks, whose `vpx`
  * runs pnpm. A Turborepo is not offered on Deno: its root names the package manager running `init`
  * (`"packageManager": "{packageManager}"`, which turbo resolves the workspace from), and Kirana's
- * installer knows npm, pnpm, Yarn and Bun alone, so under Deno it stops there (KF-150).
+ * installer knows npm, pnpm, Yarn and Bun alone, so under Deno it stops there.
  */
 export function runnersFor(
   choices: Pick<ProjectChoices, "monorepo" | "tooling">

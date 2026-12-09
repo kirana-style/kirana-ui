@@ -64,7 +64,7 @@ import { StepRow } from "./step-row"
 })
 export class ChainOfThought {
   readonly steps = input.required<StepPart[]>()
-  /** Each step's `tool-result` part, which carries a failed call's error (LF-039). */
+  /** Each step's `tool-result` part, which carries a failed call's error. */
   readonly results = input.required<ResultPart[]>()
   readonly streaming = input.required<boolean>()
   readonly answering = input.required<boolean>()

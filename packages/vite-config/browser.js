@@ -9,7 +9,7 @@
  */
 
 /**
- * Firefox without its script caches and its module preloads (LF-045). On CI's runners Firefox's
+ * Firefox without its script caches and its module preloads. On CI's runners Firefox's
  * page dies as the tests' modules load: its content process aborts on a check of its own module
  * loader (`MOZ_RELEASE_ASSERT(!ModuleIsLinked(module))`, read from the kernel's log and the
  * build's library), with memory to spare. The checks that fail there are about a module record met

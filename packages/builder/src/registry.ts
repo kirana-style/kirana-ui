@@ -378,7 +378,7 @@ export function buildCombination(
       })),
     }
     // shadcn/ui's CLI rewrites an import of an item's lib file to the item's ui file of the same
-    // name, which then imports itself (LF-047): no item holds both.
+    // name, which then imports itself: no item holds both.
     const stemOf = (path: string) =>
       path.slice(path.lastIndexOf("/") + 1).replace(/\.\w+$/, "")
     const parts = new Set(

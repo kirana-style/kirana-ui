@@ -326,7 +326,7 @@ export function Example() {
 
 ## International Calendars
 
-ui-sdk's calendar counts Gregorian dates alone: it takes `createCalendar` for the API's sake and leaves it unused, so the Persian calendar is not drawn. A locale and its direction still apply: given `fa-IR`, the grid is the Gregorian month, right to left and in Persian digits, under the caption `Intl.DateTimeFormat` writes for that locale (the Persian month and year). The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
+UI SDK's calendar counts Gregorian dates alone: it takes `createCalendar` for the API's sake and leaves it unused, so the Persian calendar is not drawn. A locale and its direction still apply: given `fa-IR`, the grid is the Gregorian month, right to left and in Persian digits, under the caption `Intl.DateTimeFormat` writes for that locale (the Persian month and year). The weekdays' names come from `formatters.formatWeekdayName`, as React DayPicker's do.
 
 ```tsx
 import { createSignal } from "solid-js"

@@ -151,7 +151,7 @@ See [Tool](/docs/ai-elements/tool#approval).
 
 <!-- ::start:runtime ai-sdk -->
 
-To script an approval with [`createChat`](https://ui.shadcn.com/docs/helpers/ai-sdk) (`@shadcn/helpers`), set `needsApproval` on the tool. The `output` streams after approval, and the next agent turn reads `toolCall.approved`.
+To script an approval with [`createChat`](/docs/helpers/ai-sdk) (`@shadcn/helpers`), set `needsApproval` on the tool. The `output` streams after approval, and the next agent turn reads `toolCall.approved`.
 
 ```ts showLineNumbers
 const chat = createChat()
@@ -176,7 +176,7 @@ const chat = createChat()
 
 <!-- ::start:runtime tanstack-ai -->
 
-The [TanStack AI helper](https://ui.shadcn.com/docs/helpers/tanstack-ai) (`@shadcn/helpers`) cannot script an approval: its connection carries no interrupt. Script the call with no output and give the client the tool with `needsApproval`, as above. The client asks, runs the tool once approved, and the next agent turn reads the answer from the transcript.
+The [TanStack AI helper](/docs/helpers/tanstack-ai) (`@shadcn/helpers`) cannot script an approval: its connection carries no interrupt. Script the call with no output and give the client the tool with `needsApproval`, as above. The client asks, runs the tool once approved, and the next agent turn reads the answer from the transcript.
 
 ```ts showLineNumbers
 const chat = createChat<typeof tools>()

@@ -59,7 +59,7 @@ never ambiguous.
 
 ## One state, every library
 
-Base UI, React Aria and Ark UI each name a state differently: Base UI writes
+Each headless library names a state its own way: Base UI writes
 `data-orientation="vertical"` on a separator, React Aria `aria-orientation`.
 `when(state, value)` writes the value under every library's key at once, and a
 component built on one library only ever carries that library's attributes. The

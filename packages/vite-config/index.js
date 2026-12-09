@@ -83,7 +83,7 @@ export function defineAppConfig(options = {}) {
       cssMinify: true,
       minify: true,
       // No source maps beside the bundles: each is a static file, and the Worker serves 20,000 at
-      // most (they were 1,689 of them). The code is open source; build with one to read a trace.
+      // most. The code is open source; build with one to read a trace.
       sourcemap: false,
       // Kirana's browser floor (Chrome 123, Safari 17.5, Firefox 120), the first versions with
       // `light-dark()`. Vite's default target is older, so its CSS minifier would rewrite

@@ -143,8 +143,8 @@ flowchart TD
     Q -->|"third-party markup<br/>library classes"| D["scoped plain CSS<br/>styles/reset.css, last resort"]
 ```
 
-**1. Descendant selectors.** `[&_svg:not([class*='size-'])]:size-4` appeared 25
-times in the components. Where the child is ours, a value handed down is the
+**1. Descendant selectors.** `[&_svg:not([class*='size-'])]:size-4` runs through
+upstream's components. Where the child is ours, a value handed down is the
 better contract: the child reads a context token (`ctx.iconSize`, as the site's
 chrome `Icon` does) that the parent sets. `select.descendant` can express the
 selector half (and contextual styles always lose to the child's own), but the
@@ -154,9 +154,9 @@ size their `svg`s from outside (`controlIcons`, `[select.descendant("svg")]` at
 components, which read no token, and the guard is not needed, since the
 contextual style loses to any size the icon gives itself.
 
-**2. Parent-driven child styling.** `ButtonGroup` styled its children's corners
-from the parent. Inverted: each child decides its own corners from its own
-position.
+**2. Parent-driven child styling.** Upstream's `ButtonGroup` styles its
+children's corners from the parent. Inverted: each child decides its own corners
+from its own position.
 
 **3. Position among injected siblings.** Base UI injects focus-guard elements
 while a popup is open, so `:last-child` silently stops matching. Use
@@ -231,13 +231,13 @@ the physical sides, which sit beside the logical ones instead of replacing them
 (the compiler warns with `mixed-logical-physical`). Before writing a shorthand over a component's style,
 look at which longhands it set.
 
-A block shorthand does not yet drop a component's block longhands: Card sets
+An axis shorthand keeps to its logical sides: Card sets
 `paddingTop` and `paddingBottom`, and `paddingBlock: { "*": null, base: 0 }` on
 a Card leaves Card's 16px in place, where `padding: { "*": null, base: 0 }`
 removes them. Name the longhands the component sets (`paddingTop`,
 `paddingBottom`), each with `"*": null`.
 
-### A utility outranked every style's class
+### Upstream's utilities outrank every style's class
 
 Upstream's styles are classes (`cn-sidebar-menu-button`) in a layer under the
 utilities, so a block's `md:p-0` or `bg-background` beat the component's value in
@@ -269,16 +269,16 @@ it: `{ base: spacing["2.5"], ':has([data-icon="inline-start"])': spacing[2] }`.
 ### `null` removes; omitting keeps
 
 `{ base: null }` removes an earlier style's base value; `prop: null` removes every
-entry of the property. Omitting `base` keeps what an earlier style set. The StyleX
-port's `default: null` meant "no base here"; carried over as `base: null` it
-erased real values across the design system. Write nothing when you mean nothing.
+entry of the property. Omitting `base` keeps what an earlier style set. StyleX's
+`default: null` means "no base here"; carried over as `base: null` it erases a
+real value. Write nothing when you mean nothing.
 
 ### Token defaults are evaluated on `:root`
 
 A variable token's default that reads a variable a library sets further down,
 such as `var(--nested-drawers)` or `var(--toast-index)`, is invalid on `:root`. An
 invalid custom property then poisons every value composed from it, so the whole
-`transform` silently computed to `none`. Keep defaults inert and assign the real
+`transform` silently computes to `none`. Keep defaults inert and assign the real
 formula on the element that owns the library's variables:
 `css({ [drawerCtx.stackScale]: "calc(…var(--nested-drawers)…)" })`.
 
@@ -303,8 +303,8 @@ of easing.
 
 ### shadcn examples still speak Radix
 
-The registry's examples and blocks were written against Radix attributes, and
-some of them survived into the Base UI versions where they never match:
+shadcn/ui's examples and blocks were written against Radix attributes, and some
+of them survive in its Base UI copies, where they never match:
 `data-[state=open]` and `data-open` on a collapsible trigger (Base UI marks it
 `data-panel-open`), `data-open` on a menu trigger (`data-popup-open`),
 `data-[state=on]` on a toggle (`aria-pressed`). Port the intent with the
@@ -313,10 +313,10 @@ comparison sees the same behaviour on both sides.
 
 ### Markup and variables blocks bring with them
 
-- **An inline brand logo** (`<svg>` in a "Login with Google" button) was sized by
+- **An inline brand logo** (`<svg>` in a "Login with Google" button) is sized by
   the button's `[&_svg]:size-4`. Give it `width: ctx.iconSize` and
   `height: ctx.iconSize`. A registry control (`controlIcons`) sizes it already.
-- **`style={{ "--sidebar-width": … }}`** on a SidebarProvider set Tailwind's
+- **`style={{ "--sidebar-width": … }}`** on a SidebarProvider sets Tailwind's
   variable. The width is `sidebarCtx.width`, a hashed name, so set it in `sx`:
   `css({ [sidebarCtx.width]: "20rem" })`. The same goes for `--cell-size`
   (`calendarCtx.cellSize`).
@@ -334,9 +334,9 @@ comparison sees the same behaviour on both sides.
 That compiles to `.k…:where(:hover)::after`. A relation or attribute condition
 works the same way. When the original sets a pseudo-element's position per
 direction — `data-[swipe-direction=up]:after:bottom-full`,
-`data-[swipe-direction=left]:after:end-full` — keep every direction. The port
-first placed the drawer's bleed after the popup for all four, so top and left
-drawers showed a 48px strip beside the panel.
+`data-[swipe-direction=left]:after:end-full` — keep every direction: the
+drawer's bleed placed after the popup for all four leaves a 48px strip beside a
+top or left drawer.
 
 ### Wrappers must keep the original's default props
 
@@ -346,9 +346,9 @@ wider `min-w-36` to the dropdown it wraps. Read the function signature, not just
 `className`.
 
 The reverse matters as much: a prop the wrapper destructures for its own styling
-must still reach the primitive when the primitive uses it. `Tabs` and
-`ToggleGroup` took `orientation` to write `data-orientation` and never passed it
-on, so Base UI kept vertical groups horizontal.
+must still reach the primitive when the primitive uses it: a `Tabs` or
+`ToggleGroup` that takes `orientation` to write `data-orientation` and never
+passes it on leaves Base UI's vertical group horizontal.
 
 And prefer the attribute the library already writes to a prop of your own:
 condition on `aria-orientation`, `data-orientation`, `data-side`.

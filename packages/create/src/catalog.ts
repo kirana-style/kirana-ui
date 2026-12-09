@@ -188,7 +188,7 @@ export const ICON_LIBRARY_LABELS: Record<IconLibrary, string> = {
 export const WORKSPACE = { uiPath: "packages/ui", ui: "@workspace/ui" } as const
 
 /**
- * Where the site serves the registry (CLI-10 attaches the domain), and beside it the composed
+ * Where the site serves the registry, and beside it the composed
  * templates: `templates/index.json` next to the registry's index, where `kirana-style ui init
  * --template @kirana/<name>` looks for them, each archive relative to it.
  */

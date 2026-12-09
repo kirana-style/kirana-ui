@@ -118,8 +118,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       {...props}
-      // PF-124: sized by what it holds, until the primitives' release that measures the content's
-      // own size.
+      // Sized by what it holds: the primitives size the viewport to it, as Bits UI does.
       {...styleProps(navigationMenu.content, navigationMenu.contentBits, sx)}
     />
   )

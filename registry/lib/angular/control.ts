@@ -2,7 +2,7 @@
  * What Angular's form controls on ng-primitives share (Switch, Checkbox, Radio Group's items …).
  *
  * `keepAriaInvalid`: ng-primitives' form-control binding owns `aria-invalid`, from an Angular form's
- * status, and clears the one a caller writes when no form is attached (LF-012). Upstream's demos mark
+ * status, and clears the one a caller writes when no form is attached. Upstream's demos mark
  * an invalid control with `aria-invalid`, as Base UI's take it, so a part reads it as an input and
  * writes it again once ng-primitives has rendered.
  */

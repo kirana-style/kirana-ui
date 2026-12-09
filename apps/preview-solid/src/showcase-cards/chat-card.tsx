@@ -60,9 +60,9 @@ export default function ChatCard() {
   /**
    * The showcase's chat, React's Message Scroller demo (`message-scroller-demo.tsx`) on Solid:
    * the same card, its empty state at rest and its scripted conversation sent a message at a time
-   * through the registry's `Chat` (`lib/solid/chat.ts`). Message Scroller has no Solid version (it is `@shadcn/react`'s), so the
-   * messages sit in a plain list that keeps to its bottom as they stream, each user message playing
-   * the demo's slide-up entrance.
+   * through the registry's `Chat` (`lib/solid/chat.ts`). Ark UI's Solid base has no Message Scroller
+   * (Kirana Primitives' has, on Solid 2), so the messages sit in a plain list that keeps to its
+   * bottom as they stream, each user message playing the demo's slide-up entrance.
    */
 
   const styles = {

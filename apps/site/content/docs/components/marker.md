@@ -329,26 +329,26 @@ When a marker links or triggers an action, render it as a real `<button>` or `<a
 
 The root marker element. The file also exports `markerVariants` for composing the marker styles into custom components.
 
-| Prop        | Type                                   | Default     | Description                                      |
-| ----------- | -------------------------------------- | ----------- | ------------------------------------------------ |
-| `variant`   | `"default" \| "border" \| "separator"` | `"default"` | The marker layout.                               |
-| `render`    | `ReactElement \| function`             | -           | Render as a different element, such as a link.   |
-| `className` | `string`                               | -           | Additional classes to apply to the root element. |
+| Prop      | Type                                   | Default     | Description                                    |
+| --------- | -------------------------------------- | ----------- | ---------------------------------------------- |
+| `variant` | `"default" \| "border" \| "separator"` | `"default"` | The marker layout.                             |
+| `render`  | `ReactElement \| function`             | -           | Render as a different element, such as a link. |
+| `sx`      | `Sx`                                   | -           | Styles merged with the root's own.             |
 
 ### MarkerIcon
 
 A decorative icon slot. Hidden from assistive tech with `aria-hidden`.
 
-| Prop        | Type     | Default | Description                                   |
-| ----------- | -------- | ------- | --------------------------------------------- |
-| `className` | `string` | -       | Additional classes to apply to the icon slot. |
+| Prop | Type | Default | Description                             |
+| ---- | ---- | ------- | --------------------------------------- |
+| `sx` | `Sx` | -       | Styles merged with the icon slot's own. |
 
 ### MarkerContent
 
 The marker text content.
 
-| Prop        | Type     | Default | Description                                      |
-| ----------- | -------- | ------- | ------------------------------------------------ |
-| `className` | `string` | -       | Additional classes to apply to the content slot. |
+| Prop | Type | Default | Description                                |
+| ---- | ---- | ------- | ------------------------------------------ |
+| `sx` | `Sx` | -       | Styles merged with the content slot's own. |
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

@@ -8,7 +8,7 @@ import {
 } from "solid-js"
 import { Portal } from "solid-js/web"
 import { props as styleProps } from "@kirana-style/core"
-// Ark's package root does not export the navigation menu (LF-010), so every part imports its
+// Ark's package root does not export the navigation menu, so every part imports its
 // subpath.
 import {
   NavigationMenuContent as ArkNavigationMenuContent,

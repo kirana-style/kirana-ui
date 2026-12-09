@@ -1,6 +1,6 @@
 /**
  * A ui-sdk part rendered under the registry's slot, for Vue. ui-sdk writes its own `data-slot` on
- * every part over the caller's (LF-023); its `render` slot hands the part's attributes to an element
+ * every part over the caller's; its `render` slot hands the part's attributes to an element
  * of the caller's, which can name its own. So `UisdkPart` renders `part` through that slot: as
  * `tag` (the element Base UI's part renders) under `name`, or a slot the caller hands it
  * (`data-slot`, as a menubar names its menus' parts), or, with `asChild` (the Ark UI parts' prop),
@@ -82,7 +82,7 @@ const elementHooks = new WeakMap<Hook, Hooks>()
  * ui-sdk's vnode hooks, given the element of a component child. ui-sdk binds a part to the node
  * its `render` slot returns through these hooks, reading the vnode's `el`: a component's is its
  * element only when its root is one, and an anchor when it is a fragment, which ui-sdk skips,
- * leaving the part with no element (LF-048). One set per part, so Vue keeps the same hooks.
+ * leaving the part with no element. One set per part, so Vue keeps the same hooks.
  */
 function toElementHooks(own: Hooks): Hooks {
   const mounted = own.onVnodeMounted
@@ -111,7 +111,7 @@ function toElementHooks(own: Hooks): Hooks {
 /**
  * A component child under a node of its own, which carries no `data-slot`: ui-sdk also sets its
  * ref on the returned node named as its part, and a ref on a component is its instance, whose
- * `$el` it reads as the element (LF-026, LF-048). The hooks above bind it instead.
+ * `$el` it reads as the element. The hooks above bind it instead.
  */
 const Child = (_: unknown, { slots }: { slots: { default?: () => VNode[] } }) =>
   slots.default?.()[0]
@@ -254,7 +254,7 @@ export function sideOf(side: BaseSide | undefined) {
  * Cancels the animations a scroll drives inside `el` (a scroll fade's), as a popup starts to close.
  * ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a scroll
  * drives never does: Firefox reports its end in milliseconds (181 s for a scroll fade), so the
- * closed popup's invisible layer stays over the page that long (LF-024). The content unmounts once
+ * closed popup's invisible layer stays over the page that long. The content unmounts once
  * closed, so the next open starts them again.
  */
 export function endScrollAnimations(el: Element | null | undefined) {

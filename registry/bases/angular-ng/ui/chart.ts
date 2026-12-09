@@ -4,7 +4,7 @@
  * Size it as TanStack Charts does: `initialWidth` with `aspectRatio` (by default the box's) or
  * `height`. The tooltip body is the caller's `<ng-template kuiChartTooltip>` (a
  * `ChartTooltipContent`), the legend a projected `ChartLegendContent`. Angular's `Chart` draws with
- * its own SVG renderer, so the marks appear without React's entrance, as Vue's (LF-007).
+ * its own SVG renderer, so the marks appear without React's entrance, as Vue's.
  */
 import { NgTemplateOutlet } from "@angular/common"
 import {

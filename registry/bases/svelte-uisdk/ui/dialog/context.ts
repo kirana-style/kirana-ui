@@ -1,6 +1,6 @@
 import { getContext, setContext } from "svelte"
 
-/** The open dialog's content, whose scroll-driven animations end as it closes (LF-024). */
+/** The open dialog's content, whose scroll-driven animations end as it closes. */
 export type ContentHolder = { el: HTMLElement | null }
 
 const KEY = Symbol("dialog-content")

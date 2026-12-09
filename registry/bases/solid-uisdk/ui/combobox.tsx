@@ -319,7 +319,7 @@ function ComboboxCollection(props: {
   )
 }
 
-/** ui-sdk's room on the popup, under names its descendants inherit (LF-025). */
+/** ui-sdk's room on the popup, under names its descendants inherit. */
 const ROOM: JSX.CSSProperties = {
   "--uisdk-available-height": "var(--available-height)",
   "--uisdk-available-width": "var(--available-width)",

@@ -17,7 +17,7 @@ function Popover({
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
-/** Base UI's `nativeButton`, which the primitives take on `Button` alone (PF-011): taken, not passed on. */
+/** Base UI's `nativeButton`, which the primitives take on `Button` alone: taken, not passed on. */
 function PopoverTrigger({
   nativeButton,
   ...props

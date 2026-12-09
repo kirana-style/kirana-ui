@@ -18,21 +18,21 @@ The scroll fade styles are one file, `scroll-fade.styles.ts`. The components tha
 
 ## Usage
 
-| Style                                             | Styles                                                                                      |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `scrollFade`                                      | A fade mask on the top and bottom edges., `animationTimeline: "scroll(self y)"`             |
-| `scrollFadeY`                                     | The same as `scrollFade`.                                                                   |
-| `scrollFadeX`                                     | A fade mask on the start and end edges., `animationTimeline: "scroll(self inline)"`         |
-| `scrollFadeT`                                     | A fade mask on the top edge., `animationTimeline: "scroll(self y)"`                         |
-| `scrollFadeB`                                     | A fade mask on the bottom edge., `animationTimeline: "scroll(self y)"`                      |
-| `scrollFadeL`                                     | A fade mask on the left edge., `animationTimeline: "scroll(self x)"`                        |
-| `scrollFadeR`                                     | A fade mask on the right edge., `animationTimeline: "scroll(self x)"`                       |
-| `scrollFadeS`                                     | A fade mask on the start edge, mirrored in RTL., `animationTimeline: "scroll(self inline)"` |
-| `scrollFadeE`                                     | A fade mask on the end edge, mirrored in RTL., `animationTimeline: "scroll(self inline)"`   |
-| `scrollFadeNone`                                  | `maskImage: "none"`                                                                         |
-| `scrollFadeCtx.size`                              | The fade's depth on every edge.                                                             |
-| `scrollFadeCtx.topSize` … `scrollFadeCtx.endSize` | The fade's depth on one edge: `top`, `bottom`, `start` or `end`.                            |
-| `scrollFadeCtx.reveal`                            | How far the container scrolls while a fade eases in, `6rem` by default.                     |
+| Style                                             | Styles                                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `scrollFade`                                      | A fade mask on the top and bottom edges; `animationTimeline: "scroll(self y)"`             |
+| `scrollFadeY`                                     | The same as `scrollFade`.                                                                  |
+| `scrollFadeX`                                     | A fade mask on the start and end edges; `animationTimeline: "scroll(self inline)"`         |
+| `scrollFadeT`                                     | A fade mask on the top edge; `animationTimeline: "scroll(self y)"`                         |
+| `scrollFadeB`                                     | A fade mask on the bottom edge; `animationTimeline: "scroll(self y)"`                      |
+| `scrollFadeL`                                     | A fade mask on the left edge; `animationTimeline: "scroll(self x)"`                        |
+| `scrollFadeR`                                     | A fade mask on the right edge; `animationTimeline: "scroll(self x)"`                       |
+| `scrollFadeS`                                     | A fade mask on the start edge, mirrored in RTL; `animationTimeline: "scroll(self inline)"` |
+| `scrollFadeE`                                     | A fade mask on the end edge, mirrored in RTL; `animationTimeline: "scroll(self inline)"`   |
+| `scrollFadeNone`                                  | `maskImage: "none"`                                                                        |
+| `scrollFadeCtx.size`                              | The fade's depth on every edge.                                                            |
+| `scrollFadeCtx.topSize` … `scrollFadeCtx.endSize` | The fade's depth on one edge: `top`, `bottom`, `start` or `end`.                           |
+| `scrollFadeCtx.reveal`                            | How far the container scrolls while a fade eases in, `6rem` by default.                    |
 
 Add `scrollFade` or `scrollFadeY` to the scroll container, the element that has `overflowY: "auto"`.
 
@@ -54,7 +54,7 @@ The fade is scroll-aware and tracks the scroll position:
 
 The fade is applied with `mask-image`, so it dissolves the content itself rather than overlaying a colour. The mask is a linear fade from transparent to black, so it adapts to any background without configuration. If your scroll area sits inside a card, put the background and border on a wrapper and `scrollFade` on the inner scroller, so the fade dissolves the content and not the card.
 
-The fade eases in because each edge's depth is a registered token (`scrollFadeCtx.top` …, in `core/context.ts`) that the scroll drives. Its sizes are tokens of the same group, set on the container, as the sections below show.
+The fade eases in because each edge's depth is a registered token (`scrollFadeCtx.top` …, in `lib/kirana/context.ts`) that the scroll drives. Its sizes are tokens of the same group, set on the container, as the sections below show.
 
 The [Code Block](/docs/components/code-block) and [Message Scroller](/docs/components/message-scroller) components use the scroll fade on their scrolling content.
 

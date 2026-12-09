@@ -1,8 +1,8 @@
 /**
  * `<!-- ::frameworks -->`, under the title of a page published once per variant (a component per
- * framework and base): a switch of the page's framework's bases the page has (React: Base UI, React
- * Aria, ui-sdk), each a link to its own URL, the page's own chosen; none where the framework has
- * one. The framework itself is the sidebar's picker (U-025's navigation), so the row does not name
+ * framework and base): a switch of the page's framework's bases the page has (React: Kirana
+ * Primitives, Base UI, React Aria, ui-sdk), each a link to its own URL, the page's own chosen; none where the framework has
+ * one. The framework itself is the sidebar's picker, so the row does not name
  * it again. The generator places it (`docs-core`'s `variants.ts`); the links are real anchors, so a
  * crawler and the prerender reach every variant, and choosing one is a navigation that also saves
  * the reader's choice for the rest of the site. At the row's end, the chosen base's logo where it

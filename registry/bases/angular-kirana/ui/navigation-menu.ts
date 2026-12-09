@@ -186,8 +186,8 @@ class NavigationMenuTrigger {
 class NavigationMenuContent {
   readonly sx = input<SxInput>()
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
-  // PF-124: sized by what it holds (`contentBits`), until the primitives' release that measures the
-  // content's own size.
+  // Sized by what it holds (`contentBits`): the primitives size the viewport to it, as Bits UI
+  // does.
   protected readonly part = computed(() =>
     partSx([navigationMenu.content, navigationMenu.contentBits], this.sx())
   )

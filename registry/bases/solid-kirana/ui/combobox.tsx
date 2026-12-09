@@ -688,7 +688,7 @@ function ComboboxTrigger(props: {
   )
 }
 
-/** Kirana Primitives' combobox has no Value part: the root mirrors what is chosen. */
+/** Base UI's Value, from what the root mirrors as chosen. */
 function ComboboxValue(props: {
   /** Given the selected items, as Base UI's value calls its children. */
   // oxlint-disable-next-line no-explicit-any

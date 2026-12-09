@@ -5,7 +5,7 @@
  *
  * `@ai-sdk/angular`'s `Chat` would do, but keeps the message the stream writes in place, so a part
  * read through a signal input never shows its later states (a tool row stays "running"): this one
- * copies each message, as React's state does (LF-018, for `@ai-sdk/angular` 3.0.158).
+ * copies each message, as React's state does (`@ai-sdk/angular` 3.0.158).
  */
 import { signal } from "@angular/core"
 import { AbstractChat } from "ai"

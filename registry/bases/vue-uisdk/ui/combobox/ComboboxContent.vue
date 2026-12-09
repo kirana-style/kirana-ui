@@ -44,7 +44,7 @@ const placedAgainst = computed(
     undefined
 )
 
-/** ui-sdk's room on the popup, under names its descendants inherit (LF-025). */
+/** ui-sdk's room on the popup, under names its descendants inherit. */
 const ROOM = {
   "--uisdk-available-height": "var(--available-height)",
   "--uisdk-available-width": "var(--available-width)",

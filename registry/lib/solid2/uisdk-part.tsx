@@ -1,6 +1,6 @@
 /**
  * A ui-sdk part rendered under the registry's slot, on Solid 2. ui-sdk writes its own `data-slot`
- * on every part over the caller's (LF-023); its `render` hands the part's props to an element of the
+ * on every part over the caller's; its `render` hands the part's props to an element of the
  * caller's, which writes what it likes after them. So the part renders through it: as `tag` (the
  * element Base UI's part renders) under `slotName`, or a slot the caller hands it (`data-slot`),
  * or, with `asChild` (the Ark UI parts' render function, which every Solid base takes), as the
@@ -55,7 +55,7 @@ function bindWaiting() {
  * `<Loading>` boundary still waiting on another lazy module (a preview page's toaster), the
  * element is then still in its template's document, which has no `documentElement`: the
  * resizable handle's binding throws on it, and a command highlights none of its items, out of the
- * document (LF-035). A detached element waits here, watched until it is inserted; the caller's ref
+ * document. A detached element waits here, watched until it is inserted; the caller's ref
  * is called at once, as Solid calls it.
  */
 function whenConnected(ref: unknown): unknown {
@@ -154,7 +154,7 @@ export function sideOf(side: BaseSide | undefined) {
  * Cancels the animations a scroll drives inside `el` (a scroll fade's), as a popup starts to close.
  * ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a scroll
  * drives never does: Firefox reports its end in milliseconds (181 s for a scroll fade), so the
- * closed popup's invisible layer stays over the page that long (LF-024). The content unmounts once
+ * closed popup's invisible layer stays over the page that long. The content unmounts once
  * closed, so the next open starts them again.
  */
 export function endScrollAnimations(el: Element | null | undefined) {

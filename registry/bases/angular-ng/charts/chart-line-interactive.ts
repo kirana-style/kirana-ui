@@ -34,7 +34,7 @@ import {
 
 const styles = {
   // Longhands: Card sets its padding as `paddingTop` and `paddingBottom`, which a
-  // `paddingBlock` written here loses to (KF-083; Kirana reports it since 0.3.7).
+  // `paddingBlock` written here loses to.
   card: css({
     paddingTop: { "*": null, base: space[4], [breakpoint.sm]: space["0"] },
     paddingBottom: { "*": null, base: space[4], [breakpoint.sm]: space["0"] },

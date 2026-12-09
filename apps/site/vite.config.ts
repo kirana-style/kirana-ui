@@ -56,7 +56,7 @@ const EXAMPLES = {
  * framework and base, read at build time: React's from each base's `previews.ts` (its keys), the
  * other frameworks' from their `examples`, `blocks` and `charts` folders, which their `previews.ts` maps whole. `/create`'s
  * explorer lists them; importing the maps themselves would put every item, and so its styles, into
- * the site's build (KF-052).
+ * the site's build.
  */
 function previewNames(): Plugin {
   const files = {

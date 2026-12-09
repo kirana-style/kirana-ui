@@ -1,6 +1,6 @@
 /**
  * The page's hue, as the Kirana site's accents: each page stands in a scene (`header/nav.ts`'s
- * `SCENES`), and the scene gives it one colour, sampled from its landscape: the hero's pixel and
+ * `SCENES`), and the scene names its one colour (`hue`): the hero's pixel and
  * italic word, the chapters' numbers, Create's chip, the engine's tile, each menu glyph (in its
  * destination's hue). Every hue is a `light-dark()` pair, Kirana's own values.
  *

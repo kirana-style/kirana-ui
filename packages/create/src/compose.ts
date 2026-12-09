@@ -137,7 +137,7 @@ function appFiles(
     files.set(prefix + path, alone ? content : workspaceAliases(content))
   for (const [path, content] of Object.entries(tooling.files))
     files.set(prefix + path, content)
-  // KF-183 (Kirana 0.4.6): `init --workspace` maps the package in `.nuxt/tsconfig.app.json`, which
+  // Kirana's `init --workspace` maps the package in `.nuxt/tsconfig.app.json`, which
   // `nuxt prepare` writes again without it. Nuxt's own alias is what its tsconfigs and Vite read.
   const nuxtConfig = files.get(`${prefix}nuxt.config.ts`)
   if (!alone && nuxtConfig !== undefined)

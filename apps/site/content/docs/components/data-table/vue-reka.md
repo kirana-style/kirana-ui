@@ -2,7 +2,6 @@
 title: Data Table
 description: Powerful table and datagrids built using TanStack Table.
 section: components
-variants: [react/base, react/aria, vue/ark, svelte/ark, solid/ark, angular/ng]
 keywords:
   [
     data table,
@@ -81,14 +80,45 @@ const features = tableFeatures({
 
 ### The data
 
-```vue showLineNumbers
-type Payment = { id: string amount: number status: "pending" | "processing" |
-"success" | "failed" email: string } const data: Payment[] = [ { id: "m5gr84i9",
-amount: 316, status: "success", email: "ken99@example.com", }, { id: "3u1reuv4",
-amount: 242, status: "success", email: "Abe45@example.com", }, { id: "derv1ws0",
-amount: 837, status: "processing", email: "Monserrat44@example.com", }, { id:
-"5kma53ae", amount: 874, status: "success", email: "Silas22@example.com", }, {
-id: "bhqecj4p", amount: 721, status: "failed", email: "carmella@example.com", },
+```ts showLineNumbers
+type Payment = {
+  id: string
+  amount: number
+  status: "pending" | "processing" | "success" | "failed"
+  email: string
+}
+
+const data: Payment[] = [
+  {
+    id: "m5gr84i9",
+    amount: 316,
+    status: "success",
+    email: "ken99@example.com",
+  },
+  {
+    id: "3u1reuv4",
+    amount: 242,
+    status: "success",
+    email: "Abe45@example.com",
+  },
+  {
+    id: "derv1ws0",
+    amount: 837,
+    status: "processing",
+    email: "Monserrat44@example.com",
+  },
+  {
+    id: "5kma53ae",
+    amount: 874,
+    status: "success",
+    email: "Silas22@example.com",
+  },
+  {
+    id: "bhqecj4p",
+    amount: 721,
+    status: "failed",
+    email: "carmella@example.com",
+  },
 ]
 ```
 
@@ -96,7 +126,7 @@ id: "bhqecj4p", amount: 721, status: "failed", email: "carmella@example.com", },
 
 The columns hold the data and what each one can do. The template draws the cells that are more than their value (the boxes, the sorting button, the amount and the menu) by column id; `FlexRender` draws the rest.
 
-```vue showLineNumbers
+```ts showLineNumbers
 const columnHelper = createColumnHelper<typeof features, Payment>()
 
 const columns = columnHelper.columns([
@@ -116,7 +146,7 @@ const columns = columnHelper.columns([
 
 Vue's adapter, `useTable`, makes the table's state reactive: the template reads it directly. It keeps its own sorting, filters, visibility, selection and pages, where React's guide holds each in a state of its own.
 
-```vue showLineNumbers
+```ts showLineNumbers
 const table = useTable({ features, data, columns })
 ```
 

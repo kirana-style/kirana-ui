@@ -1,7 +1,7 @@
 /**
  * A tooltip or popover trigger in a form never submits it, as its own button or through `asChild`
  * with the registry's Button, on Ark UI. Its tooltip trigger is a `<button>` with no type, which
- * submits the form (LF-021): its `TooltipTrigger` passes `type="button"`.
+ * submits the form: its `TooltipTrigger` passes `type="button"`.
  */
 import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"

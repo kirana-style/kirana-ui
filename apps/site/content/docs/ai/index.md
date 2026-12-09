@@ -1,6 +1,6 @@
 ---
 title: AI
-description: What an agent does with Kirana UI. It builds with it, it drives the page you build, and it composes interfaces from it, which is being built.
+description: What an agent does with Kirana UI. It builds with it, it drives the page you build, and it composes interfaces from it, which is partly built.
 section: ai
 order: 1
 keywords: [ai, agents, llms.txt, skill, agent bridge, webmcp, generative ui]
@@ -9,14 +9,14 @@ keywords: [ai, agents, llms.txt, skill, agent bridge, webmcp, generative ui]
 # AI
 
 An agent does three things with a design system: it builds with it, it uses the page that results,
-and it answers with an interface made of it. Kirana UI is built for the first two today, and says
+and it answers with an interface made of it. Kirana UI is built for the first two, and says
 plainly where the third stands.
 
-| What an agent does | What you get                                                               | State       | Start here                                    |
-| ------------------ | -------------------------------------------------------------------------- | ----------- | --------------------------------------------- |
-| **Builds** with it | A project set up and components added correctly, checked by a compiler     | Released    | [Agents build with it](/docs/ai/agents-build) |
-| **Drives** it      | An agent reads the page's controls and acts on them, within your rules     | Released    | [The agent bridge](/docs/ai/agent-bridge)     |
-| **Composes** it    | An agent answers with an interface made of the components your project has | Being built | [Generative UI](/docs/ai/generative-ui)       |
+| What an agent does | What you get                                                               | State    | Start here                                    |
+| ------------------ | -------------------------------------------------------------------------- | -------- | --------------------------------------------- |
+| **Builds** with it | A project set up and components added correctly, checked by a compiler     | Released | [Agents build with it](/docs/ai/agents-build) |
+| **Drives** it      | An agent reads the page's controls and acts on them, within your rules     | Released | [The agent bridge](/docs/ai/agent-bridge)     |
+| **Composes** it    | An agent answers with an interface made of the components your project has | Partial  | [Generative UI](/docs/ai/generative-ui)       |
 
 ## Build: your agent sets it up
 
@@ -49,7 +49,7 @@ for one, and its changes can be undone.
 ## Compose: an agent answers with your components
 
 A model choosing from a catalog of real components and filling their props, never writing code
-that runs. The registry's components are published as that catalog; nothing draws an interface
-from it yet.
+that runs. The registry's components are published as that catalog; nothing in Kirana UI draws
+an interface from it.
 
 [Generative UI](/docs/ai/generative-ui)

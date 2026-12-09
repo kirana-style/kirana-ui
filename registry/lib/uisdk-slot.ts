@@ -3,7 +3,7 @@
  * every part (`tabs-tab`, `accordion-panel` …), which a prop cannot override; an element passed as
  * `render` can. So a part renders `tag` with the registry's slot (shadcn/ui's names, which the
  * styles and the examples read), as Base UI's part renders it, or the caller's own `render` with the
- * slot added (LF-023: a `data-slot` prop would be enough, were it kept). A `render` element that
+ * slot added (a `data-slot` prop would be enough, were it kept). A `render` element that
  * names its own slot keeps it, as its props win on Base UI's part.
  */
 import {
@@ -72,7 +72,7 @@ export function sideOf(side: BaseSide | undefined) {
  * ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a scroll
  * drives never does: Chromium reports its end as a percentage, which ui-sdk's fallback timer skips,
  * but Firefox reports it in milliseconds (181 s for a scroll fade), so the closed popup's invisible
- * layer stays over the page that long (LF-024). The content unmounts once closed, so the next open
+ * layer stays over the page that long. The content unmounts once closed, so the next open
  * starts them again.
  */
 export function endScrollAnimations(el: Element | null) {
@@ -90,7 +90,7 @@ export const ClosingContent = createContext<RefObject<HTMLElement | null>>({
 
 /**
  * A modal root's content ref and its `onOpenChange`, which ends the content's scroll-driven
- * animations as it closes (LF-024): the root provides the ref through `ClosingContent`, its content
+ * animations as it closes: the root provides the ref through `ClosingContent`, its content
  * takes `useClosingContent()` as its ref.
  */
 export function useClosingRoot<Rest extends unknown[]>(

@@ -139,8 +139,8 @@ and every colour of the design as a strip of dots. Its header links to these doc
 on GitHub, and has a colour-mode menu (Light, Dark, System) drawn as the design's menus are,
 solid, inverted or translucent, which keeps the choice in a cookie
 ([Dark mode](/docs/design-system/dark-mode) explains it). The page is the same on every
-framework. It is six files of yours to change or delete, written with the tokens and scales
-alone, so it follows `ui preset`:
+framework. It is six files of yours to change or delete, written with the tokens, the scales and
+the Button's styles (the `button` item, which `init` adds), so it follows `ui preset`:
 
 | File                         | Holds                                                                         |
 | ---------------------------- | ----------------------------------------------------------------------------- |
@@ -186,16 +186,18 @@ The rules both files hold, in short:
 
 ## Frameworks and templates
 
-| Framework | Base                                  | Template                                                                                           | Components |
-| --------- | ------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
-| React     | Base UI or React Aria                 | `vite-react`, `tanstack-start`, `react-router`, `next-turbopack`, `astro-react`, `laravel-inertia` | 64, 61     |
-| Vue       | Ark UI                                | `vite-vue`, `nuxt`                                                                                 | 61         |
-| Svelte    | Ark UI                                | `vite-svelte`, `sveltekit`                                                                         | 61         |
-| Solid     | Ark UI                                | `vite-solid`, `solid-start`, `tanstack-start-solid`                                                | 61         |
-| Solid     | Kirana Primitives or UI SDK (Solid 2) | `vite-solid2`                                                                                      | 61         |
-| Angular   | ng-primitives                         | `analog-angular`, `angular-cli`                                                                    | 62         |
+| Framework | Base                                           | Template                                                                                           | Components     |
+| --------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------- |
+| React     | Kirana Primitives, Base UI, React Aria, UI SDK | `vite-react`, `tanstack-start`, `react-router`, `next-turbopack`, `astro-react`, `laravel-inertia` | 79, 64, 61, 64 |
+| Vue       | Kirana Primitives, Ark UI, Reka UI, UI SDK     | `vite-vue`, `nuxt`                                                                                 | 77, 61, 61, 61 |
+| Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     | `vite-svelte`, `sveltekit`                                                                         | 77, 61, 60, 61 |
+| Solid     | Ark UI                                         | `vite-solid`, `solid-start`, `tanstack-start-solid`                                                | 61             |
+| Solid     | Kirana Primitives or UI SDK (Solid 2)          | `vite-solid2`                                                                                      | 77, 61         |
+| Angular   | Kirana Primitives, NG Primitives               | `analog-angular`, `angular-cli`                                                                    | 78, 62         |
 
-Every framework has the blocks and the charts too. Each template is named after Kirana's
+Kirana Primitives has fifteen components no other base has, Rating, Tree, Color Picker and Tour
+among them; [Components](/docs/components) shows where each one is. Every base has the blocks and
+the charts too. Each template is named after Kirana's
 example it was built from; `--framework` and `--base` tell `init` which components to
 install where the project does not say. Astro's components are React islands
 (`client:load`); Laravel's skeleton is the smallest Laravel app that serves one Inertia page
@@ -264,7 +266,7 @@ other three. The rules are set as this repository runs them on the registry, whi
 installed components pass: `no-dark-variant` off (a few ports keep upstream's
 `prefers-color-scheme` on purpose) and the compiler's `relation-unused` ignored (a relation
 one component anchors is read by another you may not have installed); Biome's recommended
-rules less the fifteen the ports trip as upstream's code does (a span with `role="link"`, an
+rules less the fourteen the ports trip as upstream's code does (a span with `role="link"`, an
 index key, `import * as React` read for types …), listed in its `biome.json`.
 
 Two of Kirana's rules are a project's own policy and stay off: `restricted-properties` (its
@@ -285,13 +287,12 @@ file with its formatting set aside, and say "kept as the project has them" for o
 only so. Only a change you made stops them. `ui preset` is the exception: it writes the
 configuration and the colour files in its own layout, so run `format` after it.
 
-Each skeleton CI installs with Get Code's own command from an empty folder gets every
-component its framework has, then its `format`, `lint`, `typecheck` and `build` scripts
-run, it moves to another design with `ui preset` and back, and its lockfile is checked:
-React on Vite with ESLint and with Biome, React Router in a Turborepo with Oxlint, Nuxt with
-Biome, SvelteKit in a Vite+ monorepo, Vite on Svelte with Tabler's icons, TanStack Start on
-Solid with Biome, Vite on Solid 2 with Oxlint, Analog with ESLint and the Angular CLI with
-ESLint and with Biome, on every change to this repository. Every other skeleton, each with a
+On every change to this repository, CI starts nineteen skeletons with Get Code's own command
+from an empty folder: every framework on each of its bases, across the templates, the toolings
+and both monorepos. Each gets its components (a cross-section on React, almost all of them on the
+other frameworks), then its `format`, `lint`, `typecheck` and
+`build` scripts run, it moves to another design with `ui preset` and back, and its lockfile is
+checked. Every other skeleton, each with a
 base, a style and an icon library, is installed weekly.
 
 An icon is your icon library's own component where the library has a package for

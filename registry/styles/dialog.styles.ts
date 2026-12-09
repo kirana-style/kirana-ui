@@ -223,7 +223,7 @@ export const dialog = {
       textUnderlineOffset: "3px",
     },
     // The link's own hover is in the target: a condition nested under it would be the
-    // description's (KF-014).
+    // description's.
     [select.child("a:hover")]: { color: theme.foreground },
   }),
 }

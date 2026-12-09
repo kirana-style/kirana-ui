@@ -4,7 +4,7 @@
   import type { Snippet } from "svelte"
   import { Dialog, DialogCloseTrigger, DialogContent, Portal } from "@ark-ui/svelte"
 
-  // Ark's Svelte package exports these Dialog parts only as `Dialog.*` (LF-009).
+  // Ark's Svelte package exports these Dialog parts only as `Dialog.*`.
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { sheet } from "../../../../styles/sheet.styles"

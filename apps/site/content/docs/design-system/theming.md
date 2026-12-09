@@ -68,10 +68,8 @@ A project has its own design's colours only. Each colour axis is two files in
 `chart-color-palette.ts`) and the rules that put it on `<html>` (`base-colors.ts`,
 `themes.ts`, `chart-colors.ts`), and each holds the one value its preset chose; the
 default, Neutral, is the tokens' own values (`lib/kirana/neutral.ts`).
-`kirana-style ui preset` replaces them with the new design's. On a
-project with fourteen components, the stylesheet is 2.7 KB gzip with the default
-design and 3.6 KB with Stone, Cyan and Green, against 9.5 KB when every colour was
-installed.
+`kirana-style ui preset` replaces them with the new design's, so the stylesheet
+carries only the colours the design uses.
 
 To let your readers switch between Kirana UI's designs, a picker of your own that
 sets the attributes on `<html>` (`data-base-color`, `data-theme`,

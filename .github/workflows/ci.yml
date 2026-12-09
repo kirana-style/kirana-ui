@@ -82,9 +82,8 @@ jobs:
       # Oxfmt, Oxlint with the Kirana rules (@kirana-style/eslint-plugin) and the TypeScript type
       # check (tsrs), after the site's docs content, which the types and the type-aware rules read;
       # a warning fails it like an error, and each runs whatever the others found
-      # (`--continue-on-error`). Since the rules read the project's diagnostics once per run (KF-123,
-      # Kirana 0.4.2) and Vite+ 1.7 type-checks with tsrs, the whole of it takes under a minute,
-      # where it once needed six lint jobs side by side.
+      # (`--continue-on-error`). The rules read the project's diagnostics once per run
+      # and Vite+ type-checks with tsrs, so the whole of it takes under a minute.
       - name: Format, lint and types
         run: vp run check
 

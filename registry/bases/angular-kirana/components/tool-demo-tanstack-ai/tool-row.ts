@@ -92,7 +92,7 @@ const styles = {
 export class ToolRow {
   /** The `runCommand` call: `input` is `{ command }`, `output` `{ stdout }`. */
   readonly part = input.required<ToolPart>()
-  /** Its `tool-result` part, which carries the error of a failed call (LF-039). */
+  /** Its `tool-result` part, which carries the error of a failed call. */
   readonly result = input<ToolResultPart>()
   readonly streaming = input.required<boolean>()
   readonly defaultOpen = input<boolean>()

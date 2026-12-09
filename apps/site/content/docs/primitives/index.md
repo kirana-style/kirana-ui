@@ -68,5 +68,5 @@ that wants the states as data.
 
 The source is [kirana-style/primitives](https://github.com/kirana-style/primitives) on GitHub.
 The [components](/docs/components) on the rest of this site are drawn on several headless
-libraries, and on every framework these primitives are one of them (Kirana Primitives, in a component
-page's framework menu).
+libraries, and on every framework these primitives are one of them (Kirana Primitives, in the
+switch under a component page's title).

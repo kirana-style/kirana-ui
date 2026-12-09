@@ -1,6 +1,6 @@
 /**
  * TanStack AI's `useChat` on Solid 2, in place of `@tanstack/ai-solid`, which is built on Solid 1
- * (its peer is `solid-js` ^1.9: `createMemo(on(...))`, `onMount`) and has no Solid 2 release (LF-041). This
+ * (its peer is `solid-js` ^1.9: `createMemo(on(...))`, `onMount`) and has no Solid 2 release. This
  * is the part of its API the chat demos use, on the framework-free `ChatClient` it wraps, at the
  * same version: `messages`, `status`, `isLoading` and `error` as accessors, and `append`,
  * `sendMessage`, `setMessages`, `stop`, `clear`, `reload` and `addToolResult`.

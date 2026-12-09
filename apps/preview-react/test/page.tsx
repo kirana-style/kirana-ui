@@ -48,7 +48,7 @@ export async function mountItem(base: string, item: string) {
   if (!Item) throw new Error(`no ${base}/${item}`)
   // The toasters `Preview` loads lazily, compiled before the item mounts, and Kirana's stylesheet
   // left to settle once they and the item have: a stylesheet that changes after mounting restyles
-  // the page, and a chart's entrance ends at a repaint (LF-005).
+  // the page, and a chart's entrance ends at a repaint.
   await Promise.all([
     import("@workspace/registry/bases/react-base/ui/sonner"),
     import("@workspace/registry/bases/react-base/ui/toast"),

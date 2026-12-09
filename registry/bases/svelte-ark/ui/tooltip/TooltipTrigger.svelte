@@ -20,7 +20,7 @@
 </script>
 
 <!-- `type="button"`: Ark's tooltip trigger is a `<button>` without one, which submits the form it
-     sits in (LF-021). -->
+     sits in. -->
 <TooltipTrigger {asChild} type="button" data-slot="tooltip-trigger" {...rest} sx={className as Sx}>
   {@render children?.()}
 </TooltipTrigger>

@@ -146,7 +146,7 @@ const styles = {
     fontFamily: fontFamily.mono,
     fontSize: "0.625rem",
     lineHeight: "1rem",
-    // A chip of the page behind the name, so it reads on a landscape as well as on the grid.
+    // A chip of the page behind the name, so it reads on a field as well as on the grid.
     paddingInline: "0.375rem",
     borderRadius: radius.md,
     backgroundColor: mix(theme.background, 86),

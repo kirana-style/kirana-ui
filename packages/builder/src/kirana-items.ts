@@ -110,7 +110,7 @@ export function designOf(): KiranaDesign {
 /**
  * The colour axes' entries modules as a project installs them, with the colours they read written
  * in (no palette module): `all` with every value, for `ui init --all-designs` (a project with a
- * theme switcher of its own); and the builds for the design system (KF-080), for each value of the
+ * theme switcher of its own); and the builds for the design system, for each value of the
  * base colour, the theme and the chart colour that value's alone, which `ui init --preset` and
  * `ui preset` install in place of every value's.
  */
@@ -162,7 +162,7 @@ const ALL_DESIGNS_ONLY = new Set(["core/kirana.ts", "core/states.ts"])
  * colours written into their entries, and the per-base `kirana.ts` as the build for every style
  * and base, which installation takes in place of `styles` (the whole `kirana.ts` and `states.ts`)
  * unless the project keeps every design. Kirana's format has no other way to install a file only
- * with every design: a build cannot be empty (KF-147).
+ * with every design: a build cannot be empty.
  */
 function designSystemFiles(
   registry: string,
@@ -249,7 +249,7 @@ export type KiranaItem = {
   flattened?: {
     axis?: string
     builds?: Record<string, Record<string, KiranaFile[]>>
-    /** A design axis's builds of the files it owns, one per value (KF-080). */
+    /** A design axis's builds of the files it owns, one per value. */
     axes?: Record<string, Record<string, KiranaFile[]>>
   }
   setup?: Item["setup"]

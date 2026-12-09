@@ -66,7 +66,7 @@ const InPicker = createContext(false)
 /**
  * `<!-- ::start:picker -->` … `<!-- ::end:picker -->` around a tab group: one picker in place of
  * the row of tabs, for a choice made once for the page (a framework), each with its mark. A block
- * of its own, since the tabs block keeps none of its own attributes (LF-028).
+ * of its own, since the tabs block keeps none of its own attributes.
  */
 export function MarkdownPicker({ children }: { children?: React.ReactNode }) {
   return <InPicker value={true}>{children}</InPicker>

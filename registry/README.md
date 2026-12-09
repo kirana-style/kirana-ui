@@ -1,11 +1,11 @@
 # @workspace/registry
 
-The source of the component registry as it is being rebuilt: one design system with every style,
+The source of the component registry: one design system with every style,
 colour, font and radius compiled ahead of time and chosen by attributes on `<html>`, and
 components written once per framework and base: every component, block, chart and example the
 site shows and the registry serves.
 
-What is here so far, `core/`, the design system:
+`core/`, the design system:
 
 | File                                                                  | Holds                                                                                                                                                                                                       |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,8 +17,8 @@ What is here so far, `core/`, the design system:
 | `tokens.ts`                                                           | The variable tokens components read: `theme`, `radiusBase`, `radius`, `font`                                                                                                                                |
 | `axes.ts`                                                             | The attributes on `<html>` and the conditions that read them: `on` (for `root.ts`) and `axes` (a relation, for components)                                                                                  |
 | `root.ts`                                                             | The `css()` handle applied to `<html>`: it reassigns the tokens for every value of the token axes                                                                                                           |
-| `context.ts`                                                          | Values a parent hands its children: `ctx.iconSize` (a control's icons, `styles/control.ts`), and `menuCtx`, the colours a menu surface gives its rows                                                       |
-| `states.ts`                                                           | Component states with each base's key (Base UI, React Aria, Ark UI), and `when(state, value)`, which writes them all                                                                                        |
+| `context.ts`                                                          | Values a parent hands its children: `ctx.iconSize` (a control's icons, `styles/control.ts`), `menuCtx` (the colours a menu surface gives its rows) and the others `docs/catalogue.md` lists                 |
+| `states.ts`                                                           | Component states with each base's key (Base UI, React Aria, Ark UI, ng-primitives, Reka UI, Bits UI, ui-sdk, Kirana Primitives), and `when(state, value)`, which writes them all                            |
 | `scales.ts`                                                           | The Tailwind vocabulary styles are written in: spacing, type, shadows, durations, layers                                                                                                                    |
 | `kirana.ts`                                                           | `registryConfig`, which every app compiling the registry spreads into its `kirana.config.ts`                                                                                                                |
 
@@ -29,15 +29,19 @@ And beside it:
   `overlay`, `control` and `check` modules, with the page's own styles, the frame of upstream's examples, `reset.css`, and
   `typeset.css` with its `typeset` handle (shadcn/ui's typeset, plain CSS in the `typeset` layer,
   reading `--typeset-*` variables the handle sets from the tokens);
-- `bases/`, the components once per framework and base: `react-base` (Base UI) and `react-aria`
-  with the `login-01` block; `vue-ark` (Ark UI on Vue) for Button, Card, Dialog, Select,
-  DropdownMenu, Skeleton and Tabs; `svelte-ark`, `solid-ark` (Ark UI on Svelte and Solid) and
-  `angular-ng` (ng-primitives on Angular) for Button, Card and Skeleton;
-- `icons/`, `IconPlaceholder` for React and Vue over one map of icon data (the other frameworks
-  get theirs with their first icon). Installed with
-  shadcn/ui's CLI, a React placeholder becomes the project's own icon component, and the import of
-  `icon-placeholder.tsx` is dropped;
-- `lib/`, the `Sx` type for React (a Vue part takes its caller's `:sx` with Kirana's `useSx()`).
+- `bases/`, the components, blocks, charts and examples once per framework and base, a folder
+  each named `<framework>-<base>`: React on Base UI, React Aria, ui-sdk and Kirana Primitives;
+  Vue on Ark UI, Reka UI, ui-sdk and Kirana Primitives; Svelte on Ark UI, Bits UI, ui-sdk and
+  Kirana Primitives; Solid on Ark UI, ui-sdk and Kirana Primitives; Angular on ng-primitives and
+  Kirana Primitives;
+- `blocks.ts` and `charts.ts`, each block's and chart's title, description and category, which
+  the builder and the site's pages read;
+- `icons/`, `IconPlaceholder` for every framework over one map of icon data. Installed, a
+  placeholder becomes the project's own icon component;
+- `lib/`, what the markup shares: the `Sx` type for React (a Vue part takes its caller's `:sx`
+  with Kirana's `useSx()`), the placement and `asChild` helpers, hooks and their composables, and
+  each framework's own (`lib/vue`, `lib/svelte`, `lib/solid2`, `lib/angular` …);
+- `a2ui/`, the registry as an A2UI catalog for an agent to compose with.
 
 `docs/catalogue.md` lists their exports and how to write each.
 
@@ -70,7 +74,7 @@ under `axes.style.*`. A state is written with `when()`, which gives every base's
 component, written per framework and base, composes the parts with `sx`.
 
 `vp run styles` compiles every module with this package's `kirana.config.ts` and fails on any
-diagnostic, warnings included; no app compiles them yet.
+diagnostic, warnings included.
 
 ## Markup
 
@@ -79,20 +83,21 @@ A component's copy for a framework and base applies the style modules and holds 
 caller's classes go last in the root's own `:sx`. Its part and prop names follow upstream's copy for
 that base. Svelte takes its caller's `sx` as the `class` prop, Solid as a prop, and Angular's
 parts are directives that merge their `sx` input onto the host's `class`. Each framework's preview
-app (`apps/preview-react`, `-vue`, `-svelte`, `-solid`, `-angular`) renders its copies, and its build is
-where they compile and where their templates are checked.
+app (`apps/preview-react`, `-vue`, `-svelte`, `-solid`, `-angular`, and `-solid2` for Solid on ui-sdk
+and Kirana Primitives) renders its copies, and its build is where they compile and where their
+templates are checked.
 
 ## Previews
 
 `core/preview.ts` is how a preview page takes its design: the URL's `?preset=` and upstream's axis
 parameters, then the framing page's `design-system-params` messages, as attributes on `<html>`.
-Each base's `previews.ts` maps item names to components; the React preview's
-`/preview/react/<base>/<item>` and the Vue preview's `/preview/vue/ark/<item>` render them. `docs/catalogue.md` has the protocol.
+Each base's `previews.ts` maps item names to components, which each framework's preview app
+renders at `/preview/<framework>/<base>/<item>`. `docs/catalogue.md` has the protocol.
 
-Besides the slice's own demos (`*-demo`), the React bases carry upstream's `button-example`,
-`dialog-example`, `select-example` and `dropdown-menu-example` in its frame (`components/example.tsx`, `styles/example.styles.ts`), layout and
-all, so the conformance harness can pair them with upstream's pages element for element
-(`docs/workflows.md`, "Against shadcn/ui's own site").
+Besides the docs demos (`*-demo` …), every base carries upstream's example pages (`*-example`) in
+their frame (`components/example.tsx`, `styles/example.styles.ts`), layout and all, so the
+conformance harness can pair React's with upstream's pages element for element, and another
+framework's with React's (`docs/workflows.md`, "Against shadcn/ui's own site").
 
 ## The registry build
 

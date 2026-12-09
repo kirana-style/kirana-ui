@@ -2,7 +2,7 @@
   /**
    * TanStack Markdown on Svelte: `<Markdown source={text} {components} {extensions} />`, React's
    * `<Markdown>{text}</Markdown>`, drawn from the framework-free tree (`lib/markdown-tree.ts`),
-   * since the package has no Svelte adapter (LF-008). A page passes `components` to draw an element
+   * since the package has no Svelte adapter. A page passes `components` to draw an element
    * its own way, each given the element's attributes, its children and the element itself (`node`).
    */
   import type { MarkdownInput, RenderOptions } from "@tanstack/markdown"

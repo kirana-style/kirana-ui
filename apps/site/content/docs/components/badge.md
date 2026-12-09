@@ -120,7 +120,7 @@ Use the `render` prop to render a link as a badge.
 
 ## Custom Colors
 
-You can customize the colors of a badge by adding custom classes such as `bg-green-50 dark:bg-green-800` to the `Badge` component.
+You can customize the colors of a badge by passing the `Badge` a style of your own as `sx`, each colour a `light-dark()` pair such as `light-dark(${color.green[50]}, ${color.green[950]})` for the background.
 
 <!-- ::preview item="badge-colors" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
@@ -136,9 +136,9 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 The `Badge` component displays a badge or a component that looks like a badge.
 
-| Prop        | Type                                                                          | Default     |
-| ----------- | ----------------------------------------------------------------------------- | ----------- |
-| `variant`   | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
-| `className` | `string`                                                                      | -           |
+| Prop      | Type                                                                          | Default     |
+| --------- | ----------------------------------------------------------------------------- | ----------- |
+| `variant` | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `sx`      | `Sx`                                                                          | -           |
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

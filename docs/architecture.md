@@ -81,7 +81,7 @@ flowchart LR
     alpha --> surface
 ```
 
-**`theme`** is the shadcn palette, one-for-one with the old `--background` set.
+**`theme`** is the shadcn palette, one-for-one with shadcn/ui's `--background` set.
 
 **`alpha`** replaces Tailwind's `bg-primary/80` slash syntax. Each entry is a
 `color-mix` over a `theme` variable rather than a baked colour, so it follows the
@@ -120,7 +120,7 @@ are computed on the element that uses them, against that element's
 
 It goes on `<html>`, not `<body>`. The root element's scheme is what the browser
 uses for the page's own scrollbars and canvas; with the scheme on the body, an
-iframe got light scrollbars in dark mode and an opaque light backdrop.
+iframe gets light scrollbars in dark mode and an opaque light backdrop.
 
 Three surface tokens are not colours — a blend mode, a brightness factor, a
 filter — and `light-dark()` only takes colours. They are mode tokens,
@@ -180,9 +180,7 @@ flowchart TD
 **The anchor always sits on the element whose state is read.** The compiler
 checks it: a read whose anchor is applied nowhere is `relation-without-anchor`, an
 anchor nobody reads is `relation-unused`, and in one JSX tree a `within` reader
-with the anchor beside it rather than above it is `relation-placement`. The StyleX
-port needed a hand-written script for these after 36 of its relationship rules
-compiled and never matched.
+with the anchor beside it rather than above it is `relation-placement`.
 
 ### Contextual styles lose to own styles
 
@@ -286,20 +284,15 @@ the same code with one design flattened into it.
 **A page gets its design from an inline script, before the first paint.** The
 site's pages are static files; one script, first in `<head>` beside the colour
 mode's, reads the design from the URL's `?preset=` (and upstream's axis
-parameters) or the saved cookie and writes the attributes on `<html>`. Measured
-on a preview page under a 4× slower CPU and a slow network, with Chrome recording
-every painted frame: no frame shows the default design first, where the same
-script loaded late paints the default and then switches. It costs about 1 ms of
-script (3 ms at 4× slower) and 2 KB gzip per page, and no server work. Rewriting
-each page on the Worker with `HTMLRewriter` paints as early and works without
-JavaScript, but makes every page view a Worker request, where static files are
-free and unlimited; rendering each page on the server costs about 5 ms of CPU for
-a page of 124 buttons. The React preview pages are static files this way:
+parameters) or the saved cookie and writes the attributes on `<html>`, so no
+frame shows the default design first, as a script loaded later would. It costs
+about 1 ms of script and 2 KB gzip per page, and no server work. Rewriting each
+page on the Worker with `HTMLRewriter` would paint as early and work without
+JavaScript, but would make every page view a Worker request, where static files
+are free and unlimited. The React preview pages are static files this way:
 prerendered in the default design, with a script bundled on its own at build
-time (the preset decoder and its lists, 5.2 KB, 1.9 KB gzip) and written inline
-first in `<head>`. Run on them, the same test finds no frame in the default
-design, and the control (the script held back 300 ms) paints the default first.
-The site's pages run the same script (`registry/core/design-script.ts`, after the
+time (the preset decoder and its lists, 1.9 KB gzip) and written inline first in
+`<head>`. The site's pages run the same script (`registry/core/design-script.ts`, after the
 colour mode's), and it reads the reader's saved design (the `kui-preset` cookie)
 when the URL names none: a page opened with no JavaScript run yet is already in
 the saved design.
@@ -342,20 +335,18 @@ every style's stylesheet. Popups move with transitions, which reverse mid-flight
 Ark UI keeps a popup mounted only for an animation, so on Ark the same fade and
 zoom are keyframes on its `data-state`.
 
-The alternative, one file per style as shadcn/ui writes its CSS, composed into
-this module by a generator, was built for Dialog and renders exactly the same (no
-computed-style difference in four styles and three bases, open and closed). It
-was not taken: it is twice the lines and grows by a file per style, and the
-editor's diagnostics, `trace`, navigation and hot reload would land on generated
-code. The per-style view it gives is already the builder's output, each style's
-flattened module. One rule came from it: a property only some styles set goes
-under each of their conditions, Nova's included, never a base value with
-explicit defaults for the others, so an installed style carries no dead
-declaration.
+One file per style, as shadcn/ui writes its CSS, composed into this module by a
+generator, would render the same, but at twice the lines, a file more per style,
+and with the editor's diagnostics, `trace`, navigation and hot reload landing on
+generated code; the per-style view it would give is the builder's output, each
+style's flattened module. A property only some styles set goes under each of
+their conditions, Nova's included, never a base value with explicit defaults for
+the others, so an installed style carries no dead declaration.
 
 **Markup is written per framework and base, and holds no style values.**
-`registry/bases/react-base`, `react-aria`, `vue-ark`, `svelte-ark`, `solid-ark`
-and `angular-ng` each hold their copy of a component, applying the same style modules: `sx` on elements, `props()` spread
+Each folder of `registry/bases`, named `<framework>-<base>` (`react-base`,
+`vue-ark`, `angular-ng` …, seventeen in all), holds its copy of a component,
+applying the same style modules: `sx` on elements, `props()` spread
 on a library's part. Part and prop names follow upstream's copy for that base,
 so a shadcn/ui user on React Aria finds the API they know (its `Dialog` is the
 modal, inside `DialogTrigger`), and every copy writes the same `data-slot`s. A
@@ -365,13 +356,13 @@ each Vue part turns attribute fallthrough off, takes the caller's classes with
 Kirana's `useSx()` (`@kirana-style/core/vue`) and puts them last in its root's
 own `:sx`, the same per-property merge `sx` gets. A Svelte component receives a
 caller's `sx` as its `class` prop, which it puts last in its root's `sx` the same
-way, with no helper: `sx={[own, className as Sx]}`. Since Kirana 0.4.0 a `class`
-given beside an element's `sx` merges after it, entry by entry, so
-`class={className} sx={own}` puts the caller last too, without the cast; the
-registry's parts keep the first form. An Ark `asChild` child that has an `sx`
-names the props' class and style (`<button {...props()} class={props().class}
-style={props().style} sx={…}>`), which was needed before 0.4.0, when a class or
-style that arrived in a spread was replaced by the `sx`; now a spread's reach it. Solid's JSX takes `sx` as React's does, and a component
+way, with no helper: `sx={[own, className as Sx]}`. A `class` given beside an
+element's `sx` merges after it, entry by entry, so `class={className} sx={own}`
+would put the caller last too, without the cast; the registry's parts keep the
+first form. An Ark `asChild` child that has an `sx` names the props' class and
+style (`<button {...props()} class={props().class} style={props().style}
+sx={…}>`), which is harmless: a spread's class and style reach an `sx` beside
+them too. Solid's JSX takes `sx` as React's does, and a component
 passes its `sx` prop on last (`splitProps` keeps the props reactive). On a component `sx` is an
 ordinary prop, so a part on an Ark UI part spreads `{...styleProps(local.class, own, local.sx)}`:
 a class an `asChild` parent hands it first, its own styles, the caller's last. A part whose root
@@ -394,24 +385,16 @@ component takes: a style is spread on it as `{...props(…)}`, never given as `s
 which an icon library would not read.
 
 **Vue, Svelte and Solid share one base, Ark UI, and it carries 61 of shadcn/ui's
-64 items.** A table of every item against each library, checked against their
-sources (Ark UI 5.39, Reka UI 2.11, Bits UI 2.20):
-
-- on Ark UI, 30 items sit on its components, 28 are plain markup, and 3 use a
-  package each framework has: embla for the carousel, TanStack Charts, and sonner's
-  ports;
-- three items have no counterpart there. Ark UI has no menubar, and the message
-  scroller's and questionnaire's logic is upstream's own React package. React Aria
-  also carries 61, lacking the menubar, navigation menu and toast;
-- Reka UI, the base shadcn-vue builds on, would carry 62 (it has a menubar);
-  Bits UI, shadcn-svelte's, 61 (a menubar, but no toast).
-
-Every component Ark UI and Reka UI need here has a state vocabulary in
-`@kirana-style/states`. Bits UI's Command and ScrollArea do not yet.
+64 items**: on its components, as plain markup, or on a package each framework
+has (Embla for the carousel, TanStack Charts, Sonner's ports). Ark UI has no
+menubar, and the message scroller's and questionnaire's logic is upstream's own
+React package. React Aria also carries 61, lacking the menubar, navigation menu
+and toast. Every headless library here has its state vocabulary in
+`@kirana-style/states`.
 
 **Vue has a second base, Reka UI** (`registry/bases/vue-reka`, at
 `/preview/vue/reka/`), with all of Vue's 61 components. Its parts take the
-same props as the Ark UI ones and turn them into Reka's, so Vue's examples, blocks and charts are the same files on both bases,
+same props as the Ark UI ones and turn them into Reka's, so Vue's examples, blocks and charts are the same files on every Vue base,
 and both are checked against React's pages. A base is one more key per state
 (`reka:` in `core/states.ts`), not another set of styles. **Svelte's second
 base is Bits UI** (`registry/bases/svelte-bits`, at `/preview/svelte/bits/`),
@@ -476,45 +459,27 @@ registry's files too. A project installs either from Get Code's Solid 2
 template (`vite-solid2`, from Kirana's example of the same name), the one Solid
 template they run on, which takes no other base.
 
-**Angular is on ng-primitives, and it carries 59 of the 64; four more come from
-the Angular CDK and two packages.** Checked against ng-primitives 0.131.4,
-`@angular/cdk` 22.2.6 and `@angular/aria` 22.2.6: 34 items sit on ng-primitives'
-directives, 21 are plain markup, the direction is the CDK's `Directionality`
-(which ng-primitives reads), and three use a package: embla's Angular binding,
-TanStack Charts' Angular adapter and `ngx-sonner`. What ng-primitives does not
-carry, and what fills it:
+**Angular is on ng-primitives, and it carries 62 of the 64**: all but the
+questionnaire and the message scroller, whose logic is upstream's React package.
+The controls and disclosures put ng-primitives' directives on the part's host;
+the direction is the Angular CDK's `Directionality`, which ng-primitives reads;
+the carousel is Embla's core, the chart TanStack Charts' Angular adapter and
+Sonner `ngx-sonner`. Where ng-primitives has no part, or its part cannot keep
+shadcn/ui's composition, the part is the registry's own:
 
-| Item             | On ng-primitives                             | Filled by                                                     |
-| ---------------- | -------------------------------------------- | ------------------------------------------------------------- |
-| drawer           | no drawer                                    | its dialog, with the swipe on the CDK's drag and drop         |
-| menubar          | menus, but no bar                            | the CDK's `CdkMenuBar` (or `@angular/aria`'s `MenuBar`)       |
-| resizable        | no splitter                                  | `angular-split`                                               |
-| scroll-area      | no scroll area                               | `ngx-scrollbar`                                               |
-| questionnaire    | no                                           | nothing: its logic is upstream's React package, on every base |
-| message-scroller | its thread viewport follows the last message | the rest of upstream's React logic, ported                    |
+| Parts                                                                      | Why                                                                                                                                                                                                                                                                                                                             |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Popover, Tooltip, Hover Card, the menus, Select, Combobox, Navigation Menu | ng-primitives' overlays render a template the trigger is bound to in the caller's template, which a part cannot set from its code, and their one element carries the position where Base UI draws a positioner and a popup: they are a layer on Floating UI (`lib/angular/popup.ts`, `lib/angular/menu.ts`) in Base UI's markup |
+| Dialog, Alert Dialog, Sheet, Drawer                                        | that layer's state drawn as Base UI draws a modal (`lib/angular/modal.ts`); the drawer's swipe and snap points are Base UI's variables                                                                                                                                                                                          |
+| Menubar                                                                    | none in ng-primitives (nor in Ark UI): the menus Dropdown Menu uses, with Base UI's bar around them                                                                                                                                                                                                                             |
+| Slider                                                                     | ng-primitives' sliders take one thumb or two                                                                                                                                                                                                                                                                                    |
+| Input OTP, Resizable, Scroll Area                                          | the markup React's libraries draw, where `angular-split` and `ngx-scrollbar` draw elements of their own                                                                                                                                                                                                                         |
+| Toast                                                                      | Base UI's toast, its store and its markup, written for Angular (`ui/toast.ts`), so the style module reads the attributes and variables it reads on React                                                                                                                                                                        |
+| Calendar                                                                   | react-day-picker's markup on `@internationalized/date`                                                                                                                                                                                                                                                                          |
 
-So Angular can carry 63, where Ark UI carries 61: the CDK's menubar is the item
-Ark UI lacks, and the message scroller's thread is one more. ng-primitives'
-Combobox and Toast write states that `@kirana-style/states` has no vocabulary
-for yet; every other component it uses here has one.
-
-Built, the popups took another way: Popover, Tooltip, Hover Card, the menus and
-Select are the registry's own layer on Floating UI (`lib/angular/popup.ts`,
-`lib/angular/menu.ts`), not ng-primitives' overlays. Those render a template the
-trigger is bound to in the caller's template, which a part cannot set from its
-code, and their single element carries the position where Base UI draws a
-positioner and a popup; the registry's layer keeps shadcn/ui's composition and
-Base UI's markup. Slider is the registry's own too, ng-primitives' sliders taking
-one thumb or two, and so are Input OTP, Resizable and Scroll Area, which draw the
-markup React's libraries draw where `angular-split` and `ngx-scrollbar` draw
-elements of their own. Sonner is `ngx-sonner`. Toast is the registry's own as
-well: Base UI's toast, its store and its markup, written for Angular
-(`ui/toast.ts`), so the style module reads the attributes and variables it reads
-on React. `dashboard-01`'s table is TanStack Table's Angular adapter, and its
-rows sort with dnd-kit's own engine, `@dnd-kit/dom`, which the Vue, Svelte and
-Solid adapters wrap.
-Menubar, which Ark UI lacks, is the registry's own too, on the menus Dropdown
-Menu uses, with Base UI's bar around them: Angular carries 62 of the 64.
+`dashboard-01`'s table is TanStack Table's Angular adapter, and its rows sort
+with dnd-kit's own engine, `@dnd-kit/dom`, which the Vue, Svelte and Solid
+adapters wrap.
 
 **What a project installs is the same module, flattened, and Kirana checks it.**
 `packages/builder` writes the registry (`vp run registry`): for each combination of
@@ -567,8 +532,7 @@ the build for that design, and `kirana-style ui preset <code>` changes it later.
 Every item is checked with Kirana's own reading of the format
 (`@kirana-style/registry`) as the builder writes it, and CI installs the slice
 this way into the project skeletons Get Code offers (`vp run install`: one per
-framework and base, ui-sdk's three among them, across the toolings and the
-workspaces; by hand, any skeleton,
+framework and base, across the toolings and the workspaces; by hand, any skeleton,
 `bun scripts/install-smoke.ts <combination>@<skeleton>`), builds, lints and
 type-checks them with the skeleton's own scripts, and validates their lockfiles.
 
@@ -593,7 +557,8 @@ it (`RUNTIMES`: Solid 2, for `vite-solid2` and Solid on ui-sdk and on Kirana Pri
 with each other. Installed so, each combination
 renders the site's preview pages, value for value. A style module imports only
 what every framework installs: a control's width inside a Field is in
-`control.ts`, not in Field's own module, since Vue has no Field yet.
+`field-scope.styles.ts`, which declares Field's relation optional, not in Field's
+own module, so a control installed without Field reads it and never matches.
 
 **A React project installs with shadcn/ui's CLI, without Tailwind.**
 `shadcn add @kirana/<item>` works in a Vite, React and Kirana project with no
@@ -613,10 +578,10 @@ app's entry: Kirana's plugin and configuration (spreading the design system's
 and the design system's classes on `<html>` and `<body>`.
 
 **A preview is the item alone, in the design its URL names, on every framework.**
-`/preview/react/<base>/<item>` is a route of the site, prerendered for every item
-and base and given the design by the inline script; `/preview/vue/ark/<item>` is a
-page of the Vue preview app, built into the same Worker's static files, since a
-Vue component cannot render inside the React site. Each non-React preview is one
+`/preview/react/<base>/<item>` is a page of the React preview app, prerendered
+for every item and base and given the design by the inline script;
+`/preview/vue/ark/<item>` is a page of the Vue preview app, and so on for each
+framework, each built into the same Worker's static files. Each non-React preview is one
 page, its app's, which reads the item from the path: the site's `_redirects`
 serves it at every `/preview/<framework>/<base>/<item>` (a 200 rewrite, so no
 Worker runs), where a copy per item would count against the Worker's 20,000
@@ -626,12 +591,12 @@ files under the same hashed names, so a preview's font URLs point at the site's
 `/assets/<name>` and its own copies are left out, about 140 files an app. And
 their builds group the items' code by
 component, chart kind and block, a demo's own parts (`components/<demo>/`) with it
-(`previewChunks` in `@workspace/vite-config/preview`), a chunk each where each item was its own: a
+(`previewChunks` in `@workspace/vite-config/preview`), not a chunk per item: a
 page loads its siblings' code too, a few kilobytes. React's prerendered pages
 import their item from its group the same way (`previewGroups`, in its builds
 only): each base's map still names an item by itself, and the build turns that
 import into one of the group's module, so React's four bases write a chunk per
-group rather than one per item, about 1,100 files where they were 3,900. Both read the same query and
+group rather than one per item (about 1,100 files, not 3,900). Both read the same query and
 take the same message (`registry/core/preview.ts`): upstream's `?preset=` and
 `design-system-params`, so shadcn/ui's customizer and ours can drive either, and
 the conformance harness can open one item and preset on both sites. A change of

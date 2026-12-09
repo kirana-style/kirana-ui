@@ -3,7 +3,7 @@
  * ui-sdk's `side`, `disablePointerDismissal` its `closeOnOutsidePress` inverted, `snapPoints` as
  * fractions or lengths, which ui-sdk reads the same; `open` is controlled with `onOpenChange` called
  * with `{ open }`. Its popup renders in the body; as it closes, the content's scroll-driven
- * animations end (LF-024).
+ * animations end.
  */
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
@@ -48,7 +48,7 @@ const SIDES = {
 /**
  * Cancels the animations a scroll drives inside `el` (a scroll fade's), as the drawer starts to
  * close: ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a
- * scroll drives never does (LF-024).
+ * scroll drives never does.
  */
 function endScrollAnimations(el: Element | undefined) {
   if (!el) return
@@ -116,7 +116,7 @@ function Drawer(props: {
         open={local.open}
         {...rest}
         onOpenChange={(open: boolean) => {
-          // Before ui-sdk gathers what its exit waits for (LF-024).
+          // Before ui-sdk gathers what its exit waits for.
           if (!open) endScrollAnimations(context.content)
           local.onOpenChange?.({ open })
         }}

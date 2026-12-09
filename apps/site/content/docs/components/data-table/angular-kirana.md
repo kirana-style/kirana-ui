@@ -2,8 +2,6 @@
 title: Data Table
 description: Powerful table and datagrids built using TanStack Table.
 section: components
-variants:
-  [react/base, react/aria, vue/ark, svelte/ark, solid/ark, angular/kirana]
 keywords:
   [
     data table,

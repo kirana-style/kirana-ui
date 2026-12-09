@@ -108,7 +108,7 @@ function TooltipTrigger(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
-  // `type="button"`, as every base's tooltip trigger: a trigger in a form never submits it (LF-021).
+  // `type="button"`, as every base's tooltip trigger: a trigger in a form never submits it.
   // ui-sdk writes it on its own element too; this keeps it on the caller's (`asChild`).
   return (
     <UisdkPart

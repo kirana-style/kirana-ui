@@ -1,6 +1,6 @@
 /**
- * The frameworks' marks, kept in `brands/` as the other logos are: the header's Frameworks menu,
- * the docs' base switch and `/create`'s Get Code draw them from here.
+ * The frameworks' marks, kept in `brands/` as the other logos are: the sidebar's framework
+ * picker, the docs' base switch and `/create`'s Get Code draw them from here.
  */
 import type { SvglIcon } from "./brand-icon.tsx"
 import angularLogo from "./brands/angular.svg?url"

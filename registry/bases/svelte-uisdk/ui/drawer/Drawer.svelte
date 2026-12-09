@@ -14,7 +14,7 @@
    * through) is ui-sdk's `side`, `disablePointerDismissal` its `closeOnOutsidePress` inverted,
    * `snapPoints` as fractions or lengths, which ui-sdk reads the same; `open` is bound, or given
    * with `onOpenChange` called with `{ open }`. Its popup renders in the body; as it closes, the
-   * content's scroll-driven animations end (LF-024).
+   * content's scroll-driven animations end.
    */
   let {
     open = $bindable(),
@@ -75,7 +75,7 @@
   {open}
   {...rest}
   onOpenChange={(next: boolean) => {
-    // Before ui-sdk gathers what its exit waits for (LF-024).
+    // Before ui-sdk gathers what its exit waits for.
     if (!next) endScrollAnimations(context.content)
     open = next
     onOpenChange?.({ open: next })

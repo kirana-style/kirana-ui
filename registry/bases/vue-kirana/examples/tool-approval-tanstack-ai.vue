@@ -63,7 +63,7 @@ const tools = clientTools(runCommand)
 
 type ChatMessage = UIMessage<typeof tools>
 
-/** Whether the reader approved the command: a denied call ends in an error (LF-042). */
+/** Whether the reader approved the command: a denied call ends in an error. */
 const approved = (messages: ChatMessage[] = []) =>
   messages.some((message) =>
     message.parts.some(

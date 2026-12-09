@@ -127,9 +127,9 @@ function License() {
       </PageSection>
       <PageSection
         number="02"
-        label="The pictures"
-        title="The landscapes and the mark"
-        lede="shadcn/ui is copyright shadcn, under the MIT License. The landscapes and the petal K in the site's header, pages and footer come from Kirana's repository, MIT licensed by the Kirana authors."
+        label="Brand"
+        title="The mark"
+        lede="shadcn/ui is copyright shadcn, under the MIT License. The K in the site's header and footer is Kirana's mark, MIT licensed by the Kirana authors."
       />
     </Page>
   )

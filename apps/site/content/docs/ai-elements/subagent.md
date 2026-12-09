@@ -162,7 +162,7 @@ TanStack AI runs a subagent with `defineAgent` and streams it as a `subagent` pa
 
 A `suspended` subagent waits on an interrupt, which `useChat` lists in `interrupts`, as in [Confirmation](/docs/ai-elements/confirmation).
 
-The demo's [TanStack AI helper](https://ui.shadcn.com/docs/helpers/tanstack-ai) cannot stream a child agent, so there the subagent is a tool, and its steps arrive with its report in the tool's result.
+The demo's [TanStack AI helper](/docs/helpers/tanstack-ai) cannot stream a child agent, so there the subagent is a tool, and its steps arrive with its report in the tool's result.
 
 <!-- ::end:runtime -->
 

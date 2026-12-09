@@ -1,5 +1,5 @@
 /**
- * TanStack Table on Solid 2, in place of `@tanstack/solid-table` (LF-032): that adapter (9.3.1) is
+ * TanStack Table on Solid 2, in place of `@tanstack/solid-table`: that adapter (9.3.1) is
  * built on Solid 1 (`batch`, `observable`, `createComputed`, `mergeProps`, `solid-js/web`), and
  * none is published for Solid 2. This is its API as the registry uses it (`createTable`,
  * `FlexRender`, `flexRender` and everything of `@tanstack/table-core`), on the core it wraps, at

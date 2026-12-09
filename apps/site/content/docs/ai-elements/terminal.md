@@ -160,7 +160,7 @@ const { messages } = useChat({
 })
 ```
 
-The demo's [TanStack AI helper](https://ui.shadcn.com/docs/helpers/tanstack-ai) sends no custom events, so there the output arrives with the result.
+The demo's [TanStack AI helper](/docs/helpers/tanstack-ai) sends no custom events, so there the output arrives with the result.
 
 <!-- ::end:runtime -->
 

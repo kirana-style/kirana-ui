@@ -22,12 +22,20 @@ in `init` or later in `preset`.
 
 Each component's page shows it right to left, in Arabic or Hebrew, under **RTL**.
 
-The headless libraries need to know too, for keyboard navigation and positioning:
+The headless libraries need to know too, for keyboard navigation and positioning.
+Every base has a `direction` item for it:
 
 - **Base UI:** wrap your app in `DirectionProvider` from
   `@base-ui/react/direction-provider`, with `direction="rtl"`.
 - **React Aria:** wrap it in `I18nProvider` from `react-aria-components` with a
   right-to-left locale, such as `locale="ar"`.
+- **UI SDK and Kirana Primitives on React:** wrap it in the `direction` item's
+  `DirectionProvider`, with `direction="rtl"`.
+- **Vue, Svelte and Solid:** wrap it in the `direction` item's `DirectionProvider`
+  with a right-to-left locale, `locale="ar"`: Ark UI's `LocaleProvider`, Reka UI's
+  `ConfigProvider`, or the registry's own, which the other bases' parts read.
+- **Angular:** wrap it in the `direction` item's
+  `<ng-container kuiDirectionProvider direction="rtl">`.
 
 A popup that slides in from a logical side slides from the other way when the text
 runs right to left, as shadcn/ui's do. Every preview takes `?rtl=true`, as

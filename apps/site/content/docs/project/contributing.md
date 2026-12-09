@@ -27,7 +27,7 @@ vp install        # the dependencies and the git hooks
 vp run check      # format, lint with Kirana's rules, types
 vp run build      # every app, with Kirana's diagnostics
 vp run registry   # the registry, flattened and checked for every combination
-vp run prepush    # what the pre-push hook and CI run
+vp run prepush    # what the pre-push hook runs
 ```
 
 A component is ported from shadcn/ui's own source, its look into one style module that holds

@@ -1,6 +1,6 @@
 ---
 title: Generative UI
-description: A catalog of Kirana UI's components for Google's A2UI protocol, so an agent can describe a screen from real components. No renderer ships yet.
+description: A catalog of Kirana UI's components for Google's A2UI protocol, so an agent can describe a screen from real components. No renderer ships with it.
 section: ai
 order: 4
 status: partial
@@ -9,15 +9,15 @@ keywords: [generative ui, a2ui, catalog, manifest, model, registry, declarative]
 
 # Generative UI
 
-**Partly built, as of November 2026: a catalog exists, a renderer does not.**
+**Partly built: a catalog exists, a renderer does not.**
 
 Generative UI here means one thing: a model chooses from a catalog of real components and fills
-their props. It never writes code that runs. The registry now describes a first set of components
+their props. It never writes code that runs. The registry describes a first set of components
 in the format of [A2UI](https://a2ui.org), Google's protocol for an agent composing an interface
 from a client's own components (version 1.0). Nothing in Kirana UI turns that description into a
-screen yet.
+screen.
 
-## What exists today
+## What exists
 
 | File                    | What it holds                                                                                                                                                           |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ Alongside the catalog:
 - **Every part's props, as text.** Each adapter's `llms.txt`. See
   [Agents build with it](/docs/ai/agents-build).
 
-## What does not exist yet
+## What does not exist
 
 | Missing                      | What it means                                                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,5 +76,5 @@ Alongside the catalog:
 | The rest of the components   | Charts, dialogs, menus and the other components are not in the catalog                                                                  |
 | Other frameworks' props      | Vue, Svelte, Solid and Angular name some props differently; the catalog follows React's                                                 |
 
-Until a renderer exists, this site does not say that Kirana UI generates interfaces from a prompt
-or streams them. It says only that its components can be described to an A2UI agent.
+Kirana UI does not generate interfaces from a prompt or stream them. Its components can be
+described to an A2UI agent.

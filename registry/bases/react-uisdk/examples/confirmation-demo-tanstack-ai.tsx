@@ -91,7 +91,7 @@ const chat = createChat<typeof tools>()
     writer.tool("runCommand", { input: { command: "rm -rf dist" } })
   })
   .assistant(({ writer, messages = [], toolCall }) => {
-    // The answer is in the transcript: an approved call ran and completed (LF-037).
+    // The answer is in the transcript: an approved call ran and completed.
     const approved = messages.some((message) =>
       message.parts.some(
         (part) =>
@@ -210,7 +210,7 @@ export default function ConfirmationDemoTanstackAi() {
                     )
                   }
 
-                  // A denied call ends in an error result (LF-042).
+                  // A denied call ends in an error result.
                   const denied = part.state === "error"
 
                   return (
