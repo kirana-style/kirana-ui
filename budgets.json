@@ -71,6 +71,36 @@
     "why": "The Vue preview app's stylesheet, gzip: every Vue item (the components, charts and blocks) in every style and axis value, as `preview-react.css` is for React.",
     "measured": 73.2
   },
+  "preview-vue.js": {
+    "budget": 57,
+    "unit": "KB",
+    "why": "The Vue preview frame before its item, gzip: Vue, the app with each base's provider, and the design's tokens. The page's base's map and its item load after it, the showcase and `/create`'s charts on their own pages, so an item's frame carries no other base's map and none of the showcase's cards (`apps/preview-vue/src/App.vue`).",
+    "measured": 54.6
+  },
+  "preview-svelte.js": {
+    "budget": 51,
+    "unit": "KB",
+    "why": "The Svelte preview frame before its item, gzip: Svelte and the app. As `preview-vue.js`, the base's map, the item, the showcase and the charts load on the pages that show them (`apps/preview-svelte/src/App.svelte`).",
+    "measured": 48.4
+  },
+  "preview-solid.js": {
+    "budget": 60,
+    "unit": "KB",
+    "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The showcase and the charts load on their own pages (`apps/preview-solid/src/main.tsx`).",
+    "measured": 57.2
+  },
+  "preview-solid2.js": {
+    "budget": 70,
+    "unit": "KB",
+    "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it (`apps/preview-solid2/src/main.tsx`).",
+    "measured": 67.0
+  },
+  "preview-angular.js": {
+    "budget": 84,
+    "unit": "KB",
+    "why": "The Angular preview frame before its item, gzip: Angular's core and the app. The base's map and the item load after it, the showcase and the charts in `@defer` blocks on their own pages (`apps/preview-angular/src/app.ts`).",
+    "measured": 80.8
+  },
   "registry.files": {
     "budget": 15000,
     "unit": "files",

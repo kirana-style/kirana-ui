@@ -81,6 +81,14 @@ const typesetPage = page("typeset.html")
 const preview = page("preview/react/base/dialog-demo.html")
 // The Vue preview's stylesheet, as its page links it: a font's loads only when a design names it.
 const vueCss = page("preview/vue/index.html").css
+// Each other framework's preview frame before its item, from its one page: the base's map and the
+// item load after it.
+const frames = Object.fromEntries(
+  ["vue", "svelte", "solid", "solid2", "angular"].map((framework) => [
+    `preview-${framework}.js`,
+    page(`preview/${framework}/index.html`).js,
+  ])
+)
 // Kirana's compiled stylesheet, every component in every style and every axis value.
 const siteCss = readdirSync(join(CLIENT, "assets"))
   .filter((name) => /^stylesheet-.*\.css$/.test(name))
@@ -127,6 +135,7 @@ const measured: Record<string, number> = {
   "preview-react.css": preview.css,
   "site.css": siteCss,
   "preview-vue.css": vueCss,
+  ...frames,
   "registry.files": registryFiles.length,
   "registry.bytes":
     registryFiles.reduce((total, path) => total + statSync(path).size, 0) /

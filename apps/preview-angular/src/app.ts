@@ -2,8 +2,6 @@ import { Component, signal } from "@angular/core"
 import type { Type } from "@angular/core"
 import { NgComponentOutlet } from "@angular/common"
 import { css, props } from "@kirana-style/core"
-import { previews as ngPreviews } from "@workspace/registry/bases/angular-ng/previews"
-import { previews as kiranaPreviews } from "@workspace/registry/bases/angular-kirana/previews"
 import { space } from "@workspace/registry/core/scales"
 
 import { Charts } from "./charts"
@@ -27,16 +25,33 @@ const route = location.pathname.match(
 )
 const base = route?.[1] === "kirana" ? "kirana" : "ng"
 const item = route?.[2]
-const previews = base === "kirana" ? kiranaPreviews : ngPreviews
+
+/**
+ * The base's map of items, loaded by the page that names the base: a map holds a loader per item,
+ * hundreds of them, so a frame that carried both bases' would load two maps to show one item.
+ */
+const loadPreviews = (): Promise<{
+  previews: Record<string, () => Promise<{ default: Type<unknown> }>>
+}> =>
+  base === "kirana"
+    ? import("@workspace/registry/bases/angular-kirana/previews")
+    : import("@workspace/registry/bases/angular-ng/previews")
 
 @Component({
   selector: "preview-root",
   imports: [Charts, KiranaToasters, NgComponentOutlet, NgToasters, Showcase],
   template: `
+    <!-- The app's own pages, the home page's showcase and \`/create\`'s charts, each loaded on its
+         own page alone: the showcase's cards bring the AI SDK and a dozen components no item page
+         needs. -->
     @if (item === "showcase") {
-      <preview-showcase />
+      @defer (on immediate) {
+        <preview-showcase />
+      }
     } @else if (item === "charts") {
-      <preview-charts />
+      @defer (on immediate) {
+        <preview-charts />
+      }
     } @else if (failure()) {
       <p [class]="list">{{ failure() }}</p>
     } @else if (current()) {
@@ -53,7 +68,7 @@ const previews = base === "kirana" ? kiranaPreviews : ngPreviews
       }
     } @else if (!item) {
       <nav [class]="list">
-        @for (name of names; track name) {
+        @for (name of names(); track name) {
           <a [href]="'/preview/angular/' + base + '/' + name">{{ name }}</a>
         }
       </nav>
@@ -66,14 +81,24 @@ export class App {
   // Loaded only on its own page, as the other previews'.
   protected readonly current = signal<Type<unknown> | null>(null)
   protected readonly failure = signal<string | null>(null)
-  protected readonly names = [
-    ...Object.keys(previews),
-    ...(base === "ng" ? ["showcase", "charts"] : []),
-  ]
+  protected readonly names = signal<string[]>([])
   protected readonly list = props(list).className
 
   constructor() {
-    if (!item || item === "showcase" || item === "charts") return
+    if (item === "showcase" || item === "charts") return
+    void loadPreviews().then(({ previews }) => this.show(previews))
+  }
+
+  private show(
+    previews: Record<string, () => Promise<{ default: Type<unknown> }>>
+  ) {
+    if (!item) {
+      this.names.set([
+        ...Object.keys(previews),
+        ...(base === "ng" ? ["showcase", "charts"] : []),
+      ])
+      return
+    }
     const load = previews[item]
     if (!load) {
       this.failure.set(`There is no Angular preview named “${item}”.`)
