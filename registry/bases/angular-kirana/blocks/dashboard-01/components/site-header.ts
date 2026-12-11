@@ -71,5 +71,4 @@ const styles = {
 })
 export class SiteHeader {
   protected readonly styles = styles
-  protected readonly orientation = orientation
 }

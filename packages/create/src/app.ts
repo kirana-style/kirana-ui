@@ -20,6 +20,8 @@ export type ViteConfig = {
   options?: readonly string[]
   /** A comment above the config. */
   note?: string
+  /** Code of the template's own between the imports and the config: a plugin it defines. */
+  code?: string
 }
 
 export type AppSkeleton = {

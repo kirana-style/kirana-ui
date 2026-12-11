@@ -193,7 +193,7 @@ The rules both files hold, in short:
 | Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     | `vite-svelte`, `sveltekit`                                                                         | 77, 61, 60, 61 |
 | Solid     | Ark UI                                         | `vite-solid`, `solid-start`, `tanstack-start-solid`                                                | 61             |
 | Solid     | Kirana Primitives or UI SDK (Solid 2)          | `vite-solid2`                                                                                      | 77, 61         |
-| Angular   | Kirana Primitives, NG Primitives               | `analog-angular`, `angular-cli`                                                                    | 78, 62         |
+| Angular   | Kirana Primitives, NG Primitives, UI SDK       | `analog-angular`, `angular-cli`                                                                    | 78, 62, 62     |
 
 Kirana Primitives has fifteen components no other base has, Rating, Tree, Color Picker and Tour
 among them; [Components](/docs/components) shows where each one is. Every base has the blocks and
@@ -208,6 +208,11 @@ Solid on Kirana Primitives and on UI SDK run on Solid 2 (`solid-js` 2 with `@sol
 their headless libraries' Solid packages need. Solid on Ark UI and Solid's other templates
 are on Solid 1. So those two bases install into `vite-solid2`, Kirana's Vite + Solid 2
 example, and Get Code offers that template with them alone.
+
+Analog's build links only packages in the Angular Package Format, and UI SDK's Angular
+package ships plain modules, so the `analog-angular` template links them in its own
+`vite.config.ts` (`linkPartialDeclarations()`); without it, a built page using a UI SDK
+component would ask for Angular's runtime compiler. The Angular CLI links every package itself.
 
 Where a template has no file that renders `<html>`, `init` sets the document up the
 framework's way. On Nuxt it puts the attributes and `:sx="htmlStyles"` on the `<Html>` in

@@ -118,5 +118,4 @@ export class SiteHeader {
   protected readonly sidebar = useSidebar()
   protected readonly toggleSidebar = this.sidebar.toggleSidebar
   protected readonly styles = styles
-  protected readonly orientation = orientation
 }

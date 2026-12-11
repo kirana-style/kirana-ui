@@ -969,7 +969,10 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   Popups render into the body (`popupContainer()`), as on the other ui-sdk
   bases. Analog's production build links only Angular Package Format files,
   and ui-sdk ships plain modules, so the Angular preview links them itself
-  (`linkPackages()` in its Vite config).
+  (`linkPackages()` in its Vite config), and so does every Analog project Get
+  Code starts (`linkPartialDeclarations()` in its `vite.config.ts`, from
+  `packages/create/src/apps/analog-angular.ts`). The installs check an Angular
+  build left none unlinked.
 - **Solid on ui-sdk** runs on Solid 2, in the app it shares with Solid on
   Kirana Primitives (`apps/preview-solid2`,
   `/preview/solid2/`, which `_redirects` and the site's dev server serve at
