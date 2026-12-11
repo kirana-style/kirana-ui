@@ -9,7 +9,6 @@
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
   import { Button } from "../button"
   import { sheet } from "../../../../styles/sheet.styles"
-  import { useContent } from "./context"
   import SheetOverlay from "./SheetOverlay.svelte"
 
   let {
@@ -25,8 +24,6 @@
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
-
-  const content = useContent()
 </script>
 
 <SheetOverlay />
@@ -34,7 +31,6 @@
   part={DialogContent}
   slotName="sheet-content"
   data-side={side}
-  element={(el: HTMLElement | null) => content && (content.el = el)}
   {...rest}
   sx={[sheet.content, sheet.side[side], className as Sx]}
 >

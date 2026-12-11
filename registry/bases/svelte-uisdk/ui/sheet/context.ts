@@ -1,8 +1,0 @@
-import { getContext, setContext } from "svelte"
-
-/** The open sheet's content, whose scroll-driven animations end as it closes. */
-export type ContentHolder = { el: HTMLElement | null }
-
-const KEY = Symbol("sheet-content")
-export const setContent = (holder: ContentHolder) => setContext(KEY, holder)
-export const useContent = () => getContext<ContentHolder | undefined>(KEY)

@@ -7,7 +7,6 @@
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
   import { modalMotion } from "../../../../styles/overlay.styles"
   import { alertDialog } from "../../../../styles/alert-dialog.styles"
-  import { useContent } from "./context"
   import AlertDialogOverlay from "./AlertDialogOverlay.svelte"
 
   let {
@@ -21,8 +20,6 @@
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
-
-  const content = useContent()
 </script>
 
 <AlertDialogOverlay />
@@ -30,7 +27,6 @@
   part={AlertDialogContent}
   slotName="alert-dialog-content"
   data-size={size}
-  element={(el: HTMLElement | null) => content && (content.el = el)}
   {...rest}
   sx={[modalMotion, alertDialog.content, className as Sx]}
 >

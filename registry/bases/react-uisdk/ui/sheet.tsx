@@ -6,32 +6,18 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
-import {
-  ClosingContent,
-  popupContainer,
-  slotRender,
-  useClosingContent,
-  useClosingRoot,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { sheet } from "../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 
-function Sheet({
-  onOpenChange,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Dialog>) {
-  const [content, handle] = useClosingRoot(onOpenChange)
+function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Dialog>) {
   return (
-    <ClosingContent value={content}>
-      <SheetPrimitive.Dialog
-        data-slot="sheet"
-        container={popupContainer()}
-        onOpenChange={handle}
-        {...props}
-      />
-    </ClosingContent>
+    <SheetPrimitive.Dialog
+      data-slot="sheet"
+      container={popupContainer()}
+      {...props}
+    />
   )
 }
 
@@ -87,7 +73,6 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
-  ref,
   ...props
 }: Omit<
   React.ComponentProps<typeof SheetPrimitive.DialogContent>,
@@ -97,14 +82,12 @@ function SheetContent({
   showCloseButton?: boolean
   sx?: Sx
 } & { children?: React.ReactNode }) {
-  const closing = useClosingContent(ref)
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.DialogContent
         data-side={side}
         {...props}
-        ref={closing}
         render={slotRender(slotOf(props, "sheet-content"), "div", props.render)}
         {...styleProps(sheet.content, sheet.side[side], sx)}
       >

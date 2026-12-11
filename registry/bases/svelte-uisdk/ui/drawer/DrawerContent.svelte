@@ -50,7 +50,7 @@
   {#if context.showSwipeHandle}
     <DrawerSwipeHandle />
   {/if}
-  <div data-slot="drawer-content" bind:this={context.content} sx={drawer.content}>
+  <div data-slot="drawer-content" sx={drawer.content}>
     {@render children?.()}
   </div>
 </UisdkPart>

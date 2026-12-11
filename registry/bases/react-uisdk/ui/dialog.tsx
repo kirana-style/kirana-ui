@@ -6,14 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
-import {
-  ClosingContent,
-  popupContainer,
-  slotRender,
-  useClosingContent,
-  useClosingRoot,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { dialog } from "../../../styles/dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -21,22 +14,15 @@ import { Button } from "./button"
 
 /**
  * Base UI's Dialog root on ui-sdk's, which renders its content in the body, as Base UI's portal
- * does, and ends the content's scroll-driven animations as it closes.
+ * does.
  */
-function Dialog({
-  onOpenChange,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Dialog>) {
-  const [content, handle] = useClosingRoot(onOpenChange)
+function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Dialog>) {
   return (
-    <ClosingContent value={content}>
-      <DialogPrimitive.Dialog
-        data-slot="dialog"
-        container={popupContainer()}
-        onOpenChange={handle}
-        {...props}
-      />
-    </ClosingContent>
+    <DialogPrimitive.Dialog
+      data-slot="dialog"
+      container={popupContainer()}
+      {...props}
+    />
   )
 }
 
@@ -91,7 +77,6 @@ function DialogContent({
   sx,
   children,
   showCloseButton = true,
-  ref,
   ...props
 }: Omit<
   React.ComponentProps<typeof DialogPrimitive.DialogContent>,
@@ -101,13 +86,11 @@ function DialogContent({
   showCloseButton?: boolean
   sx?: Sx
 }) {
-  const closing = useClosingContent(ref)
   return (
     <>
       <DialogOverlay />
       <DialogPrimitive.DialogContent
         {...props}
-        ref={closing}
         render={slotRender(
           slotOf(props, "dialog-content"),
           "div",

@@ -1,4 +1,4 @@
-import { Show, createContext, omit, useContext } from "solid-js"
+import { Show, omit } from "solid-js"
 import { props as styleProps } from "@kirana-style/core"
 import {
   Dialog as DialogPrimitive,
@@ -9,30 +9,20 @@ import {
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger as DialogTriggerPrimitive,
 } from "@ui-sdk/solid/dialog"
-import { applyRef } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 import type { AsChild } from "../../../lib/solid2/element"
-import {
-  endScrollAnimations,
-  popupContainer,
-  UisdkPart,
-} from "../../../lib/solid2/uisdk-part"
+import { popupContainer, UisdkPart } from "../../../lib/solid2/uisdk-part"
 import { sheet } from "../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 
-/** The open sheet's content, whose scroll-driven animations end as it closes. */
-type ContentHolder = { el: HTMLElement | null }
-
-const ContentContext = createContext<ContentHolder | null>(null)
-
 /**
  * ui-sdk's dialog, drawn as a sheet at an edge, taking Ark UI's root's props: `open` is given with `onOpenChange` called with
  * `{ open }`, as Solid's Ark UI parts take it. It renders no element; its popup renders in the
- * body, as Base UI's portal puts it, and as it closes its content's scroll-driven animations end.
+ * body, as Base UI's portal puts it.
  */
 function Sheet(props: {
   open?: boolean
@@ -44,21 +34,16 @@ function Sheet(props: {
   class?: string
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
-  const content: ContentHolder = { el: null }
   return (
-    <ContentContext value={content}>
-      <DialogPrimitive
-        container={popupContainer()}
-        {...rest}
-        onOpenChange={(open: boolean) => {
-          // Before ui-sdk gathers what its exit waits for.
-          if (!open) endScrollAnimations(content.el)
-          props.onOpenChange?.({ open })
-        }}
-      >
-        {props.children}
-      </DialogPrimitive>
-    </ContentContext>
+    <DialogPrimitive
+      container={popupContainer()}
+      {...rest}
+      onOpenChange={(open: boolean) => {
+        props.onOpenChange?.({ open })
+      }}
+    >
+      {props.children}
+    </DialogPrimitive>
   )
 }
 
@@ -92,17 +77,8 @@ function SheetContent(props: {
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  const rest = omit(
-    props,
-    "side",
-    "showCloseButton",
-    "class",
-    "sx",
-    "children",
-    "ref"
-  )
+  const rest = omit(props, "side", "showCloseButton", "class", "sx", "children")
   const side = () => props.side ?? "right"
-  const content = useContext(ContentContext)
   return (
     <>
       <SheetOverlay />
@@ -111,13 +87,6 @@ function SheetContent(props: {
         slotName="sheet-content"
         tag="div"
         data-side={side()}
-        // Read as the element arrives, never while the part renders: an array built in the body
-        // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
-        // takes only callbacks.
-        ref={(el: HTMLElement) => {
-          if (content) content.el = el
-          applyRef([props.ref] as ((element: HTMLElement) => void)[], el)
-        }}
         {...rest}
         {...styleProps(
           props.class,

@@ -2,18 +2,14 @@
 import { Drawer } from "@ui-sdk/vue/drawer"
 import { computed, provide, reactive } from "vue"
 
-import {
-  endScrollAnimations,
-  popupContainer,
-} from "../../../../lib/vue/uisdk-slot"
+import { popupContainer } from "../../../../lib/vue/uisdk-slot"
 import type { SwipeDirection } from "./context"
 import { DRAWER } from "./context"
 
 /**
  * ui-sdk's drawer, with Vue's Ark UI part's props: `swipe-direction` (the edge it leaves through) is
  * ui-sdk's `side`, `disable-pointer-dismissal` its `closeOnOutsidePress` inverted, `snap-points` as
- * fractions or lengths, which ui-sdk reads the same. Its popup renders in the body; as it closes,
- * the content's scroll-driven animations end.
+ * fractions or lengths, which ui-sdk reads the same. Its popup renders in the body.
  */
 const props = withDefaults(
   defineProps<{
@@ -38,12 +34,9 @@ const state = reactive({
   modal: computed(() => props.modal),
   showSwipeHandle: computed(() => props.showSwipeHandle),
   swipeDirection: computed(() => props.swipeDirection),
-  content: null as HTMLElement | null,
 })
 provide(DRAWER, state)
 const change = (value: boolean) => {
-  // Before ui-sdk gathers what its exit waits for.
-  if (!value) endScrollAnimations(state.content)
   open.value = value
 }
 </script>

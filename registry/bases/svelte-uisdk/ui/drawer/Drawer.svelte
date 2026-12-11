@@ -2,10 +2,7 @@
   import type { Snippet } from "svelte"
   import { Drawer } from "@ui-sdk/svelte/drawer"
 
-  import {
-    endScrollAnimations,
-    popupContainer,
-  } from "../../../../lib/svelte/uisdk-slot"
+  import { popupContainer } from "../../../../lib/svelte/uisdk-slot"
   import { setDrawer } from "./context"
   import type { DrawerContext, SnapPoint, SwipeDirection } from "./context"
 
@@ -13,8 +10,7 @@
    * ui-sdk's drawer, with Svelte's Ark UI part's props: `swipeDirection` (the edge it leaves
    * through) is ui-sdk's `side`, `disablePointerDismissal` its `closeOnOutsidePress` inverted,
    * `snapPoints` as fractions or lengths, which ui-sdk reads the same; `open` is bound, or given
-   * with `onOpenChange` called with `{ open }`. Its popup renders in the body; as it closes, the
-   * content's scroll-driven animations end.
+   * with `onOpenChange` called with `{ open }`. Its popup renders in the body.
    */
   let {
     open = $bindable(),
@@ -59,7 +55,6 @@
     get swipeDirection() {
       return swipeDirection
     },
-    content: null,
   })
   setDrawer(context)
 </script>
@@ -75,8 +70,6 @@
   {open}
   {...rest}
   onOpenChange={(next: boolean) => {
-    // Before ui-sdk gathers what its exit waits for.
-    if (!next) endScrollAnimations(context.content)
     open = next
     onOpenChange?.({ open: next })
   }}
