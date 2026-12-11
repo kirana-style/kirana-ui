@@ -138,9 +138,12 @@ const PROPERTIES = [
   "inset",
 ]
 
-/** A demo's first control: what a reader would press first. */
+/**
+ * A demo's first control: what a reader would press first. A radio's or a checkbox's hidden
+ * native input (`aria-hidden`) is the form's, not a control a reader presses.
+ */
 const CONTROL =
-  "#app button, #app [role=button], #app [role=switch], #app [role=checkbox], #app [role=combobox], #app [role=tab]:not([aria-selected=true]), #app input"
+  "#app button, #app [role=button], #app [role=switch], #app [role=checkbox], #app [role=combobox], #app [role=tab]:not([aria-selected=true]), #app [role=radio]:not([aria-checked=true]), #app textarea, #app input:not([aria-hidden=true])"
 /** For stillness, anything that takes focus counts. */
 const FOCUSABLE = `${CONTROL}, #app a, #app [tabindex]`
 

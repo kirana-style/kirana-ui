@@ -63,7 +63,8 @@ Alongside the catalog:
 
 - **The registry, served to an agent** by `kirana-style ui mcp`. See [Registry](/docs/registry).
 - **Every part's states and CSS variables, as data.** `@kirana-ui/vocabulary` holds each part's
-  description, states, variables and where it goes inside its component. It holds no props.
+  description, states, variables and where it goes inside its component, and each change
+  callback's reasons. It holds no props.
 - **Every part's props, as text.** Each adapter's `llms.txt`. See
   [Agents build with it](/docs/ai/agents-build).
 

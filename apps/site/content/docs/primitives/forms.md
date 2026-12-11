@@ -3,7 +3,8 @@ title: Forms
 description: A control with a name is submitted with its form and follows its reset; Field and Form add labels, errors and validation.
 section: primitives
 order: 6
-keywords: [forms, field, validation, name, submit, reset, error, label]
+keywords:
+  [forms, field, validation, name, submit, reset, error, label, date, iso]
 ---
 
 # Forms
@@ -31,15 +32,15 @@ control's props.
 `readOnly` shows a control as it is: it keeps its focus and its place in the form, its value is
 submitted, and it cannot be changed. These take it, and no other component:
 
-| Control                                                                      | Read only, it                                                        |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Checkbox, Switch, RadioGroup, Rating, NumberField, DateField, TimeField, Otp | Takes no press and no key that would change it                       |
-| TagsInput, ColorPicker                                                       | Shows what it holds; no key, press or drag changes it                |
-| Slider                                                                       | Moves no thumb, by key or pointer                                    |
-| Select, Combobox, Autocomplete                                               | Still opens, and its list can be gone through; no item can be chosen |
-| Calendar                                                                     | Its days can be moved through, and none can be chosen                |
-| DatePicker                                                                   | Does not open                                                        |
-| Editable                                                                     | Shows its text, and does not go into editing                         |
+| Control                                                                                        | Read only, it                                                          |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Checkbox, Switch, RadioGroup, SegmentedControl, Rating, NumberField, DateField, TimeField, Otp | Takes no press and no key that would change it                         |
+| TagsInput, ColorPicker                                                                         | Shows what it holds; no key, press or drag changes it                  |
+| Slider                                                                                         | Moves no thumb, by key or pointer                                      |
+| Select, Combobox, Autocomplete                                                                 | Still opens, and its list can be gone through; no item can be chosen   |
+| Calendar, MonthPicker, YearPicker                                                              | Its days, months or years can be moved through, and none can be chosen |
+| DatePicker                                                                                     | Does not open                                                          |
+| Editable                                                                                       | Shows its text, and does not go into editing                           |
 
 A read-only part has `data-readonly`, to style it.
 
@@ -120,7 +121,10 @@ A `Dropzone` adds a place to drop files, and a pointer's press on it opens the p
 group, not a control: it takes no Tab stop and no keys, and the `Trigger` inside it or beside it
 is the keyboard's way in. Name the group with `aria-label`.
 
-## A calendar in a form
+## Dates in a form
+
+Every date a component takes and gives is an ISO string (`2026-03-14`), whatever
+`calendarSystem` lays it out in.
 
 A [Calendar](/docs/primitives/components/calendar) with a `name` is submitted through its
 `Calendar.Input` part: a day; the first and the last day of a range, as two entries; each day
@@ -130,6 +134,12 @@ The chosen day pressed again is taken away, and the value is `null`. With `requi
 chosen stays chosen (with `mode="multiple"`, the last day cannot be taken away). `required` on a
 calendar does not make a form ask for a value; on a [Date Picker](/docs/primitives/components/date-picker)
 it does: inside a `Field`, an empty date picker is then invalid.
+
+A [Month Picker](/docs/primitives/components/month-picker) and a
+[Year Picker](/docs/primitives/components/year-picker) are submitted the same way, through their
+`Input` part: a month as its first day (`2026-03-01`), a year as its first day (`2026-01-01`), a
+range as its first and its last, two entries. With `required`, a month or a year once chosen stays
+chosen, and inside a `Field` none chosen is invalid.
 
 ## Field
 

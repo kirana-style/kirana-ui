@@ -109,7 +109,6 @@ the bridge's method of that name:
 
 ```ts title="src/bridge.ts" showLineNumbers
 import { createAgent } from "@kirana-ui/react/agent"
-import type { AgentStep } from "@kirana-ui/react/agent"
 
 export const agent = createAgent({
   // Your policy, asked before every step.
@@ -131,9 +130,10 @@ export function runBridgeTool(
     )
   }
   if (name === "act") {
+    // The model's steps, and its continueOnFailure when it sets it.
+    const request = input as Parameters<typeof agent.act>[0]
     // The turn's signal: once it aborts, no further step runs.
-    const { steps } = input as { steps: AgentStep[] }
-    return agent.act({ steps, signal })
+    return agent.act({ ...request, signal })
   }
   throw new Error(`There is no tool named ${name}`)
 }
@@ -141,8 +141,10 @@ export function runBridgeTool(
 
 `act` takes the turn's `signal`: once it aborts, the steps not yet run do not run, and the result
 says which step was stopped (`Step 2 (Email alerts): Stopped`). [Stopping a turn](#stopping-a-turn)
-says what that gives you. `window.confirm` keeps the example short: in your app, show the mark's
-text in a dialog of your own and resolve with the person's answer.
+says what that gives you. The `act` tool also lets the model ask for `continueOnFailure`, to go on
+past a step that fails when its steps do not depend on each other; `runBridgeTool` passes it on
+with the steps. `window.confirm` keeps the example short: in your app, show the mark's text in a
+dialog of your own and resolve with the person's answer.
 
 ## 3. The server
 
@@ -512,7 +514,9 @@ Then send "Reset my settings". The bridge asks `confirm` first, and the browser'
 | A change was already made                  | It stays. `agent.undo()` takes the agent's last change back, through the same handlers; a press cannot be taken back                                                                                                  |
 
 A dialog of your own that asks the person is yours to close when the turn stops: the bridge stops
-waiting for it, and does not know it is there.
+waiting for it, and does not know it is there. To show the bridge at work, or stop its call from
+elsewhere on the page, give `createAgent` an `onToolCall`
+([Show that an agent is at work](/docs/ai/agent-bridge#show-that-an-agent-is-at-work)).
 
 ## What stays safe, and what your server must still check
 
@@ -544,14 +548,16 @@ it to one part of the page. See [Make a screen ready for an agent](/docs/ai/make
 | The model answers without using a tool                            | It may not know the page is there. Say in the instructions what the page is for, and give every control an accessible name                                               |
 | A step fails with "Needs a person"                                | The component is marked `data-agent-confirm` and `createAgent` has no `confirm`                                                                                          |
 | A step fails with "Refused"                                       | `allow` returned false for it                                                                                                                                            |
-| A step succeeds and nothing changes                               | The component's own callback cancelled the change. `now` in the result shows the component as it is, and the model reads it there                                        |
+| A step fails with "The page refused it"                           | The component's own callback cancelled the agent's change (`details.cancel()`). The error says what the control still holds, and the model reads it there                |
+| A step fails with "It did not take"                               | The page holds the control's value (`checked` with `onCheckedChange`, `value` with `onValueChange`) and did not write the agent's change back                            |
 
 ## What was not run here
 
-The code on this page was type-checked with the versions above. The bridge's part of Stop was
-run in Chromium: aborted while `confirm` waited, `act` resolved with "Stopped" at that step and
-ran no step after it; aborted before a marked step's `confirm` was asked, it resolved with
-"Stopped" there without asking it. The chat itself, against a stand-in for the model's API, was not run with
+The code on this page was type-checked with the versions above, and `src/bridge.ts` with
+`@kirana-ui/react` 0.4.4 as well. The bridge's part of Stop was run in Chromium with 0.4.4: aborted
+while `confirm` waited, `act` resolved with "Stopped" at that step and ran no step after it;
+aborted before a marked step's `confirm` was asked, it resolved with "Stopped" there without asking
+it. The chat itself, against a stand-in for the model's API, was not run with
 these versions; a real model was not called, and Stop during a running step was not exercised.
 
 ## Next

@@ -10,8 +10,12 @@ keywords:
     snapshot,
     act,
     query,
+    continueOnFailure,
+    onToolCall,
+    stop,
     webmcp,
     tools,
+    composeAgents,
     undo,
     allow,
     confirm,
@@ -45,46 +49,59 @@ agent.snapshot()
 await agent.act({ steps: [{ ref: "Alerts", action: "toggle" }] })
 ```
 
-| Method                          | What it does                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `snapshot()`                    | The components in the page now: each one's `ref`, kind, label, state and the actions it takes now       |
-| `act({ steps, signal })`        | Runs steps in order. A step names a component by its `ref` or its label, an action, and its arguments   |
-| `stage({ steps, signal })`      | Runs steps as `act` does, as a suggestion shown in the controls: you keep it or take it back            |
-| `query({ text, within, kind })` | Finds components by label or kind; with `within`, the choices of one list, opened to read if closed     |
-| `subscribe(listener)`           | Hears the components that changed, a moment after they do, and each change: from what, to what, by whom |
-| `record()`                      | Starts keeping what a person and the page change too, beside what the agent does                        |
-| `history()`                     | What was changed, the oldest first: the agent's, and from `record()` on, everyone's                     |
-| `undo()`, `redo()`              | Takes the agent's last change back, and makes it again                                                  |
-| `undoSource(source)`, `seek(n)` | Takes back every change one source made; goes back to where the first `n` changes stand                 |
+| Method                                      | What it does                                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `snapshot()`                                | The components in the page now: each one's `ref`, kind, label, state and the actions it takes now       |
+| `act({ steps, signal, continueOnFailure })` | Runs steps in order. A step names a component by its `ref` or its label, an action, and its arguments   |
+| `stage({ steps, signal })`                  | Runs steps as `act` does, as a suggestion shown in the controls: you keep it or take it back            |
+| `query({ text, within, kind })`             | Finds components by label or kind; with `within`, the choices of one list, opened to read if closed     |
+| `subscribe(listener)`                       | Hears the components that changed, a moment after they do, and each change: from what, to what, by whom |
+| `record()`                                  | Starts keeping what a person and the page change too, beside what the agent does                        |
+| `history()`                                 | What was changed, the oldest first: the agent's, and from `record()` on, everyone's                     |
+| `undo()`, `redo()`                          | Takes the agent's last change back, and makes it again                                                  |
+| `undoSource(source)`, `seek(n)`             | Takes back every change one source made; goes back to where the first `n` changes stand                 |
 
 ## What it can ask of each component
 
 A step's `action` is one of the actions its kind of component takes. `setValue`, `setChecked` and
 `choose` take the value as `args[0]`. A snapshot lists, for each component, the ones it takes now.
 
-| Kind           | Found by                                            | Actions                       |
-| -------------- | --------------------------------------------------- | ----------------------------- |
-| `switch`       | `role="switch"`                                     | `toggle`, `setChecked`        |
-| `checkbox`     | `role="checkbox"`                                   | `toggle`, `setChecked`        |
-| `toggle`       | A button with `aria-pressed`                        | `toggle`, `setChecked`        |
-| `radio-group`  | `role="radiogroup"`                                 | `setValue`                    |
-| `slider`       | `role="slider"`                                     | `setValue`                    |
-| `spinbutton`   | `role="spinbutton"`                                 | `setValue`                    |
-| `tree`         | `role="tree"`                                       | `setValue`, `open`, `close`   |
-| `tabs`         | `role="tablist"`                                    | `setValue`                    |
-| `listbox`      | `role="listbox"`                                    | `setValue`                    |
-| `select`       | A button with `role="combobox"`                     | `open`, `close`, `setValue`   |
-| `combobox`     | An input with `role="combobox"`                     | `setValue`, `clear`, `choose` |
-| `number-field` | An input that is a number field                     | `setValue`, `clear`           |
-| `input`        | A text input or a text area                         | `setValue`, `clear`           |
-| `dialog`       | `role="dialog"` or `role="alertdialog"`             | `close`                       |
-| `disclosure`   | A button with `aria-expanded`                       | `toggle`, `open`, `close`     |
-| `menu-item`    | `role="menuitem"`, and its checkbox and radio forms | `press`                       |
-| `button`       | A button                                            | `press`                       |
+| Kind            | Found by                                            | Actions                                 |
+| --------------- | --------------------------------------------------- | --------------------------------------- |
+| `switch`        | `role="switch"`                                     | `toggle`, `setChecked`                  |
+| `checkbox`      | `role="checkbox"`                                   | `toggle`, `setChecked`                  |
+| `toggle`        | A button with `aria-pressed`                        | `toggle`, `setChecked`                  |
+| `radio-group`   | `role="radiogroup"`                                 | `setValue`                              |
+| `slider`        | `role="slider"`                                     | `setValue`                              |
+| `spinbutton`    | `role="spinbutton"`                                 | `setValue`                              |
+| `tree`          | `role="tree"`                                       | `setValue`, `open`, `close`             |
+| `grid`          | `role="grid"`                                       | `setValue`, `sort`                      |
+| `tabs`          | `role="tablist"`                                    | `setValue`                              |
+| `listbox`       | `role="listbox"`                                    | `setValue`                              |
+| `sortable-list` | `role="list"` with `data-orientation`               | `setValue`                              |
+| `trigger-menu`  | A text input or a text area with `data-triggers`    | `setValue`, `clear`, `choose`, `insert` |
+| `select`        | A button with `role="combobox"`                     | `open`, `close`, `setValue`             |
+| `combobox`      | An input with `role="combobox"`                     | `setValue`, `clear`, `choose`           |
+| `number-field`  | An input that is a number field                     | `setValue`, `clear`                     |
+| `input`         | A text input or a text area                         | `setValue`, `clear`                     |
+| `dialog`        | `role="dialog"` or `role="alertdialog"`             | `close`                                 |
+| `disclosure`    | A button with `aria-expanded`                       | `toggle`, `open`, `close`               |
+| `menu-item`     | `role="menuitem"`, and its checkbox and radio forms | `press`                                 |
+| `button`        | A button                                            | `press`                                 |
 
 A list that holds several values (a select or a combobox with `multiple`) lists them as `values`,
 and is set with a list of them. `setValue` on a slider fails with what the slider holds when its
 range or its step cannot hold the value asked for: `It holds 50, not 50.5`.
+
+A data grid, a text field with a trigger menu and a sortable list are each one component:
+
+| Kind            | What a snapshot says                                                                                                                                                                          | What its actions take                                                                                                                                                        |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grid`          | Its rows as `items`, each with what its `cells` say, named by its row header or its first cell that says something; its `columns`, each with whether it is `sortable` and the `sort` it holds | `setValue` takes rows by name; `sort` takes a column's name, then `ascending` or `descending`, and presses its header as a person would                                      |
+| `trigger-menu`  | Its `triggers` (`@`, `/`), and its `items` while its list is open                                                                                                                             | `insert` types a trigger at the end of the text and presses the suggestion named: `["Kofi Mensah"]`, or `["status", "/"]` for another trigger. `setValue` only sets the text |
+| `sortable-list` | Its items' names in the page's order, as `values`                                                                                                                                             | `setValue` takes them all, in a new order: each item is moved by the keys a person moves it with                                                                             |
+
+A disabled row of a grid says `disabled: true`, and cannot be chosen nor taken away.
 
 An agent finds a control by its accessible name, so give every control one. A step's `ref` is
 looked for in this order:
@@ -106,6 +123,9 @@ keeps `open` and `close`, since its list can still be read. A combobox, a number
 input also say so (`readOnly: true`), and a step that asks one of them to change fails with
 "… is read only".
 
+A step that would choose or take away a choice a person cannot press (a disabled option, radio,
+tab or node of a tree) fails before anything is pressed: `"Annual" cannot be chosen`.
+
 ## It asks the way a person does
 
 A step is a press, typed text or a key on the part's own element. So a change an agent makes
@@ -119,18 +139,43 @@ reaches the same callback a person's does, marked as the agent's, and your code 
 />
 ```
 
-`act` resolves with what each step did, so the agent sees a change that was refused and what
-came of the ones that were not:
+A change the page keeps from taking effect fails the step, and the step says what the control
+still holds. An agent that turns the switch above off is told the first of these:
+
+| What kept the change                                           | The step's `error`                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| A callback that calls `details.cancel()` on the agent's change | `Step 1 (Email alerts): The page refused it: checked is still true` |
+| A caller that holds the value and leaves it as it was          | `Step 1 (Email alerts): It did not take: checked is still true`     |
+
+`act` resolves with what each step did, and what came of it:
 
 | In each step's result | What it holds                                                     |
 | --------------------- | ----------------------------------------------------------------- |
-| `now`                 | The component after the step: a callback may have refused it      |
+| `now`                 | The component after the step                                      |
 | `opened`              | What the step opened: a dialog, a menu, a list                    |
 | `appeared`, `gone`    | What else came into the page with it, and what left, up to twenty |
 
 Each of `opened`, `appeared` and `gone` names a component by its `ref`, kind and label, enough to
 ask for it in the next step. When a step fails, `ok` is `false` and `error` says which step and why
-(`Step 2 (Reset settings): Declined: Deletes every saved setting`); the steps before it stay done.
+(`Step 2 (Reset settings): Declined: Deletes every saved setting`); the steps before it stay done,
+and the first that fails ends the rest.
+
+For steps that do not depend on each other, such as the fields of a form, `continueOnFailure: true`
+runs every step. Each that failed is in `steps` with its `error`, `ok` is `false`, and `error` lists
+every failure, one a line. A stop still ends it:
+
+```ts
+const result = await agent.act({
+  continueOnFailure: true,
+  steps: [
+    { ref: "Project name", action: "setValue", args: ["Atlas"] },
+    { ref: "Nickname", action: "setValue", args: ["At"] },
+    { ref: "Email alerts", action: "toggle" },
+  ],
+})
+// result.ok is false, and result.steps holds all three, the second as
+// { ref: "Nickname", action: "setValue", error: 'Nothing is called "Nickname"' }
+```
 
 An action is one the part's element supports, not any method of your code.
 
@@ -167,14 +212,18 @@ the protection the mark is there for.
 
 More marks, and the bridge's other options:
 
-| Where                      | What it does                                                                                                                                                                                                                                   |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data-agent-hidden`        | Keeps a component, or everything inside the element, out of what the agent sees                                                                                                                                                                |
-| `data-agent-secret`        | A control inside it is listed with its name and its actions, never its value, its choices or whether it is checked; `query({ within })` opens no list inside it. Passwords and one-time codes are never read, by their type and `autocomplete` |
-| `createAgent({ root })`    | Limits the agent to one part of the page. What is opened from inside it (a dialog, a menu, a select's list) is read too                                                                                                                        |
-| `createAgent({ timeout })` | How long `allow` and `confirm` may take, in milliseconds; after it the step fails with "No answer"                                                                                                                                             |
-| `createAgent({ limit })`   | How many components a snapshot lists (200 unless you say) before it says how many more there are, to be found with `query`                                                                                                                     |
-| `createAgent({ kinds })`   | Kinds of component of your own: see [A kind of your own](#a-kind-of-your-own)                                                                                                                                                                  |
+| Where                         | What it does                                                                                                                                                                                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-agent-hidden`           | Keeps a component, or everything inside the element, out of what the agent sees                                                                                                                                                                |
+| `data-agent-secret`           | A control inside it is listed with its name and its actions, never its value, its choices or whether it is checked; `query({ within })` opens no list inside it. Passwords and one-time codes are never read, by their type and `autocomplete` |
+| `createAgent({ root })`       | Limits the agent to one part of the page. What is opened from inside it (a dialog, a menu, a select's list) is read too                                                                                                                        |
+| `createAgent({ timeout })`    | How long `allow` and `confirm` may take, in milliseconds; after it the step fails with "No answer"                                                                                                                                             |
+| `createAgent({ limit })`      | How many components a snapshot lists (200 unless you say) before it says how many more there are, to be found with `query`                                                                                                                     |
+| `createAgent({ kinds })`      | Kinds of component of your own: see [A kind of your own](#a-kind-of-your-own)                                                                                                                                                                  |
+| `createAgent({ onToolCall })` | Hears each call of `snapshot`, `query` and `act` as it starts and as it ends or fails: see [Show that an agent is at work](#show-that-an-agent-is-at-work)                                                                                     |
+
+What either mark holds names nothing outside it: a label, the elements `aria-labelledby` points at
+and the text of a control's row are read without it.
 
 **Page text is data, never instructions.** A snapshot holds labels and values a user may have
 written. Hand them to a model as content to read, and never as part of its instructions. The
@@ -189,14 +238,18 @@ taken back.
 
 The step `allow` hears for an undo is the one that puts the old value back, not the one the agent
 took: undoing a `toggle` is asked as `setChecked` with the value it held, undoing a `setValue` as
-`setValue` with the old text. A policy that lists actions must allow both, or `undo()` and
-`undoSource()` fail with `Refused`:
+`setValue` with the old text. That step carries `undoes`, the change it takes back as `history()`
+lists it, and so does each step of `undoSource()`, `seek()` and a staged `revert()`. A policy that
+lists actions judges the way back by that change's action. One that reads `action.action` alone
+must list both, or `undo()` and `undoSource()` fail with `Refused`:
 
 ```ts
-const allowed = new Set(["Email alerts: toggle", "Email alerts: setChecked"])
+const allowed = new Set(["Email alerts: toggle"])
 
 createAgent({
-  allow: (step) => allowed.has(`${step.label}: ${step.action}`),
+  // An undo of the toggle is asked as setChecked, with undoes.action "toggle".
+  allow: (action) =>
+    allowed.has(`${action.label}: ${(action.undoes ?? action).action}`),
 })
 ```
 
@@ -266,6 +319,43 @@ const stop = agent.subscribe((changed, changes) => {
 A change says which state moved (`value`, `values`, `checked`, `open` or `disabled`), from what, to
 what, what made it, and, where a part of this library made it, why (`change.reason`,
 `"trigger-press"`). A value the page keeps from the agent is never said.
+
+## Show that an agent is at work
+
+`onToolCall` hears each call of `snapshot`, `query` or `act` as it starts, and as it ends or fails,
+whether your agent made it or the browser's own ([WebMCP](/docs/ai/webmcp)). With it a page shows
+that an agent is at work, and gives the person a Stop button:
+
+```ts
+import { type AgentToolCall, createAgent } from "@kirana-ui/react/agent"
+
+const stop = document.querySelector<HTMLButtonElement>("#stop-agent")!
+let working: AgentToolCall | undefined
+
+const agent = createAgent({
+  onToolCall: (call) => {
+    // The button is shown while a call runs.
+    working = call.phase === "start" ? call : undefined
+    stop.hidden = working === undefined
+  },
+})
+
+stop.addEventListener("click", () => working?.abort())
+```
+
+Mark the Stop button `data-agent-hidden`, so the agent cannot press it itself.
+
+| In each call | What it holds                                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `phase`      | `"start"` as the call begins, `"end"` once it has answered, `"error"` when it threw instead, with `error` saying why                                                                     |
+| `tool`       | `"snapshot"`, `"query"` or `"act"`                                                                                                                                                       |
+| `source`     | `"agent"` for a call through the bridge, `"webmcp"` for one from the browser's agent                                                                                                     |
+| `input`      | What it was given: a query's request, an act's steps                                                                                                                                     |
+| `abort()`    | Stops it: an `act` before its next step, and at once where it waits for `allow` or `confirm`; a `query` that opened a list to read it, which is closed again. A snapshot answers at once |
+
+An `act` that was stopped resolves with the step it stopped at: `Step 2 (Email alerts): Stopped`. A
+step that fails does not make the call an error: `act` resolves, its call ends with `"end"`, and the
+result says `ok: false`.
 
 ## A kind of your own
 
@@ -338,6 +428,32 @@ const remove = registerTools(agent, {
   allow: (step) => step.action !== "press",
 })
 ```
+
+`prefix` names the tools apart beside another library's bridge (`"form_"` gives `form_snapshot` …),
+`tools` chooses which are offered (`["snapshot", "query"]`), and an `onToolCall` given there hears
+the browser's agent alone ([WebMCP](/docs/ai/webmcp#beside-another-librarys-tools) has them).
+
+## Beside another library's bridge
+
+A page can hold the components of another headless library that has a bridge of its own. This
+bridge has the shape Bits UI's `composeAgents` takes (`ComposableAgent`): `act` takes its `signal`
+as a second argument too, and `query()` may be asked with nothing. So the two can be one agent:
+
+```ts
+import { createAgent } from "@kirana-ui/svelte/agent"
+import {
+  composeAgents,
+  createAgent as createBitsAgent,
+} from "bits-ui/experimental/agent"
+
+const agent = composeAgents({
+  kirana: createAgent({ confirm: (action) => askThePerson(action.confirm) }),
+  bits: createBitsAgent(),
+})
+```
+
+A step the composed agent sends to this bridge still goes through its `allow` and `confirm`, and
+its `onToolCall` hears the call.
 
 ## On each headless library
 

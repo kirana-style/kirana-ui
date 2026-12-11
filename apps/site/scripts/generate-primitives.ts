@@ -52,6 +52,8 @@ const DESCRIPTIONS: Record<string, string> = {
   Command:
     "A list filtered by what is typed, where Enter or a press runs an item.",
   ContextMenu: "A menu for an area of the page, opened at the pointer.",
+  DataGrid:
+    "A table moved through cell by cell, whose rows are chosen and whose columns sort.",
   DateField: "A date typed part by part, each part a spin button.",
   DatePicker: "A date field and a calendar in a popover that are one value.",
   Dialog: "A window over the page that holds focus until it is closed.",
@@ -74,6 +76,8 @@ const DESCRIPTIONS: Record<string, string> = {
   MessageScroller:
     "A conversation that stays at its newest message unless the reader scrolls away, and brings a new turn to the top.",
   Meter: "A measure within a known range.",
+  MonthPicker:
+    "A year's months in a grid, to choose one month or a first and a last.",
   NavigationMenu:
     "Links with panels of more links, drawn in one shared viewport.",
   NumberField:
@@ -89,9 +93,13 @@ const DESCRIPTIONS: Record<string, string> = {
   Resizable:
     "Panels whose sizes are dragged, or set with the keyboard, and that can fold away.",
   ScrollArea: "A scrolling area with scrollbars the design draws.",
+  SegmentedControl:
+    "One choice of a few, side by side, with an indicator that slides to it.",
   Select: "A button that opens a list to choose one value from.",
   Separator: "A line between things, said to a screen reader as one.",
   Slider: "A value, or a range, chosen along a track.",
+  SortableList:
+    "A list whose items are put in another order by dragging, or with the keys.",
   Steps:
     "A task in numbered steps, one shown at a time, with what is done and what is next.",
   Switch: "A control that is on or off.",
@@ -106,6 +114,10 @@ const DESCRIPTIONS: Record<string, string> = {
   Tooltip: "A short label the pointer or focus opens.",
   Tour: "Steps that point at parts of the page one after another, each in a popup.",
   Tree: "Items in branches that open and close, chosen with the pointer or the keys.",
+  TriggerMenu:
+    "A list a text field opens at its caret when a trigger is typed: @ for people, / for commands.",
+  YearPicker:
+    "A page of years in a grid, to choose one year or a first and a last.",
 }
 
 /**

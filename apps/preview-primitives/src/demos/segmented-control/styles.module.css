@@ -1,0 +1,49 @@
+/* What the indicator is placed against. */
+.root {
+  position: relative;
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--raised);
+}
+
+/* The mark behind the chosen item: the part carries that item's place and size. */
+.indicator {
+  position: absolute;
+  top: var(--checked-item-top);
+  left: var(--checked-item-left);
+  width: var(--checked-item-width);
+  height: var(--checked-item-height);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background-color: var(--surface);
+  transition-property: left, width;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Until the choice first moves, it is drawn in place, without sliding there. */
+.indicator[data-activation-direction="none"] {
+  transition-property: none;
+}
+
+/* Positioned, so the items are drawn above the indicator that comes before them. */
+.item {
+  position: relative;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--quiet);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.item:hover,
+.item[data-checked] {
+  color: var(--ink);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}

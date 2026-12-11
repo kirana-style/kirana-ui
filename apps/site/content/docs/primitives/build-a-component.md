@@ -77,6 +77,7 @@ export const reactions = defineComponent({
     description:
       "The row of reactions. One stop for Tab; the arrow keys move inside it.",
     states: { disabled: DISABLED },
+    callbacks: { onValueChange: { reasons: ["press"] } },
   },
   reaction: {
     description:
@@ -93,12 +94,21 @@ export const reactions = defineComponent({
 
 The definition is data. It draws nothing and gives the controller nothing: it is what your styles
 and your tests read. `state(attribute, description)` is a state its attribute marks by being
-present, and `DISABLED` is the library's own `data-disabled`.
+present, and `DISABLED` is the library's own `data-disabled`. `callbacks` names the change
+callbacks a part takes and why each is told: the bar's value changes for one reason, a press.
 
 Then the props each part takes of its own, beside its element's attributes:
 
 ```ts title="src/reactions/reactions.types.ts"
-import type { ChangeDetails } from "@kirana-ui/core"
+import type { ChangeDetails, ReasonOf } from "@kirana-ui/core"
+
+import type { reactions } from "./reactions.vocabulary"
+
+/** Why the bar's `onValueChange` is told: `"press"`. */
+export type ReactionsValueChangeReason = ReasonOf<
+  (typeof reactions)["root"],
+  "onValueChange"
+>
 
 /** What `Reactions.Root` takes of its own. */
 export interface ReactionsProps {
@@ -108,7 +118,10 @@ export interface ReactionsProps {
   defaultValue?: string | null | undefined
   /** Asked for every change: `details` says why, and may cancel it. */
   onValueChange?:
-    | ((value: string | null, details: ChangeDetails) => void)
+    | ((
+        value: string | null,
+        details: ChangeDetails<ReactionsValueChangeReason>
+      ) => void)
     | undefined
   disabled?: boolean | undefined
   /** Whether the arrows wrap from the last reaction to the first. Default `true`. */
@@ -126,7 +139,9 @@ export interface ReactionProps {
 ```
 
 `value`, `defaultValue` and `onValueChange` are the pair every component here takes: given a
-`value` the caller holds it, given none the component holds its own.
+`value` the caller holds it, given none the component holds its own. `ReasonOf` reads the
+reasons from the definition, so `details.reason` is typed with them, as the library's own
+callbacks are, and a reason the definition does not list is a type error.
 
 You still see nothing new: these two files are types and data.
 
@@ -451,8 +466,14 @@ import {
   type ReadonlySignal,
 } from "@kirana-ui/core"
 
+import type {
+  ReactionProps,
+  ReactionsProps,
+  ReactionsValueChangeReason,
+} from "./reactions.types"
+
 export function createReactions(props: ReadonlySignal<ReactionsProps>) {
-  const value = bindable<string | null>({
+  const value = bindable<string | null, ReactionsValueChangeReason>({
     value: () => props.get().value,
     defaultValue: props.peek().defaultValue ?? null,
     onChange: (next, why) => props.peek().onValueChange?.(next, why),
@@ -515,6 +536,7 @@ export function createReaction(
 | `flag(on)`               | A boolean state as an attribute: `""` when on, absent when off, never `"false"`               |
 | `details(reason, event)` | What the change callback is given: the reason, the event, its source, and `cancel()`          |
 | `bindable.set(value, d)` | Asks for the value: `onValueChange` hears it, and the value moves unless the callback cancels |
+| `bindable<T, Reason>`    | The value's type, and the reasons its callback is told: `"press"`, from the definition        |
 
 **You should see** a reaction stay picked when you press it: its button carries `data-picked` and
 the line reads "You reacted: Heart". Pressing another moves the pick; pressing the picked one
@@ -647,12 +669,16 @@ import {
 } from "@kirana-ui/core"
 import { createTabStop } from "@kirana-ui/core/authoring"
 
-import type { ReactionProps, ReactionsProps } from "./reactions.types"
+import type {
+  ReactionProps,
+  ReactionsProps,
+  ReactionsValueChangeReason,
+} from "./reactions.types"
 
 const NOTHING = () => {}
 
 export function createReactions(props: ReadonlySignal<ReactionsProps>) {
-  const value = bindable<string | null>({
+  const value = bindable<string | null, ReactionsValueChangeReason>({
     value: () => props.get().value,
     defaultValue: props.peek().defaultValue ?? null,
     onChange: (next, why) => props.peek().onValueChange?.(next, why),

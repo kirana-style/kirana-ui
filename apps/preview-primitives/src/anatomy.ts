@@ -100,6 +100,17 @@ async function open(name: string): Promise<void> {
     area.dispatchEvent(new MouseEvent("contextmenu", secondary))
     return
   }
+  if (name === "trigger-menu") {
+    // Opened by a trigger typed in its field, which no press does: type one, as a person does.
+    const field = stage.querySelector<HTMLTextAreaElement | HTMLInputElement>(
+      "textarea, input"
+    )
+    if (!field) return
+    field.focus({ preventScroll: true })
+    field.setSelectionRange(field.value.length, field.value.length)
+    document.execCommand("insertText", false, "@")
+    return
+  }
   // What says it opens something comes first; a demo with none is used by its first control.
   const first =
     stage.querySelector<HTMLElement>(
