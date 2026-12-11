@@ -128,6 +128,12 @@ export const carousel = {
     scrollbarWidth: "none",
     "::-webkit-scrollbar": { display: "none" },
   }),
+  // ui-sdk's viewport, which it scrolls itself, a step every frame (a smooth `scroll-behavior`
+  // would lag behind it): no scrollbar, as Embla's view has none.
+  scrollerUisdk: css({
+    scrollbarWidth: "none",
+    "::-webkit-scrollbar": { display: "none" },
+  }),
   // Where a slide rests in the view (`opts.align`): the primitive goes to that place.
   itemKirana: css({ scrollSnapAlign: "start" }),
   itemKiranaCenter: css({ scrollSnapAlign: "center" }),

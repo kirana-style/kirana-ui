@@ -450,6 +450,14 @@ export const toggleState = {
     ng: NgPrimitives.Toggle.Root.selected,
     uisdk: UiSdk.Toggle.Root.pressed,
   },
+  /**
+   * A disabled toggle, where it is not `:disabled`: ui-sdk keeps a disabled item of a group
+   * focusable, so it writes `aria-disabled` and `data-disabled` and never the native `disabled`,
+   * which every other base's toggle takes.
+   */
+  disabled: {
+    uisdk: UiSdk.Toggle.Root.disabled,
+  },
 } as const satisfies Record<string, StateKeys>
 
 /** A select's trigger with no value chosen. React Aria marks its value element instead. */

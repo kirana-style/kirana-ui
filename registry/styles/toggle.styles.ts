@@ -67,8 +67,11 @@ export const toggle = recipe({
     gap: { base: space[1], [sera]: space["1.5"] },
     whiteSpace: "nowrap",
     outlineStyle: "none",
-    pointerEvents: { ":disabled": "none" },
-    opacity: { ":disabled": 0.5 },
+    pointerEvents: {
+      ":disabled": "none",
+      ...when(toggleState.disabled, "none"),
+    },
+    opacity: { ":disabled": 0.5, ...when(toggleState.disabled, 0.5) },
     ...controlIcons,
     [ctx.iconSize]: { base: "1rem", [sera]: "0.875rem" },
     borderRadius: {

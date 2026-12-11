@@ -960,8 +960,16 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   writes its own, before the page paints. Where two parts share an element
   (`<button kuiButton kuiPopoverTrigger>`), the one passed `{ wins: true }` (a
   trigger, a close, as Angular on Kirana Primitives binds them) keeps its slot.
+  An element shadcn/ui's markup leaves unnamed (day-picker's grid, a
+  carousel's scroller) takes `kuiUnslotted`, and other attributes ui-sdk would
+  write over the registry's markup (a day's gridcell role on day-picker's
+  button, an arrow's `disabled` taken away) are held with `holdAttributes`.
+  A hosted part's input the caller did not bind (a default, or a value made
+  from Base UI's API) is given through `registry/lib/angular/host-input.ts`.
   Popups render into the body (`popupContainer()`), as on the other ui-sdk
-  bases. `PORTING_BASES` holds it while its components are written.
+  bases. Analog's production build links only Angular Package Format files,
+  and ui-sdk ships plain modules, so the Angular preview links them itself
+  (`linkPackages()` in its Vite config).
 - **Solid on ui-sdk** runs on Solid 2, in the app it shares with Solid on
   Kirana Primitives (`apps/preview-solid2`,
   `/preview/solid2/`, which `_redirects` and the site's dev server serve at

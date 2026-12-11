@@ -1459,6 +1459,96 @@
       "property": "height",
       "route": "angular/uisdk/tooltip-example",
       "reason": "as its width: the open content is a later sibling among the hidden ones than on React"
+    },
+    {
+      "element": "svg[data-slot=\"spinner\"]",
+      "property": "fill",
+      "route": "angular/(ng|kirana|uisdk)/",
+      "reason": "Angular's spinner is the caller's `<svg kuiSpinner>` around the icon's own `<svg>`, drawn as every other icon is installed: the slot's paint is an unstyled svg's, the icon inside it paints as React's spinner does"
+    },
+    {
+      "element": "svg[data-slot=\"spinner\"]",
+      "property": "stroke",
+      "route": "angular/(ng|kirana|uisdk)/",
+      "reason": "Angular's spinner is the caller's `<svg kuiSpinner>` around the icon's own `<svg>`, drawn as every other icon is installed: the slot's paint is an unstyled svg's, the icon inside it paints as React's spinner does"
+    },
+    {
+      "element": "svg[data-slot=\"spinner\"]",
+      "property": "stroke-width",
+      "route": "angular/(ng|kirana|uisdk)/",
+      "reason": "Angular's spinner is the caller's `<svg kuiSpinner>` around the icon's own `<svg>`, drawn as every other icon is installed: the slot's paint is an unstyled svg's, the icon inside it paints as React's spinner does"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "position",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "width",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "height",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "min-width",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "min-height",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "top",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "right",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "bottom",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "left",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "opacity",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "img[data-slot=\"avatar-image\"]",
+      "property": "pointer-events",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "a menu opened on the page mounts its avatar anew: ui-sdk keeps the fallback until the picture's load event, a frame even when it is cached, where Base UI reads a cached picture's `complete` at once; the comparison reads the menu as it opens"
+    },
+    {
+      "element": "span[data-slot=\"avatar-fallback\"]",
+      "property": "(element)",
+      "route": "angular/uisdk/sidebar-",
+      "reason": "as the picture: the fallback a frame longer, until the cached picture's load event"
     }
   ]
 }

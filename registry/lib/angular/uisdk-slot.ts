@@ -86,6 +86,42 @@ export class KeepSlot {
   }
 }
 
+/**
+ * Leaves the attributes `held` names alone on an element a ui-sdk part binds: ui-sdk writes its
+ * own on each change of the part's state (a slot where shadcn/ui's markup has none, a day's
+ * `role="gridcell"` on day-picker's button, an arrow's `disabled` taken away), where the registry's
+ * markup has none or another value. Writes and removals of those names through the element's
+ * methods, ui-sdk's and Angular's bindings alike, are dropped; the function it returns writes one
+ * (`null` removes it). Call it in a directive's constructor, before ui-sdk binds; not with
+ * `keepSlot` on the same element.
+ */
+export function holdAttributes(held: (name: string) => boolean) {
+  const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+  const set = host.setAttribute
+  const remove = host.removeAttribute
+  host.setAttribute = function (name: string, value: string) {
+    if (!held(name)) set.call(this, name, value)
+  }
+  host.removeAttribute = function (name: string) {
+    if (!held(name)) remove.call(this, name)
+  }
+  return (name: string, value: string | null = null) => {
+    if (value === null) remove.call(host, name)
+    else if (host.getAttribute(name) !== value) set.call(host, name, value)
+  }
+}
+
+/**
+ * An element a ui-sdk part binds that shadcn/ui's markup draws without a slot (day-picker's grid
+ * and month steps, a carousel's scroller): ui-sdk's slot never lands on it.
+ */
+@Directive({ selector: "[kuiUnslotted]" })
+export class Unslotted {
+  constructor() {
+    holdAttributes((name) => name === "data-slot")("data-slot")
+  }
+}
+
 /** Where a popup renders, as Base UI's portal puts it: the body, so it inherits nothing of its trigger's surroundings. */
 export function popupContainer(): HTMLElement | undefined {
   return typeof document === "undefined" ? undefined : document.body
