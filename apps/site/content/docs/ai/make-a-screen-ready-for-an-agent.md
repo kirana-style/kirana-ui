@@ -26,7 +26,7 @@ components. What it can find, read and do there is decided by the screen's marku
 you give `createAgent`. Walk this list with your team before an agent uses a screen, then keep it
 true with [a test](/docs/ai/test-what-an-agent-can-do).
 
-Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.2 returned, run in Chromium.
+Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.4 returned, run in Chromium.
 
 ## The checklist
 
@@ -38,7 +38,7 @@ Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.2 returne
 | [What the agent should not see is hidden](#what-the-agent-should-not-see-is-hidden)     | It cannot use what it is not shown                             | It is not in `snapshot()`, and a step on it fails                            |
 | [The root is narrowed](#the-root-is-narrowed-to-the-agents-part-of-the-page)            | The agent is for one part of the page, not the whole app       | `snapshot()` lists only that part, and its dialogs                           |
 | [`allow` denies by default](#allow-denies-by-default)                                   | A control added later is refused until someone allows it       | A step on an unlisted control fails with "Refused"                           |
-| [A refusal is handled](#a-refusal-is-handled)                                           | `act` reports what happened, and a step can be turned down     | Read `ok`, `error` and each step's `now`                                     |
+| [A refusal is handled](#a-refusal-is-handled)                                           | `act` reports what happened, and a step can be turned down     | Read `ok` and `error`: a change the page refuses fails its step              |
 | [Page text is data](#page-text-is-treated-as-data)                                      | A label or a value can say anything, including instructions    | The snapshot goes to the model as a tool result, never into its instructions |
 
 ## Every control has an accessible name
@@ -171,6 +171,27 @@ A list's choices are covered too. A select of customers marked so was read back 
 The mark covers what a control holds, not what it is called: a control's label is still read.
 Keep a secret out of labels.
 
+What the mark holds names nothing outside it. A control outside the mark whose name points into
+it, by `aria-labelledby` or by the text of its row, is read without the marked text:
+
+```tsx
+<div data-agent-secret>
+  <span id="card-number">4242 4242 4242 4242</span>
+</div>
+<button type="button" aria-labelledby="remove-word card-number">
+  <span id="remove-word">Remove card</span>
+</button>
+```
+
+```json
+{
+  "ref": "c4",
+  "component": "button",
+  "label": "Remove card",
+  "actions": ["press"]
+}
+```
+
 ## What the agent should not see is hidden
 
 `data-agent-hidden` keeps an element and everything inside it out of the snapshot, and a step
@@ -275,30 +296,38 @@ const ALLOWED = [
   "Delete account: press", // still needs confirm: it is marked
 ]
 const allow = (step: AgentAction) =>
-  ALLOWED.includes(`${step.label}: ${step.action}`)
+  ALLOWED.includes(`${step.label}: ${(step.undoes ?? step).action}`)
 ```
 
 A step on "Transfer ownership", which the list leaves out, fails with
 `Step 2 (Transfer ownership): Refused`.
 
+`step.undoes` is there for the way back. Undoing the agent's `toggle` of Email alerts sends the step
+that restores the old value, `setChecked`, with `undoes` the change it takes back; judged by that
+change's action, `toggle`, the list lets the agent's work be undone without listing `setChecked`.
+
 ## A refusal is handled
 
-`act` runs steps in order and stops at the first that fails. It resolves, it does not throw, so
-read what it returns. Earlier steps stay done, and each is in `steps` with the component as it is
-now (`now`).
+`act` runs steps in order and stops at the first that fails, unless it is given
+`continueOnFailure: true`. It resolves, it does not throw, so read what it returns. Earlier steps
+stay done, and each is in `steps` with the component as it is now (`now`).
 
-| What happened                                   | `ok`    | `error`                                                                 |
-| ----------------------------------------------- | ------- | ----------------------------------------------------------------------- |
-| `allow` said no                                 | `false` | `Step 2 (Transfer ownership): Refused`                                  |
-| The control is marked and there is no `confirm` | `false` | `Step 1 (Send): Needs a person: Sends the invoice to …`                 |
-| The person said no                              | `false` | `Step 1 (Send): Declined: Sends the invoice to …`                       |
-| No control has that name, or it is hidden       | `false` | `Step 1 (Billing owner): Nothing is called "Billing owner"`             |
-| The control is disabled                         | `false` | `Step 1 (Save): Save is disabled`                                       |
-| The control does not take that action           | `false` | `Step 1 (Password): A input has no action "press" now: setValue, clear` |
-| The component's own callback refused the change | `true`  | none: `now` shows the value it kept                                     |
+| What happened                                    | `ok`    | `error`                                                                   |
+| ------------------------------------------------ | ------- | ------------------------------------------------------------------------- |
+| `allow` said no                                  | `false` | `Step 2 (Transfer ownership): Refused`                                    |
+| The control is marked and there is no `confirm`  | `false` | `Step 1 (Send): Needs a person: Sends the invoice to …`                   |
+| The person said no                               | `false` | `Step 1 (Send): Declined: Sends the invoice to …`                         |
+| No control has that name, or it is hidden        | `false` | `Step 1 (Billing owner): Nothing is called "Billing owner"`               |
+| The control is disabled                          | `false` | `Step 1 (Save): Save is disabled`                                         |
+| The choice is one a person cannot press          | `false` | `Step 1 (Plan): "Annual" cannot be chosen`                                |
+| The control does not take that action            | `false` | `Step 1 (Password): A input has no action "press" now: setValue, clear`   |
+| The component's own callback refused the change  | `false` | `Step 1 (Keep me signed in): The page refused it: checked is still false` |
+| The caller holds the value and left it as it was | `false` | `Step 1 (Two-step sign-in): It did not take: checked is still false`      |
 
-The last row is the one to watch. A callback that calls `details.cancel()` for an agent's change
-keeps the value, and `act` still says `ok: true`:
+A choice a person cannot press (a disabled option, radio, tab or node of a tree) fails before
+anything is pressed. A change the page keeps from taking effect fails after it is asked, and says
+what the control still holds. A callback that calls `details.cancel()` for an agent's change keeps
+the value:
 
 ```tsx
 <Switch.Root
@@ -313,25 +342,15 @@ keeps the value, and `act` still says `ok: true`:
 
 ```json
 {
-  "ok": true,
-  "steps": [
-    {
-      "ref": "c4",
-      "action": "toggle",
-      "now": {
-        "ref": "c4",
-        "component": "switch",
-        "label": "Keep me signed in",
-        "checked": false,
-        "actions": ["setChecked", "toggle"]
-      }
-    }
-  ]
+  "ok": false,
+  "steps": [],
+  "error": "Step 1 (Keep me signed in): The page refused it: checked is still false"
 }
 ```
 
-So compare each step's `now` with what was asked before telling the person it is done. A refused
-change is not in `history()`, and there is nothing to undo.
+A caller that holds the value (`checked` with `onCheckedChange`) and does not write the agent's
+change back fails the step the same way, with "It did not take". A refused change is not in
+`history()`, and there is nothing to undo.
 
 ## Page text is treated as data
 

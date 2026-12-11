@@ -29,6 +29,7 @@ the elements). In order, the others hold:
 | Install and entries | Every path the package can be imported from. A path that is not listed is not an entry                                                            |
 | Positioner options  | What every popup's positioner takes: `side`, `align`, the offsets, `anchor`                                                                       |
 | Types               | Each type a prop names, written out                                                                                                               |
+| Reasons             | What each reason a change callback is told means (`details.reason`), and which are a dismissal                                                    |
 | Also exported       | What the entries export beside the components                                                                                                     |
 | Agent, Testing      | The two entries above, in full                                                                                                                    |
 | Using it            | How this framework writes a part, a prop, a change and a composition                                                                              |
@@ -58,12 +59,13 @@ as `"false"`. An agent can run it after a change. See [Testing](/docs/primitives
 ## Build the component no library ships
 
 When a design needs a component that is not here, it can be built on the behaviours the library's
-own components use: presence, popups, placement, lists, roving focus, typeahead and forms, from
-`@kirana-ui/core/authoring`. See [Building your own](/docs/primitives/authoring).
+own components use: presence, popups, placement, lists, roving focus, a grid's cells by row and by
+column, typeahead and forms, from `@kirana-ui/core/authoring`. See
+[Building your own](/docs/primitives/authoring).
 
 ## The styling contract as data
 
 `@kirana-ui/vocabulary` is every part's states and CSS variables as JSON and as typed keys, with
-where each part goes inside its component. It is its own package: install it beside the adapter.
-It holds no props; those are in `llms.txt` and in the package's types. See
-[Styling](/docs/primitives/styling).
+where each part goes inside its component and the reasons each of its change callbacks is told. It
+is its own package: install it beside the adapter. It holds no other props; those are in `llms.txt`
+and in the package's types. See [Styling](/docs/primitives/styling).

@@ -1,0 +1,84 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 14rem;
+  color: var(--ink);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  user-select: none;
+  /* While a task is dragged, each one is drawn where the list says, nothing in the page moving. */
+  translate: var(--sortable-list-item-offset-x, 0)
+    var(--sortable-list-item-offset-y, 0);
+  transition-property: none;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* The others glide to make room; the dragged one follows the pointer, and a drop does not glide. */
+.list[data-dragging] > .item:not([data-dragging]) {
+  transition-property: translate;
+}
+
+/* Picked up, by the pointer or the keys: drawn over the others. */
+.item[data-dragging] {
+  z-index: 1;
+  border-color: var(--quiet);
+  background: var(--raised);
+}
+
+.handle {
+  display: flex;
+  width: 1.5rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--quiet);
+  font: inherit;
+  cursor: grab;
+  /* A finger on the handle drags the task; on the rest of it, it scrolls the page. */
+  touch-action: none;
+}
+
+.handle:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.handle[data-dragging] {
+  color: var(--ink);
+  cursor: grabbing;
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+}
+
+/* What a screen reader is told at each step: out of sight, but in the page. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}

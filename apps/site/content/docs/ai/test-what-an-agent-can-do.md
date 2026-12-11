@@ -34,7 +34,7 @@ that proves six things about it:
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | The agent sees the form's controls, and not the part marked hidden           | `snapshot()`, `query()`, and a step on the hidden control    |
 | Its steps change the values, through the components' own callbacks           | `act()`, then the input's value and what the callback got    |
-| A secret is read back as `[redacted]`                                        | `act()` and `snapshot()` on the token field                  |
+| A secret can be set, and is read back as `[redacted]`                        | `act()` and `snapshot()` on the token field                  |
 | Deleting the account fails without a person, and runs when a person says yes | `act()` with no `confirm`, a `confirm` that says no, and yes |
 | The policy refuses a step it does not list                                   | `act()` on a button `allow` leaves out                       |
 | The page has none of the faults the library checks for                       | `faults()` from the testing entry                            |
@@ -270,13 +270,15 @@ test("its steps change the values, through the components' own handlers", async 
 })
 
 test("a secret is never read back", async () => {
-  const { agent } = await mount()
+  const { agent, host } = await mount()
 
   const result = await agent.act({
     steps: [{ ref: "API token", action: "setValue", args: ["tok_new"] }],
   })
 
-  expect(result.steps[0]?.now?.value).toBe("[redacted]")
+  // The field holds the new token, and nothing the agent reads says it.
+  expect(host.querySelectorAll("input")[1]?.value).toBe("tok_new")
+  expect(JSON.stringify(result)).not.toContain("tok_")
   expect(
     agent.snapshot().find((each) => each.label === "API token")?.value
   ).toBe("[redacted]")

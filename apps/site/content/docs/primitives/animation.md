@@ -4,7 +4,18 @@ description: An entrance starts from data-starting-style and an exit ends at dat
 section: primitives
 order: 5
 keywords:
-  [animation, transition, enter, exit, starting style, ending style, presence]
+  [
+    animation,
+    transition,
+    enter,
+    exit,
+    starting style,
+    ending style,
+    presence,
+    indicator,
+    activation direction,
+    sortable list,
+  ]
 ---
 
 # Animation
@@ -41,6 +52,43 @@ CSS animations work the same way: key them on `[data-open]` and `[data-closed]`,
 stays until the closing animation ends.
 
 A part with no motion leaves at once.
+
+## A mark that slides
+
+A tabs' or a segmented control's indicator moves to what is chosen, placed from the variables it
+is given (see [Styling](/docs/primitives/styling)). Transition its place and size, and leave the
+transition off while it has `[data-activation-direction="none"]`: that is where it first lands,
+and it should appear there rather than slide in. Once the choice moves, the attribute says which
+way (`left`, `right`, `up`, `down`).
+
+```css
+.indicator {
+  transition-property: left, top, width, height;
+  transition-duration: 200ms;
+}
+
+.indicator[data-activation-direction="none"] {
+  transition: none;
+}
+```
+
+## Items that make room
+
+While an item of a sortable list is dragged, nothing in the page moves: each item says how far to
+draw itself from where it lies (`--sortable-list-item-offset-x`, `-y`), the dragged one following
+the pointer and the others making room. Give the items that make room a transition while the list
+is dragging, and not the dragged item, so a drop, drawn where the items then lie, does not glide:
+
+```css
+.item {
+  translate: var(--sortable-list-item-offset-x, 0)
+    var(--sortable-list-item-offset-y, 0);
+}
+
+.list[data-dragging] > .item:not([data-dragging]) {
+  transition: translate 150ms;
+}
+```
 
 ## Keeping a closed part in the page
 

@@ -15,12 +15,18 @@ behaviour, and a few lines per framework that draw its parts. The building block
 | Entry                         | What it holds                                                                                                                                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `@kirana-ui/core`             | The signals, `bindable`, `details`, `flag`, `mergeProps`, `bind`                                                                                                                                             |
-| `@kirana-ui/core/authoring`   | The behaviours: presence, popups, placement, lists, roving focus, typeahead, forms, geometry, direction                                                                                                      |
+| `@kirana-ui/core/authoring`   | The behaviours: presence, popups, placement, lists, roving focus, a grid's cells by row and by column, typeahead, forms, geometry, direction, and an `actionsRef` handle                                     |
 | `@kirana-ui/react/runtime`    | What a part's component is made with; `vue`, `svelte` and `solid` have the same entry (Vue's adds `BOOLEAN_ATTRIBUTE` and `booleanAttribute`, for a prop named as a boolean attribute), Angular's is its one |
 | `@kirana-ui/web/runtime`      | `defineElement`, for a custom element of your own                                                                                                                                                            |
 | `@kirana-ui/react/use-render` | `useRender` and `mergeProps`, for an element of your own that takes `render`                                                                                                                                 |
 | `@kirana-ui/vue/primitive`    | `Primitive`, the same for Vue; `@kirana-ui/solid/primitive` and `@kirana-ui/svelte/primitive` add `mergeProps`                                                                                               |
 | `@kirana-ui/core/testing`     | The checks, also `@kirana-ui/react/testing` and each adapter's: see [Testing](/docs/primitives/testing)                                                                                                      |
+
+Among the behaviours, a grid's cells move by row and by column with `createGridFocus()`, as the
+WAI-ARIA grid pattern moves them: each cell joins with `register(cell)`, which returns its
+removal, and `move(event)` moves focus for an arrow, Home, End, Page Up or Page Down (left and
+right turned in right-to-left text) and says where it went, leaving a key pressed in a control a
+cell holds to that control. Which cell is the stop for Tab is yours to decide.
 
 ## A design system on the primitives
 
@@ -83,6 +89,14 @@ createX(props: ReadonlySignal<XProps>, around?) => { ...signals, ...parts, mount
 - **A value is a `bindable`**: the caller's when they give `value`, the component's own when they
   do not. Its `set(value, details)` calls the change callback, which may `details.cancel()`.
 - **A change says why**: `details(reason, event)` carries the reason, the event and its source.
+  The reasons are data: a part's definition names each callback it takes and the reasons it is
+  told (`callbacks: { onValueChange: { reasons: ["press"] } }`, with `cancelable: false` for one
+  told of a change already made, whose details are a `ChangeNotice`), and
+  `ReasonOf<(typeof rating)["root"], "onValueChange">` types the callback's `details` with them.
+- **A root moved from outside takes `actionsRef`.** Its handle is its actions with
+  `...handleOf(state)`, which gives `state()` and `subscribe` from a signal of its state, and
+  `holdHandle(() => props.get().actionsRef, handle)`, started in `mount()`, keeps the handle in
+  the caller's object while the component is in the page and returns the stop.
 
 [Build a component](/docs/primitives/build-a-component) walks through one from an empty folder: a
 reactions bar, with its state, its arrow keys, its names and three ways to style it.

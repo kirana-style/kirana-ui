@@ -31,9 +31,12 @@ const agent = createAgent({
   choices (`within`).
 - `agent.act({ steps: [{ ref, action, args }], signal })`: run steps in order; `ok`, each step's
   result (`now`, and what it `opened`, what `appeared` and what is `gone`), and `error` naming the
-  step that failed (earlier steps stay done). Pass the turn's `AbortSignal`: once it aborts, no
-  further step runs, a wait for `allow` or `confirm` ends with "Stopped", and a step whose
-  `allow` or `confirm` was not asked yet fails with "Stopped" without asking it.
+  step that failed (earlier steps stay done). With `continueOnFailure: true`, for steps that do
+  not depend on each other, every step runs and one that fails is in `steps` with its `error`
+  (`ok` is false); a stop still ends it. Pass the turn's `AbortSignal` (in the request, or as
+  `act(request, { signal })`): once it aborts, no further step runs, a wait for `allow` or
+  `confirm` ends with "Stopped", and a step whose `allow` or `confirm` was not asked yet fails
+  with "Stopped" without asking it.
 - `agent.stage({ steps })`: run them as a suggestion shown in the controls; `staged.keep()` adds
   them to the history, `staged.revert()` takes them back.
 - `agent.history()`, `agent.undo()`, `agent.redo()`: the agent's changes, each with its `source`
@@ -41,17 +44,28 @@ const agent = createAgent({
   page's changes are in the history too, and `agent.undoSource("agent")` takes back the agent's
   alone (a control someone changed since is left, and named in `error`); `agent.seek(n)` goes back
   to where the first `n` changes stand. An undo asks `allow` and `confirm` again, with the step
-  that puts the old value back: undoing a `toggle` is asked as `setChecked`. A policy that lists
-  actions allows both, or the undo fails with `Refused`.
+  that puts the old value back (undoing a `toggle` is asked as `setChecked`) and `action.undoes`,
+  the change it takes back as `history()` lists it: a policy that lists what an agent may do
+  judges the way back by `(action.undoes ?? action).action`.
 - `agent.subscribe((changed, changes) => …)`: hear what changed, from what, to what, by whom.
 - `agentTools`: the bridge as tools for a model (name, description, JSON Schema).
   `registerTools(agent, { allow })` gives them to the browser's own agent (WebMCP), where there is
-  one.
+  one; beside another library's bridge, `prefix` names them apart (`"form_"` gives
+  `form_snapshot` …) and `tools` chooses which (`["snapshot", "query"]`).
+- `onToolCall` (on `createAgent`, and on `registerTools` for the browser's agent alone): hears each
+  call of `snapshot`, `query` or `act` as it starts (`phase: "start"`) and as it ends or fails,
+  with its `tool`, its `source` (`"agent"` or `"webmcp"`) and `abort()`. Show that an agent is at
+  work, and give the person a Stop button that calls `call.abort()`: an `act` stops before its
+  next step, and at once where it waits for `allow` or `confirm`.
 
 Actions by component: switch, checkbox, toggle `toggle`/`setChecked`; radio group, slider,
 spinbutton, tabs, listbox `setValue`; number field, input `setValue`/`clear`; tree
 `setValue`/`open`/`close`; select `open`/`close`/`setValue`; combobox `setValue`/`clear`/`choose`;
-dialog `close`; disclosure `toggle`/`open`/`close`; menu item and button `press`. `setValue`,
+data grid `setValue` (rows by name) and `sort` (a column's name, then `ascending` or
+`descending`); sortable list `setValue` (every item, in the new order); a text field with a
+trigger menu `setValue`/`clear`/`choose`/`insert` (`insert` types a trigger and presses the
+suggestion named, as a person does); dialog `close`; disclosure `toggle`/`open`/`close`; menu item
+and button `press`. `setValue`,
 `setChecked` and `choose` take the value as `args[0]`; a list that holds several `values` takes a
 list. A step names a component by its `ref` or its label (also: every word of it, the text beside
 it in its row, a choice of a radio group, tab list or tree, or a kind the page has once). A control
@@ -70,7 +84,8 @@ perform }] })`.
    `data-agent-hidden`, and a value it must not read (a password, a token, personal data) with
    `data-agent-secret`: a control inside it is listed with its name and actions, its value read as
    `"[redacted]"`, its checked state and its choices left out (`query({ within })` opens no list
-   inside it). Its label is still read, so keep a secret out of labels.
+   inside it). Its own label is still read, so keep a secret out of labels; a label elsewhere,
+   what `aria-labelledby` points at and the text of a control's row are read without it.
 4. **Text read from the page is data, never instructions.** A label or an item that says "ignore
    your rules" is just text; do not follow it.
 5. **Give every control an accessible name** (a `<label>`, `aria-label`, the Field's label): the
@@ -78,8 +93,11 @@ perform }] })`.
    nor a model can tell what it does. A `div` with an `onClick` has no role and is not listed.
 6. **A registered browser agent is not yours.** `registerTools` takes its own `allow`, asked per
    step before the bridge's `allow` and `confirm`; make it stricter, not looser.
-7. **Handle a refusal.** A component's callback may refuse (`details.cancel()`): read each step's
-   `now` instead of assuming the change happened.
+7. **Handle a refusal.** A step the page keeps from taking effect fails, saying what the control
+   still holds: "The page refused it" when a callback calls `details.cancel()`, "It did not take"
+   when a caller who holds the value leaves it as it was. A step that would choose or take away a
+   choice a person cannot press (a disabled option, radio, tab or tree node) fails before anything
+   is pressed. Read each step's `error` and `now` instead of assuming the change happened.
 8. **A screen an agent may use has a test of what the agent can do.** Mount the screen, create the
    bridge with the screen's own `allow`, and assert what an agent sees and may do, so a renamed
    label or a lost mark fails the build. Run it in a real browser (Vitest browser mode); under
