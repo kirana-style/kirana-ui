@@ -55,6 +55,7 @@ export const FRAMEWORK_BASES = [
   { framework: "solid", base: "uisdk", bases: "solid-uisdk" },
   { framework: "angular", base: "ng", bases: "angular-ng" },
   { framework: "angular", base: "kirana", bases: "angular-kirana" },
+  { framework: "angular", base: "uisdk", bases: "angular-uisdk" },
 ] as const
 
 export const COMBINATIONS: Combination[] = FRAMEWORK_BASES.flatMap((entry) =>
@@ -331,8 +332,9 @@ const ALL_ITEMS: Item[] = [
     type: "registry:lib",
     title: "ui-sdk slot",
     description:
-      "A ui-sdk part rendered under the registry's slot name, its tag as Base UI's, or the caller's render with the slot added.",
-    // ui-sdk writes its own `data-slot` on each part, which only a `render` element overrides.
+      "A ui-sdk part under the registry's slot name: its tag as Base UI's, or the caller's render with the slot added; on Angular, kept as ui-sdk writes its own, with the inputs a hosting directive gives its part.",
+    // ui-sdk writes its own `data-slot` on each part, which only a `render` element overrides;
+    // Angular has none, so its parts keep the slot themselves.
     files: (combination) =>
       combination.base !== "uisdk"
         ? undefined
@@ -344,7 +346,9 @@ const ALL_ITEMS: Item[] = [
               ? ["lib/svelte/uisdk-slot.ts", "lib/svelte/UisdkPart.svelte"]
               : combination.framework === "solid"
                 ? ["lib/solid2/uisdk-part.tsx"]
-                : undefined,
+                : combination.framework === "angular"
+                  ? ["lib/angular/uisdk-slot.ts", "lib/angular/host-input.ts"]
+                  : undefined,
   },
   {
     name: "icon-placeholder",

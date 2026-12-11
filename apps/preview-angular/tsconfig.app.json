@@ -25,6 +25,7 @@
   "include": [
     "src/**/*.ts",
     "../../registry/bases/angular-ng/**/*.ts",
-    "../../registry/bases/angular-kirana/**/*.ts"
+    "../../registry/bases/angular-kirana/**/*.ts",
+    "../../registry/bases/angular-uisdk/**/*.ts"
   ]
 }

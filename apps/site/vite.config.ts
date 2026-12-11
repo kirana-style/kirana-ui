@@ -49,6 +49,7 @@ const EXAMPLES = {
   "solid/uisdk": ["solid-uisdk", ".tsx"],
   "angular/ng": ["angular-ng", ".ts"],
   "angular/kirana": ["angular-kirana", ".ts"],
+  "angular/uisdk": ["angular-uisdk", ".ts"],
 } as const
 
 /**

@@ -42,6 +42,7 @@ const Nav = State.NavigationMenu
 const ARK_TRIGGER_OPEN = navigationMenuState.triggerOpen.ark
 const REKA_TRIGGER_OPEN = navigationMenuState.triggerOpen.reka
 const BITS_TRIGGER_OPEN = navigationMenuState.triggerOpen.bits
+const UISDK_TRIGGER_OPEN = navigationMenuState.triggerOpen.uisdk
 
 /** A panel, read by the links inside it (`in-data-[slot=navigation-menu-content]:`). */
 export const navigationMenuContentScope = relation("navigation-menu-content")
@@ -190,10 +191,11 @@ export const navigationMenu = {
     transitionTimingFunction: easing.inOut,
     rotate: {
       [navigationMenuTriggerScope.within(Nav.Trigger.popupOpen)]: "180deg",
-      // Ark UI's open trigger, Reka UI's and Bits UI's.
+      // Ark UI's open trigger, Reka UI's, Bits UI's and ui-sdk's.
       [navigationMenuTriggerScope.within(ARK_TRIGGER_OPEN)]: "180deg",
       [navigationMenuTriggerScope.within(REKA_TRIGGER_OPEN)]: "180deg",
       [navigationMenuTriggerScope.within(BITS_TRIGGER_OPEN)]: "180deg",
+      [navigationMenuTriggerScope.within(UISDK_TRIGGER_OPEN)]: "180deg",
     },
   }),
 

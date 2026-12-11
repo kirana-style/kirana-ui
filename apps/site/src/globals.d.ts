@@ -30,7 +30,8 @@ declare module "virtual:preview-names" {
     | "solid/kirana"
     | "solid/uisdk"
     | "angular/ng"
-    | "angular/kirana",
+    | "angular/kirana"
+    | "angular/uisdk",
     readonly string[]
   >
   export default names
