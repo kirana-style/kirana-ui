@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { DialogContent, DialogClose } from "@ui-sdk/vue/dialog"
 import { useSx } from "@kirana-style/core/vue"
-import { inject } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
 import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
@@ -9,13 +8,11 @@ import { modalMotion } from "../../../../styles/overlay.styles"
 import { dialog } from "../../../../styles/dialog.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
 import { Button } from "../button"
-import { CONTENT } from "./context"
 import DialogOverlay from "./DialogOverlay.vue"
 
 defineOptions({ inheritAttrs: false })
 
 const { showCloseButton = true } = defineProps<{ showCloseButton?: boolean }>()
-const content = inject(CONTENT, undefined)
 const { sx, attrs } = useSx()
 </script>
 
@@ -25,9 +22,6 @@ const { sx, attrs } = useSx()
     :part="DialogContent"
     slot-name="dialog-content"
     tag="div"
-    :element="
-      (el: Element | null) => content && (content.el = el as HTMLElement | null)
-    "
     v-bind="attrs"
     :sx="[modalMotion, dialog.content, sx]"
   >

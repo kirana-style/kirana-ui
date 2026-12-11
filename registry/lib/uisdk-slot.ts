@@ -6,14 +6,7 @@
  * slot added (a `data-slot` prop would be enough, were it kept). A `render` element that
  * names its own slot keeps it, as its props win on Base UI's part.
  */
-import {
-  cloneElement,
-  createContext,
-  createElement,
-  isValidElement,
-  use,
-  useRef,
-} from "react"
+import { cloneElement, createElement, isValidElement } from "react"
 import type { ReactElement, Ref, RefObject } from "react"
 import type { RenderProp } from "@ui-sdk/react/primitive"
 
@@ -58,43 +51,6 @@ export type BaseSide =
   | "inline-start"
   | "inline-end"
 
-/**
- * Cancels the animations a scroll drives inside `el` (a scroll fade's), as a popup starts to close.
- * ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a scroll
- * drives never does: Chromium reports its end as a percentage, which ui-sdk's fallback timer skips,
- * but Firefox reports it in milliseconds (181 s for a scroll fade), so the closed popup's invisible
- * layer stays over the page that long. The content unmounts once closed, so the next open
- * starts them again.
- */
-export function endScrollAnimations(el: Element | null) {
-  if (!el) return
-  for (const animation of el.getAnimations({ subtree: true })) {
-    if (animation.timeline && animation.timeline !== document.timeline)
-      animation.cancel()
-  }
-}
-
-/** The content of the modal the nearest root opened (`useClosingRoot`), for `endScrollAnimations`. */
-export const ClosingContent = createContext<RefObject<HTMLElement | null>>({
-  current: null,
-})
-
-/**
- * A modal root's content ref and its `onOpenChange`, which ends the content's scroll-driven
- * animations as it closes: the root provides the ref through `ClosingContent`, its content
- * takes `useClosingContent()` as its ref.
- */
-export function useClosingRoot<Rest extends unknown[]>(
-  onOpenChange?: (open: boolean, ...rest: Rest) => void
-) {
-  const content = useRef<HTMLElement | null>(null)
-  const handle = (open: boolean, ...rest: Rest) => {
-    if (!open) endScrollAnimations(content.current)
-    onOpenChange?.(open, ...rest)
-  }
-  return [content, handle] as const
-}
-
 /** A ref that fills `into` (a root's, from context) and the caller's own. */
 export function refInto<T extends HTMLElement>(
   into: RefObject<T | null>,
@@ -105,11 +61,6 @@ export function refInto<T extends HTMLElement>(
     if (typeof own === "function") return own(node)
     if (own) own.current = node
   }
-}
-
-/** The ref a modal's content takes: the root's (`ClosingContent`), and the caller's own. */
-export function useClosingContent<T extends HTMLElement>(own?: Ref<T>) {
-  return refInto(use(ClosingContent) as RefObject<T | null>, own)
 }
 
 /**

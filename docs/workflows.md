@@ -836,11 +836,7 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
     `close`, `promise`) over a ui-sdk toaster, hands ui-sdk's stack variables
     on under Base UI's names (`--toast-offset` as `--toast-offset-y` …) and
     writes Base UI's `data-behind` and `data-expanded` on its content. A
-    drawer, a dialog, an alert dialog and a sheet cancel the scroll-driven
-    animations in their content as they close (`useClosingRoot()`,
-    `endScrollAnimations()`): ui-sdk's exit waits for every animation inside
-    the popup, and Firefox gives a scroll fade's an end about three minutes
-    away. A drawer's popup takes focus as it opens (`initialFocus="content"`),
+    drawer's popup takes focus as it opens (`initialFocus="content"`),
     as Base UI's does, where ui-sdk's default goes to its first field.
     Type-check after copying examples over (`vp check`): the
     preview app does not see them, its previews loading through a glob.
@@ -868,8 +864,7 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   child sits under a node of its own: a component's `el` is an anchor when
   its root is a fragment (a template comment before the root makes one in
   development), which ui-sdk would skip or take for the element. `Element` gives the parts on Ark's factory (Button, Badge, Item …) an
-  `as-child` element; `popupContainer()` and `endScrollAnimations()` are
-  React's. The input OTP and the resizable are
+  `as-child` element; `popupContainer()` is React's. The input OTP and the resizable are
   ui-sdk's own (Vue has no `input-otp` or `react-resizable-panels`): the
   resizable writes react-resizable-panels' `data-group` and `data-separator`,
   so the shared `uisdk:` keys hold, and both carry `*Uisdk` handles for what
@@ -979,8 +974,7 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   `asChild`, the caller's element through `propsFn`. The content passes
   through, so ui-sdk's own (a progress value's text) shows when the caller gives
   none. The input OTP and the resizable are ui-sdk's own, as on Vue. Its
-  helpers (`popupContainer()`, `endScrollAnimations()`) are
-  `uisdk-slot.ts` beside it. ui-sdk's Svelte select mounts its closed content,
+  helper `popupContainer()` is in `uisdk-slot.ts` beside it. ui-sdk's Svelte select mounts its closed content,
   hidden, to read the chosen label when it has no `items`, a reviewed
   difference; the others of ui-sdk's core cover `(react|vue|svelte)/uisdk/`.
   Its command, combobox, toast and calendar are Vue's ui-sdk ones in Svelte's

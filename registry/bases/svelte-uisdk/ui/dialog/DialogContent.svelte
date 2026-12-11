@@ -10,7 +10,6 @@
   import { Button } from "../button"
   import { modalMotion } from "../../../../styles/overlay.styles"
   import { dialog } from "../../../../styles/dialog.styles"
-  import { useContent } from "./context"
   import DialogOverlay from "./DialogOverlay.svelte"
 
   let {
@@ -24,15 +23,12 @@
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
-
-  const content = useContent()
 </script>
 
 <DialogOverlay />
 <UisdkPart
   part={DialogContent}
   slotName="dialog-content"
-  element={(el: HTMLElement | null) => content && (content.el = el)}
   {...rest}
   sx={[modalMotion, dialog.content, className as Sx]}
 >

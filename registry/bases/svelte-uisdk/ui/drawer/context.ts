@@ -10,8 +10,6 @@ export type DrawerContext = {
   readonly modal: boolean
   readonly showSwipeHandle: boolean
   readonly swipeDirection: SwipeDirection
-  /** The content's own element, whose scroll-driven animations end as the drawer closes. */
-  content: HTMLElement | null
 }
 
 const KEY = Symbol("drawer")

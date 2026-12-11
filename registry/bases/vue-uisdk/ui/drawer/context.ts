@@ -8,8 +8,6 @@ export type DrawerContext = {
   modal: boolean
   showSwipeHandle: boolean
   swipeDirection: SwipeDirection
-  /** The content's own element, whose scroll-driven animations end as the drawer closes. */
-  content: HTMLElement | null
 }
 
 export const DRAWER: InjectionKey<DrawerContext> = Symbol("drawer")

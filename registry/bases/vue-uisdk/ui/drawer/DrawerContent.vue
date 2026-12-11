@@ -43,11 +43,7 @@ const { sx, attrs } = useSx()
     :sx="[drawer.popup, sx]"
   >
     <DrawerSwipeHandle v-if="context.showSwipeHandle" />
-    <div
-      data-slot="drawer-content"
-      :ref="(el) => (context.content = el as HTMLElement | null)"
-      :sx="drawer.content"
-    >
+    <div data-slot="drawer-content" :sx="drawer.content">
       <slot />
     </div>
   </UisdkPart>

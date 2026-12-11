@@ -5,34 +5,22 @@ import * as AlertDialogPrimitive from "@ui-sdk/react/alert-dialog"
 import { props as styleProps } from "@kirana-style/core"
 
 import type { Sx } from "../../../lib/sx"
-import {
-  ClosingContent,
-  popupContainer,
-  slotRender,
-  useClosingContent,
-  useClosingRoot,
-  slotOf,
-} from "../../../lib/uisdk-slot"
+import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { alertDialog } from "../../../styles/alert-dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { Button } from "./button"
 
 type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
 
-function AlertDialog({
-  onOpenChange,
-  ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.AlertDialog>) {
-  const [content, handle] = useClosingRoot(onOpenChange)
+function AlertDialog(
+  props: React.ComponentProps<typeof AlertDialogPrimitive.AlertDialog>
+) {
   return (
-    <ClosingContent value={content}>
-      <AlertDialogPrimitive.AlertDialog
-        data-slot="alert-dialog"
-        container={popupContainer()}
-        onOpenChange={handle}
-        {...props}
-      />
-    </ClosingContent>
+    <AlertDialogPrimitive.AlertDialog
+      data-slot="alert-dialog"
+      container={popupContainer()}
+      {...props}
+    />
   )
 }
 
@@ -79,7 +67,6 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   sx,
   size = "default",
-  ref,
   ...props
 }: Omit<
   React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogContent>,
@@ -88,14 +75,12 @@ function AlertDialogContent({
   size?: "default" | "sm"
   sx?: Sx
 }) {
-  const closing = useClosingContent(ref)
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
       <AlertDialogPrimitive.AlertDialogContent
         data-size={size}
         {...props}
-        ref={closing}
         render={slotRender(
           slotOf(props, "alert-dialog-content"),
           "div",

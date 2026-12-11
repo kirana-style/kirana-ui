@@ -1,4 +1,4 @@
-import { createContext, omit, useContext } from "solid-js"
+import { omit } from "solid-js"
 import { props as styleProps } from "@kirana-style/core"
 import {
   AlertDialog as AlertDialogPrimitive,
@@ -9,31 +9,20 @@ import {
   AlertDialogTitle as AlertDialogTitlePrimitive,
   AlertDialogTrigger as AlertDialogTriggerPrimitive,
 } from "@ui-sdk/solid/alert-dialog"
-import { applyRef } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 import type { AsChild } from "../../../lib/solid2/element"
-import {
-  endScrollAnimations,
-  popupContainer,
-  UisdkPart,
-} from "../../../lib/solid2/uisdk-part"
+import { popupContainer, UisdkPart } from "../../../lib/solid2/uisdk-part"
 import { alertDialog } from "../../../styles/alert-dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import type { button } from "../../../styles/button.styles"
 import { Button } from "./button"
 
-/** The open alert dialog's content, whose scroll-driven animations end as it closes. */
-type ContentHolder = { el: HTMLElement | null }
-
-const ContentContext = createContext<ContentHolder | null>(null)
-
 /**
  * ui-sdk's alert dialog, which an outside press does not close, taking Ark UI's root's props:
  * `open` is given with `onOpenChange` called with `{ open }`, as Solid's Ark UI parts take it. It
- * renders no element; its popup renders in the body, as Base UI's portal puts it, and as it closes
- * its content's scroll-driven animations end.
+ * renders no element; its popup renders in the body, as Base UI's portal puts it.
  */
 function AlertDialog(props: {
   open?: boolean
@@ -45,21 +34,16 @@ function AlertDialog(props: {
   class?: string
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
-  const content: ContentHolder = { el: null }
   return (
-    <ContentContext value={content}>
-      <AlertDialogPrimitive
-        container={popupContainer()}
-        {...rest}
-        onOpenChange={(open: boolean) => {
-          // Before ui-sdk gathers what its exit waits for.
-          if (!open) endScrollAnimations(content.el)
-          props.onOpenChange?.({ open })
-        }}
-      >
-        {props.children}
-      </AlertDialogPrimitive>
-    </ContentContext>
+    <AlertDialogPrimitive
+      container={popupContainer()}
+      {...rest}
+      onOpenChange={(open: boolean) => {
+        props.onOpenChange?.({ open })
+      }}
+    >
+      {props.children}
+    </AlertDialogPrimitive>
   )
 }
 
@@ -122,8 +106,7 @@ function AlertDialogContent(props: {
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "size", "class", "sx", "children", "ref")
-  const content = useContext(ContentContext)
+  const rest = omit(props, "size", "class", "sx", "children")
   return (
     <>
       <AlertDialogOverlay />
@@ -132,13 +115,6 @@ function AlertDialogContent(props: {
         slotName="alert-dialog-content"
         tag="div"
         data-size={props.size ?? "default"}
-        // Read as the element arrives, never while the part renders: an array built in the body
-        // reads the caller's ref untracked (Solid 2's `STRICT_READ_UNTRACKED`). `applyRef`'s type
-        // takes only callbacks.
-        ref={(el: HTMLElement) => {
-          if (content) content.el = el
-          applyRef([props.ref] as ((element: HTMLElement) => void)[], el)
-        }}
         {...rest}
         {...styleProps(props.class, modalMotion, alertDialog.content, props.sx)}
       >

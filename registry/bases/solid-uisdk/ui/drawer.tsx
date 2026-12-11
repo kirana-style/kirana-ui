@@ -2,8 +2,7 @@
  * ui-sdk's drawer, with the Ark UI part's props: `swipeDirection` (the edge it leaves through) is
  * ui-sdk's `side`, `disablePointerDismissal` its `closeOnOutsidePress` inverted, `snapPoints` as
  * fractions or lengths, which ui-sdk reads the same; `open` is controlled with `onOpenChange` called
- * with `{ open }`. Its popup renders in the body; as it closes, the content's scroll-driven
- * animations end.
+ * with `{ open }`. Its popup renders in the body.
  */
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
@@ -32,8 +31,6 @@ type DrawerContext = {
   readonly modal: boolean
   readonly showSwipeHandle: boolean
   readonly swipeDirection: SwipeDirection
-  /** The content's own element, whose scroll-driven animations end as the drawer closes. */
-  content: HTMLElement | undefined
 }
 
 const DrawerContext = createContext<DrawerContext>()
@@ -44,19 +41,6 @@ const SIDES = {
   left: "left",
   right: "right",
 } as const
-
-/**
- * Cancels the animations a scroll drives inside `el` (a scroll fade's), as the drawer starts to
- * close: ui-sdk ends a popup's exit once every animation in its subtree has finished, and one a
- * scroll drives never does.
- */
-function endScrollAnimations(el: Element | undefined) {
-  if (!el) return
-  for (const animation of el.getAnimations({ subtree: true })) {
-    if (animation.timeline && animation.timeline !== document.timeline)
-      animation.cancel()
-  }
-}
 
 function Drawer(props: {
   open?: boolean
@@ -99,7 +83,6 @@ function Drawer(props: {
     get swipeDirection() {
       return local.swipeDirection
     },
-    content: undefined,
   }
   return (
     <DrawerContext value={context}>
@@ -116,8 +99,6 @@ function Drawer(props: {
         open={local.open}
         {...rest}
         onOpenChange={(open: boolean) => {
-          // Before ui-sdk gathers what its exit waits for.
-          if (!open) endScrollAnimations(context.content)
           local.onOpenChange?.({ open })
         }}
       >
@@ -167,11 +148,7 @@ function DrawerContent(props: {
         <Show when={context.showSwipeHandle}>
           <DrawerSwipeHandle />
         </Show>
-        <div
-          data-slot="drawer-content"
-          ref={(el: HTMLDivElement) => (context.content = el)}
-          sx={drawer.content}
-        >
+        <div data-slot="drawer-content" sx={drawer.content}>
           {props.children}
         </div>
       </UisdkPart>
