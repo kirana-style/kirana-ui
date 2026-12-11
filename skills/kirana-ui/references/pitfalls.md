@@ -100,6 +100,15 @@ project's icon library (`lucide-react` …), a component from a package, so `sx`
 and `check` says so (`sx-on-external-component`): spread `{...styleProps(handle)}` instead
 (`props as styleProps` from `@kirana-style/core`).
 
+## A built Analog page asks for Angular's runtime compiler (UI SDK)
+
+On Analog, a page using an Angular on UI SDK component works in `dev` and, built, draws nothing:
+the console says "JIT compiler unavailable". Analog's build links only packages in the Angular
+Package Format, and `@ui-sdk/angular` ships plain modules. Get Code's Analog template links them
+in `vite.config.ts` (`linkPartialDeclarations()`, with `@babel/core` and
+`@angular/compiler-cli/linker/babel`): keep it. A project started otherwise copies it from a new
+`analog-angular` project. The Angular CLI links every package itself.
+
 ## A style compiles and does not apply
 
 1. `npx kirana-style trace <file>:<line> <property>`: which rule wins, and why.

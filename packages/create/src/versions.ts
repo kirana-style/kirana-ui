@@ -50,6 +50,7 @@ export const VERSIONS = {
   "@angular/build": "^22.2.1",
   "@angular/cli": "^22.2.1",
   "@angular/compiler-cli": "^22.2.1",
+  "@babel/core": "^8.1.0",
   "@analogjs/router": "^2.8.0",
   "@analogjs/platform": ">=2.8.0 <2.9.3 || ^2.9.4",
   "@analogjs/vite-plugin-angular": "^2.8.0",

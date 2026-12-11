@@ -134,5 +134,4 @@ const styles = {
 })
 export default class Sidebar01 {
   protected readonly styles = styles
-  protected readonly orientation = orientation
 }

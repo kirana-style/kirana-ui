@@ -111,6 +111,7 @@ const DEFAULT = [
   "solid-ark-mira@tanstack-start-solid--none--biome",
   "solid-uisdk-luma@vite-solid2--none--oxlint",
   "angular-ng-luma@analog-angular--none--eslint",
+  "angular-uisdk-vega@analog-angular--none--oxlint",
   "react-kirana-sera@vite-react--none--oxlint",
   "vue-kirana-luma@vite-vue--none--oxlint",
   "svelte-kirana-mira@vite-svelte--none--oxlint",
@@ -366,6 +367,57 @@ function stylesheetSize(app: string, output: string) {
     0
   )
   return `${(bytes / 1024).toFixed(1)} KB gzip`
+}
+
+/**
+ * An Angular build left no partial declaration (`ɵɵngDeclare…`) unlinked: one would ask for
+ * Angular's runtime compiler, which a production bundle leaves out, so the page fails in the
+ * browser though the build passed.
+ */
+function expectLinked(app: string, output: string) {
+  const folder = join(app, output)
+  const unlinked = readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.m?js$/.test(file))
+    .filter((file) =>
+      readFileSync(join(folder, file), "utf8").includes("ɵɵngDeclare")
+    )
+  if (unlinked.length > 0)
+    fail(
+      `${output} holds partial declarations Angular's runtime compiler would need: ${unlinked.join(", ")}`
+    )
+}
+
+/**
+ * An Analog app's type check and build read its pages alone, and the starter page draws no
+ * installed part: a page drawing the blocks `add` wrote (`src/app/pages/blocks.page.ts`), as a
+ * reader's next step would, so Angular's compiler checks their templates and every part they use,
+ * and the build bundles what `expectLinked` then reads. Written after `format:check`: the
+ * project's own `format` lays it out before the linter reads it.
+ */
+function blocksPage(app: string) {
+  const blocks = join(app, "src", "components", "blocks")
+  const pages = existsSync(blocks)
+    ? readdirSync(blocks).filter((name) =>
+        existsSync(join(blocks, name, "page.ts"))
+      )
+    : []
+  if (pages.length === 0) return
+  const names = pages.map((name) => `Block${name.replace(/\W/g, "")}`)
+  writeFileSync(
+    join(app, "src", "app", "pages", "blocks.page.ts"),
+    `import { Component } from "@angular/core"
+
+${pages.map((name, at) => `import ${names[at]} from "../../components/blocks/${name}/page"`).join("\n")}
+
+@Component({
+  selector: "app-blocks",
+  imports: [${names.join(", ")}],
+  template: \`${pages.map((name) => `<${name} />`).join("")}\`,
+})
+export default class BlocksPage {}
+`
+  )
+  console.log(`install: a page drawing ${pages.join(", ")}`)
 }
 
 /** A step that failed: the entry stops, and the run with it unless it keeps going. */
@@ -745,11 +797,13 @@ async function install(asked: string): Promise<Outcome> {
   // `ui preset` writes the configuration and the colour modules in its own layout,
   // which `format` below puts right.
   if (scripts["format:check"]) await script(root, "format:check")
+  if (skeleton.template === "analog-angular") blocksPage(app)
   // Types before the first build, as a reader's editor reads them: a framework that writes its
   // types while it builds (a route tree, a generated `env.d.ts`) must ship what `typecheck` needs.
   if (scripts.typecheck) await script(root, "typecheck")
   await script(root, "build")
   console.log(`install: stylesheets ${stylesheetSize(app, example.output)}`)
+  if (framework === "angular") expectLinked(app, example.output)
   // Another design's colours replace the modules, and coming back leaves none of them. Before the
   // formatter runs: `ui preset` stops at a file the reader changed, and a formatter's pass counts.
   const colours = encodePreset(

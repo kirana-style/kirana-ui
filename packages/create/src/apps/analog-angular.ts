@@ -83,6 +83,7 @@ export default class IndexPage {}
     "@analogjs/vite-plugin-angular",
     "@angular/build",
     "@angular/compiler-cli",
+    "@babel/core",
     { name: "typescript", version: "~6.0.0" },
     "vite",
   ],
@@ -92,10 +93,44 @@ export default class IndexPage {}
   vite: {
     imports: [
       'import analog from "@analogjs/platform"',
+      'import linker from "@angular/compiler-cli/linker/babel"',
+      'import { transformAsync } from "@babel/core"',
       'import { kiranaAngular } from "@kirana-style/angular/vite"',
     ],
+    code: `
+/**
+ * Angular's linker on an installed package that ships partial declarations
+ * outside the Angular Package Format's \`fesm2022\` folder, as
+ * \`@ui-sdk/angular\` does. Analog's build links only files under a
+ * \`fesm20…\` path, so such a package's components would ask for Angular's
+ * runtime compiler, which a production build leaves out; in development,
+ * Vite's dependency optimizer links every package already.
+ */
+function linkPartialDeclarations() {
+  return {
+    name: "link-partial-declarations",
+    apply: "build" as const,
+    transform: {
+      filter: { id: /[\\\\/]node_modules[\\\\/].*\\.m?js(?:\\?|$)/ },
+      async handler(code: string, id: string) {
+        if (/fesm20/.test(id) || !code.includes("\\u0275\\u0275ngDeclare")) {
+          return null
+        }
+        const linked = await transformAsync(code, {
+          filename: id.split("?")[0],
+          configFile: false,
+          babelrc: false,
+          plugins: [linker],
+        })
+        return linked?.code ? { code: linked.code, map: null } : null
+      },
+    },
+  }
+}
+`,
     plugins: [
       "analog({ ssr: false, static: true, prerender: { routes: [] } })",
+      "linkPartialDeclarations()",
       "kiranaAngular()",
     ],
     options: [

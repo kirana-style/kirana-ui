@@ -88,7 +88,7 @@ export function renderVite(
   ]
   return `${lines.join("\n")}
 
-${config.note ? `// ${config.note}\n` : ""}export default defineConfig({
+${config.code ? `${config.code.trim()}\n\n` : ""}${config.note ? `// ${config.note}\n` : ""}export default defineConfig({
   ${options.join(",\n  ")},
 })
 `
