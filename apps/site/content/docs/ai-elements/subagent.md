@@ -21,6 +21,7 @@ variants:
     solid/uisdk,
     angular/kirana,
     angular/ng,
+    angular/uisdk,
   ]
 keywords: [subagent, ai elements, agent, chat]
 ---

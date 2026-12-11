@@ -57,9 +57,9 @@ export const BASE_RUNTIMES = {
 
 /**
  * The bases being ported, as `<framework>-<base>` (their folder in `bases/`): each component
- * appears as its markup is written: Angular on ui-sdk.
+ * appears as its markup is written. None is today: every base is whole.
  */
-export const PORTING_BASES: readonly string[] = ["angular-uisdk"]
+export const PORTING_BASES: readonly string[] = []
 
 /**
  * The bases shadcn/ui's export (`/r/shadcn/`) leaves out, as `<framework>-<base>`: those being
