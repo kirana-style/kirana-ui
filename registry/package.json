@@ -68,6 +68,7 @@
     "@tanstack/solid-table": "catalog:",
     "@tanstack/svelte-table": "catalog:",
     "@tanstack/vue-table": "catalog:",
+    "@ui-sdk/angular": "catalog:",
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/react": "catalog:",
     "@ui-sdk/svelte": "catalog:",

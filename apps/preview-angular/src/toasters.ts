@@ -3,6 +3,7 @@ import { Toaster as KiranaSonner } from "@workspace/registry/bases/angular-kiran
 import { Toaster as KiranaToast } from "@workspace/registry/bases/angular-kirana/ui/toast"
 import { Toaster as NgSonner } from "@workspace/registry/bases/angular-ng/ui/sonner"
 import { Toaster as NgToast } from "@workspace/registry/bases/angular-ng/ui/toast"
+import { Toaster as UisdkSonner } from "@workspace/registry/bases/angular-uisdk/ui/sonner"
 
 /**
  * Each base's toasters, Sonner's (`top-center`, as upstream's site mounts it) and Toast's: a
@@ -22,3 +23,11 @@ export class NgToasters {}
   template: `<kui-toaster position="top-center" /><kui-toast-toaster />`,
 })
 export class KiranaToasters {}
+
+/** ui-sdk's: Sonner's alone until its Toast is ported. */
+@Component({
+  selector: "preview-uisdk-toasters",
+  imports: [UisdkSonner],
+  template: `<kui-toaster position="top-center" />`,
+})
+export class UisdkToasters {}

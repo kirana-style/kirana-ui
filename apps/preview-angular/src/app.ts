@@ -6,7 +6,7 @@ import { space } from "@workspace/registry/core/scales"
 
 import { Charts } from "./charts"
 import { Showcase } from "./showcase"
-import { KiranaToasters, NgToasters } from "./toasters"
+import { KiranaToasters, NgToasters, UisdkToasters } from "./toasters"
 
 const list = css({
   display: "flex",
@@ -16,14 +16,14 @@ const list = css({
 })
 
 /**
- * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives' or Kirana Primitives'), and the
+ * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives', Kirana Primitives' or ui-sdk's), and the
  * showcase (NG Primitives'); the root lists them. An item that is not there, or fails to load, says
  * so rather than showing the list.
  */
 const route = location.pathname.match(
-  /\/(ng|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/
+  /\/(ng|kirana|uisdk)\/([a-z0-9-]+?)(?:\.html)?\/?$/
 )
-const base = route?.[1] === "kirana" ? "kirana" : "ng"
+const base = route?.[1] === "kirana" || route?.[1] === "uisdk" ? route[1] : "ng"
 const item = route?.[2]
 
 /**
@@ -35,11 +35,20 @@ const loadPreviews = (): Promise<{
 }> =>
   base === "kirana"
     ? import("@workspace/registry/bases/angular-kirana/previews")
-    : import("@workspace/registry/bases/angular-ng/previews")
+    : base === "uisdk"
+      ? import("@workspace/registry/bases/angular-uisdk/previews")
+      : import("@workspace/registry/bases/angular-ng/previews")
 
 @Component({
   selector: "preview-root",
-  imports: [Charts, KiranaToasters, NgComponentOutlet, NgToasters, Showcase],
+  imports: [
+    Charts,
+    KiranaToasters,
+    NgComponentOutlet,
+    NgToasters,
+    Showcase,
+    UisdkToasters,
+  ],
   template: `
     <!-- The app's own pages, the home page's showcase and \`/create\`'s charts, each loaded on its
          own page alone: the showcase's cards bring the AI SDK and a dozen components no item page
@@ -62,6 +71,8 @@ const loadPreviews = (): Promise<{
       @defer (on idle) {
         @if (base === "kirana") {
           <preview-kirana-toasters />
+        } @else if (base === "uisdk") {
+          <preview-uisdk-toasters />
         } @else {
           <preview-ng-toasters />
         }

@@ -111,6 +111,12 @@ export const VARIANTS = [
     name: "Angular with NG Primitives",
     base: "NG Primitives",
   },
+  {
+    id: "angular/uisdk",
+    label: "Angular · UI SDK",
+    name: "Angular with UI SDK",
+    base: "UI SDK",
+  },
 ] as const
 
 /**
@@ -130,6 +136,7 @@ export const DEFAULT_VARIANTS = [
   "solid/ark",
   "solid/uisdk",
   "angular/ng",
+  "angular/uisdk",
 ] as const
 
 /** Of `ids`, the one a reader who has chosen nothing is shown: `DEFAULT_VARIANTS`' first, else the first. */

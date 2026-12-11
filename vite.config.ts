@@ -72,7 +72,7 @@ const previewOut = (framework: string) =>
  * (React's `react-base`, `react-aria`, `react-uisdk` and `react-kirana`; Vue's `vue-ark`, `vue-reka`,
  * `vue-uisdk` and `vue-kirana`; Svelte's `svelte-ark`, `svelte-bits`, `svelte-uisdk` and
  * `svelte-kirana`; Solid's `solid-ark`, and on Solid 2 `solid-uisdk` and `solid-kirana`; Angular's
- * `angular-ng` and `angular-kirana`). Each writes into the site's `dist/client/preview/<framework>/`,
+ * `angular-ng`, `angular-kirana` and `angular-uisdk`). Each writes into the site's `dist/client/preview/<framework>/`,
  * after the site's build, which empties `dist`; they do not read one another, so they run side by
  * side.
  */

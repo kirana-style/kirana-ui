@@ -23,7 +23,7 @@ export type Framework = (typeof FRAMEWORKS)[number]
  * has no Angular port; ng-primitives is the library `@kirana-style/states` has Angular's keys for),
  * Reka UI (Vue's second), Bits UI (Svelte's second), Kirana Primitives (`kirana`, the
  * `@kirana-ui/*` packages, which write Base UI's vocabulary), ui-sdk (`uisdk`, one core rendered in React,
- * Vue, Svelte and Solid). A value is added at the end: preset codes index this list.
+ * Vue, Svelte, Solid and Angular). A value is added at the end: preset codes index this list.
  */
 export const BASES = [
   "base",
@@ -43,7 +43,7 @@ export const FRAMEWORK_BASES: Record<Framework, readonly Base[]> = {
   vue: ["ark", "reka", "uisdk", "kirana"],
   svelte: ["ark", "bits", "uisdk", "kirana"],
   solid: ["ark", "kirana", "uisdk"],
-  angular: ["ng", "kirana"],
+  angular: ["ng", "kirana", "uisdk"],
 }
 
 /**
@@ -57,9 +57,9 @@ export const BASE_RUNTIMES = {
 
 /**
  * The bases being ported, as `<framework>-<base>` (their folder in `bases/`): each component
- * appears as its markup is written. None is today: every base is whole.
+ * appears as its markup is written: Angular on ui-sdk.
  */
-export const PORTING_BASES: readonly string[] = []
+export const PORTING_BASES: readonly string[] = ["angular-uisdk"]
 
 /**
  * The bases shadcn/ui's export (`/r/shadcn/`) leaves out, as `<framework>-<base>`: those being

@@ -946,6 +946,22 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   component whose template draws it around `<ng-content />`, its own element
   `display: contents` (`ui/dialog.ts` is the pattern). A model's change output
   is typed with `undefined` (`openChange.emit(!!$event)`).
+- **Angular on ui-sdk** keeps Angular on Kirana Primitives' directives (its
+  examples, blocks and charts are the same files), each taking ui-sdk's part
+  (`@ui-sdk/angular`) through `hostDirectives`; a structural ui-sdk part (a
+  popup's content, a tab's panel) is drawn by the registry's component around
+  `<ng-content />`, as `<ng-template uiPopoverContent [container]="…">`.
+  ui-sdk writes its own `data-slot` on every element its parts bind
+  (`tabs-tab`), again on each change of the part's state, over anything the
+  template or a host binding wrote, and Angular has no `render` element to
+  name it through: each part calls `keepSlot("tabs-trigger")`
+  (`registry/lib/angular/uisdk-slot.ts`), or an element in a template carries
+  `kuiSlot="tabs-content"`, which puts the registry's slot back whenever ui-sdk
+  writes its own, before the page paints. Where two parts share an element
+  (`<button kuiButton kuiPopoverTrigger>`), the one passed `{ wins: true }` (a
+  trigger, a close, as Angular on Kirana Primitives binds them) keeps its slot.
+  Popups render into the body (`popupContainer()`), as on the other ui-sdk
+  bases. `PORTING_BASES` holds it while its components are written.
 - **Solid on ui-sdk** runs on Solid 2, in the app it shares with Solid on
   Kirana Primitives (`apps/preview-solid2`,
   `/preview/solid2/`, which `_redirects` and the site's dev server serve at
