@@ -21,7 +21,7 @@ keywords:
 
 <!-- ::preview item="segmented-control-demo" height="360" combinations="react/kirana" -->
 
-Segmented Control is built on the [Toggle Group primitive](/docs/primitives/components/toggle-group) of Kirana Primitives, holding one value that cannot be emptied: pressing the chosen item again keeps it chosen. It looks like the default list of [Tabs](/docs/components/tabs) in every style, the chosen item on an inset surface, and the arrow keys move between its items.
+Segmented Control is built on the [Segmented Control primitive](/docs/primitives/components/segmented-control) of Kirana Primitives: a radio group, one of its items always chosen, whose arrow keys choose as they move. It looks like the default list of [Tabs](/docs/components/tabs) in every style, the chosen item on an inset surface that slides to a new choice.
 
 ## Installation
 
@@ -66,35 +66,54 @@ Use `disabled` on an item to keep it from being chosen, or on the control to dis
 
 ### Controlled
 
-Hold the value with `value` and `onValueChange` to show what is chosen elsewhere. The toggle group submits no value of its own, so a form reads the value you hold.
+Hold the value with `value` and `onValueChange` to show what is chosen elsewhere.
 
 <!-- ::preview item="segmented-control-form" height="360" combinations="react/kirana" -->
 
+### In a form
+
+Give it a `name`, and the form it is in submits the chosen item's value, as it does a radio group's. Nothing else is needed: each item holds a native radio, which a reset puts back too.
+
+```tsx
+<form>
+  <SegmentedControl name="billing" defaultValue="monthly" aria-label="Billing">
+    <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+    <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+  </SegmentedControl>
+</form>
+```
+
+An item's `id` goes on its radio, so a label elsewhere on the page that names it chooses it.
+
 ## API Reference
 
-Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own. The other props are the primitive's: see the [Toggle Group primitive](/docs/primitives/components/toggle-group).
+Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own. The other props are the primitive's: see the [Segmented Control primitive](/docs/primitives/components/segmented-control).
 
 ### SegmentedControl
 
-The root, a group of toggles holding one value. Pressing the chosen item again is refused, so one item stays chosen.
+The root, a radio group. Before its items it draws the indicator, the surface behind the chosen one.
 
 | Prop            | Type                        | Default     | Description                                                          |
 | --------------- | --------------------------- | ----------- | -------------------------------------------------------------------- |
 | `size`          | `"sm" \| "default" \| "lg"` | `"default"` | The height of the control and the size of its items.                 |
 | `value`         | `Value`                     | -           | The chosen item's value, when the caller holds it.                   |
 | `defaultValue`  | `Value`                     | -           | The item chosen at the start, when the caller does not hold `value`. |
-| `onValueChange` | `(value: Value) => void`    | -           | Called when another item is chosen, with its value.                  |
+| `onValueChange` | `(value, details) => void`  | -           | Called when another item is chosen, with its value.                  |
 | `disabled`      | `boolean`                   | `false`     | Whether every item is disabled.                                      |
+| `readOnly`      | `boolean`                   | `false`     | Whether it is shown as it is: focusable, and not changeable.         |
+| `name`          | `string`                    | -           | The name the chosen value is submitted under, in a form.             |
+| `required`      | `boolean`                   | `false`     | Whether a form needs a choice, when none is chosen at the start.     |
 | `loopFocus`     | `boolean`                   | `true`      | Whether the arrow keys go round from the last item to the first.     |
 | `sx`            | `Sx`                        | -           | Styles merged with the root's own.                                   |
 
 ### SegmentedControlItem
 
-One choice, a toggle button.
+One choice, a radio.
 
 | Prop       | Type        | Default | Description                                       |
 | ---------- | ----------- | ------- | ------------------------------------------------- |
 | `value`    | `unknown`   | -       | Required. The control's value while it is chosen. |
 | `disabled` | `boolean`   | `false` | Whether it cannot be chosen.                      |
+| `id`       | `string`    | -       | The `id` of its native radio, for a label.        |
 | `children` | `ReactNode` | -       | Its text, its icon, or both.                      |
 | `sx`       | `Sx`        | -       | Styles merged with the item's own.                |

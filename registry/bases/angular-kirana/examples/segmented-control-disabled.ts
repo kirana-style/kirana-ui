@@ -21,11 +21,11 @@ const styles = {
     <div [sx]="page.example">
       <div [sx]="styles.column">
         <div kuiSegmentedControl aria-label="Plan" defaultValue="monthly">
-          <button kuiSegmentedControlItem value="monthly">Monthly</button>
-          <button kuiSegmentedControlItem value="yearly">Yearly</button>
-          <button kuiSegmentedControlItem value="lifetime" [disabled]="true">
+          <span kuiSegmentedControlItem value="monthly">Monthly</span>
+          <span kuiSegmentedControlItem value="yearly">Yearly</span>
+          <span kuiSegmentedControlItem value="lifetime" [disabled]="true">
             Lifetime
-          </button>
+          </span>
         </div>
         <div
           kuiSegmentedControl
@@ -33,9 +33,9 @@ const styles = {
           defaultValue="open"
           [disabled]="true"
         >
-          <button kuiSegmentedControlItem value="open">Open</button>
-          <button kuiSegmentedControlItem value="closed">Closed</button>
-          <button kuiSegmentedControlItem value="all">All</button>
+          <span kuiSegmentedControlItem value="open">Open</span>
+          <span kuiSegmentedControlItem value="closed">Closed</span>
+          <span kuiSegmentedControlItem value="all">All</span>
         </div>
       </div>
     </div>

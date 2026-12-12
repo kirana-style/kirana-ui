@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle } from "@kirana-ui/vue/toggle"
+import { SegmentedControl } from "@kirana-ui/vue/segmented-control"
 import { useSx } from "@kirana-style/core/vue"
 import { inject } from "vue"
 
@@ -9,14 +9,14 @@ import { SEGMENTED_CONTROL } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-/** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
+/** One choice, a radio with a `value`, which the control holds while it is chosen. */
 const { value } = defineProps<{ value: string }>()
 const { sx, attrs } = useSx()
 const size = inject(SEGMENTED_CONTROL, undefined)
 </script>
 
 <template>
-  <Toggle
+  <SegmentedControl.Item
     data-slot="segmented-control-item"
     :data-size="size ?? 'default'"
     :value="value"
@@ -24,5 +24,5 @@ const size = inject(SEGMENTED_CONTROL, undefined)
     :sx="[tabs.trigger, segmentedControl.item, sx]"
   >
     <slot />
-  </Toggle>
+  </SegmentedControl.Item>
 </template>

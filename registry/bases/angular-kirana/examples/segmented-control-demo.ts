@@ -22,9 +22,9 @@ import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control"
           aria-labelledby="segmented-control-demo-label"
           [(value)]="view"
         >
-          <button kuiSegmentedControlItem value="list">List</button>
-          <button kuiSegmentedControlItem value="board">Board</button>
-          <button kuiSegmentedControlItem value="calendar">Calendar</button>
+          <span kuiSegmentedControlItem value="list">List</span>
+          <span kuiSegmentedControlItem value="board">Board</span>
+          <span kuiSegmentedControlItem value="calendar">Calendar</span>
         </div>
       </div>
     </div>

@@ -42,6 +42,7 @@ commands under another name.
 | `kirana-style ui update [item…]`  | Writes what the registry changed and keeps what you changed                                    |
 | `kirana-style ui remove <item…>`  | Deletes an item's files you left as installed                                                  |
 | `kirana-style ui preset <code>`   | Changes the project's design                                                                   |
+| `kirana-style ui init --base <b>` | Moves a project to another base                                                                |
 | `kirana-style ui validate <doc…>` | Checks registry items, indexes and lockfiles against their schemas                             |
 | `kirana-style ui build`           | Builds a registry of your own from its sources                                                 |
 | `kirana-style ui mcp`             | Serves your registries to an AI assistant (Model Context Protocol)                             |
@@ -56,9 +57,10 @@ Every command that writes takes `--dry-run`; `add`, `update` and `preset` take
 Each component's files land under your alias for their type, `@/components/ui` by
 default, and its icons are drawn with your icon library: its own component where
 the library has a package for your framework, an inline `<svg>` otherwise (on
-Angular, always). Its packages are installed with your package manager, and Kirana
-checks what was written. `add` never changes
-a file you already have unless you pass `--overwrite`.
+Angular, always). Its packages are installed with your package manager, your
+formatter runs on what was written, and Kirana checks it. `add` never changes a
+file you changed unless you pass `--overwrite`; a component's file you left as it
+was installed is replaced with the registry's.
 
 ## The lockfile
 
@@ -78,6 +80,17 @@ build for its new style, with only that style's values in it, and the design
 system's colours built for every value, so it gets the new design's colours alone
 ([Colours and theming](/docs/design-system/theming#in-your-project)). A file you
 changed stops it until you look, or pass `--overwrite`.
+
+## Changing the base
+
+<!-- ::install exec="kirana-style ui init --base kirana" -->
+
+In a project that is set up, `init` with another `--base` moves it there, such as
+from Base UI to Kirana Primitives. Every installed component is placed again on
+the new base, with the same props wherever both bases have them, and its packages
+are installed. The packages only the old base needed are named, for you to remove.
+A file you changed stops it, as it stops `preset`: `--dry-run` shows what it would
+write. Each component's page has a tab per base, with what differs.
 
 ## Kirana's reference
 

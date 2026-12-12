@@ -1,13 +1,17 @@
 import {
+  Component,
   Directive,
   InjectionToken,
   computed,
   inject,
   input,
-  model,
 } from "@angular/core"
-import { KpToggle, KpToggleGroup, hostInputs } from "@kirana-ui/angular"
-import { partSx, provideSxPart } from "@kirana-style/angular"
+import {
+  KpSegmentedControl,
+  KpSegmentedControlIndicator,
+  KpSegmentedControlItem,
+} from "@kirana-ui/angular"
+import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { segmentedControl } from "../../../styles/segmented-control.styles"
@@ -22,14 +26,29 @@ const SEGMENTED_CONTROL = new InjectionToken<() => SegmentedControlSize>(
 
 /**
  * One value chosen from a few: `<div kuiSegmentedControl [(value)]="view" aria-label="View">`, on
- * Kirana Primitives' toggle group (`KpToggleGroup`), its `disabled` and `loopFocus` the primitive's. Its
- * `[(value)]` and `defaultValue` hold one value, given to the group as its list of one
- * (`hostInputs`). One item is always chosen: a change that would leave none is refused.
+ * Kirana Primitives' segmented control (`KpSegmentedControl`), a radio group whose chosen surface,
+ * drawn in its template, slides to a new choice. Its `[(value)]`, `defaultValue`, `disabled`,
+ * `readOnly`, `required`, `name`, `form` and `loopFocus` are the primitive's, and so is
+ * `(valueChanged)`, the change with why it happened.
  */
-@Directive({
+@Component({
   selector: "[kuiSegmentedControl]",
+  imports: [KpSegmentedControlIndicator, SxDirective],
   hostDirectives: [
-    { directive: KpToggleGroup, inputs: ["disabled", "loopFocus"] },
+    {
+      directive: KpSegmentedControl,
+      inputs: [
+        "value",
+        "defaultValue",
+        "disabled",
+        "readOnly",
+        "required",
+        "name",
+        "form",
+        "loopFocus",
+      ],
+      outputs: ["valueChange", "valueChanged"],
+    },
   ],
   providers: [
     provideSxPart(),
@@ -44,51 +63,44 @@ const SEGMENTED_CONTROL = new InjectionToken<() => SegmentedControlSize>(
     "[class]": "part().class",
     "[style]": "part().style",
   },
+  template: `
+    <span
+      kpSegmentedControlIndicator
+      data-slot="segmented-control-indicator"
+      [sx]="indicator"
+    ></span>
+    <ng-content />
+  `,
 })
 class SegmentedControl {
   readonly size = input<SegmentedControlSize>("default")
-  readonly value = model<string>()
-  readonly defaultValue = input<string>()
   readonly sx = input<SxInput>()
+  protected readonly indicator = segmentedControl.indicator
   protected readonly part = computed(() =>
     partSx([tabs.list, tabs.listDefault, segmentedControl.root], this.sx())
   )
-
-  constructor() {
-    hostInputs(KpToggleGroup, {
-      value: computed(() => {
-        const value = this.value()
-        return value === undefined ? undefined : [value]
-      }),
-      defaultValue: computed(() => {
-        const value = this.defaultValue()
-        return value === undefined ? undefined : [value]
-      }),
-    })
-    inject(KpToggleGroup).valueChanged.subscribe(({ value, details }) => {
-      // One item is always chosen: pressing the chosen one again would leave none, so it is
-      // refused.
-      if (value.length === 0) {
-        details.cancel()
-        return
-      }
-      this.value.set(value[0] as string)
-    })
-  }
 }
 
 /**
- * One choice: `<button kuiSegmentedControlItem value="list">`, Kirana Primitives' toggle (`KpToggle`)
- * with a `value`, which the control holds while it is chosen: its `value` and `disabled` are the
- * primitive's.
+ * One choice: `<span kuiSegmentedControlItem value="list">`, on Kirana Primitives' item
+ * (`KpSegmentedControlItem`), a radio whose `value` the control holds while it is chosen. It draws
+ * the hidden native radio inside, which a form and a `<label for>` reach: the `id` is that input's
+ * (Kirana Primitives' `kpId`), so the item gives its own element's `id` up.
  */
 @Directive({
-  selector: "button[kuiSegmentedControlItem]",
-  hostDirectives: [{ directive: KpToggle, inputs: ["value", "disabled"] }],
+  selector: "[kuiSegmentedControlItem]",
+  hostDirectives: [
+    {
+      directive: KpSegmentedControlItem,
+      inputs: ["value", "disabled", "kpId: id"],
+    },
+  ],
   providers: [provideSxPart()],
   host: {
     "data-slot": "segmented-control-item",
     "[attr.data-size]": "size()",
+    // The hidden radio's: Angular leaves the caller's static `id` on this element too.
+    "[attr.id]": "null",
     "[class]": "part().class",
     "[style]": "part().style",
   },

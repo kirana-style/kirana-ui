@@ -528,6 +528,18 @@ export const ratingState = {
   },
 } as const
 
+/** Segmented Control, from the primitives' 0.4.4. */
+export const segmentedControlState = {
+  root: {
+    disabled: { kirana: Kirana.SegmentedControl.Root.disabled },
+    /** The choice has not moved since the page was drawn, so its indicator is not slid yet. */
+    unmoved: { kirana: Kirana.SegmentedControl.Root.activationDirection.none },
+  },
+  item: {
+    checked: { kirana: Kirana.SegmentedControl.Item.checked },
+  },
+} as const
+
 export const stepsState = {
   root: {
     orientation: {

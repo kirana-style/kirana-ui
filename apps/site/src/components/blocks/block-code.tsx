@@ -20,6 +20,7 @@ import {
 } from "@workspace/registry/core/scales"
 import { alpha, theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
+import { corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 const styles = {
   // The docs' code frame (`code-block.tsx`): a muted frame, 3px of it round the inset panel.
@@ -28,7 +29,7 @@ const styles = {
     flexDirection: "column",
     height: "var(--block-height)",
     padding: "3px",
-    borderRadius: "1.125rem",
+    borderRadius: corner(1.125),
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: theme.border,
@@ -76,7 +77,7 @@ const styles = {
     flex: "1 1 0%",
     minHeight: 0,
     overflow: "hidden",
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: theme.border,

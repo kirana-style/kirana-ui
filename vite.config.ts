@@ -194,6 +194,14 @@ export default defineConfig({
           ],
         },
       },
+      // Each item of that registry checked as `kirana-style ui add` installs it, on every framework
+      // and base, without installing anything (`packages/builder/src/installed.ts`): 2 minutes, so
+      // it is CI's, not prepush's. `-- --item <name> --on <framework>/<base>` checks one.
+      "registry:installed": {
+        command: "bun packages/builder/src/installed.ts",
+        dependsOn: ["registry"],
+        cache: { input: SOURCES, output: [] },
+      },
       // The project skeletons Get Code offers (`packages/create`, `scripts/templates.ts`): every
       // combination composed and packed into the site's static files, in `r/templates` beside
       // the registry's index, where `kirana-style ui init --template @kirana/<id>` reads them.

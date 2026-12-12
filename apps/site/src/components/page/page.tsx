@@ -20,6 +20,7 @@ import { Chapter } from "./chapter"
 import { hues } from "./hue"
 import { Rail } from "./rail"
 import { SceneProvider, useScene } from "./scene-context"
+import { corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 const styles = {
   // Only carries the hue: the header stays sticky against the page.
@@ -51,7 +52,7 @@ const styles = {
     marginBlockEnd: { base: space[8], [breakpoint.lg]: 0 },
     marginInlineStart: { [breakpoint.lg]: 0 },
     padding: { base: space[5], [breakpoint.md]: space[8] },
-    borderRadius: { base: "1.25rem", [breakpoint.md]: "1.75rem" },
+    borderRadius: { base: corner(1.25), [breakpoint.md]: corner(1.75) },
   }),
   artField: css({ position: "absolute", inset: 0, zIndex: -1 }),
   art: css({ display: "grid", justifyItems: "center", width: "100%" }),
@@ -83,7 +84,7 @@ const styles = {
   pixel: css({
     width: "0.75rem",
     height: "0.75rem",
-    borderRadius: "0.25rem",
+    borderRadius: corner(0.25),
   }),
   title: css({
     fontFamily: SERIF,

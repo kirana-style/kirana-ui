@@ -17,8 +17,6 @@
   } = $props()
 </script>
 
-<!-- Sized by what it holds (`contentBits`): the primitives size the viewport to it, as Bits UI
-     does. -->
-<NavigationMenu.Content data-slot="navigation-menu-content" {...rest} sx={[navigationMenu.content, navigationMenu.contentBits, className as Sx]}>
+<NavigationMenu.Content data-slot="navigation-menu-content" {...rest} sx={[navigationMenu.content, className as Sx]}>
   {@render children?.()}
 </NavigationMenu.Content>

@@ -1,6 +1,5 @@
-import { Toggle as TogglePrimitive } from "@kirana-ui/solid/toggle"
 import type { ChangeDetails } from "@kirana-ui/solid"
-import { ToggleGroup as ToggleGroupPrimitive } from "@kirana-ui/solid/toggle-group"
+import { SegmentedControl as SegmentedControlPrimitive } from "@kirana-ui/solid/segmented-control"
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import { createContext, merge, omit, useContext } from "solid-js"
@@ -17,14 +16,15 @@ const SegmentedControlContext = createContext<{
 } | null>(null)
 
 /**
- * One value chosen from a few, on Kirana Primitives' toggle group: `value`, `defaultValue` and
- * `onValueChange(value)` hold one value, not the group's list.
+ * One value chosen from a few, on Kirana Primitives' segmented control: a radio group whose chosen
+ * surface slides to a new choice. Its other props are the primitive's (`disabled`, `readOnly`,
+ * `name`, `required`, `loopFocus`).
  */
 function SegmentedControl(props: {
   size?: SegmentedControlSize
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
+  value?: string | null
+  defaultValue?: string | null
+  onValueChange?: (value: string, details: ChangeDetails) => void
   class?: string
   sx?: Sx
   children?: JSX.Element
@@ -35,16 +35,7 @@ function SegmentedControl(props: {
       return props.size ?? ("default" as const)
     },
   })
-  const rest = omit(
-    local,
-    "size",
-    "value",
-    "defaultValue",
-    "onValueChange",
-    "class",
-    "sx",
-    "children"
-  )
+  const rest = omit(local, "size", "onValueChange", "class", "sx", "children")
   return (
     <SegmentedControlContext
       value={{
@@ -53,23 +44,14 @@ function SegmentedControl(props: {
         },
       }}
     >
-      <ToggleGroupPrimitive
+      <SegmentedControlPrimitive.Root
         data-slot="segmented-control"
         data-size={local.size}
-        value={local.value === undefined ? undefined : [local.value]}
-        defaultValue={
-          local.defaultValue === undefined ? undefined : [local.defaultValue]
-        }
-        onValueChange={(next: unknown[], details: ChangeDetails) => {
-          // One item is always chosen: pressing the chosen one again would leave none, so it is
-          // refused.
-          if (next.length === 0) {
-            details.cancel()
-            return
-          }
-          local.onValueChange?.(next[0] as string)
-        }}
         {...rest}
+        // `null` only when a form's reset takes the control back to none.
+        onValueChange={(value: unknown, details: ChangeDetails) =>
+          local.onValueChange?.(value as string, details)
+        }
         {...styleProps(
           local.class,
           tabs.list,
@@ -78,13 +60,17 @@ function SegmentedControl(props: {
           local.sx
         )}
       >
+        <SegmentedControlPrimitive.Indicator
+          data-slot="segmented-control-indicator"
+          {...styleProps(segmentedControl.indicator)}
+        />
         {local.children}
-      </ToggleGroupPrimitive>
+      </SegmentedControlPrimitive.Root>
     </SegmentedControlContext>
   )
 }
 
-/** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
+/** One choice, a radio with a `value`, which the control holds while it is chosen. */
 function SegmentedControlItem(props: {
   value: string
   class?: string
@@ -95,7 +81,7 @@ function SegmentedControlItem(props: {
   const rest = omit(props, "value", "class", "sx", "children")
   const context = useContext(SegmentedControlContext)
   return (
-    <TogglePrimitive
+    <SegmentedControlPrimitive.Item
       data-slot="segmented-control-item"
       data-size={context?.size ?? "default"}
       value={props.value}
@@ -108,7 +94,7 @@ function SegmentedControlItem(props: {
       )}
     >
       {props.children}
-    </TogglePrimitive>
+    </SegmentedControlPrimitive.Item>
   )
 }
 

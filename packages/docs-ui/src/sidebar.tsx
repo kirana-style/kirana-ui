@@ -50,7 +50,7 @@ import {
 } from "./tokens.ts"
 import { tint } from "./accent.ts"
 import { tabFor, useDocs, useDocsChrome, wayOfTab } from "./provider.tsx"
-import { field, inkSoft } from "./kit/bloom.ts"
+import { field, inkSoft, corner } from "./kit/bloom.ts"
 import type { Colourway } from "./kit/bloom.ts"
 import { DocsSearch } from "./search.tsx"
 import { NewDot } from "./new-dot.tsx"
@@ -77,7 +77,7 @@ const styles = {
     gap: spacing[2],
     height: spacing[9],
     paddingInline: spacing["2.5"],
-    borderRadius: "0.625rem",
+    borderRadius: corner(0.625),
     boxShadow: { base: "none", ":focus-within": `0 0 0 2px ${tint(55)}` },
     backgroundColor: theme.muted,
     color: theme.mutedForeground,
@@ -119,7 +119,7 @@ const styles = {
     color: theme.mutedForeground,
   }),
   mark: css({
-    borderRadius: "3px",
+    borderRadius: corner(0.1875),
     backgroundColor: tint(18),
     color: "inherit",
   }),
@@ -153,7 +153,7 @@ const styles = {
     // A quiet plate: it rests on the page you are on and slides under the pointer. Placed by its
     // `translate` and `height`, measured; it slides once it has been drawn somewhere, so its first
     // place is not slid into.
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     backgroundColor: theme.muted,
     pointerEvents: "none",
     opacity: { base: 0, "[data-shown]": 1 },
@@ -183,7 +183,7 @@ const styles = {
     gap: spacing[2],
     minHeight: spacing[8],
     width: "100%",
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     paddingInline: spacing[3],
     // Only a two-line row (a filter result) is tall enough to feel this.
     paddingBlock: spacing["1.5"],
@@ -206,7 +206,7 @@ const styles = {
     flexShrink: 0,
     width: "0.5rem",
     height: "0.5rem",
-    borderRadius: "0.1875rem",
+    borderRadius: corner(0.1875),
   }),
   rowLabel: css({ flex: 1, minWidth: 0 }),
   // What a reference page documents: a quiet mono tag, the same on every tab.

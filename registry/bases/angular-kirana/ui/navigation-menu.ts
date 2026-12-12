@@ -186,10 +186,8 @@ class NavigationMenuTrigger {
 class NavigationMenuContent {
   readonly sx = input<SxInput>()
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
-  // Sized by what it holds (`contentBits`): the primitives size the viewport to it, as Bits UI
-  // does.
   protected readonly part = computed(() =>
-    partSx([navigationMenu.content, navigationMenu.contentBits], this.sx())
+    partSx(navigationMenu.content, this.sx())
   )
 
   /** The reading direction and language written on this element, which the drawn content takes. */

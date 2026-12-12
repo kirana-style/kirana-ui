@@ -52,10 +52,13 @@ npx kirana-style ui add dialog --dry-run       # what it would write, first
   name: `import { Button } from "@/components/ui/button"`. Read the file `add` wrote for the parts and
   props it exports. Packages install with the project's package manager.
 - `add` runs `kirana-style check` on what it wrote. A failure there is a real problem: read it.
-- `init` and `add` run the project's formatter on what they write (`--no-format` skips it). A file
-  that differs only in formatting counts as unchanged to `ui add`, `ui update` and `ui preset`.
-- Change the design with `npx kirana-style ui preset <code>`, never by editing every file. Run
-  `format` after it: `ui preset` writes the configuration and the colour files in its own layout.
+- Every command that writes files runs the project's formatter on them (`--no-format` skips it). A
+  file that differs only in formatting counts as unchanged to `ui add`, `ui update` and `ui preset`.
+- Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
+- Move a project to another base with `npx kirana-style ui init --base <base>`, never by editing
+  `ui.base` and adding each item again. It places every installed item on the new base, installs its
+  packages and names the ones only the old base needed. A file the project changed stops it, as
+  `preset` does: look at `--dry-run` first.
 - `ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
   project changed and stops where both changed.
 - A brand-new project starts from the command the site's Get Code (`/create`) writes:

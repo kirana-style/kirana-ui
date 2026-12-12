@@ -17,7 +17,7 @@ import {
   LinkSquare02Icon,
   Menu09Icon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, RIM, corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { GetCodeDialog, OpenPresetDialog } from "@/components/create-dialogs"
 import { GLASS_EDGE } from "@/components/glass"
@@ -91,7 +91,7 @@ const styles = {
     minWidth: 0,
     minHeight: "32rem",
     overflow: "hidden",
-    borderRadius: "1.5rem",
+    borderRadius: corner(1.5),
   }),
   // Over the whole preview, whose height is the page's from md up and its `min-h` below: a
   // frame at `height: 100%` of an auto-height box falls back to the browser's 150px.
@@ -101,7 +101,7 @@ const styles = {
     inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
     display: "block",
     border: 0,
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.background,
     boxShadow: RIM,
   }),

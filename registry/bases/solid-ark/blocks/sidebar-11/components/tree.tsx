@@ -11,7 +11,6 @@ import {
   SidebarMenuSub,
 } from "../../../ui/sidebar"
 import { IconPlaceholder } from "../../../ui/icon-placeholder"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { duration, easing } from "../../../../../core/scales"
 import type { Sx } from "@kirana-style/core"
 
@@ -63,10 +62,7 @@ export function Tree(props: { item: TreeItem; sx?: Sx; class?: string }) {
         </SidebarMenuButton>
       ) : (
         <SidebarMenuItem>
-          <Collapsible
-            sx={collapsibleScope.anchor}
-            defaultOpen={name() === "components" || name() === "ui"}
-          >
+          <Collapsible defaultOpen={name() === "components" || name() === "ui"}>
             <SidebarMenuButton
               sx={styles.treeTrigger}
               asChild={(childProps) => (

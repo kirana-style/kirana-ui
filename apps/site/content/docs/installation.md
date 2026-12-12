@@ -285,14 +285,13 @@ so they behave in a right-to-left page as shadcn/ui's do.
 { files: ["src/components/ui/**"], rules: { "kirana/use-logical-properties": "off" } }
 ```
 
-`init` and `ui add` run your formatter on the files they write (Vite+, Biome, Oxfmt or Prettier,
-the one the project lists; `--no-format` skips it), so `format:check` passes on a new project.
-Formatting a component yourself is safe too: `ui add`, `ui update` and `ui preset` compare a
+Every command that writes files runs your formatter on them (Vite+, Biome, Oxfmt or Prettier, the
+one the project lists; `--no-format` skips it), so `format:check` passes on a new project and
+after `ui preset`. Formatting a component yourself is safe too: `ui add`, `ui update` and `ui preset` compare a
 file with its formatting set aside, and say "kept as the project has them" for one that differs
-only so. Only a change you made stops them. `ui preset` is the exception: it writes the
-configuration and the colour files in its own layout, so run `format` after it.
+only so. Only a change you made stops them.
 
-On every change to this repository, CI starts nineteen skeletons with Get Code's own command
+On every change to this repository, CI starts twenty skeletons with Get Code's own command
 from an empty folder: every framework on each of its bases, across the templates, the toolings
 and both monorepos. Each gets its components (a cross-section on React, almost all of them on the
 other frameworks), then its `format`, `lint`, `typecheck` and

@@ -304,34 +304,34 @@ Writing one:
 
 ### On Kirana Primitives alone
 
-Ten components are the registry's own, in shadcn/ui's language, with no shadcn/ui original: each is
+Eleven components are the registry's own, in shadcn/ui's language, with no shadcn/ui original: each is
 built on a Kirana Primitives part no other headless library here has as one part, so only the
 five Kirana Primitives bases have them (`KIRANA_ONLY` in `packages/builder/src/items.ts`). Each composes
 the handles that already follow the eight styles, and writes only its own layout.
 
-| Module                     | Component      | Built from                                                                 |
-| -------------------------- | -------------- | -------------------------------------------------------------------------- |
-| `password-input.styles.ts` | Password Input | Input Group's field, addon and button                                      |
-| `time-field.styles.ts`     | Time Field     | Input's chrome; a focused segment as a highlighted menu row                |
-| `rating.styles.ts`         | Rating         | `control.ts`'s icons and ring; a half is the filled copy clipped           |
-| `editable.styles.ts`       | Editable       | Input, for the preview and the input alike, so nothing moves on edit       |
-| `steps.styles.ts`          | Steps          | Its own marks and lines, the same in every style; Button for back and next |
-| `tags-input.styles.ts`     | Tags Input     | Combobox's chips, chip, remove and input                                   |
-| `file-upload.styles.ts`    | File Upload    | Empty for the dropzone, Item for a listed file, Button                     |
-| `tree.styles.ts`           | Tree           | A menu row for each item, a guide line per level                           |
-| `color-picker.styles.ts`   | Color Picker   | Popover, Slider's track and thumb, Input, Button                           |
-| `tour.styles.ts`           | Tour           | Popover's surface and motion, Dialog's backdrop colour for the spotlight   |
+| Module                        | Component         | Built from                                                                 |
+| ----------------------------- | ----------------- | -------------------------------------------------------------------------- |
+| `password-input.styles.ts`    | Password Input    | Input Group's field, addon and button                                      |
+| `time-field.styles.ts`        | Time Field        | Input's chrome; a focused segment as a highlighted menu row                |
+| `rating.styles.ts`            | Rating            | `control.ts`'s icons and ring; a half is the filled copy clipped           |
+| `editable.styles.ts`          | Editable          | Input, for the preview and the input alike, so nothing moves on edit       |
+| `steps.styles.ts`             | Steps             | Its own marks and lines, the same in every style; Button for back and next |
+| `tags-input.styles.ts`        | Tags Input        | Combobox's chips, chip, remove and input                                   |
+| `file-upload.styles.ts`       | File Upload       | Empty for the dropzone, Item for a listed file, Button                     |
+| `tree.styles.ts`              | Tree              | A menu row for each item, a guide line per level                           |
+| `color-picker.styles.ts`      | Color Picker      | Popover, Slider's track and thumb, Input, Button                           |
+| `tour.styles.ts`              | Tour              | Popover's surface and motion, Dialog's backdrop colour for the spotlight   |
+| `segmented-control.styles.ts` | Segmented Control | Tabs' default list and trigger; the chosen surface slides, an indicator    |
 
-Five more are composed from the registry's own parts or are plain markup and CSS, on the same
+Four more are composed from the registry's own parts or are plain markup and CSS, on the same
 five bases:
 
-| Module                        | Component         | Built from                                                              |
-| ----------------------------- | ----------------- | ----------------------------------------------------------------------- |
-| `segmented-control.styles.ts` | Segmented Control | Tabs' default list and trigger, on a toggle group that is never empty   |
-| `copy-button.styles.ts`       | Copy Button       | Button, the registry's clipboard helper (`use-copy-to-clipboard` item)  |
-| `timeline.styles.ts`          | Timeline          | A grid per item: marker, connector, content; Steps' text sizes          |
-| `progress-circle.styles.ts`   | Progress Circle   | The primitives' Progress, an SVG ring read from a value the root writes |
-| `marquee.styles.ts`           | Marquee           | A keyframe on two copies, `marqueeCtx` for its speed and gap            |
+| Module                      | Component       | Built from                                                              |
+| --------------------------- | --------------- | ----------------------------------------------------------------------- |
+| `copy-button.styles.ts`     | Copy Button     | Button, the registry's clipboard helper (`use-copy-to-clipboard` item)  |
+| `timeline.styles.ts`        | Timeline        | A grid per item: marker, connector, content; Steps' text sizes          |
+| `progress-circle.styles.ts` | Progress Circle | The primitives' Progress, an SVG ring read from a value the root writes |
+| `marquee.styles.ts`         | Marquee         | A keyframe on two copies, `marqueeCtx` for its speed and gap            |
 
 Their states are `<name>State` in `registry/core/states.ts` (`ratingState.item.filled`), read from
 `@kirana-style/states/kirana-ui`. Another framework's pages are compared with React's Kirana Primitives pages:
@@ -516,7 +516,9 @@ heritage street (terracotta), the blocks in the rock garden (tea), the charts by
 Each menu glyph and featured card takes the hue of the page it leads to; the Docs menu's featured
 cards stand in misty hills and by the turquoise lake, scenes the Kirana site's menus do not show. The hue gives way to the
 design's primary once the customizer picks a hued colour theme (blue, rose …); under the greys it
-stays the page's. The home page opens with its hero
+stays the page's. A mark beside what is live or chosen (`live`, in `hue.ts`) does the same from the
+brand's blue, and the headlines leave Geist for the design's heading font once the reader picks a
+font. The fields keep their own colours in every design. The home page opens with its hero
 (`components/home/hero.tsx`: the headline in Geist with its second thought in grey,
 `components/kirana-type.ts`, the lede and the way in, Create, Copy Prompt and Get started, at the
 row's end; then one field with what a project gets on a pane in front of it: the command, the
@@ -526,8 +528,10 @@ pane in front of a field (`components/page/hero-art.tsx`: a block in outline, a 
 first palette's shades, a list); a block's preview is a pane on a field in that block's
 colourway, a chart's card opens with a band of field, and on `/create` and `/typeset` the preview
 is a pane inset in a field. Under the hero, the "for agents" chapter (`components/home/agents.tsx`): a picture card per thing an agent does with Kirana UI (Build, Drive, Compose), in the Kirana site's picture card (`components/page/illustrated-card.tsx`: a field of its own colourway with a pane on it, inset in the card's frame, concentric corners, a title with a mono note at its end, a line of text, pill links; with `row`, the drawing beside the words between `md` and `xl`). The drawings use the kit's `Window` (a bar and rows; `glow`, or `dashed` for what is not built), `Row` (`typed` for a terminal's looping lines, `field` for a name and its value, `lit`), `T` for a tone, `Caret`, `Pill` and `Line`, and a `Tile` with an icon. A drawing wider than its card is shrunk with `zoom`, which shrinks its layout too. Every command and call drawn is on the docs page its card links to, and the terminal's JSON is what `kirana-style check --format json` prints. Under the cards the bridge runs: the registry's `agent-bridge-demo` (`registry/bases/react-kirana/examples`, a settings form beside what `snapshot()` reads from it, five fixed steps through `act`, a step marked `data-agent-confirm` that asks the person, Undo), framed in the reader's design like the showcase; the bridge's docs page opens with the same demo. Beside it, `agent-bridge-form` is the plain settings screen the bridge is measured on (`benchmarks/agent`: the task, the prompts for a browser tool and for the bridge's three tools, `bridge.ts` and `check.ts`, every run in `results.json` and what the numbers do not show in its README). `scripts/agent-bridge-bases.ts` adds the bridge to each base's own demos in the built site and prints, per framework and base, whether each kind of control is found, named and acted on: the table on the bridge's page. The builder also writes the registry as an A2UI catalog (`registry/a2ui/manifest.ts`, the components an agent may compose with their real props and variants, each checked against the markup and the style modules; `packages/builder/src/a2ui.ts` writes `/r/a2ui/manifest.json` and `/r/a2ui/catalog.json`, validated by A2UI's own schema, loader and payload validator): a catalog only, no renderer. Copy Prompt (`components/copy-prompt.tsx`; `<!-- ::copy-prompt -->` in a docs page) is a button on the hero and in the docs that opens `CopyPromptDialog` (`create-dialogs.tsx`, loaded when first pressed): Get Code's choices, every one (the framework, its template and its base, the monorepo, what lints, formats and type-checks it, the pointer and right-to-left, drawn by the `ProjectOptions` both dialogs share), and under them the prompt for a coding agent, per package manager, from `@workspace/create/prompt.ts` (`agentPrompt`: the one `init --template` command, the skills by name (the primitives' skill too on its base), the project's own `AGENTS.md` to read (every skeleton has one, and a `README.md`, from `@workspace/create/guide.ts`), a first component, the base's own direction provider when the project reads right to left (`RTL_PROVIDERS` in the catalog), the checks, and to stop where a step fails). It takes the page's design and changes no page. Both it and Get Code offer the package managers as docs-ui's `PackageManagerTabs` (the install blocks' pills, with their logos) and follow `usePackageManager`, the choice the install blocks remember; the catalog's `RUNNERS` is docs-core's `PACKAGE_MANAGERS`. The chrome's corners are the design's:
-the pills keep the registry Button's corner, the menus, cards, tiles and pictures derive theirs
-from the radius tokens, concentric where one sits in another, square under Lyra and Sera. The project pages, `/open-source`,
+the pills keep the registry Button's corner, the menus derive theirs from the radius tokens, and
+the fields, panes, cards and tiles are `corner(rem)` (docs-ui's `kit/bloom.ts`: the length as the
+default design draws it, scaled with the radius the reader chose) or `pill`, all square under
+Lyra, Sera and a radius of none; a length written out fails `packages/docs-ui/test/corners.test.ts`. The project pages, `/open-source`,
 `/license`, `/sponsor` and `/partners`, are Kirana's page layout (`components/page/`: a hero with
 its scene, numbered chapters, cards), not the docs layout; Contributing is a docs page, and the home, blocks, charts and
 colours pages end with Kirana's footer (`components/site-footer.tsx`: the brand, the licence, the

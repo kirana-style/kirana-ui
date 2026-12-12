@@ -1,7 +1,6 @@
 import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { sidebarMenuButton } from "../../../../../styles/sidebar.styles"
 import { radius, theme } from "../../../../../core/tokens"
 import { fontWeight, space } from "../../../../../core/scales"
@@ -256,11 +255,7 @@ const data = {
         <div kuiSidebarGroup>
           <ul kuiSidebarMenu>
             @for (item of data.navMain; track item.title; let index = $index) {
-              <div
-                kuiCollapsible
-                [defaultOpen]="index === 1"
-                [sx]="collapsibleAnchor"
-              >
+              <div kuiCollapsible [defaultOpen]="index === 1">
                 <li kuiSidebarMenuItem>
                   <button
                     kuiCollapsibleTrigger
@@ -317,6 +312,4 @@ const data = {
 export class AppSidebar {
   protected readonly styles = styles
   protected readonly data = data
-  // The collapsible relation's anchor, which the chevron's `OPEN` rotation reads.
-  protected readonly collapsibleAnchor = collapsibleScope.anchor
 }

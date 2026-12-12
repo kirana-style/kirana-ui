@@ -17,7 +17,7 @@ import {
   slide,
   spacing,
 } from "./tokens.ts"
-import { field } from "./kit/bloom.ts"
+import { field, corner } from "./kit/bloom.ts"
 import type { Colourway } from "./kit/bloom.ts"
 
 const styles = {
@@ -42,7 +42,7 @@ const styles = {
     insetInlineStart: 0,
     width: "0.5rem",
     height: "0.5rem",
-    borderRadius: "0.1875rem",
+    borderRadius: corner(0.1875),
     opacity: { base: 0, "[data-shown]": 1 },
     transitionProperty: { base: "none", "[data-placed]": "translate" },
     transitionDuration: { base: "350ms", [reduced]: "0s" },

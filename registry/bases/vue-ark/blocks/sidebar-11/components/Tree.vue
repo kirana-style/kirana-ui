@@ -11,7 +11,6 @@ import {
 } from "../../../ui/sidebar"
 import IconPlaceholder from "../../../../../icons/IconPlaceholder.vue"
 import { css, select } from "@kirana-style/core"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { duration, easing } from "../../../../../core/scales"
 
 const styles = {
@@ -58,10 +57,7 @@ const [name, ...items] = Array.isArray(item) ? item : [item]
     />{{ name }}
   </SidebarMenuButton>
   <SidebarMenuItem v-else>
-    <Collapsible
-      :sx="collapsibleScope.anchor"
-      :default-open="name === 'components' || name === 'ui'"
-    >
+    <Collapsible :default-open="name === 'components' || name === 'ui'">
       <SidebarMenuButton as-child :sx="styles.treeTrigger">
         <CollapsibleTrigger>
           <IconPlaceholder

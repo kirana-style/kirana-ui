@@ -40,6 +40,7 @@ import {
   radius,
   spacing,
 } from "../tokens.ts"
+import { corner } from "../kit/bloom.ts"
 
 const SHELL = new Set(["sh", "shell", "bash", "zsh", "console"])
 
@@ -48,7 +49,7 @@ const styles = {
     position: "relative",
     marginBlockEnd: spacing[5],
     // A quiet tile on the page: the file's name over its code, with no frame.
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.muted,
   }),
   header: css({
@@ -92,7 +93,7 @@ const styles = {
     position: "relative",
     marginBlockEnd: spacing[5],
     overflow: "hidden",
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.muted,
   }),
   terminalBar: css({
@@ -176,8 +177,8 @@ const styles = {
     height: spacing[20],
     alignItems: "center",
     justifyContent: "center",
-    borderEndStartRadius: "0.875rem",
-    borderEndEndRadius: "0.875rem",
+    borderEndStartRadius: corner(0.875),
+    borderEndEndRadius: corner(0.875),
     backgroundImage: `linear-gradient(to bottom, color-mix(in oklab, ${theme.background} 70%, transparent), ${theme.background})`,
     fontFamily: fontFamily.sans,
     fontSize: fontSize.sm,

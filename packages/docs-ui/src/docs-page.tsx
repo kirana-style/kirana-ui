@@ -12,7 +12,7 @@ import {
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons"
 import type { PageHeading, PageMeta } from "@workspace/docs-core/types.ts"
-import { pane, field } from "./kit/bloom.ts"
+import { pane, field, corner } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
@@ -74,11 +74,11 @@ const styles = {
     placeItems: "center",
     width: spacing[10],
     height: spacing[10],
-    borderRadius: "0.625rem",
+    borderRadius: corner(0.625),
     backgroundColor: theme.muted,
   }),
   // The section's mark: a small field in the section's own colourway.
-  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: "0.25rem" }),
+  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: corner(0.25) }),
   // Tab › section: the tab links to its first page, the section is where you are.
   crumbs: css({
     display: "flex",
@@ -121,7 +121,7 @@ const styles = {
     gridTemplateColumns: "auto minmax(0, 1fr)",
     alignItems: "center",
     columnGap: spacing[4],
-    borderRadius: "1rem",
+    borderRadius: corner(1),
     backgroundColor: theme.background,
     boxShadow: `inset 0 0 0 1px ${theme.border}`,
     padding: spacing[3],
@@ -139,14 +139,14 @@ const styles = {
     placeItems: "center",
     width: "3.5rem",
     height: "3.5rem",
-    borderRadius: "0.75rem",
+    borderRadius: corner(0.75),
   }),
   pagerTile: css({
     display: "grid",
     placeItems: "center",
     width: "1.75rem",
     height: "1.75rem",
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
   }),
   pagerCopy: css({ display: "grid", gap: spacing[1], minWidth: 0 }),
   pagerNext: css({
@@ -177,7 +177,7 @@ const styles = {
     placeItems: "center",
     width: { base: spacing[8], [breakpoint.md]: spacing[7] },
     height: { base: spacing[8], [breakpoint.md]: spacing[7] },
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     color: theme.secondaryForeground,
     backgroundColor: { base: theme.secondary, ":hover": alpha.secondary80 },
     transitionProperty: "background-color",

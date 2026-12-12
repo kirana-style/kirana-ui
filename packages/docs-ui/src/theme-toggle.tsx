@@ -17,12 +17,13 @@ import { Kbd } from "@workspace/registry/bases/react-base/ui/kbd"
 import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
 import { touchTarget } from "@workspace/shell/touch"
-import { pointer, radius, spacing, theme } from "./tokens.ts"
+import { pointer, spacing, theme } from "./tokens.ts"
 import { useTheme } from "@workspace/shell/theme-provider"
 import type { Sx } from "@workspace/registry/lib/sx"
 import type { ThemeMode } from "@workspace/shell/themes"
 
 import { schemeMarker } from "./scheme.ts"
+import { pill } from "./kit/bloom.ts"
 
 const styles = {
   // A pill with the key in a round chip at its end, inset as the header's "Quick start" chip is:
@@ -31,7 +32,7 @@ const styles = {
   button: css({
     height: { base: spacing[8], [pointer.coarse]: spacing[11] },
     gap: spacing[2],
-    borderRadius: radius.full,
+    borderRadius: pill,
     paddingInlineStart: spacing[3],
     paddingInlineEnd: `calc(${spacing["1.5"]} - 1px)`,
     color: { base: theme.mutedForeground, ":hover": theme.foreground },
@@ -41,7 +42,7 @@ const styles = {
     width: { "*": null, base: spacing[5], [pointer.coarse]: spacing[8] },
     height: { "*": null, base: spacing[5], [pointer.coarse]: spacing[8] },
     paddingInline: { "*": null, base: 0 },
-    borderRadius: { "*": null, base: radius.full },
+    borderRadius: { "*": null, base: pill },
   }),
   // One per mode; the one `<html data-mode>` names shows.
   mode: css({ display: "none", alignItems: "center", gap: spacing[2] }),

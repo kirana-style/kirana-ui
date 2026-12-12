@@ -42,8 +42,8 @@ const PRICES: Record<string, string> = {
             aria-labelledby="segmented-control-form-label"
             [(value)]="billing"
           >
-            <button kuiSegmentedControlItem value="monthly">Monthly</button>
-            <button kuiSegmentedControlItem value="yearly">Yearly</button>
+            <span kuiSegmentedControlItem value="monthly">Monthly</span>
+            <span kuiSegmentedControlItem value="yearly">Yearly</span>
           </div>
           <span [sx]="styles.value" aria-live="polite">{{
             prices[billing() ?? "monthly"]

@@ -8,7 +8,8 @@
  * formatted, checked in the order its README gives (and with `vp run prepush` where Vite+ checks it) and
  * built with the skeleton's own scripts, its lockfile validated. The colour axes are checked to
  * hold the design's values only (the `kirana` item's per-value builds), and again after
- * `ui preset` to another design and back. Exits non-zero on the first failure.
+ * `ui preset` to another design and back; one entry then moves to another base (`SWITCHED`). Exits
+ * non-zero on the first failure.
  *
  *   bun scripts/install-smoke.ts [<framework>-<base>-<style>[@<skeleton>] …]   # what `vp run install` runs
  *   bun scripts/install-smoke.ts react-base-nova@next-turbopack--turbo--biome    # one skeleton
@@ -119,6 +120,20 @@ const DEFAULT = [
   "angular-kirana-nova@angular-cli--none--eslint",
   "angular-ng-maia@angular-cli--none--biome",
 ]
+
+/**
+ * An entry that then moves to another base, with `kirana-style ui init --base`, and the packages
+ * only the one it leaves needed, which the command names for the project to remove.
+ */
+const SWITCHED: Record<
+  string,
+  { base: string; without: string[] } | undefined
+> = {
+  "react-base-nova@vite-react--none--eslint": {
+    base: "kirana",
+    without: ["@base-ui/react"],
+  },
+}
 
 /**
  * The slice, per framework: React's a cross-section, every other framework's every component,
@@ -793,9 +808,7 @@ async function install(asked: string): Promise<Outcome> {
   ).scripts
   // `init` and `ui add` format what they write, so the project is in its formatter's layout
   // before `format` has run. Before the first build, since a framework may rewrite a file of the
-  // project's in a layout of its own (Next.js adds to `tsconfig.json`); and before the presets:
-  // `ui preset` writes the configuration and the colour modules in its own layout,
-  // which `format` below puts right.
+  // project's in a layout of its own (Next.js adds to `tsconfig.json`).
   if (scripts["format:check"]) await script(root, "format:check")
   if (skeleton.template === "analog-angular") blocksPage(app)
   // Types before the first build, as a reader's editor reads them: a framework that writes its
@@ -804,6 +817,15 @@ async function install(asked: string): Promise<Outcome> {
   await script(root, "build")
   console.log(`install: stylesheets ${stylesheetSize(app, example.output)}`)
   if (framework === "angular") expectLinked(app, example.output)
+  // `ui preset` formats what it writes too: where the first build (and the page above) left the
+  // project in its formatter's layout, each preset has to.
+  const formatted =
+    scripts["format:check"] !== undefined &&
+    (await script(root, "format:check").then(
+      () => true,
+      () => false
+    ))
+  if (!formatted) console.log("install: the presets' layout is not checked")
   // Another design's colours replace the modules, and coming back leaves none of them. Before the
   // formatter runs: `ui preset` stops at a file the reader changed, and a formatter's pass counts.
   const colours = encodePreset(
@@ -832,9 +854,11 @@ async function install(asked: string): Promise<Outcome> {
     ],
     `after ui preset ${colours}`
   )
+  if (formatted) await script(root, "format:check")
   await script(root, "build")
   await kiranaStyle(app, "ui", "preset", preset)
   expectColours(project, [], `back at ${preset}`)
+  if (formatted) await script(root, "format:check")
   // The skeleton's own scripts, from the root, in the one order its README and `AGENTS.md` give
   // (`CHECKS`): the installed files formatted first, so the checks read them as the reader would
   // commit them. Then `prepush`, the one task a project Vite+ checks runs before a push.
@@ -862,6 +886,23 @@ async function install(asked: string): Promise<Outcome> {
       template: skeleton.template,
       output: example.output,
     })
+  // `init` with another base moves the project there: each installed item placed again, in the
+  // formatter's layout, with nothing left of the old base once its package is gone.
+  const moved = SWITCHED[asked]
+  if (moved) {
+    await kiranaStyle(app, "ui", "init", "--base", moved.base)
+    const { items: installed } = JSON.parse(
+      readFileSync(join(project, "kirana-style.lock.json"), "utf8")
+    ) as { items: Record<string, { base?: string }> }
+    const left = Object.entries(installed).flatMap(([name, item]) =>
+      item.base === undefined || item.base === moved.base ? [] : [name]
+    )
+    if (left.length)
+      fail(`ui init --base ${moved.base} left ${left.join(", ")} on ${base}`)
+    await run(project, "bun", "remove", ...moved.without)
+    for (const name of ["format:check", "styles", "lint", "typecheck", "build"])
+      if (scripts[name]) await script(root, name)
+  }
   // `kirana-style ui` runs in the app, which has the registry package; the lockfile is the
   // project's.
   await kiranaStyle(

@@ -249,10 +249,10 @@ export const navigationMenu = {
     zIndex: { [maia]: zIndex.popover },
   }),
 
-  // Bits UI's panel, as large as its own content: Bits sizes the viewport to the panel's measured
-  // size, and a panel as large as the viewport (`width: auto`, `height: 100%`) would keep whatever
-  // size was measured first. Base UI's viewport shrinks to fit the panel. Kirana Primitives measures
-  // the same way, so its bases' content takes `contentBits` too.
+  // Bits UI's panel (`contentBits`, ui-sdk's on Angular too), as large as its own content: Bits sizes
+  // the viewport to the panel's measured size, and a panel as large as the viewport (`width: auto`,
+  // `height: 100%`) would keep whatever size was measured first. Base UI's viewport shrinks to fit
+  // the panel, and Kirana Primitives measure what it holds.
   // ui-sdk's viewport is the positioner, the popup and the viewport in one element, after their
   // styles: sized by its own variables, its overflow clipped.
   viewportUisdk: css({

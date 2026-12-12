@@ -101,7 +101,10 @@ column, so the customizer changes them as before:
 - `kit/bloom.ts` (new): the fields (`field.base`, nine colourways from `field.ember` to
   `field.night`, `wayOf(name)` to pick one by a name), the pane and its rim of glass (`pane`,
   `PANE`, `RIM`, `TILE_RIM`), the page's tones and a hue per colourway. Its imports are this copy's
-  (`./tokens.ts`, the registry's `radiusBase`).
+  (`./tokens.ts`, the registry's `radiusBase`). `corner(rem)` is a corner as the default design draws
+  it, scaled with the radius the reader chose, and `pill` a fully round one; both are square at a
+  radius of none. Every corner of this frame is one of the two, where the Kirana copy, whose radius
+  never changes, writes lengths.
 - `kit/copy-mark.tsx` (new): one copy glyph for every copy control, which turns to a tick
   (`CopyMark`, `useCopied`); the code block's, the copy-page menu's and the site's use it.
 - `kit/switch.tsx` (new): `SwitchList` and `SwitchTab`, the pill switch every choice of tabs in a

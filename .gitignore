@@ -20,6 +20,8 @@ coverage
 *.lcov
 
 registry/.flat
+# the installed check's projects, if a run was killed (`vp run registry:installed`)
+registry/.kirana-installed-*
 
 # the upstream scan's report (`vp run upstream -- scan`)
 upstream/report.*

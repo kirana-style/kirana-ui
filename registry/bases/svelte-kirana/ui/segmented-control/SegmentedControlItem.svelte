@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
-  import { Toggle } from "@kirana-ui/svelte/toggle"
+  import { SegmentedControl } from "@kirana-ui/svelte/segmented-control"
   import { getContext } from "svelte"
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
@@ -10,7 +10,7 @@
   import { SEGMENTED_CONTROL } from "./context"
   import type { SegmentedControlContext } from "./context"
 
-  /** One choice: Kirana Primitives' toggle with a `value`, which the control holds while it is chosen. */
+  /** One choice, a radio with a `value`, which the control holds while it is chosen. */
   let {
     value,
     class: className,
@@ -26,7 +26,7 @@
   const context = getContext<SegmentedControlContext | undefined>(SEGMENTED_CONTROL)
 </script>
 
-<Toggle
+<SegmentedControl.Item
   data-slot="segmented-control-item"
   data-size={context?.size ?? "default"}
   {value}
@@ -34,4 +34,4 @@
   sx={[tabs.trigger, segmentedControl.item, className as Sx]}
 >
   {@render children?.()}
-</Toggle>
+</SegmentedControl.Item>

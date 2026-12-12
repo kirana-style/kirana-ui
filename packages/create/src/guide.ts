@@ -132,10 +132,9 @@ in \`.vite-hooks/\`, which format and lint what a commit stages and run \`prepus
       : ""
   }
 
-\`init\` and \`ui add\` run the project's formatter on what they write (\`--no-format\` skips it),
-so \`format\` is for your own changes, and for after \`ui preset\`, which writes the design's
-files in its own layout. A file that differs only in formatting still counts as unchanged to
-\`ui add\`, \`ui update\` and \`ui preset\`.
+Every \`kirana-style ui\` command that writes files runs the project's formatter on them
+(\`--no-format\` skips it), so \`format\` is for your own changes. A file that differs only in
+formatting still counts as unchanged to \`ui add\`, \`ui update\` and \`ui preset\`.
 
 ## Add components
 
@@ -258,10 +257,10 @@ ${
       : ""
   }
 
-\`init\` and \`ui add\` format what they write with the project's formatter; \`ui preset\` does
-not, so run \`format\` after it. A file that differs only in formatting still counts as unchanged
-to \`ui add\`, \`ui update\` and \`ui preset\`. If a step fails, stop and show its output; do not change a version
-or silence a diagnostic to get past it.
+Every \`kirana-style ui\` command that writes files formats them with the project's formatter. A
+file that differs only in formatting still counts as unchanged to \`ui add\`, \`ui update\` and
+\`ui preset\`. If a step fails, stop and show its output; do not change a version or silence a
+diagnostic to get past it.
 
 Docs written for agents: ${SITE}/llms.txt
 `

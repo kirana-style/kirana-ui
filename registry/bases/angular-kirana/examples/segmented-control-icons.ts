@@ -27,7 +27,7 @@ const styles = {
     <div [sx]="page.example">
       <div [sx]="styles.column">
         <div kuiSegmentedControl aria-label="Theme" defaultValue="system">
-          <button kuiSegmentedControlItem value="light">
+          <span kuiSegmentedControlItem value="light">
             <svg
               iconPlaceholder
               lucide="SunIcon"
@@ -37,8 +37,8 @@ const styles = {
               remixicon="RiSunLine"
             ></svg>
             Light
-          </button>
-          <button kuiSegmentedControlItem value="dark">
+          </span>
+          <span kuiSegmentedControlItem value="dark">
             <svg
               iconPlaceholder
               lucide="MoonIcon"
@@ -48,8 +48,8 @@ const styles = {
               remixicon="RiMoonLine"
             ></svg>
             Dark
-          </button>
-          <button kuiSegmentedControlItem value="system">
+          </span>
+          <span kuiSegmentedControlItem value="system">
             <svg
               iconPlaceholder
               lucide="MonitorIcon"
@@ -59,10 +59,10 @@ const styles = {
               remixicon="RiComputerLine"
             ></svg>
             System
-          </button>
+          </span>
         </div>
         <div kuiSegmentedControl aria-label="Layout" defaultValue="grid">
-          <button kuiSegmentedControlItem value="grid" aria-label="Grid">
+          <span kuiSegmentedControlItem value="grid" aria-label="Grid">
             <svg
               iconPlaceholder
               lucide="LayoutGridIcon"
@@ -71,8 +71,8 @@ const styles = {
               phosphor="GridFourIcon"
               remixicon="RiGridLine"
             ></svg>
-          </button>
-          <button kuiSegmentedControlItem value="list" aria-label="List">
+          </span>
+          <span kuiSegmentedControlItem value="list" aria-label="List">
             <svg
               iconPlaceholder
               lucide="ListIcon"
@@ -81,7 +81,7 @@ const styles = {
               phosphor="ListIcon"
               remixicon="RiListUnordered"
             ></svg>
-          </button>
+          </span>
         </div>
       </div>
     </div>

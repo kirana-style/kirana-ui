@@ -8,6 +8,7 @@ import { useState } from "react"
 import { Link } from "@tanstack/react-router"
 import { css, props as styleProps } from "@kirana-style/core"
 
+import { live } from "@/components/page/hue"
 import { Rail } from "@/components/page/rail"
 import { CopyPrompt } from "@/components/copy-prompt"
 import { CreateCta, SecondaryCta } from "@/components/cta"
@@ -19,8 +20,9 @@ import {
   tone,
   PANE,
   TILE_RIM,
+  corner,
 } from "@workspace/docs-ui/kit/bloom.ts"
-import { theme } from "@workspace/registry/core/tokens"
+import { font, theme } from "@workspace/registry/core/tokens"
 import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
 import reactDark from "@workspace/docs-ui/brands/react_dark.svg?url"
 import reactLight from "@workspace/docs-ui/brands/react_light.svg?url"
@@ -92,7 +94,7 @@ const styles = {
     textTransform: "uppercase",
     color: theme.mutedForeground,
   }),
-  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: "0.25rem" }),
+  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: corner(0.25) }),
   title: css({
     margin: 0,
     fontFamily: SERIF,
@@ -136,7 +138,7 @@ const styles = {
     gap: { base: space[6], [breakpoint.lg]: space[10] },
     margin: 0,
     padding: { base: space[5], [breakpoint.md]: space[12] },
-    borderRadius: { base: "1.25rem", [breakpoint.md]: "1.75rem" },
+    borderRadius: { base: corner(1.25), [breakpoint.md]: corner(1.75) },
     gridTemplateColumns: {
       base: "minmax(0, 1fr)",
       [breakpoint.lg]: "minmax(0, 3fr) minmax(0, 2fr)",
@@ -144,7 +146,7 @@ const styles = {
   }),
   window: css({
     minWidth: 0,
-    borderRadius: "1rem",
+    borderRadius: corner(1),
     fontFamily: fontFamily.mono,
     fontSize: { base: "0.75rem", [breakpoint.md]: "0.875rem" },
     lineHeight: "1.7",
@@ -160,7 +162,7 @@ const styles = {
     borderBlockEndWidth: "1px",
     borderBlockEndStyle: "solid",
     borderBlockEndColor: PANE.rim,
-    fontFamily: fontFamily.sans,
+    fontFamily: font.sans,
     fontSize: "0.8125rem",
     fontWeight: 500,
     color: tone.ink,
@@ -174,7 +176,7 @@ const styles = {
     overflowWrap: "anywhere",
   }),
   prompt: css({ color: tone.faint, userSelect: "none" }),
-  plus: css({ color: tone.blue }),
+  plus: css({ color: live }),
   quiet: css({ color: tone.quiet }),
   foot: css({
     display: "grid",
@@ -187,7 +189,7 @@ const styles = {
     overflowWrap: "anywhere",
   }),
   footNote: css({
-    fontFamily: fontFamily.sans,
+    fontFamily: font.sans,
     fontSize: "0.75rem",
     color: tone.quiet,
   }),
@@ -209,11 +211,11 @@ const styles = {
     minHeight: "3rem",
     paddingInline: space["3.5"],
     borderStyle: "none",
-    borderRadius: "0.75rem",
+    borderRadius: corner(0.75),
     // At rest a tile is glass on the field; the chosen one is the pane's solid white, in its rim.
     backgroundColor: `color-mix(in oklab, ${PANE.fill} 58%, transparent)`,
     boxShadow: "none",
-    fontFamily: fontFamily.sans,
+    fontFamily: font.sans,
     fontSize: "0.9375rem",
     fontWeight: 500,
     color: tone.ink,
@@ -224,7 +226,7 @@ const styles = {
     outlineStyle: { base: "none", ":focus-visible": "solid" },
     outlineWidth: "2px",
     outlineOffset: "2px",
-    outlineColor: tone.blue,
+    outlineColor: live,
   }),
   frameworkOn: css({
     backgroundColor: PANE.fill,
@@ -236,7 +238,7 @@ const styles = {
     width: "0.4375rem",
     height: "0.4375rem",
     borderRadius: "50%",
-    backgroundColor: tone.blue,
+    backgroundColor: live,
     opacity: 0,
     scale: "0.6",
     transitionProperty: "opacity, scale",
@@ -251,7 +253,7 @@ const styles = {
     placeItems: "center",
     width: "1.75rem",
     height: "1.75rem",
-    borderRadius: "0.4375rem",
+    borderRadius: corner(0.4375),
     backgroundColor: PANE.fill,
   }),
 }
