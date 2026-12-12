@@ -329,11 +329,38 @@ export function withoutStates(
     }
     text = out + text.slice(last)
   }
-  // A read is a call or a member (`orientation.vertical`); `orientation="vertical"` is a prop.
-  for (const [local, name] of locals)
-    if (new RegExp(`\\b${local}${name === "when" ? "\\(" : "\\."}`).test(text))
+  for (const local of locals.keys())
+    if (reads(text, local))
       problems.push(
         `${file}: reads ${local} from states.ts, which a project does not install`
       )
   return text
+}
+
+/** What a value follows: an operator, an opening bracket, a separator, a spread or `return`. */
+const BEFORE_A_VALUE = /(?:[=(,[{:?!&|+\-*/;]|\.\.\.|\breturn)\s*$/
+
+/**
+ * Whether `text` still reads `local`, the import that declared it being gone: a call or a member
+ * (`orientation.vertical`), or the bare name where a value stands (`= orientation`,
+ * `{ orientation }`, an argument, a spread), which would be a free identifier in the project. A
+ * prop, a key or a field of the same name (`orientation="vertical"`, `orientation: …`) is no read,
+ * and neither is the word in a string or in an element's text.
+ */
+function reads(text: string, local: string): boolean {
+  const name = new RegExp(`(?<![\\w$])${local}(?![\\w$])`, "g")
+  for (let match = name.exec(text); match; match = name.exec(text)) {
+    const before = text.slice(0, match.index)
+    // Another object's member of that name (`props.orientation`), a spread apart.
+    if (before.endsWith(".") && !before.endsWith("...")) continue
+    const after = text.slice(match.index + local.length).trimStart()
+    if (/^[.(]/.test(after)) return true
+    const ternary = /\?\s*$/.test(before)
+    // A name: a prop or a field (`orientation=`), an attribute Angular binds (`[orientation]=`), a
+    // key or a typed member (`orientation:`, `orientation?:`).
+    if (/^[\])]?=(?!=)/.test(after) || (!ternary && /^\??:/.test(after)))
+      continue
+    if (BEFORE_A_VALUE.test(before)) return true
+  }
+  return false
 }

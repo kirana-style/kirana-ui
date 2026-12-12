@@ -74,6 +74,57 @@ describe("markup written without states.ts", () => {
     ])
   })
 
+  it("reports the bare name left where a value stands, a free identifier in the project", () => {
+    const from = (body: string) => {
+      const problems: string[] = []
+      withoutStates(
+        "page.ts",
+        `import { orientation, when } from "../../../../core/states"\n${body}\n`,
+        "base",
+        problems
+      )
+      return problems
+    }
+    const read = [
+      "page.ts: reads orientation from states.ts, which a project does not install",
+    ]
+    // A class field holding the object, beside the calls that were written.
+    expect(
+      from(
+        `const height = { ...when(orientation.vertical, "1rem") }\nclass Page {\n  protected readonly orientation = orientation\n}`
+      )
+    ).toEqual(read)
+    expect(from(`const states = { orientation }`)).toEqual(read)
+    expect(from(`const states = { ...orientation }`)).toEqual(read)
+    expect(from(`keysOf(first, orientation)`)).toEqual(read)
+    expect(from(`const key = vertical ? orientation : undefined`)).toEqual(read)
+    expect(from(`const pass = when`)).toEqual([
+      "page.ts: reads when from states.ts, which a project does not install",
+    ])
+  })
+
+  it("takes a prop, a key, a field, a member or a word of the same name for no read", () => {
+    const problems: string[] = []
+    withoutStates(
+      "page.ts",
+      [
+        `import { orientation, when } from "../../../../core/states"`,
+        `type Props = { orientation?: "vertical"; side: string }`,
+        `class Page {`,
+        `  orientation = "vertical"`,
+        `  readonly options = { orientation: "vertical" }`,
+        `  label = this.options.orientation`,
+        `  template = \`<hr orientation="vertical" [orientation]="'vertical'" />`,
+        `    <p>Its orientation changes when it is narrow</p>\``,
+        `}`,
+        ``,
+      ].join("\n"),
+      "base",
+      problems
+    )
+    expect(problems).toEqual([])
+  })
+
   it("leaves a file that does not import states.ts as it is", () => {
     const text = `import { css } from "@kirana-style/core"\n`
     expect(withoutStates("a.ts", text, "base", [])).toBe(text)
