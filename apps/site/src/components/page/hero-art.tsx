@@ -5,7 +5,7 @@
  */
 import { css } from "@kirana-style/core"
 
-import { pane, tone, PANE } from "@workspace/docs-ui/kit/bloom.ts"
+import { pane, tone, PANE, corner } from "@workspace/docs-ui/kit/bloom.ts"
 import { fontFamily, space } from "@workspace/registry/core/scales"
 
 import { PALETTES } from "@/lib/scale-colors"
@@ -13,7 +13,7 @@ import { PALETTES } from "@/lib/scale-colors"
 const styles = {
   sheet: css({
     width: "min(100%, 24rem)",
-    borderRadius: "1rem",
+    borderRadius: corner(1),
     overflow: "hidden",
     textAlign: "start",
   }),
@@ -59,16 +59,16 @@ const styles = {
   }),
   part: css({
     height: "0.5rem",
-    borderRadius: "0.25rem",
+    borderRadius: corner(0.25),
     backgroundColor: PANE.inner,
   }),
   partOn: css({ backgroundColor: tone.ink }),
   tile: css({
     height: "2.25rem",
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     backgroundColor: PANE.inner,
   }),
-  area: css({ borderRadius: "0.5rem", backgroundColor: PANE.inner }),
+  area: css({ borderRadius: corner(0.5), backgroundColor: PANE.inner }),
 
   // A chart: bars, one of them the series in focus.
   chart: css({
@@ -79,7 +79,10 @@ const styles = {
   }),
   column: css({
     flex: 1,
-    borderRadius: "0.375rem 0.375rem 0.125rem 0.125rem",
+    borderStartStartRadius: corner(0.375),
+    borderStartEndRadius: corner(0.375),
+    borderEndStartRadius: corner(0.125),
+    borderEndEndRadius: corner(0.125),
     backgroundColor: PANE.inner,
   }),
   columnOn: css({ backgroundColor: tone.ink }),
@@ -98,7 +101,7 @@ const styles = {
     gridTemplateColumns: "repeat(11, minmax(0, 1fr))",
     gap: "3px",
   }),
-  shade: css({ height: "4.5rem", borderRadius: "0.375rem" }),
+  shade: css({ height: "4.5rem", borderRadius: corner(0.375) }),
   scale: css({
     display: "flex",
     justifyContent: "space-between",

@@ -21,9 +21,10 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { theme, radius } from "@workspace/registry/core/tokens"
+import { theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
 import { hue } from "./hue"
+import { corner, pill } from "@workspace/docs-ui/kit/bloom.ts"
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 const COARSE = "@media (pointer: coarse)"
@@ -40,7 +41,7 @@ const styles = {
     gridTemplateRows: "auto 1fr",
     overflow: "hidden",
     padding: INSET,
-    borderRadius: "1.375rem",
+    borderRadius: corner(1.375),
     backgroundColor: theme.muted,
   }),
   // Three in a row from `xl`; from `md` up to it, the picture beside the words.
@@ -62,7 +63,7 @@ const styles = {
   picture: css({
     overflow: "hidden",
     height: { base: "13rem", [breakpoint.xl]: "17rem" },
-    borderRadius: "1rem",
+    borderRadius: corner(1),
   }),
   rise: css({
     transitionProperty: "translate",
@@ -114,7 +115,7 @@ const styles = {
     // A finger's height on a touch screen.
     minHeight: { [COARSE]: "2.75rem" },
     paddingInline: space["2.5"],
-    borderRadius: radius.full,
+    borderRadius: pill,
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: { base: theme.border, ":hover": mix(hue.base, 40) },

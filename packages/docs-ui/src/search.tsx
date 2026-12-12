@@ -24,6 +24,7 @@ import {
 } from "./tokens.ts"
 
 import { useDocs } from "./provider.tsx"
+import { corner } from "./kit/bloom.ts"
 
 const loadDialog = () => import("./search-dialog.tsx")
 const SearchDialog = lazy(loadDialog)
@@ -35,7 +36,7 @@ const styles = {
     alignItems: "center",
     gap: spacing[2],
     height: "2.25rem",
-    borderRadius: "0.625rem",
+    borderRadius: corner(0.625),
     backgroundColor: {
       base: theme.muted,
       ":hover": `color-mix(in oklab, ${theme.foreground} 6%, ${theme.muted})`,

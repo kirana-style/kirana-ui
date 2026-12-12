@@ -20,7 +20,6 @@ import {
 } from "../../../ui/sidebar"
 import IconPlaceholder from "../../../../../icons/IconPlaceholder.vue"
 import { css } from "@kirana-style/core"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { sidebarMenuButton } from "../../../../../styles/sidebar.styles"
 import { radius, theme } from "../../../../../core/tokens"
 import { fontWeight, space } from "../../../../../core/scales"
@@ -238,7 +237,6 @@ const data = {
             v-for="(item, index) in data.navMain"
             :key="item.title"
             :default-open="index === 1"
-            :sx="collapsibleScope.anchor"
           >
             <SidebarMenuItem>
               <SidebarMenuButton as-child>

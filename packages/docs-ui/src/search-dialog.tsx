@@ -23,7 +23,7 @@ import {
   CommandList,
 } from "@workspace/registry/bases/react-base/ui/command"
 import { Kbd, KbdGroup } from "@workspace/registry/bases/react-base/ui/kbd"
-import { PANE } from "./kit/bloom.ts"
+import { PANE, corner, pill } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import {
   alpha,
@@ -63,7 +63,7 @@ const styles = {
     translate: "-50% 0",
     maxWidth: { base: "calc(100% - 2rem)", [breakpoint.sm]: "44rem" },
     gap: 0,
-    borderRadius: "1rem",
+    borderRadius: corner(1),
     // The palette is a pane: six pixels of glass round it, a hairline of light, one fall.
     boxShadow: `0 0 0 6px ${PANE.glass}, 0 0 0 7px ${PANE.edge}, 0 24px 60px -24px rgb(0 0 0 / 0.45)`,
   }),
@@ -117,7 +117,7 @@ const styles = {
     width: spacing[12],
     height: spacing[12],
     marginBlockEnd: spacing[2],
-    borderRadius: radius.full,
+    borderRadius: pill,
     backgroundColor: theme.muted,
     color: theme.mutedForeground,
   }),

@@ -42,6 +42,8 @@ export type AppSkeleton = {
   files: Readonly<Record<string, string>>
   dependencies: readonly Dependency[]
   devDependencies: readonly Dependency[]
+  /** The development dependencies the app has in a workspace alone. */
+  workspaceDevDependencies?: readonly Dependency[]
   /** Kirana's packages besides `@kirana-style/core`, `kirana-style` and `@kirana-style/registry`, which every skeleton has. */
   kirana: {
     dependencies?: readonly string[]

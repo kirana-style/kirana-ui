@@ -7,7 +7,7 @@ name: install matrix
 # audit (`scripts/install-audit.ts`: the choices as asked, nothing it did not choose), then, unless
 # asked for the audit alone, formatted, linted, type-checked and built with its own scripts
 # (`scripts/install-smoke.ts`). Weekly and by hand, never on a pull request, and no required
-# check: `ci.yml`'s install job keeps the pull request's own nineteen.
+# check: `ci.yml`'s install job keeps the pull request's own twenty.
 
 on:
   schedule:

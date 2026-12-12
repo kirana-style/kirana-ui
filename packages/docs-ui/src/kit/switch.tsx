@@ -13,13 +13,14 @@ import {
 import type { Sx } from "@workspace/registry/lib/sx"
 
 import { theme } from "../tokens.ts"
+import { corner } from "./bloom.ts"
 
 const styles = {
   list: css({
     height: { "*": null, base: "auto" },
     gap: "2px",
     padding: "3px",
-    borderRadius: { "*": null, base: "0.625rem" },
+    borderRadius: { "*": null, base: corner(0.625) },
     backgroundColor: { "*": null, base: theme.muted },
   }),
   tab: css({
@@ -27,7 +28,7 @@ const styles = {
     height: { "*": null, base: "1.75rem" },
     paddingInline: { "*": null, base: "0.625rem" },
     paddingBlock: 0,
-    borderRadius: { "*": null, base: "0.4375rem" },
+    borderRadius: { "*": null, base: corner(0.4375) },
     borderColor: { "*": null, base: "transparent" },
     backgroundColor: {
       "*": null,

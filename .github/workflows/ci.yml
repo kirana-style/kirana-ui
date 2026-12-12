@@ -270,6 +270,32 @@ jobs:
       - name: Installs with kirana-style ui
         run: bun scripts/install-smoke.ts --shard ${{ matrix.shard }}/4
 
+  # Every item of the registry the build job wrote, checked as `kirana-style ui add` installs it on
+  # each framework and base (`packages/builder/src/installed.ts`): planned and compiled offline, so
+  # it covers every item, where the installs above add some to a project of each base.
+  installed:
+    runs-on: ubuntu-26.04
+    name: every item as installed
+    needs: build
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          task-cache: "false"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: registry
+          path: apps/site/dist/client/r
+
+      - name: Every item as installed
+        run: bun packages/builder/src/installed.ts
+
   # The primitives' demos (`apps/preview-primitives`) in the runner's Chrome: each demo's three
   # stylings compute the same, and nothing moves when its first control is used
   # (`scripts/primitives-demo-checks.ts`). Only when their app or something shared changed.
@@ -296,7 +322,7 @@ jobs:
   result:
     name: ci result
     if: always()
-    needs: [changes, check, browser, build, install, demos]
+    needs: [changes, check, browser, build, install, installed, demos]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
 

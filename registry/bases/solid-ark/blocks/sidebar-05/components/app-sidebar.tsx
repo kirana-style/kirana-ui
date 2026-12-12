@@ -20,7 +20,6 @@ import {
   SidebarRail,
 } from "../../../ui/sidebar"
 import { IconPlaceholder } from "../../../ui/icon-placeholder"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { sidebarMenuButton } from "../../../../../styles/sidebar.styles"
 import { radius, theme } from "../../../../../core/tokens"
 import { fontWeight, space } from "../../../../../core/scales"
@@ -245,10 +244,7 @@ export function AppSidebar(props: {
           <SidebarMenu>
             <For each={data.navMain}>
               {(item, index) => (
-                <Collapsible
-                  defaultOpen={index() === 1}
-                  sx={collapsibleScope.anchor}
-                >
+                <Collapsible defaultOpen={index() === 1}>
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild={(childProps) => (

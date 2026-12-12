@@ -29,6 +29,7 @@ import type { Sx } from "@workspace/registry/lib/sx"
 
 import { BrandIcon, PACKAGE_MANAGER_ICONS } from "../brand-icon.tsx"
 import { CopyButton } from "./code-block.tsx"
+import { corner } from "../kit/bloom.ts"
 
 const KEY = "docs-ui:package-manager"
 const EVENT = "docs-ui:package-manager"
@@ -80,7 +81,7 @@ const styles = {
   }),
   panel: css({
     overflowX: "auto",
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.muted,
     paddingInline: spacing[4],
     paddingBlock: spacing["3.5"],

@@ -95,9 +95,9 @@ skill give too, with nothing built first:
   (`generated` on its `AppSkeleton`: TanStack Start's `src/routeTree.gen.ts`, in the formatter's
   quotes, as the plugin's `router` options write it again), kept by git and skipped by the
   formatter and the linter, each by the file's own name;
-- `format` runs first, for the project's own changes: `init` and `ui add` run the project's
-  formatter on what they write, and a file that differs only in formatting is unchanged to
-  `ui add`, `ui update` and `ui preset`.
+- `format` runs first, for the project's own changes: every `kirana-style ui` command that writes
+  files runs the project's formatter on them, and a file that differs only in formatting is
+  unchanged to `ui add`, `ui update` and `ui preset`.
 
 A rule changed in `guide.ts` changes in `skills/kirana-ui/SKILL.md` and the site's Installation page
 in the same change.

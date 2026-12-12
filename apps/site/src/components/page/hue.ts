@@ -11,6 +11,7 @@
 import { css, defineTokens } from "@kirana-style/core"
 import type { StyleHandle } from "@kirana-style/core"
 
+import { tone } from "@workspace/docs-ui/kit/bloom.ts"
 import { theme } from "@workspace/registry/core/tokens"
 import { schemeMarker } from "@workspace/shell/scheme-marker"
 
@@ -53,6 +54,12 @@ export type HueName = keyof typeof PALETTE
 const HUED = schemeMarker.within(
   ':is([data-theme="amber"], [data-theme="blue"], [data-theme="cyan"], [data-theme="emerald"], [data-theme="fuchsia"], [data-theme="green"], [data-theme="indigo"], [data-theme="lime"], [data-theme="orange"], [data-theme="pink"], [data-theme="purple"], [data-theme="red"], [data-theme="rose"], [data-theme="sky"], [data-theme="teal"], [data-theme="violet"], [data-theme="yellow"])'
 )
+
+/**
+ * A mark beside what is live or chosen, on a field or a pane: the brand's blue, and the design's
+ * primary once the reader picks a hued theme, as the page's hue is.
+ */
+export const live = { base: tone.blue, [HUED]: theme.primary }
 
 /** What is drawn on every hue: paper on the deep light-scheme hues, night on the light dark ones. */
 const ON = { base: theme.background, [HUED]: theme.primaryForeground }

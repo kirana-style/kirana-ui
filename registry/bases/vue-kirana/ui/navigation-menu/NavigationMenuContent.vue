@@ -10,12 +10,11 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <!-- Shown in the menu's viewport, as Base UI's content is, sized by what it holds
-       (`contentBits`): the primitives size the viewport to it, as Bits UI does. -->
+  <!-- Shown in the menu's viewport, as Base UI's content is. -->
   <NavigationMenu.Content
     data-slot="navigation-menu-content"
     v-bind="attrs"
-    :sx="[navigationMenu.content, navigationMenu.contentBits, sx]"
+    :sx="[navigationMenu.content, sx]"
   >
     <slot />
   </NavigationMenu.Content>

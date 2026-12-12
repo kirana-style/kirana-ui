@@ -5,7 +5,7 @@
  */
 import { css } from "@kirana-style/core"
 
-import { field } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { DISPLAY, SERIF } from "@/components/kirana-type"
 import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
@@ -37,7 +37,7 @@ const styles = {
     textTransform: "uppercase",
   }),
   // The mark beside a chapter's name: a small field of colour.
-  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: "0.25rem" }),
+  bud: css({ width: "0.75rem", height: "0.75rem", borderRadius: corner(0.25) }),
   number: css({ color: theme.mutedForeground }),
   name: css({ color: theme.foreground, whiteSpace: "nowrap" }),
   title: css({

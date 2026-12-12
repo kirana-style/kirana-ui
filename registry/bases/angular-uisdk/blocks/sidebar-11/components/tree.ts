@@ -1,7 +1,6 @@
 import { Component, computed, input } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css, select } from "@kirana-style/core"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { duration, easing } from "../../../../../core/scales"
 import { IconPlaceholder } from "../../../../../icons/angular"
 import {
@@ -72,7 +71,6 @@ type TreeItem = string | TreeItem[]
       <li kuiSidebarMenuItem>
         <div
           kuiCollapsible
-          [sx]="collapsibleAnchor"
           [defaultOpen]="name() === 'components' || name() === 'ui'"
         >
           <button
@@ -123,6 +121,4 @@ export class Tree {
     const item = this.item()
     return Array.isArray(item) ? item.slice(1) : []
   })
-  // The collapsible relation's anchor, which the chevron's `OPEN` rotation reads.
-  protected readonly collapsibleAnchor = collapsibleScope.anchor
 }

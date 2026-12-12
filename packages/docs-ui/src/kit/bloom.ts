@@ -29,6 +29,19 @@ export const tone = {
   onInk: "light-dark(oklch(0.995 0.001 270), oklch(0.155 0.004 270))",
 } as const
 
+/** The radius the frame's corners are drawn at, the registry's default (`RADIUS_VALUES`). */
+const DRAWN_AT = 0.625
+
+/**
+ * A corner of the frame, in rem as the default design draws it: `corner(1.25)` is 1.25rem there,
+ * rounder or squarer with the radius the reader chose, and square where the design has none.
+ */
+export const corner = (rem: number): string =>
+  `calc(${radiusBase.value} * ${rem / DRAWN_AT})`
+
+/** A pill's corner: fully round at any radius, and square where the design has none. */
+export const pill = `calc(${radiusBase.value} * 999)`
+
 /** The design system's tokens, in the page's colours. */
 export const bloom = [
   defineTheme(theme, {

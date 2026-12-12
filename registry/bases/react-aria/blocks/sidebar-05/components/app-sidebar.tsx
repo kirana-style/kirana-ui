@@ -19,7 +19,6 @@ import {
 } from "../../../ui/sidebar"
 import { IconPlaceholder } from "../../../../../icons/icon-placeholder"
 import { css, props as styleProps } from "@kirana-style/core"
-import { collapsibleScope } from "../../../../../styles/collapsible.styles"
 import { sidebarMenuButton } from "../../../../../styles/sidebar.styles"
 import { radius, theme } from "../../../../../core/tokens"
 import { fontWeight, space } from "../../../../../core/scales"
@@ -232,11 +231,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarGroup>
           <SidebarMenu>
             {data.navMain.map((item, index) => (
-              <Collapsible
-                key={item.title}
-                defaultExpanded={index === 1}
-                sx={collapsibleScope.anchor}
-              >
+              <Collapsible key={item.title} defaultExpanded={index === 1}>
                 <SidebarMenuItem>
                   <SidebarMenuButton slot="trigger">
                     {item.title}{" "}

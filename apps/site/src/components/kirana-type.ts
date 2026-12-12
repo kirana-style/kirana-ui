@@ -1,9 +1,21 @@
 /**
  * The site's display type, for its own headlines (the home page's and the project pages'): Geist
  * at a medium weight, tight, in the same fluid roles as kirana.style, with a headline's second
- * thought in grey. The components and the docs keep the design's own fonts.
+ * thought in grey. Once the reader picks a font of their own in the customizer, the headlines are in
+ * the design's heading font, as the components and the docs always are.
  */
-export const SERIF = '"Geist Variable", ui-sans-serif, system-ui, sans-serif'
+import { font } from "@workspace/registry/core/tokens"
+import { schemeMarker } from "@workspace/shell/scheme-marker"
+
+/** Under any font but the default design's, or any heading font that is not the body's. */
+const OWN_FONT = schemeMarker.within(
+  ':is([data-font]:not([data-font="inter"]), [data-font-heading]:not([data-font-heading="inherit"]))'
+)
+
+export const SERIF = {
+  base: '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
+  [OWN_FONT]: font.heading,
+}
 
 /** Each role's size, line height and tracking: the home headline, a page's, a chapter's. */
 export const DISPLAY = {

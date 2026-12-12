@@ -28,7 +28,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/registry/bases/react-base/ui/sheet"
-import { field } from "./kit/bloom.ts"
+import { field, corner, pill } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
 import {
@@ -113,7 +113,7 @@ const styles = {
   // Hidden on a phone, where the bar has room for the mark, the name and the tools only.
   badge: css({
     display: { base: "none", [breakpoint.sm]: "inline-block" },
-    borderRadius: radius.full,
+    borderRadius: pill,
     backgroundColor: alpha.muted50,
     paddingInline: spacing[2],
     paddingBlock: "1px",
@@ -139,7 +139,7 @@ const styles = {
     display: "inline-flex",
     alignItems: "center",
     paddingInline: spacing[3],
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     whiteSpace: "nowrap",
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
@@ -161,14 +161,14 @@ const styles = {
   tabLine: css({
     position: "absolute",
     inset: 0,
-    borderRadius: "0.5rem",
+    borderRadius: corner(0.5),
     backgroundColor: theme.muted,
   }),
   // Each section's mark: a small field in the section's own colourway.
   tabBud: css({
     width: "0.625rem",
     height: "0.625rem",
-    borderRadius: "0.1875rem",
+    borderRadius: corner(0.1875),
     flexShrink: 0,
   }),
   tabContent: css({

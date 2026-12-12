@@ -360,21 +360,20 @@ describe("compose", () => {
   })
 
   it("ships what an install needs to pass where a tool differs", () => {
-    // Nuxt in a workspace: the package mapped by Nuxt's own alias, which every tsconfig it
-    // generates and Vite read.
-    const nuxt = composeProject(
-      { template: "nuxt", monorepo: "turbo", tooling: "eslint" },
-      versions
+    // Nuxt in a workspace: `init` writes the package's alias with `node:url`, whose types it needs.
+    const devDependencies = (monorepo: "turbo" | "none", path: string) =>
+      JSON.parse(
+        composeProject(
+          { template: "nuxt", monorepo, tooling: "eslint" },
+          versions
+        ).get(path)!
+      ).devDependencies
+    expect(devDependencies("turbo", "apps/web/package.json")).toHaveProperty(
+      "@types/node"
     )
-    expect(nuxt.get("apps/web/nuxt.config.ts")).toContain(
-      '"@workspace/ui": new URL("../../packages/ui/src", import.meta.url)'
+    expect(devDependencies("none", "package.json")).not.toHaveProperty(
+      "@types/node"
     )
-    expect(
-      composeProject(
-        { template: "nuxt", monorepo: "none", tooling: "eslint" },
-        versions
-      ).get("nuxt.config.ts")
-    ).not.toContain("alias")
     // Vite+ names `vite` once, as its core: SolidStart lists it as a dependency.
     const start = JSON.parse(
       composeProject(

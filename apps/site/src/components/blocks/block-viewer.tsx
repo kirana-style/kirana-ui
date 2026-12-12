@@ -17,7 +17,7 @@ import {
   SmartPhone01Icon,
   Tablet01Icon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, RIM, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { BlockCode } from "@/components/blocks/block-code"
 import { useCombination } from "@workspace/docs-ui/combination.ts"
@@ -135,14 +135,14 @@ const styles = {
     height: { [breakpoint.lg]: "calc(var(--block-height) + 3.5rem)" },
     padding: { base: space[3], [breakpoint.lg]: "1.75rem" },
     paddingInlineEnd: { [breakpoint.lg]: space[4] },
-    borderRadius: { base: "1.25rem", [breakpoint.md]: "1.5rem" },
+    borderRadius: { base: corner(1.25), [breakpoint.md]: corner(1.5) },
   }),
   frameBox: css({
     position: "relative",
     flexShrink: 0,
     overflow: "hidden",
     height: { base: "36rem", [breakpoint.lg]: "100%" },
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.background,
     boxShadow: RIM,
   }),

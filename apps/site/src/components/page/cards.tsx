@@ -14,7 +14,7 @@ import {
   space,
 } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-import { pane, field, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
+import { pane, field, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
 
@@ -37,7 +37,7 @@ const styles = {
     display: "grid",
     alignContent: "start",
     overflow: "hidden",
-    borderRadius: "1.25rem",
+    borderRadius: corner(1.25),
     boxShadow: `inset 0 0 0 1px ${theme.border}`,
     backgroundColor: theme.background,
     textDecorationLine: "none",
@@ -65,7 +65,7 @@ const styles = {
     placeItems: "center",
     width: "2.5rem",
     height: "2.5rem",
-    borderRadius: "0.75rem",
+    borderRadius: corner(0.75),
   }),
   body: css({
     position: "relative",

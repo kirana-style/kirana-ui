@@ -71,18 +71,12 @@ function NavigationMenuContent(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
-  // Drawn in the viewport every item shares, sized by what it holds (`contentBits`): the primitives
-  // size the viewport to it, as Bits UI does.
+  // Drawn in the viewport every item shares.
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       {...rest}
-      {...styleProps(
-        props.class,
-        navigationMenu.content,
-        navigationMenu.contentBits,
-        props.sx
-      )}
+      {...styleProps(props.class, navigationMenu.content, props.sx)}
     >
       {props.children}
     </NavigationMenuPrimitive.Content>

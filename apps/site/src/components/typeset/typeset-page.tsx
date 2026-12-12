@@ -19,7 +19,7 @@ import {
   TextFontIcon,
   TextSmallcapsIcon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, RIM, corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { glass, GLASS_EDGE } from "@/components/glass"
 import {
@@ -167,7 +167,7 @@ const styles = {
     minWidth: 0,
     minHeight: "32rem",
     overflow: "hidden",
-    borderRadius: "1.5rem",
+    borderRadius: corner(1.5),
   }),
   // The preview itself: a pane inset in the field, with the pane's rim of glass.
   frame: css({
@@ -175,7 +175,7 @@ const styles = {
     inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
     display: "block",
     border: 0,
-    borderRadius: "0.875rem",
+    borderRadius: corner(0.875),
     backgroundColor: theme.background,
     boxShadow: RIM,
   }),

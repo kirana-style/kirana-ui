@@ -23,7 +23,6 @@
   } from "../../../ui/sidebar"
   import IconPlaceholder from "../../../../../icons/IconPlaceholder.svelte"
   import { css } from "@kirana-style/core"
-  import { collapsibleScope } from "../../../../../styles/collapsible.styles"
   import { sidebarMenuButton } from "../../../../../styles/sidebar.styles"
   import { radius, theme } from "../../../../../core/tokens"
   import { fontWeight, space } from "../../../../../core/scales"
@@ -244,7 +243,7 @@
     <SidebarGroup>
       <SidebarMenu>
         {#each data.navMain as item, index (item.title)}
-          <Collapsible defaultOpen={index === 1} sx={collapsibleScope.anchor}>
+          <Collapsible defaultOpen={index === 1}>
             <SidebarMenuItem>
               <SidebarMenuButton>
                 {#snippet asChild(props)}

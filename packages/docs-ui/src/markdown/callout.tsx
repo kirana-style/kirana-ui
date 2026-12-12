@@ -19,7 +19,7 @@ import {
   AlertTitle,
 } from "@workspace/registry/bases/react-base/ui/alert"
 import { Icon } from "@workspace/shell/icon"
-import { field } from "../kit/bloom.ts"
+import { field, corner } from "../kit/bloom.ts"
 import { fontSize, fontWeight, theme, lineHeight, spacing } from "../tokens.ts"
 
 const KINDS: Record<
@@ -37,12 +37,12 @@ const styles = {
   // A note on the page: a card of the page's white with a rim of colour, the colourway its kind.
   rim: css({
     padding: "3px",
-    borderRadius: "1rem",
+    borderRadius: corner(1),
     marginBlockEnd: spacing[5],
   }),
   callout: css({
     borderColor: "transparent",
-    borderRadius: "0.8125rem",
+    borderRadius: corner(0.8125),
     backgroundColor: theme.background,
     paddingInline: spacing[4],
     paddingBlock: spacing[3],

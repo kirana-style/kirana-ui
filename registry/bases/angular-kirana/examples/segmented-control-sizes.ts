@@ -26,14 +26,14 @@ const styles = {
           aria-label="Small"
           defaultValue="week"
         >
-          <button kuiSegmentedControlItem value="day">Day</button>
-          <button kuiSegmentedControlItem value="week">Week</button>
-          <button kuiSegmentedControlItem value="month">Month</button>
+          <span kuiSegmentedControlItem value="day">Day</span>
+          <span kuiSegmentedControlItem value="week">Week</span>
+          <span kuiSegmentedControlItem value="month">Month</span>
         </div>
         <div kuiSegmentedControl aria-label="Default" defaultValue="week">
-          <button kuiSegmentedControlItem value="day">Day</button>
-          <button kuiSegmentedControlItem value="week">Week</button>
-          <button kuiSegmentedControlItem value="month">Month</button>
+          <span kuiSegmentedControlItem value="day">Day</span>
+          <span kuiSegmentedControlItem value="week">Week</span>
+          <span kuiSegmentedControlItem value="month">Month</span>
         </div>
         <div
           kuiSegmentedControl
@@ -41,9 +41,9 @@ const styles = {
           aria-label="Large"
           defaultValue="week"
         >
-          <button kuiSegmentedControlItem value="day">Day</button>
-          <button kuiSegmentedControlItem value="week">Week</button>
-          <button kuiSegmentedControlItem value="month">Month</button>
+          <span kuiSegmentedControlItem value="day">Day</span>
+          <span kuiSegmentedControlItem value="week">Week</span>
+          <span kuiSegmentedControlItem value="month">Month</span>
         </div>
       </div>
     </div>

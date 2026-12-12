@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ChangeDetails } from "@kirana-ui/svelte"
-  import { ToggleGroup } from "@kirana-ui/svelte/toggle-group"
-  import { setContext, untrack } from "svelte"
+  import { SegmentedControl } from "@kirana-ui/svelte/segmented-control"
+  import { setContext } from "svelte"
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
 
@@ -12,8 +12,10 @@
   import type { SegmentedControlContext, SegmentedControlSize } from "./context"
 
   /**
-   * One value chosen from a few, on Kirana Primitives' toggle group: `value` (or `bind:value`) and
-   * `defaultValue`, read once, hold one value, not the group's list; `onValueChange(value)`.
+   * One value chosen from a few, on Kirana Primitives' segmented control: a radio group whose
+   * chosen surface slides to a new choice, with `value` (or `bind:value`) or `defaultValue`, read
+   * once. Its other props are the primitive's (`disabled`, `readOnly`, `name`, `required`,
+   * `loopFocus`).
    */
   let {
     size = "default",
@@ -25,27 +27,13 @@
     ...rest
   }: {
     size?: SegmentedControlSize
-    value?: string
-    defaultValue?: string
-    onValueChange?: (value: string) => void
+    value?: string | null
+    defaultValue?: string | null
+    onValueChange?: (value: string, details: ChangeDetails) => void
     class?: ClassValue | null
     children?: Snippet
     [attribute: string]: unknown
   } = $props()
-
-  let own = $state(untrack(() => defaultValue))
-  const current = $derived(value ?? own)
-  const change = (next: unknown[], details: ChangeDetails) => {
-    // One item is always chosen: pressing the chosen one again would leave none, so it is refused.
-    if (next.length === 0) {
-      details.cancel()
-      return
-    }
-    const chosen = next[0] as string
-    own = chosen
-    if (value !== undefined) value = chosen
-    onValueChange?.(chosen)
-  }
 
   setContext<SegmentedControlContext>(SEGMENTED_CONTROL, {
     get size() {
@@ -54,13 +42,20 @@
   })
 </script>
 
-<ToggleGroup
+<SegmentedControl.Root
   data-slot="segmented-control"
   data-size={size}
   {...rest}
-  value={current === undefined ? [] : [current]}
-  onValueChange={change}
+  bind:value
+  {defaultValue}
+  onValueChange={(next: string | null, details: ChangeDetails) =>
+    // `null` only when a form's reset takes the control back to none.
+    onValueChange?.(next as string, details)}
   sx={[tabs.list, tabs.listDefault, segmentedControl.root, className as Sx]}
 >
+  <SegmentedControl.Indicator
+    data-slot="segmented-control-indicator"
+    sx={segmentedControl.indicator}
+  />
   {@render children?.()}
-</ToggleGroup>
+</SegmentedControl.Root>

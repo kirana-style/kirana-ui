@@ -12,7 +12,6 @@
   import IconPlaceholder from "../../../../../icons/IconPlaceholder.svelte"
   import Tree from "./Tree.svelte"
   import { css, select } from "@kirana-style/core"
-  import { collapsibleScope } from "../../../../../styles/collapsible.styles"
   import { duration, easing } from "../../../../../core/scales"
 
   let {
@@ -54,7 +53,7 @@
   </SidebarMenuButton>
 {:else}
   <SidebarMenuItem>
-    <Collapsible sx={collapsibleScope.anchor} defaultOpen={name === 'components' || name === 'ui'}>
+    <Collapsible defaultOpen={name === 'components' || name === 'ui'}>
       <SidebarMenuButton sx={styles.treeTrigger}>
         {#snippet asChild(props)}
           <CollapsibleTrigger {...props()}>

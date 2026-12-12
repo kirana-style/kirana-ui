@@ -43,6 +43,9 @@ import Home from "./components/Home.vue"
   },
   dependencies: ["nuxt", "vue"],
   devDependencies: ["typescript", "vue-tsc"],
+  // `init --workspace` writes the package's alias in `nuxt.config.ts` with `node:url`, whose types
+  // `nuxt typecheck` needs and Nuxt does not bring.
+  workspaceDevDependencies: ["@types/node"],
   kirana: { devDependencies: ["@kirana-style/vite"] },
   scripts: {
     dev: "nuxt dev",

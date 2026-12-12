@@ -16,7 +16,7 @@ import {
   Cursor02Icon,
   PieChartIcon,
 } from "@hugeicons/core-free-icons"
-import { field, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { useInstalledFiles } from "@/lib/installed-files"
 import { CHART_TYPES } from "@workspace/registry/charts"
@@ -60,7 +60,7 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    borderRadius: "1.25rem",
+    borderRadius: corner(1.25),
     boxShadow: `inset 0 0 0 1px ${theme.border}`,
   }),
   // A band of field across the card's top, run out to nothing so the card's own ground takes over.

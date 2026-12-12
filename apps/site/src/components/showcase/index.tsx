@@ -27,10 +27,11 @@ import {
 
 import { SHOWCASE_FRAMEWORKS } from "./frameworks"
 import { breakpoint, space } from "@workspace/registry/core/scales"
-import { radius, theme } from "@workspace/registry/core/tokens"
+import { theme } from "@workspace/registry/core/tokens"
 import { tab, when } from "@workspace/registry/core/states"
 
 import { frameQuery } from "@/lib/page-design"
+import { pill } from "@workspace/docs-ui/kit/bloom.ts"
 
 const subscribeNever = () => () => {}
 const isClient = () => true
@@ -63,7 +64,7 @@ const styles = {
   // The switch as pills: a rounded track on the page's ground with a hairline (the band is the
   // list's own muted), and the chosen framework a muted pill in it.
   pills: css({
-    borderRadius: { "*": null, base: radius.full },
+    borderRadius: { "*": null, base: pill },
     backgroundColor: { "*": null, base: theme.background },
     borderWidth: "1px",
     borderStyle: "solid",
@@ -72,7 +73,7 @@ const styles = {
     padding: { "*": null, base: space[1] },
   }),
   pill: css({
-    borderRadius: { "*": null, base: radius.full },
+    borderRadius: { "*": null, base: pill },
     paddingInline: { "*": null, base: space[3] },
     paddingBlock: { "*": null, base: space["1.5"] },
     boxShadow: { "*": null, base: "none" },
