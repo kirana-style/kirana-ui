@@ -258,7 +258,7 @@ export function MarkdownPreview({
   const extra = [
     rtl ? `lang=${opened}` : null,
     surface === "true" ? "surface=true" : null,
-    // The page's own design for its frames, once hydrated: the browser knows what the reader saved.
+    // The design the frame cannot read itself, once hydrated: the browser knows what is saved.
     (hydrated && frameQuery?.()) || null,
   ].filter(Boolean)
   const src = extra.length

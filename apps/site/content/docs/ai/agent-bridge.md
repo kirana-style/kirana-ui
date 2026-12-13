@@ -29,11 +29,21 @@ keywords:
 writes on its element (roles, states, names), so it is one bridge for every framework, custom
 elements included, and nothing has to be registered.
 
-Here it is running. The form is an ordinary one; the panel beside it shows what an agent reads from
-it, and "Run the steps" plays five fixed steps through `act`, with no model. The last step presses a
-button marked as needing a person, so you are asked.
+Here it is running. The form is an ordinary one, and the agent beside it can be asked for four
+things. No model runs: each is a fixed list of steps, sent through the bridge as a model's would be.
 
-<!-- ::preview item="agent-bridge-demo" height="1120" combinations="react/kirana" -->
+<!-- ::preview item="agent-bridge-demo" height="1260" combinations="react/kirana" -->
+
+| Ask it to                                   | What you see                                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Call it Atlas, in Singapore, for production | Three steps through `act`, the control the agent is on ringed. Press Stop while it works, and it ends at once ([how](#show-that-an-agent-is-at-work)) |
+| Suggest how long to keep the logs           | A suggestion in the slider itself, until you keep it or take it back ([`stage`](#show-a-suggestion-before-it-is-kept))                                |
+| Turn alerts off and keep two weeks of logs  | The form lets only a person turn alerts off, so that step is refused, and the next still runs ([`continueOnFailure`](#it-asks-the-way-a-person-does)) |
+| Delete the project                          | The button is marked as needing a person, so you are asked ([`confirm`](#you-decide-what-an-agent-may-do))                                            |
+
+"What it reads" is the snapshot, the token in it redacted. "What changed" is the history, with what
+you change yourself in it too: change the name after the agent did, and "Take back what it did"
+leaves yours ([`undoSource`](#undo-what-the-agent-did)).
 
 It is an entry of the package you installed: `@kirana-ui/react/agent`, `@kirana-ui/vue/agent`,
 and the same on Svelte, Solid, Angular and `@kirana-ui/web`.

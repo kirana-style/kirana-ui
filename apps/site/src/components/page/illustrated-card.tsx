@@ -1,10 +1,11 @@
 /**
- * The site's picture card, as the Kirana site's `illustrated-card.tsx`: a drawing from the
- * illustration kit on top, inset and rounded inside the card's frame so the two curves stay
- * concentric, then a title with a quiet mono note at its end, a line of text, and pill links
- * onward. The whole drawing rises a little while its card is hovered. With `row`, for cards that
- * stand three in a row on a wide screen, the drawing sits beside the words between `md` and `xl`,
- * where a third of the page is too narrow for it and the whole width too wide.
+ * The site's picture card, as the Kirana site's `picture-card.tsx`: a quiet tile holding a picture
+ * (a drawing from the illustration kit on a field of its own, inset in the tile so the two curves
+ * stay concentric) and its caption: a number, a title with a quiet mono note at its end, a line of
+ * text, and pill links onward. The piece comes forward a little while its card is hovered. With
+ * `row`, for cards that stand three in a row on a wide screen, the picture sits beside the words
+ * between `md` and `xl`, where a third of the page is too narrow for it and the whole width too
+ * wide; three in a row, the pictures share a height and the captions a line.
  */
 import { css } from "@kirana-style/core"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
@@ -24,7 +25,7 @@ import {
 import { theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
 import { hue } from "./hue"
-import { corner, pill } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner, pill, tone } from "@workspace/docs-ui/kit/bloom.ts"
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 const COARSE = "@media (pointer: coarse)"
@@ -35,21 +36,23 @@ const mix = (color: string, percent: number) =>
 const INSET = space[2]
 
 const styles = {
-  // A quiet tile holding a picture and its caption: the picture is a field with a pane on it.
   card: css({
     display: "grid",
     gridTemplateRows: "auto 1fr",
     overflow: "hidden",
     padding: INSET,
     borderRadius: corner(1.375),
-    backgroundColor: theme.muted,
+    backgroundColor: tone.mist,
   }),
-  // Three in a row from `xl`; from `md` up to it, the picture beside the words.
+  // Three in a row from `xl`, each taking its two rows from the row it stands in; from `md` up to
+  // it, the picture beside the words.
   row: css({
+    gridRow: { [breakpoint.xl]: "span 2" },
+    rowGap: 0,
     gridTemplateRows: {
       base: "auto 1fr",
       [breakpoint.md]: "none",
-      [breakpoint.xl]: "auto 1fr",
+      [breakpoint.xl]: "subgrid",
     },
     gridTemplateColumns: {
       base: "minmax(0, 1fr)",
@@ -61,42 +64,56 @@ const styles = {
     alignContent: { [breakpoint.md]: "center", [breakpoint.xl]: "start" },
   }),
   picture: css({
+    display: "grid",
     overflow: "hidden",
-    height: { base: "13rem", [breakpoint.xl]: "17rem" },
+    minWidth: 0,
+    minHeight: { base: "17rem", [breakpoint.xl]: "20rem" },
     borderRadius: corner(1),
   }),
   rise: css({
+    display: "grid",
+    justifyItems: "center",
+    width: "100%",
+    minWidth: 0,
+    translate: { base: "0 0", ":is([data-card]:hover *)": "0 -6px" },
     transitionProperty: "translate",
-    transitionDuration: { base: "300ms", [REDUCED]: "0s" },
-    translate: { base: "0 0", ":is([data-card]:hover *)": "0 -4px" },
+    transitionDuration: { base: "420ms", [REDUCED]: "0s" },
+    transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
   }),
   body: css({
     display: "grid",
     alignContent: "start",
     gap: space[2],
-    padding: { base: space[4], [breakpoint.md]: space[5] },
+    paddingInline: space[4],
+    paddingBlockStart: space[5],
+    paddingBlockEnd: space[4],
+  }),
+  head: css({ display: "flex", alignItems: "baseline", gap: space[3] }),
+  number: css({
+    fontFamily: fontFamily.mono,
+    fontSize: "0.6875rem",
+    color: tone.faint,
   }),
   title: css({
-    display: "flex",
-    alignItems: "baseline",
-    gap: space[2],
-    fontSize: fontSize.lg,
-    lineHeight: lineHeight.lg,
-    fontWeight: fontWeight.semibold,
-    color: theme.foreground,
+    margin: 0,
+    fontSize: "1.1875rem",
+    lineHeight: "1.35",
+    fontWeight: fontWeight.medium,
+    letterSpacing: "-0.02em",
+    color: tone.ink,
   }),
   note: css({
     marginInlineStart: "auto",
     whiteSpace: "nowrap",
     fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
-    fontWeight: fontWeight.normal,
-    color: theme.mutedForeground,
+    color: tone.quiet,
   }),
   text: css({
-    fontSize: fontSize.sm,
+    margin: 0,
+    fontSize: "0.9375rem",
     lineHeight: "1.6",
-    color: theme.mutedForeground,
+    color: tone.quiet,
     textWrap: "pretty",
   }),
   links: css({
@@ -136,6 +153,7 @@ export type CardLink = { title: string; href: string }
 export function IllustratedCard({
   way,
   art,
+  number,
   title,
   note,
   text,
@@ -146,6 +164,8 @@ export function IllustratedCard({
   way?: Colourway
   /** The scene, on a pane in front of the field. */
   art: React.ReactNode
+  /** Its place in the row: "01". */
+  number?: string
   title: React.ReactNode
   /** A quiet mono note at the title's end: a count, a status. */
   note?: React.ReactNode
@@ -162,10 +182,11 @@ export function IllustratedCard({
         </Stage>
       </div>
       <div sx={[styles.body, row && styles.rowBody]}>
-        <h3 sx={styles.title}>
-          {title}
+        <div sx={styles.head}>
+          {number ? <span sx={styles.number}>{number}</span> : null}
+          <h3 sx={styles.title}>{title}</h3>
           {note ? <span sx={styles.note}>{note}</span> : null}
-        </h3>
+        </div>
         <p sx={styles.text}>{text}</p>
         {links ? (
           <ul sx={styles.links}>
