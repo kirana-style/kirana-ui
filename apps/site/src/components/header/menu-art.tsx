@@ -1,16 +1,17 @@
 /**
- * The small illustrations on the mega menu's featured cards, from the Kirana site's illustration
- * kit (`visuals.tsx`), the pieces they use only: a terminal card whose lines type in, and pills
- * with a tag; and two in the same pieces for the headless library, a window of a component's
- * unstyled parts and an agent's call turning a switch on. Each stands on its card's field; all of it follows the design's tokens and stops
- * moving under reduced motion.
+ * The small illustrations on the mega menu's featured cards, in the site's own pieces (a pane with
+ * a rim of glass, `kit/bloom.ts`) at the menu's size: a terminal whose lines type in, and chips
+ * with a tag; and two for the headless library, a pane of a component's unstyled parts and an
+ * agent's call turning a switch on. Each stands on its card's field; all of it follows the design's
+ * tokens and stops moving under reduced motion.
  */
 import { Fragment } from "react"
 import { css, keyframes } from "@kirana-style/core"
 
 import { hue } from "@/components/page/hue"
 import { easing, fontFamily } from "@workspace/registry/core/scales"
-import { alpha, radius, theme } from "@workspace/registry/core/tokens"
+import { radius, theme } from "@workspace/registry/core/tokens"
+import { PANE, TILE_RIM, corner, tone } from "@workspace/docs-ui/kit/bloom.ts"
 
 import type { Featured } from "./nav"
 
@@ -18,9 +19,8 @@ const REDUCED = "@media (prefers-reduced-motion: reduce)"
 const mix = (color: string, percent: number) =>
   `color-mix(in oklab, ${color} ${percent}%, transparent)`
 
-/** A card's shadow on the field: Kirana's lift. */
-const LIFT =
-  "0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4)), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.75))"
+/** A pane's rim at the menu's size: four pixels of glass, where a page's pane has six. */
+const RIM = `0 0 0 4px ${PANE.glass}, 0 0 0 5px ${PANE.edge}, 0 18px 32px -18px ${PANE.fall}`
 
 /** A terminal's line appearing, staying, and clearing for the next loop. */
 const typeIn = keyframes({
@@ -58,9 +58,9 @@ const stateOn = keyframes({
 })
 /** The call being made: its pill's outline, just before the switch moves. */
 const calling = keyframes({
-  "0%, 14%": { borderColor: theme.border },
-  "22%, 34%": { borderColor: mix(theme.foreground, 40) },
-  "46%, 100%": { borderColor: theme.border },
+  "0%, 14%": { borderColor: "transparent" },
+  "22%, 34%": { borderColor: mix(tone.ink, 50) },
+  "46%, 100%": { borderColor: "transparent" },
 })
 
 const LOOP = {
@@ -71,40 +71,27 @@ const LOOP = {
 
 const styles = {
   card: css({
-    width: "224px",
+    width: "236px",
     overflow: "hidden",
-    borderRadius: radius.lg,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    boxShadow: `0 0 0 2px ${theme.background}, 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.3)`,
+    borderRadius: corner(0.75),
+    backgroundColor: PANE.fill,
+    boxShadow: RIM,
+    color: tone.ink,
     textAlign: "start",
   }),
   bar: css({
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    paddingInline: "10px",
-    paddingBlock: "6px",
+    paddingInline: "12px",
+    paddingBlock: "7px",
     borderBlockEndWidth: "1px",
     borderBlockEndStyle: "solid",
-    borderBlockEndColor: theme.border,
-    backgroundColor: alpha.muted50,
-  }),
-  dots: css({ display: "flex", gap: "4px" }),
-  dot: css({ width: "6px", height: "6px", borderRadius: radius.full }),
-  red: css({ backgroundColor: "oklch(0.72 0.17 20)" }),
-  amber: css({ backgroundColor: "oklch(0.82 0.15 80)" }),
-  green: css({ backgroundColor: "oklch(0.76 0.15 160)" }),
-  title: css({
-    fontFamily: fontFamily.mono,
-    fontSize: "0.625rem",
-    color: theme.mutedForeground,
+    borderBlockEndColor: PANE.rim,
+    fontSize: "0.6875rem",
+    fontWeight: 500,
+    lineHeight: "1rem",
   }),
   body: css({
     display: "grid",
-    paddingBlock: "4px",
+    paddingBlock: "6px",
     fontFamily: fontFamily.mono,
     fontSize: "0.6875rem",
     lineHeight: "1.55",
@@ -113,7 +100,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: "6px",
-    paddingInline: "10px",
+    paddingInline: "12px",
     paddingBlock: "1px",
     whiteSpace: "nowrap",
     overflow: "hidden",
@@ -147,20 +134,19 @@ const styles = {
     alignItems: "center",
     gap: "6px",
     height: "1.75rem",
-    borderRadius: radius["4xl"],
+    borderRadius: corner(0.625),
     borderWidth: "1px",
     borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
+    borderColor: "transparent",
+    backgroundColor: PANE.fill,
     paddingInlineStart: "6px",
     paddingInlineEnd: "12px",
     whiteSpace: "nowrap",
     fontFamily: fontFamily.mono,
     fontSize: "0.6875rem",
-    color: theme.foreground,
-    boxShadow: LIFT,
+    color: tone.ink,
+    boxShadow: TILE_RIM,
   }),
-  active: css({ borderColor: mix(theme.foreground, 40) }),
   tag: css({
     display: "inline-flex",
     alignItems: "center",
@@ -174,11 +160,8 @@ const styles = {
     color: theme.mutedForeground,
     backgroundColor: theme.muted,
   }),
-  // In the card's hue (its destination's).
-  tagStrong: css({
-    color: hue.on,
-    backgroundColor: hue.base,
-  }),
+  // What it became, in ink, as the site's chips mark the one followed.
+  tagStrong: css({ color: tone.onInk, backgroundColor: tone.ink }),
   // A component as its parts: each an outline with its name, no look of its own.
   parts: css({
     paddingInline: "10px",
@@ -251,14 +234,7 @@ const styles = {
 function Terminal({ lines }: { lines: readonly React.ReactNode[] }) {
   return (
     <div sx={styles.card}>
-      <div sx={styles.bar}>
-        <span sx={styles.dots}>
-          <span sx={[styles.dot, styles.red]} />
-          <span sx={[styles.dot, styles.amber]} />
-          <span sx={[styles.dot, styles.green]} />
-        </span>
-        <span sx={styles.title}>~/app</span>
-      </div>
+      <div sx={styles.bar}>~/app</div>
       <div sx={styles.body}>
         {lines.map((line, index) => (
           <div
@@ -287,7 +263,7 @@ function Pills({
         <span sx={styles.tag}>{from[0]}</span>
         {from[1]}
       </span>
-      <span sx={[styles.pill, styles.active]}>
+      <span sx={styles.pill}>
         <span sx={[styles.tag, styles.tagStrong]}>{to[0]}</span>
         {to[1]}
       </span>
@@ -307,14 +283,7 @@ function Parts({
 }) {
   return (
     <div sx={styles.card}>
-      <div sx={styles.bar}>
-        <span sx={styles.dots}>
-          <span sx={[styles.dot, styles.red]} />
-          <span sx={[styles.dot, styles.amber]} />
-          <span sx={[styles.dot, styles.green]} />
-        </span>
-        <span sx={styles.title}>{file}</span>
-      </div>
+      <div sx={styles.bar}>{file}</div>
       <div sx={styles.parts}>
         <div sx={styles.part}>
           {root}
@@ -343,7 +312,7 @@ function AgentAct({ call, state }: { call: string; state: string }) {
         <span sx={styles.tag}>agent</span>
         {call}
       </span>
-      <span sx={[styles.pill, styles.active]}>
+      <span sx={styles.pill}>
         <span sx={[styles.tag, styles.tagStrong]}>switch</span>
         <span sx={styles.track}>
           <span sx={styles.thumb} />

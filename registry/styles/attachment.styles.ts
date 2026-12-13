@@ -23,7 +23,7 @@ import {
 } from "../core/scales"
 import { alpha, radius, theme } from "../core/tokens"
 import { scrollFadeX } from "./scroll-fade.styles"
-import { shimmerProperties } from "./shimmer.styles"
+import { shimmerHighlight, shimmerProperties } from "./shimmer.styles"
 
 const { vega, lyra, maia, mira, luma, rhea, sera } = axes.style
 
@@ -283,7 +283,7 @@ export const attachment = {
     fontWeight: fontWeight.medium,
   }),
   titleWorking: css({
-    [shimmerCtx.highlight]: working(shimmerProperties[shimmerCtx.highlight]),
+    [shimmerCtx.highlight]: working(shimmerHighlight),
     backgroundImage: working(shimmerProperties.backgroundImage),
     backgroundRepeat: working(shimmerProperties.backgroundRepeat),
     backgroundSize: working(shimmerProperties.backgroundSize),

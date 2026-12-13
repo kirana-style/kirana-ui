@@ -1,291 +1,136 @@
 /**
- * The pieces of the Kirana site's illustration kit (`visuals.tsx`) the home page's drawing uses: a
- * stage (a faint grid and a soft glow), a fixed-size scene with its wires drawn underneath in one
- * SVG layer (a live one in the primary colour, with a spark travelling along it), pieces placed on
- * it by percentage, tiles carrying an icon, a brand's mark or Kirana's, and a window with a bar
- * and rows of mono text (a terminal's lines typing in, a form's fields) with pills for a value.
- * Corners come from the design's radius, so a square style draws square tiles; the live wire and
- * the engine are in the page's hue (`page/hue.ts`).
+ * The site's drawings, in the Kirana site's own pieces: a field of colour (`Stage`), and on it a
+ * pane with a rim of glass (`Piece`) holding what the drawing is about. A piece has a bar (its name
+ * and a quiet note) or the command it answers on a strip, then rows on the pane's inner fill, the
+ * one something is happening to raised (`PieceRow`), each with a small value at its end (`Chip`),
+ * and a last line that counts (`Tally`). `useTurn` moves the raised row on.
+ *
+ * Corners come from the design's radius (`corner`) and type from its font, so a drawing follows
+ * the customizer as the page round it does.
  */
-import { css, keyframes } from "@kirana-style/core"
+import { useEffect, useState } from "react"
+import { css } from "@kirana-style/core"
 
-import { KiranaMark } from "@/components/header/brand"
 import {
-  field as bloomField,
+  field,
   PANE,
-  TILE_RIM,
-  tone as bloomTone,
+  corner,
+  pane,
+  tone,
 } from "@workspace/docs-ui/kit/bloom.ts"
 import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
-
-import { hue } from "@/components/page/hue"
-import { fontFamily, fontWeight, space } from "@workspace/registry/core/scales"
-import { alpha, theme, radius } from "@workspace/registry/core/tokens"
+import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
+import { font } from "@workspace/registry/core/tokens"
 import type { Sx } from "@workspace/registry/lib/sx"
-import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
-import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
-import { Icon } from "@workspace/shell/icon"
-import type { IconProps } from "@workspace/shell/icon"
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
-const mix = (color: string, percent: number) =>
-  `color-mix(in oklab, ${color} ${percent}%, transparent)`
-
-/** A bright segment travelling along a wire (paths use pathLength 100). */
-const travel = keyframes({
-  from: { strokeDashoffset: 110 },
-  to: { strokeDashoffset: 0 },
-})
-/** A ring leaving the primary tile. */
-const ping = keyframes({
-  "0%": { scale: "1", opacity: 0.55 },
-  "80%, 100%": { scale: "1.55", opacity: 0 },
-})
-
-/** A line of a terminal appearing, staying, and clearing for the next loop. */
-const typeIn = keyframes({
-  "0%": { opacity: 0, translate: "-4px 0" },
-  "6%, 88%": { opacity: 1, translate: "0 0" },
-  "96%, 100%": { opacity: 0, translate: "0 0" },
-})
-const blink = keyframes({
-  "0%, 49%": { opacity: 1 },
-  "50%, 100%": { opacity: 0 },
-})
-
-/** What a drawing marks as wrong and as right. */
-const DANGER = theme.destructive
-const SUCCESS = "light-dark(oklch(0.55 0.14 155), oklch(0.76 0.15 160))"
-
-/** The halo and the lift every floating piece shares. */
-// A tile's rim is thin, so two tiles side by side keep a gap between them.
-const LIFT = TILE_RIM
-/** A line on a field: fine and dark, the same on every colourway. */
-const WIRE = "oklch(0.24 0.02 270 / 0.3)"
-const WIRE_LIVE = "oklch(0.24 0.02 270 / 0.55)"
 
 const styles = {
   stage: css({
-    position: "relative",
-    width: "100%",
-    height: "100%",
-    isolation: "isolate",
     display: "grid",
     placeItems: "center",
-    overflow: "hidden",
-    paddingInline: space[4],
-    paddingBlock: space[6],
-  }),
-  scene: css({ position: "relative", flexShrink: 0 }),
-  wires: css({
-    position: "absolute",
-    inset: 0,
     width: "100%",
     height: "100%",
-    overflow: "visible",
-    pointerEvents: "none",
+    padding: { base: space[5], [breakpoint.lg]: space[6] },
   }),
-  wire: css({ fill: "none", stroke: WIRE, strokeWidth: 1 }),
-  wireLive: css({ stroke: WIRE_LIVE }),
-  spark: css({
-    fill: "none",
-    stroke: "oklch(0.2 0.02 270)",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeDasharray: "10 100",
-    strokeDashoffset: 110,
-    animationName: { base: travel, [REDUCED]: "none" },
-    animationDuration: "2.6s",
-    animationTimingFunction: "linear",
-    animationIterationCount: "infinite",
-    opacity: { base: 1, [REDUCED]: 0 },
-  }),
-  at: css({ position: "absolute", translate: "-50% -50%" }),
-  tile: css({
-    position: "relative",
-    display: "grid",
-    placeItems: "center",
-    borderRadius: radius.xl,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: "transparent",
-    backgroundColor: PANE.fill,
-    color: theme.foreground,
-    boxShadow: LIFT,
-  }),
-  // The leading tile: ink on every colourway, a ring leaving it. The design's primary is a
-  // colour of its own, and beside a field it is one colour too many.
-  primary: css({
-    borderColor: "transparent",
-    backgroundColor: bloomTone.ink,
-    color: bloomTone.onInk,
-  }),
-  ring: css({
-    position: "absolute",
-    inset: "-1px",
-    zIndex: -1,
-    borderRadius: "inherit",
-    borderWidth: "2px",
-    borderStyle: "solid",
-    borderColor: bloomTone.ink,
-    pointerEvents: "none",
-    opacity: 0,
-    animationName: { base: ping, [REDUCED]: "none" },
-    animationDuration: "2.4s",
-    animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
-    animationIterationCount: "infinite",
-  }),
-  // The K at about half the primary tile's height.
-  mark: css({ height: "24px" }),
-  caption: css({
-    position: "absolute",
-    top: "calc(100% + 6px)",
-    left: "50%",
-    translate: "-50% 0",
-    whiteSpace: "nowrap",
-    fontFamily: fontFamily.mono,
-    fontSize: "0.625rem",
-    lineHeight: "1rem",
-    // A chip of the page behind the name, so it reads on a field as well as on the grid.
-    paddingInline: "0.375rem",
-    borderRadius: radius.md,
-    backgroundColor: mix(theme.background, 86),
-    backdropFilter: "blur(6px)",
-    color: theme.foreground,
-  }),
-  // Beside the tile, for a column of tiles.
-  captionEnd: css({
-    top: "50%",
-    left: "calc(100% + 8px)",
-    translate: "0 -50%",
-  }),
-
-  windowWrap: css({ position: "relative", isolation: "isolate" }),
-  window: css({
+  piece: css({
+    width: "100%",
+    maxWidth: "21rem",
     overflow: "hidden",
-    borderRadius: radius.lg,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.card,
-    boxShadow: `0 0 0 2px ${theme.background}, 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.3)`,
+    borderRadius: corner(1),
+    fontFamily: font.sans,
     textAlign: "start",
   }),
-  windowDashed: css({ borderStyle: "dashed", boxShadow: "none" }),
   bar: css({
     display: "flex",
     alignItems: "center",
-    gap: space["1.5"],
-    paddingInline: space["2.5"],
-    paddingBlock: space["1.5"],
+    gap: space["2.5"],
+    height: "2.5rem",
+    paddingInline: space["3.5"],
     borderBlockEndWidth: "1px",
-    borderBlockEndStyle: "inherit",
-    borderBlockEndColor: theme.border,
-    backgroundColor: alpha.muted50,
+    borderBlockEndStyle: "solid",
+    borderBlockEndColor: PANE.rim,
+    fontSize: "0.75rem",
+    whiteSpace: "nowrap",
   }),
-  dots: css({ display: "flex", gap: "4px" }),
-  dot: css({
-    width: "6px",
-    height: "6px",
-    borderRadius: radius.full,
-    backgroundColor: alpha.foreground10,
-  }),
-  windowTitle: css({
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "4px",
-    fontFamily: fontFamily.mono,
-    fontSize: "0.625rem",
-    lineHeight: "1rem",
-    color: theme.mutedForeground,
-  }),
-  windowBody: css({
+  barName: css({ fontWeight: 500, color: tone.ink }),
+  barNote: css({ marginInlineStart: "auto", color: tone.quiet }),
+  // The command a piece answers, on a strip of its own.
+  ran: css({
     display: "grid",
-    paddingBlock: space["1.5"],
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+    alignItems: "baseline",
+    gap: space[2],
+    paddingInline: space[4],
+    paddingBlock: space[3],
+    borderBlockEndWidth: "1px",
+    borderBlockEndStyle: "solid",
+    borderBlockEndColor: PANE.rim,
+    backgroundColor: PANE.inner,
     fontFamily: fontFamily.mono,
-    fontSize: "0.6875rem",
-    lineHeight: "1.55",
-    color: theme.foreground,
+    fontSize: "0.75rem",
+    lineHeight: "1.5",
+    color: tone.ink,
   }),
-  // Light under a window, in the page's hue, faded into the page.
-  underglow: css({
-    position: "absolute",
-    insetInline: "6px",
-    insetBlockEnd: "-2px",
-    height: "1.5rem",
-    zIndex: -1,
-    borderRadius: radius.full,
-    backgroundColor: hue.base,
-    opacity: 0.45,
-    filter: "blur(8px)",
-  }),
+  prompt: css({ color: tone.faint, userSelect: "none" }),
+  ranText: css({ minWidth: 0, overflowWrap: "anywhere" }),
+  rows: css({ display: "grid", gap: space["1.5"], padding: space["2.5"] }),
   row: css({
     display: "flex",
     alignItems: "center",
     gap: space["1.5"],
-    paddingInline: space["2.5"],
-    paddingBlock: "1px",
-    whiteSpace: "pre",
+    height: "2.25rem",
+    paddingInlineStart: space["2.5"],
+    paddingInlineEnd: space["1.5"],
+    borderRadius: corner(0.625),
+    backgroundColor: PANE.inner,
+    fontSize: "0.75rem",
+    color: tone.quiet,
+    whiteSpace: "nowrap",
+    transitionProperty: "background-color, color, box-shadow",
+    transitionDuration: { base: "220ms", [REDUCED]: "0s" },
   }),
-  // A field's row: its name, then its value at the end.
-  rowField: css({ paddingBlock: "5px", justifyContent: "space-between" }),
-  rowLit: css({ backgroundColor: mix(hue.base, 9) }),
-  typed: css({
-    opacity: { base: 0, [REDUCED]: 1 },
-    animationName: { base: typeIn, [REDUCED]: "none" },
-    animationDuration: "7s",
-    animationIterationCount: "infinite",
+  rowOn: css({
+    backgroundColor: tone.paper,
+    boxShadow: `0 0 0 1px ${PANE.rim}, 0 6px 14px -8px ${PANE.fall}`,
+    color: tone.ink,
   }),
-  caret: css({
-    width: "6px",
-    height: "0.8125rem",
-    backgroundColor: hue.base,
-    animationName: { base: blink, [REDUCED]: "none" },
-    animationDuration: "1s",
-    animationIterationCount: "infinite",
+  chip: css({
+    paddingInline: space[2],
+    paddingBlock: "0.125rem",
+    borderRadius: corner(0.375),
+    backgroundColor: tone.paper,
+    boxShadow: `inset 0 0 0 1px ${PANE.rim}`,
+    fontFamily: fontFamily.mono,
+    fontSize: "0.6875rem",
+    color: tone.ink,
+    transitionProperty: "background-color, color, box-shadow",
+    transitionDuration: { base: "220ms", [REDUCED]: "0s" },
   }),
-  pill: css({
-    display: "inline-flex",
+  chipOn: css({
+    backgroundColor: tone.ink,
+    boxShadow: "none",
+    color: tone.onInk,
+  }),
+  end: css({ marginInlineStart: "auto" }),
+  tally: css({
+    display: "flex",
     alignItems: "center",
-    gap: "4px",
-    height: "1.125rem",
-    paddingInline: "0.375rem",
-    borderRadius: radius.md,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.background,
-    fontSize: "0.625rem",
-    lineHeight: "1rem",
-    color: theme.foreground,
+    justifyContent: "space-between",
+    gap: space[3],
+    height: "2.5rem",
+    paddingInline: space[4],
+    borderBlockStartWidth: "1px",
+    borderBlockStartStyle: "solid",
+    borderBlockStartColor: PANE.rim,
+    fontSize: "0.75rem",
+    color: tone.quiet,
+    whiteSpace: "nowrap",
   }),
-  pillActive: css({
-    borderColor: mix(hue.base, 45),
-    backgroundColor: mix(hue.base, 12),
-    color: hue.base,
-  }),
-  line: css({
-    height: "4px",
-    borderRadius: radius.full,
-    backgroundColor: alpha.foreground10,
-  }),
-
-  prompt: css({ color: hue.base }),
-  danger: css({ color: DANGER }),
-  success: css({ color: SUCCESS }),
-  muted: css({ color: theme.mutedForeground }),
-  strong: css({ color: theme.foreground, fontWeight: fontWeight.medium }),
+  tallied: css({ fontWeight: 500, color: tone.ink }),
 }
 
-const TEXT = {
-  prompt: styles.prompt,
-  danger: styles.danger,
-  success: styles.success,
-  muted: styles.muted,
-  strong: styles.strong,
-}
-
-/** The ground a scene stands on: a faint grid and a glow in the primary colour. */
+/** The field a drawing stands on. */
 export function Stage({
   way = "dawn",
   sx,
@@ -297,226 +142,107 @@ export function Stage({
   children: React.ReactNode
 }) {
   return (
-    <div
-      sx={[bloomField.base, bloomField[way], styles.stage, sx]}
-      aria-hidden="true"
-    >
+    <div sx={[field.base, field[way], styles.stage, sx]} aria-hidden="true">
       {children}
     </div>
   )
 }
 
-/** A fixed canvas; `wires` are SVG paths in its own pixels, `live` ones in the primary colour. */
-export function Scene({
-  width,
-  height,
-  wires = [],
-  live = [],
-  sx,
+/** A pane, headed by its `name` and a quiet `note`, or by the `command` it answers. */
+export function Piece({
+  name,
+  note,
+  command,
   children,
 }: {
-  width: number
-  height: number
-  wires?: readonly string[]
-  live?: readonly string[]
-  sx?: Sx
+  name?: string
+  note?: string
+  command?: string
   children: React.ReactNode
 }) {
   return (
-    <div sx={[styles.scene, sx]} style={{ width, height }}>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        sx={styles.wires}
-        aria-hidden="true"
-      >
-        {wires.map((d) => (
-          <path key={d} d={d} sx={styles.wire} />
-        ))}
-        {live.map((d) => (
-          <path key={`live-${d}`} d={d} sx={[styles.wire, styles.wireLive]} />
-        ))}
-        {live.map((d, index) => (
-          <path
-            key={`spark-${d}`}
-            d={d}
-            pathLength={100}
-            sx={styles.spark}
-            style={{ animationDelay: `${index * 0.45}s` }}
-          />
-        ))}
-      </svg>
-      {children}
-    </div>
-  )
-}
-
-/** Places a piece with its centre at a percentage of the scene. */
-export function At({
-  x,
-  y,
-  children,
-}: {
-  x: number
-  y: number
-  children: React.ReactNode
-}) {
-  return (
-    <div sx={styles.at} style={{ left: `${x}%`, top: `${y}%` }}>
-      {children}
-    </div>
-  )
-}
-
-/**
- * A tile with an icon, a brand's mark or Kirana's; `primary` fills it with the design's primary
- * colour. Its caption sits under it, or beside it with `captionAt="end"`.
- */
-export function Tile({
-  icon,
-  brand,
-  mark,
-  size = 44,
-  primary,
-  caption,
-  captionAt,
-  title,
-}: {
-  icon?: IconProps["icon"]
-  brand?: SvglIcon
-  mark?: boolean
-  size?: number
-  primary?: boolean
-  caption?: string
-  captionAt?: "end"
-  title?: string
-}) {
-  const glyph = `${Math.round(size * 0.44)}px`
-  return (
-    <div
-      sx={[styles.tile, primary && styles.primary]}
-      style={{ width: size, height: size }}
-      title={title}
-    >
-      {primary ? <span sx={styles.ring} /> : null}
-      {mark ? (
-        <KiranaMark variant="solid" sx={styles.mark} />
-      ) : brand ? (
-        <BrandIcon icon={brand} size={glyph} />
-      ) : icon ? (
-        <Icon icon={icon} size={glyph} />
-      ) : null}
-      {caption ? (
-        <span sx={[styles.caption, captionAt === "end" && styles.captionEnd]}>
-          {caption}
-        </span>
-      ) : null}
-    </div>
-  )
-}
-
-/**
- * A window with a bar: a terminal, a file, a form. `glow` lights it from below; `dashed` draws
- * one that does not exist yet.
- */
-export function Window({
-  title,
-  icon,
-  width,
-  glow,
-  dashed,
-  children,
-}: {
-  title: string
-  icon?: IconProps["icon"]
-  width?: number
-  glow?: boolean
-  dashed?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <div sx={styles.windowWrap}>
-      {glow ? <span sx={styles.underglow} /> : null}
-      <div
-        sx={[styles.window, dashed && styles.windowDashed]}
-        style={width ? { width } : undefined}
-      >
-        <div sx={styles.bar}>
-          <span sx={styles.dots}>
-            <span sx={styles.dot} />
-            <span sx={styles.dot} />
-            <span sx={styles.dot} />
-          </span>
-          <span sx={styles.windowTitle}>
-            {icon ? <Icon icon={icon} size="0.625rem" /> : null}
-            {title}
-          </span>
+    <div sx={[pane, styles.piece]}>
+      {command ? (
+        <div sx={styles.ran}>
+          <span sx={styles.prompt}>$</span>
+          <span sx={styles.ranText}>{command}</span>
         </div>
-        <div sx={styles.windowBody}>{children}</div>
-      </div>
-    </div>
-  )
-}
-
-/**
- * One row of a window. `typed` types it in as that line of a looping terminal; `field` spaces a
- * name and its value apart; `lit` marks the row something is happening to.
- */
-export function Row({
-  typed,
-  field,
-  lit,
-  children,
-}: {
-  typed?: number
-  field?: boolean
-  lit?: boolean
-  children?: React.ReactNode
-}) {
-  return (
-    <div
-      sx={[
-        styles.row,
-        field && styles.rowField,
-        lit && styles.rowLit,
-        typed !== undefined && styles.typed,
-      ]}
-      style={
-        typed !== undefined ? { animationDelay: `${typed * 0.55}s` } : undefined
-      }
-    >
+      ) : (
+        <div sx={styles.bar}>
+          <span sx={styles.barName}>{name}</span>
+          <span sx={styles.barNote}>{note}</span>
+        </div>
+      )}
       {children}
     </div>
   )
 }
 
-/** Text in one of the scene's tones. */
-export function T({
-  tone,
+/** The rows of a piece. */
+export function PieceRows({ children }: { children: React.ReactNode }) {
+  return <div sx={styles.rows}>{children}</div>
+}
+
+/** A name, and its value at the row's end. `on`, it is the one something is happening to. */
+export function PieceRow({
+  on,
+  name,
+  value,
+}: {
+  on?: boolean
+  name: string
+  value: string
+}) {
+  return (
+    <span sx={[styles.row, on ? styles.rowOn : null]}>
+      {name}
+      <span sx={styles.end}>
+        <Chip on={on}>{value}</Chip>
+      </span>
+    </span>
+  )
+}
+
+/** A small value in the code face, in ink while it is the one followed. */
+export function Chip({
+  on,
   children,
 }: {
-  tone?: keyof typeof TEXT
+  on?: boolean
   children: React.ReactNode
 }) {
-  return <span sx={tone ? TEXT[tone] : null}>{children}</span>
+  return <span sx={[styles.chip, on ? styles.chipOn : null]}>{children}</span>
 }
 
-/** A terminal's blinking cursor. */
-export function Caret() {
-  return <span sx={styles.caret} />
-}
-
-/** A small rounded value: a field's choice, a state. `active` puts it in the page's hue. */
-export function Pill({
-  active,
-  children,
+/** A piece's last line: two counts, `[number, what]` each. */
+export function Tally({
+  start,
+  end,
 }: {
-  active?: boolean
-  children: React.ReactNode
+  start: readonly [count: number, what: string]
+  end: readonly [count: number, what: string]
 }) {
-  return <span sx={[styles.pill, active && styles.pillActive]}>{children}</span>
+  return (
+    <div sx={styles.tally}>
+      {[start, end].map(([count, what]) => (
+        <span key={what}>
+          <span sx={styles.tallied}>{count}</span> {what}
+        </span>
+      ))}
+    </div>
+  )
 }
 
-/** A placeholder line, for something not drawn yet. */
-export function Line({ width }: { width: string }) {
-  return <span sx={styles.line} style={{ width }} />
+/** Counts round `count`, a step every `every` ms; it stays on the first without motion. */
+export function useTurn(count: number, every = 1800): number {
+  const [turn, setTurn] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = setInterval(
+      () => setTurn((value) => (value + 1) % count),
+      every
+    )
+    return () => clearInterval(timer)
+  }, [count, every])
+  return turn
 }

@@ -83,8 +83,8 @@ export type DocsConfig = {
    */
   previewSrc?: (item: string, combination?: string) => string
   /**
-   * What a preview's address adds once the page has hydrated (`preset=…`): the page's own design
-   * for its frames while the reader has none saved. Read in the browser only.
+   * What a preview's address adds once the page has hydrated (`preset=…`): the design the page's
+   * URL names, or the page's own for its frames while the reader has none. Read in the browser only.
    */
   frameQuery?: () => string
   /**

@@ -82,20 +82,28 @@ function frameDefault(): DesignSystem | undefined {
 }
 
 /**
- * The query a frame's address takes for the page's own design (`preset=…`), or `""`: in the
- * browser only, once the page has hydrated, as every frame is created.
+ * The query a frame's address takes for its design (`preset=…`), or `""`: in the browser only, once
+ * the page has hydrated, as every frame is created. A frame reads a saved design itself, from the
+ * cookie; one the page's URL names it cannot see, so it is handed on; and while the reader has
+ * neither, the page's own (`FRAME_DEFAULTS`), unless the frame is `plain`.
  */
-export function frameQuery(): string {
-  if (typeof window === "undefined" || hasOwnDesign()) return ""
-  const design = frameDefault()
+export function frameQuery({ plain = false } = {}): string {
+  if (typeof window === "undefined") return ""
+  if (namesDesign(new URLSearchParams(location.search)))
+    return `preset=${encodePreset(readPageDesign(location.search, document.cookie).system)}`
+  const design = plain || hasOwnDesign() ? undefined : frameDefault()
   return design ? `preset=${encodePreset(design)}` : ""
 }
 
-/** Sends a design to every preview framed on the page, each with its own options. */
-function frameDesign(code: string) {
+/**
+ * Sends a design to every preview framed on the page, each with its own options. A frame marked
+ * `data-plain-design` takes no design of the page's own (`FRAME_DEFAULTS`): it is sent `plain`.
+ */
+function frameDesign(code: string, plain = code) {
   for (const frame of document.querySelectorAll("iframe")) {
+    const preset = "plainDesign" in frame.dataset ? plain : code
     frame.contentWindow?.postMessage(
-      { type: DESIGN_MESSAGE, data: { preset: code, ...frameOptions(frame) } },
+      { type: DESIGN_MESSAGE, data: { preset, ...frameOptions(frame) } },
       location.origin
     )
   }
@@ -115,7 +123,7 @@ export function previewDesign(asked: DesignSystem | null) {
   )
   // Back from a picker's value, a frame shows the page's own design again if the reader has none.
   const framed = asked || hasOwnDesign() ? system : (frameDefault() ?? system)
-  frameDesign(encodePreset(framed))
+  frameDesign(encodePreset(framed), encodePreset(system))
 }
 
 export function setDesign(asked: DesignSystem) {

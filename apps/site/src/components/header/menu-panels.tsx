@@ -41,9 +41,11 @@ const styles = {
     boxShadow: `0 0 0 1px ${alpha.foreground10}`,
   }),
   panelNarrow: css({ width: "44rem" }),
+  // The picture takes the height the longest column leaves, its words under it.
   featured: css({
     display: "grid",
-    gridTemplateRows: "auto 1fr",
+    gridTemplateRows: "minmax(9rem, 1fr) auto",
+    alignItems: "stretch",
     overflow: "hidden",
     borderRadius: radius.xl,
     borderWidth: "1px",
@@ -72,14 +74,9 @@ const styles = {
     isolation: "isolate",
     display: "grid",
     placeItems: "center",
-    height: "9rem",
     overflow: "hidden",
     // Inset in the card and concentric with it, never below square.
     borderRadius: `max(0px, calc(${radius.xl} - ${space[2]}))`,
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: theme.border,
-    backgroundColor: theme.background,
   }),
   artPhoto: css({
     position: "absolute",
