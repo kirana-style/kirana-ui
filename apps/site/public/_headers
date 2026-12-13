@@ -1,0 +1,9 @@
+# Every file under an `assets` folder is named after its content by the build that wrote it: the
+# site's, and each preview app's under /preview/<framework>/. A name never serves two things, so a
+# browser may keep it for a year without asking again. Pages, the registry's JSON and the files of
+# this folder keep their names across deploys, and are checked on every visit.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/preview/:framework/assets/*
+  Cache-Control: public, max-age=31536000, immutable
