@@ -65,13 +65,21 @@ export async function styledCode(slug: string): Promise<StyledCode> {
       default: Record<string, string>
     }
   ).default
-  // Kirana's handles, as the reader's own `styles` beside the component.
-  const handles = read("kirana.ts")
+  // Kirana's handles, as the reader's own `styles` beside the component. What else they import
+  // from the core (a `relation`) joins the one import the component's code has.
+  const own = read("kirana.ts")
+  const core = (
+    /^import \{ ([^}]+) \} from "@kirana-style\/core"\n/m.exec(own)?.[1] ?? ""
+  )
+    .split(",")
+    .map((name) => name.trim())
+    .filter((name) => name && name !== "css" && name !== "props")
+  const handles = own
     .replace(
       /^import \{ theme \} from "[^"]+"\n/m,
       'import { theme } from "./tokens"\n'
     )
-    .replace(/^import \{ css \} from "@kirana-style\/core"\n/m, "")
+    .replace(/^import \{ [^}]+ \} from "@kirana-style\/core"\n/m, "")
     .replace(/export default \{/, "const styles = {")
     .trim()
   const tokens =
@@ -95,7 +103,7 @@ export async function styledCode(slug: string): Promise<StyledCode> {
       spread,
       (_whole, name: string) => `className="${classes[name] ?? ""}"`
     ),
-    kirana: `import { css, props } from "@kirana-style/core"\n${kirana.replace(/\n{3,}/g, "\n\n")}`,
+    kirana: `import { ${["css", "props", ...core].join(", ")} } from "@kirana-style/core"\n${kirana.replace(/\n{3,}/g, "\n\n")}`,
     raw: markup.replace(/\s*\{\.\.\.s\.\w+\}/g, ""),
   }
 }

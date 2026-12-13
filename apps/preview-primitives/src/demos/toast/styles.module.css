@@ -1,16 +1,30 @@
+/* Outlined, on the surface: the secondary button. */
 .button {
-  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background-color: var(--surface);
+  border-radius: 0.625rem;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .button:hover {
-  background-color: var(--raised);
+  background: var(--raised);
+}
+
+.button:active {
+  background: var(--line);
 }
 
 .button:focus-visible {
@@ -23,11 +37,14 @@
   position: fixed;
   right: 1rem;
   bottom: 1rem;
-  width: 18rem;
+  width: 20rem;
 }
 
-/* Each toast says where it is in the stack (--toast-index, 0 for the newest): one behind is
-   a little higher and a little smaller, and under the ones in front. */
+/*
+ * A pane that floats over the page. Each toast says where it is in the stack (--toast-index, 0
+ * for the newest): one behind is a little higher and a little smaller, and under the ones in
+ * front.
+ */
 .toast {
   position: absolute;
   right: 0;
@@ -35,12 +52,13 @@
   z-index: calc(10 - var(--toast-index));
   display: flex;
   width: 100%;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem;
+  padding: 1rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background-color: var(--surface);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   user-select: none;
   transform-origin: top;
   translate: var(--toast-swipe-movement-x, 0px)
@@ -48,7 +66,7 @@
   scale: calc(1 - var(--toast-index) * 0.05);
   transition-property: translate, scale, transform, opacity;
   transition-duration: 250ms;
-  transition-timing-function: ease;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* The pointer or focus is on the stack: each one stands above those in front of it. */
@@ -91,7 +109,8 @@
 }
 
 .content {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
 }
 
 .title {
@@ -101,28 +120,38 @@
 
 .description {
   color: var(--quiet);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
 }
 
+/* A small quiet icon button, more than the toast's corner in from its edges: its own corner. */
 .close {
-  display: flex;
-  width: 1.5rem;
-  height: 1.5rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0.375rem;
-  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
   color: var(--quiet);
   font: inherit;
-  font-size: 1.125rem;
-  line-height: 1;
   cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .close:hover {
-  background-color: var(--raised);
+  background: var(--raised);
   color: var(--ink);
+}
+
+.close:active {
+  background: var(--line);
 }
 
 .close:focus-visible {

@@ -1,37 +1,67 @@
-.trigger {
+/* What both buttons share: the key's corner, its weight and its ring. */
+.trigger,
+.close {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 0.5rem 0.75rem;
+  padding: 0 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
-.trigger:hover,
-.trigger[data-popup-open] {
-  background: var(--raised);
-}
-
-.trigger:focus-visible {
+.trigger:focus-visible,
+.close:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
+/* Outlined, on the surface: under the pointer, pressed, and while it is open. */
+.trigger:hover,
+.trigger:active,
+.trigger[data-popup-open] {
+  background: var(--raised);
+}
+
+/* The primary action, small: a popover is a dense place. */
+.close {
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-color: var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.close:hover {
+  opacity: 0.9;
+}
+
+.close:active {
+  opacity: 0.8;
+}
+
+/* A popover of words: 1rem in, so what it holds keeps its own corners. */
 .popup {
   width: 16rem;
   padding: 1rem;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
-  outline-style: none;
-  /* Grow from the point nearest the trigger. */
+  box-shadow: var(--shadow);
+  outline: none;
   transform-origin: var(--transform-origin);
-  opacity: 1;
-  scale: 1;
   transition-property: opacity, scale;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -41,34 +71,17 @@
 .popup[data-starting-style],
 .popup[data-ending-style] {
   opacity: 0;
-  scale: 0.95;
+  scale: 0.96;
 }
 
 .title {
   margin: 0;
   font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
-  line-height: 1.5;
 }
 
 .description {
   margin: 0.25rem 0 1rem;
   color: var(--quiet);
-}
-
-.close {
-  margin: 0;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.5rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.close:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
 }

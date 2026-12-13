@@ -1,7 +1,7 @@
 .root {
   display: grid;
   gap: 0.5rem;
-  width: 14rem;
+  width: 16rem;
 }
 
 .header {
@@ -10,6 +10,7 @@
 }
 
 .label {
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -18,7 +19,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* What a pointer presses and drags on: taller than the track, so it is easy to hit. */
+/* What a pointer presses and drags on: as tall as the thumb, so it is easy to hit. */
 .control {
   display: flex;
   height: 1rem;
@@ -28,25 +29,29 @@
 
 .track {
   position: relative;
-  width: 100%;
-  height: 0.25rem;
+  height: 0.375rem;
+  flex-grow: 1;
   border-radius: 9999px;
   background: var(--line);
 }
 
-/* Its length is the component's to write. */
+/* Its place and length are the component's to write. */
 .indicator {
   border-radius: 9999px;
   background: var(--accent);
 }
 
-/* Its place on the track is the component's to write. */
+/*
+ * It floats over the track: the shadow of what floats. Its rim is quiet, not a hairline, so by
+ * night it still shows on the track. Its place is the component's to write.
+ */
 .thumb {
   width: 1rem;
   height: 1rem;
-  border: 2px solid var(--accent);
+  border: 1px solid var(--quiet);
   border-radius: 9999px;
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .thumb:focus-visible {

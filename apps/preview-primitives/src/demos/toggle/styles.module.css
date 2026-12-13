@@ -1,31 +1,39 @@
+/* The quiet button, square: a fill under the pointer, and while it is pressed. */
 .toggle {
-  display: flex;
+  display: inline-flex;
   width: 2.25rem;
   height: 2.25rem;
   align-items: center;
   justify-content: center;
+  margin: 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background-color: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  background: transparent;
   color: var(--ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .toggle:hover {
-  background-color: var(--raised);
+  background: var(--raised);
+}
+
+.toggle:active {
+  background: var(--line);
+}
+
+/* It stays pressed until it is pressed again. */
+.toggle[data-pressed] {
+  border-color: var(--line);
+  background: var(--raised);
 }
 
 .toggle:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-
-/* It stays pressed until it is pressed again. */
-.toggle[data-pressed] {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: var(--on-accent);
 }

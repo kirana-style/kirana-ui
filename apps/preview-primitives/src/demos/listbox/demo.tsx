@@ -26,7 +26,21 @@ export default function Demo({
           {...s.item}
         >
           {fruit}
-          <Listbox.ItemIndicator {...s.indicator}>✓</Listbox.ItemIndicator>
+          <Listbox.ItemIndicator {...s.indicator}>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8.5l3 3 6-7" />
+            </svg>
+          </Listbox.ItemIndicator>
         </Listbox.Item>
       ))}
     </Listbox.Root>

@@ -30,7 +30,7 @@ export default function Demo({
         />
       </label>
       <TriggerMenu.Portal>
-        <TriggerMenu.Positioner sideOffset={4}>
+        <TriggerMenu.Positioner sideOffset={6}>
           <TriggerMenu.Popup {...s.popup} aria-label="Teammates">
             {TEAMMATES.map((name) => (
               <TriggerMenu.Item key={name} {...s.item}>

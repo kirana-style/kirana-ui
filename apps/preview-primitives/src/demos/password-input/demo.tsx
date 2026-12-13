@@ -30,19 +30,19 @@ export default function Demo({
             <svg
               width="16"
               height="16"
-              viewBox="0 0 24 24"
+              viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
               {...s.icon}
             >
-              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-              <circle cx="12" cy="12" r="3" />
+              <path d="M1.75 8S4 3.75 8 3.75 14.25 8 14.25 8 12 12.25 8 12.25 1.75 8 1.75 8z" />
+              <circle cx="8" cy="8" r="2" />
               {/* Struck through while the password can be read: pressed, it hides it. */}
-              {visible ? <path d="M4 4l16 16" /> : null}
+              {visible ? <path d="M3 3l10 10" /> : null}
             </svg>
           </PasswordInput.Indicator>
         </PasswordInput.Toggle>

@@ -1,22 +1,27 @@
-import { css } from "@kirana-style/core"
+import { css, relation } from "@kirana-style/core"
 
 import { theme } from "../../tokens.ts"
 
+/** The trigger, whose chevron reads whether its panel is open. */
+const trigger = relation("trigger")
+
 export default {
   root: css({ width: "20rem" }),
+  // A hairline between the items, none under the last.
   item: css({
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: theme.line,
+    borderBottomWidth: { ":not(:last-child)": "1px" },
+    borderBottomStyle: { ":not(:last-child)": "solid" },
+    borderBottomColor: { ":not(:last-child)": theme.line },
   }),
   header: css({ margin: "0", fontSize: "inherit", fontWeight: "500" }),
-  trigger: css({
-    position: "relative",
-    display: "block",
+  trigger: css(trigger.anchor, {
+    display: "flex",
     width: "100%",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "1rem",
     paddingBlock: "0.75rem",
-    paddingLeft: "0",
-    paddingRight: "1.5rem",
+    paddingInline: "0",
     borderStyle: "none",
     borderRadius: "0.375rem",
     backgroundColor: "transparent",
@@ -32,14 +37,15 @@ export default {
     outlineStyle: { base: "none", ":focus-visible": "solid" },
     outlineColor: theme.ring,
     outlineOffset: "2px",
-    // Out of the flow: an underline reaches the text a box lays out, never a positioned mark.
-    "::after": {
-      content: { base: '"+"', "[data-panel-open]": '"–"' },
-      position: "absolute",
-      top: "0.75rem",
-      right: "0",
-      color: theme.quiet,
-    },
+  }),
+  // The chevron turns over while its panel is open.
+  icon: css({
+    flexShrink: "0",
+    color: theme.quiet,
+    rotate: { [trigger.parent("[data-panel-open]")]: "180deg" },
+    transitionProperty: "rotate",
+    transitionDuration: "200ms",
+    transitionTimingFunction: "ease-out",
   }),
   panel: css({
     overflow: "hidden",

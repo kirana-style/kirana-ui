@@ -41,6 +41,8 @@ export default function Demo({
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
                 <circle cx="5.5" cy="3.5" r="0.75" />

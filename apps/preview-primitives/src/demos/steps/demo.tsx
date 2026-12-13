@@ -42,18 +42,18 @@ export default function Demo({
               <Steps.Indicator {...s.indicator}>
                 {index < step ? (
                   <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="3"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
                     {...s.tick}
                   >
-                    <path d="M5 12l5 5 9-10" />
+                    <path d="M3.5 8.5l3 3 6-7" />
                   </svg>
                 ) : (
                   index + 1

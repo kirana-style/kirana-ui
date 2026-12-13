@@ -54,7 +54,21 @@ export default function Demo({
         <NavigationMenu.Item value="products">
           <NavigationMenu.Trigger {...s.trigger}>
             Products
-            <NavigationMenu.Icon {...s.icon}>▾</NavigationMenu.Icon>
+            <NavigationMenu.Icon {...s.icon}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </NavigationMenu.Icon>
           </NavigationMenu.Trigger>
           <NavigationMenu.Content {...s.content}>
             {products.map((product) => (
@@ -72,7 +86,21 @@ export default function Demo({
         <NavigationMenu.Item value="docs">
           <NavigationMenu.Trigger {...s.trigger}>
             Docs
-            <NavigationMenu.Icon {...s.icon}>▾</NavigationMenu.Icon>
+            <NavigationMenu.Icon {...s.icon}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </NavigationMenu.Icon>
           </NavigationMenu.Trigger>
           <NavigationMenu.Content {...s.content}>
             {docs.map((page) => (
@@ -90,7 +118,7 @@ export default function Demo({
         </NavigationMenu.Item>
       </NavigationMenu.List>
       <NavigationMenu.Portal>
-        <NavigationMenu.Positioner sideOffset={8} align="start">
+        <NavigationMenu.Positioner sideOffset={6} align="start">
           <NavigationMenu.Popup {...s.popup}>
             <NavigationMenu.Viewport />
           </NavigationMenu.Popup>

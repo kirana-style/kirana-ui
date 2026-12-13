@@ -26,6 +26,8 @@ function Folder({
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
           >
             <path d="M6 4l4 4-4 4" />
@@ -50,6 +52,8 @@ function FileItem({ s, name }: { s: Styles<Part>; name: string }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
           {...s.file}
         >

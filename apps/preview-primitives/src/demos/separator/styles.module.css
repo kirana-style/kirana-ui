@@ -4,6 +4,7 @@
 
 .title {
   margin: 0;
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -12,22 +13,26 @@
   color: var(--quiet);
 }
 
+/* The figures: each keeps its width as it changes. */
 .row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-/* A line across, with room above and below. */
+/* A hairline across, with room above and below. */
 .separator {
   width: 100%;
   height: 1px;
   flex-shrink: 0;
-  margin-block: 0.75rem;
+  margin-block: 1rem;
   background: var(--line);
 }
 
-/* A line between things side by side. */
+/* A hairline between things side by side. */
 .separator[data-orientation="vertical"] {
   width: 1px;
   height: 1rem;

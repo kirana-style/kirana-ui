@@ -23,7 +23,7 @@ const QUESTIONS = [
 export default function Demo({
   s,
 }: {
-  s: Styles<"root" | "item" | "header" | "trigger" | "panel" | "text">
+  s: Styles<"root" | "item" | "header" | "trigger" | "icon" | "panel" | "text">
 }) {
   return (
     <Accordion.Root defaultValue={["delivery"]} {...s.root}>
@@ -32,6 +32,20 @@ export default function Demo({
           <Accordion.Header {...s.header}>
             <Accordion.Trigger {...s.trigger}>
               {each.question}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                {...s.icon}
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Panel {...s.panel}>

@@ -15,6 +15,7 @@ export default function Demo({
   s,
 }: {
   s: Styles<
+    | "stack"
     | "root"
     | "header"
     | "heading"
@@ -27,62 +28,68 @@ export default function Demo({
 }) {
   const [month, setMonth] = useState<string | null>(null)
   return (
-    <MonthPicker.Root locale="en-US" onValueChange={setMonth} {...s.root}>
-      <div {...s.header}>
-        <MonthPicker.Previous aria-label="Previous year" {...s.arrow}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <path d="M10 4l-4 4 4 4" />
-          </svg>
-        </MonthPicker.Previous>
-        <MonthPicker.Heading {...s.heading} />
-        <MonthPicker.Next aria-label="Next year" {...s.arrow}>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <path d="M6 4l4 4-4 4" />
-          </svg>
-        </MonthPicker.Next>
-      </div>
-      <MonthPicker.Grid {...s.grid}>
-        <tbody>
-          <MonthPicker.Rows>
-            {(row) => (
-              <tr>
-                {row.map((each) => (
-                  <MonthPicker.Cell
-                    key={each.month}
-                    month={each.month}
-                    {...s.cell}
-                  >
-                    <MonthPicker.Month {...s.month}>
-                      {each.short}
-                    </MonthPicker.Month>
-                  </MonthPicker.Cell>
-                ))}
-              </tr>
-            )}
-          </MonthPicker.Rows>
-        </tbody>
-      </MonthPicker.Grid>
+    <div {...s.stack}>
+      <MonthPicker.Root locale="en-US" onValueChange={setMonth} {...s.root}>
+        <div {...s.header}>
+          <MonthPicker.Previous aria-label="Previous year" {...s.arrow}>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 4L6 8l4 4" />
+            </svg>
+          </MonthPicker.Previous>
+          <MonthPicker.Heading {...s.heading} />
+          <MonthPicker.Next aria-label="Next year" {...s.arrow}>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 4l4 4-4 4" />
+            </svg>
+          </MonthPicker.Next>
+        </div>
+        <MonthPicker.Grid {...s.grid}>
+          <tbody>
+            <MonthPicker.Rows>
+              {(row) => (
+                <tr>
+                  {row.map((each) => (
+                    <MonthPicker.Cell
+                      key={each.month}
+                      month={each.month}
+                      {...s.cell}
+                    >
+                      <MonthPicker.Month {...s.month}>
+                        {each.short}
+                      </MonthPicker.Month>
+                    </MonthPicker.Cell>
+                  ))}
+                </tr>
+              )}
+            </MonthPicker.Rows>
+          </tbody>
+        </MonthPicker.Grid>
+      </MonthPicker.Root>
       <p {...s.chosen}>
         {month
           ? `Starts in ${monthName.format(new Date(month))}`
           : "Pick a start month"}
       </p>
-    </MonthPicker.Root>
+    </div>
   )
 }

@@ -31,7 +31,7 @@ export default function Demo({
           <ColorPicker.ValueText {...s.value} />
         </Popover.Trigger>
         <Popover.Portal>
-          <Popover.Positioner sideOffset={8}>
+          <Popover.Positioner sideOffset={6}>
             <Popover.Popup aria-label="Brand colour" {...s.popup}>
               <ColorPicker.Area {...s.area}>
                 <ColorPicker.AreaThumb aria-label="Colour" {...s.areaThumb} />

@@ -1,10 +1,12 @@
 export default {
-  bar: "inline-flex gap-1 rounded-lg border border-line bg-surface p-1",
+  // A key that holds the menus' triggers, 0.25rem in.
+  bar: "inline-flex rounded-[0.625rem] border border-line bg-surface p-1",
+  // The bar's corner less its padding: concentric with it.
   trigger:
-    "m-0 cursor-pointer rounded-md border-0 bg-transparent px-3 py-1 font-medium text-ink hover:bg-raised focus-visible:outline-2 focus-visible:outline-ring data-popup-open:bg-raised",
+    "m-0 inline-flex h-7 cursor-pointer items-center rounded-md border border-transparent bg-transparent px-3 font-medium text-ink transition-[background-color] duration-150 ease-out hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:bg-raised data-popup-open:bg-raised",
   popup:
-    "min-w-44 origin-(--transform-origin) scale-100 rounded-lg border border-line bg-surface p-1 text-ink opacity-100 outline-none transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-  item: "flex cursor-default items-center justify-between gap-4 rounded-md px-2 py-1 outline-none select-none data-highlighted:bg-raised",
-  check: "text-quiet",
-  separator: "my-1 h-px bg-line",
+    "min-w-48 origin-(--transform-origin) rounded-[0.875rem] border border-line bg-surface p-1 text-ink shadow-float outline-none transition-[opacity,scale] duration-150 ease-out data-ending-style:scale-96 data-ending-style:opacity-0 data-starting-style:scale-96 data-starting-style:opacity-0",
+  item: "flex h-8 cursor-default items-center gap-2 rounded-[0.625rem] ps-2.5 pe-2 outline-none select-none data-highlighted:bg-raised",
+  check: "ms-auto flex",
+  separator: "-mx-1 my-1 h-px bg-line",
 }

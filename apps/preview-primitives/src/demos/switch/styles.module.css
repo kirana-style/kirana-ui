@@ -1,25 +1,29 @@
+/* A setting's row: its name, and the switch at the end. */
 .label {
   display: flex;
+  width: 14rem;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 0.625rem;
   color: var(--ink);
   font-weight: 500;
   cursor: pointer;
 }
 
 .switch {
-  display: flex;
-  width: 2.5rem;
-  height: 1.5rem;
+  display: inline-flex;
+  width: 2.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
   padding: 0.125rem;
   border-radius: 9999px;
-  background-color: var(--line);
+  background: var(--line);
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 .switch[data-checked] {
-  background-color: var(--accent);
+  background: var(--accent);
 }
 
 .switch:focus-visible {
@@ -27,16 +31,19 @@
   outline-offset: 2px;
 }
 
+/* A pill in a pill: 0.125rem in, round in both. Quiet while off, so it reads on the track. */
 .thumb {
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1rem;
+  height: 1rem;
   border-radius: 9999px;
-  background-color: var(--surface);
-  transition: translate 150ms ease;
+  background: var(--quiet);
+  transition-property: translate, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* As far as the track is wider than the thumb and its padding. */
 .thumb[data-checked] {
+  background: var(--surface);
   translate: 1rem 0;
 }

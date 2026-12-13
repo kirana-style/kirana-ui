@@ -3,7 +3,8 @@
  * against the built preview in a real browser:
  *
  * - **same**: the three stylings (CSS Modules, Tailwind, Kirana) compute the same, element for
- *   element, at rest and after the demo's first control is pressed;
+ *   element, at rest, with the first control focused from the keys (its ring), and after the
+ *   demo's first control is pressed;
  * - **still**: nothing moves when that control is pressed, hovered or right-clicked, nor after
  *   Escape.
  *
@@ -168,13 +169,21 @@ function read(frame: Frame): Promise<Read> {
               element.getBoundingClientRect().width <= 1))
         )
     )
+    // Tailwind writes every shadow as a list led by its ring's and inset's slots, each an empty
+    // shadow that draws nothing: what is drawn is the rest.
+    const drawn = (shadows: string) =>
+      shadows
+        .replaceAll(/rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(?:, )?/g, "")
+        .replace(/, $/, "") || "none"
     const tidy = (property: string, value: string) =>
       property === "border-radius" && parseFloat(value) >= 9999
         ? "full"
         : (property === "border" && value.startsWith("0px")) ||
             (property === "outline" && / none /.test(` ${value} `))
           ? "none"
-          : value
+          : property === "box-shadow"
+            ? drawn(value)
+            : value
     return {
       error: app?.childElementCount
         ? ""
@@ -221,9 +230,9 @@ async function open(page: Page, slug: string, stylings: readonly string[]) {
 }
 
 async function same(page: Page, slug: string): Promise<string[]> {
-  const frames = await open(page, slug, STYLINGS)
+  let frames = await open(page, slug, STYLINGS)
   const report: string[] = []
-  for (const state of ["at rest", "pressed"]) {
+  for (const state of ["at rest", "pressed", "focused"]) {
     if (state === "pressed") {
       for (const frame of frames)
         await frame.evaluate(
@@ -232,7 +241,20 @@ async function same(page: Page, slug: string): Promise<string[]> {
         )
       await page.waitForTimeout(700)
     }
-    const [css, ...others] = await Promise.all(frames.map(read))
+    // Focused from the keys, on frames drawn afresh, one at a time: a frame's ring is drawn only
+    // while the page's focus is in it, so each is read as soon as it has it.
+    const reads: Read[] = []
+    if (state === "focused") {
+      frames = await open(page, slug, STYLINGS)
+      for (const [at, frame] of frames.entries()) {
+        await page.locator(`iframe[name="${STYLINGS[at]}"]`).focus()
+        await page.keyboard.press("Tab")
+        await page.waitForTimeout(250)
+        reads.push(await read(frame))
+      }
+    }
+    const [css, ...others] =
+      state === "focused" ? reads : await Promise.all(frames.map(read))
     ;[css!, ...others].forEach(({ error }, at) => {
       if (error) report.push(`${state}: ${STYLINGS[at]} did not draw: ${error}`)
     })

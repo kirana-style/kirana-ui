@@ -1,68 +1,83 @@
 .root {
-  display: grid;
-  gap: 0.25rem;
-  width: 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 10rem;
 }
 
 .label {
+  color: var(--ink);
   font-weight: 500;
 }
 
-/* The input and its buttons, drawn as one control. */
+/* The input and its two buttons, drawn as one field. */
 .group {
   display: flex;
-  overflow: hidden;
+  height: 2.25rem;
+  align-items: center;
+  gap: 0;
+  padding: 0 0.25rem 0 0.25rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--surface);
+  color: var(--quiet);
+  transition: border-color 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
-.group[data-focused] {
+.group:hover {
+  border-color: var(--quiet);
+}
+
+.group:focus-within {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
+/* Inside the group, 0.25rem in: its corner less that, 0.375rem. */
 .step {
-  width: 2.25rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
   margin: 0;
   padding: 0;
-  border: 0 solid;
-  /* The group's corners, less its border: the focus ring follows them and is not cut. */
-  border-radius: calc(0.5rem - 1px);
+  border: 0;
+  border-radius: 0.375rem;
   background: transparent;
-  color: var(--ink);
+  color: var(--quiet);
   font: inherit;
   cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 .step:hover {
   background: var(--raised);
+  color: var(--ink);
 }
 
-.step:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
+.step:active {
+  background: var(--line);
 }
 
 /* At the least or the most the number can be. */
 .step[data-disabled] {
-  background: transparent;
-  color: var(--quiet);
   opacity: 0.5;
-  cursor: default;
+  pointer-events: none;
 }
 
 .input {
   flex: 1 1 0%;
   min-width: 0;
+  height: 100%;
   margin: 0;
-  padding: 0.5rem 0;
-  border: 0 solid;
-  border-radius: 0;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  outline-style: none;
+  outline: none;
 }

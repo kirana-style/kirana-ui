@@ -32,17 +32,18 @@ export default function Demo({
                 <TagsInput.ItemInput {...s.tagInput} />
                 <TagsInput.ItemRemove {...s.remove}>
                   <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                     {...s.icon}
                   >
-                    <path d="M6 6l12 12M18 6L6 18" />
+                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                   </svg>
                 </TagsInput.ItemRemove>
               </TagsInput.Item>

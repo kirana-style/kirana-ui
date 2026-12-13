@@ -66,11 +66,39 @@ export default function Demo({
         {...s.root}
       >
         <DataGrid.Header>
-          <DataGrid.Row {...s.row}>
+          <DataGrid.Row>
             <DataGrid.ColumnHeader {...s.column}>
               <DataGrid.SelectAll {...s.box}>
-                {every && "✓"}
-                {some && "–"}
+                {every && (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                )}
+                {some && (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 8h9" />
+                  </svg>
+                )}
               </DataGrid.SelectAll>
             </DataGrid.ColumnHeader>
             {SORTABLE.map(({ column, label }) => (
@@ -89,6 +117,8 @@ export default function Demo({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                     {...s.icon}
                   >
@@ -116,7 +146,21 @@ export default function Demo({
                   aria-label={`Select ${file.name}`}
                   {...s.box}
                 >
-                  {picks.includes(file.name) && "✓"}
+                  {picks.includes(file.name) && (
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3.5 8.5l3 3 6-7" />
+                    </svg>
+                  )}
                 </DataGrid.SelectRow>
               </DataGrid.Cell>
               <DataGrid.Cell {...s.cell}>{file.name}</DataGrid.Cell>

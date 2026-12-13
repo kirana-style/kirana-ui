@@ -11,7 +11,8 @@ export default function Demo({
     <Tooltip.Root delay={300}>
       <Tooltip.Trigger {...s.trigger}>Publish</Tooltip.Trigger>
       <Tooltip.Portal>
-        <Tooltip.Positioner sideOffset={8}>
+        {/* The arrow stands 7px past the edge: its tip is 3px off the trigger. */}
+        <Tooltip.Positioner sideOffset={10}>
           <Tooltip.Popup {...s.popup}>
             Everyone with the link can read it
             <Tooltip.Arrow {...s.arrow} />

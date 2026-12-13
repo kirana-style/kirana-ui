@@ -1,9 +1,9 @@
-/* The anatomy view: the live component with a named line to each of its parts. */
-html[data-view="anatomy"] body {
-  background-color: var(--raised);
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
+/*
+ * The anatomy view: the live component on its pane, each part named on the ground round it by a
+ * small pill, with a thin wire from the pill to the part. The ground is the docs' field, or the
+ * page's own quiet one (`frame.css`).
+ */
+@import "@fontsource-variable/jetbrains-mono";
 
 /* The picture is of the component at rest in its open state: nothing in it is mid-way. */
 html[data-view="anatomy"] body * {
@@ -12,14 +12,38 @@ html[data-view="anatomy"] body * {
 }
 
 #anatomy {
+  --anatomy-pane: light-dark(oklch(0.995 0.001 270), oklch(0.19 0.006 270));
+  --anatomy-ink: light-dark(oklch(0.19 0.006 270), oklch(0.96 0.002 270));
+  --anatomy-quiet: light-dark(oklch(0.47 0.006 270), oklch(0.72 0.006 270));
+  --anatomy-tile: light-dark(oklch(0.965 0.002 270), oklch(0.245 0.006 270));
+  --anatomy-blue: light-dark(oklch(0.52 0.21 268), oklch(0.76 0.13 266));
+  /* Fine and dark on every field, on a light casing where it crosses the pane. */
+  --anatomy-wire: oklch(0.24 0.02 270 / 0.6);
+  --anatomy-casing: oklch(1 0 0 / 0.6);
+  /* A part's outline: dark on a white pane, light on a dark one. */
+  --anatomy-outline: light-dark(
+    oklch(0.24 0.02 270 / 0.32),
+    oklch(1 0 0 / 0.36)
+  );
+  /* A small piece on a field: three pixels of glass, and a short fall. */
+  --anatomy-rim:
+    0 0 0 3px oklch(1 0 0 / 0.3), 0 8px 14px -8px oklch(0.2 0.02 270 / 0.32);
   position: fixed;
   inset: 0;
   z-index: 2147483647;
   pointer-events: none;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  line-height: 1;
-  color: var(--ink);
+  font-family:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--anatomy-ink);
+}
+
+/* On its own, on the quiet ground: a hairline in place of the glass, which is for a field. */
+html:not([data-framed]) #anatomy {
+  --anatomy-rim:
+    0 0 0 1px light-dark(oklch(0.19 0.006 270 / 0.09), oklch(1 0 0 / 0.1)),
+    0 8px 14px -8px oklch(0.2 0.02 270 / 0.32);
 }
 
 #anatomy svg {
@@ -32,10 +56,8 @@ html[data-view="anatomy"] body * {
 
 #anatomy .box {
   fill: transparent;
-  stroke: var(--ink);
+  stroke: var(--anatomy-outline);
   stroke-width: 1;
-  stroke-dasharray: 4 4;
-  opacity: 0.45;
   transition:
     opacity 150ms,
     stroke 150ms,
@@ -47,18 +69,28 @@ html[data-view="anatomy"] body * {
   opacity: 0;
 }
 
+#anatomy .casing {
+  fill: none;
+  stroke: var(--anatomy-casing);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: opacity 150ms;
+}
+
 #anatomy .line {
   fill: none;
-  stroke: var(--ink);
-  opacity: 0.55;
+  stroke: var(--anatomy-wire);
   stroke-width: 1;
+  stroke-linejoin: round;
   transition:
     opacity 150ms,
     stroke 150ms;
 }
 
 #anatomy .dot {
-  fill: var(--ink);
+  fill: var(--anatomy-ink);
+  stroke: var(--anatomy-pane);
+  stroke-width: 1.5;
   transition:
     opacity 150ms,
     fill 150ms;
@@ -66,23 +98,24 @@ html[data-view="anatomy"] body * {
 
 #anatomy .name {
   position: absolute;
-  padding: 5px 9px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: var(--anatomy-pane);
+  box-shadow: var(--anatomy-rim);
   white-space: nowrap;
   pointer-events: auto;
   cursor: default;
   user-select: text;
   transition:
     opacity 150ms,
-    border-color 150ms,
     color 150ms,
+    box-shadow 150ms,
     transform 150ms;
 }
 
-/* One part is looked at: it comes forward, and the others stand back. */
+/* One part is looked at: it comes forward in the one blue, and the others stand back. */
 #anatomy[data-active] .name,
+#anatomy[data-active] .casing,
 #anatomy[data-active] .line,
 #anatomy[data-active] .dot,
 #anatomy[data-active] .box {
@@ -94,48 +127,62 @@ html[data-view="anatomy"] body * {
 }
 
 #anatomy .name.active {
-  border-color: var(--ring);
-  color: var(--ring);
+  color: var(--anatomy-blue);
+  box-shadow:
+    inset 0 0 0 1px var(--anatomy-blue),
+    var(--anatomy-rim);
   transform: scale(1.06);
 }
 
 #anatomy .line.active {
-  stroke: var(--ring);
+  stroke: var(--anatomy-blue);
   stroke-width: 1.5;
 }
 
 #anatomy .dot.active {
-  fill: var(--ring);
+  fill: var(--anatomy-blue);
 }
 
 #anatomy .box.active {
-  stroke: var(--ring);
-  stroke-dasharray: none;
+  stroke: var(--anatomy-blue);
   stroke-width: 1.5;
-  fill: color-mix(in srgb, var(--ring) 12%, transparent);
+  fill: color-mix(in oklab, var(--anatomy-blue) 10%, transparent);
 }
 
+/* The parts not in the picture, on a strip of pane: words on a field stand on white. */
 #anatomy .rest {
   position: absolute;
-  inset-inline: 12px;
   bottom: 10px;
+  left: 12px;
   display: flex;
+  max-width: calc(100% - 24px);
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  color: var(--quiet);
+  padding: 6px 6px 6px 12px;
+  border-radius: 14px;
+  background: var(--anatomy-pane);
+  box-shadow: var(--anatomy-rim);
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--anatomy-quiet);
   pointer-events: auto;
   user-select: text;
 }
 
+#anatomy .rest:empty {
+  display: none;
+}
+
 #anatomy .rest code {
-  padding: 3px 6px;
-  border: 1px dashed var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: var(--anatomy-tile);
+  color: var(--anatomy-ink);
+  font-family:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,21 +5,74 @@
   gap: 1rem;
 }
 
-.start {
+/* What every button here shares: the key's corner, its weight and its ring. */
+.start,
+.back,
+.next {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 0.5rem 0.75rem;
+  padding: 0 0.875rem;
   border: 1px solid var(--accent);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
-.start:focus-visible {
+.start:focus-visible,
+.back:focus-visible,
+.next:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* The primary action: ink on white. */
+.start:hover,
+.next:hover {
+  opacity: 0.9;
+}
+
+.start:active,
+.next:active {
+  opacity: 0.8;
+}
+
+/* In the popup, a dense place: the small buttons. */
+.back,
+.next {
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+}
+
+/* Outlined, on the surface. */
+.back {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.back:hover {
+  background: var(--raised);
+}
+
+.back:active {
+  background: var(--line);
+}
+
+/* On the first step there is nowhere to go back to. */
+.back[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 .targets {
@@ -27,7 +80,7 @@
   gap: 0.5rem;
 }
 
-/* What the tour points at, one after the other. */
+/* What the tour points at, one after the other: pills. */
 .target {
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--line);
@@ -39,13 +92,12 @@
 
 /*
  * A layer over the page. The hole over the step's target is a box placed by the variables the
- * part writes, its shadow dimming everything around it.
+ * part writes, its shadow dimming everything around it. Round a pill, it is a pill.
  */
 .spotlight {
   position: fixed;
   inset: 0;
-  opacity: 1;
-  transition: opacity 150ms ease;
+  transition: opacity 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 .spotlight::before {
@@ -55,12 +107,12 @@
   left: var(--spotlight-left);
   width: var(--spotlight-width);
   height: var(--spotlight-height);
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.4);
   /* From one target to the next, the hole moves. */
   transition-property: top, left, width, height;
   transition-duration: 200ms;
-  transition-timing-function: ease;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* What it animates in from, and out to. */
@@ -69,18 +121,18 @@
   opacity: 0;
 }
 
+/* A popover of words: 1rem in, so what it holds keeps its own corners. */
 .popup {
   width: 16rem;
   padding: 1rem;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
-  outline-style: none;
+  box-shadow: var(--shadow);
+  outline: none;
   /* Grow from the point nearest the target. */
   transform-origin: var(--transform-origin);
-  opacity: 1;
-  scale: 1;
   transition-property: opacity, scale;
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -90,51 +142,36 @@
 .popup[data-starting-style],
 .popup[data-ending-style] {
   opacity: 0;
-  scale: 0.95;
+  scale: 0.96;
 }
 
-/*
- * A square turned on its corner, half of it past the popup's edge. The part places it along
- * that edge; which edge is the side the popup is on, and the two borders drawn are the ones
- * that face the target.
- */
+/* A square turned on its corner, in the popup's fill, its hairline on the sides away from it. */
 .arrow {
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 1px solid transparent;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--line);
   background: var(--surface);
   rotate: 45deg;
 }
 
+/* Under its target: on the popup's top edge, its hairline up. */
 .arrow[data-side="bottom"] {
-  top: -0.25rem;
-  border-top-color: var(--line);
-  border-left-color: var(--line);
+  top: -0.3125rem;
+  border-right: 0;
+  border-bottom: 0;
 }
 
 .arrow[data-side="top"] {
-  bottom: -0.25rem;
-  border-right-color: var(--line);
-  border-bottom-color: var(--line);
-}
-
-.arrow[data-side="left"] {
-  right: -0.25rem;
-  border-top-color: var(--line);
-  border-right-color: var(--line);
-}
-
-.arrow[data-side="right"] {
-  left: -0.25rem;
-  border-bottom-color: var(--line);
-  border-left-color: var(--line);
+  bottom: -0.3125rem;
+  border-top: 0;
+  border-left: 0;
 }
 
 .title {
   margin: 0;
   font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
-  line-height: 1.5;
 }
 
 .description {
@@ -148,47 +185,11 @@
   gap: 0.5rem;
 }
 
+/* The step's number keeps its width as it changes. */
 .count {
   margin-inline-end: auto;
   color: var(--quiet);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
   font-variant-numeric: tabular-nums;
-}
-
-.back,
-.next {
-  margin: 0;
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.5rem;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.back:focus-visible,
-.next:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.back {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.back:hover:not([data-disabled]) {
-  background: var(--raised);
-}
-
-/* On the first step there is nowhere to go back to. */
-.back[data-disabled] {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.next {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
 }

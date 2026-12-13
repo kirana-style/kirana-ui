@@ -1,0 +1,57 @@
+/*
+ * The page a demo stands on, in every styling and raw: none of it is the example's, so none of it
+ * is in the code a reader copies. In the docs the frame is transparent over a field of colour,
+ * which the docs' card draws; opened on its own, the page has a quiet ground of its own. The demo
+ * stands on one white pane with a rim of glass, as the site's figures do.
+ */
+:root {
+  /* The scheme the docs page has, so the frame stays transparent over its field. */
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+html:not([data-framed]) body {
+  background-color: light-dark(oklch(0.965 0.002 270), oklch(0.155 0.004 270));
+}
+
+/* Centred by its own box, never by `<body>`: a popup is drawn at the end of the body. */
+#app {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+#stage {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 0.875rem;
+  background-color: light-dark(oklch(0.995 0.001 270), oklch(0.19 0.006 270));
+  /* Six pixels of glass, a hairline of light on it, and one neutral fall. */
+  box-shadow:
+    0 0 0 6px oklch(1 0 0 / 0.3),
+    0 0 0 7px oklch(1 0 0 / 0.42),
+    0 34px 56px -28px oklch(0.2 0.02 270 / 0.32);
+}
+
+/* On its own, on the quiet ground: a hairline in place of the glass, which is for a field. */
+html:not([data-framed]) #stage {
+  box-shadow:
+    0 0 0 1px light-dark(oklch(0.19 0.006 270 / 0.09), oklch(1 0 0 / 0.1)),
+    0 34px 56px -28px oklch(0.2 0.02 270 / 0.32);
+}
+
+/* A phone's frame: less air round the pane, so a demo keeps its own width longer. */
+@media (max-width: 30rem) {
+  #app {
+    padding: 14px;
+  }
+
+  #stage {
+    padding: 1rem;
+  }
+}
