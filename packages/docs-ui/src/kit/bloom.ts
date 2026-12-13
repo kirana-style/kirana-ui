@@ -261,6 +261,14 @@ export function wayOf(name: string) {
   return field[nameOf(name)]
 }
 
+/** The colourways a set takes in turn, in the order `wayAt` gives them. */
+export const WAYS: readonly Colourway[] = NAMES
+
+/** The field at a place in a set: the colourways in turn, so neighbours never share one. */
+export function wayAt(place: number) {
+  return field[NAMES[Math.abs(Math.trunc(place)) % NAMES.length] ?? "ember"]
+}
+
 /**
  * One colour that stands for a colourway where a field would be too much: a glyph in a menu, a
  * label over a list. Each is dark enough to read on the page by day, and light enough by night.

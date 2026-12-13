@@ -1,8 +1,15 @@
+/* The year picker, and the note under it. */
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+/* A panel: its keys sit 0.5rem in, so their corner is 0.875rem less 0.5rem. */
 .root {
-  width: fit-content;
-  padding: 0.75rem;
+  padding: 0.5rem;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
 }
@@ -11,36 +18,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
 }
 
 .heading {
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
+/* The arrows and the years are one key, a calendar's day. */
 .arrow,
 .year {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   padding: 0;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 0.375rem;
   background: transparent;
   color: var(--ink);
   font: inherit;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
-/* A flex box, to put the chevron in the middle of the square. */
-.arrow {
-  display: flex;
-  width: 2rem;
-  height: 2rem;
-  align-items: center;
-  justify-content: center;
-}
-
+/* Three to a row, as wide as seven days. */
 .year {
-  width: 4rem;
-  height: 2.5rem;
+  width: 5.25rem;
 }
 
 .arrow:hover,
@@ -48,10 +57,22 @@
   background: var(--raised);
 }
 
+.arrow:active,
+.year:active {
+  background: var(--line);
+}
+
 .arrow:focus-visible,
 .year:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+.arrow:disabled,
+.arrow[data-disabled],
+.year[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
 .grid {
@@ -62,8 +83,10 @@
   padding: 0;
 }
 
-.year[data-today] {
-  font-weight: 700;
+/* This year is outlined, the chosen one filled. */
+.year[data-today]:not([data-selected]) {
+  border-color: var(--line);
+  font-weight: 500;
 }
 
 .year[data-selected] {
@@ -72,7 +95,8 @@
 }
 
 .chosen {
-  margin: 0.5rem 0 0;
+  margin: 0;
   color: var(--quiet);
-  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
 }

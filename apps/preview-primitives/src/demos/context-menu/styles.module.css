@@ -1,3 +1,4 @@
+/* The area a right click opens the menu in: a box, its edge dashed. */
 .area {
   display: flex;
   width: 16rem;
@@ -7,9 +8,11 @@
   justify-content: center;
   gap: 0.25rem;
   border: 1px dashed var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   color: var(--ink);
+  font-weight: 500;
   user-select: none;
+  transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 .area[data-popup-open] {
@@ -18,44 +21,53 @@
 
 .hint {
   color: var(--quiet);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25rem;
 }
 
+/* It floats over the page, and grows from where the pointer was. */
 .popup {
-  min-width: 10rem;
+  min-width: 12rem;
   padding: 0.25rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
+  box-shadow: var(--shadow);
+  outline: none;
   transform-origin: var(--transform-origin);
-  transition:
-    opacity 150ms cubic-bezier(0, 0, 0.2, 1),
-    scale 150ms cubic-bezier(0, 0, 0.2, 1);
+  transition-property: opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
-/* What the menu animates in from, and out to. */
+/* What it animates in from, and out to. */
 .popup[data-starting-style],
 .popup[data-ending-style] {
   opacity: 0;
-  scale: 0.95;
-}
-
-.popup:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  scale: 0.96;
 }
 
 .item {
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.375rem;
+  display: flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 0.625rem;
+  /* The popup's corner less its padding: concentric with it. */
+  border-radius: 0.625rem;
   cursor: default;
+  user-select: none;
+  outline: none;
 }
 
+/* The item the pointer or the keyboard is on. */
 .item[data-highlighted] {
   background: var(--raised);
 }
 
+/* Across the whole popup, through its padding. */
 .separator {
   height: 1px;
   margin: 0.25rem -0.25rem;

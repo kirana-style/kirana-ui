@@ -1,5 +1,5 @@
 export default {
-  group: "flex gap-0.5 rounded-lg border border-line bg-surface p-0.5",
+  group: "inline-flex rounded-[0.625rem] bg-raised p-1",
   toggle:
-    "cursor-pointer rounded-md border-0 bg-transparent px-3 py-1 font-medium text-quiet hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-pressed:bg-accent data-pressed:text-on-accent",
+    "m-0 h-7 cursor-pointer rounded-md border border-transparent bg-transparent px-3 font-medium text-quiet transition-[background-color,border-color,color] duration-150 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-pressed:border-line data-pressed:bg-surface data-pressed:text-ink",
 }

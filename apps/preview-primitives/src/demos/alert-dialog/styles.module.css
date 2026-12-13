@@ -1,33 +1,24 @@
+/* What every button here shares: the key's size, its corner and its ring. */
 .trigger,
 .cancel,
 .confirm {
-  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-}
-
-.trigger {
-  color: var(--danger);
-}
-
-.trigger:hover,
-.cancel:hover {
-  background: var(--raised);
-}
-
-.confirm {
-  border-color: var(--danger);
-  background: var(--danger);
-  color: var(--surface);
-}
-
-.confirm:hover {
-  opacity: 0.9;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .trigger:focus-visible,
@@ -37,28 +28,60 @@
   outline-offset: 2px;
 }
 
+/* Outlined, on the surface; the trigger says in red what it leads to. */
+.trigger {
+  color: var(--danger);
+}
+
+.trigger:hover,
+.cancel:hover {
+  background: var(--raised);
+}
+
+.trigger:active,
+.cancel:active {
+  background: var(--line);
+}
+
+/* The primary action, in the colour of danger. */
+.confirm {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-accent);
+}
+
+.confirm:hover {
+  opacity: 0.9;
+}
+
+.confirm:active {
+  opacity: 0.8;
+}
+
 .backdrop {
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 0.4);
-  transition: opacity 150ms ease-out;
+  transition: opacity 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
+/* It floats over the page: the shadow of what floats. */
 .popup {
   position: fixed;
-  inset: 0;
+  top: 50%;
+  left: 50%;
   width: 22rem;
   max-width: calc(100vw - 2rem);
-  height: fit-content;
-  margin: auto;
-  padding: 1.25rem;
+  padding: 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
-  transition:
-    opacity 150ms ease-out,
-    scale 150ms ease-out;
+  box-shadow: var(--shadow);
+  translate: -50% -50%;
+  transition-property: opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* What they animate in from, and out to. */
@@ -70,12 +93,13 @@
 .popup[data-starting-style],
 .popup[data-ending-style] {
   opacity: 0;
-  scale: 0.95;
+  scale: 0.96;
 }
 
 .title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
 }
 
@@ -88,5 +112,5 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }

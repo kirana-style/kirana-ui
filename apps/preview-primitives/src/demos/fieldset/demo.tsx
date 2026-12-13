@@ -13,11 +13,11 @@ export default function Demo({
       <Fieldset.Legend {...s.legend}>Shipping address</Fieldset.Legend>
       <Field.Root name="street" {...s.field}>
         <Field.Label {...s.label}>Street</Field.Label>
-        <Field.Control placeholder="12 Harbour Road" {...s.control} />
+        <Field.Control placeholder="House number and street" {...s.control} />
       </Field.Root>
       <Field.Root name="city" {...s.field}>
         <Field.Label {...s.label}>City</Field.Label>
-        <Field.Control placeholder="Lisbon" {...s.control} />
+        <Field.Control placeholder="Town or city" {...s.control} />
       </Field.Root>
     </Fieldset.Root>
   )

@@ -2,17 +2,17 @@ import { Autocomplete } from "@kirana-ui/react/autocomplete"
 
 import type { Styles } from "../../styled.ts"
 
-const CITIES = [
-  "Amsterdam",
-  "Barcelona",
-  "Berlin",
-  "Copenhagen",
-  "Lisbon",
-  "London",
-  "Madrid",
-  "Paris",
-  "Rome",
-  "Vienna",
+const COLOURS = [
+  "Amber",
+  "Coral",
+  "Crimson",
+  "Emerald",
+  "Indigo",
+  "Ivory",
+  "Lavender",
+  "Olive",
+  "Teal",
+  "Violet",
 ]
 
 export default function Demo({
@@ -21,21 +21,21 @@ export default function Demo({
   s: Styles<"label" | "input" | "popup" | "item" | "empty">
 }) {
   return (
-    <Autocomplete.Root name="city" openOnInputClick>
+    <Autocomplete.Root name="colour" openOnInputClick>
       <label {...s.label}>
-        City
-        <Autocomplete.Input placeholder="Where to?" {...s.input} />
+        Colour
+        <Autocomplete.Input placeholder="Type a colour" {...s.input} />
       </label>
       <Autocomplete.Portal>
-        <Autocomplete.Positioner sideOffset={4}>
-          <Autocomplete.Popup aria-label="Cities" {...s.popup}>
-            {CITIES.map((each) => (
+        <Autocomplete.Positioner sideOffset={6}>
+          <Autocomplete.Popup aria-label="Colours" {...s.popup}>
+            {COLOURS.map((each) => (
               <Autocomplete.Item key={each} value={each} {...s.item}>
                 {each}
               </Autocomplete.Item>
             ))}
             <Autocomplete.Empty {...s.empty}>
-              No city by that name
+              No colour by that name
             </Autocomplete.Empty>
           </Autocomplete.Popup>
         </Autocomplete.Positioner>

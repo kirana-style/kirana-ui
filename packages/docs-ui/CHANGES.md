@@ -272,8 +272,8 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   `docs-page.tsx` (the breadcrumb) read it where they read `tabs`: a second product documented
   under the same URLs has a chrome of its own, the layout the same.
 - **`::anatomy` and `::props`** (`markdown/anatomy.tsx`, `markdown/props-table.tsx`), for the
-  primitives' component pages: a component's parts as nested frames, each inside the part that
-  holds it, with the parts the picture leaves out listed under it; and its props one to a row, the
+  primitives' component pages: a component's parts as an outline, a row each, indented under the
+  part that holds it, with the parts the picture leaves out listed under it; and its props one to a row, the
   type and default beside the name and the description below, so a long type is never a column
   that squeezes the text.
 - **`::start:primitive-demo`** (`markdown/primitive-demo.tsx`): one card for a primitive's
@@ -282,9 +282,16 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   then that choice's files as tabs over the one that is read, with its copy button, and the code
   can be put away. The block's content is the code, one fenced block a file, its title saying
   whose it is (`React · CSS Modules · demo.tsx`); `CodeSource` in `code-block.tsx` draws a
-  file's highlighted source without the code block's own card.
+  file's highlighted source without the code block's own card. The frame is transparent over a
+  field in the component's colourway (`wayOf` its name), and the demo stands on a pane in it.
 - **`::anatomy` has two views** when it is given a `demo`: the picture (the live component,
-  opened, with a named line to each part, in a frame) and the structure (the nested frames).
+  opened, with a named line to each part, in a frame over the same field) and the structure
+  (the outline on one quiet tile, guide lines from a part down to the parts inside it, the names
+  in JetBrains Mono, loaded when the figure is drawn, the notes as small quiet pills, a part with
+  no element named in a dashed pill).
+- `kit/bloom.ts`: `WAYS` and `wayAt(place)`, the colourways a set takes in turn. The primitives'
+  demo card and anatomy take theirs from the component's place among the components (`place`,
+  written by the generator), so neighbouring pages never share one.
 - **`::start:picker`** around a tab group (`markdown/tabs.tsx`): one picker in place of the row of
   tabs, each choice with its framework's mark, for a choice made once for the page.
 - **A default that is not the first** (`defaultVariant` in docs-core's config,

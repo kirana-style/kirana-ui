@@ -13,7 +13,7 @@ export default function Demo({
     <Menu.Root>
       <Menu.Trigger {...s.trigger}>Options</Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner sideOffset={4}>
+        <Menu.Positioner sideOffset={6}>
           <Menu.Popup {...s.popup}>
             <Menu.Item {...s.item}>Rename</Menu.Item>
             <Menu.Item {...s.item}>Duplicate</Menu.Item>
@@ -28,7 +28,19 @@ export default function Demo({
             >
               Pinned
               <Menu.CheckboxItemIndicator {...s.indicator}>
-                ✓
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3.5 8.5l3 3 6-7" />
+                </svg>
               </Menu.CheckboxItemIndicator>
             </Menu.CheckboxItem>
             <Menu.Separator {...s.separator} />

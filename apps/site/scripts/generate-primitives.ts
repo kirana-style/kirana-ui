@@ -124,7 +124,15 @@ const DESCRIPTIONS: Record<string, string> = {
  * A demo's frame, in pixels, where the usual one is too short for what the demo opens: a popup
  * with no room under its trigger would give the frame a scrollbar and move the demo.
  */
-const HEIGHTS: Record<string, number> = { "color-picker": 560, tour: 480 }
+const HEIGHTS: Record<string, number> = {
+  "color-picker": 560,
+  tour: 480,
+  "date-picker": 690,
+  menu: 480,
+  "navigation-menu": 460,
+  combobox: 550,
+  autocomplete: 580,
+}
 
 /** A name as it is said: `AlertDialog` is "Alert Dialog". */
 const TITLES: Record<string, string> = { Otp: "OTP", QrCode: "QR Code" }
@@ -499,7 +507,7 @@ keywords: [${[title(name).toLowerCase(), "primitive", "headless", "unstyled"].jo
 ${
   styled
     ? `
-<!-- ::start:primitive-demo demo="${slug}"${HEIGHTS[slug] ? ` height="${HEIGHTS[slug]}"` : ""} source="${REPOSITORY}/tree/main/apps/preview-primitives/src/demos/${slug}" -->
+<!-- ::start:primitive-demo demo="${slug}" place="${order - 1}"${HEIGHTS[slug] ? ` height="${HEIGHTS[slug]}"` : ""} source="${REPOSITORY}/tree/main/apps/preview-primitives/src/demos/${slug}" -->
 
 ${[
   fence('tsx title="React · CSS Modules · demo.tsx"', styled.css.component),
@@ -538,7 +546,7 @@ ${[
 ${imports}
 ${
   drawn
-    ? `\n## Anatomy\n\nHow its parts go together: as a picture of the component itself, and as the structure you write. A dashed part draws no element; "optional" is a wrapper you may leave out; "once for each" is a part written for every entry.\n\n<!-- ::anatomy tree="${drawn.text}" rest="${drawn.rest.join(",")}"${styled ? ` demo="${slug}"` : ""} -->\n`
+    ? `\n## Anatomy\n\nHow its parts go together: as a picture of the component itself, and as the structure you write. A dashed name is a part that draws no element; "optional" is a wrapper you may leave out; "once for each" is a part written for every entry.\n\n<!-- ::anatomy tree="${drawn.text}" rest="${drawn.rest.join(",")}"${styled ? ` demo="${slug}" place="${order - 1}"` : ""} -->\n`
     : ""
 }${names ? `\n### What each part is called\n\n${names}\n` : ""}
 ${api(name, own.body)}

@@ -2,18 +2,19 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  width: 14rem;
+  width: 16rem;
   color: var(--ink);
 }
 
+/* A key-sized card: its handle sits 0.25rem in, so its corner is 0.625rem less 0.25rem. */
 .item {
   display: flex;
+  height: 2.25rem;
   align-items: center;
   gap: 0.5rem;
-  padding-block: 0.25rem;
-  padding-inline: 0.25rem 0.75rem;
+  padding: 0 0.875rem 0 0.25rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   user-select: none;
   /* While a task is dragged, each one is drawn where the list says, nothing in the page moving. */
@@ -21,7 +22,7 @@
     var(--sortable-list-item-offset-y, 0);
   transition-property: none;
   transition-duration: 150ms;
-  transition-timing-function: ease;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* The others glide to make room; the dragged one follows the pointer, and a drop does not glide. */
@@ -29,23 +30,22 @@
   transition-property: translate;
 }
 
-/* Picked up, by the pointer or the keys: drawn over the others. */
+/* Picked up, by the pointer or the keys: it floats over the others. */
 .item[data-dragging] {
   z-index: 1;
-  border-color: var(--quiet);
-  background: var(--raised);
+  box-shadow: var(--shadow);
 }
 
 .handle {
-  display: flex;
-  width: 1.5rem;
-  height: 2rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   margin: 0;
   padding: 0;
-  border: 0 solid;
+  border: 0;
   border-radius: 0.375rem;
   background: transparent;
   color: var(--quiet);
@@ -53,21 +53,24 @@
   cursor: grab;
   /* A finger on the handle drags the task; on the rest of it, it scrolls the page. */
   touch-action: none;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
-.handle:hover {
+.handle:hover,
+.handle[data-dragging] {
   background: var(--raised);
   color: var(--ink);
 }
 
 .handle[data-dragging] {
-  color: var(--ink);
   cursor: grabbing;
 }
 
 .handle:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 0;
+  outline-offset: 2px;
 }
 
 /* What a screen reader is told at each step: out of sight, but in the page. */

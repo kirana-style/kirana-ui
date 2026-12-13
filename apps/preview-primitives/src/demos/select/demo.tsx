@@ -20,6 +20,8 @@ export default function Demo({
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
           {...s.icon}
         >
@@ -27,12 +29,26 @@ export default function Demo({
         </svg>
       </Select.Trigger>
       <Select.Portal>
-        <Select.Positioner sideOffset={4}>
+        <Select.Positioner sideOffset={6}>
           <Select.Popup {...s.popup}>
             {FRUITS.map((fruit) => (
               <Select.Item key={fruit} value={fruit} {...s.item}>
                 <Select.ItemText>{fruit}</Select.ItemText>
-                <Select.ItemIndicator {...s.indicator}>✓</Select.ItemIndicator>
+                <Select.ItemIndicator {...s.indicator}>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                </Select.ItemIndicator>
               </Select.Item>
             ))}
           </Select.Popup>

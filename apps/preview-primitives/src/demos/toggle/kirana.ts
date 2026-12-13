@@ -3,29 +3,35 @@ import { css } from "@kirana-style/core"
 import { theme } from "../../tokens.ts"
 
 export default {
-  // It stays pressed until it is pressed again: `[data-pressed]` says so.
+  // The quiet button, square: a fill under the pointer, and while it is pressed.
   toggle: css({
-    display: "flex",
+    display: "inline-flex",
     width: "2.25rem",
     height: "2.25rem",
     alignItems: "center",
     justifyContent: "center",
+    margin: "0",
     padding: "0",
     borderWidth: "1px",
     borderStyle: "solid",
-    borderColor: { base: theme.line, "[data-pressed]": theme.accent },
-    borderRadius: "0.5rem",
+    // It stays pressed until it is pressed again.
+    borderColor: { base: "transparent", "[data-pressed]": theme.line },
+    borderRadius: "0.625rem",
     backgroundColor: {
-      base: theme.surface,
+      base: "transparent",
       ":hover": theme.raised,
-      "[data-pressed]": theme.accent,
+      ":active": theme.line,
+      "[data-pressed]": theme.raised,
     },
-    color: { base: theme.ink, "[data-pressed]": theme.onAccent },
+    color: theme.ink,
     fontFamily: "inherit",
     fontSize: "inherit",
     lineHeight: "inherit",
-    fontWeight: "700",
+    fontWeight: "600",
     cursor: "pointer",
+    transitionProperty: "background-color, border-color",
+    transitionDuration: "150ms",
+    transitionTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
     outlineWidth: "2px",
     outlineStyle: { base: "none", ":focus-visible": "solid" },
     outlineColor: theme.ring,

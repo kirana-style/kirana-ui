@@ -55,9 +55,11 @@ export default function Demo({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M4 4l8 8M12 4l-8 8" />
+                  <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
                 </svg>
               </FileUpload.ItemRemove>
             </FileUpload.Item>

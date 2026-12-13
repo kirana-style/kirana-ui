@@ -1,3 +1,4 @@
+/* A label over its control, a hint under it. */
 .field {
   display: grid;
   justify-items: start;
@@ -5,23 +6,23 @@
 }
 
 .label {
+  color: var(--ink);
   font-weight: 500;
 }
 
 .root {
   display: flex;
-  gap: 0.25rem;
 }
 
-/* The star itself is the empty one; the filled one is drawn over it. */
+/* An item is a small key holding its star; the filled star is drawn over the empty one. */
 .star {
   position: relative;
-  width: 1.5rem;
-  border-radius: 0.375rem;
-  color: var(--line);
-  font-size: 1.5rem;
-  line-height: 1;
-  text-align: center;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
   cursor: pointer;
   user-select: none;
 }
@@ -31,25 +32,41 @@
   outline-offset: 2px;
 }
 
-.star::before {
-  content: "★";
+.empty,
+.full {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.empty {
+  color: var(--quiet);
+}
+
+.full {
   position: absolute;
   inset: 0;
+  margin: auto;
   color: var(--accent);
+  fill: currentColor;
   opacity: 0;
+  transition: opacity 150ms cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* Up to the value held, or the one the pointer is over. */
-.star[data-filled]::before {
+.star[data-filled] > .full {
   opacity: 1;
 }
 
 /* The star the value fills by half: only its first half is drawn filled. */
-.star[data-half]::before {
+.star[data-half] > .full {
   clip-path: inset(0 50% 0 0);
 }
 
 .hint {
   margin: 0;
   color: var(--quiet);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
 }

@@ -1607,9 +1607,17 @@ from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
   demo is held still: nothing above a popup moves when it opens. `vp run primitives:demos`
   builds the preview and checks both in a real browser (`scripts/primitives-demo-checks.ts`);
   CI runs it when the demos' app changes.
+- **A demo stands on a pane in front of a field.** The card's frame is transparent over a field
+  in the component's colourway (taken in turn by its place among the components, `place` and
+  `wayAt`, so neighbouring pages never share one), and the preview page puts the demo on one
+  white pane with a rim of glass (`apps/preview-primitives/src/frame.css`, which no styling's
+  code includes); opened on its own, the page has a quiet ground and the pane a hairline.
 - **The anatomy has a picture and a structure.** The picture is the demo itself, opened, with a
-  named line to each part (`?view=anatomy`), read from the elements the component draws; the
-  structure is the nested frames the generator reads from the custom-element example. Both name
+  named line to each part (`?view=anatomy`), read from the elements the component draws (the
+  library's parts only, never a component of the demo's own), each outline concentric with its
+  part; the
+  structure is an outline (a row a part, indented under the part it is written in) the generator
+  reads from the custom-element example. Both name
   the parts they do not show.
 - **A component's one-line description** is in `generate-primitives.ts` (`DESCRIPTIONS`); a new
   component without one fails the generation.

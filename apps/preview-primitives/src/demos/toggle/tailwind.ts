@@ -1,4 +1,4 @@
 export default {
   toggle:
-    "flex size-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface p-0 font-bold text-ink hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-pressed:border-accent data-pressed:bg-accent data-pressed:text-on-accent",
+    "m-0 inline-flex size-9 cursor-pointer items-center justify-center rounded-[0.625rem] border border-transparent bg-transparent p-0 font-semibold text-ink transition-[background-color,border-color] duration-150 ease-out hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:bg-line data-pressed:border-line data-pressed:bg-raised",
 }

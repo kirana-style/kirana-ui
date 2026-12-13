@@ -11,7 +11,7 @@ export default function Demo({
     <Popover.Root>
       <Popover.Trigger {...s.trigger}>Notifications</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Positioner sideOffset={8}>
+        <Popover.Positioner sideOffset={6}>
           <Popover.Popup {...s.popup}>
             <Popover.Title {...s.title}>Notifications</Popover.Title>
             <Popover.Description {...s.description}>

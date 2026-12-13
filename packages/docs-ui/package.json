@@ -5,6 +5,7 @@
   "private": true,
   "description": "The layout of the docs framework, copied from the Kirana repository (CHANGES.md lists every change made here): docs shell with section tabs, sidebar, table of contents, copy-page menu, code blocks and markdown components, styled with Kirana and drawn with the registry's components.",
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "catalog:",
     "@hugeicons/core-free-icons": "catalog:",
     "@kirana-style/core": "catalog:",
     "@kirana-style/preset-scales": "catalog:",

@@ -8,7 +8,9 @@
  * The block's content is the code itself, one fenced block a file, its title saying whose it
  * is: `React · CSS Modules · demo.tsx`, `Vue · Example · Demo.vue`. The frame is a page of the
  * primitives' preview app (`/preview/primitives/?demo=…&style=…`), which loads that one styling's
- * stylesheet and no other.
+ * stylesheet and no other. It is transparent over a field in the component's colourway, and the
+ * demo stands on a pane in it: `place`, the component's place among the components, takes the
+ * colourways in turn (`wayAt`), so neighbouring pages never share one.
  */
 import { Children, isValidElement, useEffect, useState } from "react"
 import { css } from "@kirana-style/core"
@@ -22,6 +24,7 @@ import {
 } from "@workspace/registry/bases/react-base/ui/select"
 import { BrandIcon } from "../brand-icon.tsx"
 import { FRAMEWORK_LOGOS } from "../framework-logos.ts"
+import { field, wayAt, wayOf } from "../kit/bloom.ts"
 import {
   alpha,
   fontFamily,
@@ -60,11 +63,12 @@ const styles = {
     borderRadius: radius.xl,
     overflow: "hidden",
   }),
+  // The frame's page is transparent: the field shows through it, round the demo's pane.
   frame: css({
     display: "block",
     width: "100%",
     borderWidth: "0",
-    backgroundColor: theme.background,
+    backgroundColor: "transparent",
   }),
   bar: css({
     ...rule,
@@ -193,11 +197,14 @@ function Framework({ name }: { name: string }) {
 
 export function PrimitiveDemo({
   demo = "",
-  height = "380",
+  place,
+  height = "420",
   source,
   children,
 }: {
   demo?: string
+  /** The component's place among the components, from 0: its colourway. */
+  place?: string
   height?: string
   /** The demo's files in the repository. */
   source?: string
@@ -232,14 +239,16 @@ export function PrimitiveDemo({
   const frame = `/preview/primitives/?demo=${encodeURIComponent(demo)}&style=${styling}`
   return (
     <div sx={styles.card} data-slot="primitive-demo">
-      <iframe
-        // A page of its own a styling: a new frame, so no stylesheet of the last one is left.
-        key={styling}
-        sx={styles.frame}
-        style={{ height: `${height}px` }}
-        src={frame}
-        title={`${demo}, ${label}`}
-      />
+      <div sx={[field.base, place ? wayAt(Number(place)) : wayOf(demo)]}>
+        <iframe
+          // A page of its own a styling: a new frame, so no stylesheet of the last one is left.
+          key={styling}
+          sx={styles.frame}
+          style={{ height: `${height}px` }}
+          src={frame}
+          title={`${demo}, ${label}`}
+        />
+      </div>
       <div sx={styles.bar}>
         <span sx={styles.label}>Framework</span>
         <Select

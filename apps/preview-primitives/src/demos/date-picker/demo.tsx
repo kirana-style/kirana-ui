@@ -1,4 +1,5 @@
 import { DatePicker } from "@kirana-ui/react/date-picker"
+import { useRef } from "react"
 
 import type { Styles } from "../../styled.ts"
 
@@ -13,13 +14,15 @@ export default function Demo({
     | "popup"
     | "header"
     | "heading"
-    | "nav"
+    | "arrow"
     | "grid"
     | "weekday"
     | "cell"
     | "day"
   >
 }) {
+  // The calendar opens under the whole field, not only under its button.
+  const control = useRef<HTMLDivElement>(null)
   return (
     <DatePicker.Root
       locale="en-US"
@@ -27,7 +30,7 @@ export default function Demo({
       defaultValue="2026-03-14"
       fixedWeeks
     >
-      <div {...s.control}>
+      <div ref={control} {...s.control}>
         <DatePicker.Field {...s.field} aria-label="Due date">
           <DatePicker.Segments>
             {(segment) => (
@@ -37,15 +40,28 @@ export default function Demo({
           <DatePicker.Input />
         </DatePicker.Field>
         <DatePicker.Trigger {...s.trigger} aria-label="Pick a day">
-          ▾
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2.5" y="3.5" width="11" height="10" rx="2" />
+            <path d="M2.5 7h11M5.5 2v3M10.5 2v3" />
+          </svg>
         </DatePicker.Trigger>
       </div>
       <DatePicker.Portal>
-        <DatePicker.Positioner sideOffset={4}>
+        <DatePicker.Positioner anchor={control} align="start" sideOffset={6}>
           <DatePicker.Popup {...s.popup} aria-label="Calendar">
             <DatePicker.Calendar>
               <div {...s.header}>
-                <DatePicker.Previous {...s.nav} aria-label="Previous month">
+                <DatePicker.Previous {...s.arrow} aria-label="Previous month">
                   <svg
                     width="16"
                     height="16"
@@ -53,13 +69,15 @@ export default function Demo({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M10 4l-4 4 4 4" />
+                    <path d="M10 4L6 8l4 4" />
                   </svg>
                 </DatePicker.Previous>
                 <DatePicker.Heading {...s.heading} />
-                <DatePicker.Next {...s.nav} aria-label="Next month">
+                <DatePicker.Next {...s.arrow} aria-label="Next month">
                   <svg
                     width="16"
                     height="16"
@@ -67,6 +85,8 @@ export default function Demo({
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
                   >
                     <path d="M6 4l4 4-4 4" />
@@ -79,7 +99,7 @@ export default function Demo({
                     <DatePicker.Weekdays>
                       {(weekday) => (
                         <DatePicker.HeadCell {...s.weekday} weekday={weekday}>
-                          {weekday.short}
+                          {weekday.narrow}
                         </DatePicker.HeadCell>
                       )}
                     </DatePicker.Weekdays>

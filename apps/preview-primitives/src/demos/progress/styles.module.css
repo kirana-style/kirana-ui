@@ -1,6 +1,6 @@
 .frame {
   display: grid;
-  gap: 0.75rem;
+  gap: 1rem;
   width: 16rem;
 }
 
@@ -11,6 +11,7 @@
 }
 
 .label {
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -19,36 +20,51 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The track clips the fill, so a short one keeps the track's round ends. */
 .track {
   grid-column: 1 / -1;
-  height: 0.5rem;
+  height: 0.375rem;
   overflow: hidden;
   border-radius: 9999px;
-  background: var(--raised);
+  background: var(--line);
 }
 
-/* Its width is the value's share of the range: the component writes it. */
+/* Its width is the value's share of the range: the component writes it, and it moves there. */
 .indicator {
   height: 100%;
   border-radius: 9999px;
   background: var(--accent);
-  transition: width 300ms ease;
+  transition: width 200ms cubic-bezier(0, 0, 0.2, 1);
 }
 
+/* The secondary button. */
 .button {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
   justify-self: start;
-  padding: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 0.375rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 .button:hover {
   background: var(--raised);
+}
+
+.button:active {
+  background: var(--line);
 }
 
 .button:focus-visible {

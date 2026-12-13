@@ -1,16 +1,27 @@
+/* Outlined, on the surface: the secondary button. */
 .trigger {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 0.5rem 0.75rem;
+  padding: 0 0.875rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.625rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
+/* Under the pointer, pressed, and while its menu is open. */
 .trigger:hover,
+.trigger:active,
 .trigger[data-popup-open] {
   background: var(--raised);
 }
@@ -20,40 +31,40 @@
   outline-offset: 2px;
 }
 
+/* It floats over the page, and grows from its trigger. */
 .popup {
-  min-width: 10rem;
+  min-width: 12rem;
   padding: 0.25rem;
   border: 1px solid var(--line);
-  border-radius: 0.5rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   color: var(--ink);
-  outline-style: none;
-  /* Grow from the point nearest the trigger. */
+  box-shadow: var(--shadow);
+  outline: none;
   transform-origin: var(--transform-origin);
-  opacity: 1;
-  scale: 1;
   transition-property: opacity, scale;
   transition-duration: 150ms;
-  transition-timing-function: ease;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* What it animates in from, and out to. */
 .popup[data-starting-style],
 .popup[data-ending-style] {
   opacity: 0;
-  scale: 0.95;
+  scale: 0.96;
 }
 
 .item {
   display: flex;
+  height: 2rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.375rem;
-  outline-style: none;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 0.625rem;
+  /* The popup's corner less its padding: concentric with it. */
+  border-radius: 0.625rem;
   cursor: default;
   user-select: none;
+  outline: none;
 }
 
 /* The item the pointer or the keyboard is on. */
@@ -63,16 +74,18 @@
 
 .item[data-disabled] {
   color: var(--quiet);
-  opacity: 0.5;
+  pointer-events: none;
 }
 
+/* The check, at the row's end. */
 .indicator {
-  color: var(--quiet);
+  display: flex;
+  margin-inline-start: auto;
 }
 
+/* Across the whole popup, through its padding. */
 .separator {
   height: 1px;
   margin: 0.25rem -0.25rem;
-  border: 0 solid;
   background: var(--line);
 }

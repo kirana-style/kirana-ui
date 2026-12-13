@@ -1,29 +1,69 @@
 .row {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
-.button {
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 0.5rem;
+/* The primary action: ink on white. */
+.button,
+.secondary {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.875rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.625rem;
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition-property: background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.button {
+  /* The count keeps its width as it changes. */
+  font-variant-numeric: tabular-nums;
 }
 
 .button:hover {
   opacity: 0.9;
 }
 
-.button:focus-visible {
+.button:active {
+  opacity: 0.8;
+}
+
+/* Outlined, on the surface. */
+.secondary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  background: var(--raised);
+}
+
+.secondary:active {
+  background: var(--line);
+}
+
+.button:focus-visible,
+.secondary:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-.button[data-disabled] {
+.button:disabled,
+.button[data-disabled],
+.secondary:disabled,
+.secondary[data-disabled] {
   opacity: 0.5;
-  cursor: not-allowed;
+  pointer-events: none;
 }

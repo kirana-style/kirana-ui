@@ -15,7 +15,7 @@ export default function Demo({
           @ada
         </HoverCard.Trigger>
         <HoverCard.Portal>
-          <HoverCard.Positioner side="bottom" sideOffset={8}>
+          <HoverCard.Positioner side="bottom" sideOffset={6}>
             <HoverCard.Popup {...s.popup}>
               <strong {...s.name}>Ada Lovelace</strong>
               <span {...s.handle}>@ada · joined in 2021</span>

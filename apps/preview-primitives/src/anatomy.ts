@@ -42,6 +42,119 @@ const visible = (element: Element) => {
   )
 }
 
+/** Four corners, from the top left round: top left, top right, bottom right, bottom left. */
+type Corners = [number, number, number, number]
+
+/** How close two edges are to count as one: a positioner round its popup, a list in its box. */
+const NEAR = 2
+
+/** A part's corners as drawn: never more than half its smaller side (a pill's 9999px is that). */
+const radii = (element: Element): Corners => {
+  const style = getComputedStyle(element)
+  const box = element.getBoundingClientRect()
+  const most = Math.min(box.width, box.height) / 2
+  return [
+    style.borderTopLeftRadius,
+    style.borderTopRightRadius,
+    style.borderBottomRightRadius,
+    style.borderBottomLeftRadius,
+  ].map((value) => Math.min(parseFloat(value) || 0, most)) as Corners
+}
+
+/**
+ * The parts a demo's markup writes: a dotted tag (`Dialog.Trigger`), or a name it imports from
+ * the library. A component of the demo's own (a `Folder` in a tree) is not one.
+ */
+export function partsOf(source: string): Set<string> {
+  const library = new Set(
+    [
+      ...source.matchAll(
+        /import\s*\{([^}]+)\}\s*from\s*"@kirana-ui\/react[^"]*"/g
+      ),
+    ].flatMap((found) =>
+      found[1]!.split(",").map((name) =>
+        name
+          .trim()
+          .split(/\s+as\s+/)
+          .pop()!
+      )
+    )
+  )
+  return new Set(
+    [
+      ...source.matchAll(
+        /(?<![\w)\]])<([A-Z][A-Za-z]*(?:\.[A-Z][A-Za-z]*)?)(?=[\s/>])/g
+      ),
+    ]
+      .map((found) => found[1]!)
+      .filter((tag) => tag.includes(".") || library.has(tag))
+  )
+}
+
+/** How far in from each of `outer`'s corners `inner`'s is: the larger of the two sides' gaps. */
+const gaps = (outer: DOMRect, inner: DOMRect): Corners => {
+  const left = inner.left - outer.left
+  const top = inner.top - outer.top
+  const right = outer.right - inner.right
+  const bottom = outer.bottom - inner.bottom
+  return [
+    Math.max(left, top),
+    Math.max(right, top),
+    Math.max(right, bottom),
+    Math.max(left, bottom),
+  ]
+}
+
+/**
+ * The corners a part reads as having, so its outline is concentric with what is seen: its own;
+ * anything lying on its edge with a rounder one (a popup in its positioner, a rounded box in a
+ * square panel), carried out by the gap; or, for a part inside a rounded box that clips it (a scroller's content), that box's
+ * corner less the gap.
+ */
+function shapeOf(element: Element, box: DOMRect): Corners {
+  const corners = radii(element)
+  // Any element inside, not only a part: a panel round a rounded box of the demo's own.
+  for (const inner of element.querySelectorAll("*")) {
+    if (!visible(inner)) continue
+    const own = radii(inner)
+    gaps(box, inner.getBoundingClientRect()).forEach((gap, at) => {
+      if (gap >= -0.5 && gap <= NEAR)
+        corners[at] = Math.max(corners[at]!, own[at]! + Math.max(gap, 0))
+    })
+  }
+  for (
+    let up = element.parentElement;
+    up && up !== document.body;
+    up = up.parentElement
+  ) {
+    const own = radii(up)
+    if (own.every((radius) => radius === 0)) continue
+    gaps(up.getBoundingClientRect(), box).forEach((gap, at) => {
+      if (gap >= -0.5 && gap <= NEAR)
+        corners[at] = Math.max(corners[at]!, own[at]! - Math.max(gap, 0))
+    })
+    break
+  }
+  return corners
+}
+
+/**
+ * A rounded rectangle with a corner of its own at each corner: an outline drawn `out` beyond a
+ * part takes each of the part's corners plus `out`, so the two are concentric (a square corner
+ * takes `out` alone).
+ */
+function outlinePath(box: DOMRect, out: number, corners: Corners): string {
+  const x = box.x - out
+  const y = box.y - out
+  const w = box.width + out * 2
+  const h = box.height + out * 2
+  const most = Math.min(w, h) / 2
+  const [a, b, c, d] = corners.map((radius) =>
+    Math.max(0, Math.min(radius + out, most))
+  ) as Corners
+  return `M ${x + a} ${y} H ${x + w - b} A ${b} ${b} 0 0 1 ${x + w} ${y + b} V ${y + h - c} A ${c} ${c} 0 0 1 ${x + w - c} ${y + h} H ${x + d} A ${d} ${d} 0 0 1 ${x} ${y + h - d} V ${y + a} A ${a} ${a} 0 0 1 ${x + a} ${y} Z`
+}
+
 /**
  * What of an element its scrolling or clipping ancestors leave in view: none when it is scrolled
  * out of them (the first messages of a scroller opened at its end). The page and its body are
@@ -74,8 +187,45 @@ function inView(element: Element): DOMRect | undefined {
     : undefined
 }
 
+/** What a wire must not run across: a control or a line of text beside the part it names. */
+const PIECE =
+  "button, input, textarea, a, label, p, h1, h2, h3, svg, [role=option]"
+
+/**
+ * Whether a wire run out of a part's side, level with it, to `until` would cross another piece of
+ * the demo (a part's neighbour, not what holds it or what it holds): the name then goes to the
+ * other side, so no line strikes through a button.
+ */
+function blocked(
+  element: Element,
+  box: DOMRect,
+  side: "left" | "right",
+  until: number
+): boolean {
+  const y = box.top + Math.min(box.height / 2, 14)
+  const from = side === "left" ? box.left : box.right
+  for (let step = 1; step <= 16; step++) {
+    const x = from + ((until - from) * step) / 16
+    const hit = document.elementFromPoint(x, y)?.closest(PIECE)
+    if (!hit || hit.closest("#anatomy")) continue
+    if (hit.contains(element) || element.contains(hit)) continue
+    return true
+  }
+  return false
+}
+
 const wait = (time: number) =>
   new Promise((resolve) => setTimeout(resolve, time))
+
+/**
+ * Demos whose first control opens what the picture should show, but says nothing of it in its
+ * attributes (no `aria-haspopup`, no `aria-expanded`): the tour's start button, the editable
+ * text, which a press puts into editing.
+ */
+const PRESSED: Record<string, string> = {
+  tour: "button",
+  editable: '[data-part="Editable.Preview"]',
+}
 
 /** Opens what the component opens, so its popup's parts are in the picture. */
 async function open(name: string): Promise<void> {
@@ -109,6 +259,12 @@ async function open(name: string): Promise<void> {
     field.focus({ preventScroll: true })
     field.setSelectionRange(field.value.length, field.value.length)
     document.execCommand("insertText", false, "@")
+    return
+  }
+  // A demo opened by a press that nothing on its control announces: pressed as a reader would.
+  const press = PRESSED[name]
+  if (press) {
+    stage.querySelector<HTMLElement>(press)?.click()
     return
   }
   // What says it opens something comes first; a demo with none is used by its first control.
@@ -173,14 +329,7 @@ export async function anatomy(
   document.documentElement.append(layer)
   // Every part the demo writes: one that draws no element, or is not shown just now (a mark
   // for a choice not made), is named under the picture, so none is left out.
-  const written = new Set(
-    [
-      ...source.matchAll(
-        /(?<![\w)\]])<([A-Z][A-Za-z]*(?:\.[A-Z][A-Za-z]*)?)(?=[\s/>])/g
-      ),
-    ].map((found) => found[1]!)
-  )
-  written.delete("Fragment")
+  const written = partsOf(source)
   // Once the frame has its size: the demo is held where it is, then opened.
   for (
     let tries = 0;
@@ -194,16 +343,30 @@ export async function anatomy(
   hold(64)
   await open(name)
   await wait(120)
-  // Drawn as large as the frame has room for beside the names: the demos are sized in `rem`.
-  const first = [...document.querySelectorAll("[data-part]")]
+  // Drawn as large as the frame has room for beside the names: the demos are sized in `rem`, the
+  // pane they stand on too.
+  const first = [...document.querySelectorAll("#stage, [data-part]")]
     .map((element) => element.getBoundingClientRect())
     .filter((box) => box.width > 0 && box.width < window.innerWidth - 4)
   const natural =
     Math.max(...first.map((box) => box.right)) -
     Math.min(...first.map((box) => box.left))
+  // Room on each side for the longest name beside its wire: a frame too narrow for both draws
+  // the demo smaller, so no name lies over a part.
+  await document.fonts.load('12px "JetBrains Mono Variable"').catch(() => [])
+  const measure = document.createElement("canvas").getContext("2d")
+  if (measure) measure.font = '12px "JetBrains Mono Variable", monospace'
+  const longest = Math.max(
+    0,
+    ...[...document.querySelectorAll<HTMLElement>("[data-part]")]
+      .filter(visible)
+      .map((element) => measure?.measureText(element.dataset.part!).width ?? 0)
+  )
+  // The pill's padding, a short wire and the frame's margin beside the name itself.
+  const beside = Math.max(160, longest + 40)
   const scale = Math.min(
     1.4,
-    Math.max(1, (window.innerWidth - 320) / Math.max(natural, 1))
+    Math.max(0.75, (window.innerWidth - beside * 2) / Math.max(natural, 1))
   )
   document.documentElement.style.fontSize = `${Math.round(16 * scale * 10) / 10}px`
   // What is placed against a trigger is placed again at the new size.
@@ -279,7 +442,7 @@ export async function anatomy(
       const centre = entry.box.left + entry.box.width / 2
       const wanted =
         centre < middle - 4 ? "left" : centre > middle + 4 ? "right" : undefined
-      const side = !roomRight
+      const chosen = !roomRight
         ? "left"
         : !roomLeft
           ? "right"
@@ -288,6 +451,14 @@ export async function anatomy(
             : sides.left.length <= sides.right.length
               ? "left"
               : "right"
+      const other = chosen === "left" ? "right" : "left"
+      const element = entry.elements[0]!
+      const side =
+        (other === "left" ? roomLeft : roomRight) &&
+        blocked(element, entry.box, chosen, chosen === "left" ? left : right) &&
+        !blocked(element, entry.box, other, other === "left" ? left : right)
+          ? other
+          : chosen
       sides[side].push(entry)
     }
     drawing.replaceChildren()
@@ -338,30 +509,38 @@ export async function anatomy(
           entry.box.bottom - inside
         )
         const turn = side === "left" ? edge + 10 : edge - 10
+        // The wire is drawn twice, a light casing under a dark line, so it reads on the field
+        // and on the pane alike.
+        const path = `M ${edge} ${y} H ${turn} V ${ay} H ${ax}`
+        const casing = document.createElementNS(SVG, "path")
+        casing.setAttribute("class", "casing")
+        casing.dataset.for = entry.part
+        casing.setAttribute("d", path)
         const line = document.createElementNS(SVG, "path")
         line.setAttribute("class", "line")
         line.dataset.for = entry.part
-        line.setAttribute("d", `M ${edge} ${y} H ${turn} V ${ay} H ${ax}`)
+        line.setAttribute("d", path)
         const dot = document.createElementNS(SVG, "circle")
         dot.setAttribute("class", "dot")
         dot.dataset.for = entry.part
         dot.setAttribute("cx", String(ax))
         dot.setAttribute("cy", String(ay))
-        dot.setAttribute("r", "2.5")
-        drawing.append(line, dot)
+        dot.setAttribute("r", "3")
+        drawing.append(casing, line, dot)
         entry.elements.forEach((element, nth) => {
-          const box = element.getBoundingClientRect()
+          // What its scroller leaves in view: a list taller than its viewport is outlined where
+          // it shows, not up the frame.
+          const box = inView(element) ?? element.getBoundingClientRect()
           // A part that holds others is drawn further out than they are, so two outlines never
           // lie on one another; of a part written many times (an item), one is outlined at rest.
           const out = 3 + Math.min(levels(element), 3) * 4
-          const outline = document.createElementNS(SVG, "rect")
+          const outline = document.createElementNS(SVG, "path")
           outline.setAttribute("class", nth ? "box more" : "box")
           outline.dataset.for = entry.part
-          outline.setAttribute("x", String(box.x - out))
-          outline.setAttribute("y", String(box.y - out))
-          outline.setAttribute("width", String(box.width + out * 2))
-          outline.setAttribute("height", String(box.height + out * 2))
-          outline.setAttribute("rx", String(4 + out / 2))
+          outline.setAttribute(
+            "d",
+            outlinePath(box, out, shapeOf(element, box))
+          )
           drawing.prepend(outline)
         })
       })
@@ -389,7 +568,7 @@ export async function anatomy(
       outline.setAttribute("y", "3")
       outline.setAttribute("width", String(width - 6))
       outline.setAttribute("height", String(height - 6))
-      outline.setAttribute("rx", "6")
+      outline.setAttribute("rx", "12")
       drawing.prepend(outline)
     })
     for (const [part, label] of names) {
@@ -427,16 +606,19 @@ export async function anatomy(
   // again only if it grows, so a part placed by the frame's own height cannot chase it.
   let said = 0
   const tell = () => {
-    const boxes = [...layer.querySelectorAll<SVGRectElement>("rect.box")]
+    const boxes = [...layer.querySelectorAll<SVGGraphicsElement>(".box")]
       .map((box) => box.getBoundingClientRect())
       .filter((box) => box.height < window.innerHeight - 8)
     const labels = [...layer.querySelectorAll<HTMLElement>(".name")].map(
       (label) => label.getBoundingClientRect()
     )
     if (!boxes.length) return
+    // The pane the demo stands on too, with its rim: what is not a part sits on it as well.
+    const pane = document.getElementById("stage")?.getBoundingClientRect()
     const bottom = Math.max(
       ...boxes.map((box) => box.bottom),
-      ...labels.map((box) => box.bottom)
+      ...labels.map((box) => box.bottom),
+      pane ? pane.bottom + 7 : 0
     )
     const needed = Math.ceil(
       bottom + 28 + (rest.childElementCount ? rest.offsetHeight + 22 : 0)

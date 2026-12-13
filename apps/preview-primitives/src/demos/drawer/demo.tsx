@@ -6,7 +6,13 @@ export default function Demo({
   s,
 }: {
   s: Styles<
-    "button" | "backdrop" | "popup" | "handle" | "title" | "description"
+    | "button"
+    | "backdrop"
+    | "popup"
+    | "handle"
+    | "title"
+    | "description"
+    | "actions"
   >
 }) {
   return (
@@ -20,7 +26,9 @@ export default function Demo({
           <Drawer.Description {...s.description}>
             You are all caught up. Drag this down to close it.
           </Drawer.Description>
-          <Drawer.Close {...s.button}>Done</Drawer.Close>
+          <div {...s.actions}>
+            <Drawer.Close {...s.button}>Done</Drawer.Close>
+          </div>
         </Drawer.Popup>
       </Drawer.Portal>
     </Drawer.Root>

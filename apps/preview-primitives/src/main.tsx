@@ -4,6 +4,7 @@ import { StrictMode } from "react"
 import type { ComponentType } from "react"
 import { createRoot } from "react-dom/client"
 
+import "./frame.css"
 import { classes, raw } from "./styled.ts"
 import type { Styles } from "./styled.ts"
 
@@ -98,16 +99,17 @@ if ("BroadcastChannel" in window)
       event.data === "light" || event.data === "dark" ? event.data : ""
   }
 
+// In the docs' frame the page is transparent over the card's field; on its own it has a ground
+// (`frame.css`).
+if (window.self !== window.top) document.documentElement.dataset.framed = ""
+
 const root = document.getElementById("app")!
 if (!demos.has(name)) root.textContent = "No demo has that name."
 else {
   const [Demo, s] = await Promise.all([file(demos), styles()])
-  document.body.style.margin = "0"
-  // The demo is centred in the frame by its own box, never by `<body>`: a popup is drawn at the
-  // end of the body, and a body that laid its children out would move the demo each time one
-  // came or went.
-  root.style.cssText =
-    "min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box"
+  // The demo is centred in the frame by its own box (`#app` in `frame.css`), never by `<body>`: a
+  // popup is drawn at the end of the body, and a body that laid its children out would move the
+  // demo each time one came or went.
   createRoot(root).render(
     <StrictMode>
       <div id="stage">
@@ -131,9 +133,46 @@ else {
       typeof at === "number"
         ? at
         : stage.getBoundingClientRect().top + window.scrollY
+    const edge = parseFloat(getComputedStyle(root).paddingBottom) || 0
     root.style.placeItems = "start center"
-    root.style.paddingTop = `${Math.max(24, top)}px`
+    root.style.paddingTop = `${Math.max(edge, top)}px`
+    // Held by its left edge too, so a label that grows by a digit's width ("Add to basket (1)")
+    // moves nothing beside it. Not in the anatomy view, which draws the demo larger, centred.
+    if (typeof at !== "number") {
+      const left = stage.getBoundingClientRect().left + window.scrollX
+      root.style.justifyItems = "start"
+      root.style.paddingLeft = `${Math.max(edge, left)}px`
+    }
   }
+  // A frame narrower than the demo on its pane (a phone's) draws it smaller: the demos are sized
+  // in `rem`, so the root's font size scales them and their popups alike. The anatomy view sizes
+  // the demo its own way.
+  const fit = () => {
+    const stage = document.getElementById("stage")
+    if (!stage || query.get("view") === "anatomy") return
+    const page = document.documentElement
+    page.style.fontSize = ""
+    const own = getComputedStyle(stage)
+    const around = getComputedStyle(root)
+    const needed =
+      Math.max(
+        ...[...stage.children].map((part) => part.getBoundingClientRect().width)
+      ) +
+      parseFloat(own.paddingLeft) +
+      parseFloat(own.paddingRight)
+    const room =
+      root.clientWidth -
+      parseFloat(around.paddingLeft) -
+      parseFloat(around.paddingRight)
+    if (needed > room)
+      page.style.fontSize = `${Math.max(12, Math.floor((16 * room * 10) / needed) / 10)}px`
+  }
+  // Once React has drawn the demo, and again once its font is in.
+  const drawn = () =>
+    document.getElementById("stage") ? fit() : requestAnimationFrame(drawn)
+  drawn()
+  void document.fonts.ready.then(fit)
+  window.addEventListener("resize", fit)
   for (const used of [
     "pointerover",
     "pointerdown",

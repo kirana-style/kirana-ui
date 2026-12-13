@@ -8,6 +8,8 @@
     "build": "vp build"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/jetbrains-mono": "catalog:",
     "@kirana-style/core": "catalog:",
     "@kirana-ui/react": "0.4.4",
     "react": "catalog:",
