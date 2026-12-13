@@ -714,7 +714,7 @@ item and preset on both sites):
 ## The registry build (`packages/builder`)
 
 `vp run registry` writes the registry into the site's static files,
-`apps/site/dist/client/r`, in two formats:
+`apps/site/.cloudflare/output/v1/workers/default/assets/r`, in two formats:
 
 - **Kirana's**, which `kirana-style ui` reads (`add`, `view`, `search` …):
   `r/<item>.json`, one item for every framework and base, and `r/index.json`.

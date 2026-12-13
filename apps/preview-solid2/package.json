@@ -10,8 +10,8 @@
   "dependencies": {
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/inter": "catalog:",
-    "@dnd-kit/abstract": "0.5.3",
-    "@dnd-kit/dom": "0.5.3",
+    "@dnd-kit/abstract": "0.5.4",
+    "@dnd-kit/dom": "0.5.4",
     "@kirana-style/core": "catalog:",
     "@kirana-ui/solid": "0.4.4",
     "@solidjs/web": "2.0.5",

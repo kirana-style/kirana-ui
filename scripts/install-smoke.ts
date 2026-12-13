@@ -30,8 +30,8 @@
  *
  * A skeleton is `<template>--<monorepo>--<tooling>` (`r/templates/index.json` lists them); without
  * one, the framework's Vite app alone with ESLint. Needs the site, its registry and the templates
- * built (`vp run templates`); serves `apps/site/dist/client` itself. The computed-style comparison
- * of installed against live stays a browser run, outside CI.
+ * built (`vp run templates`); serves the site's static files (`siteStatic`) itself. The
+ * computed-style comparison of installed against live stays a browser run, outside CI.
  */
 import { spawn } from "node:child_process"
 import {
@@ -83,11 +83,12 @@ import {
   shard,
   signatureOf,
 } from "./install-matrix"
+import { siteStatic } from "../packages/vite-config/site-output.js"
 import { screenshot } from "./install-shot"
 import type { Outcome } from "./install-matrix"
 
 const ROOT = join(import.meta.dirname, "..")
-const STATIC = join(ROOT, "apps", "site", "dist", "client")
+const STATIC = siteStatic
 
 /**
  * What CI installs: every framework on each of its bases (ui-sdk, then Kirana Primitives, after the

@@ -3,8 +3,8 @@
   "private": true,
   "description": "The version ranges Solid on ui-sdk installs: Solid 2 and the packages on it, where Solid's other bases take Solid 1's (Kirana's ui build reads a base's package.json first). Not a workspace; the Solid 2 preview app installs them.",
   "dependencies": {
-    "@dnd-kit/abstract": "^0.5.3",
-    "@dnd-kit/dom": "^0.5.3",
+    "@dnd-kit/abstract": "^0.5.4",
+    "@dnd-kit/dom": "^0.5.4",
     "@solidjs/web": "^2.0.5",
     "@tanstack/table-core": "^9.3.1",
     "@ui-sdk/core": "0.1.0-beta.25",

@@ -20,6 +20,7 @@ import { checkInstalled, installedLine } from "@kirana-style/registry"
 import type { Index, Item } from "@kirana-style/registry"
 
 import { STYLES } from "../../../registry/core/config"
+import { siteStatic } from "../../vite-config/site-output.js"
 
 const ROOT = join(import.meta.dirname, "..", "..", "..")
 
@@ -27,7 +28,7 @@ const { values } = parseArgs({
   options: {
     out: {
       type: "string",
-      default: join(ROOT, "apps", "site", "dist", "client", "r"),
+      default: join(siteStatic, "r"),
     },
     item: { type: "string", multiple: true },
     on: { type: "string", multiple: true },

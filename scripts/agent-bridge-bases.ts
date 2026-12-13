@@ -16,6 +16,8 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
+import { siteStatic } from "../packages/vite-config/site-output.js"
+
 /** Bun's runtime, as far as this script uses it: the repository installs no types for it. */
 type View = AsyncDisposable & {
   navigate: (url: string) => Promise<void>
@@ -39,7 +41,7 @@ declare const Bun: {
 }
 
 const ROOT = new URL("..", import.meta.url).pathname
-const CLIENT = join(ROOT, "apps/site/dist/client")
+const CLIENT = siteStatic
 
 /** The bases the site previews, by framework. */
 const BASES: Record<string, readonly string[]> = {
@@ -67,7 +69,7 @@ const PROBES = [
 type Cell = { found: boolean; named: boolean; acted: boolean; note?: string }
 
 if (!existsSync(join(CLIENT, "index.html"))) {
-  console.error("bridge: no apps/site/dist/client; run `vp run build` first")
+  console.error(`bridge: no ${CLIENT}index.html; run \`vp run build\` first`)
   process.exit(2)
 }
 

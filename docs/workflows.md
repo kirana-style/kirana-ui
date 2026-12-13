@@ -1395,8 +1395,9 @@ for the one you changed.
 | `licenses`                                  | The lockfile                                                                           |
 | `budgets`, `install`                        | Always run                                                                             |
 
-`vp run build` is the site first, which empties `apps/site/dist`, then the
-previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `dist/client/preview/<framework>/`. The
+`vp run build` is the site first, whose Cloudflare plugin empties its Build
+Output (`apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), then the
+previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `preview/<framework>/` into the Worker's static files (`v1/workers/default/assets` there; `packages/vite-config/site-output.js` names the folder for every script and task). The
 site's task runs after `content` and reads what it generated, so a change to the
 registry or the docs rebuilds the site only when the generated content differs.
 `build` itself then runs `scripts/redirects.ts`, never cached: the React preview

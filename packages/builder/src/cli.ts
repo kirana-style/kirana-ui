@@ -1,6 +1,6 @@
 /**
  * `bun packages/builder/src/cli.ts [--out <dir>] [--skip-check]`: the registry, into the site's
- * static files by default (`apps/site/dist/client/r`), exiting non-zero on any problem:
+ * static files by default (`r/` in `siteStatic`), exiting non-zero on any problem:
  *
  * - in Kirana's format, which `kirana-style ui` reads: `<out>/<item>.json`, one item for every
  *   framework and base with its style modules as written, and `<out>/index.json`;
@@ -53,6 +53,7 @@ import { keepsHandle, perBaseRead } from "./handles"
 import { unreadRelations, unresolvedImports } from "./relations"
 import type { Relations } from "./relations"
 import { UNEXPORTED_BASES } from "../../../registry/core/config"
+import { siteStatic } from "../../vite-config/site-output.js"
 import { COMBINATIONS, FRAMEWORK_BASES, ITEMS } from "./items"
 import { importsFrom, withoutStates } from "./design-system"
 import type { Imported } from "./design-system"
@@ -76,7 +77,7 @@ const { values } = parseArgs({
   options: {
     out: {
       type: "string",
-      default: join(ROOT, "apps", "site", "dist", "client", "r"),
+      default: join(siteStatic, "r"),
     },
     "skip-check": { type: "boolean", default: false },
   },

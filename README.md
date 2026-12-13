@@ -145,7 +145,9 @@ The site runs in workerd, Cloudflare's runtime, as it does in production.
 | `vp run prepush`                       | What the pre-push hook runs, cached: check, styles, tests, licences, build, registry, templates, budgets (the browser tests are CI's) |
 | `bun scripts/use-kirana.ts <version>`  | Moves every Kirana package to one release                                                                                             |
 
-`cd apps/site && bun run preview` serves the built site as its Worker on `:8787`.
+`cd apps/site && bun run preview` (`vp preview`) serves the built site as its Worker on `:8787`,
+from the Build Output `vp run build` writes (`apps/site/.cloudflare/output`), which CI deploys
+as it is with `cf deploy --prebuilt`.
 
 ## Contributing
 

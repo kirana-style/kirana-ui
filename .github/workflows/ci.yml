@@ -16,6 +16,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # The `ui` Worker's static files, where the site's build writes and the registry is written: the
+  # Build Output's assets (`SITE_STATIC` in packages/vite-config/site-output.js).
+  SITE_STATIC: apps/site/.cloudflare/output/v1/workers/default/assets
+
 # A second push to the same branch makes the first one's answer worthless, so
 # stop paying for it.
 concurrency:
@@ -121,7 +126,7 @@ jobs:
       # vanish in production only: the dev server does not minify.
       - name: Colours survive the build
         run: |
-          if grep -rl -- "--lightningcss-" apps/*/dist/client/assets; then
+          if grep -rl -- "--lightningcss-" "$SITE_STATIC/assets"; then
             echo "::error::a built stylesheet lowered light-dark(); set build.cssTarget to Kirana's floor"
             exit 1
           fi
@@ -131,7 +136,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry
-          path: apps/site/dist/client/r
+          path: ${{ env.SITE_STATIC }}/r
           retention-days: 1
           if-no-files-found: error
 
@@ -265,7 +270,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: registry
-          path: apps/site/dist/client/r
+          path: ${{ env.SITE_STATIC }}/r
 
       - name: Installs with kirana-style ui
         run: bun scripts/install-smoke.ts --shard ${{ matrix.shard }}/4
@@ -291,7 +296,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: registry
-          path: apps/site/dist/client/r
+          path: ${{ env.SITE_STATIC }}/r
 
       - name: Every item as installed
         run: bun packages/builder/src/installed.ts

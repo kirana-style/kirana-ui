@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url"
 import type { Plugin } from "vite-plus"
 import { defineAppConfig } from "@workspace/vite-config"
 import { designScript } from "@workspace/vite-config/preview"
+import { siteStatic } from "@workspace/vite-config/site-output"
 
 const REGISTRY = fileURLToPath(new URL("../../registry/", import.meta.url))
 const SITE = fileURLToPath(new URL(".", import.meta.url))
@@ -139,15 +140,15 @@ function previewNames(): Plugin {
 }
 
 /**
- * `/r` in development. The registry's JSON is written into the build's static files
- * (`dist/client/r`, `vp run registry`), which the dev server does not serve, so the code panels and
+ * `/r` in development. The registry's JSON is written into the build's static files (`r/` in
+ * `siteStatic`, `vp run registry`), which the dev server does not serve, so the code panels and
  * the blocks' code read nothing there. This serves the same folder, and writes it first, without
  * the flattening check, when it is missing. It is what the last `vp run registry` wrote: a change
  * to the registry's sources shows in the code after `vp run registry` again.
  */
 function registryInDev(): Plugin {
   const root = fileURLToPath(new URL("../../", import.meta.url))
-  const folder = fileURLToPath(new URL("dist/client/r/", import.meta.url))
+  const folder = `${siteStatic}r/`
   let writing: Promise<void> | undefined
   const written = () =>
     (writing ??= existsSync(folder)
@@ -287,8 +288,8 @@ function previewsInDev(): Plugin {
   }
 }
 
-// The site deploys as the Cloudflare Worker `ui` (wrangler.jsonc), its pages prerendered into the
-// static files the Worker's assets serve: those reached from `/`, and the typeset previews.
+// The site deploys as the Cloudflare Worker `ui` (cloudflare.config.ts), its pages prerendered into
+// the static files the Worker's assets serve: those reached from `/`, and the typeset previews.
 /**
  * Whether a path is one of the docs' shared URLs (`/docs/components/button`): a page whose source
  * lists `variants`, which redirects to the reader's framework and base (`routes/docs.$.tsx`), so

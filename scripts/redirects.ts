@@ -2,7 +2,8 @@
  * The site's `_redirects` with the React preview's rewrites: `apps/preview-react` leaves out a page
  * byte for byte the same as another base's for the item, and lists a rewrite for each
  * (`apps/preview-react/dist/rewrites`). They join the rules the site's build copied from
- * `apps/site/public/_redirects`, as one section at the end, replaced on each run.
+ * `apps/site/public/_redirects` into its static files (`siteStatic`), as one section at the end,
+ * replaced on each run.
  *
  * Run by the `build` task after every app, never cached: the site's build and the React preview's
  * are cached apart, and either may replay, so the file is put together after both. Fails when a
@@ -14,8 +15,10 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
+import { siteStatic } from "../packages/vite-config/site-output.js"
+
 const ROOT = join(import.meta.dirname, "..")
-const CLIENT = join(ROOT, "apps/site/dist/client")
+const CLIENT = siteStatic
 const FILE = join(CLIENT, "_redirects")
 const REWRITES = join(ROOT, "apps/preview-react/dist/rewrites")
 const SECTION =
@@ -25,9 +28,7 @@ const SECTION =
 const LIMITS = { static: 2000, dynamic: 100 }
 
 if (!existsSync(FILE)) {
-  console.error(
-    "redirects: no apps/site/dist/client/_redirects; build the site first"
-  )
+  console.error(`redirects: no ${FILE}; build the site first`)
   process.exit(1)
 }
 

@@ -33,9 +33,9 @@ import {
 } from "../packages/create/src/choices"
 import { ICON_LIBRARIES, STYLES } from "../registry/core/config"
 import type { IconLibrary } from "../registry/core/config"
+import { siteStatic } from "../packages/vite-config/site-output.js"
 
-const ROOT = join(import.meta.dirname, "..")
-const INDEX = join(ROOT, "apps", "site", "dist", "client", "r", "templates")
+const INDEX = join(siteStatic, "r", "templates")
 
 export type Entry = {
   /** As `install-smoke.ts` takes it. */

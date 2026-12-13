@@ -10,8 +10,8 @@
  *   bun scripts/primitives-demo-checks.ts [<slug> …] [--only same|still]
  *
  * Every demo unless some are named (`vp run primitives:demos` builds the preview and runs them
- * all). Needs `vp run build:primitives` first (the preview in
- * `apps/site/dist/client/preview/primitives/`); it serves that folder itself and stops with it.
+ * all). Needs `vp run build:primitives` first (the preview in `preview/primitives/` in the site's
+ * static files, `siteStatic`); it serves that folder itself and stops with it.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { createServer } from "node:http"
@@ -22,9 +22,11 @@ import { parseArgs } from "node:util"
 import { chromium } from "playwright"
 import type { Frame, Page } from "playwright"
 
+import { siteStatic } from "../packages/vite-config/site-output.js"
+
 const ROOT = join(import.meta.dirname, "..")
 const DEMOS = join(ROOT, "apps", "preview-primitives", "src", "demos")
-const SITE = join(ROOT, "apps", "site", "dist", "client")
+const SITE = siteStatic
 const STYLINGS = ["css", "tailwind", "kirana"] as const
 /** Pages open at once: each check waits more than it works. */
 const CONCURRENCY = 4
@@ -39,7 +41,7 @@ if (values.only && values.only !== "same" && values.only !== "still") {
 }
 if (!existsSync(join(SITE, "preview", "primitives", "index.html"))) {
   console.error(
-    "primitives-demo-checks: no built preview (apps/site/dist/client/preview/primitives): run `vp run build:primitives`"
+    `primitives-demo-checks: no built preview (${SITE}preview/primitives): run \`vp run build:primitives\``
   )
   process.exit(2)
 }
