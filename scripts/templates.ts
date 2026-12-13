@@ -5,7 +5,7 @@
  * list in Kirana's registry-templates schema, which `kirana-style ui init --template
  * @kirana/<id>` reads next to the registry's index (each archive relative to it).
  *
- *   bun scripts/templates.ts [<out dir>]   # what `vp run templates` runs; default apps/site/dist/client
+ *   bun scripts/templates.ts [<out dir>]   # what `vp run templates` runs; default the site's static files
  *
  * Kirana's and Vite+'s releases are this repository's (the catalog in package.json).
  */
@@ -29,13 +29,11 @@ import {
 import { everySkeleton, skeletonId } from "../packages/create/src/choices"
 import { composeProject, packedManagers } from "../packages/create/src/compose"
 import { tar } from "../packages/create/src/tar"
+import { siteStatic } from "../packages/vite-config/site-output.js"
 import { formatSkeleton, formatterVersions } from "./format-skeleton"
 
 const ROOT = join(import.meta.dirname, "..")
-const out = join(
-  process.argv[2] ?? join(ROOT, "apps", "site", "dist", "client"),
-  TEMPLATES_PATH
-)
+const out = join(process.argv[2] ?? siteStatic, TEMPLATES_PATH)
 
 const catalog = (
   JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {

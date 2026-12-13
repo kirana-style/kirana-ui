@@ -60,7 +60,7 @@ Every run is in `results.json`.
 
 ```sh
 vp run build                     # the site, with the React previews
-bun <a static server> apps/site/dist/client        # any server for that folder
+bun <a static server> apps/site/.cloudflare/output/v1/workers/default/assets  # any server for that folder
 npx @playwright/cli -s=run1 open http://localhost:<port>/preview/react/kirana/agent-bridge-form
 # give an agent one of prompts/*.md, with <session> and the folders filled in
 bun benchmarks/agent/check.ts run1

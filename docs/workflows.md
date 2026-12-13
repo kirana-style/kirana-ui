@@ -1395,16 +1395,19 @@ for the one you changed.
 | `licenses`                                  | The lockfile                                                                           |
 | `budgets`, `install`                        | Always run                                                                             |
 
-`vp run build` is the site first, which empties `apps/site/dist`, then the
-previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `dist/client/preview/<framework>/`. The
+`vp run build` is the site first, whose Cloudflare plugin empties its Build
+Output (`apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), then the
+previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `preview/<framework>/` into the Worker's static files (`v1/workers/default/assets` there; `packages/vite-config/site-output.js` names the folder for every script and task). The
 site's task runs after `content` and reads what it generated, so a change to the
 registry or the docs rebuilds the site only when the generated content differs.
 `build` itself then runs `scripts/redirects.ts`, never cached: the React preview
 leaves out a page byte for byte the same as another base's and lists a rewrite for
 it (`apps/preview-react/dist/rewrites`), which joins the site's `_redirects` as its
-last section, after both builds, either of which may have replayed. It fails on a
-rewrite to a page the build has not written, or on more rules than Cloudflare takes
-(2,000 static, 100 dynamic).
+first section, after both builds, either of which may have replayed. First, because
+Cloudflare counts every rule after the first one with a splat as dynamic: the site's
+own rules are splats, and after them each rewrite would count against the 100 dynamic
+rules a file may hold. It fails on a rewrite to a page the build has not written, or
+on more rules than Cloudflare takes, counted its way (2,000 static, 100 dynamic).
 
 Two things to know when changing a task:
 

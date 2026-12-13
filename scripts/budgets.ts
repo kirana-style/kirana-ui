@@ -1,7 +1,7 @@
 /**
  * The site's budgets: `vp run budgets`, after `vp run build` and `vp run registry`. Measures the
- * built site (`apps/site/dist/client`) and fails when a measure is over its budget in
- * `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
+ * built site (the `ui` Worker's static files, `siteStatic`) and fails when a measure is over its
+ * budget in `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
  * every script its prerendered HTML loads or preloads, its stylesheet every `<link rel=stylesheet>`.
  *
  *   bun scripts/budgets.ts            the table, and a failure for anything over budget
@@ -20,15 +20,17 @@ import {
 import { join, relative } from "node:path"
 import { gzipSync } from "node:zlib"
 
+import { siteStatic } from "../packages/vite-config/site-output.js"
+
 const ROOT = new URL("..", import.meta.url).pathname
-const CLIENT = join(ROOT, "apps/site/dist/client")
+const CLIENT = siteStatic
 const FILE = join(ROOT, "budgets.json")
 
 type Entry = { budget: number; measured?: number; unit: "KB" | "files" }
 type Budgets = Record<string, Entry & { why: string }>
 
 if (!existsSync(join(CLIENT, "index.html"))) {
-  console.error("budgets: no apps/site/dist/client; run `vp run build` first")
+  console.error(`budgets: no ${CLIENT}index.html; run \`vp run build\` first`)
   process.exit(2)
 }
 

@@ -16,7 +16,7 @@ import { lazyPlugins } from "vite-plus"
 
 /**
  * @param {{ cloudflare?: boolean, prerender?: boolean, pages?: string[], elsewhere?: string[], dynamic?: (path: string) => boolean, plugins?: import("vite").PluginOption[] }} [options]
- *   `cloudflare`: the app deploys as a Cloudflare Worker (its `wrangler.jsonc`); `vite dev` and `vite build` then run the server half
+ *   `cloudflare`: the app deploys as a Cloudflare Worker (its `cloudflare.config.ts`); `vite dev`, `vite build` and `vite preview` then run the server half
  *   inside workerd, the runtime production uses, so a Node-only API fails locally rather than after
  *   deploying. `prerender`: `vite build` renders every page it can reach from `/` into the static
  *   files, which are served without running the server; `pages` adds paths no link reaches, and

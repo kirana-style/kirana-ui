@@ -27,6 +27,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # The `ui` Worker's static files, where the registry and the templates are written: the Build
+  # Output's assets (`SITE_STATIC` in packages/vite-config/site-output.js).
+  SITE_STATIC: apps/site/.cloudflare/output/v1/workers/default/assets
+
 # One run at a time per branch; a second waits rather than cancelling a run half way through.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -75,7 +80,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry
-          path: apps/site/dist/client/r
+          path: ${{ env.SITE_STATIC }}/r
           retention-days: 1
           if-no-files-found: error
 
@@ -105,7 +110,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: registry
-          path: apps/site/dist/client/r
+          path: ${{ env.SITE_STATIC }}/r
 
       # For the picture of each built project's first page (`scripts/install-shot.ts`).
       - name: Chromium

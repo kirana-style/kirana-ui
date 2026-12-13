@@ -36,7 +36,7 @@ const REVIEWED: { pattern: RegExp; reason: string }[] = [
   {
     pattern: /^@img\/sharp-libvips-/,
     reason:
-      "LGPL-3.0: libvips, loaded by sharp, which wrangler uses for images while developing and deploying",
+      "LGPL-3.0: libvips, loaded by sharp, which Miniflare (Cloudflare's local Workers runtime, under `vp dev` and `vp preview`) uses for images",
   },
   {
     pattern: /^(runed|svelte-toolbelt)$/,

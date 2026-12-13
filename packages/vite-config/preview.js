@@ -1,8 +1,8 @@
 // @ts-check
 /**
  * What every framework's preview app builds the same way: into the `ui` Worker's static files
- * (`apps/site/dist/client/preview/<framework>/`, after the site's build has written that folder):
- * one page, the app's, which the site's `_redirects` serves at `/preview/<framework>/<base>/<item>`
+ * (`preview/<framework>/` in `siteStatic`, after the site's build has written that folder): one
+ * page, the app's, which the site's `_redirects` serves at `/preview/<framework>/<base>/<item>`
  * without running the Worker.
  */
 import { existsSync, readFileSync } from "node:fs"
@@ -10,17 +10,14 @@ import { fileURLToPath } from "node:url"
 
 import { build } from "vite-plus"
 
+import { siteStatic } from "./site-output.js"
+
 /**
  * The folder a framework's preview builds into.
  * @param {string} framework
  */
 export function previewOutDir(framework) {
-  return fileURLToPath(
-    new URL(
-      `../../apps/site/dist/client/preview/${framework}/`,
-      import.meta.url
-    )
-  )
+  return `${siteStatic}preview/${framework}/`
 }
 
 /**
@@ -90,9 +87,7 @@ function literal(value) {
  * @returns {import("vite-plus").Plugin}
  */
 export function previewFonts() {
-  const SITE_ASSETS = fileURLToPath(
-    new URL("../../apps/site/dist/client/assets/", import.meta.url)
-  )
+  const SITE_ASSETS = `${siteStatic}assets/`
   const FONT = /\.(woff2?|ttf|otf)$/
   const nameOf = (/** @type {string} */ fileName) =>
     fileName.slice(fileName.lastIndexOf("/") + 1)

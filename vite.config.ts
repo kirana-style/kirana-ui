@@ -1,5 +1,7 @@
 import { defineConfig } from "vite-plus"
 
+import { SITE_OUTPUT, SITE_STATIC } from "./packages/vite-config/site-output.js"
+
 /**
  * The workspace's sources, named rather than traced, for the tasks that read most of it. Tracing a
  * task's file access makes starting a native binary fail with EBUSY (tsgolint under `vp check`),
@@ -13,6 +15,8 @@ const SOURCES = [
   "!**/coverage/**",
   "!**/.tanstack/**",
   "!**/.wrangler/**",
+  // The site's Build Output and the Cloudflare plugin's local state (`cloudflare.config.ts`).
+  "!**/.cloudflare/**",
   "!**/.angular/**",
   // Generated from `apps/site/content`, which is in: the `content` task writes them.
   "!apps/site/src/generated/**",
@@ -65,16 +69,16 @@ const SITE_INPUT = [
 
 /** Where each preview writes: the site's static files, which the `ui` Worker serves. */
 const previewOut = (framework: string) =>
-  `apps/site/dist/client/preview/${framework}/**`
+  `${SITE_STATIC}/preview/${framework}/**`
 
 /**
  * The previews, one per framework, whose build is where the registry's components for it compile
  * (React's `react-base`, `react-aria`, `react-uisdk` and `react-kirana`; Vue's `vue-ark`, `vue-reka`,
  * `vue-uisdk` and `vue-kirana`; Svelte's `svelte-ark`, `svelte-bits`, `svelte-uisdk` and
  * `svelte-kirana`; Solid's `solid-ark`, and on Solid 2 `solid-uisdk` and `solid-kirana`; Angular's
- * `angular-ng`, `angular-kirana` and `angular-uisdk`). Each writes into the site's `dist/client/preview/<framework>/`,
- * after the site's build, which empties `dist`; they do not read one another, so they run side by
- * side.
+ * `angular-ng`, `angular-kirana` and `angular-uisdk`). Each writes into the site's static files,
+ * `preview/<framework>/`, after the site's build, which empties its Build Output (`SITE_OUTPUT`);
+ * they do not read one another, so they run side by side.
  */
 // `primitives` is not the registry's: Kirana Primitives' own components, raw and styled three
 // ways, for their docs (`apps/preview-primitives`).
@@ -139,10 +143,11 @@ export default defineConfig({
   // the pre-push hook runs, and CI runs the same tasks.
   run: {
     tasks: {
-      // Every app into its dist/: the site, then the previews side by side. The build prints
-      // Kirana's diagnostics as file:line:column; an error fails it. Then the site's `_redirects`
-      // takes the React preview's rewrites (`scripts/redirects.ts`), after both builds, either of
-      // which may replay from the cache.
+      // Every app: the site into its Build Output (`SITE_OUTPUT`, what `cf deploy --prebuilt`
+      // uploads), then the previews into its static files side by side. The build prints Kirana's
+      // diagnostics as file:line:column; an error fails it. Then the site's `_redirects` takes the
+      // React preview's rewrites (`scripts/redirects.ts`), after both builds, either of which may
+      // replay from the cache.
       build: {
         command: "bun scripts/redirects.ts",
         dependsOn: PREVIEWS.map((framework) => `build:${framework}`),
@@ -157,9 +162,9 @@ export default defineConfig({
         cache: {
           input: SITE_INPUT,
           output: [
-            "apps/site/dist/**",
+            `${SITE_OUTPUT}/**`,
             ...PREVIEWS.map((framework) => `!${previewOut(framework)}`),
-            "!apps/site/dist/client/r/**",
+            `!${SITE_STATIC}/r/**`,
           ],
         },
       },
@@ -182,16 +187,13 @@ export default defineConfig({
       // The registry for every combination (`packages/builder`): each style module flattened to one
       // style and base, checked against the live module with Kirana (one `Driver` session), every
       // item validated against shadcn/ui's schema, written into the site's static files
-      // (`apps/site/dist/client/r`), which the `ui` Worker serves at `/r`.
+      // (`r/` in `SITE_STATIC`), which the `ui` Worker serves at `/r`.
       registry: {
         command: "bun packages/builder/src/cli.ts",
         dependsOn: ["build"],
         cache: {
           input: SOURCES,
-          output: [
-            "apps/site/dist/client/r/**",
-            "!apps/site/dist/client/r/templates/**",
-          ],
+          output: [`${SITE_STATIC}/r/**`, `!${SITE_STATIC}/r/templates/**`],
         },
       },
       // Each item of that registry checked as `kirana-style ui add` installs it, on every framework
@@ -210,7 +212,7 @@ export default defineConfig({
         dependsOn: ["build", "registry"],
         cache: {
           input: SOURCES,
-          output: ["apps/site/dist/client/r/templates/**"],
+          output: [`${SITE_STATIC}/r/templates/**`],
         },
       },
       // The built site against `budgets.json` (`scripts/budgets.ts`): each page's JavaScript and
@@ -385,6 +387,7 @@ export default defineConfig({
       "**/.tanstack/**",
       "**/.vinxi/**",
       "**/.wrangler/**",
+      "**/.cloudflare/**",
       "**/routeTree.gen.ts",
       "bun.lock",
       ".agents/**",
@@ -416,6 +419,7 @@ export default defineConfig({
       "**/.tanstack/**",
       "**/.vinxi/**",
       "**/.wrangler/**",
+      "**/.cloudflare/**",
       "**/routeTree.gen.ts",
       // The builder's scratch modules, removed when it finishes.
       "**/.flat/**",
