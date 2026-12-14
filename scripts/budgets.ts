@@ -3,6 +3,7 @@
  * built site (the `ui` Worker's static files, `siteStatic`) and fails when a measure is over its
  * budget in `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
  * every script its prerendered HTML loads or preloads, its stylesheet every `<link rel=stylesheet>`.
+ * It also fails on a built stylesheet whose `light-dark()` a minifier lowered, as CI does.
  *
  *   bun scripts/budgets.ts            the table, and a failure for anything over budget
  *   bun scripts/budgets.ts --write    the same, then `budgets.json`'s `measured` from this build
@@ -180,6 +181,13 @@ for (const [name, entry] of Object.entries(budgets)) {
 for (const name of Object.keys(measured))
   if (!budgets[name])
     over.push(`${name}: measured but has no budget in budgets.json`)
+// CI's "Colours survive the build", here so the pre-push hook finds it first: every stylesheet the
+// Worker serves keeps `light-dark()` as written.
+for (const path of allFiles.filter((file) => file.endsWith(".css")))
+  if (readFileSync(path, "utf8").includes("--lightningcss-"))
+    over.push(
+      `${relative(CLIENT, path)}: a built stylesheet lowered light-dark(); set build.cssTarget to Kirana's floor`
+    )
 
 const widths = [0, 1, 2, 3].map((column) =>
   Math.max(

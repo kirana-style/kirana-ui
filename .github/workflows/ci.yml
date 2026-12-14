@@ -122,11 +122,20 @@ jobs:
         run: vp run budgets
 
       # The apps ship `light-dark()` as written. A CSS minifier aiming below Kirana's browser floor
-      # rewrites it into `--lightningcss-light/dark` switches that nothing sets, and the colours
-      # vanish in production only: the dev server does not minify.
+      # rewrites it into `--lightningcss-light/dark` switches that nothing sets, or that follow the
+      # system's scheme and not the page's, and the colours vanish or go wrong in production only:
+      # the dev server does not minify. Every stylesheet the Worker
+      # serves is read, the site's and each preview's; a folder with none fails, since a grep over
+      # nothing would pass.
       - name: Colours survive the build
         run: |
-          if grep -rl -- "--lightningcss-" "$SITE_STATIC/assets"; then
+          for folder in assets preview/{react,vue,svelte,solid,solid2,angular,primitives}/assets; do
+            if ! compgen -G "$SITE_STATIC/$folder/*.css" > /dev/null; then
+              echo "::error::no stylesheet in $folder; the colours check read nothing there"
+              exit 1
+            fi
+          done
+          if grep -rl --include="*.css" -- "--lightningcss-" "$SITE_STATIC"; then
             echo "::error::a built stylesheet lowered light-dark(); set build.cssTarget to Kirana's floor"
             exit 1
           fi
