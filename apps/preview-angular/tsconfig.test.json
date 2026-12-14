@@ -1,0 +1,12 @@
+{
+  // What Angular compiles for the browser tests (`test/`): the items and the tests' own components.
+  "extends": "./tsconfig.app.json",
+  "files": [],
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "../../registry/bases/angular-ng/**/*.ts",
+    "../../registry/bases/angular-kirana/**/*.ts",
+    "../../registry/bases/angular-uisdk/**/*.ts"
+  ]
+}

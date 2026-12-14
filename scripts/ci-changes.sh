@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Which frameworks' browser tests a change needs, for ci.yml's browser jobs: the frameworks as a
 # JSON list (`frameworks=`), and the jobs as a matrix (`matrix=`, one per engine and framework, the
-# longest split by base: React and Svelte in WebKit, Vue in Firefox and WebKit, two bases a job),
-# written to $GITHUB_OUTPUT, with `demos=` (`true` or `false`): whether the primitives' demos are
-# checked (`vp run primitives:demos`), which a change to their app or to anything shared asks for.
+# longest split by base: React, Svelte and Angular in WebKit, Vue in Firefox and WebKit), written
+# to $GITHUB_OUTPUT, with `demos=` (`true` or `false`): whether the primitives' demos are checked
+# (`vp run primitives:demos`), which a change to their app or to anything shared asks for.
 #
 # A pull request runs the frameworks whose files it touches: a base (`registry/bases/vue-*`), a
 # framework's helpers (`registry/lib/vue/`) or its preview app. What no browser test reads (the
@@ -14,11 +14,11 @@
 # is the base: `HEAD^1..HEAD` is the change (the job fetches two commits).
 set -euo pipefail
 
-ALL='["react","vue","svelte","solid","solid2"]'
+ALL='["react","vue","svelte","solid","solid2","angular"]'
 
-# The jobs for a list of frameworks: each engine for each, React's and Svelte's WebKit runs (the
-# longest, each about twice any other job) split in two by base (`bases`, a `vitest -t` filter on
-# the base's `describe`).
+# The jobs for a list of frameworks: each engine for each, React's, Svelte's and Angular's WebKit
+# runs (the longest, each about twice any other job) split in two by base (`bases`, a `vitest -t`
+# filter on the base's `describe`).
 matrix() {
   local frameworks=$1 jobs=() framework engine
   for framework in $(echo "$frameworks" | tr -d '[]"' | tr ',' ' '); do
@@ -38,6 +38,10 @@ matrix() {
       elif [ "$engine" = webkit ] && [ "$framework" = svelte ]; then
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"ark|bits\"}")
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"uisdk|kirana\"}")
+      elif [ "$engine" = webkit ] && [ "$framework" = angular ]; then
+        # Kirana Primitives has some twenty-five pages more than either other base: alone.
+        jobs+=("{\"browser\":\"$engine\",\"framework\":\"angular\",\"bases\":\"ng|uisdk\"}")
+        jobs+=("{\"browser\":\"$engine\",\"framework\":\"angular\",\"bases\":\"kirana\"}")
       else
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"$framework\",\"bases\":\"\"}")
       fi
@@ -80,8 +84,7 @@ while IFS= read -r file; do
     registry/bases/solid-* | registry/lib/solid/* | apps/preview-solid/*) wanted[solid]=1 ;;
     # The primitives' demos have a check of their own, not a browser test.
     apps/preview-primitives/* | scripts/primitives-demo-checks.ts) demos=true ;;
-    # Angular's preview has no browser tests here.
-    registry/bases/angular-* | registry/lib/angular/* | apps/preview-angular/*) ;;
+    registry/bases/angular-* | registry/lib/angular/* | apps/preview-angular/*) wanted[angular]=1 ;;
     # Read by no browser test.
     apps/site/* | docs/* | conformance/* | upstream/* | scripts/* | packages/create/* | \
       packages/builder/* | packages/docs-core/* | packages/docs-ui/* | budgets.json | *.md | \
@@ -96,7 +99,7 @@ if [ "$every" = 1 ]; then
 fi
 
 list=()
-for framework in react vue svelte solid solid2; do
+for framework in react vue svelte solid solid2 angular; do
   if [ -n "${wanted[$framework]:-}" ]; then list+=("\"$framework\""); fi
 done
 emit "[$(

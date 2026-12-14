@@ -24,6 +24,7 @@ import {
 } from "../../../lib/angular/modal"
 import {
   POPUP,
+  plainButton,
   popupRoot,
   popupTrigger,
   providePopup,
@@ -153,6 +154,10 @@ class DrawerClose {
   readonly sx = input<SxInput>()
   protected readonly popup = inject(POPUP)
   protected readonly part = computed(() => partSx(undefined, this.sx()))
+
+  constructor() {
+    plainButton(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement)
+  }
 }
 
 /**

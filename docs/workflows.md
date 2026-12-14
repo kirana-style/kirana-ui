@@ -617,8 +617,9 @@ On Angular (ng-primitives):
   which a part cannot set from its code, and write `data-placement` where Base UI writes
   `data-side` and `data-align`. A root (`<ng-container kuiPopover>`, drawing no element, as
   Base UI's) provides the popup's state; its trigger writes `aria-expanded` and
-  `data-popup-open`; its content, written in place beside the trigger, is moved into a portal
-  and a positioner when it opens, with Base UI's attributes, variables
+  `data-popup-open`, and is a `type="button"` unless its caller says otherwise; its content,
+  written in place beside the trigger, is moved into a portal and a positioner when it
+  opens, with Base UI's attributes, variables
   (`--transform-origin`, `--anchor-width`, `--available-*`) and first and last frames, and
   out of the page while closed. The menus and Select add `lib/angular/menu.ts`: the highlight
   moving with focus, the keys, typeahead, checkbox and radio items and submenus. Select places
@@ -1452,15 +1453,16 @@ file limit count.
 ## Browser tests
 
 `vp run browser` runs each preview app's tests (`apps/preview-react`, `-vue`,
-`-svelte`, `-solid`, `-solid2`, their `test/` folders) in a real browser: Vitest's browser
-mode through Vite+'s Playwright provider, each app's project compiled with that
+`-svelte`, `-solid`, `-solid2`, `-angular`, their `test/` folders) in a real browser: Vitest's
+browser mode through Vite+'s Playwright provider, each app's project compiled with that
 app's own plugins, so the registry's components compile with Kirana as on the
 site. They hold what neither types nor JSDOM can:
 
 | Test                      | What it holds                                                                                                                                                                                                                                                       |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `examples.<base>.test.*`  | Every `-example` page, chat demo and helper demo of a base mounts without an error, and every trigger on it can be pressed: no error, no form submitted; a file per base (`examples.ts` holds the test), so a base's page and its memory are let go before the next |
-| `triggers-in-form.test.*` | A trigger inside a form, as its own button and through `asChild`, never submits it                                                                                                                                                                                  |
+| `triggers-in-form.test.*` | A trigger inside a form, as its own button and through `asChild`, never submits it; on Angular, on a plain `<button>` and on the registry's Button, and a popup's close button neither                                                                              |
+| `popups.test.ts`          | Angular's: a drawer opens on its edge, a context menu at the pointer, and an item that starts checked draws its mark, on every base                                                                                                                                 |
 | `chart-entrance.test.tsx` | Chart's entrance grows through its 1.5 s; a canary fails once TanStack Charts keeps an entrance through a repaint, when `ChartContainer`'s remount can go                                                                                                           |
 
 The first catches what a port from Radix carries: Base UI's label parts
@@ -1474,8 +1476,8 @@ hook runs Chromium. `vp run browser:<framework>` runs one app's tests
 and WebKit, for the frameworks the change needs: `scripts/ci-changes.sh` picks
 those whose bases, helpers or preview app it touches, none for the docs alone,
 and every one for anything shared or on a push to `main`. The longest runs are split by base
-(`matrix` in `scripts/ci-changes.sh`): React's, Vue's and Svelte's in WebKit two bases a job,
-Vue's in Firefox one, each job loading its bases' own `examples.<base>.` files with a `-t` filter
+(`matrix` in `scripts/ci-changes.sh`): React's, Vue's, Svelte's and Angular's in WebKit two bases
+a job at most, Vue's in Firefox one, each job loading its bases' own `examples.<base>.` files with a `-t` filter
 on their `describe`. CI runs each through `scripts/ci-browser.sh`: when an
 engine's page crashes (Vitest ends with `VITEST_BROWSER_CONNECTION_CLOSED`, and
 its usual reporter has named no test by then), the tests run a second time with
@@ -1493,12 +1495,21 @@ a test:
   page does and collects every error and form submission (`watchPage` in
   `@workspace/vite-config/browser-page`); `pressTriggers` presses what a reader
   could.
-- Kirana's development stylesheet does not follow the compiles into the test page
-  on its own, so `mountItem` fetches it before and after mounting
-  (`refreshStyles`). A test that mounts outside it calls the page's `styles()`.
+- Kirana's development stylesheet grows as each module compiles. A test that reads
+  a style polls for it (`expect.poll`), or waits until the stylesheet is still
+  (`stylesSettled`, which React's `mountItem` does before it mounts).
 - A dependency the tests load late is bundled again mid-run, with a second copy
   of React or Svelte: each app's config names every example as a scan entry
   (`browserDeps`).
+- A component written for an Angular test lives in `apps/preview-angular/test/`, which
+  `tsconfig.test.json` puts in the program Angular compiles. Under Vitest Analog's plugin
+  leaves components and the installed packages to Angular's runtime compiler unless told
+  otherwise; the app's `vite.config.ts` compiles both ahead of time (`jit: false`, and
+  Angular's linker on what Vite optimizes), as its build does, so a component Angular could not
+  compile fails its test. The whole program compiles once, some 25 seconds before the first
+  test, and nothing else in that process answers meanwhile, so `vp run browser` runs
+  Angular's tests (`vp run browser:angular`, about four minutes) in a process of their own,
+  ahead of the other apps'.
 
 ## Performance
 

@@ -122,6 +122,15 @@ export function popupRoot(
   popup.onChange(emit)
 }
 
+/**
+ * A `<button>` submits the form it sits in unless its `type` says otherwise: one that opens or
+ * closes a popup only does that, unless its caller gave it a type.
+ */
+export function plainButton(element: HTMLElement) {
+  if (element.localName === "button" && !element.hasAttribute("type"))
+    element.setAttribute("type", "button")
+}
+
 /** The trigger's attributes, and its press toggling the popup (`toggle: false` leaves it to the part). */
 export function popupTrigger(
   popup: Popup,
@@ -129,6 +138,7 @@ export function popupTrigger(
 ) {
   const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
   popup.trigger.set(element)
+  plainButton(element)
   if (!element.id) element.id = popup.triggerId
   if (options.haspopup) element.setAttribute("aria-haspopup", options.haspopup)
   effect(() => {

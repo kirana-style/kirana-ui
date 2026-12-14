@@ -35,9 +35,12 @@
     "@kirana-style/angular": "catalog:",
     "@kirana-style/vite": "catalog:",
     "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "@workspace/vite-config": "workspace:*",
+    "playwright": "catalog:",
     "typescript": "~6.0.3",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }

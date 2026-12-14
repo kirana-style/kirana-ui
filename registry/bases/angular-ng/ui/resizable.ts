@@ -122,7 +122,16 @@ class ResizablePanelGroup {
 
   protected readonly style = computed(() => {
     const vertical = this.orientation() === "vertical"
-    return `height: 100%; width: 100%; overflow: hidden; display: flex; flex-direction: ${vertical ? "column" : "row"}; flex-wrap: nowrap; touch-action: ${vertical ? "pan-x" : "pan-y"}; ${this.part().style ?? ""}`
+    return {
+      height: "100%",
+      width: "100%",
+      overflow: "hidden",
+      display: "flex",
+      "flex-direction": vertical ? "column" : "row",
+      "flex-wrap": "nowrap",
+      "touch-action": vertical ? "pan-x" : "pan-y",
+      ...this.part().style,
+    }
   })
 }
 
@@ -220,10 +229,13 @@ class ResizableHandle {
   protected readonly dragging = signal(false)
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
   protected readonly part = computed(() => partSx(resizable.handle, this.sx()))
-  protected readonly style = computed(
-    () =>
-      `flex-basis: auto; flex-grow: 0; flex-shrink: 0; touch-action: none; ${this.part().style ?? ""}`
-  )
+  protected readonly style = computed(() => ({
+    "flex-basis": "auto",
+    "flex-grow": "0",
+    "flex-shrink": "0",
+    "touch-action": "none",
+    ...this.part().style,
+  }))
   protected readonly panels = computed(() => {
     this.group.panels()
     return this.group.around(this.#element)

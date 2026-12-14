@@ -25,6 +25,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "test/**/*.ts",
     "../../registry/bases/angular-ng/**/*.ts",
     "vite.config.ts",
     "kirana.config.ts"
