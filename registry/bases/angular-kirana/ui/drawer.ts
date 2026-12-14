@@ -24,12 +24,10 @@ import { drawer } from "../../../styles/drawer.styles"
 
 /**
  * A drawer: `<ng-container kuiDrawer swipeDirection="right">` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana Primitives' (`kuiDrawer`, a `KpDialog` that comes from
- * an edge), its `[(open)]`, `defaultOpen`, `swipeDirection` (the edge it leaves by, `down` by
+ * drawing no element, as Base UI's root: Kirana Primitives' dialog (`KpDialog`) as one that comes from
+ * an edge, its `[(open)]`, `defaultOpen`, `swipeDirection` (the edge it leaves by, `down` by
  * default), `snapPoints` and `modal` (`false` leaves the page usable) its own, the swipe and the
- * snap points with them; `showSwipeHandle` is the registry's. Kirana Primitives' selectors are the
- * registry's, so a part takes its primitive as a host directive and a file imports only one of the
- * two.
+ * snap points with them; `showSwipeHandle` is the registry's.
  */
 @Directive({
   selector: "[kuiDrawer]",
@@ -51,6 +49,12 @@ class Drawer {
     return direction === "up" || direction === "down" ? "y" : "x"
   })
   readonly hasSnapPoints = computed(() => !!this.#root.snapPoints()?.length)
+
+  constructor() {
+    // Kirana Primitives' dialog is a drawer when its element has `kpDrawer`, an attribute a directive
+    // that hosts it cannot give: told here, before it starts.
+    Object.assign(this.#root, { drawer: true })
+  }
 }
 
 /** The button that opens it. */
