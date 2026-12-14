@@ -1606,8 +1606,9 @@ from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
   the code, which is generated from the same four files (`apps/site/scripts/primitives-demos.ts`),
   so what a reader copies is what the frame draws. The styled demo is React's; another
   framework's code in that block is the library's own tested example of the component. The
-  three stylings are held to the same computed styles and boxes, element for element, and a
-  demo is held still: nothing above a popup moves when it opens. `vp run primitives:demos`
+  three stylings are held to the same computed styles and boxes, element for element, also with
+  the site's theme set against the system's, and a demo is held still: nothing above a popup
+  moves when it opens. `vp run primitives:demos`
   builds the preview and checks both in a real browser (`scripts/primitives-demo-checks.ts`);
   CI runs it when the demos' app changes.
 - **A demo stands on a pane in front of a field.** The card's frame is transparent over a field
