@@ -4,7 +4,6 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
   numberAttribute,
@@ -27,6 +26,7 @@ import {
   KpMenuSeparator,
   KpMenuSubmenuRoot,
   KpMenuSubmenuTrigger,
+  hostInputs,
 } from "@kirana-ui/angular"
 import type { Align, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -50,10 +50,8 @@ import { popupMotion } from "../../../styles/overlay.styles"
 
 /**
  * A menu opened by a right click: `<ng-container kuiContextMenu>` around its trigger and content,
- * drawing no element, as Base UI's root: Kirana Primitives' menu (`KpMenu`, which `kuiContextMenu` makes
- * a context menu), its `[(open)]` and `defaultOpen` its own. Kirana Primitives' selectors are the
- * registry's, so a part takes its primitive as a host directive and a file imports only one of the
- * two.
+ * drawing no element, as Base UI's root: Kirana Primitives' menu (`KpMenu`) as a context menu, its
+ * `[(open)]` and `defaultOpen` its own.
  */
 @Directive({
   selector: "[kuiContextMenu]",
@@ -65,7 +63,13 @@ import { popupMotion } from "../../../styles/overlay.styles"
     },
   ],
 })
-class ContextMenu {}
+class ContextMenu {
+  constructor() {
+    // Kirana Primitives' menu is a context menu when its element has `kpContextMenu`, an attribute a
+    // directive that hosts it cannot give: told here, before it starts.
+    Object.assign(inject(KpMenu, { self: true }), { context: true, bar: null })
+  }
+}
 
 /** Upstream's portal, a pass-through here: the content draws Kirana Primitives' portal. */
 @Directive({ selector: "[kuiContextMenuPortal]" })
@@ -296,7 +300,7 @@ class ContextMenuSubContent {
   readonly side = input<Side>("inline-end")
   readonly align = input<Align>("start")
   readonly sideOffset = input(0, { transform: numberAttribute })
-  readonly alignOffset = input(-3, { transform: numberAttribute })
+  readonly alignOffset = input(4, { transform: numberAttribute })
   readonly sx = input<SxInput>()
   protected readonly attr = carried(inject(ElementRef).nativeElement)
   protected readonly positioner = partSx(menuPositioner, undefined).class
@@ -365,12 +369,9 @@ class ContextMenuCheckboxItem {
   )
 
   constructor() {
-    const item = inject(KpMenuCheckboxItem)
-    effect(() => {
-      const checked = this.checked()
-      if (checked !== undefined) item.checked.set(checked)
-    })
-    item.checkedChanged.subscribe(({ checked }) =>
+    // Given before the item starts, so one that begins checked draws its mark.
+    hostInputs(KpMenuCheckboxItem, { checked: () => this.checked() })
+    inject(KpMenuCheckboxItem).checkedChanged.subscribe(({ checked }) =>
       this.checkedChange.emit(checked)
     )
   }

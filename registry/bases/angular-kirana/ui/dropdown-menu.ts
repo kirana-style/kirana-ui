@@ -4,7 +4,6 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
   numberAttribute,
@@ -27,6 +26,7 @@ import {
   KpMenuSubmenuRoot,
   KpMenuSubmenuTrigger,
   KpMenuTrigger,
+  hostInputs,
 } from "@kirana-ui/angular"
 import type { Align, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -355,12 +355,9 @@ class DropdownMenuCheckboxItem {
   )
 
   constructor() {
-    const item = inject(KpMenuCheckboxItem)
-    effect(() => {
-      const checked = this.checked()
-      if (checked !== undefined) item.checked.set(checked)
-    })
-    item.checkedChanged.subscribe(({ checked }) =>
+    // Given before the item starts, so one that begins checked draws its mark.
+    hostInputs(KpMenuCheckboxItem, { checked: () => this.checked() })
+    inject(KpMenuCheckboxItem).checkedChanged.subscribe(({ checked }) =>
       this.checkedChange.emit(checked)
     )
   }

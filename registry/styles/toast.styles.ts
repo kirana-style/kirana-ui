@@ -36,8 +36,9 @@ const spin = keyframes({ to: { transform: "rotate(360deg)" } })
 /** Changes nothing: Reka UI's toast stays in the page while it runs (`rootReka`). */
 const hold = keyframes({ from: { opacity: 1 }, to: { opacity: 1 } })
 
-const SWIPE_X = "var(--toast-swipe-movement-x)"
-const SWIPE_Y = "var(--toast-swipe-movement-y)"
+// At rest Base UI writes `0px`, and Kirana Primitives nothing.
+const SWIPE_X = "var(--toast-swipe-movement-x, 0px)"
+const SWIPE_Y = "var(--toast-swipe-movement-y, 0px)"
 const INDEX = "var(--toast-index)"
 /** `--scale`: each toast further back shrinks by a tenth. */
 const SCALE = `calc(max(0, 1 - (${INDEX} * 0.1)))`
