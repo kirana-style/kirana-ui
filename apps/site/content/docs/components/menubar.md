@@ -7,20 +7,35 @@ variants:
     react/kirana,
     react/base,
     react/uisdk,
+    vue/kirana,
+    svelte/kirana,
+    solid/kirana,
     angular/kirana,
     angular/ng,
     angular/uisdk,
   ]
-keywords: [menubar, menu, desktop, commands, component, base, angular]
+keywords:
+  [
+    menubar,
+    menu,
+    desktop,
+    commands,
+    component,
+    base,
+    vue,
+    svelte,
+    solid,
+    angular,
+  ]
 ---
 
 # Menubar
 
-<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Installation
 
-<!-- ::installation name="menubar" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::installation name="menubar" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Usage
 
@@ -41,6 +56,120 @@ import {
 
 ```tsx
 <Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarGroup>
+        <MenubarItem>
+          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+        </MenubarItem>
+        <MenubarItem>New Window</MenubarItem>
+      </MenubarGroup>
+      <MenubarSeparator />
+      <MenubarGroup>
+        <MenubarItem>Share</MenubarItem>
+        <MenubarItem>Print</MenubarItem>
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+```vue
+<script setup lang="ts">
+import {
+  Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+</script>
+
+<template>
+  <Menubar>
+    <MenubarMenu>
+      <MenubarTrigger>File</MenubarTrigger>
+      <MenubarContent>
+        <MenubarGroup>
+          <MenubarItem>
+            New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+          </MenubarItem>
+          <MenubarItem>New Window</MenubarItem>
+        </MenubarGroup>
+        <MenubarSeparator />
+        <MenubarGroup>
+          <MenubarItem>Share</MenubarItem>
+          <MenubarItem>Print</MenubarItem>
+        </MenubarGroup>
+      </MenubarContent>
+    </MenubarMenu>
+  </Menubar>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana -->
+
+```svelte
+<script lang="ts">
+  import {
+    Menubar,
+    MenubarContent,
+    MenubarGroup,
+    MenubarItem,
+    MenubarMenu,
+    MenubarSeparator,
+    MenubarShortcut,
+    MenubarTrigger,
+  } from "@/components/ui/menubar"
+</script>
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarGroup>
+        <MenubarItem>
+          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+        </MenubarItem>
+        <MenubarItem>New Window</MenubarItem>
+      </MenubarGroup>
+      <MenubarSeparator />
+      <MenubarGroup>
+        <MenubarItem>Share</MenubarItem>
+        <MenubarItem>Print</MenubarItem>
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana -->
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+
+;<Menubar>
   <MenubarMenu>
     <MenubarTrigger>File</MenubarTrigger>
     <MenubarContent>
@@ -157,29 +286,29 @@ Menubar
 
 Use `MenubarCheckboxItem` for toggleable options.
 
-<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Radio
 
 Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
 
-<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Submenu
 
 Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
 
-<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## With Icons
 
-<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
+<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
 
 ## API Reference
 

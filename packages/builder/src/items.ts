@@ -828,14 +828,25 @@ const ALL_ITEMS: Item[] = [
     // React Aria has none; Angular's is the registry's own.
     ["base", "ark", "ng", "reka", "bits", "uisdk", "kirana"]
   ),
-  component(
-    "menubar",
-    "Menubar",
-    "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
-    // No Ark UI menubar; Angular's is the registry's own, on its menus; ui-sdk's and Kirana Primitives'
-    // are their own.
-    ["react", "angular"],
-    ["base", "ng", "uisdk", "kirana"]
+  // On React but for React Aria, which has none, and on Angular (the registry's own on
+  // ng-primitives, on its menus); on Vue, Svelte and Solid on Kirana Primitives alone: their other
+  // bases carry what Ark UI does, and it has no menubar.
+  ((item) => ({
+    ...item,
+    files: (combination: Combination) =>
+      react(combination) ||
+      combination.framework === "angular" ||
+      combination.base === "kirana"
+        ? item.files(combination)
+        : undefined,
+  }))(
+    component(
+      "menubar",
+      "Menubar",
+      "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
+      ALL,
+      ["base", "ng", "uisdk", "kirana"]
+    )
   ),
   component(
     "accordion",

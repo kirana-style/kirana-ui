@@ -189,10 +189,10 @@ The rules both files hold, in short:
 | Framework | Base                                           | Template                                                                                           | Components     |
 | --------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------- |
 | React     | Kirana Primitives, Base UI, React Aria, UI SDK | `vite-react`, `tanstack-start`, `react-router`, `next-turbopack`, `astro-react`, `laravel-inertia` | 79, 64, 61, 64 |
-| Vue       | Kirana Primitives, Ark UI, Reka UI, UI SDK     | `vite-vue`, `nuxt`                                                                                 | 77, 61, 61, 61 |
-| Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     | `vite-svelte`, `sveltekit`                                                                         | 77, 61, 60, 61 |
+| Vue       | Kirana Primitives, Ark UI, Reka UI, UI SDK     | `vite-vue`, `nuxt`                                                                                 | 78, 61, 61, 61 |
+| Svelte    | Kirana Primitives, Ark UI, Bits UI, UI SDK     | `vite-svelte`, `sveltekit`                                                                         | 78, 61, 60, 61 |
 | Solid     | Ark UI                                         | `vite-solid`, `solid-start`, `tanstack-start-solid`                                                | 61             |
-| Solid     | Kirana Primitives or UI SDK (Solid 2)          | `vite-solid2`                                                                                      | 77, 61         |
+| Solid     | Kirana Primitives or UI SDK (Solid 2)          | `vite-solid2`                                                                                      | 78, 61         |
 | Angular   | Kirana Primitives, NG Primitives, UI SDK       | `analog-angular`, `angular-cli`                                                                    | 78, 62, 62     |
 
 Kirana Primitives has fifteen components no other base has, Rating, Tree, Color Picker and Tour

@@ -31,7 +31,7 @@ The site is at [ui.kirana-style.workers.dev](https://ui.kirana-style.workers.dev
 
 Kirana UI is before its first release. React is complete on its four bases and checked
 against shadcn/ui's own site, computed style by computed style. The other frameworks
-follow React's pages, checked against them the same way. Every base has the 29 blocks and
+follow React's pages, checked against them the same way. Every base has the 27 blocks and
 the 70 charts, and every component it has comes with its demos and example pages:
 
 | Framework          | Base                                 | shadcn/ui's components                            |
@@ -42,7 +42,7 @@ the 70 charts, and every component it has comes with its demos and example pages
 | Svelte             | Ark UI, ui-sdk                       | 61, as Vue's                                      |
 | Svelte             | Bits UI                              | 60: Vue's but the Toast                           |
 | Solid              | Ark UI (Solid 1), ui-sdk (Solid 2)   | 61, as Vue's                                      |
-| Vue, Svelte, Solid | Kirana Primitives (Solid 2 on Solid) | 62: Vue's and Message Scroller                    |
+| Vue, Svelte, Solid | Kirana Primitives (Solid 2 on Solid) | 63: Vue's, Menubar and Message Scroller           |
 | Angular            | ng-primitives                        | 62: Vue's and Menubar                             |
 | Angular            | Kirana Primitives                    | 63: Vue's, Menubar and Message Scroller           |
 
