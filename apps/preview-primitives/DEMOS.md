@@ -1500,9 +1500,11 @@ name, and `--only same` or `--only still` one of the two.
   never laid out by `<body>`: a popup is drawn at the end of the body, and a body that laid its
   children out would move the demo each time one came or went.
 - **Each part's element carries its name**, `data-part="Dialog.Trigger"`, written by the build
-  from the markup (`vite.config.ts`, `partNames`): do not write it by hand. Only the library's
-  parts are named: a dotted tag, or a name imported from `@kirana-ui/react`. A component of the
-  demo's own (a tree's `Folder`) is not a part.
+  from the markup (`vite.config.ts`, `partNames`, which reads the tags with `src/parts.ts`): do
+  not write it by hand. Only the library's parts are named: a dotted tag, or a name imported from
+  `@kirana-ui/react`. A component of the demo's own (a tree's `Folder`) is not a part. A tag is
+  named however it is written: across lines, closing itself, or with type arguments
+  (`<Tour.Popup<Step> …>`); `src/parts.test.ts` holds those shapes.
 - **`?view=anatomy`** draws the same demo opened, on its pane, each part named by a small pill on
   the ground round it with a thin wire to the part, its outline a soft line following the part's
   own corner, the one under the pointer in the blue (`src/anatomy.ts`): the docs' anatomy
@@ -1515,3 +1517,16 @@ name, and `--only same` or `--only still` one of the two.
   demos are sized in `rem`, so the root's font size scales them), a part that holds others is
   outlined further out than they are, one of a repeated part is outlined at rest, and the page
   tells the frame how tall the picture is, so the docs' figure is that tall and no taller.
+- **A wire never runs through what it does not name**: a part, a control or a line of text beside
+  the part (a button between two others, a link inside a sentence), another name, or along another
+  wire or an outline. It goes straight in at the part's side where that is clear, from either
+  side; else it leaves the part's top or foot and runs along the gap there. Its dot is on the
+  outline, on the straight of the edge where there is one. Of a repeated part it goes to the
+  first one it reaches cleanly, and that one is outlined at rest. The names of a side are placed
+  together, so their wires run in in the same order, a little apart, and none crosses another; a
+  name too long for its side stands above or below the demo, its wire leaving it from its foot or
+  its top, and where even that leaves a name no room, the demo is drawn smaller (not below 0.6 of
+  its size). Only where nothing else is clear do two wires cross, square on.
+- **A part the frame's bottom edge holds** (a toast in its corner, a drawer) is drawn at that
+  edge, and the picture is only as tall as the demo and that part together, with the list of what
+  is not in the picture between them.
