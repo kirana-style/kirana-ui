@@ -35,7 +35,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/inter": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/angular": "0.4.4",
+        "@kirana-ui/angular": "0.4.5",
         "@ui-sdk/angular": "catalog:",
         "@ui-sdk/core": "catalog:",
         "@workspace/fonts": "workspace:*",
@@ -65,7 +65,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/jetbrains-mono": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/react": "0.4.4",
+        "@kirana-ui/react": "0.4.5",
         "react": "catalog:",
         "react-dom": "catalog:",
       },
@@ -90,7 +90,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/inter": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/react": "0.4.4",
+        "@kirana-ui/react": "0.4.5",
         "@ui-sdk/core": "catalog:",
         "@ui-sdk/react": "catalog:",
         "@workspace/fonts": "workspace:*",
@@ -146,7 +146,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/inter": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/solid": "0.4.4",
+        "@kirana-ui/solid": "0.4.5",
         "@solidjs/web": "2.0.5",
         "@tanstack/table-core": "9.3.1",
         "@ui-sdk/core": "0.1.0-beta.25",
@@ -176,7 +176,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/inter": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/svelte": "0.4.4",
+        "@kirana-ui/svelte": "0.4.5",
         "@ui-sdk/core": "catalog:",
         "@ui-sdk/svelte": "catalog:",
         "@workspace/fonts": "workspace:*",
@@ -205,7 +205,7 @@
         "@fontsource-variable/geist": "catalog:",
         "@fontsource-variable/inter": "catalog:",
         "@kirana-style/core": "catalog:",
-        "@kirana-ui/vue": "0.4.4",
+        "@kirana-ui/vue": "0.4.5",
         "@ui-sdk/core": "catalog:",
         "@ui-sdk/vue": "catalog:",
         "@workspace/fonts": "workspace:*",
@@ -254,13 +254,13 @@
         "react-dom": "catalog:",
       },
       "devDependencies": {
-        "@kirana-ui/angular": "0.4.4",
-        "@kirana-ui/core": "0.4.4",
-        "@kirana-ui/react": "0.4.4",
-        "@kirana-ui/solid": "0.4.4",
-        "@kirana-ui/svelte": "0.4.4",
-        "@kirana-ui/vocabulary": "0.4.4",
-        "@kirana-ui/vue": "0.4.4",
+        "@kirana-ui/angular": "0.4.5",
+        "@kirana-ui/core": "0.4.5",
+        "@kirana-ui/react": "0.4.5",
+        "@kirana-ui/solid": "0.4.5",
+        "@kirana-ui/svelte": "0.4.5",
+        "@kirana-ui/vocabulary": "0.4.5",
+        "@kirana-ui/vue": "0.4.5",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
         "@workspace/vite-config": "workspace:*",
@@ -455,10 +455,10 @@
         "@kirana-style/core": "catalog:",
         "@kirana-style/preset-scales": "catalog:",
         "@kirana-style/states": "catalog:",
-        "@kirana-ui/angular": "0.4.4",
-        "@kirana-ui/react": "0.4.4",
-        "@kirana-ui/svelte": "0.4.4",
-        "@kirana-ui/vue": "0.4.4",
+        "@kirana-ui/angular": "0.4.5",
+        "@kirana-ui/react": "0.4.5",
+        "@kirana-ui/svelte": "0.4.5",
+        "@kirana-ui/vue": "0.4.5",
         "@shadcn/helpers": "catalog:",
         "@shadcn/react": "catalog:",
         "@tanstack/ai": "catalog:",
@@ -1144,19 +1144,19 @@
 
     "@kirana-style/vite": ["@kirana-style/vite@0.4.7", "", { "dependencies": { "@kirana-style/compiler": "0.4.7", "@kirana-style/core": "0.4.7", "@kirana-style/rolldown": "0.4.7" }, "peerDependencies": { "vite": "^8.3.2" } }, "sha512-bEm1S21ds31rP1HYN2bE96F2I3mRtRz84xUd6XHjnBUUNr7kvZvzGZvJzqbwPfl6a06GjGKlzQ8iCB58g5U3OA=="],
 
-    "@kirana-ui/angular": ["@kirana-ui/angular@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4", "tslib": "^2.8.1" }, "peerDependencies": { "@angular/core": ">=20.0.0" } }, "sha512-Ivtr4Qt3SvCeUSWHEKb+YA0hGj8n/2o4xQkPr1iGLVncN3X1ZHDI9QHZ/ip1xDlvQJpvmJ5b2Ou4Jij1m3kLzA=="],
+    "@kirana-ui/angular": ["@kirana-ui/angular@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5", "tslib": "^2.8.1" }, "peerDependencies": { "@angular/core": ">=20.0.0" } }, "sha512-MavTI/KFN+8chq52YJOmnSFLadbmMB0RInpNHSYjtlrhPWPv0LkrUj6wRHuGM/AB4fYb51Z/t4a3PVwacFavtQ=="],
 
-    "@kirana-ui/core": ["@kirana-ui/core@0.4.4", "", { "dependencies": { "@floating-ui/dom": "^1.8.0", "@internationalized/date": "^3.12.4" } }, "sha512-rS5Buvn+PxJFCtZQKAgRr1dcdqfqA1eyjge/Ic8q2vPPjbGOOvEJVNv+2YI36JeawtAU63DMMrBpZmH67ujf1g=="],
+    "@kirana-ui/core": ["@kirana-ui/core@0.4.5", "", { "dependencies": { "@floating-ui/dom": "^1.8.0", "@internationalized/date": "^3.12.4" } }, "sha512-bS7zT/iQZXTt/bTue0a+7Q2p+vFBMoHSK058eHwiPDR9hcssM/059OtUlyyd4mk8jtHbjXBCiREmfyqlpTLl4w=="],
 
-    "@kirana-ui/react": ["@kirana-ui/react@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-h+/XoSOaZhzywMTF5/WOBCF1BsYbV2bVPXTiCXa90rSJst+CP7eyamLAIdeVwii5yXQ7ee1USOFV8nSLeJUqFg=="],
+    "@kirana-ui/react": ["@kirana-ui/react@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-P4VX+Ir04LsCT3a6OIe3S2jPuBqf061ZhLyp3MiTnHDOSHermh4EF0A01tYOaazFs2grmwZjJrzueaWmFAZ2wg=="],
 
-    "@kirana-ui/solid": ["@kirana-ui/solid@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4" }, "peerDependencies": { "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-q+2DpGENkxwVRRNYYCVBeA6BYMotZoPP4ut9okMYjEVbe0m3ki/KUU7zKonEBignqGlqdbDGUfHWDg+ayo6sIw=="],
+    "@kirana-ui/solid": ["@kirana-ui/solid@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5" }, "peerDependencies": { "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-2W/tov/wbFhSqalyMBqZ5/es9LEVmWxjtktoS05sW108/CjFkyfchwylF7jWVAtOiA5Yd5sRj6u51E+PgFIr0A=="],
 
-    "@kirana-ui/svelte": ["@kirana-ui/svelte@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4" }, "peerDependencies": { "svelte": "^5.29.0" } }, "sha512-yCVxvqOuiYTTjBU4YEjyskoFLwebvfRudQrejxK1mSEqwKQCG0PYoig+aBirNLoj9TJXECk5+8i2LHJpvLnG6w=="],
+    "@kirana-ui/svelte": ["@kirana-ui/svelte@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5" }, "peerDependencies": { "svelte": "^5.29.0" } }, "sha512-qcZY7DMRN0vNTY//a+NCS3hJhWX1A5rhufJk/D7n38jzzlIjVR1BNyp9vK3/3EEcPUjF+m/HcFsAiAV1xCb8sw=="],
 
-    "@kirana-ui/vocabulary": ["@kirana-ui/vocabulary@0.4.4", "", {}, "sha512-qXb/nVSa5gyrf5pGXKTl2gl/6pL6gqSMJ7h/PpcQzFKaPw2zsTqTdhRjhWrNdhnMnQCiocMFhG17ARCwdoWzyA=="],
+    "@kirana-ui/vocabulary": ["@kirana-ui/vocabulary@0.4.5", "", {}, "sha512-WNt3BzTcvrzitL1Jv+WHmib3mdVjtk32P+miVlyiRUX4fQD4A0B1xK7ngtfZcLovklKEXgnhAQT269/b+v1K5Q=="],
 
-    "@kirana-ui/vue": ["@kirana-ui/vue@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4" }, "peerDependencies": { "vue": "^3.5.0" } }, "sha512-6hxdyLX9XDTb6hlGZ14ozQIs+7rolDldVw9QAwuO+ntu9xCRQ7kqox7bLXdE68euuw1TqdG+EOclq320dBVeWA=="],
+    "@kirana-ui/vue": ["@kirana-ui/vue@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5" }, "peerDependencies": { "vue": "^3.5.0" } }, "sha512-rZFhq3dr+8Xfy5PBEXoUa7JU+EnWbHotT/X+x8O/cgP3YQsLmRYotsmKciMWGcVJGYCnV0QSap7OmGQaQsr6JA=="],
 
     "@lit-labs/ssr-dom-shim": ["@lit-labs/ssr-dom-shim@1.6.0", "", {}, "sha512-VHb0ALPMTlgKjM6yIxxoQNnpKyUKLD04VzeQdsiXkMqkvYlAHxq9glGLmgbb889/1GsohSOAjvQYoiBppXFqrQ=="],
 
@@ -3352,7 +3352,7 @@
 
     "preview-angular/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
-    "preview-solid2/@kirana-ui/solid": ["@kirana-ui/solid@0.4.4", "", { "dependencies": { "@kirana-ui/core": "0.4.4" }, "peerDependencies": { "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-q+2DpGENkxwVRRNYYCVBeA6BYMotZoPP4ut9okMYjEVbe0m3ki/KUU7zKonEBignqGlqdbDGUfHWDg+ayo6sIw=="],
+    "preview-solid2/@kirana-ui/solid": ["@kirana-ui/solid@0.4.5", "", { "dependencies": { "@kirana-ui/core": "0.4.5" }, "peerDependencies": { "@solidjs/web": "^2.0.0", "solid-js": "^2.0.0" } }, "sha512-2W/tov/wbFhSqalyMBqZ5/es9LEVmWxjtktoS05sW108/CjFkyfchwylF7jWVAtOiA5Yd5sRj6u51E+PgFIr0A=="],
 
     "preview-solid2/@solidjs/vite-plugin": ["@solidjs/vite-plugin@3.0.1", "", { "dependencies": { "@ampproject/remapping": "^2.3.0", "@solidjs/compiler": "^2.0.0", "magic-string": "^0.30.21", "merge-anything": "^5.1.7", "vitefu": "^1.0.4" }, "peerDependencies": { "@babel/core": "^7.23.3 || ^8.0.0", "@solidjs/babel-plugin": "^2.0.0", "@solidjs/start-devtools": "^1.0.0-next.2", "@solidjs/web": "^2.0.0", "@testing-library/jest-dom": "^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0", "solid-js": "^2.0.0", "vite": "^8.0.0 || ^9.0.0" }, "optionalPeers": ["@babel/core", "@solidjs/babel-plugin", "@solidjs/start-devtools", "@testing-library/jest-dom"] }, "sha512-dyRU4LJXhzEEgtF32AtUdjqaUuMVYTVLQvhYlT6HcYBvf10yIVmKgW9cg42b5YDxkl6BgAJ9o0OjUnAy3qKb9A=="],
 

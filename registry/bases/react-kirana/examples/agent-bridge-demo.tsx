@@ -378,9 +378,10 @@ export default function AgentBridgeDemo() {
           answer.current = resolve
           setQuestion(action.confirm)
         }),
-      // Each call as it starts and ends: what the badge and the Stop button follow.
+      // Each call as it starts and ends: what the badge and the Stop button follow while it works
+      // the form. Reading is over at once, and so is taking a change back.
       onToolCall: (call) => {
-        if (call.tool !== "act") return
+        if (call.tool !== "act" && call.tool !== "stage") return
         stop.current = () => call.abort()
         setWorking(call.phase === "start")
       },
@@ -432,12 +433,7 @@ export default function AgentBridgeDemo() {
     ])
     let result: AgentResult
     if (suggests) {
-      // A suggestion is not one of the tools `onToolCall` hears, so it is given a signal to stop.
-      const stopping = new AbortController()
-      stop.current = () => stopping.abort()
-      setWorking(true)
-      const suggestion = await bridge.stage({ steps, signal: stopping.signal })
-      setWorking(false)
+      const suggestion = await bridge.stage({ steps })
       if (suggestion.ok) setStaged(suggestion)
       result = suggestion
     } else {

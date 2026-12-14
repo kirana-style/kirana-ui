@@ -554,7 +554,7 @@ it to one part of the page. See [Make a screen ready for an agent](/docs/ai/make
 ## What was not run here
 
 The code on this page was type-checked with the versions above, and `src/bridge.ts` with
-`@kirana-ui/react` 0.4.4 as well. The bridge's part of Stop was run in Chromium with 0.4.4: aborted
+`@kirana-ui/react` 0.4.5 as well. The bridge's part of Stop was run in Chromium with 0.4.5: aborted
 while `confirm` waited, `act` resolved with "Stopped" at that step and ran no step after it;
 aborted before a marked step's `confirm` was asked, it resolved with "Stopped" there without asking
 it. The chat itself, against a stand-in for the model's API, was not run with

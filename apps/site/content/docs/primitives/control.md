@@ -22,6 +22,11 @@ keywords:
     imperative,
     subscribe,
     handle,
+    validate,
+    menu,
+    popover,
+    tooltip,
+    form,
     reason,
     dismissal,
   ]
@@ -36,27 +41,30 @@ command palette whose highlight follows something else. There are three ways to 
 
 ## The three ways
 
-| Way                                                                 | What you get                                                                     | Use it when                                                                         | Where                                                                            |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [Hold the value](#hold-the-value)                                   | The value lives in your state; the component asks you to change it, and says why | Your app needs the value elsewhere, sets it from elsewhere, or refuses a change     | Every value a component holds                                                    |
-| [Read the state a part hands you](#read-the-state-a-part-hands-you) | What the part is now, to draw from, beside its parts                             | You only draw something from it (a counter, a label, a button of your own)          | Every part's state attributes; Carousel's and Message Scroller's roots have more |
-| [Call its actions](#call-its-actions)                               | A handle: methods that move the component, and its state to read and follow      | You need it to do something that is not a value you hold, or to follow it from afar | Alert Dialog, Carousel, Dialog, Drawer, Message Scroller, Resizable, Select      |
+| Way                                                                 | What you get                                                                     | Use it when                                                                         | Where                                                                                                                                             |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Hold the value](#hold-the-value)                                   | The value lives in your state; the component asks you to change it, and says why | Your app needs the value elsewhere, sets it from elsewhere, or refuses a change     | Every value a component holds                                                                                                                     |
+| [Read the state a part hands you](#read-the-state-a-part-hands-you) | What the part is now, to draw from, beside its parts                             | You only draw something from it (a counter, a label, a button of your own)          | Every part's state attributes; Carousel's and Message Scroller's roots have more                                                                  |
+| [Call its actions](#call-its-actions)                               | A handle: methods that move the component, and its state to read and follow      | You need it to do something that is not a value you hold, or to follow it from afar | What opens (a dialog, a menu, a tooltip, a list), Carousel, Field, Form, Message Scroller, Resizable: [each one's actions](#what-each-one-offers) |
 
 Start with the first two. Actions are for what a value you hold does not say (a slide to go to, a
-panel to fold, a message to scroll to), and for opening a dialog or a select from code that does
-not hold its `open`.
+panel to fold, a form to check before its next page), and for opening a dialog, a menu or a list
+from code that does not hold its `open`.
 
-| You want to                                               | Use                                                                                        |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Keep the open tab in the address                          | Hold the value: Tabs' `value` with `onValueChange`                                         |
-| Ask "Discard changes?" when a dialog is dismissed         | `onOpenChange`: `isDismissal(details.reason)`, then `details.cancel()`                     |
-| Show "2 of 5" beside a carousel's slides                  | The root's state (`index`, `count`)                                                        |
-| Keep a command palette's highlight in step with a preview | Hold the value: Command's or Combobox's `highlightedValue` with `onHighlightedValueChange` |
-| Open a search dialog from a keyboard shortcut             | Dialog's actions: `open()`                                                                 |
-| Fold a sidebar from a button in the toolbar               | Resizable's actions: `collapse("side")`, `expand("side")`                                  |
-| Save the panels' sizes and give them back next time       | `onLayoutChange` to save, `defaultLayout` to give them back                                |
-| Go to a message when a search result is chosen            | Message Scroller's actions: `scrollToItem(id)`                                             |
-| Draw a counter outside the carousel, on any framework     | The handle's `state()`, followed with `subscribe(listener)`                                |
+| You want to                                               | Use                                                                                                        |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Keep the open tab in the address                          | Hold the value: Tabs' `value` with `onValueChange`                                                         |
+| Ask "Discard changes?" when a dialog is dismissed         | `onOpenChange`: `isDismissal(details.reason)`, then `details.cancel()`                                     |
+| Show "2 of 5" beside a carousel's slides                  | The root's state (`index`, `count`)                                                                        |
+| Keep a command palette's highlight in step with a preview | Hold the value: Command's, Combobox's or Autocomplete's `highlightedValue` with `onHighlightedValueChange` |
+| Open a search dialog from a keyboard shortcut             | Dialog's actions: `open()`                                                                                 |
+| Say "Copied" beside a button once it has copied           | Tooltip's actions: `open()`, then `close()`                                                                |
+| Check a page of a long form before showing the next       | Form's actions: `validate()`                                                                               |
+| Open a context menu from a button                         | Context Menu's actions: `open({ x, y })`                                                                   |
+| Fold a sidebar from a button in the toolbar               | Resizable's actions: `collapse("side")`, `expand("side")`                                                  |
+| Save the panels' sizes and give them back next time       | `onLayoutChange` to save, `defaultLayout` to give them back                                                |
+| Go to a message when a search result is chosen            | Message Scroller's actions: `scrollToItem(id)`                                                             |
+| Draw a counter outside the carousel, on any framework     | The handle's `state()`, followed with `subscribe(listener)`                                                |
 
 ## Hold the value
 
@@ -104,8 +112,8 @@ as it was. Each framework holds a value in its own way:
 | Angular   | `[(index)]="index"`, with a signal     |
 
 The other values pair the same way (`open` and `defaultOpen`, `value` and `defaultValue`, a
-command palette's or a combobox's `highlightedValue` and `defaultHighlightedValue`, told `null`
-when no item is highlighted), and each component's page under
+command palette's, a combobox's or an autocomplete's `highlightedValue` and
+`defaultHighlightedValue`, told `null` when no item is highlighted), and each component's page under
 [Components](/docs/primitives/components) lists its own.
 
 Resizable has no layout to hold. It begins at `defaultLayout`, tells each change to
@@ -228,8 +236,8 @@ call an action.
 
 ## Call its actions
 
-Seven components can be moved and followed from outside their parts: Alert Dialog, Carousel,
-Dialog, Drawer, Message Scroller, Resizable and Select. Each root takes `actionsRef`: an object of
+Some components can be moved and followed from outside their parts: everything that opens, and
+Carousel, Field, Form, Message Scroller and Resizable. Each root takes `actionsRef`: an object of
 yours whose `current` the component fills with its handle while it is in the page, and sets back
 to `null` when it leaves. The handle holds the component's actions, its `state()` and
 `subscribe(listener)`.
@@ -264,46 +272,101 @@ export function WithActions() {
 - **Read `current` when you use it**, in a handler or an effect, never while drawing: it is
   `null` until the component is in the page.
 - **An action's change is told as a person's is.** It reaches the component's own callbacks, with
-  `details.reason === "imperative-action"`, and a callback may refuse it there.
-- **The types are exported by the package root**: `CarouselActions`, `DialogActions` (an alert
-  dialog's and a drawer's too), `MessageScrollerActions`, `ResizableActions` and `SelectActions`
-  from `@kirana-ui/react`, and the same from each framework's package.
+  `details.reason === "imperative-action"`, and a callback may refuse it there. A field's or a
+  form's `validate()` changes no value, so no callback is told.
+- **The types are exported by the package root**, one per kind of handle, named in the tables
+  below: `CarouselActions` and `CarouselState` from `@kirana-ui/react`, and the same from each
+  framework's package.
 
-| Framework | The object, and where it goes                                                                                                                                               |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React     | `const actions = useRef<CarouselActions \| null>(null)`, given as `actionsRef={actions}`                                                                                    |
-| Vue       | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `:actions-ref="actions"`                                                                |
-| Svelte    | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `actionsRef={actions}`                                                                  |
-| Solid     | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `actionsRef={actions}`                                                                  |
-| Angular   | The same object as a field of the component, given as `[actionsRef]="actions"`; or the root directive's `controller`, through its `exportAs`: `carousel.controller.goTo(2)` |
+| Framework | The object, and where it goes                                                                                                                                                                                               |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React     | `const actions = useRef<CarouselActions \| null>(null)`, given as `actionsRef={actions}`                                                                                                                                    |
+| Vue       | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `:actions-ref="actions"`                                                                                                                |
+| Svelte    | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `actionsRef={actions}`                                                                                                                  |
+| Solid     | `const actions: { current: CarouselActions \| null } = { current: null }`, given as `actionsRef={actions}`                                                                                                                  |
+| Angular   | The same object as a field of the component, given as `[actionsRef]="actions"`; for Carousel, Message Scroller and Resizable, also the root directive's `controller`, through its `exportAs`: `carousel.controller.goTo(2)` |
 
 ### What each one offers
 
-`actionsRef` goes on the root: `AlertDialog.Root`, `Carousel.Root`, `Dialog.Root`,
-`Drawer.Root`, `MessageScroller.Root`, `Resizable.Group` and `Select.Root` (on Angular,
-`kpAlertDialog`, `kpCarousel`, `kpDialog`, `kpDrawer`, `kpMessageScroller`, `kpResizableGroup`
-and `kpSelect`).
+`actionsRef` goes on the root: `Dialog.Root`, `Form`, `Resizable.Group`, a submenu's
+`Menu.SubmenuRoot`; on Angular the root's directive, `kpDialog`, `kpForm`, `kpResizableGroup`,
+`kpMenuSubmenuRoot`.
 
-| Component                                                                                                                                            | Action                        | What it does                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [Alert Dialog](/docs/primitives/components/alert-dialog), [Dialog](/docs/primitives/components/dialog), [Drawer](/docs/primitives/components/drawer) | `open()`                      | Opens it, as its trigger does                                                                                                |
-|                                                                                                                                                      | `close()`                     | Closes it, as a close button does                                                                                            |
-| [Carousel](/docs/primitives/components/carousel)                                                                                                     | `goTo(index: number)`         | Goes to a slide, from 0, as a slide's button does                                                                            |
-|                                                                                                                                                      | `goToNext()`                  | Goes on a slide, as `Next` does: from the end, round to the first with `loop`                                                |
-|                                                                                                                                                      | `goToPrevious()`              | Goes back a slide, as `Previous` does                                                                                        |
-|                                                                                                                                                      | `canNext()`, `canPrevious()`  | Whether `goToNext` or `goToPrevious` has somewhere to go: always with `loop`, else while not at the end or the start         |
-|                                                                                                                                                      | `play()`, `stop()`            | Starts or stops it playing, with `autoplay`, when you do not hold `playing` (when you do, change `playing`)                  |
-| [Message Scroller](/docs/primitives/components/message-scroller)                                                                                     | `scrollToItem(value: string)` | Brings the item of that `value` to the top of the view, and stops following; returns `false` when no item in the page has it |
-|                                                                                                                                                      | `scrollToTop()`               | Goes to the first message, and stops following                                                                               |
-|                                                                                                                                                      | `scrollToBottom()`            | Goes to the newest message, and follows what comes after unless `follow` is off                                              |
-| [Resizable](/docs/primitives/components/resizable)                                                                                                   | `collapse(id: string)`        | Folds a collapsible panel to its `collapsedSize`                                                                             |
-|                                                                                                                                                      | `expand(id: string)`          | Opens a folded panel to the size it had, or to its `minSize`                                                                 |
-|                                                                                                                                                      | `resize(id: string, size)`    | Gives a panel a size (`25`, `"240px"`), within its `minSize` and `maxSize`                                                   |
-|                                                                                                                                                      | `isCollapsed(id: string)`     | Whether a collapsible panel is folded                                                                                        |
-|                                                                                                                                                      | `getLayout()`                 | Each panel's share by its `id`, in hundredths of the group                                                                   |
-|                                                                                                                                                      | `setLayout(layout)`           | Gives the panels it names those shares and scales them all to sum to 100, holding none to its limits                         |
-| [Select](/docs/primitives/components/select)                                                                                                         | `open()`                      | Opens its list, as its trigger does                                                                                          |
-|                                                                                                                                                      | `close()`                     | Closes its list, choosing nothing                                                                                            |
+What opens, with `open()` and `close()`:
+
+| Component                                                                                                                                            | `open()`                                                                                                                              | `close()`                                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [Alert Dialog](/docs/primitives/components/alert-dialog), [Dialog](/docs/primitives/components/dialog), [Drawer](/docs/primitives/components/drawer) | As its trigger does                                                                                                                   | As a close button does                                  |
+| [Popover](/docs/primitives/components/popover)                                                                                                       | As a press on its trigger does. One the pointer opened stays, as if pressed                                                           | As a close button does                                  |
+| [Menu](/docs/primitives/components/menu), its submenus, a menu of a [Menubar](/docs/primitives/components/menubar)                                   | With focus on the menu. A submenu opens only while the menu around it is open                                                         | Choosing nothing. A submenu closes by itself            |
+| [Context Menu](/docs/primitives/components/context-menu)                                                                                             | `open({ x, y })`: at that place in the viewport, or moved there. With no place, at the middle of its area                             | Choosing nothing                                        |
+| [Select](/docs/primitives/components/select)                                                                                                         | Its list, as its trigger does                                                                                                         | Choosing nothing                                        |
+| [Combobox](/docs/primitives/components/combobox)                                                                                                     | Its list, with focus in the input                                                                                                     | Choosing nothing: the input goes back to what is chosen |
+| [Autocomplete](/docs/primitives/components/autocomplete)                                                                                             | Its list, with focus in the input                                                                                                     | With the text as typed                                  |
+| [Tooltip](/docs/primitives/components/tooltip), [Hover Card](/docs/primitives/components/hover-card)                                                 | At its trigger with no wait. It stays until `close()`, Escape or a press on its trigger, or until the pointer has come to it and left | With no wait                                            |
+| [Navigation Menu](/docs/primitives/components/navigation-menu)                                                                                       | `open(value)`: the content of the item of that `value`, in place of the one shown. Focus stays where it is                            | Whichever item's content is shown                       |
+
+A disabled menu, combobox or autocomplete does not open.
+
+What checks a value:
+
+| Component                                  | Action            | What it does                                                                                                                                                                   |
+| ------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Field](/docs/primitives/components/field) | `validate()`      | Checks the value now, whatever `validationMode` says, and shows what is wrong. Gives whether it is right, or a promise of it while the field's own `validate` is yet to answer |
+| [Form](/docs/primitives/components/form)   | `validate(name?)` | The same for every field, or only those of one `name`. Nothing is sent and focus does not move                                                                                 |
+
+The rest:
+
+| Component                                                        | Action                        | What it does                                                                                                                 |
+| ---------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Carousel](/docs/primitives/components/carousel)                 | `goTo(index: number)`         | Goes to a slide, from 0, as a slide's button does                                                                            |
+|                                                                  | `goToNext()`                  | Goes on a slide, as `Next` does: from the end, round to the first with `loop`                                                |
+|                                                                  | `goToPrevious()`              | Goes back a slide, as `Previous` does                                                                                        |
+|                                                                  | `canNext()`, `canPrevious()`  | Whether `goToNext` or `goToPrevious` has somewhere to go: always with `loop`, else while not at the end or the start         |
+|                                                                  | `play()`, `stop()`            | Starts or stops it playing, with `autoplay`, when you do not hold `playing` (when you do, change `playing`)                  |
+| [Message Scroller](/docs/primitives/components/message-scroller) | `scrollToItem(value: string)` | Brings the item of that `value` to the top of the view, and stops following; returns `false` when no item in the page has it |
+|                                                                  | `scrollToTop()`               | Goes to the first message, and stops following                                                                               |
+|                                                                  | `scrollToBottom()`            | Goes to the newest message, and follows what comes after unless `follow` is off                                              |
+| [Resizable](/docs/primitives/components/resizable)               | `collapse(id: string)`        | Folds a collapsible panel to its `collapsedSize`                                                                             |
+|                                                                  | `expand(id: string)`          | Opens a folded panel to the size it had, or to its `minSize`                                                                 |
+|                                                                  | `resize(id: string, size)`    | Gives a panel a size (`25`, `"240px"`), within its `minSize` and `maxSize`                                                   |
+|                                                                  | `isCollapsed(id: string)`     | Whether a collapsible panel is folded                                                                                        |
+|                                                                  | `getLayout()`                 | Each panel's share by its `id`, in hundredths of the group                                                                   |
+|                                                                  | `setLayout(layout)`           | Gives the panels it names those shares and scales them all to sum to 100, holding none to its limits                         |
+
+A tooltip your code opened is yours until the pointer takes it: moving the mouse elsewhere does not
+close it. So a button can say what it did:
+
+```tsx
+import { useRef } from "react"
+import { Tooltip } from "@kirana-ui/react/tooltip"
+import type { HoverPopupActions } from "@kirana-ui/react"
+
+export function CopyLink() {
+  const tooltip = useRef<HoverPopupActions | null>(null)
+
+  async function copy() {
+    await navigator.clipboard.writeText(location.href)
+    tooltip.current?.open()
+    setTimeout(() => tooltip.current?.close(), 1500)
+  }
+
+  return (
+    <Tooltip.Root actionsRef={tooltip} disabled>
+      <Tooltip.Trigger onClick={copy}>Copy link</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner sideOffset={6}>
+          <Tooltip.Popup>Copied</Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  )
+}
+```
+
+`disabled` keeps the pointer and the keyboard from opening it, and not your code. A screen reader
+is not told of a tooltip that opens by itself: where the words matter, say them in a live region or
+a [toast](/docs/primitives/components/toast) too.
 
 Message Scroller fills `current` while its viewport is in the page. A panel is named by its `id`,
 so a sidebar that folds from a toolbar button reads:
@@ -347,13 +410,21 @@ component has when you subscribe: read `state()` for that. Follow a component th
 copying what its callbacks say into state of your own, and call the stop when your code is done
 with it.
 
-| Component                    | What `state()` holds                                                                                             |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Alert Dialog, Dialog, Drawer | `open` (`DialogState`)                                                                                           |
-| Carousel                     | `index`, `count`, `atStart`, `atEnd`, `canPrevious`, `canNext`, `playing` (`CarouselState`)                      |
-| Message Scroller             | `currentItem`, `itemsInView` (`MessageScrollerState`)                                                            |
-| Resizable                    | `sizes`, each panel's share in the page's order, and `layout`, each share by its panel's `id` (`ResizableState`) |
-| Select                       | `open`, `value`, and with `multiple` the chosen `values` (`SelectState`)                                         |
+| Component                    | What `state()` holds                                                                          | The types                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Alert Dialog, Dialog, Drawer | `open`                                                                                        | `DialogActions`, `DialogState`                   |
+| Popover                      | `open`                                                                                        | `PopoverActions`, `PopoverState`                 |
+| Menu, Context Menu           | `open`                                                                                        | `MenuActions`, `MenuState`                       |
+| Tooltip, Hover Card          | `open`                                                                                        | `HoverPopupActions`, `HoverPopupState`           |
+| Select                       | `open`, `value`, and with `multiple` the chosen `values`                                      | `SelectActions`, `SelectState`                   |
+| Combobox                     | `open`, `value`, with `multiple` the chosen `values`, and `inputValue`, what its input says   | `ComboboxActions`, `ComboboxState`               |
+| Autocomplete                 | `open`, and `value`, the text                                                                 | `AutocompleteActions`, `AutocompleteState`       |
+| Navigation Menu              | `open`, and `value`, the item whose content is shown                                          | `NavigationMenuActions`, `NavigationMenuState`   |
+| Field                        | `valid` (`null` until checked), `errors`, `touched`, `dirty`, `filled`, `focused`, `disabled` | `FieldActions`, `FieldState`                     |
+| Form                         | `valid` (`null` until every field is checked), `errors` by field name, `touched`, `dirty`     | `FormActions`, `FormState`                       |
+| Carousel                     | `index`, `count`, `atStart`, `atEnd`, `canPrevious`, `canNext`, `playing`                     | `CarouselActions`, `CarouselState`               |
+| Message Scroller             | `currentItem`, `itemsInView`                                                                  | `MessageScrollerActions`, `MessageScrollerState` |
+| Resizable                    | `sizes`, each panel's share in the page's order, and `layout`, each share by its panel's `id` | `ResizableActions`, `ResizableState`             |
 
 So a counter can sit anywhere on the page, outside the carousel's root:
 

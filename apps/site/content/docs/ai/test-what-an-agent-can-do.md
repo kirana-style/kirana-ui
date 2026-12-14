@@ -45,7 +45,7 @@ the bridge reads the page, not the framework: only the lines that mount the form
 ## Which environment
 
 The bridge presses elements and types into them, so it needs a DOM. These are the results of the
-test on this page with `@kirana-ui/react` 0.4.2 and Vitest 5.1:
+test on this page with `@kirana-ui/react` 0.4.5 and Vitest 5.1:
 
 | Environment                          | Result                                                                                                             |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
@@ -276,7 +276,8 @@ test("a secret is never read back", async () => {
     steps: [{ ref: "API token", action: "setValue", args: ["tok_new"] }],
   })
 
-  // The field holds the new token, and nothing the agent reads says it.
+  // The step took: the field holds the new token, and nothing the agent reads says it.
+  expect(result.ok).toBe(true)
   expect(host.querySelectorAll("input")[1]?.value).toBe("tok_new")
   expect(JSON.stringify(result)).not.toContain("tok_")
   expect(
@@ -401,12 +402,12 @@ browser.
 
 ## What can go wrong
 
-| What you see                                                                                            | Why                                                                                               |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `Nothing is called "Email alerts"` for a control that is on the screen                                  | It has no accessible name, a different one, or it is outside `root` or inside `data-agent-hidden` |
-| `"Email alerts" names 2 components: c3 (switch "Email alerts"), c7 (switch "Email alerts"). Use a ref.` | Two controls share a name. Give each its own, or name the step by the `ref` from a snapshot       |
-| `expected [ 'Grace', false, 'Dark' ]` under happy-dom                                                   | happy-dom toggles a switch inside a `<label>` twice. Run the test in a browser                    |
-| `Error: browserType.launch: Executable doesn't exist`                                                   | Playwright's browser is not installed: run `playwright install chromium`                          |
+| What you see                                                                                            | Why                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Nothing is called "Email alerts"` for a control that is on the screen                                  | It has no accessible name, a different one, or it is outside `root` or inside `data-agent-hidden`        |
+| `"Email alerts" names 2 components: c3 (switch "Email alerts"), c7 (switch "Email alerts"). Use a ref.` | Two controls share a name. Give each its own, or name the step by the `ref` from a snapshot              |
+| `expected false to be true` on `result.ok`, under happy-dom                                             | happy-dom toggles a switch inside a `<label>` twice, so the step did not take. Run the test in a browser |
+| `Error: browserType.launch: Executable doesn't exist`                                                   | Playwright's browser is not installed: run `playwright install chromium`                                 |
 
 ## Next
 
