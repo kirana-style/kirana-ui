@@ -1482,7 +1482,7 @@ That end is one task, which CI runs when this app changes:
 
 It builds the preview and, in a real browser, holds every demo to two things
 (`scripts/primitives-demo-checks.ts`): **same**, each element's computed styles and box in CSS Modules
-against Tailwind and against Kirana, at rest, after the first control is pressed, and with it focused from the keys (its ring); and
+against Tailwind and against Kirana, at rest, after the first control is pressed, with it focused from the keys (its ring), and with the site's theme set against the system's (dark on a light system, light on a dark one, where each styling must follow the site and the light theme must give the colours a light system does); and
 **still**, that control's place before and after a press, a hover and a right click, and after
 Escape. With the preview built, `bun scripts/primitives-demo-checks.ts <slug> …` checks the demos you
 name, and `--only same` or `--only still` one of the two.

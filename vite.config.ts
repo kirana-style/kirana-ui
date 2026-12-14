@@ -287,7 +287,8 @@ export default defineConfig({
         cache: { input: sourcesIn("registry"), output: [] },
       },
       // The primitives' demos in a real browser (`scripts/primitives-demo-checks.ts`): each one's three
-      // stylings compute the same, and nothing moves when its first control is used.
+      // stylings compute the same, under the site's theme and against the system's, and nothing moves
+      // when its first control is used.
       "primitives:demos": {
         command: "bun scripts/primitives-demo-checks.ts",
         dependsOn: ["build:primitives"],

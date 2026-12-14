@@ -3,8 +3,9 @@
  * against the built preview in a real browser:
  *
  * - **same**: the three stylings (CSS Modules, Tailwind, Kirana) compute the same, element for
- *   element, at rest, with the first control focused from the keys (its ring), and after the
- *   demo's first control is pressed;
+ *   element, at rest, with the first control focused from the keys (its ring), after the
+ *   demo's first control is pressed, and with the site's theme set against the system's (dark on
+ *   a light system, light on a dark one), where each styling must follow the site;
  * - **still**: nothing moves when that control is pressed, hovered or right-clicked, nor after
  *   Escape.
  *
@@ -229,10 +230,28 @@ async function open(page: Page, slug: string, stylings: readonly string[]) {
   return frames
 }
 
+/**
+ * The site's theme set against the system's: the reader's choice, which the preview takes from the
+ * site's cookie and sets as the page's `color-scheme`. A stylesheet whose `light-dark()` a build
+ * lowered follows the system instead, in every styling it was lowered in.
+ */
+const AGAINST = [
+  { state: "dark on a light system", theme: "dark", system: "light" },
+  { state: "light on a dark system", theme: "light", system: "dark" },
+] as const
+/** What a theme decides, read again where one styling is compared with itself. */
+const COLOURS = ["color", "background-color"]
+
 async function same(page: Page, slug: string): Promise<string[]> {
   let frames = await open(page, slug, STYLINGS)
   const report: string[] = []
-  for (const state of ["at rest", "pressed", "focused"]) {
+  let rest: Read | undefined
+  for (const state of [
+    "at rest",
+    "pressed",
+    "focused",
+    ...AGAINST.map((against) => against.state),
+  ]) {
     if (state === "pressed") {
       for (const frame of frames)
         await frame.evaluate(
@@ -253,8 +272,50 @@ async function same(page: Page, slug: string): Promise<string[]> {
         reads.push(await read(frame))
       }
     }
+    const against = AGAINST.find((one) => one.state === state)
+    if (against) {
+      await page.emulateMedia({ colorScheme: against.system })
+      await page
+        .context()
+        .addCookies([
+          { name: "kirana-theme", value: against.theme, url: origin },
+        ])
+      frames = await open(page, slug, STYLINGS)
+      // The choice reached each frame, or the comparison below would be of the system's scheme.
+      const schemes = await Promise.all(
+        frames.map((frame) =>
+          frame.evaluate(
+            () => getComputedStyle(document.documentElement).colorScheme
+          )
+        )
+      )
+      schemes.forEach((scheme, at) => {
+        if (scheme !== against.theme)
+          report.push(
+            `${state}: ${STYLINGS[at]} has the colour scheme ${scheme}`
+          )
+      })
+    }
     const [css, ...others] =
       state === "focused" ? reads : await Promise.all(frames.map(read))
+    if (state === "at rest") rest = css
+    // Light is what a page with no choice draws on a light system, which the first read was: the
+    // light theme on a dark system must give the same colours, or every styling follows the
+    // system and they agree with one another all the same.
+    if (
+      against?.theme === "light" &&
+      rest?.elements.length === css!.elements.length
+    )
+      css!.elements.forEach(([tag, found], index) =>
+        COLOURS.forEach((property) => {
+          const at = PROPERTIES.indexOf(property)
+          const wanted = rest!.elements[index]![1][at]
+          if (found[at] !== wanted)
+            report.push(
+              `${state}: css ${tag} ${property}: ${found[at]} (at rest: ${wanted})`
+            )
+        })
+      )
     ;[css!, ...others].forEach(({ error }, at) => {
       if (error) report.push(`${state}: ${STYLINGS[at]} did not draw: ${error}`)
     })
