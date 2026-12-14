@@ -69,6 +69,22 @@ from, its version, the framework and base, and for each file two hashes, of the
 registry's content and of what was written. Commit it: the two hashes are how
 `outdated`, `diff` and `update` tell the registry's change from yours.
 
+## Keeping up
+
+<!-- ::install exec="kirana-style ui outdated" -->
+
+`outdated` names each component the registry has changed, with its version then and
+now. A version is made from the component's content, such as `0.0.0-r8a782887`, so it
+changes exactly when the component does. It does not say which of two is newer.
+
+| After the versions  | What changed                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `1 file(s) changed` | A file in your project. `ui diff button` shows the lines, `ui update button` writes them                                            |
+| Nothing             | The component on another framework or base, or a package it needs. `ui update button` records the version, and installs the package |
+
+`ui update` keeps a file you changed. Where the registry changed the same file it
+writes nothing and names the file, until you merge it or pass `--overwrite`.
+
 ## Changing the design
 
 <!-- ::install exec="kirana-style ui preset klmNKQS" -->

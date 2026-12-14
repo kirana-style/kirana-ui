@@ -9,11 +9,13 @@
  * which installation rewrites to the project's alias for the type; two files installed in one folder
  * keep a relative import.
  */
-import { shipped } from "./comments"
+import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { hashOf } from "@kirana-style/registry"
+
+import { shipped } from "./comments"
 
 import { AXIS_ATTRIBUTES } from "../../../registry/core/attributes"
 import {
@@ -295,6 +297,46 @@ export function kiranaFile(file: BuiltFile): KiranaFile {
   return { ...place, content, hash: hashOf(content) }
 }
 
+/** A value as JSON with every object's keys in one order, so the order they were written in says nothing. */
+const ordered = (value: unknown) =>
+  JSON.stringify(value, (_, held: unknown) =>
+    typeof held === "object" && held !== null && !Array.isArray(held)
+      ? Object.fromEntries(
+          Object.entries(held).sort(([a], [b]) => (a < b ? -1 : 1))
+        )
+      : held
+  )
+
+/**
+ * The version an item is published with: the registry's, and after it a short hash of everything
+ * that installing the item reads (its files on every base, their flattened builds, what it depends
+ * on). `kirana-style ui update` takes a change of files under a version it has already installed for
+ * tampering and refuses it, so two builds that install something different never share a version.
+ * Not in the hash: its words, and the Kirana release it was built with, whose packages a project
+ * moves by itself.
+ */
+export function versionOf(item: KiranaItem, registry: string): string {
+  const {
+    $schema: _schema,
+    version: _version,
+    title: _title,
+    description: _description,
+    kirana: _kirana,
+    dependencies = {},
+    ...installed
+  } = item
+  const packages = Object.fromEntries(
+    Object.entries(dependencies).filter(
+      ([name]) => !name.startsWith("@kirana-style/")
+    )
+  )
+  const hash = createHash("sha256")
+    .update(ordered({ ...installed, dependencies: packages }))
+    .digest("hex")
+  // A letter first: a semantic version's all-digit part may not begin with 0.
+  return `${registry}-r${hash.slice(0, 8)}`
+}
+
 /** The item's kind in Kirana's format: the design system, a block, a library (style modules alone are one), or a component. */
 function kindOf(item: Item): KiranaItem["type"] {
   if (item.name === "kirana") return "design-system"
@@ -332,7 +374,8 @@ function common(lists: readonly Map<string, string>[]): Packages {
 
 /**
  * Every item in Kirana's format, and the index. `versions` gives each package's range, `version` the
- * items' version and `kirana` the Kirana release they were built and checked with.
+ * registry's version, which each item's begins with (`versionOf`), and `kirana` the Kirana release
+ * they were built and checked with.
  */
 export function buildKiranaRegistry(
   registry: string,
@@ -604,6 +647,8 @@ export function buildKiranaRegistry(
       font: { family: font.family, import: font.dependency },
     })
   }
+
+  for (const item of items) item.version = versionOf(item, version)
 
   const index: KiranaIndex = {
     $schema: KIRANA_INDEX,

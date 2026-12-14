@@ -60,7 +60,10 @@ npx kirana-style ui add dialog --dry-run       # what it would write, first
   packages and names the ones only the old base needed. A file the project changed stops it, as
   `preset` does: look at `--dry-run` first.
 - `ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
-  project changed and stops where both changed.
+  project changed and stops where both changed. An item's version is made from its content
+  (`0.0.0-r8a782887`): it changes whenever the item does and says nothing of which is newer. One that
+  `outdated` names with no `file(s) changed` changed on another framework or base, or in a package it
+  needs; `ui update` records it.
 - A brand-new project starts from the command the site's Get Code (`/create`) writes:
   `npx @kirana-style/registry init --template @kirana/<template> my-app --framework <f> --base <b> --preset <code>`.
   `my-app` is the new folder; `.` creates the project in the current folder, which must be empty.

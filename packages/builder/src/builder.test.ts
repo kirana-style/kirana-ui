@@ -21,7 +21,8 @@ import { dependenciesOf, importsOf, ownersOf, packageOf } from "./registry"
 import { checkDependencyFrameworks, checkKiranaItems } from "./kirana-check"
 import { argumentsAt, choicesOf } from "./compose"
 import { classDiff, hookPlaces, hooksIn, placeHooks, rulesOf } from "./upstream"
-import { axesOf, kiranaFile } from "./kirana-items"
+import { axesOf, kiranaFile, versionOf } from "./kirana-items"
+import type { KiranaItem } from "./kirana-items"
 import { entriesOf, mergeStyles, valueOf } from "./styles"
 import { conditionText, partText, ranked } from "./session"
 import type { Ranked } from "./session"
@@ -693,6 +694,70 @@ describe("Kirana's items", () => {
         "const { vega } = axes.style\nfoo(axes.radius.lg, axes.style.lyra)"
       )
     ).toEqual(["radius", "style"])
+  })
+
+  it("are a new version whenever installing them reads something else, and only then", () => {
+    const item = (over: Partial<KiranaItem> = {}): KiranaItem => ({
+      $schema: "",
+      name: "button",
+      type: "component",
+      version: "0.0.0",
+      title: "Button",
+      description: "A button.",
+      kirana: "0.4.7",
+      dependencies: { "@kirana-style/core": "0.4.7", clsx: "^2" },
+      frameworks: {
+        react: {
+          base: {
+            files: [
+              kiranaFile({
+                source: "bases/react-base/ui/button.tsx",
+                installed: "ui/button.tsx",
+                content: "export const Button = 1",
+              }),
+            ],
+          },
+        },
+      },
+      ...over,
+    })
+    const version = versionOf(item(), "0.1.0")
+    expect(version).toMatch(/^0\.1\.0-r[0-9a-f]{8}$/)
+    // Its words, the Kirana release and the order its keys were written in say nothing.
+    expect(
+      versionOf(
+        item({
+          description: "Displays a button.",
+          version,
+          kirana: "0.4.8",
+          dependencies: { clsx: "^2", "@kirana-style/core": "0.4.8" },
+        }),
+        "0.1.0"
+      )
+    ).toBe(version)
+    const others = [
+      item({ dependencies: { "@kirana-style/core": "0.4.7", clsx: "^3" } }),
+      item({ registryDependencies: ["sx"] }),
+      item({
+        flattened: { axis: "style", builds: { nova: { base: [] } } },
+      }),
+      item({
+        frameworks: {
+          react: {
+            base: {
+              files: [
+                kiranaFile({
+                  source: "bases/react-base/ui/button.tsx",
+                  installed: "ui/button.tsx",
+                  content: "export const Button = 2",
+                }),
+              ],
+            },
+          },
+        },
+      }),
+    ].map((each) => versionOf(each, "0.1.0"))
+    expect(new Set([version, ...others]).size).toBe(5)
   })
 
   it("are checked with Kirana's registry", () => {

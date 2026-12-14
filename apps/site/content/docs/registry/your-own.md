@@ -41,6 +41,11 @@ and the items it needs; and a hash for every file. An item of type
 Kirana's [registry format](https://github.com/kirana-style/kirana/blob/main/spec/12-tooling-and-dx.md#component-registry)
 documents every field, with the schemas.
 
+Give an item a new `version` whenever anything it installs changes. `ui update` reads
+files that changed under the version a project installed as tampering, and refuses
+them. Kirana UI makes each item's version from its content
+([The registry](/docs/registry)).
+
 ## Checking
 
 <!-- ::install exec="kirana-style ui validate public/r/card.json public/r/index.json" -->
