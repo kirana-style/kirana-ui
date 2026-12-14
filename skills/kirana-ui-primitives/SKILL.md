@@ -63,7 +63,8 @@ from one core. The package for a framework is all a project installs.
    - a mark that moves to what is chosen is placed by the design from the variables it is
      given: a tabs' indicator from `--active-tab-left`, `-width` … (measured in its list), a
      segmented control's from `--checked-item-left`, `-top`, `-width`, `-height` (in its
-     root). Give the box it is in `position: relative` and the mark `position: absolute`, and
+     root). Give the box it is in `position: relative` and the mark `position: absolute`; give
+     each tab or item `position: relative` too, or the mark is painted over its text; and
      leave its transition off while `data-activation-direction="none"`, so it does not slide in
      where it first lands. A segmented control is a radio group (one value, a form's, a
      Field's): use it for a few choices drawn as joined buttons, and Tabs where each choice
@@ -73,7 +74,9 @@ from one core. The package for a framework is all a project installs.
      (`translate: var(--sortable-list-item-offset-x, 0) var(--sortable-list-item-offset-y, 0)`);
      the caller holds the order and moves the item in it when the root's `onMove` says
      (`move.from`, `move.to`, places from 0). Draw its `Status` out of sight, never
-     `display: none`: each step is said there.
+     `display: none`: each step is said there. A `Handle` is named after its item, and what
+     takes the keys describes them (`instructions`): both in English, so in another language
+     give `instructions`, `message` and each handle's `aria-label`.
 4. A value is controlled when given (`value` + `onValueChange`) and the component's own
    otherwise (`defaultValue`). A callback beside a value the component holds is
    `(value, details)`, and `details.cancel()` keeps the value as it was. Some carry `details`
@@ -90,28 +93,31 @@ from one core. The package for a framework is all a project installs.
    Combobox's list in `value`, One-Time Code's `validationType` and `onValueComplete`, a
    toast's `timeout`. The older names still work, are marked `@deprecated` (an editor strikes
    them through) and are not in `llms.txt`: never write them. One is not Base UI's: the item
-   a Combobox or a Command has highlighted is `highlightedValue` (with
+   a Combobox, an Autocomplete or a Command has highlighted is `highlightedValue` (with
    `defaultHighlightedValue` and `onHighlightedValueChange`, told `null` for none), where Base
-   UI's Combobox has `onItemHighlighted`; preview the item the reader is on from it.
+   UI's first two have `onItemHighlighted`; preview the item the reader is on from it.
    Every date in and out is an ISO string (`2026-03-14`), whatever `calendarSystem` lays it
    out in. A month picker's month is its first day (`2026-03-01`), and a year picker's year
    its first day too (`2026-01-01`): a calendar's `month` takes either as it is, so either
    picker can choose what a calendar shows.
 5. A control with a `name` is submitted with its form and follows the form's reset. Wrap it
    in `Field` for a label, a description and validation. `readOnly` and `keepMounted` are
-   props of the parts `llms.txt` lists them for, and of no others.
+   props of the parts `llms.txt` lists them for, and of no others. To check before a submit (a
+   wizard's next page, a save button), hold the form's or the field's handle (`actionsRef`):
+   `validate()` shows what is wrong and gives whether all is right, and `state()` says it
+   (`valid`, `errors`, `dirty`).
 6. A trigger menu (the `@` and `/` list of a text field) holds no text: the field is
    `TriggerMenu.Input` on an `<input>` or `TriggerMenu.Textarea` on a `<textarea>`, and its
    text is the framework's own (`value`, `v-model`, `bind:value`), which hears the chosen
    item's text as it hears a key, since the core writes it through the field's own editing
    (and undo takes it back). Give an item or a `Group` the `trigger` it answers, or every
    trigger lists it. It opens only for a trigger typed: set no text to open it.
-7. Some roots are also moved and followed from outside their parts: a carousel (`goTo`,
-   `goToNext`, `play` …), a message scroller (`scrollToItem`, `scrollToBottom` …), a resizable
-   group (`collapse`, `expand`, `resize` by a panel's id), a dialog, an alert dialog and a
-   drawer (`open`, `close`) and a select (`open`, `close`). Each takes `actionsRef`, an object
-   whose `current` it fills with its handle while it is in the page and sets back to `null`
-   when it leaves: React's `useRef(null)`, a plain `{ current: null }` elsewhere
+7. A root that lists `actionsRef` among its props is also moved and followed from outside its
+   parts: what opens takes `open` and `close`, a carousel `goTo`, `goToNext`, `play` …, a
+   message scroller `scrollToItem`, `scrollToBottom` …, a resizable group `collapse`, `expand`
+   and `resize` by a panel's id. `actionsRef` is an object whose `current` the root fills with
+   its handle while it is in the page and sets back to `null` when it leaves: React's
+   `useRef(null)`, a plain `{ current: null }` elsewhere
    (`[actionsRef]` on Angular, the `actionsRef` property of the custom element). Read
    `current` in a handler or an effect, never while drawing. A change an action makes reaches
    the same callbacks, with `details.reason === "imperative-action"`. Every handle also has
@@ -209,7 +215,8 @@ framework: a design system passes `delay` on its own tooltip root (`hostInputs` 
 
 Use the library's own services rather than writing focus, dismissal or form handling again:
 `@kirana-ui/core/authoring` (presence, popups, placement, lists, roving focus, a grid's
-cells by row and by column, typeahead, form controls, direction, `defineComponent`) and the adapter's runtime: the `runtime` entry
+cells by row and by column, typeahead, form controls, direction, `defineComponent`; each is listed
+in `llms.txt`, "Building a component of your own") and the adapter's runtime: the `runtime` entry
 of every package but Angular's (`@kirana-ui/react/runtime`, `@kirana-ui/web/runtime` …), and
 Angular's one entry, `@kirana-ui/angular`. A component of your own
 is built on the core itself: add `@kirana-ui/core` to the project's dependencies for it, at
@@ -253,7 +260,8 @@ its range or step does not hold the value asked for, and so does a spin button's
 Time Field's part, typed as a person types it). The thumbs of a range named by their group
 are told apart by their place (`"Price, 1 of 2"`). A list of several values (a listbox, a
 select with `multiple`, a tree) says `values` and takes a list in `setValue`; a closed
-select's are known once its list has been read. A tree is one component: its shown nodes
+select's are known once its list has been read. In `items`, a choice with `disabled: true` can
+be neither chosen nor taken away: a step that would is refused. A tree is one component: its shown nodes
 are its `items` (with `level` below the top and `open` for a branch), and `setValue`,
 `open` and `close` take a node's name. So is a data grid: its rows are its `items`, each with
 its `cells`, named by its row header or its first cell that says something; `setValue` takes
@@ -264,8 +272,8 @@ types a trigger at the end of the text and presses the suggestion named, as a pe
 text. A sortable list is one component too: its `values` are its
 items' names in the page's order, and `setValue` takes them all in a new order, each item moved
 by the keys a person moves it with. A step that would choose or take away a choice a
-person cannot press (a disabled option, radio, tab or node) fails before anything is
-pressed. A step the page keeps from taking effect fails too, saying what the control still
+person cannot press (a disabled option, radio, tab or node) fails with nothing chosen, and a
+list it opened to look is closed again. A step the page keeps from taking effect fails too, saying what the control still
 holds: a callback that calls `details.cancel()` on the agent's change ("The page refused it"),
 or a caller who holds the value and leaves it as it was ("It did not take"). `allow(action)` is the policy,
 asked for every step, a step that takes a change back too: `undo()`, `undoSource()`, `seek()`
@@ -286,7 +294,9 @@ takes its `signal` as a second argument, and `query()` may be asked with nothing
 each call of `snapshot`, `query` or `act` as it starts and as it ends or fails, with its
 `tool`, its `source` (`"agent"` or `"webmcp"`) and `abort()`: show that an agent is at work,
 and give the person a Stop button that calls `call.abort()` (an `act` stops before its next
-step, and at once where it waits for `allow` or `confirm`). The
+step, and at once where it waits for `allow` or `confirm`). It hears what else runs steps the
+same, by the method's name: `stage`, a suggestion's `revert`, `undo`, `redo`, `undoSource` and
+`seek`. A `revert` that is stopped or refused leaves the rest staged, to revert or keep. The
 kinds of component it reads and the actions each takes are in `llms.txt` ("Agent").
 
 ## Checking the result

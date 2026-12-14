@@ -4,7 +4,20 @@ description: A control with a name is submitted with its form and follows its re
 section: primitives
 order: 6
 keywords:
-  [forms, field, validation, name, submit, reset, error, label, date, iso]
+  [
+    forms,
+    field,
+    validation,
+    validate,
+    actionsRef,
+    name,
+    submit,
+    reset,
+    error,
+    label,
+    date,
+    iso,
+  ]
 ---
 
 # Forms
@@ -157,6 +170,62 @@ field is checked: on submit (the default), on blur or on change.
 the first that is wrong. `errors` takes what a server refused, by field name, and each field shows
 its own until it changes. `onFormSubmit` gives the values as an object when every field is valid,
 and the page is not left.
+
+### Check it before a submit
+
+A long form shown a page at a time has to check one page before it shows the next, and a Save
+button may want to know whether there is anything to save. Hold the form's handle (`actionsRef`):
+
+| On the handle         | What it does                                                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `validate()`          | Checks every field and shows what is wrong. Gives whether all are right, or a promise of it while a check of your own is yet to answer. Nothing is sent, and focus does not move |
+| `validate(name)`      | The same for the fields of one `name` alone                                                                                                                                      |
+| `state()`             | `valid` (`null` until every field is checked), `errors` by field name, `touched` and `dirty`, whether a value is not the one it began with                                       |
+| `subscribe(listener)` | Calls `listener` with the state each time it changes, and returns the stop                                                                                                       |
+
+```tsx
+import { useRef, useState } from "react"
+import { Field } from "@kirana-ui/react/field"
+import { Form } from "@kirana-ui/react/form"
+import type { FormActions } from "@kirana-ui/react"
+
+export function SignUp() {
+  const form = useRef<FormActions | null>(null)
+  const [page, setPage] = useState(1)
+
+  async function next() {
+    // The fields of this page only: the next page's are not asked for yet.
+    if (await form.current?.validate("email")) setPage(2)
+  }
+
+  return (
+    <Form actionsRef={form} onFormSubmit={(values) => console.log(values)}>
+      <div hidden={page !== 1}>
+        <Field.Root name="email">
+          <Field.Label>Email</Field.Label>
+          <Field.Control type="email" required />
+          <Field.Error />
+        </Field.Root>
+        <button type="button" onClick={next}>
+          Next
+        </button>
+      </div>
+      <div hidden={page !== 2}>
+        <Field.Root name="team">
+          <Field.Label>Team</Field.Label>
+          <Field.Control required />
+          <Field.Error />
+        </Field.Root>
+        <button type="submit">Create the account</button>
+      </div>
+    </Form>
+  )
+}
+```
+
+Both pages stay in the form, so what the first holds is submitted with the second. `Field.Root`
+takes `actionsRef` too, for one field alone. [Control from outside](/docs/primitives/control) has
+the handle on every framework.
 
 [Fieldset](/docs/primitives/components/fieldset) groups fields under a legend, and can disable
 them together.

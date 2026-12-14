@@ -105,13 +105,14 @@ range or its step cannot hold the value asked for: `It holds 50, not 50.5`.
 
 A data grid, a text field with a trigger menu and a sortable list are each one component:
 
-| Kind            | What a snapshot says                                                                                                                                                                          | What its actions take                                                                                                                                                        |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `grid`          | Its rows as `items`, each with what its `cells` say, named by its row header or its first cell that says something; its `columns`, each with whether it is `sortable` and the `sort` it holds | `setValue` takes rows by name; `sort` takes a column's name, then `ascending` or `descending`, and presses its header as a person would                                      |
-| `trigger-menu`  | Its `triggers` (`@`, `/`), and its `items` while its list is open                                                                                                                             | `insert` types a trigger at the end of the text and presses the suggestion named: `["Kofi Mensah"]`, or `["status", "/"]` for another trigger. `setValue` only sets the text |
-| `sortable-list` | Its items' names in the page's order, as `values`                                                                                                                                             | `setValue` takes them all, in a new order: each item is moved by the keys a person moves it with                                                                             |
+| Kind            | What a snapshot says                                                                                                                                                                          | What its actions take                                                                                                                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grid`          | Its rows as `items`, each with what its `cells` say, named by its row header or its first cell that says something; its `columns`, each with whether it is `sortable` and the `sort` it holds | `setValue` takes rows by name; `sort` takes a column's name, then `ascending` or `descending`, and presses its header as a person would. With the name alone the header is pressed once: the rows are sorted by it, or the other way where they already are                      |
+| `trigger-menu`  | Its `triggers` (`@`, `/`), and its `items` while its list is open                                                                                                                             | `insert` types a trigger at the end of the text and presses the suggestion named: `["Kofi Mensah"]`, or `["status", "/"]` for another trigger. `choose` presses a suggestion of the list that is open, and is among its actions only while one is. `setValue` only sets the text |
+| `sortable-list` | Its items' names in the page's order, as `values`                                                                                                                                             | `setValue` takes them all, in a new order: each item is moved by the keys a person moves it with                                                                                                                                                                                 |
 
-A disabled row of a grid says `disabled: true`, and cannot be chosen nor taken away.
+In any component's `items`, a choice a person cannot press (a disabled option, radio, tab, node of
+a tree or row of a grid) says `disabled: true`: a step that would choose it or take it away fails.
 
 An agent finds a control by its accessible name, so give every control one. A step's `ref` is
 looked for in this order:
@@ -134,7 +135,8 @@ input also say so (`readOnly: true`), and a step that asks one of them to change
 "… is read only".
 
 A step that would choose or take away a choice a person cannot press (a disabled option, radio,
-tab or node of a tree) fails before anything is pressed: `"Annual" cannot be chosen`.
+tab or node of a tree) fails with nothing chosen: `"Annual" cannot be chosen`. A list the bridge
+opened to look for it is closed again.
 
 ## It asks the way a person does
 
@@ -228,9 +230,9 @@ More marks, and the bridge's other options:
 | `data-agent-secret`           | A control inside it is listed with its name and its actions, never its value, its choices or whether it is checked; `query({ within })` opens no list inside it. Passwords and one-time codes are never read, by their type and `autocomplete` |
 | `createAgent({ root })`       | Limits the agent to one part of the page. What is opened from inside it (a dialog, a menu, a select's list) is read too                                                                                                                        |
 | `createAgent({ timeout })`    | How long `allow` and `confirm` may take, in milliseconds; after it the step fails with "No answer"                                                                                                                                             |
-| `createAgent({ limit })`      | How many components a snapshot lists (200 unless you say) before it says how many more there are, to be found with `query`                                                                                                                     |
+| `createAgent({ limit })`      | How many components a snapshot lists (200 unless you say) before it says how many more there are, to be found with `query`, which lists every component when it is asked with nothing                                                          |
 | `createAgent({ kinds })`      | Kinds of component of your own: see [A kind of your own](#a-kind-of-your-own)                                                                                                                                                                  |
-| `createAgent({ onToolCall })` | Hears each call of `snapshot`, `query` and `act` as it starts and as it ends or fails: see [Show that an agent is at work](#show-that-an-agent-is-at-work)                                                                                     |
+| `createAgent({ onToolCall })` | Hears each call of `snapshot`, `query` and `act`, and of `stage`, `undo` and the rest that run steps, as it starts and as it ends or fails: see [Show that an agent is at work](#show-that-an-agent-is-at-work)                                |
 
 What either mark holds names nothing outside it: a label, the elements `aria-labelledby` points at
 and the text of a control's row are read without it.
@@ -306,6 +308,9 @@ if (await askThePerson("Keep the assistant's change?")) staged.keep()
 else await staged.revert()
 ```
 
+A `revert()` that is stopped or refused part of the way resolves with `ok: false`, and what is left
+of the suggestion is still staged: call `revert()` again to go on with it, or `keep()` to keep it.
+
 ## Hear what changes
 
 `subscribe` calls you a moment after components change, whoever changed them, with the
@@ -333,8 +338,9 @@ what, what made it, and, where a part of this library made it, why (`change.reas
 ## Show that an agent is at work
 
 `onToolCall` hears each call of `snapshot`, `query` or `act` as it starts, and as it ends or fails,
-whether your agent made it or the browser's own ([WebMCP](/docs/ai/webmcp)). With it a page shows
-that an agent is at work, and gives the person a Stop button:
+whether your agent made it or the browser's own ([WebMCP](/docs/ai/webmcp)). It hears what your own
+code calls the same way, where it runs steps: a suggestion and its `revert()`, and each undo. With
+it a page shows that an agent is at work, and gives the person a Stop button:
 
 ```ts
 import { type AgentToolCall, createAgent } from "@kirana-ui/react/agent"
@@ -355,13 +361,13 @@ stop.addEventListener("click", () => working?.abort())
 
 Mark the Stop button `data-agent-hidden`, so the agent cannot press it itself.
 
-| In each call | What it holds                                                                                                                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `phase`      | `"start"` as the call begins, `"end"` once it has answered, `"error"` when it threw instead, with `error` saying why                                                                     |
-| `tool`       | `"snapshot"`, `"query"` or `"act"`                                                                                                                                                       |
-| `source`     | `"agent"` for a call through the bridge, `"webmcp"` for one from the browser's agent                                                                                                     |
-| `input`      | What it was given: a query's request, an act's steps                                                                                                                                     |
-| `abort()`    | Stops it: an `act` before its next step, and at once where it waits for `allow` or `confirm`; a `query` that opened a list to read it, which is closed again. A snapshot answers at once |
+| In each call | What it holds                                                                                                                                                                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `phase`      | `"start"` as the call begins, `"end"` once it has answered, `"error"` when it threw instead, with `error` saying why                                                                                                                                     |
+| `tool`       | `"snapshot"`, `"query"` or `"act"`, the tools a model is given; or `"stage"`, `"revert"`, `"undo"`, `"redo"`, `"undoSource"` or `"seek"`, which your code calls                                                                                          |
+| `source`     | `"agent"` for a call through the bridge, `"webmcp"` for one from the browser's agent                                                                                                                                                                     |
+| `input`      | What it was given: a query's request, the `{ steps }` of an `act` or a `stage`, the `{ source }` of an `undoSource`, the `{ count }` of a `seek`                                                                                                         |
+| `abort()`    | Stops it: what runs steps (an `act`, a `stage`, an undo) before its next step, and at once where it waits for `allow` or `confirm`, the steps before it done; a `query` that opened a list to read it, which is closed again. A snapshot answers at once |
 
 An `act` that was stopped resolves with the step it stopped at: `Step 2 (Email alerts): Stopped`. A
 step that fails does not make the call an error: `act` resolves, its call ends with `"end"`, and the

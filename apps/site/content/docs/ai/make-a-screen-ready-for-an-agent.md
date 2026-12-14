@@ -26,7 +26,7 @@ components. What it can find, read and do there is decided by the screen's marku
 you give `createAgent`. Walk this list with your team before an agent uses a screen, then keep it
 true with [a test](/docs/ai/test-what-an-agent-can-do).
 
-Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.4 returned, run in Chromium.
+Every result quoted below is what the bridge in `@kirana-ui/react` 0.4.5 returned, run in Chromium.
 
 ## The checklist
 
@@ -320,13 +320,14 @@ stay done, and each is in `steps` with the component as it is now (`now`).
 | No control has that name, or it is hidden        | `false` | `Step 1 (Billing owner): Nothing is called "Billing owner"`               |
 | The control is disabled                          | `false` | `Step 1 (Save): Save is disabled`                                         |
 | The choice is one a person cannot press          | `false` | `Step 1 (Plan): "Annual" cannot be chosen`                                |
-| The control does not take that action            | `false` | `Step 1 (Password): A input has no action "press" now: setValue, clear`   |
+| The control does not take that action            | `false` | `Step 1 (Password): An input has no action "press" now: setValue, clear`  |
 | The component's own callback refused the change  | `false` | `Step 1 (Keep me signed in): The page refused it: checked is still false` |
 | The caller holds the value and left it as it was | `false` | `Step 1 (Two-step sign-in): It did not take: checked is still false`      |
 
-A choice a person cannot press (a disabled option, radio, tab or node of a tree) fails before
-anything is pressed. A change the page keeps from taking effect fails after it is asked, and says
-what the control still holds. A callback that calls `details.cancel()` for an agent's change keeps
+A choice a person cannot press (a disabled option, radio, tab or node of a tree) fails with nothing
+chosen, and a list that was opened to look for it is closed again. The snapshot says it beforehand:
+such a choice has `disabled: true` in its component's `items`. A change the page keeps from taking
+effect fails after it is asked, and says what the control still holds. A callback that calls `details.cancel()` for an agent's change keeps
 the value:
 
 ```tsx

@@ -22,11 +22,14 @@ behaviour, and a few lines per framework that draw its parts. The building block
 | `@kirana-ui/vue/primitive`    | `Primitive`, the same for Vue; `@kirana-ui/solid/primitive` and `@kirana-ui/svelte/primitive` add `mergeProps`                                                                                               |
 | `@kirana-ui/core/testing`     | The checks, also `@kirana-ui/react/testing` and each adapter's: see [Testing](/docs/primitives/testing)                                                                                                      |
 
-Among the behaviours, a grid's cells move by row and by column with `createGridFocus()`, as the
-WAI-ARIA grid pattern moves them: each cell joins with `register(cell)`, which returns its
-removal, and `move(event)` moves focus for an arrow, Home, End, Page Up or Page Down (left and
-right turned in right-to-left text) and says where it went, leaving a key pressed in a control a
-cell holds to that control. Which cell is the stop for Tab is yours to decide.
+Every behaviour, with what it takes and gives, is listed in each package's `llms.txt`,
+under "Building a component of your own".
+
+One of them, `createGridFocus()`, moves by row and by column through a grid's cells, as the
+WAI-ARIA grid pattern does: each cell joins with `register(cell)`, which returns its removal, and
+`move(event)` moves focus for an arrow, Home, End, Page Up or Page Down (left and right turned in
+right-to-left text) and says where it went, leaving a key pressed in a control a cell holds to
+that control. Which cell is the stop for Tab is yours to decide.
 
 ## A design system on the primitives
 

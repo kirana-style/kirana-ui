@@ -33,7 +33,7 @@ export default function Demo({
       <SortableList.List aria-label="Tasks, in order" {...s.list}>
         {tasks.map((task) => (
           <SortableList.Item key={task} value={task} {...s.item}>
-            <SortableList.Handle aria-label={`Move ${task}`} {...s.handle}>
+            <SortableList.Handle {...s.handle}>
               <svg
                 width="16"
                 height="16"

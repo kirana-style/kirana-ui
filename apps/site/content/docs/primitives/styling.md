@@ -157,7 +157,7 @@ panel's share), and one more while a mouse drags a carousel: its viewport holds
 | `Dialog.Viewport`                      | A fixed box over the page with `overflow: auto`, the popup inside it                                                                                                                                                                                                                                                     |
 | `Avatar.Image` kept mounted            | Its look while `[data-loading]` and `[data-error]`: the library does not hide it                                                                                                                                                                                                                                         |
 | Scroll Area                            | Where a scrollbar sits and how big its track is; the thumb's size and place are written for you                                                                                                                                                                                                                          |
-| Tabs' or Segmented Control's indicator | `position: relative` on the list or the root it is measured in, `position: absolute` on the mark, placed from its variables (below)                                                                                                                                                                                      |
+| Tabs' or Segmented Control's indicator | `position: relative` on the list or the root it is measured in, `position: absolute` on the mark, placed from its variables, and `position: relative` on each tab or item, or the mark is painted over its text (below)                                                                                                  |
 | Sortable List                          | Each item drawn where it says while one is dragged: `translate: var(--sortable-list-item-offset-x, 0) var(--sortable-list-item-offset-y, 0)`. `touch-action: none` on what is dragged (the `Handle`, where there is one), or a finger scrolls the page. Its `Status` out of sight but in the page, never `display: none` |
 | A navigation menu's content            | A width or a `max-width`: a content with no width of its own is measured at its widest (`max-content`) for `--popup-width`, so long text in it is one line                                                                                                                                                               |
 
@@ -191,12 +191,14 @@ place and size on the mark; your design places the mark by them.
 | `Tabs.Indicator`             | `--active-tab-left`, `-top`, `-width`, `-height` (and `-right`, `-bottom`)   | The list               |
 | `SegmentedControl.Indicator` | `--checked-item-left`, `-top`, `-width`, `-height` (and `-right`, `-bottom`) | The root's padding box |
 
-Give the box it is measured in `position: relative` and the mark `position: absolute`. Leave its
-transition off while it has `[data-activation-direction="none"]`, so it appears where it first
-lands rather than sliding in:
+Give the box it is measured in `position: relative` and the mark `position: absolute`. A browser
+paints what is placed so over the text beside it, so give each tab or item `position: relative`
+too, and it is painted over the mark. Leave the mark's transition off while it has
+`[data-activation-direction="none"]`, so it appears where it first lands rather than sliding in:
 
 ```css
-.segmented {
+.segmented,
+.segmented-item {
   position: relative;
 }
 
