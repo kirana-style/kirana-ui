@@ -1523,7 +1523,10 @@ prerendered HTML loads and preloads them (home, a docs page, `/create`, `/blocks
 Kirana's compiled stylesheet for the site, the React and Vue previews' own, each other preview frame's first load, and the registry's files against the Worker's
 static file limits. Each entry says why it has its budget; `measured` is the last build's value,
 written with `bun scripts/budgets.ts --write`. A budget changes only in the pull request that
-explains why. What keeps a page under its budget:
+explains why. It also fails on any stylesheet the Worker serves, the site's or a preview's, that
+holds `--lightningcss-light/dark` switches, as CI's "Colours survive the build" does: a minifier
+aiming below Kirana's browser floor lowers `light-dark()` into them, so every app sets
+`build.cssTarget` to that floor. What keeps a page under its budget:
 
 - Code that only some readers need loads on demand: the search dialog and cmdk on first open, the
   home page's chart card in its own chunk.

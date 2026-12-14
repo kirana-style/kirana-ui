@@ -54,7 +54,14 @@ function partNames(): Plugin {
 
 export default defineConfig({
   base: "/preview/primitives/",
-  build: { outDir: previewOutDir("primitives"), emptyOutDir: true },
+  build: {
+    outDir: previewOutDir("primitives"),
+    emptyOutDir: true,
+    // Kirana's browser floor, as the site's (`@workspace/vite-config`): an older target would
+    // rewrite `light-dark()` in plain stylesheets into switches that follow the system's scheme,
+    // never the site's light or dark set on the page.
+    cssTarget: ["chrome123", "safari17.5", "firefox120"],
+  },
   plugins: lazyPlugins(() => [
     partNames(),
     kirana(),
