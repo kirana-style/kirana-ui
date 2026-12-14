@@ -88,7 +88,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # This job never runs on `main`, where the task cache is saved, so it would build every app
+      # from nothing each time: it restores the entry `deploy` saved there, which ran these tasks.
       - uses: ./.github/actions/setup
+        with:
+          cache-job: deploy
 
       # The site and every preview app: the Worker and its static files, the Build Output in
       # apps/site/.cloudflare/output.
