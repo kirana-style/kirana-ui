@@ -729,6 +729,10 @@ item and preset on both sites):
     attribute it sets on `<html>` and its values, `style` as the axis flattened
     for, and the preset layouts (`k`, and shadcn/ui's `a` and `b`), which
     `kirana-style ui preset <code>` reads.
+  - Each item's version is the registry's (`registry/package.json`) and a hash of
+    what installing it reads (`versionOf`): `kirana-style ui update` refuses files
+    that changed under the version a project installed. Its title, its description
+    and the Kirana release it was built with are not in the hash.
   - A file names another installed file by its type and path, as the item lists
     it: `@/registry/<type>/<path>` (`@/registry/component/login-form`), which
     installation rewrites to the project's alias for the type.

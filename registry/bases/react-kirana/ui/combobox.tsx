@@ -27,6 +27,11 @@ import {
 
 type RootProps = React.ComponentProps<typeof ComboboxPrimitive.Root<unknown>>
 type ChangeDetails = Parameters<NonNullable<RootProps["onValueChange"]>>[1]
+/** The root's props that hold an item, by that item's type, where the root's own are `unknown`. */
+type Highlight<Value> = Pick<
+  React.ComponentProps<typeof ComboboxPrimitive.Root<Value>>,
+  "highlightedValue" | "defaultHighlightedValue" | "onHighlightedValueChange"
+>
 
 /** The root's items, which the list's function child renders (Base UI's `items`). */
 const Items = React.createContext<readonly unknown[]>([])
@@ -76,6 +81,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   value,
   defaultValue,
   onValueChange,
+  onHighlightedValueChange,
   children,
   ...props
 }: Omit<
@@ -90,19 +96,21 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   | "onValuesChange"
   | "itemToStringValue"
   | "itemToStringLabel"
-> & {
-  /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
-  items?: readonly (Value | ComboboxGroupItems<Value>)[]
-  multiple?: Multiple
-  value?: Multiple extends true ? Value[] : Value | null
-  defaultValue?: Multiple extends true ? Value[] : Value | null
-  onValueChange?: (
-    value: Multiple extends true ? Value[] : Value | null,
-    details: ChangeDetails
-  ) => void
-  itemToStringValue?: (item: Value) => string
-  itemToStringLabel?: (item: Value) => string
-}) {
+  | keyof Highlight<Value>
+> &
+  Highlight<Value> & {
+    /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
+    items?: readonly (Value | ComboboxGroupItems<Value>)[]
+    multiple?: Multiple
+    value?: Multiple extends true ? Value[] : Value | null
+    defaultValue?: Multiple extends true ? Value[] : Value | null
+    onValueChange?: (
+      value: Multiple extends true ? Value[] : Value | null,
+      details: ChangeDetails
+    ) => void
+    itemToStringValue?: (item: Value) => string
+    itemToStringLabel?: (item: Value) => string
+  }) {
   const label = (itemToStringLabel ?? labelOf) as (item: unknown) => string
   // The value a function child reads: the caller's when controlled, else the last chosen.
   const [own, setOwn] = React.useState<unknown>(
@@ -127,6 +135,9 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
           value={value}
           defaultValue={defaultValue}
           onValueChange={change}
+          onHighlightedValueChange={
+            onHighlightedValueChange as RootProps["onHighlightedValueChange"]
+          }
           itemToStringValue={
             itemToStringValue as ((item: unknown) => string) | undefined
           }

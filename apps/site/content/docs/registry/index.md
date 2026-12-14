@@ -25,6 +25,12 @@ It also carries its style modules flattened for every style and base, which
 installation takes for your design. Every file carries a SHA-256 hash of its
 content, which the lockfile records.
 
+Its version is the registry's, then a hash of everything installing the item reads
+(`0.0.0-r8a782887`): its files on every base, their flattened builds, and the
+packages and items it needs. Two builds that would install something different never
+share a version, so [`ui outdated` and `ui update`](/docs/cli#keeping-up) see every
+change.
+
 The `kirana` item is the design system itself: its tokens and axes, its reset, and
 how `init` wires it in. Its colours are a file per axis (base colour, theme, chart
 colours), each also built for every value, so a project installs its own design's
