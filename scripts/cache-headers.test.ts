@@ -43,3 +43,11 @@ it("leaves the builds' file names to Vite, which hashes them", () => {
   )
   expect(named).toEqual([])
 })
+
+it("serves a template's archive as a gzip archive", () => {
+  // `scripts/templates.ts` writes each skeleton as `r/templates/<id>.tgz`, an extension no type is
+  // guessed for; the index beside them is JSON and keeps its own.
+  expect(HEADERS).toMatch(
+    /^\/r\/templates\/\*\.tgz\n {2}Content-Type: application\/gzip$/m
+  )
+})
