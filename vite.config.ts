@@ -132,6 +132,8 @@ export default defineConfig({
             "packages/*/{src,test}/**/*.test.ts",
             "apps/site/src/**/*.test.ts",
             "scripts/**/*.test.ts",
+            // The primitives' demos: how the build reads the parts their markup writes.
+            "apps/preview-primitives/src/**/*.test.ts",
           ],
         },
       },
@@ -292,11 +294,18 @@ export default defineConfig({
         cache: false,
       },
       // Vitest: the registry's codec, configuration and palettes, the builder, Get Code's
-      // composer, the docs framework and the site's own helpers (each folder's `*.test.ts`).
+      // composer, the docs framework, the site's own helpers and how the primitives' demos are
+      // read (each folder's `*.test.ts`).
       test: {
         command: "vp test run --project unit",
         cache: {
-          input: sourcesIn("apps/site/src", "packages", "registry", "scripts"),
+          input: sourcesIn(
+            "apps/site/src",
+            "apps/preview-primitives/src",
+            "packages",
+            "registry",
+            "scripts"
+          ),
           output: [],
         },
       },
