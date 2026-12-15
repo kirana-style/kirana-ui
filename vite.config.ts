@@ -223,7 +223,8 @@ export default defineConfig({
         command: "bun scripts/templates.ts",
         dependsOn: ["build", "registry"],
         cache: {
-          input: SOURCES,
+          // With what `scripts/own-versions.ts` reads beside the sources.
+          input: [...SOURCES, ".node-version", ".github/**/*.yml"],
           output: [`${SITE_STATIC}/r/templates/**`],
         },
       },

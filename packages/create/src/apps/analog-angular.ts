@@ -7,7 +7,7 @@ export const analogAngular: AppSkeleton = {
   title: "Kirana on Analog",
   source: "src",
   document: "index.html",
-  output: "dist/analog/public",
+  output: "dist",
   files: {
     ...angularStarter("src"),
     "public/favicon.svg": FAVICON,
@@ -93,6 +93,7 @@ export default class IndexPage {}
   vite: {
     imports: [
       'import analog from "@analogjs/platform"',
+      'import angular from "@analogjs/vite-plugin-angular"',
       'import linker from "@angular/compiler-cli/linker/babel"',
       'import { transformAsync } from "@babel/core"',
       'import { kiranaAngular } from "@kirana-style/angular/vite"',
@@ -129,7 +130,8 @@ function linkPartialDeclarations() {
 }
 `,
     plugins: [
-      "analog({ ssr: false, static: true, prerender: { routes: [] } })",
+      "analog({ ssr: false })",
+      "angular()",
       "linkPartialDeclarations()",
       "kiranaAngular()",
     ],

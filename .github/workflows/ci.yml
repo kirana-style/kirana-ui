@@ -177,14 +177,19 @@ jobs:
         with:
           scope: -${{ matrix.browser }}-${{ matrix.framework }}${{ matrix.bases && '-half' || '' }}
 
-      # The engine's build, kept per Playwright version (the lockfile) and engine, so most jobs
-      # download nothing; every job still installs the engine's system libraries.
+      # What both caches below are kept by: a lockfile that changes without it saves neither again.
+      - name: Playwright's version
+        id: playwright
+        run: echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+
+      # The engine's build, kept per Playwright version and engine, so most jobs download nothing;
+      # every job still installs the engine's system libraries. No other version's is restored: a
+      # build of another version is never used, and would be saved beside the one that is.
       - name: Browser cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ hashFiles('bun.lock') }}
-          restore-keys: playwright-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
 
       # The engine's system libraries as apt downloaded them (some 50 to 100 MB of fonts and
       # codecs), kept so a job installs them from here rather than the runner's Ubuntu mirror,
@@ -195,7 +200,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/apt-archives
-          key: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ hashFiles('bun.lock') }}
+          key: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
           restore-keys: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-
 
       # The engine at the version the lockfile's Playwright asks for, with its system libraries.
@@ -226,7 +231,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/apt-archives
-          key: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ hashFiles('bun.lock') }}
+          key: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
 
       # A whole framework through its cached task; a share of its bases straight through Vitest,
       # by their files and their `describe` (which `vp run` does not pass on).

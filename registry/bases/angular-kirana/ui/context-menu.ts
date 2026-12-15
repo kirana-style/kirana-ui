@@ -65,9 +65,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 })
 class ContextMenu {
   constructor() {
-    // Kirana Primitives' menu is a context menu when its element has `kpContextMenu`, an attribute a
-    // directive that hosts it cannot give: told here, before it starts.
-    Object.assign(inject(KpMenu, { self: true }), { context: true, bar: null })
+    hostInputs(KpMenu, { kpContextMenu: () => true })
   }
 }
 

@@ -160,12 +160,11 @@ type Chosen<Value, Multiple> = unknown extends Multiple
  *
  * Typed by its items (`Value`), which Angular's compiler reads from `[items]` alone. The compiler
  * gives every input the element does not bind `any`, and one `any` makes the items `any`: so every
- * other input that holds an item takes `NoInfer`. Kirana Primitives' root, whose inputs that hold
- * an item all infer it, is `any` in a template for that reason; its events are told here again,
- * as the items' type. `[(value)]` and `(valueChange)` hold an item or `null`, and with
- * `[multiple]="true"` a list of them; with the bare `multiple` attribute, or a bound boolean,
- * either. `[(highlightedValue)]` and `[defaultHighlightedValue]`, Kirana Primitives' own, hold an
- * item too.
+ * other input that holds an item takes `NoInfer`. Kirana Primitives' root is given the labels here
+ * and not the items, so its events are told again, as the items' type. `[(value)]` and
+ * `(valueChange)` hold an item or `null`, and with `[multiple]="true"` a list of them; with the
+ * bare `multiple` attribute, or a bound boolean, either. `[(highlightedValue)]` and
+ * `[defaultHighlightedValue]`, Kirana Primitives' own, hold an item too.
  */
 @Directive({
   selector: "[kuiCombobox]",

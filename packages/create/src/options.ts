@@ -4,6 +4,7 @@
  * (`kirana-template.options`), and the templates' index lists their titles for Get Code.
  */
 import type { Tooling } from "./catalog.ts"
+import { ACTIONS } from "./versions.ts"
 
 export type TemplateOption = {
   title: string
@@ -18,7 +19,7 @@ const expression = (text: string) => ["$", "{{ ", text, " }}"].join("")
 /**
  * The checks on GitHub, for a project Vite+ checks: the task its pre-push hook runs, on the
  * Node.js `.node-version` names and the package manager `package.json` does. Each action is
- * pinned to a release's commit and the runner to an image.
+ * pinned to a release's commit, the one this repository's workflows run, and the runner to an image.
  */
 const CI_WORKFLOW = [
   "name: CI",
@@ -39,13 +40,13 @@ const CI_WORKFLOW = [
   "  check:",
   "    runs-on: ubuntu-26.04",
   "    steps:",
-  "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+  `      - uses: ${ACTIONS.checkout}`,
   "        with:",
   "          persist-credentials: false",
   "",
   "      # Vite+, with the Node.js in .node-version and the package manager package.json names, and",
   "      # the project installed from its lockfile.",
-  "      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0",
+  `      - uses: ${ACTIONS.setupVp}`,
   "        with:",
   "          node-version-file: .node-version",
   "          cache: true",

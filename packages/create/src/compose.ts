@@ -31,14 +31,13 @@ import {
 } from "./monorepo.ts"
 import type { PackedManager } from "./monorepo.ts"
 import { editorFiles, toolingLayer, vitePlusOptions } from "./tooling.ts"
-import { NODE_VERSION, PACKAGE_MANAGER, VITE_PLUS_VITE } from "./versions.ts"
-
-export type Versions = {
-  /** Kirana's release: `@kirana-style/*`, `kirana-style` and the lint plugins. */
-  kirana: string
-  /** Vite+'s release, recorded in the templates' index (`vite` resolves to `VITE_PLUS_VITE`). */
-  vitePlus: string
-}
+import {
+  NODE_VERSION,
+  PACKAGE_MANAGER,
+  VITE_PLUS_VITE,
+  fillVersions,
+} from "./versions.ts"
+import type { Versions } from "./versions.ts"
 
 export type Skeleton = Pick<ProjectChoices, "template" | "monorepo" | "tooling">
 
@@ -278,7 +277,13 @@ export function composeProject(
       ? [[".node-version", `${NODE_VERSION}\n`] as const]
       : []),
   ])
-  return new Map([...files].sort(([a], [b]) => a.localeCompare(b)))
+  return new Map(
+    [...files]
+      .map(
+        ([path, content]) => [path, fillVersions(content, versions)] as const
+      )
+      .sort(([a], [b]) => a.localeCompare(b))
+  )
 }
 
 export { packedManagers, skeletonId }
