@@ -8,8 +8,8 @@
 
 const FENCE = /^\s*(`{3,}|~{3,})/
 const HEADING = /^(#{1,6}) (.+?)\s*$/
-/** A comment that draws nothing: a block's start or end, or a note to the writer. */
-const SILENT = /<!--\s*(?:::(?:start|end):|(?!\s*::))[\s\S]*?-->/g
+/** The first line of a comment that draws nothing: a block's start or end, or a note to the writer. */
+const SILENT = /^\s*<!--(?:\s*::(?:start|end):|(?!\s*::))/
 
 /**
  * The headings of `page`, narrowed to its variant, with nothing under them before the next heading
@@ -19,15 +19,20 @@ export function emptySections(page: string): string[] {
   const empty: string[] = []
   let open: { level: number; title: string } | undefined
   let fence: string | undefined
+  let silent = false
   const close = (level: number) => {
     if (open && level <= open.level) empty.push(open.title)
     open = undefined
   }
-  const body = page.replace(/^---\n[\s\S]*?\n---\n/, "").replace(SILENT, "")
+  const body = page.replace(/^---\n[\s\S]*?\n---\n/, "")
   for (const line of body.split("\n")) {
     const mark = FENCE.exec(line)?.[1]
     if (fence) {
       if (mark?.startsWith(fence)) fence = undefined
+      continue
+    }
+    if (silent || SILENT.test(line)) {
+      silent = !line.includes("-->")
       continue
     }
     const heading = mark ? null : HEADING.exec(line)
