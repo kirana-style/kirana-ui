@@ -26,12 +26,12 @@ combination as its `style`:
   "style": "react-base-nova",
   "iconLibrary": "lucide",
   "registries": {
-    "@kirana": "https://ui.kirana-style.workers.dev/r/shadcn/{style}/{name}.json"
+    "@kirana": "https://ui.kirana.style/r/shadcn/{style}/{name}.json"
   }
 }
 ```
 
-(`ui.kirana.style` once it is attached), and adds items by namespace:
+It then adds items by namespace:
 
 <!-- ::install run="shadcn add @kirana/button @kirana/dialog" -->
 

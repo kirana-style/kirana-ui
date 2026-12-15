@@ -24,8 +24,7 @@ stylesheet at build time: there is no Tailwind, no `cn` and no runtime styling.
   on [ng-primitives](https://angularprimitives.com), UI SDK and Kirana Primitives, each
   installed with `kirana-style ui`.
 
-The site is at [ui.kirana-style.workers.dev](https://ui.kirana-style.workers.dev) until
-`ui.kirana.style` is attached.
+The site is at [ui.kirana.style](https://ui.kirana.style).
 
 ## Status
 
@@ -60,8 +59,7 @@ you chose (its preset code), then add components:
 
 ```bash
 npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-app \
-  --framework react --base base --preset k0 \
-  --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json
+  --framework react --base base --preset k0
 cd my-app && npx kirana-style ui add button dialog sidebar-07
 ```
 
@@ -73,9 +71,8 @@ Vite+ monorepo; with ESLint + Prettier, Oxlint + Oxfmt, Biome or Vite+), with `-
 and `--base` (`base`, `aria`, `ark`, `reka`, `bits`, `uisdk`, `kirana` or `ng`, as the
 framework offers).
 `kirana-style ui preset <code>` changes the design later, and `update`, `diff` and
-`remove` keep the components in step with the registry. The `--registry` flag is needed
-only until `ui.kirana.style` is live. Installation, every command and shadcn/ui's own
-CLI are covered in the [documentation](https://ui.kirana-style.workers.dev/docs/installation).
+`remove` keep the components in step with the registry. Installation, every command and
+shadcn/ui's own CLI are covered in the [documentation](https://ui.kirana.style/docs/installation).
 
 Components take an `sx` prop in place of `className`. It is applied last, so a caller can
 always override:
@@ -99,7 +96,7 @@ export function Save() {
 A coding agent works better with the skills: `npx skills add kirana-style/kirana-ui` (and
 `kirana-style/kirana` for Kirana's styles) installs them for Claude Code, Cursor, Codex and the
 other agents [`skills`](https://github.com/vercel-labs/skills) supports
-([Agent skills](https://ui.kirana-style.workers.dev/docs/agent-skills)).
+([Agent skills](https://ui.kirana.style/docs/agent-skills)).
 
 ## Repository
 

@@ -10,22 +10,25 @@ import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
 import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
+import { KIRANA_SITE } from "@workspace/create/site.ts"
+import { pageHead } from "@/lib/page-head"
 
-const KIRANA_SPONSORS = "https://kirana.style/sponsors"
+const KIRANA_SPONSORS = `${KIRANA_SITE}/sponsors`
 
 /** `/sponsor`, as the Kirana site's: Kirana UI is part of Kirana, so its sponsors are Kirana's. */
 export const Route = createFileRoute("/sponsor")({
-  head: () => ({
-    meta: [
-      { title: "Sponsor · Kirana UI" },
-      {
-        name: "description",
-        content:
-          "Kirana UI is part of Kirana; sponsoring Kirana keeps both free and independent.",
-      },
-    ],
-    links: [{ rel: "stylesheet", href: registryCss }],
-  }),
+  head: () => {
+    const { meta, links } = pageHead({
+      title: "Sponsor · Kirana UI",
+      description:
+        "Kirana UI is part of Kirana; sponsoring Kirana keeps both free and independent.",
+      path: "/sponsor",
+    })
+    return {
+      meta,
+      links: [...links, { rel: "stylesheet", href: registryCss }],
+    }
+  },
   component: Sponsor,
 })
 

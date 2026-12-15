@@ -1,3 +1,24 @@
+# Every page and file: no type is guessed, another site is told no more than where a reader came
+# from, and only the family's own sites frame a page (the docs and the blocks frame the previews).
+# The microphone is the site's own to ask for: a card of `/create`'s preview draws its sound.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self' https://kirana.style https://*.kirana.style https://*.kirana-style.workers.dev
+
+# Not pages to find in a search: a component alone on a bare page, and the registry's files.
+/preview/*
+  X-Robots-Tag: noindex
+
+/r/*
+  X-Robots-Tag: noindex
+
+# The Worker's other addresses, a pull request's preview among them: the same pages, which are
+# looked for at ui.kirana.style.
+https://:worker.kirana-style.workers.dev/*
+  X-Robots-Tag: noindex
+
 # Every file under an `assets` folder is named after its content by the build that wrote it: the
 # site's, and each preview app's under /preview/<framework>/. A name never serves two things, so a
 # browser may keep it for a year without asking again. Pages, the registry's JSON and the files of

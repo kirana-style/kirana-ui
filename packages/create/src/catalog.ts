@@ -6,6 +6,7 @@
  * and the install check runs them: adding a template, a monorepo or a tool is an entry here and its
  * layer, nothing in the dialog.
  */
+import { SITE } from "./site.ts"
 import { PACKAGE_MANAGERS } from "@workspace/docs-core/package-managers.ts"
 import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
 import {
@@ -192,7 +193,7 @@ export const WORKSPACE = { uiPath: "packages/ui", ui: "@workspace/ui" } as const
  * templates: `templates/index.json` next to the registry's index, where `kirana-style ui init
  * --template @kirana/<name>` looks for them, each archive relative to it.
  */
-export const SITE = "https://ui.kirana-style.workers.dev"
+export { SITE }
 export const REGISTRY = `${SITE}/r`
 export const REGISTRY_NAMESPACE = "@kirana"
 export const TEMPLATES_PATH = "r/templates"

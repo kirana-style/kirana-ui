@@ -182,6 +182,4 @@ browser, a built Analog page asking for Angular's runtime compiler):
 Letting an AI agent use the page you build: the `kirana-ui-agent` skill.
 
 The site's docs are plain markdown too: `llms.txt` (every page) and each page's `.md` twin, at
-`https://ui.kirana-style.workers.dev` (`https://ui.kirana.style` once the domain is attached; a
-link to it inside a page resolves at the first address until then). Read the component's page
-before an unusual change.
+`https://ui.kirana.style`. Read the component's page before an unusual change.

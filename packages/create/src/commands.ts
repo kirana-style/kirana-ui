@@ -59,7 +59,10 @@ export function initArguments(
     ...(choices.pointer ? ["--pointer"] : []),
     ...(choices.rtl ? ["--rtl"] : []),
     ...(choices.monorepo === "none" ? [] : [`--workspace ${WORKSPACE.uiPath}`]),
-    `--registry ${REGISTRY_NAMESPACE}=${registry}/{name}.json`,
+    // The installer's own default is this site's registry: only another one is named.
+    ...(registry === REGISTRY
+      ? []
+      : [`--registry ${REGISTRY_NAMESPACE}=${registry}/{name}.json`]),
   ].join(" ")
 }
 

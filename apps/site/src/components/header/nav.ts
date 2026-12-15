@@ -32,6 +32,7 @@ import {
 } from "@hugeicons/core-free-icons"
 
 import type { HueName } from "@/components/page/hue"
+import { KIRANA_SITE } from "@workspace/create/site.ts"
 
 type IconData = typeof BookOpen01Icon
 
@@ -295,7 +296,7 @@ export const MENUS: readonly Menu[] = [
           {
             title: "Kirana",
             description: "The compiler it is built on",
-            href: "https://kirana.style",
+            href: KIRANA_SITE,
             icon: SourceCodeIcon,
             scene: "highlands",
           },
@@ -396,7 +397,7 @@ export const FOOTER: readonly {
       { label: "Sponsor", href: "/sponsor" },
       { label: "Partners", href: "/partners" },
       { label: "For LLMs", href: "/llms.txt" },
-      { label: "Kirana", href: "https://kirana.style" },
+      { label: "Kirana", href: KIRANA_SITE },
     ],
   },
 ]

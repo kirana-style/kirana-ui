@@ -60,7 +60,7 @@ Turborepo or a Vite+ monorepo, what lints, formats and type-checks it, and the f
 created in. One command, for npm, pnpm,
 Yarn, Bun, Deno (except in a Turborepo) or Vite+'s `vp`:
 
-<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json" -->
+<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0" -->
 
 `init --template` fetches the skeleton from this registry's templates, installs it with the
 package manager you ran it with, and installs the design system in your design, wired in. The
@@ -91,18 +91,12 @@ request. Get Code has it as a switch once you choose Vite+. Without the flag no 
 written.
 
 Every skeleton is listed at
-[`r/templates/index.json`](https://ui.kirana-style.workers.dev/r/templates/index.json), by
+[`r/templates/index.json`](https://ui.kirana.style/r/templates/index.json), by
 its name: `<template>--<monorepo>--<tooling>`. `init --template <example>` still starts
 from one of [Kirana's examples](https://github.com/kirana-style/kirana/tree/main/packages/kirana/examples)
 as they are, with their `build` script alone:
 
 <!-- ::install run="@kirana-style/registry init --template vite-react my-app --preset k0" -->
-
-> [!NOTE] Before the launch
-> `kirana-style ui` looks for Kirana UI's registry at `ui.kirana.style`, which is
-> not attached yet. Until it is, name the registry where it is served today, once,
-> when you run `init`; the project keeps it:
-> `--registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json`.
 
 ## A project you have
 

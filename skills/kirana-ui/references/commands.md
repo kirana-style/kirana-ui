@@ -33,8 +33,7 @@ monorepo and tooling chosen:
 
 ```sh
 npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-app \
-  --framework react --base base --preset k0 \
-  --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json
+  --framework react --base base --preset k0
 ```
 
 A template's name is `<template>--<monorepo>--<tooling>`; every one is in

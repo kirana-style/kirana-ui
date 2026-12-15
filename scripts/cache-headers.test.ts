@@ -3,6 +3,12 @@ import { join } from "node:path"
 
 import { expect, it } from "vite-plus/test"
 
+import {
+  RESPONSE_HEADERS,
+  headersFor,
+} from "../apps/site/src/lib/response-headers"
+import { SITE } from "../packages/create/src/site"
+
 const ROOT = join(import.meta.dirname, "..")
 const APPS = readdirSync(join(ROOT, "apps"))
 const HEADERS = readFileSync(join(ROOT, "apps/site/public/_headers"), "utf8")
@@ -15,6 +21,32 @@ const cached = HEADERS.split("\n")
       : ""
   )
   .filter(Boolean)
+
+/** The headers `_headers` gives a pattern. */
+const given = (pattern: string) =>
+  Object.fromEntries(
+    HEADERS.slice(HEADERS.indexOf(`\n${pattern}\n`) + pattern.length + 2)
+      .split("\n\n")[0]!
+      .split("\n")
+      .map((line) =>
+        line
+          .trim()
+          .split(/: (.*)/s)
+          .slice(0, 2)
+      )
+  )
+
+it("gives a file the headers the Worker gives what it draws", () => {
+  expect(given("/*")).toEqual(RESPONSE_HEADERS)
+  expect(headersFor(`${SITE}/docs/cli`)).toEqual(RESPONSE_HEADERS)
+  // Any other address of the Worker's is not the one to be found at.
+  const elsewhere = { "X-Robots-Tag": "noindex" }
+  expect(given("https://:worker.kirana-style.workers.dev/*")).toEqual(elsewhere)
+  expect(headersFor("https://ui.kirana-style.workers.dev/docs/cli")).toEqual({
+    ...RESPONSE_HEADERS,
+    ...elsewhere,
+  })
+})
 
 it("keeps a year only what a build names after its content", () => {
   expect(cached).toEqual(["/assets/*", "/preview/:framework/assets/*"])

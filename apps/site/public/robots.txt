@@ -1,3 +1,8 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:
+
+# What is not a page of its own (the previews, the registry's files) says so in its headers.
+Sitemap: https://ui.kirana.style/sitemap.xml
+
+# The documentation as plain text, for language models: /llms.txt, and each page's .md twin.

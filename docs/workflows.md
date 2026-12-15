@@ -1583,6 +1583,22 @@ is only known at render time — a prop's `sx`, a spread `className`, a bridged
 value. A static `sx` with nothing else to merge compiles to a constant
 `className`.
 
+## What a page says of itself
+
+Every page of the site gives its title, its description, its one address and the card a link to it
+shows: a route's `head` is `pageHead({ title, description, path, card })`
+(`apps/site/src/lib/page-head.ts`), and a layout over several pages (`/blocks`, `/charts`) holds the
+stylesheet alone. The address is `SITE` in `packages/create/src/site.ts`, the one place it is written.
+
+- **`/sitemap.xml`** lists the pages the build wrote (`scripts/sitemap.ts`, the end of `vp run build`).
+  A page with no canonical link, or with another's address in it, fails the build there.
+- **The share cards** (`og:image`) are `apps/site/public/share/<section>.jpg`, drawn by
+  `bun scripts/share-cards.ts` with the Chrome installed here and committed: run it when a section's
+  words or the look change.
+- **What is not a page** (the previews, the registry's files) and every address but the site's own say
+  `noindex` in `apps/site/public/_headers`, which also holds the security headers: who may frame a
+  page, and that a file is what its type says.
+
 ## Keeping this true
 
 ```mermaid

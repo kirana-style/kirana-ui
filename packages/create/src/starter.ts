@@ -17,7 +17,7 @@
  * skeleton places it (`reactStarter`, `vueStarter` …). Each text below is the file as an
  * installed project's formatter, linter, type checker and build passed it.
  */
-import { SITE } from "./catalog.ts"
+import { KIRANA_SITE, SITE } from "./site.ts"
 
 /** The registry items the page's files import, which `init --template` adds (`kirana-template.items`). */
 export const STARTER_ITEMS = ["button"] as const
@@ -587,7 +587,7 @@ export const KIRANA_UI = "https://github.com/kirana-style/kirana-ui"
 export const DOCS = \`\${SITE}/docs\`
 export const AGENTS = \`\${SITE}/llms.txt\`
 /** Kirana's editor extension: what it shows, and where to get it. */
-export const EDITOR = "https://site.kirana-style.workers.dev/editor"
+export const EDITOR = "__KIRANA_SITE__/editor"
 
 /** The colour modes as the menu names them, in its order. */
 export const MODE_LABELS = [
@@ -647,7 +647,9 @@ export const STEPS: {
     code: 'Extensions: search "Kirana"',
   },
 ]
-`.replace("__SITE__", SITE)
+`
+  .replace("__SITE__", SITE)
+  .replace("__KIRANA_SITE__", KIRANA_SITE)
 
 const HOME_MENU = `import { isMode, readMode, saveMode } from "../lib/theme"
 

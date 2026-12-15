@@ -16,12 +16,15 @@
  * rewrite's page is missing, or when the rules pass Cloudflare's limits for `_redirects` (2,000
  * static, 100 dynamic).
  *
+ * Last, the site's sitemap, from the pages the build has left and the docs' manifest (`sitemap.ts`).
+ *
  *   bun scripts/redirects.ts
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { siteStatic } from "../packages/vite-config/site-output.js"
+import { docsAddresses, writeSitemap } from "./sitemap"
 
 const SECTION =
   "# React preview pages the same as another base's, served from that page (apps/preview-react, at build)"
@@ -104,4 +107,6 @@ if (import.meta.main) {
   console.log(
     `redirects: ${counts.static} static and ${counts.dynamic} dynamic rules (${rewrites.length} rewrites of React preview pages)`
   )
+  const docs = docsAddresses(join(ROOT, "apps/site/src/generated/pages"))
+  console.log(`sitemap: ${writeSitemap(siteStatic, docs)} pages`)
 }
