@@ -416,7 +416,7 @@ const formatters = { formatWeekdayName: (day: Date) => weekday.format(day) }
 
 <!-- ::preview item="calendar-custom-days" height="560" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
-The calendar's cells are `calendarCtx.cellSize` (`--cell-size` upstream). Set it through `sx`, and
+The calendar's cells are `calendarCtx.cellSize` (shadcn/ui's `--cell-size`). Set it through `sx`, and
 make it responsive with breakpoint-specific values:
 
 ```tsx
@@ -451,7 +451,7 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 
-See also the [Hijri Guide](#persian--hijri--jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
+See also the [Hijri Guide](#persian-hijri-jalali-calendar) for enabling the Persian / Hijri / Jalali calendar.
 
 <!-- ::end:only -->
 

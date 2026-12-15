@@ -98,6 +98,103 @@ export function Example() {
 }
 ```
 
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
+
+```vue
+<script setup lang="ts">
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+</script>
+
+<template>
+  <DropdownMenu>
+    <DropdownMenuTrigger as-child>
+      <Button variant="outline">Open</Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent>
+      <DropdownMenuGroup>
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+      </DropdownMenuGroup>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import { Button } from "@/components/ui/button"
+  import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuTrigger,
+  } from "@/components/ui/dropdown-menu"
+</script>
+
+<DropdownMenu>
+  <DropdownMenuTrigger>
+    {#snippet asChild(props)}
+      <Button {...props()} variant="outline">Open</Button>
+    {/snippet}
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
+```tsx
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+export function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        asChild={(props) => (
+          <Button {...props()} variant="outline">
+            Open
+          </Button>
+        )}
+      />
+      <DropdownMenuContent>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Billing</DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+```
+
 ### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
 
 ```ts
@@ -161,7 +258,7 @@ On Base UI, a menu's label must sit inside a `DropdownMenuGroup` (or a radio gro
 
 Use the following composition to build a `DropdownMenu`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 DropdownMenu
@@ -364,3 +461,41 @@ See the [Ark UI Menu](https://ark-ui.com/solid/docs/components/menu#api-referenc
 Angular's popups are the registry's own layer on Floating UI (`lib/angular/popup.ts`), in Base UI's markup: it takes Base UI's props (`side`, `align`, `sideOffset`, `alignOffset`, `[(open)]`, `defaultOpen`).
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See the primitives' [Menu](/docs/primitives/components/menu) page.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk -->
+
+See the [UI SDK Menu](https://ui-sdk.dev/docs/react/components/menu) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK Menu](https://ui-sdk.dev/docs/vue/components/menu) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK Menu](https://ui-sdk.dev/docs/svelte/components/menu) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK Menu](https://ui-sdk.dev/docs/solid/components/menu) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK Menu](https://ui-sdk.dev/docs/angular/components/menu) documentation.
+
+<!-- ::end:only -->
+
+Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

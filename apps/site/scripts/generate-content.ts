@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 
 import { generate } from "@workspace/docs-core/generate.ts"
+import { narrow } from "@workspace/docs-core/variants.ts"
 // The site's address, one constant: the Worker's until the domain is attached.
 import { SITE } from "@workspace/create/catalog.ts"
 
@@ -15,6 +16,7 @@ import "./generate-primitives.ts"
 
 import { UNEXPORTED_BASES } from "@workspace/registry/core/config"
 import { VARIANTS, defaultOf } from "../src/lib/variants.ts"
+import { describeEmpty, missingSections } from "../src/lib/empty-sections.ts"
 import { describeGaps, previewGaps } from "../src/lib/preview-bases.ts"
 import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
 
@@ -92,6 +94,27 @@ function checkPreviews(href: string, variants: readonly string[]) {
           )
         ),
     })
+  )
+}
+
+/**
+ * Every heading of a variant source has something under it on each variant's page, its override's
+ * when it has one, and the install command is there (`empty-sections.ts`).
+ */
+function checkSections(href: string, variants: readonly string[]) {
+  const page = href.slice("/docs/".length)
+  const source = new URL(`../content/docs/${page}.md`, import.meta.url)
+  return describeEmpty(
+    new Map(
+      variants.map((variant) => {
+        const own = new URL(
+          `../content/docs/${page}/${variant.replace("/", "-")}.md`,
+          import.meta.url
+        )
+        const text = readFileSync(existsSync(own) ? own : source, "utf8")
+        return [variant, missingSections(text, narrow(text, variant, VARIANTS))]
+      })
+    )
   )
 }
 
@@ -184,7 +207,7 @@ await generate({
       markup.includes(id)
     )
     return expected.join() === variants.join()
-      ? checkPreviews(href, variants)
+      ? (checkPreviews(href, variants) ?? checkSections(href, variants))
       : `its variants (${variants.join(", ")}) differ from the frameworks and bases its markup is in, in order (${expected.join(", ")})`
   },
   plain: {
@@ -309,8 +332,9 @@ await generate({
     llms: [
       "# Kirana UI",
       "",
-      "> shadcn/ui's components, blocks and styles, rebuilt on Kirana's compiled styles and",
-      "> installed into your own project with `kirana-style ui` or shadcn/ui's CLI.",
+      "> shadcn/ui's components, blocks and styles for React, Vue, Svelte, Solid and Angular, compiled",
+      "> by Kirana and installed into your own project with `kirana-style ui`. Also Kirana Primitives",
+      "> (`@kirana-ui/*`), the headless library, and its agent bridge.",
       "",
     ],
   },

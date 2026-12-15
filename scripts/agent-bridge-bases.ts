@@ -49,7 +49,7 @@ const BASES: Record<string, readonly string[]> = {
   vue: ["kirana", "ark", "reka", "uisdk"],
   svelte: ["kirana", "ark", "bits", "uisdk"],
   solid: ["kirana", "ark", "uisdk"],
-  angular: ["kirana", "ng"],
+  angular: ["kirana", "ng", "uisdk"],
 }
 
 /** A kind of control, the demo that shows one, and the step that should change it. */

@@ -29,7 +29,7 @@ Each component is two files. The markup, per framework and headless library
 values. Its look is a style module, written once for all of them:
 
 ```ts
-// separator.styles.ts, as the registry writes it
+// separator.styles.ts in the registry, shortened
 import { css } from "@kirana-style/core"
 
 import { orientation, when } from "../core/states"

@@ -223,9 +223,9 @@ function SelectTrigger({
 }
 
 /**
- * The list. ui-sdk's content places itself (no positioner: its styles join the content's), and has
- * no Base UI `alignItemWithTrigger`, which opens the list with its chosen item over the trigger:
- * it opens beside the trigger, with the popup's motion (`data-align-trigger="false"`).
+ * The list. ui-sdk's content places itself (no positioner: its styles join the content's). Base
+ * UI's `alignItemWithTrigger`, which opens the list with its chosen item over the trigger, is not
+ * passed on: it opens beside the trigger, with the popup's motion (`data-align-trigger="false"`).
  */
 function SelectContent({
   sx,
@@ -242,7 +242,7 @@ function SelectContent({
   alignItemWithTrigger?: boolean
   side?: BaseSide
 }) {
-  // Base UI's item over the trigger, which ui-sdk has no option for: taken, and not passed on.
+  // Base UI's item over the trigger: taken, and not passed on to ui-sdk's option of the same name.
   void alignItemWithTrigger
   return (
     <SelectPrimitive.SelectContent

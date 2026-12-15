@@ -630,14 +630,14 @@ export const STEPS: {
     title: "Add a component",
     href: \`\${SITE}/docs/components\`,
     text: "It arrives as source in this project, yours to edit.",
-    code: "kirana-style ui add card",
+    code: "npx kirana-style ui add card",
   },
   {
     icon: "palette",
     title: "Change the design",
     href: \`\${SITE}/create\`,
     text: "One code moves every colour, radius and font at once.",
-    code: "kirana-style ui preset <code>",
+    code: "npx kirana-style ui preset <code>",
   },
   {
     icon: "editor",

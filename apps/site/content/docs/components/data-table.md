@@ -163,7 +163,7 @@ payments
 The table's styles are Kirana handles, in one module the other files import. A
 style on one of the registry's components is written `{ "*": null, base: … }`:
 it replaces the component's own value in every style, as a class replaces it in
-upstream's guide.
+shadcn/ui's guide.
 
 ```tsx showLineNumbers title="payments/data-table.styles.ts"
 import { css } from "@kirana-style/core"
@@ -743,8 +743,6 @@ export function DataTable<TData extends RowData>({
   )
 }
 ```
-
-See [Reusable Components](#reusable-components) section for a more advanced pagination component.
 
 <!-- ::end:steps -->
 

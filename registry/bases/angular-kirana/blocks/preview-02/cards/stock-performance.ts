@@ -185,7 +185,7 @@ const DEFAULT_CHART = priceChart(DEFAULT_DATA)
               <div
                 kuiComboboxInput
                 id="ticker-select"
-                placeholder="Search ticker()..."
+                placeholder="Search ticker..."
               ></div>
               <div kuiComboboxContent>
                 <div kuiComboboxEmpty>No tickers found.</div>

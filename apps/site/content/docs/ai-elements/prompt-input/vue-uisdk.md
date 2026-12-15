@@ -29,7 +29,7 @@ The attach button opens a hidden file input. Show each file as an [Attachment](/
 
 ## Model and Effort
 
-Put the two [Model Selector](/docs/ai-elements/model-selector) menus in the `block-end` addon, between the attach and send buttons. Move `ml-auto` from the send button to the first menu trigger, so both menus sit next to the send button.
+Put the two [Model Selector](/docs/ai-elements/model-selector) menus in the `block-end` addon, between the attach and send buttons. Move `marginLeft: "auto"` from the send button's style to the first menu trigger's, so both menus sit next to the send button.
 
 ## Keyboard
 

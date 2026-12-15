@@ -191,7 +191,7 @@ See the [Ark UI Switch](https://ark-ui.com/solid/docs/components/switch#api-refe
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Switch](https://angularprimitives.dev/primitives/switch) documentation.
+See the [ng-primitives Switch](https://angularprimitives.com/primitives/switch) documentation.
 
 <!-- ::end:only -->
 

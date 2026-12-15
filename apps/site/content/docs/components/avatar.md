@@ -36,6 +36,10 @@ keywords: [avatar, component, base, aria, ark, vue, svelte, solid, angular]
 
 ## Usage
 
+<!-- ::start:tabs -->
+
+### Base UI, UI SDK, Kirana Primitives, React Aria, Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
 ```tsx
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -48,6 +52,56 @@ export function Example() {
   )
 }
 ```
+
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
+
+```vue
+<script setup lang="ts">
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+</script>
+
+<template>
+  <Avatar>
+    <AvatarImage src="/avatars/kirana.png" alt="@kirana" />
+    <AvatarFallback>CN</AvatarFallback>
+  </Avatar>
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+</script>
+
+<Avatar>
+  <AvatarImage src="/avatars/kirana.png" alt="@kirana" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
+```
+
+### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
+
+```ts
+import { Component } from "@angular/core"
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+@Component({
+  selector: "app-example",
+  imports: [Avatar, AvatarFallback, AvatarImage],
+  template: `
+    <span kuiAvatar>
+      <img kuiAvatarImage src="/avatars/kirana.png" alt="@kirana" />
+      <span kuiAvatarFallback>CN</span>
+    </span>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
 
 ## Notes per base
 
@@ -227,6 +281,6 @@ For more information about Base UI Avatar props, see the [Base UI documentation]
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Avatar](https://angularprimitives.dev/primitives/avatar) documentation.
+See the [ng-primitives Avatar](https://angularprimitives.com/primitives/avatar) documentation.
 
 <!-- ::end:only -->

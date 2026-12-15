@@ -13,7 +13,7 @@ uses, and never mix them in one chat.
 | Vue                                          | `ai @ai-sdk/vue` (`useChat`)                                                                 | `@tanstack/ai @tanstack/ai-vue` (`useChat`)                                                             |
 | Svelte                                       | `ai @ai-sdk/svelte` (`new Chat()`)                                                           | `@tanstack/ai @tanstack/ai-svelte` (`createChat`)                                                       |
 | Solid 1 (Ark UI base)                        | `ai`: no current adapter, the demo's `Chat` is the SDK's `AbstractChat` over Solid's signals | `@tanstack/ai @tanstack/ai-solid` (`useChat`)                                                           |
-| Solid 2 (Kirana Primitives and ui-sdk bases) | as Solid 1                                                                                   | `@tanstack/ai @tanstack/ai-client`: `@tanstack/ai-solid` is Solid 1 only; a `useChat` over `ChatClient` |
+| Solid 2 (Kirana Primitives and UI SDK bases) | as Solid 1                                                                                   | `@tanstack/ai @tanstack/ai-client`: `@tanstack/ai-solid` is Solid 1 only; a `useChat` over `ChatClient` |
 | Angular                                      | `ai`: the demo's `Chat` over Angular's signals                                               | `@tanstack/ai @tanstack/ai-angular` (`injectChat`)                                                      |
 
 Each pattern's docs page has an "AI SDK | TanStack AI" switch: its demo and its code follow it.

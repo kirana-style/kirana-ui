@@ -33,11 +33,71 @@ keywords:
 
 ## About
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 The `Resizable` component is built on top of
 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) by
 [bvaughn](https://github.com/bvaughn).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+The resizable is built on Ark UI's [Splitter](https://ark-ui.com/vue/docs/components/splitter).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+The resizable is built on Ark UI's [Splitter](https://ark-ui.com/svelte/docs/components/splitter).
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+The resizable is built on Ark UI's [Splitter](https://ark-ui.com/solid/docs/components/splitter).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+The resizable is built on Reka UI's [Splitter](https://reka-ui.com/docs/components/splitter).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+The resizable is built on [PaneForge](https://paneforge.com).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+The resizable is built on UI SDK's [Resizable](https://ui-sdk.dev/docs/vue/components/resizable).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+The resizable is built on UI SDK's [Resizable](https://ui-sdk.dev/docs/svelte/components/resizable).
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+The resizable is built on UI SDK's [Resizable](https://ui-sdk.dev/docs/solid/components/resizable).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+The resizable is built on UI SDK's [Resizable](https://ui-sdk.dev/docs/angular/components/resizable).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/ng -->
+
+The resizable is the registry's own on Angular: panels sized in percent, and a handle between them moved by the pointer or the arrow keys.
 
 <!-- ::end:only -->
 
@@ -187,9 +247,63 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
-See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) documentation.
+See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+See the [Ark UI Splitter](https://ark-ui.com/vue/docs/components/splitter#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+See the [Ark UI Splitter](https://ark-ui.com/svelte/docs/components/splitter#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+See the [Ark UI Splitter](https://ark-ui.com/solid/docs/components/splitter#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+See the [Reka UI Splitter](https://reka-ui.com/docs/components/splitter#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+See the [PaneForge](https://paneforge.com) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK Resizable](https://ui-sdk.dev/docs/vue/components/resizable) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK Resizable](https://ui-sdk.dev/docs/svelte/components/resizable) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK Resizable](https://ui-sdk.dev/docs/solid/components/resizable) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK Resizable](https://ui-sdk.dev/docs/angular/components/resizable) documentation.
 
 <!-- ::end:only -->
 

@@ -64,7 +64,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
 
 ```vue
 <script setup lang="ts">
@@ -76,7 +76,7 @@ import { Button } from "@/components/ui/button"
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
 
 ```svelte
 <script lang="ts">
@@ -115,7 +115,7 @@ export class Example {}
 
 ## Cursor
 
-Buttons keep the default cursor, as upstream's do. For `cursor: pointer` on
+Buttons keep the default cursor, as shadcn/ui's do. For `cursor: pointer` on
 every enabled button, put `data-pointer` on `<html>`: the registry's reset (`reset.css`, installed
 with the design system) gives them the pointer then.
 

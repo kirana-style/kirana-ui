@@ -117,10 +117,4 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-<!-- ::start:only react/base -->
-
-See the [Base UI Label](https://base-ui.com/react/components/label#api-reference) documentation for more information.
-
-<!-- ::end:only -->
-
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

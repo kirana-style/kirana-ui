@@ -247,7 +247,7 @@ export class Example {
 
 Use the following composition to build a `Popover`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 Popover

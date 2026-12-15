@@ -71,7 +71,7 @@ export function DatePickerWithRange(props: {
                     )}
                   </>
                 ) : (
-                  <span>Pick a date()</span>
+                  <span>Pick a date</span>
                 )}
               </Button>
             )}

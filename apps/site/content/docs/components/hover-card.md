@@ -174,7 +174,7 @@ export class Example {}
 
 Use the following composition to build a `HoverCard`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 HoverCard
@@ -226,6 +226,105 @@ opens and closes.
 
 <!-- ::end:only -->
 
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `open-delay` and `close-delay` on the `HoverCard` to control when the card
+opens and closes.
+
+```vue
+<script setup lang="ts">
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+</script>
+
+<template>
+  <HoverCard :open-delay="100" :close-delay="200">
+    <HoverCardTrigger>Hover</HoverCardTrigger>
+    <HoverCardContent>Content</HoverCardContent>
+  </HoverCard>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Use `openDelay` and `closeDelay` on the `HoverCard` to control when the card
+opens and closes.
+
+```svelte
+<script lang="ts">
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "@/components/ui/hover-card"
+</script>
+
+<HoverCard openDelay={100} closeDelay={200}>
+  <HoverCardTrigger>Hover</HoverCardTrigger>
+  <HoverCardContent>Content</HoverCardContent>
+</HoverCard>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Use `openDelay` and `closeDelay` on the `HoverCard` to control when the card
+opens and closes.
+
+```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+
+export function Example() {
+  return (
+    <HoverCard openDelay={100} closeDelay={200}>
+      <HoverCardTrigger>Hover</HoverCardTrigger>
+      <HoverCardContent>Content</HoverCardContent>
+    </HoverCard>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `delay` and `closeDelay` on the trigger to control when the card opens and
+closes.
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+
+@Component({
+  selector: "app-example",
+  imports: [HoverCard, HoverCardContent, HoverCardTrigger],
+  template: `
+    <ng-container kuiHoverCard>
+      <a kuiHoverCardTrigger [delay]="100" [closeDelay]="200">Hover</a>
+      <div kuiHoverCardContent>Content</div>
+    </ng-container>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:only -->
+
 ## Positioning
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
@@ -256,6 +355,103 @@ Use the `placement` prop on `HoverCard` to control placement.
 
 <!-- ::end:only -->
 
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `side` and `align` on `HoverCardContent` to control placement.
+
+```vue
+<script setup lang="ts">
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+</script>
+
+<template>
+  <HoverCard>
+    <HoverCardTrigger>Hover</HoverCardTrigger>
+    <HoverCardContent side="top" align="start">Content</HoverCardContent>
+  </HoverCard>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Use `side` and `align` on `HoverCardContent` to control placement.
+
+```svelte
+<script lang="ts">
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "@/components/ui/hover-card"
+</script>
+
+<HoverCard>
+  <HoverCardTrigger>Hover</HoverCardTrigger>
+  <HoverCardContent side="top" align="start">Content</HoverCardContent>
+</HoverCard>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Use `side` and `align` on `HoverCardContent` to control placement.
+
+```tsx
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+
+export function Example() {
+  return (
+    <HoverCard>
+      <HoverCardTrigger>Hover</HoverCardTrigger>
+      <HoverCardContent side="top" align="start">
+        Content
+      </HoverCardContent>
+    </HoverCard>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `side` and `align` on the content to control placement.
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+
+@Component({
+  selector: "app-example",
+  imports: [HoverCard, HoverCardContent, HoverCardTrigger],
+  template: `
+    <ng-container kuiHoverCard>
+      <a kuiHoverCardTrigger>Hover</a>
+      <div kuiHoverCardContent side="top" align="start">Content</div>
+    </ng-container>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:only -->
+
 ## Basic
 
 <!-- ::preview item="hover-card-demo" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
@@ -274,7 +470,7 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::start:only react/base -->
 
-See the [Base UI](https://base-ui.com/react/components/hover-card#api-reference) documentation for more information.
+See the [Base UI Preview Card](https://base-ui.com/react/components/preview-card#api-reference) documentation.
 
 <!-- ::end:only -->
 

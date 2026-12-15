@@ -72,7 +72,7 @@ Then, in `my-assistant`, install the primitives and your runtime:
 
 <!-- ::end:tabs -->
 
-This page was checked with `@kirana-ui/react` 0.4.2, `ai` 7.0.177, `@ai-sdk/react` 4.0.181,
+This page was checked with `@kirana-ui/react` 0.4.5, `ai` 7.0.177, `@ai-sdk/react` 4.0.181,
 `@ai-sdk/anthropic` 4.0.107, `@tanstack/ai` 1.7.0, `@tanstack/ai-react` 1.1.0 and
 `@tanstack/ai-anthropic` 1.2.1.
 
@@ -553,12 +553,11 @@ it to one part of the page. See [Make a screen ready for an agent](/docs/ai/make
 
 ## What was not run here
 
-The code on this page was type-checked with the versions above, and `src/bridge.ts` with
-`@kirana-ui/react` 0.4.5 as well. The bridge's part of Stop was run in Chromium with 0.4.5: aborted
-while `confirm` waited, `act` resolved with "Stopped" at that step and ran no step after it;
-aborted before a marked step's `confirm` was asked, it resolved with "Stopped" there without asking
-it. The chat itself, against a stand-in for the model's API, was not run with
-these versions; a real model was not called, and Stop during a running step was not exercised.
+The code on this page was type-checked with the versions above. The chat was not run: no model was
+called, and Stop during a running step was not tried. The bridge's part of Stop was run in Chromium
+with `@kirana-ui/react` 0.4.5: aborted while `confirm` waited, `act` resolved with "Stopped" at that
+step and ran no step after it; aborted before a marked step's `confirm` was asked, it resolved with
+"Stopped" there without asking it.
 
 ## Next
 

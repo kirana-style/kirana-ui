@@ -22,22 +22,52 @@ const BUILDS_ON = [
     what: "The compiler, and the installer, kirana-style ui",
   },
   {
+    name: "Kirana Primitives",
+    href: "https://github.com/kirana-style/primitives",
+    license: "MIT",
+    what: "The family's headless library, a base on every framework",
+  },
+  {
     name: "Base UI",
     href: "https://base-ui.com",
     license: "MIT",
-    what: "The React components' behaviour",
+    what: "A React base",
   },
   {
     name: "React Aria",
     href: "https://react-spectrum.adobe.com/react-aria/",
     license: "Apache-2.0",
-    what: "The other React base",
+    what: "A React base",
   },
   {
     name: "Ark UI",
     href: "https://ark-ui.com",
     license: "MIT",
-    what: "The Vue components' behaviour",
+    what: "A base on Vue, Svelte and Solid",
+  },
+  {
+    name: "Reka UI",
+    href: "https://reka-ui.com",
+    license: "MIT",
+    what: "A Vue base",
+  },
+  {
+    name: "Bits UI",
+    href: "https://bits-ui.com",
+    license: "MIT",
+    what: "A Svelte base",
+  },
+  {
+    name: "NG Primitives",
+    href: "https://angularprimitives.com",
+    license: "Apache-2.0",
+    what: "An Angular base",
+  },
+  {
+    name: "UI SDK",
+    href: "https://ui-sdk.dev",
+    license: "Apache-2.0",
+    what: "A base on every framework",
   },
   {
     name: "TanStack Charts",
@@ -48,7 +78,7 @@ const BUILDS_ON = [
   {
     name: "d3-shape",
     href: "https://d3js.org/d3-shape",
-    license: "BSD-3-Clause",
+    license: "ISC",
     what: "The charts' curves",
   },
   {
@@ -109,7 +139,7 @@ function License() {
       <PageSection
         number="01"
         label="What it builds on"
-        title="Every project in it, and its licence"
+        title="What it is built from, and each licence"
         lede="Each licence as the project's own package declares it."
       >
         <CardGrid>

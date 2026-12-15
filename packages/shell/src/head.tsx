@@ -17,7 +17,7 @@ export const headMeta = [
   {
     name: "description",
     content:
-      "The shadcn/ui components, blocks and examples, styled with Kirana: typed style objects compiled to one atomic stylesheet, no Tailwind.",
+      "shadcn/ui's components, blocks and styles for React, Vue, Svelte, Solid and Angular, on the headless library you use or on Kirana Primitives. Compiled by Kirana, installed as your own source.",
   },
 ]
 

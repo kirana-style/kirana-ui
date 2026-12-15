@@ -38,10 +38,10 @@ the switch is React's.
 
 Two things in it make dark mode work already.
 
-**The colours are pairs.** Each colour axis is a palette in `src/lib/kirana/`, and every value in
-it is a `light-dark()` pair, one value when both modes agree:
+**The colours are pairs.** The default design's colours are in `src/lib/kirana/neutral.ts`, and
+every value is a `light-dark()` pair, or one value when both modes agree:
 
-```ts title="src/lib/kirana/base-color-palette.ts"
+```ts title="src/lib/kirana/neutral.ts"
 background: "light-dark(oklch(1 0 0), oklch(0.145 0 0))",
 foreground: "light-dark(oklch(0.145 0 0), oklch(0.985 0 0))",
 ```

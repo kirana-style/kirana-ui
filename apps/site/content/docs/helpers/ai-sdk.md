@@ -135,7 +135,7 @@ export function Chat() {
 }
 ```
 
-<!-- ::preview item="ai-sdk-helper-demo" height="640" surface="true" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
+<!-- ::preview item="ai-sdk-helper-demo" height="640" surface="true" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 The demo and its code follow your framework, chosen above it: the same conversation, streamed through its AI SDK package (`useChat` from `@ai-sdk/vue`, `Chat` from `@ai-sdk/svelte`, and on Solid and Angular the AI SDK's `AbstractChat` over the framework's signals).
 

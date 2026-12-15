@@ -63,6 +63,72 @@ The `<Command />` component uses the [`cmdk`](https://github.com/dip/cmdk) compo
 
 <!-- ::end:only -->
 
+<!-- ::start:only react/aria -->
+
+The `<Command />` component is built on React Aria's [Autocomplete](https://react-aria.adobe.com/Autocomplete) and [Menu](https://react-aria.adobe.com/Menu).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+The command is built on Ark UI's [Listbox](https://ark-ui.com/vue/docs/components/listbox). What is typed filters the items by their value and keywords, as [`cmdk`](https://github.com/dip/cmdk) does, without its fuzzy score.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+The command is built on Ark UI's [Listbox](https://ark-ui.com/svelte/docs/components/listbox). What is typed filters the items by their value and keywords, as [`cmdk`](https://github.com/dip/cmdk) does, without its fuzzy score.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+The command is built on Ark UI's [Listbox](https://ark-ui.com/solid/docs/components/listbox). What is typed filters the items by their value and keywords, as [`cmdk`](https://github.com/dip/cmdk) does, without its fuzzy score.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+The command is built on Reka UI's [Listbox](https://reka-ui.com/docs/components/listbox). What is typed filters the items by their value and keywords, as [`cmdk`](https://github.com/dip/cmdk) does, without its fuzzy score.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+The command is built on Bits UI's [Command](https://bits-ui.com/docs/components/command).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+The command is built on UI SDK's [Command](https://ui-sdk.dev/docs/vue/components/command).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+The command is built on UI SDK's [Command](https://ui-sdk.dev/docs/svelte/components/command).
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+The command is built on UI SDK's [Command](https://ui-sdk.dev/docs/solid/components/command).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+The command is built on UI SDK's [Command](https://ui-sdk.dev/docs/angular/components/command).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/ng -->
+
+The command is the registry's own on Angular. What is typed filters the items by their value and keywords, as [`cmdk`](https://github.com/dip/cmdk) does, without its fuzzy score.
+
+<!-- ::end:only -->
+
 ## Installation
 
 <!-- ::installation name="command" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
@@ -271,7 +337,7 @@ export class Example {}
 
 Use the following composition to build a `Command`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 Command

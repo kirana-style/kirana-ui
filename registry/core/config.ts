@@ -63,11 +63,10 @@ export const PORTING_BASES: readonly string[] = []
 
 /**
  * The bases shadcn/ui's export (`/r/shadcn/`) leaves out, as `<framework>-<base>`: those being
- * ported, and React on Kirana Primitives, whole but held back for room: a React base's export is eight
- * combinations of about 173 files, some 1,400 of the Worker's 20,000 static files, and the site
- * is at 19,200 without it (Cloudflare's paid plan allows 100,000). Their docs pages say so (no
- * shadcn/ui command); Kirana's own items (`/r/<item>.json`), which `kirana-style ui` installs,
- * carry them.
+ * ported, and React on Kirana Primitives, whole but left out to keep clear of the Worker's limit of
+ * 20,000 static files: a React base's export is eight combinations of about 177 files, some 1,400
+ * in all (Cloudflare's paid plan allows 100,000). Their docs pages say so (no shadcn/ui command);
+ * Kirana's own items (`/r/<item>.json`), which `kirana-style ui` installs, carry them.
  */
 export const UNEXPORTED_BASES: readonly string[] = [
   ...PORTING_BASES,

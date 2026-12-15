@@ -54,7 +54,7 @@ export function DatePickerSimple(props: {
                   remixicon="RiCalendarLine"
                   data-icon="inline-start"
                 />
-                {date() ? format(date()!, "PPP") : <span>Pick a date()</span>}
+                {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
               </Button>
             )}
           />

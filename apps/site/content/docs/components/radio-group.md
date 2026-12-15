@@ -259,7 +259,7 @@ See the [Ark UI Radio Group](https://ark-ui.com/solid/docs/components/radio-grou
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Radio Group](https://angularprimitives.dev/primitives/radio-group) documentation.
+See the [ng-primitives Radio Group](https://angularprimitives.com/primitives/radio) documentation.
 
 <!-- ::end:only -->
 

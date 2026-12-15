@@ -17,7 +17,7 @@ flowchart LR
     end
     subgraph kx["Kirana thinking"]
         S1["set a property"]
-        S2["the ladder decides,<br/>kirana trace explains it"]
+        S2["the ladder decides,<br/>kirana-style trace explains it"]
         S3["a later entry replaces the entry<br/>with the same longhand + conditions"]
         S4["hand a value down,<br/>or let the child decide"]
     end
@@ -32,7 +32,7 @@ flowchart LR
 2. **Precedence is the ladder, not order or specificity.** More conditions win;
    then attribute > pseudo-class > relation > at-rule; then a larger `min-width`,
    a stronger pseudo-class; then the declaration that set fewer longhands.
-   `kirana trace src/file.tsx:42 paddingTop` shows why a value won.
+   `kirana-style trace src/file.tsx:42 paddingTop` shows why a value won.
 3. **Merging is per entry.** A later `borderColor: x` replaces only the base
    entry; the `:hover` and `:focus` entries of the earlier style survive. `null`
    removes on purpose.
@@ -48,15 +48,15 @@ and at-rules nest **inside a property value**. Only pseudo-_elements_ and
 
 | Tailwind                             | Here                                                                                                                                 |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `bg-red-500`                         | `backgroundColor: color.red500`                                                                                                      |
+| `bg-red-500`                         | `backgroundColor: color.red[500]`                                                                                                    |
 | `bg-primary`                         | `backgroundColor: theme.primary`                                                                                                     |
 | `bg-primary/80`                      | `backgroundColor: alpha.primary80`                                                                                                   |
-| `p-4`, `gap-2`                       | `padding: spacing[4]`, `gap: spacing[2]`                                                                                             |
+| `p-4`, `gap-2`                       | `padding: space[4]`, `gap: space[2]`                                                                                                 |
 | `rounded-lg`                         | `borderRadius: radius.lg`                                                                                                            |
 | `rounded-l-md`, `rounded-r-md`       | the logical corners: `borderStartStartRadius` and `borderEndStartRadius`, `borderStartEndRadius` and `borderEndEndRadius`            |
 | `border-l`, `border-l-0`             | `borderInlineStartWidth`: a joined group's shared border and outer corners follow the page's direction                               |
 | `text-sm`                            | `fontSize: fontSize.sm` **and** `lineHeight: lineHeight.sm`                                                                          |
-| `p-4 md:p-6 lg:p-12`                 | `padding: { base: spacing[4], [breakpoint.md]: spacing[6], [breakpoint.lg]: spacing[12] }`                                           |
+| `p-4 md:p-6 lg:p-12`                 | `padding: { base: space[4], [breakpoint.md]: space[6], [breakpoint.lg]: space[12] }`                                                 |
 | `dark:bg-card`                       | nothing — the token is `light-dark()`; if structural, a `surface.*` token                                                            |
 | `bg-muted dark:bg-background` once   | `` `light-dark(${theme.muted}, ${theme.background})` `` inline, or a `surface.*` token if it repeats                                 |
 | `hover:`, `disabled:`                | `{ base: x, ":hover": y }`                                                                                                           |
@@ -76,7 +76,7 @@ and at-rules nest **inside a property value**. Only pseudo-_elements_ and
 | `data-open:`, `data-entering:`       | `...when(overlay.starting, x)` in the registry: every base's key (`core/states.ts`)                                                  |
 | `animate-in fade-in-0`               | transitions against `data-starting-style`                                                                                            |
 | `animate-spin`                       | `animationName` of a `keyframes()` in the style module (`spinner.styles.ts`)                                                         |
-| `ring-3`                             | `boxShadow: \`0 0 0 ${ring.width} …\``                                                                                               |
+| `ring-3`                             | `boxShadow: "0 0 0 3px …"` (a control's: `focusRing` in `styles/control.ts`)                                                         |
 | `transition-colors`                  | longhands + `duration[150]` + `easing.inOut`                                                                                         |
 | `transition-all` on a moved element  | name the property you animate — `translate`, not `transform`. What that costs in fidelity: `docs/workflows.md`                       |
 | `sr-only`                            | `visuallyHidden` (`styles/visually-hidden.styles.ts`)                                                                                |
@@ -124,11 +124,11 @@ A few smaller translations that are easy to get slightly wrong:
 | `top-1/3`                      | `calc(100% / 3)`                                                                                                     | `33%`, which is 3px off on a 900px viewport                                                                                       |
 | `left-1/2 -translate-x-1/2`    | `left: "50%"` with `translate: "-50% …"`, in both directions                                                         | `insetInlineStart: "50%"`. `translate` is physical, so in right-to-left text the element lands a whole width off centre           |
 | `shadow-md ring-1`             | ring layer first, then `shadow.md`                                                                                   | shadow first. Tailwind emits ring before shadow, and the first layer paints on top                                                |
-| `animate-accordion-down`       | `keyframes()`, `easing.cssOut`                                                                                       | a transition, or `easing.out`. `tw-animate-css` uses the CSS `ease-out` keyword                                                   |
+| `animate-accordion-down`       | `keyframes()` with `"ease-out"`                                                                                      | a transition, or `easing.out`. `tw-animate-css` uses the CSS `ease-out` keyword                                                   |
 | `p-0` on an icon button        | the longhands the button sets (`paddingInlineStart`, `paddingInlineEnd`, …)                                          | `padding: 0`, which sets the physical longhands beside the button's logical ones                                                  |
 | padding on a `span`            | add `display: "block"`                                                                                               | vertical padding on an inline box, which does not grow the line                                                                   |
 | `backdrop-blur-xs`             | `` `blur(${blur.xs})` ``                                                                                             | a guessed pixel value. The scale is `blur` from `@kirana-style/preset-scales`                                                     |
-| `animate-in duration-100`      | a transition at `duration[100]`, `easing.cssEase`                                                                    | Tailwind's transition defaults. `tw-animate-css` uses the CSS `ease` keyword                                                      |
+| `animate-in duration-100`      | a transition at `duration[100]`, `easing.ease`                                                                       | Tailwind's transition defaults. `tw-animate-css` uses the CSS `ease` keyword                                                      |
 | `calc(1.25 / 0.875)`           | the rounded-up ratio in `lineHeight`                                                                                 | the expression, which the minifier rounds down to 1/64px short                                                                    |
 | text in a fixed-height control | each run of text wrapped in an element with `textBox: "trim-both cap alphabetic"`; white space alone stays bare text | a centred line box. Inter's capitals sit up to 3px high once the baseline snaps, and by a different amount per sub-pixel position |
 
@@ -194,7 +194,7 @@ Use the form that matches the question:
 
 ```ts
 // has-data-[icon=inline-end]:pe-2 — "do I contain it"
-paddingInlineEnd: { base: spacing["2.5"], ':has([data-icon="inline-end"])': spacing[2] },
+paddingInlineEnd: { base: space["2.5"], ':has([data-icon="inline-end"])': space[2] },
 
 // group-has-data-[slot=item-description]/item:self-start — "does my ancestor contain it"
 alignSelf: { [itemMarker.within(':has([data-slot="item-description"])')]: "flex-start" },
@@ -264,7 +264,7 @@ the line height follows that per style.
 
 A `px-*` in `sx` also replaces a Button's icon-side padding, which in Tailwind
 was a `has-*` variant that outranked the caller's utility and survived. Restate
-it: `{ base: spacing["2.5"], ':has([data-icon="inline-start"])': spacing[2] }`.
+it: `{ base: space["2.5"], ':has([data-icon="inline-start"])': space[2] }`.
 
 ### `null` removes; omitting keeps
 
@@ -280,7 +280,7 @@ such as `var(--nested-drawers)` or `var(--toast-index)`, is invalid on `:root`. 
 invalid custom property then poisons every value composed from it, so the whole
 `transform` silently computes to `none`. Keep defaults inert and assign the real
 formula on the element that owns the library's variables:
-`css({ [drawerCtx.stackScale]: "calc(…var(--nested-drawers)…)" })`.
+`css({ [toastCtx.scale]: "calc(…var(--toast-index)…)" })`.
 
 ### Styling the element a part renders as
 

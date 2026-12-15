@@ -99,7 +99,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
 
 ```vue
 <script setup lang="ts">
@@ -129,7 +129,7 @@ import {
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
 
 ```svelte
 <script lang="ts">
@@ -239,7 +239,7 @@ export class Example {}
 
 Use the following composition to build a `Sheet`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 Sheet
@@ -334,3 +334,41 @@ See the [Ark UI Dialog](https://ark-ui.com/solid/docs/components/dialog#api-refe
 Angular's is the registry's own modal (`lib/angular/modal.ts`) in Base UI's markup: `[(open)]` or `defaultOpen`; focus moves inside and stays there, the page behind is locked, and Escape and a press on the backdrop closes it.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See the primitives' [Dialog](/docs/primitives/components/dialog) page.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk -->
+
+See the [UI SDK Dialog](https://ui-sdk.dev/docs/react/components/dialog) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK Dialog](https://ui-sdk.dev/docs/vue/components/dialog) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK Dialog](https://ui-sdk.dev/docs/svelte/components/dialog) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK Dialog](https://ui-sdk.dev/docs/solid/components/dialog) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK Dialog](https://ui-sdk.dev/docs/angular/components/dialog) documentation.
+
+<!-- ::end:only -->
+
+Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

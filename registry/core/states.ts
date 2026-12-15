@@ -25,7 +25,7 @@ import * as Kirana from "@kirana-style/states/kirana-ui"
  * (`data-state`, `data-highlighted`): often Ark UI's selectors too. `bits` is Bits UI, Svelte's
  * second base, which writes `data-state` as Reka UI does and Base UI's `data-starting-style` and
  * `data-ending-style` on its popups and panels, so its motion is Base UI's transitions. `uisdk` is
- * ui-sdk (P9), one core for React, Vue, Svelte and Solid, which writes Base UI's names nearly
+ * ui-sdk, one core for React, Vue, Svelte, Solid and Angular, which writes Base UI's names nearly
  * everywhere (`data-open`, `data-closed`, `data-starting-style`, `data-checked`, `data-highlighted`)
  * and a few of its own (`data-selected` on a tab, `data-pressed` on a toggle). Its keys are
  * `@kirana-style/states/ui-sdk`'s; a selector written out here is an attribute the registry's own

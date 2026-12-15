@@ -605,11 +605,7 @@ Secondary text after the title, such as a count or a duration. It does not trunc
 
 ### TraceCollapsible
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
-
 A row that expands. It accepts the props of [`Collapsible`](/docs/components/collapsible).
-
-<!-- ::end:only -->
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 
@@ -624,18 +620,44 @@ A row that expands. It accepts the props of [`Collapsible`](/docs/components/col
 
 <!-- ::start:only react/aria -->
 
-A row that expands. It accepts the props of [`Collapsible`](/docs/components/collapsible).
-
-<!-- ::end:only -->
-
-<!-- ::start:only react/aria -->
-
 | Prop               | Type                            | Default | Description                                                 |
 | ------------------ | ------------------------------- | ------- | ----------------------------------------------------------- |
 | `isExpanded`       | `boolean`                       | -       | The controlled open state. Pass it with `onExpandedChange`. |
 | `defaultExpanded`  | `boolean`                       | `false` | Whether the row starts open.                                |
 | `onExpandedChange` | `(isExpanded: boolean) => void` | -       | Called when the open state changes.                         |
 | `sx`               | `Sx`                            | -       | Styles merged with the row's own.                           |
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+| Prop          | Type      | Default | Description                                                |
+| ------------- | --------- | ------- | ---------------------------------------------------------- |
+| `open`        | `boolean` | -       | Whether the row is open, when you hold it: `v-model:open`. |
+| `defaultOpen` | `boolean` | `false` | Whether the row starts open.                               |
+| `sx`          | `Sx`      | -       | Styles merged with the row's own.                          |
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+| Prop           | Type                                   | Default | Description                                             |
+| -------------- | -------------------------------------- | ------- | ------------------------------------------------------- |
+| `open`         | `boolean`                              | -       | The controlled open state. Pass it with `onOpenChange`. |
+| `defaultOpen`  | `boolean`                              | `false` | Whether the row starts open.                            |
+| `onOpenChange` | `(details: { open: boolean }) => void` | -       | Called when the open state changes.                     |
+| `sx`           | `Sx`                                   | -       | Styles merged with the row's own.                       |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+| Prop          | Type      | Default | Description                                            |
+| ------------- | --------- | ------- | ------------------------------------------------------ |
+| `open`        | `boolean` | -       | Whether the row is open, when you hold it: `[(open)]`. |
+| `defaultOpen` | `boolean` | `false` | Whether the row starts open.                           |
+| `disabled`    | `boolean` | `false` | Whether the row can be opened and closed.              |
+| `sx`          | `Sx`      | -       | Styles merged with the row's own.                      |
 
 <!-- ::end:only -->
 

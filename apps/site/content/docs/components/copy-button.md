@@ -9,13 +9,13 @@ keywords: [copy, clipboard, button, copied, component, kirana]
 
 # Copy Button
 
-<!-- ::preview item="copy-button-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="copy-button-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Copy Button is the registry's [Button](/docs/components/button), with every variant and size, that writes `value` to the clipboard when pressed. For two seconds after, its copy icon turns to a check, its name changes from "Copy" to "Copied", and it carries `data-copied`. It needs no primitive of its own: it is built from the Button of the Kirana Primitives bases.
 
 ## Installation
 
-<!-- ::installation name="copy-button" combinations="react/kirana" -->
+<!-- ::installation name="copy-button" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
 
@@ -79,19 +79,19 @@ export class Example {}
 
 Children are drawn beside the icon and name the button, so it has no `aria-label` of its own. A screen reader still hears `copiedLabel` once it has copied.
 
-<!-- ::preview item="copy-button-text" height="360" combinations="react/kirana" -->
+<!-- ::preview item="copy-button-text" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Variants and sizes
 
 It takes the Button's `variant` and `size`. It is `ghost` and `icon-sm` unless told otherwise.
 
-<!-- ::preview item="copy-button-variants" height="360" combinations="react/kirana" -->
+<!-- ::preview item="copy-button-variants" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In an input group
 
 At the end of a read-only input, inside an Input Group's addon, sized as the group's own buttons.
 
-<!-- ::preview item="copy-button-input" height="360" combinations="react/kirana" -->
+<!-- ::preview item="copy-button-input" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

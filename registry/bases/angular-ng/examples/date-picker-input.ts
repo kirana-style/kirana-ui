@@ -103,7 +103,7 @@ function isValidDate(date: Date | undefined) {
                   phosphor="CalendarIcon"
                   remixicon="RiCalendarLine"
                 ></svg>
-                <span [sx]="styles.span">Select date()</span>
+                <span [sx]="styles.span">Select date</span>
               </button>
               <div
                 kuiPopoverContent

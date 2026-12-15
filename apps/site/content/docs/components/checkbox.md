@@ -127,6 +127,97 @@ export function Example() {
 
 <!-- ::end:only -->
 
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `default-checked` for uncontrolled checkboxes, or `v-model:checked` to control the state.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue"
+
+import { Checkbox } from "@/components/ui/checkbox"
+
+const checked = ref(false)
+</script>
+
+<template>
+  <Checkbox v-model:checked="checked" />
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Use `defaultChecked` for uncontrolled checkboxes, or `checked` and
+`onCheckedChange` to control the state. `onCheckedChange` is given `{ checked }`.
+
+```svelte
+<script lang="ts">
+  import { Checkbox } from "@/components/ui/checkbox"
+
+  let checked = $state(false)
+</script>
+
+<Checkbox {checked} onCheckedChange={(details: { checked: boolean | "indeterminate" }) => (checked = details.checked === true)} />
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Use `defaultChecked` for uncontrolled checkboxes, or `checked` and
+`onCheckedChange` to control the state. `onCheckedChange` is given `{ checked }`.
+
+```tsx
+import { createSignal } from "solid-js"
+
+import { Checkbox } from "@/components/ui/checkbox"
+
+export function Example() {
+  const [checked, setChecked] = createSignal(false)
+
+  return (
+    <Checkbox
+      checked={checked()}
+      onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
+        setChecked(details.checked === true)
+      }
+    />
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `defaultChecked` for uncontrolled checkboxes, or `[checked]` and
+`(checkedChange)` to control the state.
+
+```ts
+import { Component, signal } from "@angular/core"
+
+import { Checkbox } from "@/components/ui/checkbox"
+
+@Component({
+  selector: "app-example",
+  imports: [Checkbox],
+  template: `
+    <span
+      kuiCheckbox
+      [checked]="checked()"
+      (checkedChange)="checked.set($event)"
+    ></span>
+  `,
+})
+export class Example {
+  protected readonly checked = signal(false)
+}
+```
+
+<!-- ::end:only -->
+
 ## Invalid State
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
@@ -235,7 +326,7 @@ See the [Ark UI Checkbox](https://ark-ui.com/solid/docs/components/checkbox#api-
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Checkbox](https://angularprimitives.dev/primitives/checkbox) documentation.
+See the [ng-primitives Checkbox](https://angularprimitives.com/primitives/checkbox) documentation.
 
 <!-- ::end:only -->
 

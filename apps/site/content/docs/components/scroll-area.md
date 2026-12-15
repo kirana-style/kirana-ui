@@ -189,9 +189,9 @@ const styles = { list: css({ maxHeight: spacing[72] }) }
 <ScrollArea sx={styles.list}>…</ScrollArea>
 ```
 
-## Composition
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+## Composition
 
 Use the following composition to build a `ScrollArea`:
 

@@ -1,6 +1,6 @@
 ---
 name: kirana-ui
-description: "Build interfaces with Kirana UI, the shadcn/ui components rebuilt on Kirana (installed with kirana-style ui from the @kirana registry) for React, Vue, Svelte, Solid and Angular, on Kirana Primitives, Base UI, React Aria, Ark UI, Reka UI, Bits UI, ui-sdk or NG Primitives. Use whenever a project has kirana-style.lock.json, components under components/ui from the @kirana registry, or asks to add, restyle, theme, compose or debug a Kirana UI component, a block, a chart or an AI Elements chat pattern. It is not shadcn/ui on Tailwind: no className strings, no cn(), no dark: variant."
+description: "Build interfaces with Kirana UI, the shadcn/ui components rebuilt on Kirana (installed with kirana-style ui from the @kirana registry) for React, Vue, Svelte, Solid and Angular, on Kirana Primitives, Base UI, React Aria, Ark UI, Reka UI, Bits UI, UI SDK or NG Primitives. Use whenever a project has kirana-style.lock.json, components under components/ui from the @kirana registry, or asks to add, restyle, theme, compose or debug a Kirana UI component, a block, a chart or an AI Elements chat pattern. It is not shadcn/ui on Tailwind: no className strings, no cn(), no dark: variant."
 ---
 
 # Kirana UI
@@ -85,7 +85,7 @@ The full command list, with flags: `references/commands.md`.
 4. **A state is a typed key, never a hand-written attribute.** Each base writes its own
    attributes (`[data-open]` on Base UI and Kirana Primitives, `data-state="open"` on Ark and
    Reka, `[data-selected]` on React Aria), and `@kirana-style/states` names them all. In a style
-   of your own, import the key for the project's base:
+   of your own, import the key for the project's base, by the name that base gives the state:
 
    ```ts
    import { Switch } from "@kirana-style/states/kirana-ui"
@@ -93,16 +93,16 @@ The full command list, with flags: `references/commands.md`.
    const row = css({ opacity: { base: 0.6, [Switch.Root.checked]: 1 } })
    ```
 
-   | Base (`kirana.config.ts`) | Import from                          |
-   | ------------------------- | ------------------------------------ |
-   | `kirana`                  | `@kirana-style/states/kirana-ui`     |
-   | `base`                    | `@kirana-style/states/base-ui`       |
-   | `aria`                    | `@kirana-style/states/react-aria`    |
-   | `ark`                     | `@kirana-style/states/ark-ui`        |
-   | `reka`                    | `@kirana-style/states/reka-ui`       |
-   | `bits`                    | `@kirana-style/states/bits-ui`       |
-   | `uisdk`                   | `@kirana-style/states/ui-sdk`        |
-   | `ng`                      | `@kirana-style/states/ng-primitives` |
+   | Base (`kirana.config.ts`) | Import from                          | A checked switch            |
+   | ------------------------- | ------------------------------------ | --------------------------- |
+   | `kirana`                  | `@kirana-style/states/kirana-ui`     | `Switch.Root.checked`       |
+   | `base`                    | `@kirana-style/states/base-ui`       | `Switch.Root.checked`       |
+   | `aria`                    | `@kirana-style/states/react-aria`    | `Switch.selected`           |
+   | `ark`                     | `@kirana-style/states/ark-ui`        | `Switch.Root.state.checked` |
+   | `reka`                    | `@kirana-style/states/reka-ui`       | `Switch.Root.state.checked` |
+   | `bits`                    | `@kirana-style/states/bits-ui`       | `Switch.Root.state.checked` |
+   | `uisdk`                   | `@kirana-style/states/ui-sdk`        | `Switch.Root.checked`       |
+   | `ng`                      | `@kirana-style/states/ng-primitives` | `Switch.Root.checked`       |
 
    A misspelt key (`Switch.Root.chekced`) fails `tsc`, the lint rule and `kirana-style check`. A
    misspelt string (`"[data-chekced]"`) passes all three and never applies. The installed
@@ -110,7 +110,8 @@ The full command list, with flags: `references/commands.md`.
    project's base: leave those as they are, and do not copy the habit.
 
 5. **Composition follows the base.** "Render this as a link": React `render={<a href="…" />}`
-   (with `nativeButton={false}` on a Button), Vue `as-child` with the element in the slot, Svelte
+   (with `nativeButton={false}` on a Button; on React Aria a Button that is a link is `LinkButton`,
+   and `render` is a function), Vue `as-child` with the element in the slot, Svelte
    `{#snippet asChild(props)}`, Solid `asChild={(props) => <a {...props()} />}`.
 6. **Colours are tokens, themes are `defineTheme`.** Every colour is a `light-dark()` pair. Dark
    mode is `data-mode` on `<html>` (`light`, `dark`, or `system` or left out for the system's),

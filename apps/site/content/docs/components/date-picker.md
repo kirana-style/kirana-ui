@@ -170,11 +170,321 @@ See the [React Aria](https://react-aria.adobe.com/Calendar) documentation for mo
 
 <!-- ::end:only -->
 
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue"
+import { css } from "@kirana-style/core"
+import { ChevronDownIcon } from "@lucide/vue"
+import { format } from "date-fns"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { fontWeight, space } from "@/lib/kirana/scales"
+import { theme } from "@/lib/kirana/tokens"
+
+const styles = {
+  button: css({
+    width: { "*": null, base: "212px" },
+    justifyContent: { "*": null, base: "space-between" },
+    fontWeight: { "*": null, base: fontWeight.normal },
+    color: { '[data-empty="true"]': theme.mutedForeground },
+  }),
+  content: css({
+    width: { "*": null, base: "auto" },
+    padding: { "*": null, base: space["0"] },
+  }),
+}
+
+const date = ref<Date>()
+</script>
+
+<template>
+  <Popover>
+    <PopoverTrigger as-child>
+      <Button variant="outline" :data-empty="!date" :sx="styles.button">
+        <template v-if="date">{{ format(date, "PPP") }}</template>
+        <span v-else>Pick a date</span>
+        <ChevronDownIcon data-icon="inline-end" />
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent :sx="styles.content" align="start">
+      <Calendar mode="single" v-model:selected="date" />
+    </PopoverContent>
+  </Popover>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte
+<script lang="ts">
+  import { css } from "@kirana-style/core"
+  import { ChevronDownIcon } from "@lucide/svelte"
+  import { format } from "date-fns"
+
+  import { Button } from "@/components/ui/button"
+  import { Calendar } from "@/components/ui/calendar"
+  import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+  } from "@/components/ui/popover"
+  import { fontWeight, space } from "@/lib/kirana/scales"
+  import { theme } from "@/lib/kirana/tokens"
+
+  const styles = {
+    button: css({
+      width: { "*": null, base: "212px" },
+      justifyContent: { "*": null, base: "space-between" },
+      fontWeight: { "*": null, base: fontWeight.normal },
+      color: { '[data-empty="true"]': theme.mutedForeground },
+    }),
+    content: css({
+      width: { "*": null, base: "auto" },
+      padding: { "*": null, base: space["0"] },
+    }),
+  }
+
+  let date = $state<Date>()
+</script>
+
+<Popover>
+  <PopoverTrigger>
+    {#snippet asChild(props)}
+      <Button {...props()} class={props().class} style={props().style} variant="outline" data-empty={!date} sx={styles.button}>
+        {#if date}
+          {format(date, "PPP")}
+        {:else}
+          <span>Pick a date</span>
+        {/if}
+        <ChevronDownIcon data-icon="inline-end" />
+      </Button>
+    {/snippet}
+  </PopoverTrigger>
+  <PopoverContent sx={styles.content} align="start">
+    <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} />
+  </PopoverContent>
+</Popover>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+```tsx
+import { createSignal } from "solid-js"
+import { css } from "@kirana-style/core"
+import { format } from "date-fns"
+import { ChevronDownIcon } from "lucide-solid"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { fontWeight, space } from "@/lib/kirana/scales"
+import { theme } from "@/lib/kirana/tokens"
+
+const styles = {
+  button: css({
+    width: { "*": null, base: "212px" },
+    justifyContent: { "*": null, base: "space-between" },
+    fontWeight: { "*": null, base: fontWeight.normal },
+    color: { '[data-empty="true"]': theme.mutedForeground },
+  }),
+  content: css({
+    width: { "*": null, base: "auto" },
+    padding: { "*": null, base: space["0"] },
+  }),
+}
+
+export function Example() {
+  const [date, setDate] = createSignal<Date>()
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        asChild={(props) => (
+          <Button
+            {...props()}
+            variant="outline"
+            data-empty={date() ? "false" : "true"}
+            sx={styles.button}
+          >
+            {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
+            <ChevronDownIcon data-icon="inline-end" />
+          </Button>
+        )}
+      />
+      <PopoverContent sx={styles.content} align="start">
+        <Calendar
+          mode="single"
+          selected={date()}
+          onSelectedChange={(details: { selected: Date | undefined }) =>
+            setDate(details.selected)
+          }
+        />
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/uisdk -->
+
+```tsx
+import { createSignal } from "solid-js"
+import { css } from "@kirana-style/core"
+import { format } from "date-fns"
+import { ChevronDownIcon } from "@lucide/solid"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { fontWeight, space } from "@/lib/kirana/scales"
+import { theme } from "@/lib/kirana/tokens"
+
+const styles = {
+  button: css({
+    width: { "*": null, base: "212px" },
+    justifyContent: { "*": null, base: "space-between" },
+    fontWeight: { "*": null, base: fontWeight.normal },
+    color: { '[data-empty="true"]': theme.mutedForeground },
+  }),
+  content: css({
+    width: { "*": null, base: "auto" },
+    padding: { "*": null, base: space["0"] },
+  }),
+}
+
+export function Example() {
+  const [date, setDate] = createSignal<Date>()
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        asChild={(props) => (
+          <Button
+            {...props()}
+            variant="outline"
+            data-empty={date() ? "false" : "true"}
+            sx={styles.button}
+          >
+            {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
+            <ChevronDownIcon data-icon="inline-end" />
+          </Button>
+        )}
+      />
+      <PopoverContent sx={styles.content} align="start">
+        <Calendar
+          mode="single"
+          selected={date()}
+          onSelectedChange={(details: { selected: Date | undefined }) =>
+            setDate(details.selected)
+          }
+        />
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts
+import { Component, signal } from "@angular/core"
+
+import { SxDirective } from "@kirana-style/angular"
+import { css } from "@kirana-style/core"
+import { format } from "date-fns"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { fontWeight, space } from "@/lib/kirana/scales"
+import { theme } from "@/lib/kirana/tokens"
+
+const styles = {
+  button: css({
+    width: { "*": null, base: "212px" },
+    justifyContent: { "*": null, base: "space-between" },
+    fontWeight: { "*": null, base: fontWeight.normal },
+    color: { '[data-empty="true"]': theme.mutedForeground },
+  }),
+  content: css({
+    width: { "*": null, base: "auto" },
+    padding: { "*": null, base: space["0"] },
+  }),
+}
+
+@Component({
+  selector: "app-example",
+  imports: [
+    Button,
+    Calendar,
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+    SxDirective,
+  ],
+  template: `
+    <ng-container kuiPopover>
+      <button
+        kuiButton
+        kuiPopoverTrigger
+        variant="outline"
+        [attr.data-empty]="!date()"
+        [sx]="styles.button"
+      >
+        @if (date(); as chosen) {
+          {{ format(chosen, "PPP") }}
+        } @else {
+          <span>Pick a date</span>
+        }
+      </button>
+      <div kuiPopoverContent [sx]="styles.content" align="start">
+        <div kuiCalendar mode="single" [(selected)]="date"></div>
+      </div>
+    </ng-container>
+  `,
+})
+export class Example {
+  protected readonly date = signal<Date | undefined>(undefined)
+  protected readonly styles = styles
+  protected readonly format = format
+}
+```
+
+<!-- ::end:only -->
+
 ## Composition
 
 A date picker is built from `Popover` and `Calendar`; there is no `DatePicker` component:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 Popover
@@ -238,4 +548,4 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::preview item="date-picker-rtl" height="640" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
 
-A date picker takes Kirana's `sx` where upstream's takes `className`, on each of its parts.
+A date picker takes Kirana's `sx` where shadcn/ui's takes `className`, on each of its parts.

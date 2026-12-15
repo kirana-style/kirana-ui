@@ -45,7 +45,7 @@ system built on it.
 
 ### Primitives are constants, not variables
 
-The full Tailwind palette is 290 colours. As custom properties that is dead
+The full Tailwind palette is 288 colours. As custom properties that is dead
 weight on every page. A plain constant is inlined wherever a style uses it and
 emits nothing, so the entire Tailwind vocabulary costs zero bytes until something
 references it.
@@ -122,11 +122,18 @@ It goes on `<html>`, not `<body>`. The root element's scheme is what the browser
 uses for the page's own scrollbars and canvas; with the scheme on the body, an
 iframe gets light scrollbars in dark mode and an opaque light backdrop.
 
-Three surface tokens are not colours — a blend mode, a brightness factor, a
-filter — and `light-dark()` only takes colours. They are mode tokens,
-`{ light, dark }` objects, which Kirana compiles to a custom property declared for
-`prefers-color-scheme` and again under the `km-light` / `km-dark` classes the mode
-handles add. The mode handle on `<html>` is the whole theme.
+`light-dark()` takes only colours. A value that is not one (a blend mode, a
+size, a `background-clip`) is written under the system's scheme, `DARK_SCHEME`,
+and the mode the page chose, `axes.mode`, which reads `data-mode` on `<html>`
+(both in `registry/core/axes.ts`). The avatar's ring is one:
+
+```ts
+mixBlendMode: {
+  base: "darken",
+  [DARK_SCHEME]: { base: "lighten", [axes.mode.light]: "darken" },
+  [axes.mode.dark]: "lighten",
+},
+```
 
 The cost is a browser floor: `light-dark()` needs Chrome 123, Safari 17.5 and
 Firefox 120. That is Kirana's default target floor, so the output stays native.
@@ -200,7 +207,7 @@ takes the nearest control's size.
 ## Merging and precedence
 
 Kirana merges styles into a table keyed by **(target, longhand, condition set)**.
-A single-component box shorthand (`padding: spacing[4]`, `gap`, `borderColor`)
+A single-component box shorthand (`padding: space[4]`, `gap`, `borderColor`)
 stays one CSS rule — a _shorthand atom_ — but merges as if it were its
 longhands: a later `paddingTop` still overrides one side, and removing a side
 keeps the others ([shorthand atoms](https://github.com/kirana-style/kirana/blob/main/packages/kirana/design-notes/shorthand-atoms.md)). A later
@@ -221,10 +228,10 @@ every side, as upstream's `p-0` does.
 When two entries can match one element, one global ladder decides: more
 conditions win; then attribute > pseudo-class > relation > at-rule; then order
 within a class (a larger `min-width` wins, `:disabled` beats `:hover`); then the
-declaration that set fewer longhands. `kirana trace <file>:<line> <property>`
-prints the entries and the step that ordered each pair. Every rule has
-specificity (0,1,0) and lives in a cascade layer, so nothing depends on insertion
-order or selector weight.
+declaration that set fewer longhands.
+`kirana-style trace <file>:<line> <property>` prints the entries and the step that
+ordered each pair. Every rule has specificity (0,1,0) and lives in a cascade
+layer, so nothing depends on insertion order or selector weight.
 
 ## What came from where
 
@@ -345,7 +352,7 @@ the others, so an installed style carries no dead declaration.
 
 **Markup is written per framework and base, and holds no style values.**
 Each folder of `registry/bases`, named `<framework>-<base>` (`react-base`,
-`vue-ark`, `angular-ng` …, seventeen in all), holds its copy of a component,
+`vue-ark`, `angular-ng` …, eighteen in all), holds its copy of a component,
 applying the same style modules: `sx` on elements, `props()` spread
 on a library's part. Part and prop names follow upstream's copy for that base,
 so a shadcn/ui user on React Aria finds the API they know (its `Dialog` is the
@@ -401,7 +408,7 @@ base is Bits UI** (`registry/bases/svelte-bits`, at `/preview/svelte/bits/`),
 built the same way, with 60 of Svelte's 61 components: all but the toast,
 which Bits UI has none of. **React's third base is ui-sdk**
 (`registry/bases/react-uisdk`, at `/preview/react/uisdk/`), one headless core
-that also renders in Vue, Svelte and Solid. It carries all 64 components, the
+that also renders in Vue, Svelte, Solid and Angular. It carries all 64 components, the
 examples, blocks and charts: each part takes its Base UI twin's props, so
 React's examples copy over unchanged. Calendar, Carousel, Chart, Command, Input
 OTP, Resizable and Sonner stay on the libraries Base UI's parts use. **Vue's
@@ -449,7 +456,11 @@ keeps its selector, inputs and outputs and takes its primitive as a host
 directive, since the primitives' selectors are the registry's (`kuiDialog` …);
 a content part draws the primitives' structural portal in its template around
 the caller's children, and its Message Scroller is the primitives' too. Its carousel is the primitives' Carousel too, `[autoplay]` in place of
-`[plugins]`, and `(setApi)` emits the same api object as React's. **Solid's third base is ui-sdk**
+`[plugins]`, and `(setApi)` emits the same api object as React's. **Angular's third base is ui-sdk**
+(`registry/bases/angular-uisdk`, at `/preview/angular/uisdk/`, on `@ui-sdk/angular`), with the
+62 components its ng-primitives base has: each directive keeps its `angular-kirana` twin's
+selector, inputs and outputs and takes ui-sdk's part as a host directive, or draws it
+around the caller's children where that part is structural. **Solid's third base is ui-sdk**
 (`registry/bases/solid-uisdk`, at `/preview/solid/uisdk/`), on **Solid 2**:
 ui-sdk's Solid adapter needs Solid 2, as Kirana Primitives' does, and Ark
 UI's runs on Solid 1. So the two build in an app of their own

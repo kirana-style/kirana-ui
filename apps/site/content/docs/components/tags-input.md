@@ -9,15 +9,19 @@ keywords: [tags, tags input, chips, tokens, multiple, form, component, kirana]
 
 # Tags Input
 
-<!-- ::preview item="tags-input-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="tags-input-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Tags Input is built on the [Tags Input primitive](/docs/primitives/components/tags-input) of Kirana Primitives: Enter or a comma makes what is typed a tag, a pasted list is cut into tags, the arrow keys move between the tags, Backspace or Delete takes one away, and pressing a tag twice edits it in place. Its tags look like the Combobox's chips.
 
 ## Installation
 
-<!-- ::installation name="tags-input" combinations="react/kirana" -->
+<!-- ::installation name="tags-input" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
@@ -29,6 +33,53 @@ import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
 </TagsInput>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
+</script>
+
+<template>
+  <TagsInput :default-value="['React', 'TypeScript']">
+    <TagsInputInput aria-label="Skills" placeholder="Add a skill" />
+  </TagsInput>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
+</script>
+
+<TagsInput defaultValue={["React", "TypeScript"]}>
+  <TagsInputInput aria-label="Skills" placeholder="Add a skill" />
+</TagsInput>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
+
+@Component({
+  selector: "app-example",
+  imports: [TagsInput, TagsInputInput],
+  template: `
+    <div kuiTagsInput [defaultValue]="['React', 'TypeScript']">
+      <input kuiTagsInputInput aria-label="Skills" placeholder="Add a skill" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 `TagsInput` draws its tags itself, one `TagsInputItem` for each, then its children.
 
 ## Examples
@@ -37,25 +88,25 @@ import { TagsInput, TagsInputInput } from "@/components/ui/tags-input"
 
 Use `max` to limit how many tags it holds.
 
-<!-- ::preview item="tags-input-max" height="360" combinations="react/kirana" -->
+<!-- ::preview item="tags-input-max" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Disabled
 
 Use `disabled` so that nothing can be added or taken away.
 
-<!-- ::preview item="tags-input-disabled" height="360" combinations="react/kirana" -->
+<!-- ::preview item="tags-input-disabled" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Form
 
 With a `name`, each tag is submitted under it with the form around them. `validate` decides whether a text may be a tag, and `required` makes holding none invalid.
 
-<!-- ::preview item="tags-input-form" height="360" combinations="react/kirana" -->
+<!-- ::preview item="tags-input-form" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Clear
 
 Add `TagsInputClear` after the input for a button that takes every tag away. It is hidden while there is none.
 
-<!-- ::preview item="tags-input-clear" height="360" combinations="react/kirana" -->
+<!-- ::preview item="tags-input-clear" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

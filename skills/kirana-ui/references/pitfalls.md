@@ -28,10 +28,11 @@ one (`ui diff select`), or pass `alignItemWithTrigger={false}`.
 
 ## A link drawn as a button is announced as a button
 
-`<Button render={<a href />} nativeButton={false}>` must keep `role="link"`. The registry's
-Button does on every base; a hand-written wrapper over a primitive may not. Do not add
-`role="button"` to a link, and do not replace the registry's Button with `buttonVariants` on an
-`<a>` unless you also keep its focus and disabled styles.
+On React's Base UI, UI SDK and Kirana Primitives, the registry's
+`<Button render={<a href="…" />} nativeButton={false}>` stays a link; a hand-written wrapper over a
+primitive may not. On React Aria use `LinkButton`, from the same file: its `Button` is always
+announced as a button. On any base, `buttonVariants` on a plain `<a>` is a link that looks like a
+button. Do not add `role="button"` to a link.
 
 ## A submit button does not submit
 

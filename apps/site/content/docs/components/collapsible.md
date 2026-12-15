@@ -79,11 +79,102 @@ export function Example() {
 }
 ```
 
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
+
+```vue
+<script setup lang="ts">
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+</script>
+
+<template>
+  <Collapsible>
+    <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+    <CollapsibleContent>
+      Yes. Free to use for personal and commercial projects.
+    </CollapsibleContent>
+  </Collapsible>
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+  } from "@/components/ui/collapsible"
+</script>
+
+<Collapsible>
+  <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+  <CollapsibleContent>
+    Yes. Free to use for personal and commercial projects.
+  </CollapsibleContent>
+</Collapsible>
+```
+
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger>Can I use this in my project?</CollapsibleTrigger>
+      <CollapsibleContent>
+        Yes. Free to use for personal and commercial projects.
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+```
+
+### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+
+@Component({
+  selector: "app-example",
+  imports: [Collapsible, CollapsibleContent, CollapsibleTrigger],
+  template: `
+    <div kuiCollapsible>
+      <button kuiCollapsibleTrigger>Can I use this in my project?</button>
+      <div kuiCollapsibleContent>
+        Yes. Free to use for personal and commercial projects.
+      </div>
+    </div>
+  `,
+})
+export class Example {}
+```
+
 <!-- ::end:tabs -->
+
+<!-- ::start:only react/aria -->
 
 ## Notes per base
 
 React Aria's collapsible is its `Disclosure`: the trigger is any button with `slot="trigger"`, and it opens with `isExpanded` and `onExpandedChange` where Base UI's takes `open` and `onOpenChange`.
+
+<!-- ::end:only -->
 
 ## Composition
 
@@ -100,10 +191,6 @@ Collapsible
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 Use the `open` and `onOpenChange` props to control the state.
-
-<!-- ::end:only -->
-
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 ```tsx showLineNumbers
 import * as React from "react"
@@ -126,10 +213,6 @@ export function Example() {
 
 Use the `isExpanded` and `onExpandedChange` props to control the state.
 
-<!-- ::end:only -->
-
-<!-- ::start:only react/aria -->
-
 ```tsx showLineNumbers
 import * as React from "react"
 
@@ -142,6 +225,116 @@ export function Example() {
       <CollapsibleContent>Content</CollapsibleContent>
     </Collapsible>
   )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `v-model:open` to control the state.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue"
+
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+
+const open = ref(false)
+</script>
+
+<template>
+  <Collapsible v-model:open="open">
+    <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+    <CollapsibleContent>Content</CollapsibleContent>
+  </Collapsible>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Use the `open` and `onOpenChange` props to control the state. `onOpenChange` is given `{ open }`.
+
+```svelte
+<script lang="ts">
+  import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+  } from "@/components/ui/collapsible"
+
+  let open = $state(false)
+</script>
+
+<Collapsible {open} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+  <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+  <CollapsibleContent>Content</CollapsibleContent>
+</Collapsible>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Use the `open` and `onOpenChange` props to control the state. `onOpenChange` is given `{ open }`.
+
+```tsx
+import { createSignal } from "solid-js"
+
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+
+export function Example() {
+  const [open, setOpen] = createSignal(false)
+
+  return (
+    <Collapsible
+      open={open()}
+      onOpenChange={(details: { open: boolean }) => setOpen(details.open)}
+    >
+      <CollapsibleTrigger>Toggle</CollapsibleTrigger>
+      <CollapsibleContent>Content</CollapsibleContent>
+    </Collapsible>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `[(open)]` with a signal to control the state.
+
+```ts
+import { Component, signal } from "@angular/core"
+
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+
+@Component({
+  selector: "app-example",
+  imports: [Collapsible, CollapsibleContent, CollapsibleTrigger],
+  template: `
+    <div kuiCollapsible [(open)]="open">
+      <button kuiCollapsibleTrigger>Toggle</button>
+      <div kuiCollapsibleContent>Content</div>
+    </div>
+  `,
+})
+export class Example {
+  protected readonly open = signal(false)
 }
 ```
 
@@ -215,6 +408,44 @@ See the [Ark UI Collapsible](https://ark-ui.com/solid/docs/components/collapsibl
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Collapsible](https://angularprimitives.dev/primitives/collapsible) documentation.
+See the [ng-primitives Collapsible](https://angularprimitives.com/primitives/collapsible) documentation.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See the primitives' [Collapsible](/docs/primitives/components/collapsible) page.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk -->
+
+See the [UI SDK Collapsible](https://ui-sdk.dev/docs/react/components/collapsible) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK Collapsible](https://ui-sdk.dev/docs/vue/components/collapsible) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK Collapsible](https://ui-sdk.dev/docs/svelte/components/collapsible) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK Collapsible](https://ui-sdk.dev/docs/solid/components/collapsible) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK Collapsible](https://ui-sdk.dev/docs/angular/components/collapsible) documentation.
+
+<!-- ::end:only -->
+
+Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

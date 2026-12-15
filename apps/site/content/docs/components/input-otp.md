@@ -33,9 +33,69 @@ keywords:
 
 ## About
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 Input OTP is built on top of [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+Input OTP is built on Ark UI's [Pin Input](https://ark-ui.com/vue/docs/components/pin-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+Input OTP is built on Ark UI's [Pin Input](https://ark-ui.com/svelte/docs/components/pin-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+Input OTP is built on Ark UI's [Pin Input](https://ark-ui.com/solid/docs/components/pin-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+Input OTP is built on Reka UI's [Pin Input](https://reka-ui.com/docs/components/pin-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+Input OTP is built on Bits UI's [PIN Input](https://bits-ui.com/docs/components/pin-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+Input OTP is built on UI SDK's [OTP Input](https://ui-sdk.dev/docs/vue/components/otp-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+Input OTP is built on UI SDK's [OTP Input](https://ui-sdk.dev/docs/svelte/components/otp-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+Input OTP is built on UI SDK's [OTP Input](https://ui-sdk.dev/docs/solid/components/otp-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+Input OTP is built on UI SDK's [OTP Input](https://ui-sdk.dev/docs/angular/components/otp-input).
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/ng -->
+
+Input OTP is the registry's own on Angular, built as [input-otp](https://github.com/guilhermerodz/input-otp) is: one transparent input over the slots takes what is typed, pasted or filled in.
 
 <!-- ::end:only -->
 
@@ -286,9 +346,63 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 See the [input-otp](https://input-otp.rodz.dev) documentation for more information.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+See the [Ark UI Pin Input](https://ark-ui.com/vue/docs/components/pin-input#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+See the [Ark UI Pin Input](https://ark-ui.com/svelte/docs/components/pin-input#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+See the [Ark UI Pin Input](https://ark-ui.com/solid/docs/components/pin-input#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+See the [Reka UI Pin Input](https://reka-ui.com/docs/components/pin-input#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+See the [Bits UI PIN Input](https://bits-ui.com/docs/components/pin-input#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK OTP Input](https://ui-sdk.dev/docs/vue/components/otp-input) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK OTP Input](https://ui-sdk.dev/docs/svelte/components/otp-input) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK OTP Input](https://ui-sdk.dev/docs/solid/components/otp-input) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK OTP Input](https://ui-sdk.dev/docs/angular/components/otp-input) documentation.
 
 <!-- ::end:only -->
 

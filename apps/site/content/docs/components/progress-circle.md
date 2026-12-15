@@ -10,15 +10,19 @@ keywords:
 
 # Progress Circle
 
-<!-- ::preview item="progress-circle-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="progress-circle-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Progress Circle is built on the [Progress primitive](/docs/primitives/components/progress) of Kirana Primitives, so its role, its value and the attributes it writes are the primitive's. It draws a ring in the track's colour and over it an arc in the primary colour, as long as the value's share of the range, which the primitive's root writes as `--progress-value` (0 to 1), starting at the top and running clockwise (the other way in a right-to-left page). What it is given is drawn in the middle.
 
 ## Installation
 
-<!-- ::installation name="progress-circle" combinations="react/kirana" -->
+<!-- ::installation name="progress-circle" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import {
@@ -33,25 +37,81 @@ import {
 </ProgressCircle>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  ProgressCircle,
+  ProgressCircleLabel,
+} from "@/components/ui/progress-circle"
+</script>
+
+<template>
+  <ProgressCircle :value="64" aria-label="Storage used">
+    <ProgressCircleLabel />
+  </ProgressCircle>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    ProgressCircle,
+    ProgressCircleLabel,
+  } from "@/components/ui/progress-circle"
+</script>
+
+<ProgressCircle value={64} aria-label="Storage used">
+  <ProgressCircleLabel />
+</ProgressCircle>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  ProgressCircle,
+  ProgressCircleLabel,
+} from "@/components/ui/progress-circle"
+
+@Component({
+  selector: "app-example",
+  imports: [ProgressCircle, ProgressCircleLabel],
+  template: `
+    <div kuiProgressCircle [value]="64" aria-label="Storage used">
+      <span kuiProgressCircleLabel></span>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Sizes
 
 Use the `size` prop to change the ring's diameter and thickness.
 
-<!-- ::preview item="progress-circle-sizes" height="360" combinations="react/kirana" -->
+<!-- ::preview item="progress-circle-sizes" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Indeterminate
 
 Give `null` as the value while how far the task has come is not known: a quarter of the ring spins. It stands still when the reader asks for less motion.
 
-<!-- ::preview item="progress-circle-indeterminate" height="360" combinations="react/kirana" -->
+<!-- ::preview item="progress-circle-indeterminate" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Animated
 
 The arc moves to a new value as it changes.
 
-<!-- ::preview item="progress-circle-animated" height="360" combinations="react/kirana" -->
+<!-- ::preview item="progress-circle-animated" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

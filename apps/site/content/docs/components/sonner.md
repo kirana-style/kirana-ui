@@ -1,6 +1,6 @@
 ---
 title: Sonner
-description: An opinionated toast component for React.
+description: An opinionated toast component.
 section: components
 variants:
   [
@@ -41,6 +41,10 @@ Sonner is built and maintained by [emilkowalski](https://twitter.com/emilkowalsk
 
 Then add the `Toaster` to your root layout:
 
+<!-- ::start:tabs -->
+
+### Base UI, UI SDK, Kirana Primitives, React Aria
+
 ```tsx
 import { Toaster } from "@/components/ui/sonner"
 
@@ -56,10 +60,77 @@ export default function RootLayout({ children }) {
 }
 ```
 
-Upstream's `Toaster` reads the colour mode from `next-themes`; this one takes Sonner's `theme`
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
+
+```vue
+<script setup lang="ts">
+import { Toaster } from "@/components/ui/sonner"
+</script>
+
+<template>
+  <main><slot /></main>
+  <Toaster />
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import type { Snippet } from "svelte"
+
+  import { Toaster } from "@/components/ui/sonner"
+
+  let { children }: { children: Snippet } = $props()
+</script>
+
+<main>{@render children()}</main>
+<Toaster />
+```
+
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
+```tsx
+import { Toaster } from "@/components/ui/sonner"
+
+export function App() {
+  return (
+    <>
+      <main>{/* Your app content */}</main>
+      <Toaster />
+    </>
+  )
+}
+```
+
+### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
+
+```ts
+import { Component } from "@angular/core"
+
+import { Toaster } from "@/components/ui/sonner"
+
+@Component({
+  selector: "app-root",
+  imports: [Toaster],
+  template: `
+    <main><!-- Your app content --></main>
+    <kui-toaster />
+  `,
+})
+export class App {}
+```
+
+<!-- ::end:tabs -->
+
+shadcn/ui's `Toaster` reads the colour mode from `next-themes`; this one takes Sonner's `theme`
 prop (`light`, `dark` or `system`, the default), so pass it from wherever your app keeps the mode.
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Base UI, UI SDK, Kirana Primitives, React Aria
 
 ```tsx
 import { toast } from "sonner"
@@ -69,31 +140,71 @@ import { toast } from "sonner"
 toast("Event has been created.")
 ```
 
-<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
 
-On Angular, `toast()` comes from `ngx-sonner`, Sonner's Angular port, and the toaster is
-mounted once, at the app's root:
+```vue
+<script setup lang="ts">
+import { toast } from "vue-sonner"
+
+import { Button } from "@/components/ui/button"
+</script>
+
+<template>
+  <Button @click="toast('Event has been created.')">Show Toast</Button>
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import { toast } from "svelte-sonner"
+
+  import { Button } from "@/components/ui/button"
+</script>
+
+<Button onclick={() => toast("Event has been created.")}>Show Toast</Button>
+```
+
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
+```tsx
+import { toast } from "solid-sonner"
+
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Button onClick={() => toast("Event has been created.")}>Show Toast</Button>
+  )
+}
+```
+
+### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
+
+On Angular, `toast()` comes from `ngx-sonner`, Sonner's Angular port:
 
 ```ts
 import { Component } from "@angular/core"
 import { toast } from "ngx-sonner"
 
-import { Toaster } from "@/components/ui/sonner"
+import { Button } from "@/components/ui/button"
 
 @Component({
-  selector: "app-root",
-  imports: [Toaster],
+  selector: "app-example",
+  imports: [Button],
   template: `
-    <button (click)="toast('Event has been created.')">Show Toast</button>
-    <kui-toaster position="top-center" />
+    <button kuiButton (click)="toast('Event has been created.')">
+      Show Toast
+    </button>
   `,
 })
-export class App {
+export class Example {
   protected readonly toast = toast
 }
 ```
 
-<!-- ::end:only -->
+<!-- ::end:tabs -->
 
 ## Types
 

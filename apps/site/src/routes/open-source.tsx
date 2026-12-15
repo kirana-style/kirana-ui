@@ -64,8 +64,9 @@ function OpenSource() {
             Nothing at runtime ties you to the registry.
           </Card>
           <Card icon={SourceCodeIcon} title="Upstream, credited">
-            Every component is ported from shadcn/ui, MIT licensed, and the
-            registry records the commit each one was ported from.
+            Most components are ported from shadcn/ui, MIT licensed, and the
+            repository records the commit each was ported from. Fifteen are
+            Kirana UI&apos;s own.
           </Card>
           <Card icon={CheckmarkCircle02Icon} title="Checked in the open">
             Every pull request runs the public checks, and each page is compared
