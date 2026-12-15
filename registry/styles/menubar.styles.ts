@@ -1,7 +1,6 @@
 /**
  * Menubar, in every style: shadcn/ui's `bases/base/ui/menubar.tsx` with the `cn-menubar-*` rules of
- * its style files (MIT). Nova is the base look; the other styles override what differs. React Aria
- * has no menubar, so this is Base UI's alone.
+ * its style files (MIT). Nova is the base look; the other styles override what differs.
  *
  * A menubar's menus are DropdownMenu's parts with `cn-menubar-*` laid over them, so the component
  * composes this module after DropdownMenu's (`dropdown-menu.styles.ts`, `menu.styles.ts`): mostly

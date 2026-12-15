@@ -2,7 +2,10 @@
   import { css } from "@kirana-style/core"
   import { space } from "@workspace/registry/core/scales.ts"
 
-  import { LANGUAGE } from "@workspace/registry/bases/svelte-ark/components/language-selector/index.ts"
+  import { LANGUAGE as ARK_LANGUAGE } from "@workspace/registry/bases/svelte-ark/components/language-selector/index.ts"
+  import { LANGUAGE as BITS_LANGUAGE } from "@workspace/registry/bases/svelte-bits/components/language-selector/index.ts"
+  import { LANGUAGE as KIRANA_LANGUAGE } from "@workspace/registry/bases/svelte-kirana/components/language-selector/index.ts"
+  import { LANGUAGE as UISDK_LANGUAGE } from "@workspace/registry/bases/svelte-uisdk/components/language-selector/index.ts"
   import type { LanguageContext } from "@workspace/registry/bases/svelte-ark/components/language-selector/index.ts"
   import { ICON_LIBRARY } from "@workspace/registry/icons/svelte.ts"
   import type { IconLibraryContext } from "@workspace/registry/icons/svelte.ts"
@@ -26,8 +29,10 @@
   }
 
   setContext<IconLibraryContext>(ICON_LIBRARY, () => design.current.system.iconLibrary)
-  // A right-to-left demo's language, from \`?lang=\` and the docs page's selector.
-  setContext<LanguageContext>(LANGUAGE, () => design.current.options.language)
+  // A right-to-left demo's language, from `?lang=` and the docs page's selector, under each base's
+  // own key.
+  for (const key of [ARK_LANGUAGE, BITS_LANGUAGE, KIRANA_LANGUAGE, UISDK_LANGUAGE])
+    setContext<LanguageContext>(key, () => design.current.options.language)
 
   /**
    * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana Primitives'), the showcase

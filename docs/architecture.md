@@ -424,19 +424,19 @@ keeping its provider, hooks and props); Sonner stays on its library. The
 primitives write Base UI's attribute names, so a project installed for `kirana`
 keeps Base UI's state keys and needs no keys of its own. **Vue's fourth base is Kirana
 Primitives too** (`registry/bases/vue-kirana`, at `/preview/vue/kirana/`, on
-`@kirana-ui/vue`), with all of Vue's 61 components and the Message Scroller, which only the
+`@kirana-ui/vue`), with all of Vue's 61 components, the Menubar, and the Message Scroller, which only the
 Kirana Primitives bases have beside React's: its parts take their Ark UI twins' props
 (`v-model`, `default-value`, `checked-change` given `{ checked }`), the plain
 components are Vue's own, and the ones on Reka UI's `Primitive` take the
 primitives' (`@kirana-ui/vue/primitive`), with the same `as` and `as-child`. **Svelte's fourth base is Kirana Primitives as
 well** (`registry/bases/svelte-kirana`, at `/preview/svelte/kirana/`, on
-`@kirana-ui/svelte`), with all 61 of Svelte's components and the Message Scroller, the toast among them,
+`@kirana-ui/svelte`), with all 61 of Svelte's components, the Menubar and the Message Scroller, the toast among them,
 which its Bits UI twin lacks: its parts take the Ark UI twin's props, as the Bits
 UI base's do. On both, the carousel is the primitives' Carousel, as on React's,
 with `autoplay` in place of `plugins`. **Solid's second base
 is Kirana Primitives** (`registry/bases/solid-kirana`, at
 `/preview/solid/kirana/`, on `@kirana-ui/solid`), with all 61 of Solid's
-components and the Message Scroller: its parts take the Ark UI twin's props, Ark's `asChild` becoming a
+components, the Menubar and the Message Scroller: its parts take the Ark UI twin's props, Ark's `asChild` becoming a
 part's `render`, and its carousel is the primitives' Carousel, as on React's, with `autoplay` in
 place of `plugins`. It runs on **Solid 2**, which `@kirana-ui/solid` needs, in the
 app that ui-sdk's base is in (below). Every Kirana Primitives base draws the calendar with the primitives' own

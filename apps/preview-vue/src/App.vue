@@ -3,7 +3,10 @@ import { LocaleProvider } from "@ark-ui/vue"
 import { DirectionProvider } from "@kirana-ui/vue/direction"
 import { ConfigProvider } from "reka-ui"
 import { css } from "@kirana-style/core"
-import { LANGUAGE } from "@workspace/registry/bases/vue-ark/components/language-selector/index.ts"
+import { LANGUAGE as ARK_LANGUAGE } from "@workspace/registry/bases/vue-ark/components/language-selector/index.ts"
+import { LANGUAGE as KIRANA_LANGUAGE } from "@workspace/registry/bases/vue-kirana/components/language-selector/index.ts"
+import { LANGUAGE as REKA_LANGUAGE } from "@workspace/registry/bases/vue-reka/components/language-selector/index.ts"
+import { LANGUAGE as UISDK_LANGUAGE } from "@workspace/registry/bases/vue-uisdk/components/language-selector/index.ts"
 import { LANGUAGES } from "@workspace/registry/core/language.ts"
 import { previewDirection } from "@workspace/registry/core/preview.ts"
 import { space } from "@workspace/registry/core/scales.ts"
@@ -68,11 +71,16 @@ const locale = computed(() => {
   return previewDirection(design.value.options) === "rtl" ? "ar" : "en-US"
 })
 const direction = computed(() => previewDirection(design.value.options))
-// A right-to-left demo's language; one that the URL does not name is the demo's own.
-provide(
-  LANGUAGE,
-  computed(() => design.value.options.language)
-)
+// A right-to-left demo's language, under each base's own key; one that the URL does not name is the
+// demo's own.
+const language = computed(() => design.value.options.language)
+for (const key of [
+  ARK_LANGUAGE,
+  KIRANA_LANGUAGE,
+  REKA_LANGUAGE,
+  UISDK_LANGUAGE,
+])
+  provide(key, language)
 
 /**
  * Sonner's toaster, as upstream's site mounts it on every page (`top-center`): loaded after the
