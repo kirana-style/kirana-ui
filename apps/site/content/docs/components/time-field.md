@@ -10,15 +10,19 @@ keywords:
 
 # Time Field
 
-<!-- ::preview item="time-field-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="time-field-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Time Field is built on the [Time Field primitive](/docs/primitives/components/time-field) of Kirana Primitives. It looks like an [Input](/docs/components/input) and holds the time's segments: the hour, the minute, the second if asked for, and the day period on a clock of twelve hours. Each segment is typed or stepped with the arrow keys, and the left and right arrows move between them; the focused one is highlighted.
 
 ## Installation
 
-<!-- ::installation name="time-field" combinations="react/kirana" -->
+<!-- ::installation name="time-field" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import { TimeField } from "@/components/ui/time-field"
@@ -28,6 +32,45 @@ import { TimeField } from "@/components/ui/time-field"
 <TimeField locale="en-US" aria-label="Start time" />
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { TimeField } from "@/components/ui/time-field"
+</script>
+
+<template>
+  <TimeField locale="en-US" aria-label="Start time" />
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { TimeField } from "@/components/ui/time-field"
+</script>
+
+<TimeField locale="en-US" aria-label="Start time" />
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import { TimeField } from "@/components/ui/time-field"
+
+@Component({
+  selector: "app-example",
+  imports: [TimeField],
+  template: `<div kuiTimeField locale="en-US" aria-label="Start time"></div>`,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 The value is an ISO time in 24 hours (`"14:30"`, `"14:30:05"`), or `null` until all of it is typed. Give `locale`: it orders the segments and chooses the clock, and a server does not know the reader's.
 
 ## Examples
@@ -36,25 +79,25 @@ The value is an ISO time in 24 hours (`"14:30"`, `"14:30:05"`), or `null` until 
 
 Use `granularity="second"` to type the seconds too.
 
-<!-- ::preview item="time-field-seconds" height="360" combinations="react/kirana" -->
+<!-- ::preview item="time-field-seconds" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### 24-hour clock
 
 Use `hourCycle` to choose a clock of 12 or 24 hours, whatever the locale's is. With 24 there is no day period.
 
-<!-- ::preview item="time-field-24-hour" height="360" combinations="react/kirana" -->
+<!-- ::preview item="time-field-24-hour" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Disabled
 
 Use `disabled` to stop the time being changed or focused.
 
-<!-- ::preview item="time-field-disabled" height="360" combinations="react/kirana" -->
+<!-- ::preview item="time-field-disabled" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In a form
 
 With a `name`, the time is submitted with the form around it by a hidden input, empty until all of it is typed. `min` and `max` mark a time outside them invalid, and the field is drawn red while it is.
 
-<!-- ::preview item="time-field-form" height="480" combinations="react/kirana" -->
+<!-- ::preview item="time-field-form" height="480" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Labelling
 

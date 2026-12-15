@@ -10,15 +10,19 @@ keywords:
 
 # Editable
 
-<!-- ::preview item="editable-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="editable-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Editable is built on the [Editable primitive](/docs/primitives/components/editable) of Kirana Primitives. The preview and the input are drawn in the same box, so nothing moves when an edit starts. Enter keeps the edit and Escape puts the text back; by default, focus leaving the input keeps it too.
 
 ## Installation
 
-<!-- ::installation name="editable" combinations="react/kirana" -->
+<!-- ::installation name="editable" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import {
@@ -35,23 +39,89 @@ import {
 </Editable>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  Editable,
+  EditableInput,
+  EditablePreview,
+} from "@/components/ui/editable"
+</script>
+
+<template>
+  <Editable default-value="Marketing site" placeholder="Untitled project">
+    <EditablePreview />
+    <EditableInput aria-label="Project name" />
+  </Editable>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    Editable,
+    EditableInput,
+    EditablePreview,
+  } from "@/components/ui/editable"
+</script>
+
+<Editable defaultValue="Marketing site" placeholder="Untitled project">
+  <EditablePreview />
+  <EditableInput aria-label="Project name" />
+</Editable>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  Editable,
+  EditableInput,
+  EditablePreview,
+} from "@/components/ui/editable"
+
+@Component({
+  selector: "app-example",
+  imports: [Editable, EditableInput, EditablePreview],
+  template: `
+    <div
+      kuiEditable
+      [defaultValue]="'Marketing site'"
+      [placeholder]="'Untitled project'"
+    >
+      <span kuiEditablePreview></span>
+      <input kuiEditableInput aria-label="Project name" />
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Triggers
 
 `EditableEditTrigger`, `EditableSubmitTrigger` and `EditableCancelTrigger` are ghost icon buttons, with a pencil, a check and a cross unless given children. The edit trigger is hidden while editing, and the other two unless editing.
 
-<!-- ::preview item="editable-triggers" height="360" combinations="react/kirana" -->
+<!-- ::preview item="editable-triggers" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Double-click
 
 Use `activation` to choose what on the preview starts an edit: `"focus"` (the default), `"click"`, `"dblclick"`, or `"none"`, where only the edit trigger does.
 
-<!-- ::preview item="editable-double-click" height="360" combinations="react/kirana" -->
+<!-- ::preview item="editable-double-click" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Disabled
 
-<!-- ::preview item="editable-disabled" height="360" combinations="react/kirana" -->
+<!-- ::preview item="editable-disabled" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

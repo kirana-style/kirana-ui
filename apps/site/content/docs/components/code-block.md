@@ -36,17 +36,7 @@ keywords:
 
 ## Installation
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
-
 <!-- ::installation name="code-block" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
-
-<!-- ::end:only -->
-
-<!-- ::start:only react/aria -->
-
-<!-- ::installation name="code-block" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
-
-<!-- ::end:only -->
 
 ## Usage
 
@@ -439,7 +429,7 @@ To set the direction, see [Right to left](/docs/design-system/rtl). Code always 
 
 ## Syntax Highlighting
 
-`useHighlightedCode` highlights with [TanStack Highlight](https://tanstack.com/highlight) (MIT), in place of upstream's Shiki, and returns one React node per line for `CodeBlockLine`. Add it beside the code block:
+`useHighlightedCode` highlights with [TanStack Highlight](https://tanstack.com/highlight) (MIT), in place of shadcn/ui's Shiki, and returns one React node per line for `CodeBlockLine`. Add it beside the code block:
 
 <!-- ::installation name="use-highlighted-code" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
@@ -457,7 +447,7 @@ const lines = useHighlightedCode(code, "json")
 </CodeBlock>
 ```
 
-The highlighter is synchronous, so the first render is already coloured, on the server too. Each token is one of a small set of classes, coloured by `highlight.styles.ts` with GitHub's light and dark colours, each a `light-dark()` pair, as upstream's.
+The highlighter is synchronous, so the first render is already coloured, on the server too. Each token is one of a small set of classes, coloured by `highlight.styles.ts` with GitHub's light and dark colours, each a `light-dark()` pair, as shadcn/ui's.
 
 ### Languages
 
@@ -505,7 +495,7 @@ The hook highlights the code again each time it changes, so a block that streams
 
 ### Markdown
 
-Render the message with [TanStack Markdown](https://tanstack.com/markdown) and route fenced code to a `CodeBlock`: its React renderer draws a fence as a `pre` naming its language in `data-lang`, around a `code` element holding the text, so `components.pre` draws the `CodeBlock` and `components.code` stays for inline code. (Upstream renders with Streamdown, whose `data-block` marks fenced code.)
+Render the message with [TanStack Markdown](https://tanstack.com/markdown) and route fenced code to a `CodeBlock`: its React renderer draws a fence as a `pre` naming its language in `data-lang`, around a `code` element holding the text, so `components.pre` draws the `CodeBlock` and `components.code` stays for inline code. (shadcn/ui renders with Streamdown, whose `data-block` marks fenced code.)
 
 <!-- ::preview item="code-block-markdown" height="520" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" runtimes="ai-sdk,tanstack-ai" -->
 

@@ -149,7 +149,7 @@ The attach button opens a hidden file input. Show each file as an [Attachment](/
 
 ## Model and Effort
 
-Put the two [Model Selector](/docs/ai-elements/model-selector) menus in the `block-end` addon, between the attach and send buttons. Move `ml-auto` from the send button to the first menu trigger, so both menus sit next to the send button.
+Put the two [Model Selector](/docs/ai-elements/model-selector) menus in the `block-end` addon, between the attach and send buttons. Move `marginLeft: "auto"` from the send button's style to the first menu trigger's, so both menus sit next to the send button.
 
 ## Keyboard
 
@@ -190,8 +190,8 @@ Keep every export, with the same name and props, so the code that imports it kee
 3. Rebuild each part:
    - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
    - PromptInputTextarea renders an InputGroupTextarea with sx={styles.textarea}, css({ padding: { "*": null, base: space[3] } }).
-   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and rounded-full, with a PlusIcon.
-   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and rounded-full, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
+   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and sx={styles.round}, css({ borderRadius: { "*": null, base: radius.full } }), with a PlusIcon.
+   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and sx={styles.round}, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
    - PromptInputHeader shows each attachment as an Attachment with size="sm" and a button to remove it.
    - Keep PromptInputSelect, PromptInputHoverCard and the tab parts as they are.
 4. Remove the imports the file no longer uses.
@@ -212,8 +212,8 @@ Keep every export, with the same name and props, so the code that imports it kee
 3. Rebuild each part:
    - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
    - PromptInputTextarea renders an InputGroupTextarea with sx={styles.textarea}, css({ padding: { "*": null, base: space[3] } }).
-   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and rounded-full, with a PlusIcon.
-   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and rounded-full, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
+   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and sx={styles.round}, css({ borderRadius: { "*": null, base: radius.full } }), with a PlusIcon.
+   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and sx={styles.round}, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
    - PromptInputHeader shows each attachment as an Attachment with size="sm" and a button to remove it.
    - Keep PromptInputSelect, PromptInputHoverCard and the tab parts as they are.
 4. Remove the imports the file no longer uses.

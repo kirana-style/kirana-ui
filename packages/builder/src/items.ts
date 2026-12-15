@@ -883,7 +883,7 @@ const ALL_ITEMS: Item[] = [
     "Toast",
     "A succinct message that is displayed temporarily.",
     ["react", "vue"],
-    // React Aria has no toast: its pages use Sonner. Angular's comes with its own (P6).
+    // React Aria has no toast: its pages use Sonner. Angular has its own (`ui/toast.ts`).
     ["base", "ark", "ng", "reka", "uisdk", "kirana"]
   ),
   // The components Kirana Primitives has and no other headless library here does as one part:

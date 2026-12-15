@@ -118,7 +118,7 @@ export default function DatePickerNaturalLanguage() {
                       phosphor="CalendarIcon"
                       remixicon="RiCalendarLine"
                     />
-                    <span sx={styles.span}>Select date()</span>
+                    <span sx={styles.span}>Select date</span>
                   </InputGroupButton>
                 )}
               />

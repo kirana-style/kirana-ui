@@ -63,7 +63,7 @@ export function DataPickerWithDropdowns(props: {
                 id="date-picker-with-dropdowns-desktop"
                 sx={styles.justifyStartPx25FontNorm}
               >
-                {date() ? format(date()!, "PPP") : <span>Pick a date()</span>}
+                {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
                 <IconPlaceholder
                   lucide="ChevronDownIcon"
                   tabler="IconChevronDown"

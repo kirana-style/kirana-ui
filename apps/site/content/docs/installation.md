@@ -58,7 +58,7 @@ you where a step fails instead of working around it.
 the framework, its template, the base, the icon library, whether the app stands alone or in a
 Turborepo or a Vite+ monorepo, what lints, formats and type-checks it, and the folder it is
 created in. One command, for npm, pnpm,
-Yarn, Bun or Vite+'s `vp`:
+Yarn, Bun, Deno (except in a Turborepo) or Vite+'s `vp`:
 
 <!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0 --registry @kirana=https://ui.kirana-style.workers.dev/r/{name}.json" -->
 
@@ -267,11 +267,11 @@ goes with Vite's build: not with Next.js's, React Router's, Nuxt's, Astro's or t
 CLI's, each with a command of its own over Vite or none. SvelteKit takes Vite+ as a monorepo
 only: `svelte-check` reads the app's Vite config for the Svelte plugin and cannot load Vite+'s,
 so the app's config stays Vite's and the root checks the workspace. A Vite+ monorepo is checked by Vite+ alone, and a Turborepo runs one of the
-other three. The rules are set as this repository runs them on the registry, which the
-installed components pass: `no-dark-variant` off (a few ports keep upstream's
+other three. The rules are set as Kirana UI's own repository runs them on the registry, which the
+installed components pass: `no-dark-variant` off (a few ports keep shadcn/ui's
 `prefers-color-scheme` on purpose) and the compiler's `relation-unused` ignored (a relation
 one component anchors is read by another you may not have installed); Biome's recommended
-rules less the fourteen the ports trip as upstream's code does (a span with `role="link"`, an
+rules less the fifteen the ports trip as shadcn/ui's code does (a span with `role="link"`, an
 index key, `import * as React` read for types …), listed in its `biome.json`.
 
 Two of Kirana's rules are a project's own policy and stay off: `restricted-properties` (its
@@ -291,7 +291,7 @@ after `ui preset`. Formatting a component yourself is safe too: `ui add`, `ui up
 file with its formatting set aside, and say "kept as the project has them" for one that differs
 only so. Only a change you made stops them.
 
-On every change to this repository, CI starts twenty skeletons with Get Code's own command
+On every change to Kirana UI's repository, CI starts twenty skeletons with Get Code's own command
 from an empty folder: every framework on each of its bases, across the templates, the toolings
 and both monorepos. Each gets its components (a cross-section on React, almost all of them on the
 other frameworks), then its `format`, `lint`, `typecheck` and

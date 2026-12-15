@@ -20,7 +20,7 @@ keywords:
 
 # Marquee
 
-<!-- ::preview item="marquee-demo" height="240" combinations="react/kirana" -->
+<!-- ::preview item="marquee-demo" height="240" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Marquee is plain markup moved by a CSS animation, with no script. It draws its items twice, side by side, so the loop has no gap: the second copy is hidden from a screen reader, which reads the items once, and from the keyboard, which reaches them once.
 
@@ -28,7 +28,7 @@ It stops while anything inside it holds focus. When the reader has asked for les
 
 ## Installation
 
-<!-- ::installation name="marquee" combinations="react/kirana" -->
+<!-- ::installation name="marquee" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
 
@@ -114,25 +114,25 @@ export class Example {}
 
 Use `direction="up"` or `direction="down"` to scroll a column. Give the marquee a height: the items scroll within it.
 
-<!-- ::preview item="marquee-vertical" height="480" combinations="react/kirana" -->
+<!-- ::preview item="marquee-vertical" height="480" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Pause on hover
 
 Use `pauseOnHover` to stop the items while the pointer is over them, so a card can be read.
 
-<!-- ::preview item="marquee-pause" height="360" combinations="react/kirana" -->
+<!-- ::preview item="marquee-pause" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Fade
 
 Use `fade` to fade the two edges the items enter and leave by. The fade is a mask, so it works over any background.
 
-<!-- ::preview item="marquee-fade" height="240" combinations="react/kirana" -->
+<!-- ::preview item="marquee-fade" height="240" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Reverse
 
 Use `reverse` to run the other way. Two rows, one reversed, run opposite ways.
 
-<!-- ::preview item="marquee-reverse" height="300" combinations="react/kirana" -->
+<!-- ::preview item="marquee-reverse" height="300" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Right to left
 

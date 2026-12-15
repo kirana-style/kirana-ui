@@ -77,6 +77,10 @@ Concretely, for a component that arrives as Tailwind:
    - a `tabs` block whose headings are variant labels (`### Base UI`, `### Vue`,
      or several sharing code, `### Base UI, React Aria, Solid`) for the usage:
      each page keeps its own section;
+   - a heading stands inside the block it heads: every heading of each variant's
+     page has something under it, and the install command is on all of them, or
+     the content task fails naming the page, the heading and the variants
+     (`apps/site/src/lib/empty-sections.ts`);
    - an embed's `combinations="…"` for the variants it can show: a preview whose
      demo a framework lacks is left off that framework's page. The content
      generator holds the list to the registry (`apps/site/src/lib/preview-bases.ts`):
@@ -117,9 +121,10 @@ Concretely, for a component that arrives as Tailwind:
 
    An AI Elements pattern is written the same way, in
    `apps/site/content/docs/ai-elements/<pattern>.md` with `section: ai-elements`: its demos ported
-   as a component's, its `variants` the React bases that have every demo it previews (the
-   generator checks), and its Installation naming the components it is built from, the first
-   its own (`name="trace code-block"`). The section's index lists it by itself
+   as a component's, its `variants` every framework's bases that have each demo it previews (the
+   generator checks), and its Installation naming the components it is built from, the first its
+   own (`name="trace code-block"`). That file is React's page; each base of the other frameworks
+   has an override, `<pattern>/<framework>-<base>.md`. The section's index lists the pattern by itself
    (`<!-- ::section-cards section="ai-elements" -->`).
 
    A Forms guide (`apps/site/content/docs/forms/<library>.md`, `section: forms`) is written the
@@ -297,8 +302,8 @@ left with no anchor is the `relation-without-anchor` error.
 **What is exclusive and what is shared.** Safe to delete with the component:
 
 - its markup in every base, its style module and its examples
-- relations declared in its style module (`drawerPopup`)
-- context tokens named after it (`drawerCtx`)
+- relations declared in its style module (`drawerScope`)
+- context tokens named after it (`toastCtx` for Toast)
 
 Not safe without checking — these are shared:
 
@@ -813,9 +818,10 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
     (`scrollArrow.hidden`). A slider's thumbs keep inside the track
     (`thumbAlignment="edge"`, as Base UI's).
   - **What it has no part for**: a Tooltip provider (a context handing its
-    tooltips their delays), a Direction provider (ui-sdk reads the `dir` an
-    element is laid out in), and Select's item over the trigger
-    (`alignItemWithTrigger`). Base UI's props it names or types differently
+    tooltips their delays) and a Direction provider (ui-sdk reads the `dir` an
+    element is laid out in). React's Select takes Base UI's
+    `alignItemWithTrigger` and does not pass it on to ui-sdk's, so its list
+    opens beside the trigger. Base UI's props it names or types differently
     are turned into its own in the part: a checkbox's `indeterminate`, a
     select's `items` record, `null` placeholder, object values
     (`itemToStringValue`, its `itemToValue`) and value type, a radio group's
@@ -1030,9 +1036,9 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   `@kirana-ui/react/runtime`. It installs with `kirana-style ui`, and has no
   shadcn/ui export (`UNEXPORTED_BASES` in `registry/core/config.ts`; its
   component pages show Kirana's command alone): a React base's export is about
-  1,400 of the Worker's 20,000 static files, which the site has no room for. It writes no state keys of its own:
-  the builder's flattening keeps a `base:` key for the `kirana` target
-  (`writes` in `packages/builder/src/flatten.ts`), and a `kirana:` key in
+  1,400 files, which the site leaves out to keep clear of the Worker's limit of
+  20,000 static files. It writes no state keys of its own: the builder's
+  flattening keeps a `base:` key for the `kirana` target (`writes` in `packages/builder/src/flatten.ts`), and a `kirana:` key in
   `core/states.ts` is only for an attribute that differs. What differs from
   Base UI, each by the registry's choice:
   - **Generic parts, generic wrappers.** A part with a value (`Tabs.Root`,
@@ -1121,7 +1127,7 @@ For a quick look rather than a diff, open the page with `vp run dev`.
 ## Static checks
 
 `vp run check` runs Oxfmt, Oxlint with the Kirana rules, and the TypeScript type
-check (tsgolint) across the workspace, from the `fmt` and `lint` blocks of the
+check (tsrs) across the workspace, from the `fmt` and `lint` blocks of the
 root `vite.config.ts`. The compiler is installed from npm with its native engine,
 so nothing needs building first.
 
@@ -1488,8 +1494,8 @@ The first catches what a port from Radix carries: Base UI's label parts
 in their group. The second holds every trigger part to `type="button"`, the Ark UI
 and Reka UI tooltip triggers among them.
 
-The engines are `BROWSERS` (`chromium` unless it says otherwise): the pre-push
-hook runs Chromium. `vp run browser:<framework>` runs one app's tests
+The engines are `BROWSERS` (`chromium` unless it says otherwise). The pre-push
+hook runs none of these tests. `vp run browser:<framework>` runs one app's
 (`browser:vue`), and CI runs one job per engine and framework, Chromium, Firefox
 and WebKit, for the frameworks the change needs: `scripts/ci-changes.sh` picks
 those whose bases, helpers or preview app it touches, none for the docs alone,
@@ -1538,7 +1544,7 @@ grows. The things that actually cost bytes here:
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Constants over variable tokens | Constants are inlined and emit nothing. A variable token emits one custom property when a compiled style references it                                                                                                                            |
 | Every style compiled in        | Each style's overrides are in the stylesheet for every component a page draws, so choosing one writes no CSS; a style adds about 0.6 KB gzip to Button, Dialog, Select, Dropdown Menu and `login-01` together. Keep each override to what differs |
-| Shorthands                     | A single-component box shorthand is one rule (`padding: spacing[4]`); a multi-component one expands (`border: "1px solid …"` is 12 atoms). Prefer `borderWidth`/`borderStyle`/`borderColor` with one value each                                   |
+| Shorthands                     | A single-component box shorthand is one rule (`padding: space[4]`); a multi-component one expands (`border: "1px solid …"` is 12 atoms). Prefer `borderWidth`/`borderStyle`/`borderColor` with one value each                                     |
 | Dynamic values                 | `css({ width: \`${n}%\` })` bridges through one custom property; a fixed set of values belongs in a lookup table                                                                                                                                  |
 
 [kirana-lab](https://github.com/kirana-style/kirana-lab) measures build time and
@@ -1607,7 +1613,7 @@ from npm, pinned (`@kirana-ui/*` in `apps/site/package.json`).
   does.
 - **The examples are the library's own tested code**: `apps/site/primitives/anatomy.json` holds
   each component as its conformance fixtures write it on every framework, cut out by
-  `bun scripts/primitives-anatomy.ts <a checkout of kirana-style/primitives>`, without the id a
+  `bun apps/site/scripts/primitives-anatomy.ts <a checkout of kirana-style/primitives>`, without the id a
   fixture gives its component (only its tests read it). Run it again, at the same version, when
   the `@kirana-ui/*` version moves.
 - **The anatomy is the library's data, not drawn by hand**: the generator reads each component's

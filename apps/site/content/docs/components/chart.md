@@ -109,9 +109,10 @@ import {
   chartTheme,
   chartTooltip,
 } from "@/components/ui/chart"
+import { theme } from "@/lib/kirana/tokens"
 
 const chartConfig = {
-  value: { label: "Visitors", color: "var(--chart-1)" },
+  value: { label: "Visitors", color: theme.chart1 },
 } satisfies ChartConfig
 
 const chart = defineChart(
@@ -159,9 +160,10 @@ entrance React's charts play.
     chartTheme,
     chartTooltip,
   } from "@/components/ui/chart"
+  import { theme } from "@/lib/kirana/tokens"
 
   const chartConfig = {
-    value: { label: "Visitors", color: "var(--chart-1)" },
+    value: { label: "Visitors", color: theme.chart1 },
   } satisfies ChartConfig
 
   const chart = defineChart(
@@ -201,9 +203,10 @@ import {
   chartTheme,
   chartTooltip,
 } from "@/components/ui/chart"
+import { theme } from "@/lib/kirana/tokens"
 
 const chartConfig = {
-  value: { label: "Visitors", color: "var(--chart-1)" },
+  value: { label: "Visitors", color: theme.chart1 },
 } satisfies ChartConfig
 
 const chart = defineChart(
@@ -253,9 +256,10 @@ import {
   chartTheme,
   chartTooltip,
 } from "@/components/ui/chart"
+import { theme } from "@/lib/kirana/tokens"
 
 const chartConfig = {
-  value: { label: "Visitors", color: "var(--chart-1)" },
+  value: { label: "Visitors", color: theme.chart1 },
 } satisfies ChartConfig
 
 const chart = defineChart(
@@ -296,7 +300,7 @@ If you are porting a shadcn/ui chart written with Recharts, as every chart in [t
 
 - A chart is a definition, not JSX children. Each `<Bar>`, `<Area>` or `<Line>` is a mark (`barY`, `areaY`, `lineY`), and `<XAxis>`, `<YAxis>` and `<CartesianGrid>` are the `x` and `y` scales' `axis` and `grid`. Make the definition once, outside the component; when state changes it, as an interactive chart's series does, make it again in `useMemo`.
 - A series still paints itself `var(--color-KEY)`. Its config names the design's token, `theme.chart1`, where shadcn/ui writes `var(--chart-1)`.
-- Recharts rounds a value axis by itself. `niceTicks` rounds it the same way, and `hiddenAxis` puts the grid on those ticks without drawing the axis, as upstream's hidden `YAxis` does, so the grid falls where upstream's does.
+- Recharts rounds a value axis by itself. `niceTicks` rounds it the same way, and `hiddenAxis` puts the grid on those ticks without drawing the axis, as shadcn/ui's hidden `YAxis` does, so the grid falls where shadcn/ui's does.
 - Recharts draws the tooltip's cursor. Here it is a mark shown on focus: `whenFocused(bandX(data, { x: "month", fill: theme.muted }), { match: "x" })` behind bars, a `ruleX` over lines.
 - `ChartTooltip` is gone: give the definition `{ tooltip: chartTooltip }` and the container `tooltip={<ChartTooltipContent />}`. `focus: "group-x"` lists every series at the focused category, as Recharts' tooltip does.
 - `ChartLegend` is gone too: give the container `legend={<ChartLegendContent />}`, and the chart takes what the legend leaves of its box.
@@ -754,7 +758,7 @@ The legend lists every config entry with a colour, its icon or a swatch beside i
 
 ## Motion
 
-On React the marks enter as Recharts' do, as upstream's charts: bars and lines grow from their
+On React the marks enter as Recharts' do, as shadcn/ui's charts: bars and lines grow from their
 baseline over a second and a half, once the chart is in the browser. `motion` on `ChartContainer`
 changes that:
 

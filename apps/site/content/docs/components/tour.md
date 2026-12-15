@@ -20,15 +20,19 @@ keywords:
 
 # Tour
 
-<!-- ::preview item="tour-demo" height="400" combinations="react/kirana" -->
+<!-- ::preview item="tour-demo" height="400" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Tour is built on the [Tour primitive](/docs/primitives/components/tour) of Kirana Primitives. Each step points at an element of the page: the page is dimmed around it, with a hole the shape of the [Popover](/docs/components/popover)'s corners, and a popup with an arrow stands beside it, on the Popover's surface, coming and going as it does. The popup holds the step's title and description, its place in the tour ("1 of 3"), Back and Next buttons, and a close button in its corner. ArrowRight and ArrowLeft go on and back a step, Escape ends the tour, and the rest of the page cannot be used while it is open.
 
 ## Installation
 
-<!-- ::installation name="tour" combinations="react/kirana" -->
+<!-- ::installation name="tour" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives
 
 ```tsx
 import { Tour, TourContent, type TourStep } from "@/components/ui/tour"
@@ -55,7 +59,159 @@ const steps: TourStep[] = [
 </Tour>
 ```
 
-A step's `target` is an element, a CSS selector, or a function that gives an element, asked when the step is shown. A step with no target, or whose target is not in the page, is shown in the middle of the viewport. Given no children, `TourContent` draws the step's `title` and `description` and the buttons; its children may also be a function of the step shown:
+### Solid · Kirana Primitives
+
+```tsx
+import { createSignal } from "solid-js"
+
+import { Tour, TourContent, type TourStep } from "@/components/ui/tour"
+
+export function Example() {
+  const [open, setOpen] = createSignal(false)
+  const [search, setSearch] = createSignal<HTMLInputElement>()
+
+  const steps: TourStep[] = [
+    {
+      id: "search",
+      target: () => search(),
+      title: "Search",
+      description: "Find any file in the project by its name.",
+    },
+    {
+      id: "settings",
+      target: "#settings",
+      title: "Settings",
+      description: "Change the theme and your account.",
+    },
+  ]
+
+  return (
+    <>
+      <input ref={setSearch} aria-label="Search" />
+      <button type="button" onClick={() => setOpen(true)}>
+        Start the tour
+      </button>
+      <Tour steps={steps} open={open()} onOpenChange={(next) => setOpen(next)}>
+        <TourContent />
+      </Tour>
+    </>
+  )
+}
+```
+
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { ref, useTemplateRef } from "vue"
+
+import { Tour, TourContent, type TourStep } from "@/components/ui/tour"
+
+const open = ref(false)
+const search = useTemplateRef<HTMLInputElement>("search")
+
+const steps: TourStep[] = [
+  {
+    id: "search",
+    target: () => search.value,
+    title: "Search",
+    description: "Find any file in the project by its name.",
+  },
+  {
+    id: "settings",
+    target: "#settings",
+    title: "Settings",
+    description: "Change the theme and your account.",
+  },
+]
+</script>
+
+<template>
+  <input ref="search" aria-label="Search" />
+  <button type="button" @click="open = true">Start the tour</button>
+  <Tour v-model:open="open" :steps="steps">
+    <TourContent />
+  </Tour>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { Tour, TourContent, type TourStep } from "@/components/ui/tour"
+
+  let open = $state(false)
+  let search: HTMLInputElement | undefined = $state()
+
+  const steps: TourStep[] = [
+    {
+      id: "search",
+      target: () => search,
+      title: "Search",
+      description: "Find any file in the project by its name.",
+    },
+    {
+      id: "settings",
+      target: "#settings",
+      title: "Settings",
+      description: "Change the theme and your account.",
+    },
+  ]
+</script>
+
+<input bind:this={search} aria-label="Search" />
+<button type="button" onclick={() => (open = true)}>Start the tour</button>
+<Tour {steps} bind:open>
+  <TourContent />
+</Tour>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component, type ElementRef, signal, viewChild } from "@angular/core"
+
+import { Tour, TourContent, type TourStep } from "@/components/ui/tour"
+
+@Component({
+  selector: "app-example",
+  imports: [Tour, TourContent],
+  template: `
+    <input #search aria-label="Search" />
+    <button type="button" (click)="open.set(true)">Start the tour</button>
+    <ng-container kuiTour [steps]="steps" [(open)]="open">
+      <div kuiTourContent></div>
+    </ng-container>
+  `,
+})
+export class Example {
+  protected readonly open = signal(false)
+  private readonly search = viewChild<ElementRef<HTMLElement>>("search")
+  protected readonly steps: TourStep[] = [
+    {
+      id: "search",
+      target: () => this.search()?.nativeElement,
+      title: "Search",
+      description: "Find any file in the project by its name.",
+    },
+    {
+      id: "settings",
+      target: "#settings",
+      title: "Settings",
+      description: "Change the theme and your account.",
+    },
+  ]
+}
+```
+
+<!-- ::end:tabs -->
+
+A step's `target` is an element, a CSS selector, or a function that gives an element, asked when the step is shown. A step with no target, or whose target is not in the page, is shown in the middle of the viewport. Given no children, `TourContent` draws the step's `title` and `description` and the buttons. Write the parts yourself to change them:
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives
 
 ```tsx
 <TourContent>
@@ -75,19 +231,175 @@ A step's `target` is an element, a CSS selector, or a function that gives an ele
 </TourContent>
 ```
 
+### Solid · Kirana Primitives
+
+```tsx
+import {
+  TourContent,
+  TourDescription,
+  TourFooter,
+  TourHeader,
+  TourNext,
+  TourPrevious,
+  TourProgress,
+  TourTitle,
+} from "@/components/ui/tour"
+
+export function Example() {
+  return (
+    <TourContent>
+      {(shown) => (
+        <>
+          <TourHeader>
+            <TourTitle>{shown().step?.title}</TourTitle>
+            <TourDescription>{shown().step?.description}</TourDescription>
+          </TourHeader>
+          <TourFooter>
+            <TourProgress />
+            <TourPrevious />
+            <TourNext />
+          </TourFooter>
+        </>
+      )}
+    </TourContent>
+  )
+}
+```
+
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  TourContent,
+  TourDescription,
+  TourFooter,
+  TourHeader,
+  TourNext,
+  TourPrevious,
+  TourProgress,
+  TourTitle,
+} from "@/components/ui/tour"
+</script>
+
+<template>
+  <TourContent v-slot="{ step }">
+    <TourHeader>
+      <TourTitle>{{ step?.title }}</TourTitle>
+      <TourDescription>{{ step?.description }}</TourDescription>
+    </TourHeader>
+    <TourFooter>
+      <TourProgress />
+      <TourPrevious />
+      <TourNext />
+    </TourFooter>
+  </TourContent>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    TourContent,
+    TourDescription,
+    TourFooter,
+    TourHeader,
+    TourNext,
+    TourPrevious,
+    TourProgress,
+    TourTitle,
+  } from "@/components/ui/tour"
+</script>
+
+<TourContent>
+  {#snippet children({ step })}
+    <TourHeader>
+      <TourTitle>{step?.title}</TourTitle>
+      <TourDescription>{step?.description}</TourDescription>
+    </TourHeader>
+    <TourFooter>
+      <TourProgress />
+      <TourPrevious />
+      <TourNext />
+    </TourFooter>
+  {/snippet}
+</TourContent>
+```
+
+### Angular · Kirana Primitives
+
+On Angular the content is not given the step, so hold it yourself with `[(step)]`:
+
+```ts
+import { Component, signal } from "@angular/core"
+
+import {
+  Tour,
+  TourContent,
+  TourDescription,
+  TourFooter,
+  TourHeader,
+  TourNext,
+  TourPrevious,
+  TourProgress,
+  TourTitle,
+  type TourStep,
+} from "@/components/ui/tour"
+
+@Component({
+  selector: "app-example",
+  imports: [
+    Tour,
+    TourContent,
+    TourDescription,
+    TourFooter,
+    TourHeader,
+    TourNext,
+    TourPrevious,
+    TourProgress,
+    TourTitle,
+  ],
+  template: `
+    <ng-container kuiTour [steps]="steps" [(step)]="step">
+      <div kuiTourContent>
+        <div kuiTourHeader>
+          <h2 kuiTourTitle>{{ steps[step()]?.title }}</h2>
+          <p kuiTourDescription>{{ steps[step()]?.description }}</p>
+        </div>
+        <div kuiTourFooter>
+          <span kuiTourProgress></span>
+          <button kuiTourPrevious></button>
+          <button kuiTourNext></button>
+        </div>
+      </div>
+    </ng-container>
+  `,
+})
+export class Example {
+  protected readonly step = signal(0)
+  protected readonly steps: TourStep[] = [
+    { id: "search", target: "#search", title: "Search" },
+  ]
+}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Controlled
 
 Hold the step shown with `step` and `onStepChange`: here the page says which step is shown, and a button starts the tour at its last step.
 
-<!-- ::preview item="tour-controlled" height="420" combinations="react/kirana" -->
+<!-- ::preview item="tour-controlled" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Placement
 
 A step's `side` (and `align`) says where its popup stands against the target; the popup flips to the other side when there is no room. Here one target has a step on each side.
 
-<!-- ::preview item="tour-placement" height="460" combinations="react/kirana" -->
+<!-- ::preview item="tour-placement" height="460" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

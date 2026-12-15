@@ -30,7 +30,9 @@ keywords: [sidebar, component, base, aria, ark, vue, svelte, solid, angular]
 
 <!-- ::preview item="sidebar-demo" block="true" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" caption="A sidebar that collapses to icons." -->
 
-Its open state is kept in a cookie, and on a narrow screen it opens as a sheet.
+On a narrow screen it opens as a sheet. Each change of its open state is written to the
+`sidebar_state` cookie: read it where you render the page and pass it as `defaultOpen`, and the
+sidebar starts as it was left.
 
 Sidebars are one of the most complex components to build. They are central to any application and
 often contain a lot of moving parts. This one is composable, themeable and customizable.
@@ -232,7 +234,7 @@ SidebarProvider
 - **SidebarContent** — Scrollable region between the header and footer.
 - **SidebarGroup** — Groups related navigation with optional label, action, and content areas.
 - **SidebarMenu** / **SidebarMenuItem** — Menu structure for links, badges, actions, and nested submenus.
-- **SidebarRail** — Resize handle for adjusting sidebar width when applicable.
+- **SidebarRail** — A thin strip on the sidebar's edge that toggles it when pressed.
 - **SidebarInset** — Wraps main content when using the `inset` variant.
 - **SidebarTrigger** — Control that toggles the sidebar open or collapsed.
 

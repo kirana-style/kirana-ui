@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A drawer component for React.
+description: A panel that slides in from an edge and can be dragged away.
 section: components
 variants:
   [

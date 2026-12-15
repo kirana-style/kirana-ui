@@ -22,15 +22,19 @@ keywords:
 
 # Color Picker
 
-<!-- ::preview item="color-picker-demo" height="460" combinations="react/kirana" -->
+<!-- ::preview item="color-picker-demo" height="460" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Color Picker is built on the [Color Picker primitive](/docs/primitives/components/color-picker) of Kirana Primitives. Its trigger is an outline [Button](/docs/components/button) showing a swatch of the colour and its text; pressed, it opens a [Popover](/docs/components/popover) holding the picker: a field for the saturation and brightness, a hue slider, an alpha slider when the colour has one, and a hex input. Its sliders are drawn as the [Slider](/docs/components/slider)'s, its inputs as the [Input](/docs/components/input)'s. The parts can also be written straight inside the root, for a picker drawn inline.
 
 ## Installation
 
-<!-- ::installation name="color-picker" combinations="react/kirana" -->
+<!-- ::installation name="color-picker" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import { ColorPicker } from "@/components/ui/color-picker"
@@ -40,7 +44,50 @@ import { ColorPicker } from "@/components/ui/color-picker"
 <ColorPicker defaultValue="#2563eb" />
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { ColorPicker } from "@/components/ui/color-picker"
+</script>
+
+<template>
+  <ColorPicker default-value="#2563eb" />
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { ColorPicker } from "@/components/ui/color-picker"
+</script>
+
+<ColorPicker defaultValue="#2563eb" />
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import { ColorPicker } from "@/components/ui/color-picker"
+
+@Component({
+  selector: "app-example",
+  imports: [ColorPicker],
+  template: `<div kuiColorPicker defaultValue="#2563eb"></div>`,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 Given no children, `ColorPicker` draws a `ColorPickerTrigger` and a `ColorPickerContent`, and the content draws the field, the hue slider (and the alpha one with `alpha`), the hex input and the eye dropper. Write the parts yourself to choose what the popup holds:
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import {
@@ -67,31 +114,131 @@ import {
 </ColorPicker>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerContent,
+  ColorPickerControls,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerTrigger,
+} from "@/components/ui/color-picker"
+</script>
+
+<template>
+  <ColorPicker default-value="#2563eb">
+    <ColorPickerTrigger />
+    <ColorPickerContent>
+      <ColorPickerArea />
+      <ColorPickerSlider channel="hue" />
+      <ColorPickerControls>
+        <ColorPickerInput channel="hex" />
+      </ColorPickerControls>
+    </ColorPickerContent>
+  </ColorPicker>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    ColorPicker,
+    ColorPickerArea,
+    ColorPickerContent,
+    ColorPickerControls,
+    ColorPickerInput,
+    ColorPickerSlider,
+    ColorPickerTrigger,
+  } from "@/components/ui/color-picker"
+</script>
+
+<ColorPicker defaultValue="#2563eb">
+  <ColorPickerTrigger />
+  <ColorPickerContent>
+    <ColorPickerArea />
+    <ColorPickerSlider channel="hue" />
+    <ColorPickerControls>
+      <ColorPickerInput channel="hex" />
+    </ColorPickerControls>
+  </ColorPickerContent>
+</ColorPicker>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  ColorPicker,
+  ColorPickerArea,
+  ColorPickerContent,
+  ColorPickerControls,
+  ColorPickerInput,
+  ColorPickerSlider,
+  ColorPickerTrigger,
+} from "@/components/ui/color-picker"
+
+@Component({
+  selector: "app-example",
+  imports: [
+    ColorPicker,
+    ColorPickerArea,
+    ColorPickerContent,
+    ColorPickerControls,
+    ColorPickerInput,
+    ColorPickerSlider,
+    ColorPickerTrigger,
+  ],
+  template: `
+    <div kuiColorPicker defaultValue="#2563eb">
+      <button kuiColorPickerTrigger></button>
+      <div kuiColorPickerContent>
+        <div kuiColorPickerArea></div>
+        <div kuiColorPickerSlider channel="hue"></div>
+        <div kuiColorPickerControls>
+          <input kuiColorPickerInput channel="hex" />
+        </div>
+      </div>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Inline
 
 The parts written straight inside `ColorPicker`, with no trigger and no content, draw the picker in the page.
 
-<!-- ::preview item="color-picker-inline" height="420" combinations="react/kirana" -->
+<!-- ::preview item="color-picker-inline" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Alpha
 
 With `alpha`, the opacity can be chosen too, on a slider over a checkerboard or in the `alpha` input, and the value carries it (`#rrggbbaa`). `ColorPickerFormatTrigger` writes the colour as hex, then rgb, then hsl.
 
-<!-- ::preview item="color-picker-alpha" height="500" combinations="react/kirana" -->
+<!-- ::preview item="color-picker-alpha" height="500" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Swatches
 
 `ColorPickerSwatches` draws a preset for each of its `values`; the one that is the colour now is ringed.
 
-<!-- ::preview item="color-picker-swatches" height="520" combinations="react/kirana" -->
+<!-- ::preview item="color-picker-swatches" height="520" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In a form
 
 With a `name`, the colour is sent with the form around the picker. Here it is in a `Field`, its label naming the trigger.
 
-<!-- ::preview item="color-picker-form" height="460" combinations="react/kirana" -->
+<!-- ::preview item="color-picker-form" height="460" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

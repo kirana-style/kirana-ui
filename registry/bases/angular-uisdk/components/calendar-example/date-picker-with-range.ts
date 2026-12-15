@@ -68,7 +68,7 @@ const styles = {
                 {{ format(from, "LLL dd, y") }}
               }
             } @else {
-              <span>Pick a date()</span>
+              <span>Pick a date</span>
             }
           </button>
           <div kuiPopoverContent [sx]="styles.wAutoP0" align="start">

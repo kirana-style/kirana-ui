@@ -50,6 +50,8 @@ library's core with it.
 
 <!-- ::install packages="@kirana-ui/solid" -->
 
+It needs Solid 2 (`solid-js` 2 with `@solidjs/web`).
+
 ### Angular
 
 <!-- ::install packages="@kirana-ui/angular" -->

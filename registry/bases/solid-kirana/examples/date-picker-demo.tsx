@@ -37,7 +37,7 @@ export default function DatePickerDemo() {
               data-empty={!date() ? "true" : "false"}
               sx={styles.button}
             >
-              {date() ? format(date()!, "PPP") : <span>Pick a date()</span>}
+              {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
               <IconPlaceholder
                 lucide="ChevronDownIcon"
                 tabler="IconChevronDown"

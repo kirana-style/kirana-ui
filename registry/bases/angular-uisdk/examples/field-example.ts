@@ -210,7 +210,7 @@ const horizontalItems = [
                 >Recommended</span
               >
             </label>
-            <input kuiInput id="input-badge" placeholder="Enter value()" />
+            <input kuiInput id="input-badge" placeholder="Enter value" />
           </div>
           <div kuiField data-invalid="true">
             <label kuiFieldLabel for="input-invalid">Invalid Input</label>
@@ -1058,7 +1058,7 @@ const horizontalItems = [
           <div kuiField orientation="horizontal">
             <div kuiFieldContent>
               <label kuiFieldLabel for="horizontal-slider">Volume</label>
-              <p kuiFieldDescription>Adjust the volume() level.</p>
+              <p kuiFieldDescription>Adjust the volume level.</p>
             </div>
             <div
               kuiSlider

@@ -61,7 +61,8 @@ catalog in each one's `@catalogId`, when the renderer holds both catalogs.
 
 Alongside the catalog:
 
-- **The registry, served to an agent** by `kirana-style ui mcp`. See [Registry](/docs/registry).
+- **The registry, served to an agent** by `kirana-style ui mcp`. See
+  [An agent that installs components](/docs/agent-skills#an-agent-that-installs-components).
 - **Every part's states and CSS variables, as data.** `@kirana-ui/vocabulary` holds each part's
   description, states, variables and where it goes inside its component, and each change
   callback's reasons. It holds no props.

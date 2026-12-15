@@ -32,8 +32,8 @@ And beside it:
 - `bases/`, the components, blocks, charts and examples once per framework and base, a folder
   each named `<framework>-<base>`: React on Base UI, React Aria, ui-sdk and Kirana Primitives;
   Vue on Ark UI, Reka UI, ui-sdk and Kirana Primitives; Svelte on Ark UI, Bits UI, ui-sdk and
-  Kirana Primitives; Solid on Ark UI, ui-sdk and Kirana Primitives; Angular on ng-primitives and
-  Kirana Primitives;
+  Kirana Primitives; Solid on Ark UI, ui-sdk and Kirana Primitives; Angular on ng-primitives,
+  ui-sdk and Kirana Primitives;
 - `blocks.ts` and `charts.ts`, each block's and chart's title, description and category, which
   the builder and the site's pages read;
 - `icons/`, `IconPlaceholder` for every framework over one map of icon data. Installed, a

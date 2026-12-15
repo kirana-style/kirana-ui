@@ -201,3 +201,33 @@ See the [Ark UI Locale](https://ark-ui.com/solid/docs/utilities/locale#api-refer
 Angular's provides the Angular CDK's [`Directionality`](https://material.angular.dev/cdk/bidi/overview), which a part reads with `inject(Directionality)`; the registry's own parts read the page's direction where they place things, as Base UI's do.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana -->
+
+It is Kirana Primitives' own, exported as it is: `DirectionProvider` takes `direction` (`"ltr"` or `"rtl"`), and `useDirection()` gives the nearest provider's, `"ltr"` outside one.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana -->
+
+`DirectionProvider` takes `locale` (`"en-US"` by default) and gives its direction to Kirana Primitives' parts inside it.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+`kuiDirectionProvider` is Kirana Primitives' own (`kpDirection`): it takes `direction`, `"ltr"` or `"rtl"`, and draws no element.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk,angular/uisdk -->
+
+UI SDK has no direction provider: its parts read the `dir` of the element they are laid out in. This one takes `direction` (`"ltr"`, the default, or `"rtl"`) and gives it to `useDirection()`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk,svelte/uisdk,solid/uisdk -->
+
+UI SDK has no direction provider: its parts read the `dir` of the element they are laid out in. This one takes `locale` (`"en-US"` by default) and gives it, with its direction, to `useDirection()`.
+
+<!-- ::end:only -->

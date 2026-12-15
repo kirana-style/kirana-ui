@@ -16,7 +16,7 @@ This guide covers building forms with [Formisch](https://formisch.dev), the ligh
 We'll build the following form. It has a simple text input and a textarea. On submit, we'll validate the form data and display any errors.
 
 > [!NOTE]
-> **Note:** For the purpose of this demo, we have intentionally disabled browser validation to show how schema validation and form errors work in Formisch. It is recommended to add basic browser validation in your production code.
+> For the purpose of this demo, we have intentionally disabled browser validation to show how schema validation and form errors work in Formisch. It is recommended to add basic browser validation in your production code.
 
 <!-- ::preview item="form-formisch-demo" height="700" combinations="react/kirana,react/base,react/aria,react/uisdk" -->
 
@@ -53,6 +53,16 @@ move(form, { path: ["items"], from: 0, to: 3 })
 
 This design keeps the API flexible and consistent across all methods. You'll see the same `(form, config)` shape used throughout this guide for reading state (`getInput`, `getErrors`), writing state (`setInput`, `setErrors`), form control (`submit`, `validate`, `focus`), and array operations (`insert`, `remove`, `move`, `swap`, `replace`). See the [full methods reference](https://formisch.dev/react/guides/form-methods) for details.
 
+## Installation
+
+Install Formisch and Valibot:
+
+<!-- ::install packages="@formisch/react valibot" -->
+
+Then the components the form is built from:
+
+<!-- ::install exec="kirana-style ui add button card field input input-group" -->
+
 ## Anatomy
 
 Here's a basic example of a form using the `<Field />` component from Formisch and Kirana UI's `<Field />` component.
@@ -86,7 +96,7 @@ Here's a basic example of a form using the `<Field />` component from Formisch a
 ```
 
 > [!NOTE]
-> **Note:** Formisch ships its own `Field` component. To avoid a name clash with Kirana UI's `Field`, the examples below import the Formisch one as `FormischField` and keep Kirana UI's `Field` under its original name. In your own code you can alias either side — just be consistent.
+> Formisch ships its own `Field` component. To avoid a name clash with Kirana UI's `Field`, the examples below import the Formisch one as `FormischField` and keep Kirana UI's `Field` under its original name. In your own code you can alias either side — just be consistent.
 
 ## Form
 

@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: A carousel with motion and swipe built using Embla.
+description: A carousel with motion and swipe.
 section: components
 variants:
   [
@@ -45,9 +45,21 @@ keywords:
 
 ## About
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,angular/ng -->
 
 The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/) library.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+The carousel component is built on UI SDK's [Carousel](https://ui-sdk.dev/docs/solid/components/carousel), which scrolls natively.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+The carousel component is built on UI SDK's [Carousel](https://ui-sdk.dev/docs/angular/components/carousel), which scrolls natively.
 
 <!-- ::end:only -->
 
@@ -339,7 +351,7 @@ Use the `orientation` prop to set the orientation of the carousel.
 ## Options
 
 You can pass options to the carousel using the `opts` prop. See the
-[Embla Carousel docs](https://www.embla-carousel.com/api/options/) for more information.
+[Embla Carousel docs](https://www.embla-carousel.com/docs/api/options) for more information.
 
 <!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
@@ -653,7 +665,7 @@ export function Example() {
 
 <!-- ::end:only -->
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/events/) for more information on using events.
+See the [Embla Carousel docs](https://www.embla-carousel.com/docs/api/events) for more information on using events.
 
 ## Plugins
 
@@ -805,7 +817,7 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/) for more information on props and plugins.
+See the [Embla Carousel docs](https://www.embla-carousel.com/docs/api) for more information on props and plugins.
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 

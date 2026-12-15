@@ -10,15 +10,19 @@ keywords:
 
 # Password Input
 
-<!-- ::preview item="password-input-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="password-input-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Password Input is built on the [Password Input primitive](/docs/primitives/components/password-input) of Kirana Primitives. It looks like an [Input](/docs/components/input) and draws its own show/hide button at its inline end: an eye, struck through while the password can be read. A press on the button leaves focus and the caret in the input, and the password is hidden again when its form is sent or reset.
 
 ## Installation
 
-<!-- ::installation name="password-input" combinations="react/kirana" -->
+<!-- ::installation name="password-input" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives
 
 ```tsx
 import { PasswordInput } from "@/components/ui/password-input"
@@ -28,31 +32,86 @@ import { PasswordInput } from "@/components/ui/password-input"
 <PasswordInput autoComplete="current-password" aria-label="Password" />
 ```
 
+### Solid · Kirana Primitives
+
+```tsx
+import { PasswordInput } from "@/components/ui/password-input"
+
+export function Example() {
+  return <PasswordInput autocomplete="current-password" aria-label="Password" />
+}
+```
+
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { PasswordInput } from "@/components/ui/password-input"
+</script>
+
+<template>
+  <PasswordInput autocomplete="current-password" aria-label="Password" />
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { PasswordInput } from "@/components/ui/password-input"
+</script>
+
+<PasswordInput autocomplete="current-password" aria-label="Password" />
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import { PasswordInput } from "@/components/ui/password-input"
+
+@Component({
+  selector: "app-example",
+  imports: [PasswordInput],
+  template: `
+    <div
+      kuiPasswordInput
+      autocomplete="current-password"
+      aria-label="Password"
+    ></div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Disabled
 
 Use `disabled` to stop anything being typed and the password being shown.
 
-<!-- ::preview item="password-input-disabled" height="360" combinations="react/kirana" -->
+<!-- ::preview item="password-input-disabled" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In a form
 
 In a `Field`, with a description and a check run when the form is sent: the input takes `aria-invalid` while the password is wrong, and `FieldError` says why.
 
-<!-- ::preview item="password-input-form" height="480" combinations="react/kirana" -->
+<!-- ::preview item="password-input-form" height="480" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Labels
 
 `toggleLabels` names the show/hide button in the page's language: `show` while the password is hidden, `hide` while it can be read. Without it the button is called "Show password" and "Hide password".
 
-<!-- ::preview item="password-input-labels" height="360" combinations="react/kirana" -->
+<!-- ::preview item="password-input-labels" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Controlled
 
 Hold whether the password can be read with `visible` and `onVisibleChange`: here a checkbox shows it as well as the button.
 
-<!-- ::preview item="password-input-controlled" height="400" combinations="react/kirana" -->
+<!-- ::preview item="password-input-controlled" height="400" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Composing the parts
 

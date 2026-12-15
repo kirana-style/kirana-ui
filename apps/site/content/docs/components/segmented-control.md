@@ -19,15 +19,19 @@ keywords:
 
 # Segmented Control
 
-<!-- ::preview item="segmented-control-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="segmented-control-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Segmented Control is built on the [Segmented Control primitive](/docs/primitives/components/segmented-control) of Kirana Primitives: a radio group, one of its items always chosen, whose arrow keys choose as they move. It looks like the default list of [Tabs](/docs/components/tabs) in every style, the chosen item on an inset surface that slides to a new choice.
 
 ## Installation
 
-<!-- ::installation name="segmented-control" combinations="react/kirana" -->
+<!-- ::installation name="segmented-control" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import {
@@ -44,31 +48,93 @@ import {
 </SegmentedControl>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+</script>
+
+<template>
+  <SegmentedControl default-value="list" aria-label="View">
+    <SegmentedControlItem value="list">List</SegmentedControlItem>
+    <SegmentedControlItem value="board">Board</SegmentedControlItem>
+    <SegmentedControlItem value="calendar">Calendar</SegmentedControlItem>
+  </SegmentedControl>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    SegmentedControl,
+    SegmentedControlItem,
+  } from "@/components/ui/segmented-control"
+</script>
+
+<SegmentedControl defaultValue="list" aria-label="View">
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="board">Board</SegmentedControlItem>
+  <SegmentedControlItem value="calendar">Calendar</SegmentedControlItem>
+</SegmentedControl>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+
+@Component({
+  selector: "app-example",
+  imports: [SegmentedControl, SegmentedControlItem],
+  template: `
+    <div kuiSegmentedControl defaultValue="list" aria-label="View">
+      <span kuiSegmentedControlItem value="list">List</span>
+      <span kuiSegmentedControlItem value="board">Board</span>
+      <span kuiSegmentedControlItem value="calendar">Calendar</span>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Icons
 
 An item holds text, an icon, or both. An item with an icon alone needs an `aria-label`.
 
-<!-- ::preview item="segmented-control-icons" height="360" combinations="react/kirana" -->
+<!-- ::preview item="segmented-control-icons" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Sizes
 
 Use the `size` prop to change the height of the control and the size of its items.
 
-<!-- ::preview item="segmented-control-sizes" height="360" combinations="react/kirana" -->
+<!-- ::preview item="segmented-control-sizes" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Disabled
 
 Use `disabled` on an item to keep it from being chosen, or on the control to disable every item.
 
-<!-- ::preview item="segmented-control-disabled" height="360" combinations="react/kirana" -->
+<!-- ::preview item="segmented-control-disabled" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Controlled
 
 Hold the value with `value` and `onValueChange` to show what is chosen elsewhere.
 
-<!-- ::preview item="segmented-control-form" height="360" combinations="react/kirana" -->
+<!-- ::preview item="segmented-control-form" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In a form
 

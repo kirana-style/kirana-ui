@@ -39,7 +39,7 @@ export default function DatePickerBasic() {
                 id="date-picker-simple"
                 sx={styles.datePickerSimpleButton}
               >
-                {date() ? format(date()!, "PPP") : <span>Pick a date()</span>}
+                {date() ? format(date()!, "PPP") : <span>Pick a date</span>}
               </Button>
             )}
           />

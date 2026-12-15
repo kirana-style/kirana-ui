@@ -20,16 +20,17 @@ compiled props: React `{...styleProps(styles.a, sx)}` with
 
 ## Rendering a part as another element
 
-| Framework          | Written                                                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| React (every base) | `<Button render={<a href="/docs" />} nativeButton={false}>Docs</Button>`                                         |
-| Vue                | `<Button :native-button="false" as-child><a href="/docs">Docs</a></Button>`                                      |
-| Svelte             | `<Button nativeButton={false}>{#snippet asChild(props)}<a {...props()} href="/docs">Docs</a>{/snippet}</Button>` |
-| Solid              | `<Button asChild={(props) => <a {...props()} href="/docs">Docs</a>} />`                                          |
-| Angular            | the directive on the element itself: `<a kuiButton [attr.native-button]="false" href="/docs">Docs</a>`           |
+| Framework                                  | Written                                                                                                                                                                 |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React (Base UI, UI SDK, Kirana Primitives) | `<Button render={<a href="/docs" />} nativeButton={false}>Docs</Button>`                                                                                                |
+| React (React Aria)                         | `<LinkButton href="/docs">Docs</LinkButton>`, from the button's file; a part with a `render` prop takes a function: `render={(props) => <a {...props} href="/docs" />}` |
+| Vue                                        | `<Button as-child><a href="/docs">Docs</a></Button>`                                                                                                                    |
+| Svelte                                     | `<Button>{#snippet asChild(props)}<a {...props()} href="/docs">Docs</a>{/snippet}</Button>`                                                                             |
+| Solid                                      | `<Button asChild={(props) => <a {...props()} href="/docs">Docs</a>} />`                                                                                                 |
+| Angular                                    | the directive on the element itself: `<a kuiButton href="/docs">Docs</a>`                                                                                               |
 
-`nativeButton={false}` tells the button its element is not a `<button>`, so it gives it a
-button's keyboard and keeps a link a link.
+On React, `nativeButton={false}` tells the Button its element is not a `<button>`, and the
+registry's Button then keeps the link's role. The other frameworks need no such prop.
 
 A trigger drawn as your own component spreads the props it is handed onto its element, and passes
 `type="button"` when it is a `<button>` inside a form.
@@ -44,18 +45,19 @@ A trigger drawn as your own component spreads the props it is handed onto its el
 | Ark UI (`ark`)               | Vue, Svelte, Solid                           | `[data-state="open"]`, `[data-state="checked"]`                      |                                                                                                         |
 | Reka UI (`reka`)             | Vue                                          | `[data-state="open"]` (Radix's)                                      |                                                                                                         |
 | Bits UI (`bits`)             | Svelte                                       | `[data-state="open"]`                                                | no toast                                                                                                |
-| ui-sdk (`uisdk`)             | React, Vue, Svelte, Solid (Solid 2), Angular | `[data-open]`, `[data-selected]` on a tab                            | ui-sdk writes its own `data-slot`; the parts render under the registry's (on Angular, they put it back) |
+| UI SDK (`uisdk`)             | React, Vue, Svelte, Solid (Solid 2), Angular | `[data-open]`, `[data-selected]` on a tab                            | UI SDK writes its own `data-slot`; the parts render under the registry's (on Angular, they put it back) |
 | NG Primitives (`ng`)         | Angular                                      | Base UI's names                                                      |                                                                                                         |
 
-Each framework's default base is the first one its registry index names; the project's base is in
-`kirana.config.*`'s `ui` settings. Never mix two bases' components in one project.
+Each framework's default base is the registry index's `defaultBase`: Base UI on React, Ark UI on
+Vue, Svelte and Solid, NG Primitives on Angular. The project's base is in `kirana.config.*`'s `ui`
+settings. Never mix two bases' components in one project.
 
 ## Framework notes
 
 - **Vue:** a part merges your `:sx` with its own; `v-model` where the shadcn/ui-vue port has it.
 - **Svelte:** components take `sx` and `class`; Svelte 5 runes; the `asChild` snippet is the way
   to change the element.
-- **Solid:** on Ark UI, Solid 1; on Kirana Primitives and ui-sdk, Solid 2 (`@solidjs/web`), with their
+- **Solid:** on Ark UI, Solid 1; on Kirana Primitives and UI SDK, Solid 2 (`@solidjs/web`), with their
   own template (`vite-solid2`). Spread `props()` (a function) in `asChild`.
 - **Angular:** each part is a standalone directive (`kuiButton`, `kuiDialogTrigger`); import the
   directives a template uses into its component; `[sx]` works on parts and plain elements alike.

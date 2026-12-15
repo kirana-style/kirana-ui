@@ -163,7 +163,7 @@ See the [Ark UI Toggle](https://ark-ui.com/solid/docs/components/toggle#api-refe
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Toggle](https://angularprimitives.dev/primitives/toggle) documentation.
+See the [ng-primitives Toggle](https://angularprimitives.com/primitives/toggle) documentation.
 
 <!-- ::end:only -->
 

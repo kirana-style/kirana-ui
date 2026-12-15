@@ -9,9 +9,9 @@ served as a registry you install from. Every style compiles to one layered, atom
 stylesheet at build time: there is no Tailwind, no `cn` and no runtime styling.
 
 - **Every component of shadcn/ui's** on React: all 64 on [Base UI](https://base-ui.com),
-  on [ui-sdk](https://ui-sdk.dev) and on
+  on [UI SDK](https://ui-sdk.dev) and on
   [Kirana Primitives](https://github.com/kirana-style/primitives), the family's own headless
-  library, and the 61 [React Aria](https://react-spectrum.adobe.com/react-aria/) can carry (it
+  library, and the 61 [React Aria](https://react-aria.adobe.com/) can carry (it
   has no menubar, navigation menu or toast), with every block, chart and example page.
 - **All eight of shadcn/ui's styles** (Nova, Vega, Lyra, Maia, Mira, Luma, Rhea, Sera),
   its base colours, themes, chart colours, fonts and radii, chosen with a preset code
@@ -19,10 +19,10 @@ stylesheet at build time: there is no Tailwind, no `cn` and no runtime styling.
 - **One design, installed as yours.** A project receives each component flattened for its
   style and its design's colours alone, and changes design with one command.
 - **Every framework from the same style modules**: Vue, Svelte and Solid on
-  [Ark UI](https://ark-ui.com), ui-sdk and Kirana Primitives, Vue on
+  [Ark UI](https://ark-ui.com), UI SDK and Kirana Primitives, Vue on
   [Reka UI](https://reka-ui.com) and Svelte on [Bits UI](https://bits-ui.com) too, and Angular
-  on [ng-primitives](https://angularprimitives.dev) and Kirana Primitives, each installed with
-  `kirana-style ui`.
+  on [ng-primitives](https://angularprimitives.com), UI SDK and Kirana Primitives, each
+  installed with `kirana-style ui`.
 
 The site is at [ui.kirana-style.workers.dev](https://ui.kirana-style.workers.dev) until
 `ui.kirana.style` is attached.
@@ -36,14 +36,14 @@ the 70 charts, and every component it has comes with its demos and example pages
 
 | Framework          | Base                                 | shadcn/ui's components                            |
 | ------------------ | ------------------------------------ | ------------------------------------------------- |
-| React              | Base UI, ui-sdk, Kirana Primitives   | 64                                                |
+| React              | Base UI, UI SDK, Kirana Primitives   | 64                                                |
 | React              | React Aria                           | 61: no Menubar, Navigation Menu or Toast          |
-| Vue                | Ark UI, Reka UI, ui-sdk              | 61: no Menubar, Message Scroller or Questionnaire |
-| Svelte             | Ark UI, ui-sdk                       | 61, as Vue's                                      |
+| Vue                | Ark UI, Reka UI, UI SDK              | 61: no Menubar, Message Scroller or Questionnaire |
+| Svelte             | Ark UI, UI SDK                       | 61, as Vue's                                      |
 | Svelte             | Bits UI                              | 60: Vue's but the Toast                           |
-| Solid              | Ark UI (Solid 1), ui-sdk (Solid 2)   | 61, as Vue's                                      |
+| Solid              | Ark UI (Solid 1), UI SDK (Solid 2)   | 61, as Vue's                                      |
 | Vue, Svelte, Solid | Kirana Primitives (Solid 2 on Solid) | 63: Vue's, Menubar and Message Scroller           |
-| Angular            | ng-primitives                        | 62: Vue's and Menubar                             |
+| Angular            | ng-primitives, UI SDK                | 62: Vue's and Menubar                             |
 | Angular            | Kirana Primitives                    | 63: Vue's, Menubar and Message Scroller           |
 
 The five Kirana Primitives bases also have fifteen components of the registry's own, in
@@ -68,7 +68,7 @@ cd my-app && npx kirana-style ui add button dialog sidebar-07
 The template is one of the skeletons the site serves (`<template>--<monorepo>--<tooling>`:
 Vite, TanStack Start, React Router, Next.js, Astro or Laravel on React; Vite or Nuxt on Vue;
 Vite or SvelteKit on Svelte; Vite, SolidStart or TanStack Start on Solid, and Vite on Solid 2
-for ui-sdk and Kirana Primitives; Analog or the Angular CLI; alone, in a Turborepo or in a
+for UI SDK and Kirana Primitives; Analog or the Angular CLI; alone, in a Turborepo or in a
 Vite+ monorepo; with ESLint + Prettier, Oxlint + Oxfmt, Biome or Vite+), with `--framework`
 and `--base` (`base`, `aria`, `ark`, `reka`, `bits`, `uisdk`, `kirana` or `ng`, as the
 framework offers).
@@ -115,6 +115,7 @@ other agents [`skills`](https://github.com/vercel-labs/skills) supports
 | `packages/docs-core`, `docs-ui`          | The docs framework                                                                                        |
 | `packages/shell`, `fonts`, `vite-config` | The site's shell and colour mode, the font families, the shared Vite config                               |
 | `upstream`, `conformance`                | What each item was ported from, and the reviewed differences from shadcn/ui's site                        |
+| `docs`, `benchmarks`                     | How the system is built and extended; the agent bridge, measured                                          |
 | `scripts`                                | Kirana's version, licences, the install smoke test, conformance                                           |
 | `skills`                                 | The agent skills `npx skills add kirana-style/kirana-ui` installs                                         |
 

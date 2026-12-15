@@ -60,7 +60,7 @@ section.
   colours run into each other with film grain, nine colourways), small beside each tab, the sidebar's
   current page, the breadcrumb's section and the pager's links, and as the rim of a callout.
 - **The chrome is one bar.** The bar holds the logo, the sections as tabs, the full-text search and the
-  actions, the active tab underlined. The sidebar, the table of contents and every heading a link
+  actions, the active tab on a plate. The sidebar, the table of contents and every heading a link
   scrolls to sit under it (`DOCS_CHROME` in `chrome.ts`). Below `lg` the tabs are in the menu sheet.
 - **The sidebar is flat.** Each section is a labelled group (mono, uppercase: the site's label voice),
   with no collapsible sub-groups; a reference page carries a quiet mono tag (`api`, `cli`), the same on

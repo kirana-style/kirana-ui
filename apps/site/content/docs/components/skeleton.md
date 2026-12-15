@@ -52,7 +52,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
 
 ```vue
 <script setup lang="ts">
@@ -68,7 +68,7 @@ const line = css({ height: "1rem", width: "250px" })
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
 
 ```svelte
 <script lang="ts">

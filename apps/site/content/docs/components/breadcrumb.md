@@ -94,6 +94,144 @@ export function Example() {
 }
 ```
 
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
+
+```vue
+<script setup lang="ts">
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+</script>
+
+<template>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem>
+        <BreadcrumbLink as-child>
+          <a href="/">Home</a>
+        </BreadcrumbLink>
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem>
+        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+      </BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</template>
+```
+
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte
+<script lang="ts">
+  import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+  } from "@/components/ui/breadcrumb"
+</script>
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink>
+        {#snippet asChild(props)}
+          <a {...props()} href="/">Home</a>
+        {/snippet}
+      </BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+### Solid · Ark UI, Solid · UI SDK, Solid · Kirana Primitives
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink
+            asChild={(props) => (
+              <a {...props()} href="/">
+                Home
+              </a>
+            )}
+          />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+```
+
+### Angular · NG Primitives, Angular · Kirana Primitives, Angular · UI SDK
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+@Component({
+  selector: "app-example",
+  imports: [
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+  ],
+  template: `
+    <nav kuiBreadcrumb>
+      <ol kuiBreadcrumbList>
+        <li kuiBreadcrumbItem>
+          <a kuiBreadcrumbLink href="/">Home</a>
+        </li>
+        <li kuiBreadcrumbSeparator></li>
+        <li kuiBreadcrumbItem>
+          <span kuiBreadcrumbPage>Breadcrumb</span>
+        </li>
+      </ol>
+    </nav>
+  `,
+})
+export class Example {}
+```
+
 <!-- ::end:tabs -->
 
 <!-- ::start:only react/aria -->
@@ -108,7 +246,7 @@ On React Aria, the separators are drawn between the items by the list itself: th
 
 Use the following composition to build a `Breadcrumb`:
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ```text
 Breadcrumb

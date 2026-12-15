@@ -10,15 +10,19 @@ keywords:
 
 # File Upload
 
-<!-- ::preview item="file-upload-demo" height="420" combinations="react/kirana" -->
+<!-- ::preview item="file-upload-demo" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 File Upload is the registry's own component, built on the [File Upload](/docs/primitives/components/file-upload) of Kirana Primitives. Its dropzone is drawn as an [Empty](/docs/components/empty) area with a dashed border, its trigger is an outline [Button](/docs/components/button), and each file is a row in the outline [Item](/docs/components/item)'s look, with its name, its size and a button that removes it.
 
 ## Installation
 
-<!-- ::installation name="file-upload" combinations="react/kirana" -->
+<!-- ::installation name="file-upload" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import {
@@ -38,7 +42,82 @@ import {
 </FileUpload>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadList,
+  FileUploadTrigger,
+} from "@/components/ui/file-upload"
+</script>
+
+<template>
+  <FileUpload multiple>
+    <FileUploadDropzone aria-label="Upload files">
+      <FileUploadTrigger>Browse files</FileUploadTrigger>
+    </FileUploadDropzone>
+    <FileUploadList />
+  </FileUpload>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    FileUpload,
+    FileUploadDropzone,
+    FileUploadList,
+    FileUploadTrigger,
+  } from "@/components/ui/file-upload"
+</script>
+
+<FileUpload multiple>
+  <FileUploadDropzone aria-label="Upload files">
+    <FileUploadTrigger>Browse files</FileUploadTrigger>
+  </FileUploadDropzone>
+  <FileUploadList />
+</FileUpload>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadList,
+  FileUploadTrigger,
+} from "@/components/ui/file-upload"
+
+@Component({
+  selector: "app-example",
+  imports: [FileUpload, FileUploadDropzone, FileUploadList, FileUploadTrigger],
+  template: `
+    <div kuiFileUpload [multiple]="true">
+      <div kuiFileUploadDropzone aria-label="Upload files">
+        <button kuiFileUploadTrigger>Browse files</button>
+      </div>
+      <ul kuiFileUploadList></ul>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 `FileUploadList` draws a row for each file when it is given no children, and each row draws its icon, name, size and remove button when it is given none. Write the parts yourself to change what a row shows:
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 <FileUploadList>
@@ -54,31 +133,134 @@ import {
 </FileUploadList>
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import {
+  FileUpload,
+  FileUploadItem,
+  FileUploadItemName,
+  FileUploadItemRemove,
+  FileUploadItemSize,
+  FileUploadItems,
+  FileUploadList,
+} from "@/components/ui/file-upload"
+</script>
+
+<template>
+  <FileUpload>
+    <FileUploadList>
+      <FileUploadItems v-slot="{ entry }">
+        <FileUploadItem :key="entry.key" :entry="entry">
+          <FileUploadItemName />
+          <FileUploadItemSize />
+          <FileUploadItemRemove />
+        </FileUploadItem>
+      </FileUploadItems>
+    </FileUploadList>
+  </FileUpload>
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import {
+    FileUpload,
+    FileUploadItem,
+    FileUploadItemName,
+    FileUploadItemRemove,
+    FileUploadItemSize,
+    FileUploadItems,
+    FileUploadList,
+  } from "@/components/ui/file-upload"
+</script>
+
+<FileUpload>
+  <FileUploadList>
+    <FileUploadItems>
+      {#snippet children(entry)}
+        <FileUploadItem {entry}>
+          <FileUploadItemName />
+          <FileUploadItemSize />
+          <FileUploadItemRemove />
+        </FileUploadItem>
+      {/snippet}
+    </FileUploadItems>
+  </FileUploadList>
+</FileUpload>
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  FileUpload,
+  FileUploadItem,
+  FileUploadItemName,
+  FileUploadItemRemove,
+  FileUploadItemSize,
+  FileUploadItems,
+  FileUploadList,
+} from "@/components/ui/file-upload"
+
+@Component({
+  selector: "app-example",
+  imports: [
+    FileUpload,
+    FileUploadItem,
+    FileUploadItemName,
+    FileUploadItemRemove,
+    FileUploadItemSize,
+    FileUploadItems,
+    FileUploadList,
+  ],
+  template: `
+    <div kuiFileUpload>
+      <ul kuiFileUploadList>
+        <li *kuiFileUploadItems="let entry" kuiFileUploadItem [entry]="entry">
+          <span kuiFileUploadItemName></span>
+          <span kuiFileUploadItemSize></span>
+          <button kuiFileUploadItemRemove></button>
+        </li>
+      </ul>
+    </div>
+  `,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Button
 
 A trigger and a list, with no area to drop on. The root holds the hidden file input, so the trigger alone opens the file picker.
 
-<!-- ::preview item="file-upload-button" height="300" combinations="react/kirana" -->
+<!-- ::preview item="file-upload-button" height="300" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Multiple
 
 `multiple` holds several files and `maxFiles` caps them. `onFilesReject` tells the page which files were left out and why, and `FileUploadClear` removes every file.
 
-<!-- ::preview item="file-upload-multiple" height="520" combinations="react/kirana" -->
+<!-- ::preview item="file-upload-multiple" height="520" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Accept
 
 `accept` takes what a file input's `accept` takes. A file of another type, or one larger than `maxSize`, reaches `onFilesReject` with its reasons, which the example shows in a [Field](/docs/components/field)'s error.
 
-<!-- ::preview item="file-upload-accept" height="420" combinations="react/kirana" -->
+<!-- ::preview item="file-upload-accept" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Disabled
 
 `disabled` on the root: no file can be added or removed.
 
-<!-- ::preview item="file-upload-disabled" height="420" combinations="react/kirana" -->
+<!-- ::preview item="file-upload-disabled" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## API Reference
 

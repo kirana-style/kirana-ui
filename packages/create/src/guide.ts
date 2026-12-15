@@ -37,6 +37,10 @@ const STARTER_PAGES: Record<AppSkeleton["framework"], string> = {
   angular: "home.ts",
 }
 
+/** Each headless library's entry of `@kirana-style/states`, which is not the base's own name. */
+const STATES =
+  "`base-ui`, `react-aria`, `ark-ui`, `reka-ui`, `bits-ui`, `ui-sdk`, `ng-primitives` or `kirana-ui`"
+
 /** The site's guide to a light, dark and system switch, which the rule on dark mode names. */
 const DARK_MODE_GUIDE = `${SITE}/docs/design-system/dark-mode`
 
@@ -95,6 +99,8 @@ function places({ app, monorepo }: Project) {
     importTokens: workspace
       ? `${WORKSPACE.ui}/lib/kirana/tokens`
       : "@/lib/kirana/tokens",
+    // Where `init` writes the `ui` settings and the lockfile: the package the components are in.
+    settings: workspace ? `${WORKSPACE.uiPath}/` : "",
     // The starter page's files, the app's own (`starter.ts`): Nuxt keeps them in `app/`.
     starter: `${workspace ? `apps/${PROJECT.app}/` : ""}${app.source === null ? "app/" : source}`,
     page: STARTER_PAGES[app.framework],
@@ -152,7 +158,9 @@ Tailwind, no \`className\`.
 
 - **Values are tokens and scales**: \`theme.primary\`, \`radius.md\`, \`space[4]\`, \`fontSize.sm\`,
   from \`${at.importTokens}\` and the \`scales\` beside it.
-- **A state is a typed key** from \`@kirana-style/states\` (\`[Switch.Root.checked]\`), never a
+- **A state is a typed key** from \`@kirana-style/states/<library>\`, the entry for this project's
+  base (${STATES}):
+  \`[Switch.Root.checked]\` on Base UI, \`[Switch.Root.state.checked]\` on Ark UI. Never a
   hand-written \`"[data-checked]"\`. A misspelt key fails the type check; a misspelt string passes
   every check and never applies.
 - **Dark mode is the colour scheme**: every colour is a \`light-dark()\` pair, and \`data-mode\` on
@@ -193,14 +201,14 @@ any interface.
 ${block(SKILLS.map(({ source, skill }) => dlx(`skills add ${source} --skill ${skill} --yes`)))}
 
 Read \`kirana-ui\` (the components) and \`kirana\` (the styles) first. When the project's base is
-Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-primitives\` from
+Kirana Primitives (\`base: "kirana"\` in \`${at.settings}kirana.config.ts\`), add \`kirana-ui-primitives\` from
 \`kirana-style/kirana-ui\` the same way.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
-| The framework, base and design | \`kirana.config.ts\` (\`ui\`), \`kirana-style.lock.json\` |
+| The framework, base and design | \`${at.settings}kirana.config.ts\` (\`ui\`), \`kirana-style.lock.json\` beside it |
 | The components | \`${at.components}\`, imported as \`${at.importComponent}\` |
 | Tokens, scales, the document's styles | \`${at.design}\` |
 | The starter page, yours to replace | \`${at.starter}components/${at.page}\`, with \`home.styles.ts\`, \`home.content.ts\`, \`home.menu.ts\` and \`home.icons.ts\` beside it (its icons are drawn there until a component brings the icon library: import from that package then) |
@@ -216,8 +224,10 @@ Kirana Primitives (\`base: "kirana"\` in \`kirana.config.ts\`), add \`kirana-ui-
 3. **Values are tokens and scales** from \`${at.importTokens}\` and the \`scales\` beside it
    (\`theme.primary\`, \`radius.md\`, \`space[4]\`, \`fontSize.sm\`). An installed style module has
    its design's sizes written out; in a style of your own, use the scale.
-4. **A state is a typed key** from \`@kirana-style/states/<base>\` (\`[Switch.Root.checked]\`), never
-   a hand-written \`"[data-checked]"\`: a misspelt key fails the type check and
+4. **A state is a typed key** from \`@kirana-style/states/<library>\`, the entry for this project's
+   base (${STATES}):
+   \`[Switch.Root.checked]\` on Base UI, \`[Switch.Root.state.checked]\` on Ark UI. Never a
+   hand-written \`"[data-checked]"\`: a misspelt key fails the type check and
    \`kirana-style check\`, a misspelt string passes both and never applies.
 5. **A component from a package does not read \`sx\`** (an icon, a router's link)${
     app.framework === "react"

@@ -51,7 +51,7 @@ const styles = {
             @if (date(); as chosen) {
               {{ format(chosen, "PPP") }}
             } @else {
-              <span>Pick a date()</span>
+              <span>Pick a date</span>
             }
           </button>
           <div

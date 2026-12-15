@@ -270,7 +270,7 @@ See the [Ark UI Accordion](https://ark-ui.com/solid/docs/components/accordion#ap
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Accordion](https://angularprimitives.dev/primitives/accordion) documentation.
+See the [ng-primitives Accordion](https://angularprimitives.com/primitives/accordion) documentation.
 
 <!-- ::end:only -->
 

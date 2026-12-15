@@ -80,7 +80,7 @@ export function Example() {
 }
 ```
 
-### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI
+### Vue · Ark UI, Vue · Kirana Primitives, Vue · Reka UI, Vue · UI SDK
 
 ```vue
 <script setup lang="ts">
@@ -101,7 +101,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 </template>
 ```
 
-### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI
+### Svelte · Ark UI, Svelte · Kirana Primitives, Svelte · Bits UI, Svelte · UI SDK
 
 ```svelte
 <script lang="ts">
@@ -250,6 +250,44 @@ See the [Ark UI Tabs](https://ark-ui.com/solid/docs/components/tabs#api-referenc
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Tabs](https://angularprimitives.dev/primitives/tabs) documentation.
+See the [ng-primitives Tabs](https://angularprimitives.com/primitives/tabs) documentation.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See the primitives' [Tabs](/docs/primitives/components/tabs) page.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk -->
+
+See the [UI SDK Tabs](https://ui-sdk.dev/docs/react/components/tabs) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+See the [UI SDK Tabs](https://ui-sdk.dev/docs/vue/components/tabs) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+See the [UI SDK Tabs](https://ui-sdk.dev/docs/svelte/components/tabs) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+See the [UI SDK Tabs](https://ui-sdk.dev/docs/solid/components/tabs) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/uisdk -->
+
+See the [UI SDK Tabs](https://ui-sdk.dev/docs/angular/components/tabs) documentation.
+
+<!-- ::end:only -->
+
+Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

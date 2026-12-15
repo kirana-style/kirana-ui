@@ -47,8 +47,8 @@ commands under another name.
 | `kirana-style ui build`           | Builds a registry of your own from its sources                                                 |
 | `kirana-style ui mcp`             | Serves your registries to an AI assistant (Model Context Protocol)                             |
 
-Every command that writes takes `--dry-run`; `add`, `update` and `preset` take
-`--overwrite` to replace a file you changed.
+In a project you have, `init`, `add`, `update`, `remove` and `preset` take `--dry-run`;
+`init`, `add`, `update` and `preset` take `--overwrite` to replace a file you changed.
 
 ## Adding
 

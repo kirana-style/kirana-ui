@@ -328,7 +328,7 @@ Combobox
 
 ### With groups and collection
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 Nested items per group using `ComboboxCollection` inside each `ComboboxGroup`, with a separator between groups (see [Groups](#groups)).
 
@@ -475,6 +475,192 @@ export function ExampleComboboxCustomItems() {
       </ComboboxContent>
     </Combobox>
   )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `item-to-string-value` when your items are objects.
+
+```vue
+<script setup lang="ts">
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+type Framework = { label: string; value: string }
+
+const frameworks: Framework[] = [
+  { label: "Next.js", value: "next" },
+  { label: "SvelteKit", value: "sveltekit" },
+  { label: "Nuxt", value: "nuxt" },
+]
+</script>
+
+<template>
+  <Combobox
+    :items="frameworks"
+    :item-to-string-value="(framework: Framework) => framework.label"
+  >
+    <ComboboxInput placeholder="Select a framework" />
+    <ComboboxContent>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
+      <ComboboxList v-slot="{ item: framework }">
+        <ComboboxItem :key="framework.value" :value="framework">
+          {{ framework.label }}
+        </ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Use `itemToStringValue` when your items are objects.
+
+```svelte
+<script lang="ts">
+  import {
+    Combobox,
+    ComboboxContent,
+    ComboboxEmpty,
+    ComboboxInput,
+    ComboboxItem,
+    ComboboxList,
+  } from "@/components/ui/combobox"
+
+  type Framework = { label: string; value: string }
+
+  const frameworks: Framework[] = [
+    { label: "Next.js", value: "next" },
+    { label: "SvelteKit", value: "sveltekit" },
+    { label: "Nuxt", value: "nuxt" },
+  ]
+</script>
+
+<Combobox items={frameworks} itemToStringValue={(framework: Framework) => framework.label}>
+  <ComboboxInput placeholder="Select a framework" />
+  <ComboboxContent>
+    <ComboboxEmpty>No items found.</ComboboxEmpty>
+    <ComboboxList>
+      {#snippet children({ item: framework })}
+        <ComboboxItem value={framework}>
+          {framework.label}
+        </ComboboxItem>
+      {/snippet}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Use `itemToStringValue` when your items are objects.
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+type Framework = { label: string; value: string }
+
+const frameworks: Framework[] = [
+  { label: "Next.js", value: "next" },
+  { label: "SvelteKit", value: "sveltekit" },
+  { label: "Nuxt", value: "nuxt" },
+]
+
+export function Example() {
+  return (
+    <Combobox
+      items={frameworks}
+      itemToStringValue={(framework: Framework) => framework.label}
+    >
+      <ComboboxInput placeholder="Select a framework" />
+      <ComboboxContent>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxList>
+          {({ item: framework }) => (
+            <ComboboxItem value={framework}>{framework.label}</ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `itemToStringValue` when your items are objects.
+
+```ts
+import { Component } from "@angular/core"
+
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox"
+
+const frameworks = [
+  { label: "Next.js", value: "next" },
+  { label: "SvelteKit", value: "sveltekit" },
+  { label: "Nuxt", value: "nuxt" },
+]
+
+@Component({
+  selector: "app-example",
+  imports: [
+    Combobox,
+    ComboboxContent,
+    ComboboxEmpty,
+    ComboboxInput,
+    ComboboxItem,
+    ComboboxList,
+  ],
+  template: `
+    <ng-container
+      kuiCombobox
+      [items]="frameworks"
+      [itemToStringValue]="(framework) => framework.label"
+    >
+      <div kuiComboboxInput placeholder="Select a framework"></div>
+      <div kuiComboboxContent>
+        <div kuiComboboxEmpty>No items found.</div>
+        <div kuiComboboxList>
+          <ng-template let-framework>
+            <div kuiComboboxItem [value]="framework">{{ framework.label }}</div>
+          </ng-template>
+        </div>
+      </div>
+    </ng-container>
+  `,
+})
+export class Example {
+  protected readonly frameworks = frameworks
 }
 ```
 
@@ -667,9 +853,9 @@ Use the `isDisabled` prop to disable the combobox.
 
 <!-- ::preview item="combobox-disabled" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
-## Auto Highlight
-
 <!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+## Auto Highlight
 
 <!-- ::start:only react/base -->
 
@@ -705,9 +891,9 @@ Add `autoHighlight` to the combobox (`<ng-container kuiCombobox autoHighlight>`)
 
 <!-- ::end:only -->
 
-## Popup
-
 <!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+## Popup
 
 <!-- ::start:only react/base -->
 

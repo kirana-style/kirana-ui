@@ -232,7 +232,7 @@ See the [Ark UI Toggle Group](https://ark-ui.com/solid/docs/components/toggle-gr
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Toggle Group](https://angularprimitives.dev/primitives/toggle-group) documentation. Angular's takes Base UI's `multiple` (one item pressed at a time without it), `[(value)]` or `defaultValue`, `variant`, `size` and `spacing`.
+See the [ng-primitives Toggle Group](https://angularprimitives.com/primitives/toggle-group) documentation. Angular's takes Base UI's `multiple` (one item pressed at a time without it), `[(value)]` or `defaultValue`, `variant`, `size` and `spacing`.
 
 <!-- ::end:only -->
 

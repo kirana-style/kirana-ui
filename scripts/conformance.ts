@@ -110,7 +110,7 @@ const styles = (
 
 /** Each framework's base and its examples' extension, for `--framework`. */
 const FRAMEWORKS: Record<string, { base: string; extension: string }> = {
-  // React's other bases against its Base UI pages: `react/uisdk` (ui-sdk, P9).
+  // React's other bases against its Base UI pages: `react/uisdk` (ui-sdk).
   react: { base: "base", extension: ".tsx" },
   vue: { base: "ark", extension: ".vue" },
   svelte: { base: "ark", extension: ".svelte" },

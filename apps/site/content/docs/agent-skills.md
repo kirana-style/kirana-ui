@@ -21,8 +21,8 @@ keywords:
 # Agent skills
 
 A model's training data has shadcn/ui on Tailwind, not Kirana UI, so a coding agent left to
-itself writes `className` strings, `cn()` and a `dark:` variant, and calls it Kirana UI. The skills
-in this repository tell an agent how to work here: what to read first, the commands, the rules per
+itself writes `className` strings, `cn()` and a `dark:` variant, and calls it Kirana UI. Kirana
+UI's skills tell an agent how to work with it: what to read first, the commands, the rules per
 framework and base, and what to run when something looks wrong.
 
 <!-- ::install run="skills add kirana-style/kirana-ui" -->
@@ -101,8 +101,30 @@ The [primitives' docs](/docs/ai) have the whole API.
 ## An agent that installs components
 
 `npx kirana-style ui mcp` is a Model Context Protocol server for an AI assistant: the project's
-registries, searching and viewing items, their files and the add command, as tools. Add it to the
-assistant's MCP servers, run from the project.
+registries, searching and viewing items, their files and the add command, as tools. It is started
+from the project's folder, where `@kirana-style/registry` is installed (`ui init` adds it). Most
+assistants read their servers from a file in the project, such as Claude Code's `.mcp.json`:
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "kirana-ui": {
+      "command": "npx",
+      "args": ["kirana-style", "ui", "mcp"]
+    }
+  }
+}
+```
+
+| Tool              | What it gives                                                            |
+| ----------------- | ------------------------------------------------------------------------ |
+| `list_registries` | The project's registries, with its framework, base and icon library      |
+| `search_items`    | The items whose name, title or description holds every word asked for    |
+| `view_items`      | What an item is and what installing it brings                            |
+| `get_item_files`  | An item's files with their content, for a framework and base             |
+| `get_add_command` | The command that installs items here, with the project's package manager |
+
+It installs nothing by itself: the assistant runs the command `get_add_command` gives.
 
 ## With llms.txt
 

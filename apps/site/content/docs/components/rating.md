@@ -9,15 +9,19 @@ keywords: [rating, stars, score, review, form, component, kirana, primitives]
 
 # Rating
 
-<!-- ::preview item="rating-demo" height="360" combinations="react/kirana" -->
+<!-- ::preview item="rating-demo" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 Rating is built on the [Rating primitive](/docs/primitives/components/rating) of Kirana Primitives. It draws its own stars from `count`, and the keys move between them as in a radio group.
 
 ## Installation
 
-<!-- ::installation name="rating" combinations="react/kirana" -->
+<!-- ::installation name="rating" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ## Usage
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Solid · Kirana Primitives
 
 ```tsx
 import { Rating } from "@/components/ui/rating"
@@ -27,31 +31,70 @@ import { Rating } from "@/components/ui/rating"
 <Rating defaultValue={3} aria-label="Rating" />
 ```
 
+### Vue · Kirana Primitives
+
+```vue
+<script setup lang="ts">
+import { Rating } from "@/components/ui/rating"
+</script>
+
+<template>
+  <Rating :default-value="3" aria-label="Rating" />
+</template>
+```
+
+### Svelte · Kirana Primitives
+
+```svelte
+<script lang="ts">
+  import { Rating } from "@/components/ui/rating"
+</script>
+
+<Rating defaultValue={3} aria-label="Rating" />
+```
+
+### Angular · Kirana Primitives
+
+```ts
+import { Component } from "@angular/core"
+
+import { Rating } from "@/components/ui/rating"
+
+@Component({
+  selector: "app-example",
+  imports: [Rating],
+  template: `<div kuiRating [defaultValue]="3" aria-label="Rating"></div>`,
+})
+export class Example {}
+```
+
+<!-- ::end:tabs -->
+
 ## Examples
 
 ### Half stars
 
 Use `allowHalf` to give half a star, by the half of a star the pointer is over or with the arrow keys.
 
-<!-- ::preview item="rating-half" height="360" combinations="react/kirana" -->
+<!-- ::preview item="rating-half" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Sizes
 
 Use the `size` prop to change the size of the stars.
 
-<!-- ::preview item="rating-sizes" height="360" combinations="react/kirana" -->
+<!-- ::preview item="rating-sizes" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Read only
 
 Use `readOnly` to show a score that cannot be changed. The stars can still be focused.
 
-<!-- ::preview item="rating-readonly" height="360" combinations="react/kirana" -->
+<!-- ::preview item="rating-readonly" height="360" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### In a form
 
 With a `name`, the value is submitted with the form around it, and empty when no star is given.
 
-<!-- ::preview item="rating-form" height="480" combinations="react/kirana" -->
+<!-- ::preview item="rating-form" height="480" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 ### Your own icon
 

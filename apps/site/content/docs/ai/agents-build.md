@@ -24,16 +24,17 @@ Every adapter's package has an `llms.txt` at its root: React, Vue, Svelte, Solid
 `@kirana-ui/web`. The web package's is shorter (its entries, how its elements are written, and
 the elements). In order, the others hold:
 
-| Section             | What it says                                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Install and entries | Every path the package can be imported from. A path that is not listed is not an entry                                                            |
-| Positioner options  | What every popup's positioner takes: `side`, `align`, the offsets, `anchor`                                                                       |
-| Types               | Each type a prop names, written out                                                                                                               |
-| Reasons             | What each reason a change callback is told means (`details.reason`), and which are a dismissal                                                    |
-| Also exported       | What the entries export beside the components                                                                                                     |
-| Agent, Testing      | The two entries above, in full                                                                                                                    |
-| Using it            | How this framework writes a part, a prop, a change and a composition                                                                              |
-| Components          | For each: its import, its parts as they nest, the root's props, every part's element and own props, and every part's attributes and CSS variables |
+| Section                          | What it says                                                                                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Install and entries              | Every path the package can be imported from. A path that is not listed is not an entry                                                            |
+| Positioner options               | What every popup's positioner takes: `side`, `align`, the offsets, `anchor`                                                                       |
+| Types                            | Each type a prop names, written out                                                                                                               |
+| Reasons                          | What each reason a change callback is told means (`details.reason`), and which are a dismissal                                                    |
+| Also exported                    | What the entries export beside the components                                                                                                     |
+| Agent, Testing                   | The two entries above, in full                                                                                                                    |
+| Building a component of your own | Every behaviour of the authoring entry, with what it takes and gives                                                                              |
+| Using it                         | How this framework writes a part, a prop, a change and a composition                                                                              |
+| Components                       | For each: its import, its parts as they nest, the root's props, every part's element and own props, and every part's attributes and CSS variables |
 
 It is generated from the library's source, and the library's release fails when it disagrees with
 it: a prop with no explanation, an import that does not resolve, a type it names and does not

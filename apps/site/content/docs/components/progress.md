@@ -196,7 +196,7 @@ See the [Ark UI Progress (Linear)](https://ark-ui.com/solid/docs/components/prog
 
 <!-- ::start:only angular/ng -->
 
-See the [ng-primitives Progress](https://angularprimitives.dev/primitives/progress) documentation.
+See the [ng-primitives Progress](https://angularprimitives.com/primitives/progress) documentation.
 
 <!-- ::end:only -->
 

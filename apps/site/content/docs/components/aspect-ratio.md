@@ -142,10 +142,4 @@ The `AspectRatio` component displays content within a desired ratio.
 | `ratio` | `number` | -       | Yes      |
 | `sx`    | `Sx`     | -       | No       |
 
-<!-- ::start:only react/base -->
-
-For more information, see the [Base UI documentation](https://base-ui.com/react/components/aspect-ratio#api-reference).
-
-<!-- ::end:only -->
-
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.

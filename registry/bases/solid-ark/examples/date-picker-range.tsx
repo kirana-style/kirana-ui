@@ -66,7 +66,7 @@ export default function DatePickerRange() {
                     )}
                   </>
                 ) : (
-                  <span>Pick a date()</span>
+                  <span>Pick a date</span>
                 )}
               </Button>
             )}
