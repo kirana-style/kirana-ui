@@ -27,6 +27,7 @@ import type { NavGroup, PageMeta } from "@/lib/content"
 import { FRAMEWORKS, VARIANTS, defaultOf, frameworkOf } from "@/lib/variants"
 import { frameQuery, usePageDesign } from "@/lib/page-design"
 import { loadSearch, search } from "@/lib/search"
+import { SITE } from "@workspace/create/site.ts"
 
 /** Tabs group sections; a page's URL never depends on its tab. */
 export const TABS: readonly DocsTab[] = [
@@ -174,7 +175,7 @@ export function SiteDocsProvider({
         hash,
       })
     },
-    siteUrl: "https://ui.kirana.style",
+    siteUrl: SITE,
     siteName: "Kirana UI",
     // An item's preview page for a combination, Base UI's by default; it reads the reader's design
     // from the cookie, and takes a change from the customizer by message.

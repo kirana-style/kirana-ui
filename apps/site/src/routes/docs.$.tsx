@@ -13,8 +13,7 @@ import { markdownComponents } from "@/components/markdown"
 import { readerCombination } from "@/lib/reader-combination"
 import { neighbours } from "@/lib/pages"
 import type * as PageLookups from "@/lib/pages"
-
-const SITE = "https://ui.kirana.style"
+import { docsCard, pageHead } from "@/lib/page-head"
 
 /**
  * A docs page, from the content the generator parsed (`content/docs`). A component is a page per
@@ -83,22 +82,16 @@ export const Route = createFileRoute("/docs/$")({
     const { meta } = loaderData
     // A variant's title and description name its framework, as a search for one would.
     const variant = meta.variant
-    return {
-      meta: [
-        {
-          title: variant
-            ? `${meta.title} for ${variant.name} · Kirana UI`
-            : `${meta.title} · Kirana UI`,
-        },
-        {
-          name: "description",
-          content: variant
-            ? `${meta.description.replace(/\.$/, "")}, for ${variant.name}.`
-            : meta.description,
-        },
-      ],
-      links: [{ rel: "canonical", href: `${SITE}${meta.href}` }],
-    }
+    return pageHead({
+      title: variant
+        ? `${meta.title} for ${variant.name} · Kirana UI`
+        : `${meta.title} · Kirana UI`,
+      description: variant
+        ? `${meta.description.replace(/\.$/, "")}, for ${variant.name}.`
+        : meta.description,
+      path: meta.href,
+      card: docsCard(meta.href),
+    })
   },
   component: Page,
 })

@@ -12,20 +12,22 @@ import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
 import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
+import { pageHead } from "@/lib/page-head"
 
 /** `/open-source`, as the Kirana site's: why Kirana UI is free, and how to take part. */
 export const Route = createFileRoute("/open-source")({
-  head: () => ({
-    meta: [
-      { title: "Open source · Kirana UI" },
-      {
-        name: "description",
-        content:
-          "Why Kirana UI is MIT licensed, what it owes shadcn/ui, and how to take part.",
-      },
-    ],
-    links: [{ rel: "stylesheet", href: registryCss }],
-  }),
+  head: () => {
+    const { meta, links } = pageHead({
+      title: "Open source · Kirana UI",
+      description:
+        "Why Kirana UI is MIT licensed, what it owes shadcn/ui, and how to take part.",
+      path: "/open-source",
+    })
+    return {
+      meta,
+      links: [...links, { rel: "stylesheet", href: registryCss }],
+    }
+  },
   component: OpenSource,
 })
 

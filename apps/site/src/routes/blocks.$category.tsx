@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 
 import { BlockViewer } from "@/components/blocks/block-viewer"
 import { BLOCK_CATEGORIES, BLOCKS } from "@workspace/registry/blocks"
+import { pageHead } from "@/lib/page-head"
 
 /** `/blocks/<category>`: every block in it, in upstream's order. */
 export const Route = createFileRoute("/blocks/$category")({
@@ -15,11 +16,16 @@ export const Route = createFileRoute("/blocks/$category")({
     if (!category || blocks.length === 0) throw notFound()
     return { category, blocks }
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [{ title: `${loaderData.category.name} Blocks · Kirana UI` }]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead({
+          title: `${loaderData.category.name} Blocks · Kirana UI`,
+          description: `${loaderData.category.name} blocks to install into your own project, in every style and on every base.`,
+          path: `/blocks/${loaderData.category.slug}`,
+          card: "blocks",
+        })
+      : {},
+
   component: Category,
 })
 

@@ -23,10 +23,11 @@ import {
   themeDocumentProps,
 } from "@workspace/shell/theme-document"
 import { THEME_COOKIE, readThemeMode } from "@workspace/shell/theme-mode"
+import { shareMeta } from "@/lib/page-head"
 
 export const Route = createRootRoute({
   head: () => ({
-    meta: [...headMeta, { title: siteTitle() }],
+    meta: [...headMeta, ...shareMeta, { title: siteTitle() }],
     links: [
       // First, so its `@layer reset, base, kirana` statement fixes the layer
       // order before a page's own stylesheet opens the reset and base layers:

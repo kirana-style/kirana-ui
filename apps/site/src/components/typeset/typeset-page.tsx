@@ -81,8 +81,7 @@ import { visuallyHidden } from "@workspace/registry/styles/visually-hidden.style
 import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
-
-const SITE = "https://ui.kirana.style"
+import { SITE } from "@workspace/create/site.ts"
 
 /** Upstream's own line-height mark: Hugeicons has none. */
 const LineHeightIcon = [

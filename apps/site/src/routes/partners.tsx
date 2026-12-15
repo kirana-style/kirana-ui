@@ -10,19 +10,22 @@ import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
 import { ListArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
+import { KIRANA_SITE } from "@workspace/create/site.ts"
+import { pageHead } from "@/lib/page-head"
 
 /** `/partners`, as the Kirana site's: the services Kirana UI is built and served on. */
 export const Route = createFileRoute("/partners")({
-  head: () => ({
-    meta: [
-      { title: "Partners · Kirana UI" },
-      {
-        name: "description",
-        content: "The services Kirana UI is built and served on.",
-      },
-    ],
-    links: [{ rel: "stylesheet", href: registryCss }],
-  }),
+  head: () => {
+    const { meta, links } = pageHead({
+      title: "Partners · Kirana UI",
+      description: "The services Kirana UI is built and served on.",
+      path: "/partners",
+    })
+    return {
+      meta,
+      links: [...links, { rel: "stylesheet", href: registryCss }],
+    }
+  },
   component: Partners,
 })
 
@@ -52,7 +55,7 @@ function Partners() {
           <SecondaryCta
             render={
               <a
-                href="https://kirana.style/partners"
+                href={`${KIRANA_SITE}/partners`}
                 target="_blank"
                 rel="noreferrer"
               />

@@ -11,6 +11,7 @@ import { Rail } from "@/components/page/rail"
 import { PALETTES } from "@/lib/scale-colors"
 import registryCss from "@/styles/registry.css?url"
 import { breakpoint, space } from "@workspace/registry/core/scales"
+import { pageHead } from "@/lib/page-head"
 
 const DESCRIPTION =
   "The complete Tailwind color palette as Kirana tokens, oklch() values and hex, from @kirana-style/preset-scales. Ready to copy into your styles."
@@ -22,13 +23,17 @@ const DESCRIPTION =
  * (`/docs/design-system/theming`).
  */
 export const Route = createFileRoute("/colors")({
-  head: () => ({
-    meta: [
-      { title: "Colors · Kirana UI" },
-      { name: "description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "stylesheet", href: registryCss }],
-  }),
+  head: () => {
+    const { meta, links } = pageHead({
+      title: "Colors · Kirana UI",
+      description: DESCRIPTION,
+      path: "/colors",
+    })
+    return {
+      meta,
+      links: [...links, { rel: "stylesheet", href: registryCss }],
+    }
+  },
   component: Colors,
 })
 

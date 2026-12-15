@@ -3,8 +3,7 @@ import { defineConfig } from "cf/config"
 // The site, which the `ui` Worker serves. Built by `vp build` (the Cloudflare plugin writes the
 // Worker and its static assets to `.cloudflare/output`, where the previews, the registry and the
 // templates are written after it) and deployed with `cf deploy --prebuilt` by
-// .github/workflows/site.yml. Until the custom domain is added it is served at
-// https://ui.kirana-style.workers.dev.
+// .github/workflows/site.yml. It answers at https://ui.kirana.style.
 export default defineConfig({
   worker: {
     name: "ui",
@@ -14,9 +13,11 @@ export default defineConfig({
     observability: {
       enabled: true,
     },
-    // The custom domain, once the site should answer at ui.kirana.style (the kirana.style zone is
-    // on this Cloudflare account already). With a domain, the workers.dev address goes off, and the
-    // pull requests' preview URLs with it, unless `workersDev: true` keeps them.
-    // domains: ["ui.kirana.style"],
+    // The deploy makes the domain's DNS record and its certificate.
+    domains: ["ui.kirana.style"],
+    // The workers.dev address stays: the pull requests' previews are versions under it, and a
+    // project whose `kirana.config.ts` names it as its registry goes on installing from it. Search
+    // engines are kept off it (`public/_headers`).
+    workersDev: true,
   },
 })

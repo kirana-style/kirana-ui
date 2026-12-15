@@ -6,6 +6,8 @@ import { Card, CardGrid } from "@/components/page/cards"
 import { Accent, Page, PageHero, PageSection } from "@/components/page/page"
 import { LicenceArt } from "@/components/page/hero-art"
 import registryCss from "@/styles/registry.css?url"
+import { KIRANA_SITE } from "@workspace/create/site.ts"
+import { pageHead } from "@/lib/page-head"
 
 /** Each project Kirana UI builds on, with its licence, as each package declares it. */
 const BUILDS_ON = [
@@ -17,7 +19,7 @@ const BUILDS_ON = [
   },
   {
     name: "Kirana",
-    href: "https://kirana.style",
+    href: KIRANA_SITE,
     license: "MIT",
     what: "The compiler, and the installer, kirana-style ui",
   },
@@ -96,17 +98,18 @@ const BUILDS_ON = [
 
 /** `/license`, as the Kirana site's: Kirana UI's licence, and what it builds on. */
 export const Route = createFileRoute("/license")({
-  head: () => ({
-    meta: [
-      { title: "License · Kirana UI" },
-      {
-        name: "description",
-        content:
-          "Kirana UI is MIT licensed, and so is most of what it builds on.",
-      },
-    ],
-    links: [{ rel: "stylesheet", href: registryCss }],
-  }),
+  head: () => {
+    const { meta, links } = pageHead({
+      title: "License · Kirana UI",
+      description:
+        "Kirana UI is MIT licensed, and so is most of what it builds on.",
+      path: "/license",
+    })
+    return {
+      meta,
+      links: [...links, { rel: "stylesheet", href: registryCss }],
+    }
+  },
   component: License,
 })
 

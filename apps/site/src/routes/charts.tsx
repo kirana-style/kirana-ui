@@ -13,9 +13,7 @@ import { Rail } from "@/components/page/rail"
 import docsCss from "@/styles/docs.css?url"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-
-const DESCRIPTION =
-  "A collection of ready-to-use chart components built with TanStack Charts. From basic charts to rich data displays, in every style and on every base."
+import { DESCRIPTIONS } from "@/lib/page-head"
 
 /**
  * `/charts` and `/charts/<type>`: Kirana's page hero by still water, then as upstream's: the chart types in a row of
@@ -23,13 +21,8 @@ const DESCRIPTION =
  * (`components/charts/`). The design is the site's, so the customizer changes every chart at once.
  */
 export const Route = createFileRoute("/charts")({
-  head: () => ({
-    meta: [
-      { title: "Charts · Kirana UI" },
-      { name: "description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "stylesheet", href: docsCss }],
-  }),
+  head: () => ({ links: [{ rel: "stylesheet", href: docsCss }] }),
+
   component: Charts,
 })
 
@@ -80,7 +73,7 @@ function Charts() {
               Beautiful charts <Accent>and graphs.</Accent>
             </>
           }
-          lede={DESCRIPTION}
+          lede={DESCRIPTIONS.charts}
           art={<ChartsArt />}
           actions={
             <>

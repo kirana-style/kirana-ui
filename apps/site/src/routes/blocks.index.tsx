@@ -6,9 +6,19 @@ import { LISTED_CATEGORIES } from "@/components/blocks/blocks-nav"
 import { FEATURED_BLOCKS, blockInfo } from "@workspace/registry/blocks"
 import { space } from "@workspace/registry/core/scales"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { DESCRIPTIONS, pageHead } from "@/lib/page-head"
 
 /** `/blocks`: upstream's featured blocks, those the registry has, then a way to the rest. */
-export const Route = createFileRoute("/blocks/")({ component: Featured })
+export const Route = createFileRoute("/blocks/")({
+  head: () =>
+    pageHead({
+      title: "Blocks · Kirana UI",
+      description: DESCRIPTIONS.blocks,
+      path: "/blocks",
+      card: "blocks",
+    }),
+  component: Featured,
+})
 
 const styles = {
   more: css({

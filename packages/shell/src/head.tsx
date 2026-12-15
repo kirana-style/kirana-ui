@@ -6,6 +6,10 @@
 
 export const SITE_NAME = "Kirana UI"
 
+/** What the site is, in a sentence or two: a page's description where it has none of its own. */
+export const SITE_DESCRIPTION =
+  "shadcn/ui's components, blocks and styles for React, Vue, Svelte, Solid and Angular, on the headless library you use or on Kirana Primitives. Compiled by Kirana, installed as your own source."
+
 /** `<title>` for a page of an app: "Blocks · Kirana UI", or the site's name alone. */
 export function siteTitle(page?: string) {
   return page ? `${page} · ${SITE_NAME}` : `${SITE_NAME}: shadcn/ui on Kirana`
@@ -14,11 +18,7 @@ export function siteTitle(page?: string) {
 export const headMeta = [
   { charSet: "utf-8" },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
-  {
-    name: "description",
-    content:
-      "shadcn/ui's components, blocks and styles for React, Vue, Svelte, Solid and Angular, on the headless library you use or on Kirana Primitives. Compiled by Kirana, installed as your own source.",
-  },
+  { name: "description", content: SITE_DESCRIPTION },
 ]
 
 export const headLinks = [

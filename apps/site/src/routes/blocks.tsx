@@ -14,9 +14,7 @@ import docsCss from "@/styles/docs.css?url"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
-
-const DESCRIPTION =
-  "Clean, modern building blocks, in every style and on every base. Install them into your project with kirana-style ui or shadcn/ui's CLI."
+import { DESCRIPTIONS } from "@/lib/page-head"
 
 /**
  * `/blocks` and `/blocks/<category>`: Kirana's page hero in the rock garden (many stones, one
@@ -25,13 +23,8 @@ const DESCRIPTION =
  * the site's, so the customizer at the bottom changes every block's frame at once.
  */
 export const Route = createFileRoute("/blocks")({
-  head: () => ({
-    meta: [
-      { title: "Blocks · Kirana UI" },
-      { name: "description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "stylesheet", href: docsCss }],
-  }),
+  head: () => ({ links: [{ rel: "stylesheet", href: docsCss }] }),
+
   component: Blocks,
 })
 
@@ -101,7 +94,7 @@ function Blocks() {
               Building blocks <Accent>for the web.</Accent>
             </>
           }
-          lede={DESCRIPTION}
+          lede={DESCRIPTIONS.blocks}
           art={<BlocksArt />}
           actions={
             <>
