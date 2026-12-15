@@ -111,7 +111,17 @@ const BROWSER_PROJECTS = [
   "apps/preview-svelte",
   "apps/preview-solid",
   "apps/preview-solid2",
+  "apps/preview-angular",
 ]
+
+/**
+ * The ones that run side by side in one process. Angular's has a process of its own: Analog
+ * compiles the app's whole program in one go, and the process that does answers no other
+ * project's browser meanwhile, which gives up on it.
+ */
+const BROWSER_TOGETHER = BROWSER_PROJECTS.filter(
+  (app) => app !== "apps/preview-angular"
+)
 
 /** The bases an app's tests mount, by its name: its framework's, or the ones on its major of Solid. */
 const BASES_OF: Record<string, string> = {
@@ -314,11 +324,12 @@ export default defineConfig({
       // (focus, a form's submission, an overlay opening, animation frames), in the engines
       // `BROWSERS` names (Chromium unless it says otherwise; CI runs Firefox and WebKit too).
       browser: {
-        command: "vp test run --project 'browser-*'",
+        command: `vp test run ${BROWSER_TOGETHER.map((app) => `--project ${app.replace("apps/preview-", "browser-")}`).join(" ")}`,
+        dependsOn: ["browser:angular"],
         cache: {
           input: [
             ...sourcesIn("registry", "packages/vite-config"),
-            ...BROWSER_PROJECTS.map(
+            ...BROWSER_TOGETHER.map(
               (app) => `${app}/**/*.{ts,tsx,vue,svelte,json}`
             ),
           ],
@@ -359,7 +370,7 @@ export default defineConfig({
         cache: { input: ["bun.lock", "scripts/check-licenses.ts"], output: [] },
       },
       // Everything CI requires of a pull request that runs on this machine; the pre-push hook.
-      // But the browser tests (`vp run browser`, about seven minutes for every framework): CI
+      // But the browser tests (`vp run browser`, several minutes for every framework): CI
       // runs them one job per engine and framework, for the frameworks a change touches.
       prepush: {
         command: "echo All checks passed.",

@@ -1,6 +1,7 @@
 import {
   Component,
   Directive,
+  ElementRef,
   booleanAttribute,
   computed,
   inject,
@@ -19,6 +20,7 @@ import {
 } from "../../../lib/angular/modal"
 import {
   POPUP,
+  plainButton,
   popupRoot,
   popupTrigger,
   providePopup,
@@ -92,6 +94,10 @@ class SheetClose {
   readonly sx = input<SxInput>()
   protected readonly popup = inject(POPUP)
   protected readonly part = computed(() => partSx(undefined, this.sx()))
+
+  constructor() {
+    plainButton(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement)
+  }
 }
 
 /** The close button in the content's corner, drawn as a Button (`ghost`, `icon-sm`). */

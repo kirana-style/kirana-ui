@@ -151,9 +151,10 @@ jobs:
 
   # The preview apps' tests in a real browser (`apps/<app>/test/`, `vp run browser`): every example
   # page mounted and every trigger pressed on each framework and base, no error and no form submitted;
-  # the chart's entrance. One job per engine and framework, side by side (`vp run browser:<framework>`),
-  # each installing only its engine; the frameworks are the ones this change needs, and the longest
-  # jobs (React's and Svelte's in WebKit) are split in two by base (`changes`' matrix).
+  # the chart's entrance; Angular's popups in place. One job per engine and framework, side by side
+  # (`vp run browser:<framework>`), each installing only its engine; the frameworks are the ones this
+  # change needs, and the longest jobs (React's, Svelte's and Angular's in WebKit) are split in two
+  # by base (`changes`' matrix).
   browser:
     runs-on: ubuntu-26.04
     name: browser tests (${{ matrix.framework }}${{ matrix.bases && format(' {0}', matrix.bases) || '' }}, ${{ matrix.browser }})
@@ -242,12 +243,12 @@ jobs:
           if [ -z "$BASES" ]; then
             bash scripts/ci-browser.sh "$FRAMEWORK"
           else
-            # The bases' own files by name (`examples.<base>.`, and `triggers-in-form`, whose
-            # bases load lazily), not `-t` alone: `-t` still imports every file, so every base's
-            # examples, into the one page (Vue's UI SDK job peaked at 3.3 GB in Firefox; its own
-            # file alone, 1.5 GB). `-t` then keeps only these bases' tests.
+            # The bases' own files by name (`examples.<base>.`, and `triggers-in-form` and Angular's
+            # `popups`, whose bases load lazily), not `-t` alone: `-t` still imports every file, so
+            # every base's examples, into the one page (Vue's UI SDK job peaked at 3.3 GB in Firefox;
+            # its own file alone, 1.5 GB). `-t` then keeps only these bases' tests.
             files=$(echo "$BASES" | tr '|' '\n' | sed 's/.*/examples.&./')
-            bash scripts/ci-browser.sh "$FRAMEWORK" $files triggers-in-form -t "^($BASES) > "
+            bash scripts/ci-browser.sh "$FRAMEWORK" $files triggers-in-form popups -t "^($BASES) > "
           fi
 
   # The registry installed with Kirana's own installer, as Get Code has a reader do it: a skeleton

@@ -145,10 +145,24 @@ class ScrollBar {
   protected readonly style = computed(() => {
     const vertical = this.orientation() === "vertical"
     const placement = vertical
-      ? "top: 0px; bottom: var(--scroll-area-corner-height); inset-inline-end: 0px"
-      : "inset-inline-start: 0px; inset-inline-end: var(--scroll-area-corner-width); bottom: 0px"
-    const length = `--scroll-area-thumb-${vertical ? "height" : "width"}: ${this.#length()}px`
-    return `position: absolute; touch-action: none; user-select: none; ${placement}; ${length}; ${this.part().style ?? ""}`
+      ? {
+          top: "0px",
+          bottom: "var(--scroll-area-corner-height)",
+          "inset-inline-end": "0px",
+        }
+      : {
+          "inset-inline-start": "0px",
+          "inset-inline-end": "var(--scroll-area-corner-width)",
+          bottom: "0px",
+        }
+    return {
+      position: "absolute",
+      "touch-action": "none",
+      "user-select": "none",
+      ...placement,
+      [`--scroll-area-thumb-${vertical ? "height" : "width"}`]: `${this.#length()}px`,
+      ...this.part().style,
+    }
   })
 
   protected readonly thumbStyle = computed(() => {

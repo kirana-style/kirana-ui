@@ -18,6 +18,7 @@ import {
 } from "../../../lib/angular/modal"
 import {
   POPUP,
+  plainButton,
   popupRoot,
   popupTrigger,
   providePopup,
@@ -94,6 +95,10 @@ class AlertDialogClose {
   readonly sx = input<SxInput>()
   protected readonly popup = inject(POPUP)
   protected readonly part = computed(() => partSx(undefined, this.sx()))
+
+  constructor() {
+    plainButton(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement)
+  }
 }
 
 /** What it shows: `<div kuiAlertDialogContent size="sm">`. A press on the backdrop leaves it open. */
