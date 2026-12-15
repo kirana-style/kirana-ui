@@ -18,6 +18,17 @@ async function shown(selector: string) {
   return find()!
 }
 
+/** An element's box as its layout places it, before any transform. */
+function laidOut(element: HTMLElement) {
+  const parent = element.offsetParent?.getBoundingClientRect()
+  const left = (parent?.left ?? 0) + element.offsetLeft
+  const top = (parent?.top ?? 0) + element.offsetTop
+  return {
+    right: left + element.offsetWidth,
+    bottom: top + element.offsetHeight,
+  }
+}
+
 describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
   it.each([
     { item: "drawer-demo", direction: "right", side: "right" },
@@ -31,11 +42,10 @@ describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
       )
       const popup = await shown('[data-slot="drawer-popup"]')
       expect(popup.dataset.swipeDirection).toBe(direction)
-      // Where it comes to rest, once it has slid in.
+      // Where its layout puts it, which the slide's transform does not move: a browser that draws
+      // few frames, as WebKit on CI does, may not have finished the slide when this is read.
       const edge = side === "right" ? innerWidth : innerHeight
-      await expect
-        .poll(() => popup.getBoundingClientRect()[side])
-        .toBeCloseTo(edge, 0)
+      await expect.poll(() => laidOut(popup)[side]).toBeCloseTo(edge, 0)
     }
   )
 
