@@ -1,26 +1,25 @@
 "use client"
 
 /**
- * The agent bridge, live: a settings form on the left, and on the right an agent that is asked for
- * four things. No model runs: each request is a fixed list of steps, and they go through the bridge
- * exactly as a model's tool calls would.
+ * The agent bridge, live: a settings form, and beside it an agent that is asked for one thing at a
+ * time. No model runs: each is a fixed list of calls, made through the bridge as a model's would be.
  *
- * - The first runs its steps with `act`.
- * - The second is a suggestion (`stage`): it shows in the form until you keep it or take it back.
- * - The third asks for something the form keeps for a person, and goes on past the refusal
- *   (`continueOnFailure`).
- * - The last presses a button marked `data-agent-confirm`, so you are asked.
+ * - Read is `snapshot()`: every control by its role and its name. The token is a password, so the
+ *   agent is told there is one and not what it is.
+ * - Act is `act()`. The page lets only a person turn the alerts off, so that step is refused, and
+ *   the next one still runs (`continueOnFailure`).
+ * - Suggest is `stage()`: the change shows in the form until you keep it or take it back.
+ * - Ask presses a button marked `data-agent-confirm`, so a person is asked first.
+ * - Undo is `undoSource("agent")`: what the agent changed is taken back, and what you changed stays,
+ *   as `record()` keeps both.
  *
- * `record()` keeps what you change beside what the agent does, so the agent's changes can be taken
- * back on their own (`undoSource`). The token is a password, so it is read back as redacted, and
- * `onToolCall` gives the Stop button the call to stop.
+ * `onToolCall` tells the page when an agent is at work, and gives its Stop button the call to stop.
  */
 import * as React from "react"
-import { css } from "@kirana-style/core"
+import { css, keyframes } from "@kirana-style/core"
 import { createAgent } from "@kirana-ui/react/agent"
 import type {
   Agent,
-  AgentChange,
   AgentComponent,
   AgentResult,
   AgentStaged,
@@ -38,28 +37,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../ui/alert-dialog"
-import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../ui/card"
-import { Field, FieldGroup, FieldLabel } from "../ui/field"
 import { Input } from "../ui/input"
+import { Label } from "../ui/label"
 import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select"
 import { Slider } from "../ui/slider"
 import { Spinner } from "../ui/spinner"
 import { Switch } from "../ui/switch"
@@ -76,225 +57,311 @@ import {
   fontSize,
   fontWeight,
   lineHeight,
-  shadow,
   space,
 } from "../../../core/scales"
 import { alpha, radius, theme } from "../../../core/tokens"
 import { page } from "../../../styles/page.styles"
 
-const REGIONS = [
-  { label: "Frankfurt", value: "frankfurt" },
-  { label: "Singapore", value: "singapore" },
-  { label: "Virginia", value: "virginia" },
-]
+type SceneId = "read" | "act" | "suggest" | "ask" | "undo"
 
-type Request = {
-  text: string
-  /** The part of the bridge it goes through. */
-  call: string
-  /** Each is what a model's `act` call holds. */
-  steps: AgentStep[]
-  /** Shown as a suggestion, not kept until you say so. */
-  suggests?: boolean
-  continueOnFailure?: boolean
-}
-
-const REQUESTS: Request[] = [
+/** What the agent is asked, each by one word, what you say and the call it makes. */
+const SCENES: { id: SceneId; word: string; says: string; call: string }[] = [
   {
-    text: "Call it Atlas, in Singapore, for production",
-    call: "act",
-    steps: [
-      { ref: "Project name", action: "setValue", args: ["Atlas"] },
-      { ref: "Region", action: "setValue", args: ["Singapore"] },
-      { ref: "Environment", action: "setValue", args: ["Production"] },
-    ],
+    id: "read",
+    word: "Read",
+    says: "What is on this page?",
+    call: "snapshot()",
   },
   {
-    text: "Suggest how long to keep the logs",
-    call: "stage",
-    steps: [{ ref: "Days of logs", action: "setValue", args: [90] }],
-    suggests: true,
+    id: "act",
+    word: "Act",
+    says: "Call it Atlas, turn the alerts off, and go to production.",
+    call: "act()",
   },
   {
-    text: "Turn alerts off and keep two weeks of logs",
-    call: "continueOnFailure",
-    steps: [
-      { ref: "Alerts", action: "setChecked", args: [false] },
-      { ref: "Days of logs", action: "setValue", args: [14] },
-    ],
-    continueOnFailure: true,
+    id: "suggest",
+    word: "Suggest",
+    says: "How long should we keep the logs?",
+    call: "stage()",
   },
   {
-    text: "Delete the project",
-    call: "confirm",
-    steps: [{ ref: "Delete project", action: "press" }],
+    id: "ask",
+    word: "Ask",
+    says: "Delete the project.",
+    call: "act()",
+  },
+  {
+    id: "undo",
+    word: "Undo",
+    says: "Take back what you did.",
+    call: 'undoSource("agent")',
   },
 ]
 
-/** How long the agent rests on a control before it acts, so its work can be followed. */
-const PACE = 700
+/** The steps, as a model writes them: a control by its name, and what to do with it. */
+const CHANGES: AgentStep[] = [
+  { ref: "Project name", action: "setValue", args: ["Atlas"] },
+  { ref: "Alerts", action: "setChecked", args: [false] },
+  { ref: "Environment", action: "setValue", args: ["Production"] },
+]
+const SUGGESTION: AgentStep[] = [
+  { ref: "Days of logs", action: "setValue", args: [90] },
+]
+const DELETION: AgentStep[] = [{ ref: "Delete project", action: "press" }]
+
+/** How long the agent rests on a control, so its work can be followed. */
+const PACE = { read: 260, act: 800 }
+
+const rest = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 type Status = "waiting" | "running" | "done" | "failed"
 type Line = { text: string; ref?: string; status: Status; detail?: string }
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
+/** Where a row has room to spare, by the rows' own width. */
+const WIDE = "@container (min-width: 22rem)"
+/** Where the page and the agent fit side by side. */
+const BESIDE = "@media (min-width: 44rem)"
+
+/** A line that comes in settles from just under. */
+const arrive = keyframes({
+  from: { opacity: 0, translate: "0 3px" },
+  to: { opacity: 1, translate: "0 0" },
+})
 
 const styles = {
-  page: css({ padding: { base: space[4], [breakpoint.md]: space[8] } }),
+  page: css({
+    padding: { base: space[4], [BESIDE]: space[6], [breakpoint.lg]: space[7] },
+  }),
   layout: css({
     display: "grid",
-    alignItems: "stretch",
-    gap: space[4],
+    rowGap: space[7],
     width: "100%",
-    maxWidth: "64rem",
+    maxWidth: "66rem",
     gridTemplateColumns: {
       base: "minmax(0, 1fr)",
-      [breakpoint.md]: "minmax(0, 5fr) minmax(0, 6fr)",
+      [BESIDE]: "minmax(0, 1fr) minmax(0, 1fr)",
     },
   }),
-  // A control's row: the ring says the agent is on it.
-  field: css({
-    borderRadius: radius.md,
-    outlineWidth: "2px",
-    outlineStyle: "solid",
-    outlineOffset: "6px",
-    outlineColor: {
-      base: "transparent",
-      "[data-agent-here]": alpha.ring50,
-    },
-    transitionProperty: "outline-color",
-    transitionDuration: { base: "200ms", [REDUCED]: "0s" },
+  half: css({ display: "flex", flexDirection: "column", minWidth: 0 }),
+  start: css({
+    paddingInlineEnd: { [BESIDE]: space[5], [breakpoint.lg]: space[7] },
   }),
-  label: css({
+  end: css({
+    paddingInlineStart: { [BESIDE]: space[5], [breakpoint.lg]: space[7] },
+    borderInlineStartWidth: { [BESIDE]: "1px" },
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: theme.border,
+  }),
+  // A height of its own, so the Stop button comes and goes without moving the form.
+  head: css({
     display: "flex",
     alignItems: "center",
     gap: space[2],
-    minHeight: space[5],
+    height: space[8],
+    marginBlockEnd: space[3],
   }),
-  // At the row's end: what the control holds, or the control itself.
-  end: css({
+  title: css({
+    margin: 0,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.base,
+    fontWeight: fontWeight.medium,
+    color: theme.foreground,
+  }),
+  note: css({
     display: "flex",
     alignItems: "center",
     gap: space[2],
     marginInlineStart: "auto",
-    fontVariantNumeric: "tabular-nums",
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
     color: theme.mutedForeground,
   }),
-  segments: css({ width: "100%" }),
-  // The shorter card's rows spread over the taller one's height.
-  content: css({ display: "flex", flexGrow: 1 }),
-  controls: css({ justifyContent: "space-between" }),
-  footer: css({ justifyContent: "space-between", gap: space[2] }),
-  quiet: css({ color: theme.mutedForeground }),
 
-  panel: css({
-    display: "flex",
-    flexDirection: "column",
-    flexGrow: 1,
-    gap: space[4],
-  }),
-  // What it can be asked, and what it did: rows on the muted fill, the chosen one raised.
+  // A control's row: its name at the start, the control at the end. Ringed while the agent is on it.
   rows: css({
     display: "grid",
-    gap: space["1.5"],
-    margin: 0,
-    padding: 0,
-    listStyleType: "none",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: space[2],
+    containerType: "inline-size",
   }),
   row: css({
     display: "flex",
     alignItems: "center",
     gap: space[3],
-    width: "100%",
-    minHeight: space[9],
-    paddingInline: space[3],
-    paddingBlock: space["1.5"],
-    borderStyle: "none",
+    minHeight: "3.25rem",
+    paddingInlineStart: { base: space[3], [WIDE]: space[4] },
+    paddingInlineEnd: space["2.5"],
     borderRadius: radius.lg,
-    backgroundColor: theme.muted,
+    boxShadow: `inset 0 0 0 1px ${theme.border}`,
+    outlineWidth: "2px",
+    outlineStyle: "solid",
+    outlineOffset: "2px",
+    outlineColor: { base: "transparent", "[data-agent-here]": theme.ring },
+    transitionProperty: "outline-color",
+    transitionDuration: { base: "200ms", [REDUCED]: "0s" },
+  }),
+  name: css({
+    display: "grid",
+    minWidth: 0,
+    whiteSpace: "nowrap",
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
-    textAlign: "start",
-    color: { base: theme.mutedForeground, ":enabled:hover": theme.foreground },
+    fontWeight: fontWeight.medium,
   }),
-  request: css({
-    cursor: { base: "pointer", ":disabled": "default" },
-    outlineWidth: "2px",
-    outlineStyle: { base: "none", ":focus-visible": "solid" },
-    outlineColor: theme.ring,
-    transitionProperty: "color, background-color, box-shadow",
-    transitionDuration: "150ms",
-    color: { '[aria-pressed="true"]': theme.foreground },
-    backgroundColor: { '[aria-pressed="true"]': theme.background },
-    boxShadow: {
-      '[aria-pressed="true"]': `0 0 0 1px ${alpha.foreground10}, ${shadow.sm}`,
-    },
+  // A label's own line is as high as its letters; here it is a row's, like the names beside it.
+  label: css({ lineHeight: lineHeight.sm }),
+  // Whose the value is, under the name, while it is the agent's.
+  mark: css({
+    fontSize: fontSize.xs,
+    lineHeight: lineHeight.xs,
+    fontWeight: fontWeight.normal,
+    color: theme.mutedForeground,
+    animationName: { base: arrive, [REDUCED]: "none" },
+    animationDuration: "220ms",
+    animationTimingFunction: "ease-out",
   }),
-  chip: css({
-    flexShrink: 0,
+  control: css({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: space[3],
+    width: { base: "10rem", [WIDE]: "12.5rem" },
+    // A style whose letters are wide needs more for its segments.
+    minWidth: { base: 0, "@container (min-width: 20rem)": "min-content" },
     marginInlineStart: "auto",
+  }),
+  fill: css({ width: "100%" }),
+  days: css({
+    flexShrink: 0,
+    minWidth: "1.5rem",
+    textAlign: "end",
+    fontSize: fontSize.sm,
+    fontVariantNumeric: "tabular-nums",
+    color: theme.mutedForeground,
+  }),
+
+  // What was asked, as a message of yours, and under it the call and what came of it.
+  work: css({
+    display: "flex",
+    flexDirection: "column",
+    flexGrow: 1,
+    gap: space[4],
+    minHeight: { base: "19.5rem", [BESIDE]: 0 },
+  }),
+  asked: css({
+    animationName: { base: arrive, [REDUCED]: "none" },
+    animationDuration: "220ms",
+    animationTimingFunction: "ease-out",
+    alignSelf: "flex-end",
+    maxWidth: "85%",
+    margin: 0,
+    paddingInline: space["3.5"],
+    paddingBlock: space[2],
+    borderRadius: radius.xl,
+    borderEndEndRadius: radius.sm,
+    backgroundColor: theme.primary,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: theme.primaryForeground,
+  }),
+  call: css({
+    margin: 0,
+    fontFamily: fontFamily.mono,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+    color: theme.foreground,
+  }),
+  quiet: css({ margin: 0, color: theme.mutedForeground }),
+  empty: css({
+    margin: "auto",
+    maxWidth: "20rem",
+    textAlign: "center",
+    textWrap: "balance",
+    fontSize: fontSize.sm,
+    lineHeight: "1.6",
+  }),
+  found: css({
+    display: "grid",
+    margin: 0,
+    padding: 0,
+    listStyleType: "none",
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.sm,
+  }),
+  // One that is not read yet keeps its line, so the list does not grow under the eye.
+  one: css({
+    display: "grid",
+    gridTemplateColumns: "5.25rem minmax(0, 1fr) auto",
+    alignItems: "center",
+    columnGap: space[2],
+    minHeight: space[9],
+    borderBlockEndWidth: "1px",
+    borderBlockEndStyle: "solid",
+    borderBlockEndColor: theme.border,
+    opacity: { base: 1, "[data-unread]": 0 },
+    translate: { base: "0 0", "[data-unread]": "-6px 0" },
+    transitionProperty: "opacity, translate",
+    transitionDuration: { base: "220ms", [REDUCED]: "0s" },
+  }),
+  mono: css({
+    fontFamily: fontFamily.mono,
+    fontSize: fontSize.xs,
+    color: theme.mutedForeground,
+  }),
+  told: css({
     paddingInline: space["1.5"],
     paddingBlock: "1px",
     borderRadius: radius.sm,
-    backgroundColor: theme.background,
-    boxShadow: `inset 0 0 0 1px ${alpha.foreground10}`,
+    backgroundColor: theme.muted,
     fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
     lineHeight: lineHeight.xs,
     color: theme.foreground,
   }),
-  // A phone's row is the request's alone.
-  call: css({
-    display: { base: "none", "@media (min-width: 30rem)": "inline" },
-  }),
-  chipOn: css({
+  toldNothing: css({
     backgroundColor: theme.foreground,
-    boxShadow: "none",
     color: theme.background,
-  }),
-
-  // The work itself, in a place of its own height, so nothing under it moves.
-  work: css({
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    gap: space[3],
-    minHeight: "7rem",
   }),
   answer: css({ display: "flex", flexWrap: "wrap", gap: space[2] }),
 
-  record: css({
+  // Under the two halves, and over them where they stand one under the other.
+  under: css({
+    gridColumn: "1 / -1",
+    order: { base: -1, [BESIDE]: 0 },
+    paddingBlockStart: { [BESIDE]: space[5] },
+    paddingBlockEnd: { base: space[4], [BESIDE]: 0 },
+    borderBlockStartWidth: { [BESIDE]: "1px" },
+    borderBlockEndWidth: { base: "1px", [BESIDE]: 0 },
+    borderBlockStyle: "solid",
+    borderBlockColor: theme.border,
+  }),
+  asks: css({
     display: "flex",
-    flexDirection: "column",
-    flexGrow: 1,
-    gap: space[3],
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: space[2],
   }),
-  // It scrolls in the card: a long list never makes the page longer.
-  scroll: css({
-    position: "relative",
-    flexGrow: 1,
-    minHeight: "8.5rem",
-    borderRadius: radius.lg,
-    outlineWidth: "2px",
-    outlineStyle: { base: "none", ":focus-visible": "solid" },
-    outlineColor: theme.ring,
+  chosen: css({
+    backgroundColor: {
+      "*": null,
+      base: theme.primary,
+      ":hover": theme.primary,
+    },
+    color: {
+      "*": null,
+      base: theme.primaryForeground,
+      ":hover": theme.primaryForeground,
+    },
   }),
-  scrolled: css({ position: "absolute", inset: 0, overflowY: "auto" }),
-  dot: css({
-    flexShrink: 0,
+  here: css({
     width: "0.4375rem",
     height: "0.4375rem",
     borderRadius: radius.full,
-    boxShadow: `inset 0 0 0 1.5px ${theme.mutedForeground}`,
+    backgroundColor: theme.ring,
+    boxShadow: `0 0 0 3px ${alpha.ring30}`,
   }),
-  dotAgent: css({ backgroundColor: theme.primary, boxShadow: "none" }),
-  text: css({ minWidth: 0, overflowWrap: "anywhere", color: theme.foreground }),
-  undone: css({
-    color: theme.mutedForeground,
-    textDecorationLine: "line-through",
-  }),
-  name: css({ fontWeight: fontWeight.medium, color: theme.foreground }),
-  kind: css({ fontFamily: fontFamily.mono, fontSize: fontSize.xs }),
 }
 
 /** A step in words, before it is taken. */
@@ -306,12 +373,12 @@ function describe({ ref, action, args = [] }: AgentStep) {
 
 /** What a control holds, as the agent is told it. */
 function held({ checked, value, confirm }: AgentComponent) {
-  if (confirm !== undefined) return "asks you first"
+  if (confirm !== undefined) return "asks a person"
   if (checked !== undefined) return checked ? "on" : "off"
   return String(value ?? "press")
 }
 
-/** Each step with what came of it. Without `continueOnFailure` the first that fails ends the rest. */
+/** Each step with what came of it. */
 function outcome(steps: AgentStep[], result: AgentResult): Line[] {
   return steps.map((step, index) => {
     const line = { text: describe(step), ref: step.ref }
@@ -323,27 +390,27 @@ function outcome(steps: AgentStep[], result: AgentResult): Line[] {
     return {
       ...line,
       status: "failed",
-      detail: said.replace(/^Step \d+ \(.*?\): /, ""),
+      // "Step 2 (Alerts): The page refused it: checked is still true", the middle of it.
+      detail: said.replace(/^Step \d+ \(.*?\): /, "").split(":")[0],
     }
   })
 }
 
 export default function AgentBridgeDemo() {
-  // The form is made again on Reset, and the bridge with it: its root is the form alone, so the
-  // panel's own buttons are not something the agent can see or press.
-  const [round, setRound] = React.useState(0)
   const form = React.useRef<HTMLDivElement>(null)
   const agent = React.useRef<Agent | null>(null)
-  const [controls, setControls] = React.useState<AgentComponent[]>([])
-  const [changes, setChanges] = React.useState<AgentChange[]>([])
+  const [ready, setReady] = React.useState(false)
 
-  const [asked, setAsked] = React.useState<Request | null>(null)
+  const [scene, setScene] = React.useState<SceneId | null>(null)
+  const [busy, setBusy] = React.useState(false)
   const [lines, setLines] = React.useState<Line[]>([])
-  const [working, setWorking] = React.useState(false)
-  const [staged, setStaged] = React.useState<AgentStaged | null>(null)
-  const stop = React.useRef<() => void>(() => {})
+  const [found, setFound] = React.useState<AgentComponent[]>([])
+  const [read, setRead] = React.useState(0)
+  // The control the agent is on, and those whose value is the agent's.
+  const [here, setHere] = React.useState<string | null>(null)
+  const [marks, setMarks] = React.useState<Record<string, string>>({})
+  const [suggested, setSuggested] = React.useState(false)
 
-  const [view, setView] = React.useState("controls")
   const [days, setDays] = React.useState(30)
   const [alerts, setAlerts] = React.useState(true)
   const [deleted, setDeleted] = React.useState(false)
@@ -351,26 +418,30 @@ export default function AgentBridgeDemo() {
   const [question, setQuestion] = React.useState<string | null>(null)
   const answer = React.useRef<(yes: boolean) => void>(() => {})
 
+  // The call that runs, what is shown and not kept yet, and which thing was asked last.
+  const stop = React.useRef<() => void>(() => {})
+  const staged = React.useRef<AgentStaged | null>(null)
+  const turn = React.useRef(0)
+  const last = React.useRef<Promise<void>>(Promise.resolve())
+  const pace = React.useRef(PACE.act)
+  const mark = React.useRef(() => {})
+
   React.useEffect(() => {
     if (!form.current) return
     const made = createAgent({
       root: form.current,
-      // The policy, asked before every step: this agent works the form's controls, no menu. It
-      // also marks the control the agent is on, and rests there; stopped meanwhile, it ends at once.
+      // The policy, asked before every step. This one lets the agent have them all, and marks the
+      // control it is on; stopped while it rests there, the step is never taken.
       allow: async (action) => {
-        if (!action.undoes) {
-          setLines((all) =>
-            all.map((line) =>
-              line.ref === action.label
-                ? { ...line, status: "running" }
-                : line.status === "running"
-                  ? { ...line, status: "failed" }
-                  : line
-            )
+        if (action.undoes) return true
+        setHere(action.label ?? null)
+        setLines((all) =>
+          all.map((line) =>
+            line.ref === action.label ? { ...line, status: "running" } : line
           )
-          await new Promise((resolve) => setTimeout(resolve, PACE))
-        }
-        return action.component !== "menu-item"
+        )
+        await rest(pace.current)
+        return true
       },
       // Your answer, for a step on something marked `data-agent-confirm`.
       confirm: (action) =>
@@ -378,386 +449,394 @@ export default function AgentBridgeDemo() {
           answer.current = resolve
           setQuestion(action.confirm)
         }),
-      // Each call as it starts and ends: what the badge and the Stop button follow while it works
-      // the form. Reading is over at once, and so is taking a change back.
+      // Each call as it starts and ends: what the page shows of an agent at work.
       onToolCall: (call) => {
-        if (call.tool !== "act" && call.tool !== "stage") return
-        stop.current = () => call.abort()
-        setWorking(call.phase === "start")
+        stop.current = call.phase === "start" ? () => call.abort() : () => {}
       },
     })
     agent.current = made
-    const read = () => {
-      setControls(made.snapshot())
-      setChanges(made.history())
+    mark.current = () => {
+      const next: Record<string, string> = {}
+      for (const { before, source, undone } of made.history())
+        if (!undone && before.label)
+          next[before.label] = source === "agent" ? "Set by the agent" : ""
+      for (const { before } of staged.current?.applied ?? [])
+        if (before.label) next[before.label] = "Only suggested"
+      setMarks(next)
     }
-    read()
     // What you change is kept too, each change with who made it.
     const stopRecording = made.record()
     const stopListening = made.subscribe((_, events) => {
-      const landed = events.filter((event) => event.source === "agent")
-      setLines((all) =>
-        all.map((line) =>
-          line.status === "running" &&
-          landed.some((event) => event.label === line.ref)
-            ? { ...line, status: "done" }
-            : line
-        )
-      )
-      read()
+      for (const event of events)
+        if (event.source === "agent")
+          setLines((all) =>
+            all.map((line) =>
+              line.ref === event.label && line.status === "running"
+                ? { ...line, status: "done" }
+                : line
+            )
+          )
+      mark.current()
     })
+    setReady(true)
     return () => {
       stopListening()
       stopRecording()
       agent.current = null
     }
-  }, [round])
-
-  const ask = async (request: Request) => {
-    const bridge = agent.current
-    if (!bridge) return
-    setAsked(request)
-    setView("changes")
-    const { steps, suggests, continueOnFailure } = request
-    const first: Line = {
-      text: `Read ${bridge.snapshot().length} controls`,
-      status: "done",
-    }
-    setLines([
-      first,
-      ...steps.map((step): Line => ({
-        text: describe(step),
-        ref: step.ref,
-        status: "waiting",
-      })),
-    ])
-    let result: AgentResult
-    if (suggests) {
-      const suggestion = await bridge.stage({ steps })
-      if (suggestion.ok) setStaged(suggestion)
-      result = suggestion
-    } else {
-      result = await bridge.act({ steps, continueOnFailure })
-    }
-    setLines([first, ...outcome(steps, result)])
-    setChanges(bridge.history())
-  }
-
-  const decide = async (keep: boolean) => {
-    if (!staged || !agent.current) return
-    if (keep) staged.keep()
-    else await staged.revert()
-    setStaged(null)
-    setLines([
-      {
-        text: keep ? "You kept the suggestion" : "You took the suggestion back",
-        status: "done",
-      },
-    ])
-    setChanges(agent.current.history())
-  }
-
-  const takeBack = async () => {
-    const bridge = agent.current
-    if (!bridge) return
-    setAsked(null)
-    setView("changes")
-    // Only what the agent changed; a control you changed since is left as you left it.
-    const result = await bridge.undoSource("agent")
-    setLines([
-      {
-        text: "Took back the agent's changes",
-        status: "done",
-        detail: result.error,
-      },
-    ])
-    setChanges(bridge.history())
-  }
-
-  const reset = () => {
-    setRound((value) => value + 1)
-    setAsked(null)
-    setView("controls")
-    setLines([])
-    setStaged(null)
-    setDays(30)
-    setAlerts(true)
-    setDeleted(false)
-  }
+  }, [])
 
   const reply = (yes: boolean) => {
     setQuestion(null)
     answer.current(yes)
   }
 
-  const standing = changes.filter((change) => !change.undone)
-  const busy = working || staged !== null
+  /** One of the things it can be asked, played on the form. `over` says another was asked since. */
+  const run = async (id: SceneId, bridge: Agent, over: () => boolean) => {
+    const byAgent = () =>
+      bridge.history().filter((each) => each.source === "agent" && !each.undone)
 
-  /** Whose a control's value is, while it is the agent's. */
-  const markOf = (name: string) => {
-    if (staged?.applied.some((change) => change.before.label === name))
-      return "Suggested"
-    const last = standing
-      .filter((change) => change.before.label === name)
-      .at(-1)
-    return last?.source === "agent" ? "Agent" : undefined
+    if (id === "read") {
+      const all = bridge.snapshot()
+      setFound(all)
+      for (let at = 0; at <= all.length; at++) {
+        setRead(at)
+        setHere(all[at]?.label ?? null)
+        await rest(PACE.read)
+        if (over()) return
+      }
+      return
+    }
+
+    const take = async (steps: AgentStep[]) => {
+      setLines(
+        steps.map((step) => ({
+          text: describe(step),
+          ref: step.ref,
+          status: "waiting",
+        }))
+      )
+      const result = await bridge.act({ steps, continueOnFailure: true })
+      if (!over()) setLines(outcome(steps, result))
+    }
+
+    if (id === "act") {
+      // Asked again, it begins from the form as you left it.
+      await bridge.undoSource("agent")
+      return take(CHANGES)
+    }
+    if (id === "ask") {
+      setDeleted(false)
+      return take(DELETION)
+    }
+    if (id === "suggest") {
+      const logs = bridge
+        .snapshot()
+        .find((each) => each.label === "Days of logs")
+      if (Number(logs?.value) === 90) await bridge.undoSource("agent")
+      setLines([
+        {
+          text: "Show 90 in Days of logs",
+          ref: "Days of logs",
+          status: "waiting",
+        },
+      ])
+      const result = await bridge.stage({ steps: SUGGESTION })
+      if (over()) return void (await result.revert())
+      if (!result.ok) return setLines(outcome(SUGGESTION, result))
+      staged.current = result
+      setSuggested(true)
+      return setLines([
+        {
+          text: "Show 90 in Days of logs",
+          status: "done",
+          detail: "Not kept yet",
+        },
+      ])
+    }
+    // With nothing to take back, it does its work first.
+    if (byAgent().length === 0) {
+      pace.current = 0
+      await bridge.act({ steps: CHANGES, continueOnFailure: true })
+      pace.current = PACE.act
+      await rest(PACE.act)
+      if (over()) return
+    }
+    const names = [...new Set(byAgent().map((each) => each.before.label))]
+    const result = await bridge.undoSource("agent")
+    const now = bridge.snapshot()
+    setLines([
+      ...names.flatMap((name): Line[] => {
+        const control = now.find((each) => each.label === name)
+        return control && control.confirm === undefined
+          ? [{ text: `${name} is ${held(control)} again`, status: "done" }]
+          : []
+      }),
+      ...(result.error
+        ? [{ text: result.error, status: "failed" } as const]
+        : []),
+    ])
   }
+
+  const play = async (id: SceneId) => {
+    const bridge = agent.current
+    if (!bridge) return
+    const mine = ++turn.current
+    const over = () => mine !== turn.current
+    // What is going on ends first: a question is answered no, a call stopped, a suggestion
+    // taken back.
+    reply(false)
+    stop.current()
+    const before = last.current
+    let finish = () => {}
+    last.current = new Promise((resolve) => {
+      finish = resolve
+    })
+    setScene(id)
+    setBusy(true)
+    setSuggested(false)
+    setLines([])
+    setRead(0)
+    await before
+    await staged.current?.revert()
+    staged.current = null
+    if (!over()) await run(id, bridge, over)
+    finish()
+    if (over()) return
+    mark.current()
+    setHere(null)
+    setBusy(false)
+  }
+
+  const decide = async (keep: boolean) => {
+    const suggestion = staged.current
+    if (!suggestion) return
+    staged.current = null
+    setSuggested(false)
+    if (keep) suggestion.keep()
+    else await suggestion.revert()
+    mark.current()
+    setLines([
+      {
+        text: keep ? "You kept it" : "You took it back",
+        status: "done",
+      },
+    ])
+  }
+
+  const asked = SCENES.find((each) => each.id === scene)
   const row = (name: string) => ({
-    name,
-    mark: markOf(name),
-    here: lines.some((line) => line.ref === name && line.status === "running"),
+    mark: marks[name],
+    here: here === name,
   })
 
   return (
     <div sx={[page.example, styles.page]}>
-      <div data-agent-bridge-demo="" sx={styles.layout}>
-        <Card key={round} ref={form}>
-          <CardHeader>
-            <CardTitle>Project settings</CardTitle>
-            <CardDescription>
-              A form like any other. Change it yourself, or ask the agent.
-            </CardDescription>
-          </CardHeader>
-          <CardContent sx={styles.content}>
-            <FieldGroup sx={styles.controls}>
-              <Row
-                {...row("Project name")}
-                label={
-                  <FieldLabel htmlFor="bridge-name">Project name</FieldLabel>
-                }
-              >
-                <Input id="bridge-name" defaultValue="Apollo" />
-              </Row>
-              <Row
-                {...row("Region")}
-                label={<FieldLabel htmlFor="bridge-region">Region</FieldLabel>}
-              >
-                <Select items={REGIONS} defaultValue="frankfurt">
-                  <SelectTrigger id="bridge-region">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {REGIONS.map((region) => (
-                        <SelectItem key={region.value} value={region.value}>
-                          {region.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </Row>
-              <Row
-                {...row("Environment")}
-                label={
-                  <FieldLabel id="bridge-environment">Environment</FieldLabel>
-                }
-              >
-                <SegmentedControl
-                  aria-labelledby="bridge-environment"
-                  defaultValue="preview"
-                  sx={styles.segments}
-                >
-                  <SegmentedControlItem value="preview">
-                    Preview
-                  </SegmentedControlItem>
-                  <SegmentedControlItem value="production">
-                    Production
-                  </SegmentedControlItem>
-                </SegmentedControl>
-              </Row>
-              <Row
-                {...row("Days of logs")}
-                label={<FieldLabel id="bridge-days">Days of logs</FieldLabel>}
-                end={days}
-              >
-                <Slider
-                  aria-labelledby="bridge-days"
-                  min={7}
-                  max={90}
-                  value={[days]}
-                  onValueChange={(value) =>
-                    setDays(Array.isArray(value) ? value[0] : value)
-                  }
-                />
-              </Row>
-              <Row
-                {...row("Alerts")}
-                label={<FieldLabel htmlFor="bridge-alerts">Alerts</FieldLabel>}
-                end={
-                  <Switch
-                    id="bridge-alerts"
-                    checked={alerts}
-                    // The form's own rule: only a person turns the alerts off.
-                    onCheckedChange={(checked, details) => {
-                      if (details.source === "agent" && !checked)
-                        details.cancel()
-                      else setAlerts(checked)
-                    }}
-                  />
-                }
-              />
-              <Row
-                {...row("API token")}
-                label={
-                  <FieldLabel htmlFor="bridge-token">API token</FieldLabel>
-                }
-              >
-                <Input
-                  id="bridge-token"
-                  type="password"
-                  defaultValue="kui_live_5f3a9c"
-                  autoComplete="off"
-                />
-              </Row>
-            </FieldGroup>
-          </CardContent>
-          <CardFooter sx={styles.footer}>
-            <span sx={styles.quiet} aria-live="polite">
-              {deleted ? "Deleted (not really)." : "Nothing is saved."}
-            </span>
-            <Button
-              type="button"
-              variant="destructive"
-              data-agent-confirm="Deletes the project and its files"
-              onClick={() => setDeleted(true)}
-            >
-              Delete project
-            </Button>
-          </CardFooter>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>The agent</CardTitle>
-            <CardDescription>
-              Ask it for one of these. No model runs: the steps are fixed.
-            </CardDescription>
-            <CardAction>
-              {working ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => stop.current()}
-                >
-                  Stop
-                </Button>
-              ) : (
-                <Badge variant="secondary">
-                  {staged ? "Waiting for you" : "Idle"}
-                </Badge>
-              )}
-            </CardAction>
-          </CardHeader>
-          <CardContent sx={styles.panel}>
-            <div sx={styles.rows} role="group" aria-label="Ask the agent">
-              {REQUESTS.map((request) => (
-                <button
-                  key={request.text}
-                  type="button"
-                  aria-pressed={asked === request}
-                  disabled={busy}
-                  sx={[styles.row, styles.request]}
-                  onClick={() => ask(request)}
-                >
-                  {request.text}
-                  <span
-                    sx={[
-                      styles.chip,
-                      styles.call,
-                      asked === request && styles.chipOn,
-                    ]}
-                  >
-                    {request.call}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div sx={styles.work} aria-live="polite">
-              {lines.length === 0 ? (
-                <p sx={styles.quiet}>
-                  Its steps show here as it takes them, and the control it is on
-                  is ringed in the form.
-                </p>
-              ) : (
-                <Trace>
-                  {lines.map((line) => (
-                    <Step key={line.text} {...line} />
-                  ))}
-                </Trace>
-              )}
-              {staged ? (
-                <div sx={styles.answer}>
-                  <Button type="button" size="sm" onClick={() => decide(true)}>
-                    Keep it
-                  </Button>
+      <div
+        data-agent-bridge-demo=""
+        data-busy={busy ? "" : undefined}
+        sx={styles.layout}
+      >
+        <section aria-label="Your page" sx={[styles.half, styles.start]}>
+          <div sx={styles.head}>
+            <h2 sx={styles.title}>Your page</h2>
+            <div sx={styles.note}>
+              {busy && scene !== "read" ? (
+                <>
+                  <span sx={styles.here} aria-hidden="true" />
+                  An agent is at work
                   <Button
                     type="button"
                     size="sm"
-                    variant="outline"
-                    onClick={() => decide(false)}
+                    onClick={() => stop.current()}
                   >
-                    Take it back
+                    Stop
                   </Button>
-                </div>
-              ) : null}
+                </>
+              ) : (
+                "You can change it too"
+              )}
             </div>
-
-            <div sx={styles.record}>
-              <SegmentedControl
-                aria-label="Show"
-                value={view}
-                onValueChange={setView}
-                sx={styles.segments}
-              >
-                <SegmentedControlItem value="controls">
-                  What it reads
-                </SegmentedControlItem>
-                <SegmentedControlItem value="changes">
-                  What changed
-                </SegmentedControlItem>
-              </SegmentedControl>
-              <div sx={styles.scroll}>
-                <div
-                  sx={styles.scrolled}
-                  role="region"
-                  aria-label={
-                    view === "changes" ? "What changed" : "What it reads"
-                  }
-                  tabIndex={0}
-                >
-                  {view === "changes" ? (
-                    <Changes changes={changes} />
-                  ) : (
-                    <Controls controls={controls} />
-                  )}
-                </div>
-              </div>
-            </div>
-          </CardContent>
-          <CardFooter sx={styles.footer}>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={takeBack}
-              disabled={
-                busy || !standing.some((change) => change.source === "agent")
+          </div>
+          <div ref={form} sx={styles.rows}>
+            <Row
+              {...row("Project name")}
+              name={
+                <Label sx={styles.label} htmlFor="bridge-name">
+                  Project name
+                </Label>
               }
             >
-              Take back what it did
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={reset}
-              disabled={working}
+              <Input id="bridge-name" defaultValue="Apollo" />
+            </Row>
+            <Row
+              {...row("Environment")}
+              name={
+                <Label sx={styles.label} id="bridge-environment">
+                  Environment
+                </Label>
+              }
             >
-              Reset
-            </Button>
-          </CardFooter>
-        </Card>
+              <SegmentedControl
+                aria-labelledby="bridge-environment"
+                defaultValue="preview"
+                sx={styles.fill}
+              >
+                <SegmentedControlItem value="preview">
+                  Preview
+                </SegmentedControlItem>
+                <SegmentedControlItem value="production">
+                  Production
+                </SegmentedControlItem>
+              </SegmentedControl>
+            </Row>
+            <Row
+              {...row("Days of logs")}
+              name={
+                <Label sx={styles.label} id="bridge-days">
+                  Days of logs
+                </Label>
+              }
+            >
+              <Slider
+                aria-labelledby="bridge-days"
+                min={7}
+                max={90}
+                value={[days]}
+                onValueChange={(value) =>
+                  setDays(Array.isArray(value) ? value[0] : value)
+                }
+              />
+              <span sx={styles.days}>{days}</span>
+            </Row>
+            <Row
+              {...row("Alerts")}
+              name={
+                <Label sx={styles.label} htmlFor="bridge-alerts">
+                  Alerts
+                </Label>
+              }
+            >
+              <Switch
+                id="bridge-alerts"
+                checked={alerts}
+                // The page's own rule: only a person turns the alerts off.
+                onCheckedChange={(checked, details) => {
+                  if (details.source === "agent" && !checked) details.cancel()
+                  else setAlerts(checked)
+                }}
+              />
+            </Row>
+            <Row
+              {...row("API token")}
+              name={
+                <Label sx={styles.label} htmlFor="bridge-token">
+                  API token
+                </Label>
+              }
+            >
+              <Input
+                id="bridge-token"
+                type="password"
+                defaultValue="kui_live_5f3a9c"
+                autoComplete="off"
+              />
+            </Row>
+            <Row
+              {...row("Delete project")}
+              name={<Label sx={styles.label}>Danger zone</Label>}
+            >
+              <Button
+                type="button"
+                variant="destructive"
+                data-agent-confirm="Deletes the project and its files"
+                onClick={() => setDeleted(true)}
+              >
+                Delete project
+              </Button>
+            </Row>
+          </div>
+        </section>
+
+        <section aria-label="The agent" sx={[styles.half, styles.end]}>
+          <div sx={styles.head}>
+            <h2 sx={styles.title}>The agent</h2>
+            <span sx={styles.note}>Real calls, no model</span>
+          </div>
+          <div sx={styles.work} aria-live="polite">
+            {asked ? (
+              <>
+                <p key={asked.id} sx={styles.asked}>
+                  {asked.says}
+                </p>
+                <p sx={styles.call}>
+                  <span sx={styles.quiet}>agent.</span>
+                  {asked.call}
+                </p>
+                {scene === "read" ? (
+                  <Found controls={found} read={read} />
+                ) : (
+                  <Trace>
+                    {lines.map((line) => (
+                      <Step key={line.text} {...line} />
+                    ))}
+                  </Trace>
+                )}
+                {suggested ? (
+                  <div sx={styles.answer}>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => decide(true)}
+                    >
+                      Keep it
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => decide(false)}
+                    >
+                      Take it back
+                    </Button>
+                  </div>
+                ) : null}
+                {scene === "ask" && deleted ? (
+                  <p sx={styles.quiet}>Deleted (not really).</p>
+                ) : null}
+              </>
+            ) : (
+              <p sx={[styles.quiet, styles.empty]}>
+                Ask it for something. What it does shows here, and on the page
+                beside it.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <div
+          role="group"
+          aria-label="Ask the agent"
+          data-scenes=""
+          sx={styles.under}
+        >
+          <div sx={styles.asks}>
+            {SCENES.map(({ id, word }) => (
+              <Button
+                key={id}
+                type="button"
+                variant="outline"
+                data-scene={id}
+                aria-pressed={scene === id}
+                disabled={!ready}
+                sx={scene === id && styles.chosen}
+                onClick={() => play(id)}
+              >
+                {word}
+              </Button>
+            ))}
+          </div>
+        </div>
       </div>
 
       <AlertDialog
@@ -768,18 +847,20 @@ export default function AgentBridgeDemo() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>The agent is asking</AlertDialogTitle>
+            <AlertDialogTitle>
+              An agent wants to press Delete project
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              {question}. This button is marked as needing a person, so the
-              agent cannot answer for you.
+              {question}. The button is marked as needing a person, so the agent
+              waits for your answer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => reply(false)}>
-              No
+              Decline
             </AlertDialogCancel>
             <AlertDialogAction onClick={() => reply(true)}>
-              Yes, let it
+              Allow
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -788,36 +869,58 @@ export default function AgentBridgeDemo() {
   )
 }
 
-/** A control of the form: ringed while the agent is on it, marked while its value is the agent's. */
+/** A control of the page: ringed while the agent is on it, marked while its value is the agent's. */
 function Row({
   name,
-  label,
   mark,
   here,
-  end,
   children,
 }: {
-  name: string
-  label: React.ReactNode
+  name: React.ReactNode
   mark?: string
   here: boolean
-  /** At the end of the label's line. */
-  end?: React.ReactNode
-  children?: React.ReactNode
+  children: React.ReactNode
 }) {
   return (
-    <Field
-      data-agent-here={here ? "" : undefined}
-      data-row={name}
-      sx={styles.field}
-    >
-      <div sx={styles.label}>
-        {label}
-        {mark ? <Badge variant="secondary">{mark}</Badge> : null}
-        {end === undefined ? null : <span sx={styles.end}>{end}</span>}
-      </div>
-      {children}
-    </Field>
+    <div data-agent-here={here ? "" : undefined} sx={styles.row}>
+      <span sx={styles.name}>
+        {name}
+        {mark ? <span sx={styles.mark}>{mark}</span> : null}
+      </span>
+      <div sx={styles.control}>{children}</div>
+    </div>
+  )
+}
+
+/** `snapshot()`: each control by its kind and its name, with what the agent is told it holds. */
+function Found({
+  controls,
+  read,
+}: {
+  controls: AgentComponent[]
+  read: number
+}) {
+  return (
+    <ul sx={styles.found}>
+      {controls.map((control, index) => {
+        const told = held(control)
+        return (
+          <li
+            key={control.ref}
+            data-unread={index >= read ? "" : undefined}
+            sx={styles.one}
+          >
+            <span sx={styles.mono}>{control.component}</span>
+            <span>{control.label}</span>
+            <span
+              sx={[styles.told, told === "[redacted]" && styles.toldNothing]}
+            >
+              {told}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -867,50 +970,5 @@ function Step({ text, status, detail }: Line) {
       <TraceTitle>{text}</TraceTitle>
       {detail ? <TraceDescription>{detail}</TraceDescription> : null}
     </TraceLine>
-  )
-}
-
-/** `history()`, the newest first: each a sentence, the agent's marked, one taken back struck out. */
-function Changes({ changes }: { changes: AgentChange[] }) {
-  // A list opened to choose from is kept as well; what was chosen is what matters here.
-  const shown = changes
-    .filter(({ action }) => !/^(open|close)$/.test(action))
-    .reverse()
-  if (shown.length === 0)
-    return (
-      <p sx={styles.quiet}>
-        Nothing yet. What you change is kept here too, and stays when the
-        agent&apos;s changes are taken back.
-      </p>
-    )
-  return (
-    <ul sx={styles.rows}>
-      {shown.map((change, index) => (
-        <li key={shown.length - index} sx={styles.row}>
-          <span
-            sx={[styles.dot, change.source === "agent" && styles.dotAgent]}
-            aria-hidden="true"
-          />
-          <span sx={[styles.text, change.undone && styles.undone]}>
-            {change.text}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** `snapshot()`: each control by its name and kind, with what the agent is told it holds. */
-function Controls({ controls }: { controls: AgentComponent[] }) {
-  return (
-    <ul sx={styles.rows}>
-      {controls.map((control) => (
-        <li key={control.ref} sx={styles.row}>
-          <span sx={styles.name}>{control.label}</span>
-          <span sx={styles.kind}>{control.component}</span>
-          <span sx={styles.chip}>{held(control)}</span>
-        </li>
-      ))}
-    </ul>
   )
 }

@@ -9,54 +9,105 @@ import { mountItem } from "./page"
 
 const button = (name: string | RegExp) => page.getByRole("button", { name })
 const name = () => page.getByRole("textbox", { name: "Project name" })
+const days = () => page.getByRole("slider")
+const production = () => page.getByRole("radio", { name: "Production" })
 
-it("acts, suggests, goes on past a refusal and asks, and its changes are taken back alone", async () => {
+/** The demo, with what it says it did and the end of its work. */
+async function mountBridge() {
   const { container, errors } = await mountItem("kirana", "agent-bridge-demo")
-  const said = () =>
-    container.querySelector('[data-slot="trace"]')?.textContent ?? ""
-  const idle = () => expect.element(page.getByText("Idle")).toBeVisible()
+  const demo = container.querySelector<HTMLElement>("[data-agent-bridge-demo]")!
+  return {
+    container,
+    demo,
+    errors,
+    said: () =>
+      container.querySelector('[data-slot="trace"]')?.textContent ?? "",
+    idle: () =>
+      expect.poll(() => "busy" in demo.dataset, { timeout: 8000 }).toBe(false),
+    ask: (word: string) =>
+      userEvent.click(page.getByRole("button", { name: word, exact: true })),
+  }
+}
+
+it("reads, acts, suggests and asks, and its changes are taken back alone", async () => {
+  const { container, errors, said, idle, ask } = await mountBridge()
 
   // What it reads: the token is there, and what it holds is not.
+  await ask("Read")
+  await idle()
   expect(container.textContent).toContain("[redacted]")
   expect(container.textContent).not.toContain("kui_live")
 
-  await userEvent.click(button(/Call it Atlas/))
+  // The page refuses the second step, and the third still runs.
+  await ask("Act")
   await expect.element(button("Stop")).toBeVisible()
   await idle()
   await expect.element(name()).toHaveValue("Atlas")
-  expect(container.textContent).toContain("Singapore")
-
-  // A suggestion waits for a person, and is in the control meanwhile.
-  await userEvent.click(button(/Suggest how long/))
-  await userEvent.click(button("Keep it"))
-  await expect.element(page.getByRole("slider")).toHaveValue(90)
-
-  // The form refuses the first step, and the second still runs.
-  await userEvent.click(button(/Turn alerts off/))
-  await idle()
   expect(said()).toContain("The page refused it")
   await expect.element(page.getByRole("switch")).toBeChecked()
-  await expect.element(page.getByRole("slider")).toHaveValue(14)
+  await expect.element(production()).toBeChecked()
+  expect(container.textContent).toContain("Set by the agent")
 
-  // What a person changed since stays as they left it.
+  // A suggestion waits for a person, and is in the control meanwhile.
+  await ask("Suggest")
+  await expect.element(page.getByText("Only suggested")).toBeVisible()
+  await expect.element(days()).toHaveValue(90)
+  await userEvent.click(button("Keep it"))
+  await expect.element(days()).toHaveValue(90)
+
   await userEvent.fill(name(), "Orion")
-  await userEvent.click(button("Take back what it did"))
-  await expect.element(page.getByRole("slider")).toHaveValue(30)
-  await expect.element(name()).toHaveValue("Orion")
 
-  await userEvent.click(button(/Delete the project/))
-  await userEvent.click(button("No"))
+  await ask("Ask")
+  await userEvent.click(button("Decline"))
   await idle()
   expect(said()).toContain("Declined")
+  expect(container.textContent).not.toContain("Deleted")
+
+  // What the person changed stays as they left it.
+  await ask("Undo")
+  await idle()
+  await expect.element(days()).toHaveValue(30)
+  await expect.element(production()).not.toBeChecked()
+  await expect.element(name()).toHaveValue("Orion")
+  expect(container.textContent).not.toContain("Set by the agent")
   expect(errors).toEqual([])
 })
 
 it("stops where it is", async () => {
-  const { container } = await mountItem("kirana", "agent-bridge-demo")
-  await userEvent.click(button(/Call it Atlas/))
+  const { container, idle, ask } = await mountBridge()
+  await ask("Act")
   await userEvent.click(button("Stop"))
-  await expect.element(page.getByText("Idle")).toBeVisible()
-  await expect.element(page.getByText("Stopped")).toBeVisible()
+  await idle()
+  await expect.element(page.getByText("Stopped").first()).toBeVisible()
   await expect.element(name()).toHaveValue("Apollo")
-  expect(container.textContent).toContain("Frankfurt")
+  expect(container.textContent).not.toContain("Set by the agent")
+})
+
+it("ends what it is doing when it is asked for something else", async () => {
+  const { said, idle, ask } = await mountBridge()
+  // A suggestion nobody answered is taken back, and a question nobody answered is a no.
+  await ask("Suggest")
+  await expect.element(button("Keep it")).toBeVisible()
+  await ask("Act")
+  await ask("Suggest")
+  await idle()
+  await expect.element(days()).toHaveValue(90)
+  expect(said()).toBe("Show 90 in Days of logsNot kept yet")
+  await ask("Undo")
+  await idle()
+  await expect.element(days()).toHaveValue(30)
+})
+
+it("reads and acts with no focus of its own, so the home page can play them", async () => {
+  const { demo, idle } = await mountBridge()
+  const outside = document.body.appendChild(document.createElement("input"))
+  outside.focus()
+  for (const scene of ["read", "act"]) {
+    demo.querySelector<HTMLElement>(`[data-scene="${scene}"]`)!.click()
+    await expect.poll(() => "busy" in demo.dataset).toBe(true)
+    await idle()
+    expect(document.activeElement).toBe(outside)
+  }
+  outside.remove()
+  await expect.element(name()).toHaveValue("Atlas")
 })

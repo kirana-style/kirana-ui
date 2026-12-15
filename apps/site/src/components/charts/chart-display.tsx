@@ -16,7 +16,7 @@ import {
   Cursor02Icon,
   PieChartIcon,
 } from "@hugeicons/core-free-icons"
-import { field, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner, field, plate, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { useInstalledFiles } from "@/lib/installed-files"
 import { CHART_TYPES } from "@workspace/registry/charts"
@@ -25,7 +25,12 @@ import {
   CodeBlock,
   CopyButton,
 } from "@workspace/docs-ui/markdown/code-block.tsx"
-import { fontSize, lineHeight, space } from "@workspace/registry/core/scales"
+import {
+  fontSize,
+  fontWeight,
+  lineHeight,
+  space,
+} from "@workspace/registry/core/scales"
 import { theme, radius } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
@@ -80,23 +85,34 @@ const styles = {
     paddingInline: space[3],
     paddingBlock: space["2.5"],
   }),
+  // The chart's type and what can be done with it, each on a plate: the band's colours change
+  // under them.
   title: css({
     display: "flex",
     alignItems: "center",
     gap: space["1.5"],
-    paddingInlineStart: space[1],
-    fontSize: "13px",
-    lineHeight: lineHeight.sm,
-    color: theme.mutedForeground,
+    height: "1.625rem",
+    paddingInline: space["2.5"],
+    borderRadius: corner(0.5),
+    fontSize: "0.8125rem",
+    lineHeight: 1,
+    fontWeight: fontWeight.medium,
   }),
   titleIcon: css({ width: "0.9rem", height: "0.9rem" }),
   actions: css({
     display: "flex",
     alignItems: "center",
-    gap: space[2],
+    gap: "1px",
+    height: "1.625rem",
     marginInlineStart: "auto",
+    paddingInline: "1px",
+    borderRadius: corner(0.5),
   }),
-  rule: css({ width: "1px", height: space[4], backgroundColor: theme.border }),
+  rule: css({
+    width: "1px",
+    height: space["3.5"],
+    backgroundColor: theme.border,
+  }),
   // `rounded-xl bg-background`, the frame's box.
   frameBox: css({
     overflow: "hidden",
@@ -182,17 +198,17 @@ export function ChartDisplay({
         sx={[field.base, wayOf(chart.name), styles.band]}
       />
       <div sx={[styles.toolbar, styles.onBand]}>
-        <div sx={styles.title}>
+        <div sx={[plate, styles.title]}>
           {icon ? <Icon icon={icon} sx={styles.titleIcon} /> : null}
           {type?.label ?? chart.name}
         </div>
-        <div sx={styles.actions}>
+        <div sx={[plate, styles.actions]}>
           {hydrated ? (
             <CopyChart chart={chart} combination={combination} />
           ) : null}
           <span sx={styles.rule} />
           <Sheet>
-            <SheetTrigger render={<Button variant="outline" size="xs" />}>
+            <SheetTrigger render={<Button variant="ghost" size="xs" />}>
               View Code
             </SheetTrigger>
             <SheetContent side="right" sx={styles.sheet}>

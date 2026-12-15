@@ -343,3 +343,14 @@ export const pane = css({
   boxShadow: RIM,
   color: tone.ink,
 })
+
+/**
+ * Words that stand on a field itself, with no pane under them: a plate of frosted glass, near the
+ * page's white by day and its black by night, so they read on every colourway and where it changes.
+ */
+export const plate = css({
+  backgroundColor: `color-mix(in oklab, ${PANE.fill} 80%, transparent)`,
+  backdropFilter: "blur(12px) saturate(1.6)",
+  boxShadow: `0 0 0 1px ${tone.line}, 0 6px 14px -8px ${PANE.fall}`,
+  color: tone.ink,
+})

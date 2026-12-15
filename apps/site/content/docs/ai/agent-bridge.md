@@ -29,21 +29,19 @@ keywords:
 writes on its element (roles, states, names), so it is one bridge for every framework, custom
 elements included, and nothing has to be registered.
 
-Here it is running. The form is an ordinary one, and the agent beside it can be asked for four
-things. No model runs: each is a fixed list of steps, sent through the bridge as a model's would be.
+Here it is running, on a form like any other. Press a button under it to ask the agent for
+something. No model runs: each button makes a fixed list of calls, sent through the bridge as a
+model's would be.
 
-<!-- ::preview item="agent-bridge-demo" height="1260" combinations="react/kirana" -->
+<!-- ::preview item="agent-bridge-demo" height="560" combinations="react/kirana" -->
 
-| Ask it to                                   | What you see                                                                                                                                          |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Call it Atlas, in Singapore, for production | Three steps through `act`, the control the agent is on ringed. Press Stop while it works, and it ends at once ([how](#show-that-an-agent-is-at-work)) |
-| Suggest how long to keep the logs           | A suggestion in the slider itself, until you keep it or take it back ([`stage`](#show-a-suggestion-before-it-is-kept))                                |
-| Turn alerts off and keep two weeks of logs  | The form lets only a person turn alerts off, so that step is refused, and the next still runs ([`continueOnFailure`](#it-asks-the-way-a-person-does)) |
-| Delete the project                          | The button is marked as needing a person, so you are asked ([`confirm`](#you-decide-what-an-agent-may-do))                                            |
-
-"What it reads" is the snapshot, the token in it redacted. "What changed" is the history, with what
-you change yourself in it too: change the name after the agent did, and "Take back what it did"
-leaves yours ([`undoSource`](#undo-what-the-agent-did)).
+| Press   | What you see                                                                                                                                                                                                                                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Read    | What the agent is told: each control by its role, its name and what it holds. The token is a password, so it is told there is one and not what it is ([`snapshot`](#what-it-can-ask-of-each-component))                                                                                                                  |
+| Act     | Three steps, each control ringed while the agent is on it. This page lets only a person turn the alerts off, so that step is refused and the next still runs ([`act`, with `continueOnFailure`](#it-asks-the-way-a-person-does)). Press Stop while it works, and it ends at once ([how](#show-that-an-agent-is-at-work)) |
+| Suggest | A change shown in the slider itself, until you keep it or take it back ([`stage`](#show-a-suggestion-before-it-is-kept))                                                                                                                                                                                                 |
+| Ask     | The button is marked as needing a person, so the agent waits for your answer ([`confirm`](#you-decide-what-an-agent-may-do))                                                                                                                                                                                             |
+| Undo    | The agent's changes are taken back, and yours stay: press Act, change the name yourself, then press Undo ([`undoSource`](#undo-what-the-agent-did))                                                                                                                                                                      |
 
 It is an entry of the package you installed: `@kirana-ui/react/agent`, `@kirana-ui/vue/agent`,
 and the same on Svelte, Solid, Angular and `@kirana-ui/web`.
@@ -475,7 +473,7 @@ its `onToolCall` hears the call.
 
 The bridge reads a page by its ARIA roles, so nothing is registered and it is not tied to one
 library. How much of a page it can use depends on what that library's markup says. This is the
-bridge at 0.4.2 on this site's own demo of each control, for every framework and base the registry
+bridge at 0.4.5 on this site's own demo of each control, for every framework and base the registry
 has: is the control found, does it have a name an agent can use, and does one action change what
 the next snapshot says.
 
@@ -498,6 +496,7 @@ the next snapshot says.
 | Solid · UI SDK              | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
 | Angular · Kirana Primitives | yes   | yes       | yes       | yes    | yes         | yes       | yes       | yes, unnamed       | yes        | yes       |
 | Angular · NG Primitives     | yes   | yes       | yes       | yes    | yes         | yes       | yes       | not found          | yes        | yes       |
+| Angular · UI SDK            | yes   | yes       | yes       | yes    | yes         | yes       | yes       | unnamed, no effect | yes        | yes       |
 
 | Result             | What it means                                                                            |
 | ------------------ | ---------------------------------------------------------------------------------------- |
@@ -519,8 +518,8 @@ What the table says, plainly:
 - **A radio group's choices are not read on Ark UI and React Aria**, so an agent cannot choose one
   by its value there. Ark UI's switch and checkbox are not found either.
 
-Each gap is recorded against the bridge. The table is made by `scripts/agent-bridge-bases.ts` in
-this site's repository, which you can run against the built site.
+The table is made by `scripts/agent-bridge-bases.ts` in this site's repository, which you can run
+against the built site.
 
 ## Where to go next
 
