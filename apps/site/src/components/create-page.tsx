@@ -17,7 +17,7 @@ import {
   LinkSquare02Icon,
   Menu09Icon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { field } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { GetCodeDialog, OpenPresetDialog } from "@/components/create-dialogs"
 import { GLASS_EDGE } from "@/components/glass"
@@ -31,6 +31,7 @@ import {
   PickerShortcut,
   PickerTrigger,
 } from "@/components/picker"
+import { stage } from "@/components/stage"
 import { shuffle, useDesignHistory } from "@/lib/create"
 import type { DesignAxis } from "@/lib/design-choices"
 import { usePageDesign } from "@/lib/page-design"
@@ -76,35 +77,6 @@ const isClient = () => true
 const isServer = () => false
 
 const styles = {
-  // `flex-col gap-(--gap) p-(--gap) md:flex-row-reverse`, the page's height under the header.
-  page: css({
-    display: "flex",
-    flexDirection: { base: "column", [breakpoint.md]: "row-reverse" },
-    gap: { base: space[4], [breakpoint.md]: space[6] },
-    padding: { base: space[4], [breakpoint.md]: space[6] },
-    // Under the header and its rule.
-    height: { [breakpoint.md]: `calc(100dvh - ${space[14]} - 1px)` },
-  }),
-  preview: css({
-    position: "relative",
-    flex: "1 1 0%",
-    minWidth: 0,
-    minHeight: "32rem",
-    overflow: "hidden",
-    borderRadius: corner(1.5),
-  }),
-  // Over the whole preview, whose height is the page's from md up and its `min-h` below: a
-  // frame at `height: 100%` of an auto-height box falls back to the browser's 150px.
-  // The preview itself: a pane inset in the field, with the pane's rim of glass.
-  frame: css({
-    position: "absolute",
-    inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
-    display: "block",
-    border: 0,
-    borderRadius: corner(0.875),
-    backgroundColor: theme.background,
-    boxShadow: RIM,
-  }),
   // `dark … rounded-2xl bg-card/90 backdrop-blur-xl md:w-(--customizer-width)`.
   panel: css({
     colorScheme: "dark",
@@ -358,13 +330,13 @@ export function CreatePage() {
   const rule = <div sx={styles.rule} />
 
   return (
-    <main sx={styles.page}>
+    <main sx={stage.page}>
       <section
-        sx={[field.base, field.orchid, styles.preview]}
+        sx={[field.base, field.orchid, stage.field]}
         aria-label="The preview"
       >
         {hydrated ? (
-          <iframe title={`${shown} preview`} src={src} sx={styles.frame} />
+          <iframe title={`${shown} preview`} src={src} sx={stage.frame} />
         ) : null}
         <div sx={styles.corner}>
           <div sx={styles.current}>

@@ -1,8 +1,8 @@
 /**
- * The home page's hero: the headline with its second thought in grey and the way in beside it,
- * then one field with what a project gets on a pane in front of it: the command, the file it
- * writes on the chosen framework, and the import, which is the same on every one. The
- * frameworks are a row of tiles on the field; choosing one changes the file.
+ * The home page's hero: the headline with its second thought in grey and the ways in under it,
+ * then one field with what a project gets on a pane in front of it: the command, which can be
+ * copied, the file it writes on the chosen framework, and the import, which is the same on every
+ * one. The frameworks are a row of tiles on the field; choosing one changes the file.
  */
 import { useState } from "react"
 import { Link } from "@tanstack/react-router"
@@ -22,6 +22,7 @@ import {
   TILE_RIM,
   corner,
 } from "@workspace/docs-ui/kit/bloom.ts"
+import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { font, theme } from "@workspace/registry/core/tokens"
 import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
 import reactDark from "@workspace/docs-ui/brands/react_dark.svg?url"
@@ -69,6 +70,9 @@ const FILES = [
   "@/components/ui/button.ts",
 ] as const
 
+/** The command a project runs, the same on every framework. */
+const COMMAND = "npx kirana-style ui add button"
+
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
 const styles = {
@@ -76,9 +80,9 @@ const styles = {
   inner: css({
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: { base: space[10], [breakpoint.md]: space[14] },
+    gap: { base: space[10], [breakpoint.md]: space[12] },
     paddingInline: { base: space[5], [breakpoint.md]: space[10] },
-    paddingBlockStart: { base: space[10], [breakpoint.md]: space[20] },
+    paddingBlockStart: { base: space[10], [breakpoint.md]: space[16] },
     paddingBlockEnd: { base: space[12], [breakpoint.md]: space[20] },
   }),
   top: css({ display: "grid", gap: space[6], justifyItems: "start" }),
@@ -110,17 +114,6 @@ const styles = {
     fontStyle: "normal",
     color: theme.mutedForeground,
   }),
-  under: css({
-    display: "grid",
-    alignItems: "end",
-    width: "100%",
-    columnGap: space[8],
-    rowGap: space[6],
-    gridTemplateColumns: {
-      base: "minmax(0, 1fr)",
-      [breakpoint.lg]: "minmax(0, 1fr) auto",
-    },
-  }),
   lede: css({
     margin: 0,
     maxWidth: "38rem",
@@ -129,7 +122,12 @@ const styles = {
     color: theme.mutedForeground,
     textWrap: "pretty",
   }),
-  actions: css({ display: "flex", flexWrap: "wrap", gap: space[3] }),
+  actions: css({
+    display: "flex",
+    flexWrap: "wrap",
+    gap: space[3],
+    marginBlockStart: space[2],
+  }),
 
   // The field: the pane with the command, and the frameworks as tiles beside it.
   figure: css({
@@ -174,6 +172,28 @@ const styles = {
     paddingInline: space[4],
     paddingBlock: space[4],
     overflowWrap: "anywhere",
+  }),
+  command: css({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: space[2],
+  }),
+  copy: css({
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "1.75rem",
+    height: "1.75rem",
+    marginBlock: "-0.125rem",
+    borderStyle: "none",
+    borderRadius: corner(0.4375),
+    backgroundColor: { base: "transparent", ":hover": PANE.inner },
+    color: { base: tone.quiet, ":hover": tone.ink },
+    cursor: "pointer",
+    outlineStyle: { base: "none", ":focus-visible": "solid" },
+    outlineWidth: "2px",
+    outlineColor: live,
   }),
   prompt: css({ color: tone.faint, userSelect: "none" }),
   plus: css({ color: live }),
@@ -261,6 +281,7 @@ const styles = {
 /** What a project gets: the command, the file on the chosen framework, the one import. */
 function Figure() {
   const [chosen, setChosen] = useState(0)
+  const [copied, copy] = useCopied()
   return (
     <figure sx={[field.base, field.ember, styles.figure]} data-card="">
       <div sx={[pane, styles.window]}>
@@ -269,8 +290,19 @@ function Figure() {
           <span sx={styles.barNote}>{NAMES[chosen]}</span>
         </div>
         <div sx={styles.lines}>
-          <span>
-            <span sx={styles.prompt}>$ </span>npx kirana-style ui add button
+          <span sx={styles.command}>
+            <span>
+              <span sx={styles.prompt}>$ </span>
+              {COMMAND}
+            </span>
+            <button
+              type="button"
+              aria-label="Copy the command"
+              sx={styles.copy}
+              onClick={() => copy(COMMAND)}
+            >
+              <CopyMark copied={copied} />
+            </button>
           </span>
           <span>
             <span sx={styles.plus}>+ </span>
@@ -338,27 +370,25 @@ export function Hero() {
             A design system your agent builds with,
             <em sx={styles.titleAccent}>and drives.</em>
           </h1>
-          <div sx={styles.under}>
-            <p sx={styles.lede}>
-              shadcn/ui&apos;s components, blocks and styles for React, Vue,
-              Svelte, Solid and Angular, on the headless library you already
-              use. Kirana&apos;s compiler checks every style an agent writes.
-            </p>
-            <div sx={styles.actions}>
-              <CreateCta />
-              <CopyPrompt pill />
-              <SecondaryCta
-                render={
-                  <Link
-                    to="/docs/$"
-                    params={{ _splat: "installation" }}
-                    {...styleProps()}
-                  />
-                }
-              >
-                Get started
-              </SecondaryCta>
-            </div>
+          <p sx={styles.lede}>
+            shadcn/ui&apos;s components, blocks and styles for React, Vue,
+            Svelte, Solid and Angular, on the headless library you already use.
+            Kirana&apos;s compiler checks every style an agent writes.
+          </p>
+          <div sx={styles.actions}>
+            <CreateCta>Create a project</CreateCta>
+            <SecondaryCta
+              render={
+                <Link
+                  to="/docs/$"
+                  params={{ _splat: "installation" }}
+                  {...styleProps()}
+                />
+              }
+            >
+              Get started
+            </SecondaryCta>
+            <CopyPrompt pill />
           </div>
         </div>
         <Figure />

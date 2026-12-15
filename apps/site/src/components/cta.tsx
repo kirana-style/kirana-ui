@@ -1,10 +1,11 @@
 /**
  * The site's calls to action, as the Kirana site's `cta.tsx`: one shape everywhere, its corners the
  * design's (the registry's Button's, which follow the style and the radius). "Create" is a
- * raised pill with a round chip at its end, in the page's hue (`page/hue.ts`), as Kirana puts its
- * scene's, the arrow in it growing a little on hover; the secondary one beside it is the same pill
- * outlined, with no chip. Both come in the header's size (`sm`, 32 px) and a hero's (`lg`, 40 px),
- * and grow to a finger's size (44 px) on a touch screen. Every "start a project" on the site is
+ * pill with a round chip at its end, in the page's hue (`page/hue.ts`), as Kirana puts its
+ * scene's, the arrow in it growing a little on hover: raised in the header (`sm`, 32 px), and in the
+ * page's ink in a hero (`lg`, 40 px), where it is the one thing to press first. The secondary one
+ * beside it is the same pill outlined, with no chip. Both grow to a finger's size (44 px) on a touch
+ * screen. Every "start a project" on the site is
  * this "Create", to `/create`.
  */
 import type { ReactElement, ReactNode } from "react"
@@ -77,6 +78,16 @@ const styles = {
     transitionProperty: "background-color, border-color",
     transitionDuration: duration[200],
   }),
+  // A hero's: in ink, so it is seen before what stands beside it.
+  ink: css({
+    backgroundColor: {
+      "*": null,
+      base: theme.foreground,
+      ":hover": `color-mix(in oklab, ${theme.foreground} 86%, ${theme.background})`,
+    },
+    borderColor: { "*": null, base: "transparent" },
+    color: { "*": null, base: theme.background },
+  }),
   secondary: css({
     backgroundColor: {
       "*": null,
@@ -113,7 +124,7 @@ const styles = {
   fromSm: css({ display: { base: "none", [breakpoint.sm]: "inline-flex" } }),
 }
 
-/** "Create", to `/create`: the raised pill with its chip. */
+/** "Create", to `/create`: the pill with its chip. */
 export function CreateCta({
   size = "lg",
   hideOnPhone = false,
@@ -137,7 +148,7 @@ export function CreateCta({
   )
 }
 
-/** The raised pill with its chip, to any destination: a page hero's first action. */
+/** The pill with its chip, to any destination: a page hero's first action. */
 export function PrimaryCta({
   size = "lg",
   render,
@@ -157,6 +168,7 @@ export function PrimaryCta({
         styles[size],
         size === "sm" ? styles.primarySmEnd : styles.primaryLgEnd,
         styles.primary,
+        size === "lg" && styles.ink,
         sx,
       ]}
       render={render}

@@ -37,7 +37,7 @@ export function CopyPrompt({ pill = false }: { pill?: boolean }) {
   return (
     <>
       {pill ? (
-        <SecondaryCta onClick={press}>Copy prompt</SecondaryCta>
+        <SecondaryCta onClick={press}>Copy prompt for your agent</SecondaryCta>
       ) : (
         <div sx={styles.block}>
           <Button type="button" variant="outline" onClick={press}>

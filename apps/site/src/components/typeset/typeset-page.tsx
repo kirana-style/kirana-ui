@@ -19,7 +19,7 @@ import {
   TextFontIcon,
   TextSmallcapsIcon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { field } from "@workspace/docs-ui/kit/bloom.ts"
 
 import { glass, GLASS_EDGE } from "@/components/glass"
 import {
@@ -35,6 +35,7 @@ import {
   PickerTrigger,
 } from "@/components/picker"
 import { DocsLink } from "@/components/docs-link"
+import { stage } from "@/components/stage"
 import {
   titleOf,
   typesetSearch,
@@ -132,14 +133,6 @@ const isClient = () => true
 const isServer = () => false
 
 const styles = {
-  // `/create`'s page: the preview and the customizer, the page's height under the header.
-  page: css({
-    display: "flex",
-    flexDirection: { base: "column", [breakpoint.md]: "row-reverse" },
-    gap: { base: space[4], [breakpoint.md]: space[6] },
-    padding: { base: space[4], [breakpoint.md]: space[6] },
-    height: { [breakpoint.md]: `calc(100dvh - ${space[14]} - 1px)` },
-  }),
   // `hidden w-88 flex-col gap-3 xl:flex 2xl:w-104`, upstream's docs panel.
   docs: css({
     display: { base: "none", [breakpoint.xl]: "flex" },
@@ -160,24 +153,6 @@ const styles = {
     borderRadius: radius["2xl"],
     backgroundColor: theme.background,
     boxShadow: `0 0 0 1px ${alpha.foreground10}`,
-  }),
-  preview: css({
-    position: "relative",
-    flex: "1 1 0%",
-    minWidth: 0,
-    minHeight: "32rem",
-    overflow: "hidden",
-    borderRadius: corner(1.5),
-  }),
-  // The preview itself: a pane inset in the field, with the pane's rim of glass.
-  frame: css({
-    position: "absolute",
-    inset: { base: "0.625rem", [breakpoint.md]: "1.5rem" },
-    display: "block",
-    border: 0,
-    borderRadius: corner(0.875),
-    backgroundColor: theme.background,
-    boxShadow: RIM,
   }),
   // Upstream's toolbar: the content, and opening it on its own, over the preview's foot.
   toolbar: css({
@@ -477,7 +452,7 @@ export function TypesetPage({
   const rule = <div sx={styles.rule} />
 
   return (
-    <main sx={styles.page}>
+    <main sx={stage.page}>
       <div sx={styles.docs}>
         <div sx={styles.docsCard}>
           <TypesetDocs params={params} />
@@ -488,7 +463,7 @@ export function TypesetPage({
       </div>
 
       <section
-        sx={[field.base, field.lagoon, styles.preview]}
+        sx={[field.base, field.lagoon, stage.field]}
         aria-label="The preview"
       >
         {hydrated ? (
@@ -496,7 +471,7 @@ export function TypesetPage({
             ref={frame}
             title="Typeset preview"
             src={src}
-            sx={styles.frame}
+            sx={stage.frame}
           />
         ) : null}
         <div sx={styles.toolbar}>
