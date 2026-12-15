@@ -172,10 +172,10 @@ push hook runs too, and reaches the app's binaries from the root with
 
 The known pitfalls and their fixes (a popup losing a section's theme, a select left behind on
 scroll, a link announced as a button, a scroll area that will not cap its height, the lint rule
-that flags the components, formatting the installed files, a command menu that finds nothing, a
-type check that fails before the first build, tests that load the framework twice, colours that
-stay in the old mode in a headless browser, a built Analog page asking for Angular's runtime
-compiler):
+that flags the components, formatting the installed files, a command menu that finds nothing, an
+Angular combobox's value typed as an item or a list, a type check that fails before the first
+build, tests that load the framework twice, colours that stay in the old mode in a headless
+browser, a built Analog page asking for Angular's runtime compiler):
 `references/pitfalls.md`. Tests: `references/testing.md`.
 
 Letting an AI agent use the page you build: the `kirana-ui-agent` skill.

@@ -757,6 +757,63 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 ## API Reference
 
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See Kirana Primitives' [Combobox](/docs/primitives/components/combobox) for the parts it is built on. The combobox takes the type of its `items` (`Value`): its value is an item, or with `multiple` a list of them, and its highlighted item an item, with no cast.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana -->
+
+| Prop                                          | Type                                                                  |
+| --------------------------------------------- | --------------------------------------------------------------------- |
+| `items`                                       | `Value[]`, or groups of them: `{ value, items: Value[] }[]`           |
+| `value`, `defaultValue`                       | `Value \| null`; with `multiple`, `Value[]`                           |
+| `onValueChange`                               | `(value: Value \| null, details) => void`; with `multiple`, `Value[]` |
+| `highlightedValue`, `defaultHighlightedValue` | `Value \| null`                                                       |
+| `onHighlightedValueChange`                    | `(value: Value \| null, details) => void`                             |
+| `itemToStringLabel`, `itemToStringValue`      | `(item: Value) => string`                                             |
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+| Prop or event                                            | Type                                                        |
+| -------------------------------------------------------- | ----------------------------------------------------------- |
+| `items`                                                  | `Value[]`, or groups of them: `{ value, items: Value[] }[]` |
+| `v-model`, `default-value`                               | `Value \| null`; with `multiple`, `Value[]`                 |
+| `v-model:highlighted-value`, `default-highlighted-value` | `Value \| null`                                             |
+| `@highlighted-value-change`                              | `(value: Value \| null, details) => void`                   |
+| `item-to-string-label`, `item-to-string-value`           | `(item: Value) => string`                                   |
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,solid/kirana -->
+
+| Prop                                          | Type                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------- |
+| `items`                                       | `Value[]`, or groups of them: `{ value, items: Value[] }[]`               |
+| `value`, `defaultValue`                       | `Value \| null`; with `multiple`, `Value[]`                               |
+| `onValueChange`                               | `(details: { value: Value \| null }) => void`; with `multiple`, `Value[]` |
+| `highlightedValue`, `defaultHighlightedValue` | `Value \| null`                                                           |
+| `onHighlightedValueChange`                    | `(value: Value \| null, details) => void`                                 |
+| `itemToStringLabel`, `itemToStringValue`      | `(item: Value) => string`                                                 |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+| Input or output                                     | Type                                                        |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| `[items]`                                           | `Value[]`, or groups of them: `{ value, items: Value[] }[]` |
+| `[(value)]`, `[defaultValue]`                       | `Value \| null`; with `[multiple]="true"`, `Value[]`        |
+| `[(highlightedValue)]`, `[defaultHighlightedValue]` | `Value \| null`                                             |
+| `[itemToStringLabel]`, `[itemToStringValue]`        | `(item: Value) => string`                                   |
+
+Angular's compiler reads `Value` from `[items]` alone, so items written `as const` make the value one of those literals. It reads a list only from a literal `[multiple]="true"`: with the bare `multiple` attribute, or a bound boolean, `(valueChange)` is typed as either an item or a list.
+
+<!-- ::end:only -->
+
 <!-- ::start:only react/base -->
 
 See the [Base UI](https://base-ui.com/react/components/combobox#api-reference) documentation for more information.

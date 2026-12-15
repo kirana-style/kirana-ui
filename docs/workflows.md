@@ -912,6 +912,10 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   takes `multiple` as the primitives' `values` and hands `SelectValue`'s slot
   `{ value, items }` as the Ark UI twin does; the combobox keeps Base UI's
   items-driven API on the primitives' list, which filters by each item's text.
+  The combobox is generic in its items, as on every Kirana Primitives base
+  (`<script setup lang="ts" generic="Value, Multiple …">`): a prop typed by a
+  type parameter alone is given no runtime type, so Vue would hand a bare
+  `multiple` over as `""`; typed `Multiple & boolean`, it is cast to `true`.
 - **Svelte on Kirana Primitives** starts from the Bits UI base, whose parts
   already turn the Ark UI twin's props into a library with a `child` snippet:
   `@kirana-ui/svelte`'s parts take `child({ props, state })` as Bits' do, so
@@ -946,7 +950,12 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   be put around the caller's element by an attribute: the registry's part is a
   component whose template draws it around `<ng-content />`, its own element
   `display: contents` (`ui/dialog.ts` is the pattern). A model's change output
-  is typed with `undefined` (`openChange.emit(!!$event)`).
+  is typed with `undefined` (`openChange.emit(!!$event)`). A directive generic
+  in its items (`kuiCombobox`) reads them from one input, `[items]`, and every
+  other input that holds an item takes `NoInfer`: Angular's compiler gives each
+  input the element does not bind `any`, and one `any` makes the items `any`.
+  The primitives' own root is `any` in a template for that reason, so the
+  registry's directive tells its events again, typed.
 - **Angular on ui-sdk** keeps Angular on Kirana Primitives' directives (its
   examples, blocks and charts are the same files), each taking ui-sdk's part
   (`@ui-sdk/angular`) through `hostDirectives`; a structural ui-sdk part (a
@@ -1059,6 +1068,15 @@ preview builds, one base at a time (`apps/preview-vue/tsconfig.vue-ark.json`,
 `-reka`, `-uisdk`, `-kirana`: one program for every base outgrew Node's default
 heap), as `vp check` checks React's; `svelte-check` does the same for Svelte's
 (`apps/preview-svelte/tsconfig.svelte-ark.json`, `-bits`, `-uisdk`, `-kirana`).
+
+A Kirana Primitives base's type checks are `apps/preview-<app>/test/types/kirana/`:
+components never mounted, which hold what a caller's types make of a part (the
+combobox typed by its items, a wrong type refused under `@ts-expect-error`, or
+`@vue-expect-error` in a Vue template). Angular's templates have no such
+comment, so its checks hand each event to a method that takes only the exact
+type. Each framework's own checker reads them: `vue-tsc` and `svelte-check`
+through the base's tsconfig, `vp check` for Solid's, and the Angular build's
+`ngc` through `tsconfig.app.json`.
 
 ### Following upstream
 

@@ -1,4 +1,5 @@
 import { Combobox as ComboboxPrimitive } from "@kirana-ui/solid/combobox"
+import type { RootProps } from "@kirana-ui/solid/combobox"
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import {
@@ -62,35 +63,48 @@ function useCombobox() {
   return context
 }
 
+/** A group of a root's items, as Base UI names it: what the group is, and what it holds. */
+type ComboboxGroupItems<Value> = { value: unknown; items: readonly Value[] }
+/** What is chosen: one item (`null` for none), or a list of them in a `multiple` combobox. */
+type Chosen<Value, Multiple> = Multiple extends true ? Value[] : Value | null
+/** The primitives' root, which holds the items as `unknown`. */
+type PrimitiveRoot = RootProps<unknown, boolean>
+/** The primitives' highlight, passed on: the item Enter chooses, by the items' type. */
+type Highlight<Value> = Pick<
+  RootProps<Value>,
+  "highlightedValue" | "defaultHighlightedValue" | "onHighlightedValueChange"
+>
+
 /**
  * Kirana Primitives' combobox, taking Base UI's items-driven API as every Solid base does: `items`
  * (strings, objects with a `label` and `value`, or groups with their own `items`) go to
  * `ComboboxList` and `ComboboxCollection`, which draw each through their `children` function (the
  * primitives show the ones whose text matches what is typed), and their labels to the primitives'
  * `items`, so the input shows a chosen item before the list opens; a value or a list of them
- * (`multiple`), the items themselves; `autoHighlight`.
+ * (`multiple`), the items themselves, typed by them (`Value`); `autoHighlight`.
  */
-function Combobox(props: {
-  items?: readonly unknown[]
-  defaultValue?: unknown
-  /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
-  value?: unknown
-  onValueChange?: (details: { value: unknown }) => void
-  multiple?: boolean
-  autoHighlight?: boolean
-  disabled?: boolean
-  // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
-  // oxlint-disable-next-line no-explicit-any
-  itemToStringLabel?: (item: any) => string
-  /** Base UI's object values' keys: the text a form is sent for each. */
-  // oxlint-disable-next-line no-explicit-any
-  itemToStringValue?: (item: any) => string
-  children?: JSX.Element
-  [attribute: string]: unknown
-}) {
+function Combobox<Value, Multiple extends boolean | undefined = false>(
+  props: {
+    /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
+    items?: readonly (Value | ComboboxGroupItems<Value>)[]
+    defaultValue?: Chosen<Value, Multiple>
+    /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
+    value?: Chosen<Value, Multiple>
+    onValueChange?: (details: { value: Chosen<Value, Multiple> }) => void
+    multiple?: Multiple
+    autoHighlight?: boolean
+    disabled?: boolean
+    itemToStringLabel?: (item: Value) => string
+    /** Base UI's object values' keys: the text a form is sent for each. */
+    itemToStringValue?: (item: Value) => string
+    children?: JSX.Element
+    [attribute: string]: unknown
+  } & Highlight<Value>
+) {
   const local = merge(props, {
+    // The parts hold the items as `unknown`: a part cannot know `Value`.
     get items() {
-      return props.items ?? ([] as readonly unknown[])
+      return (props.items ?? []) as readonly unknown[]
     },
     get multiple() {
       return props.multiple ?? false
@@ -113,6 +127,7 @@ function Combobox(props: {
     "disabled",
     "itemToStringLabel",
     "itemToStringValue",
+    "onHighlightedValueChange",
     "children"
   )
   const isGroup = (item: unknown): item is { items: unknown[] } =>
@@ -120,7 +135,7 @@ function Combobox(props: {
     item !== null &&
     Array.isArray((item as { items?: unknown }).items)
   const label = (item: unknown) =>
-    local.itemToStringLabel?.(item) ??
+    local.itemToStringLabel?.(item as Value) ??
     (typeof item === "object" && item !== null && "label" in item
       ? String((item as { label: unknown }).label)
       : String(item))
@@ -129,6 +144,11 @@ function Combobox(props: {
       .flatMap((item) => (isGroup(item) ? item.items : [item]))
       .map((item) => ({ value: item, label: label(item) }))
   )
+  // The primitives' root holds the items as `unknown`; they are the caller's own, so `Value`.
+  const toStringValue = () =>
+    local.itemToStringValue as PrimitiveRoot["itemToStringValue"]
+  const highlightMoved = () =>
+    local.onHighlightedValueChange as PrimitiveRoot["onHighlightedValueChange"]
 
   const list = (v: unknown) =>
     v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]
@@ -142,7 +162,7 @@ function Combobox(props: {
   )
   const report = (next: unknown) => {
     setOwn(list(next))
-    local.onValueChange?.({ value: next })
+    local.onValueChange?.({ value: next as Chosen<Value, Multiple> })
   }
 
   const [chips, setChips] = createSignal(false)
@@ -168,7 +188,8 @@ function Combobox(props: {
             items={labels()}
             value={selected()[0] ?? null}
             onValueChange={(next) => report(next)}
-            itemToStringValue={local.itemToStringValue}
+            itemToStringValue={toStringValue()}
+            onHighlightedValueChange={highlightMoved()}
             autoHighlight={local.autoHighlight}
             disabled={local.disabled}
             {...rest}
@@ -182,7 +203,8 @@ function Combobox(props: {
           items={labels()}
           value={selected()}
           onValueChange={(next) => report(next)}
-          itemToStringValue={local.itemToStringValue}
+          itemToStringValue={toStringValue()}
+          onHighlightedValueChange={highlightMoved()}
           autoHighlight={local.autoHighlight}
           disabled={local.disabled}
           {...rest}
