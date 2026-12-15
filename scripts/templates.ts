@@ -7,16 +7,11 @@
  *
  *   bun scripts/templates.ts [<out dir>]   # what `vp run templates` runs; default the site's static files
  *
- * Kirana's and Vite+'s releases are this repository's (the catalog in package.json).
+ * What a project has in common with this repository (Kirana, Vite+ and what it carries, Biome,
+ * Node.js, the CI workflow's actions) is at this repository's version (`own-versions.ts`).
  */
 import { listedOptions } from "../packages/create/src/options"
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs"
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { gzipSync } from "node:zlib"
 
@@ -31,19 +26,11 @@ import { composeProject, packedManagers } from "../packages/create/src/compose"
 import { tar } from "../packages/create/src/tar"
 import { siteStatic } from "../packages/vite-config/site-output.js"
 import { formatSkeleton, formatterVersions } from "./format-skeleton"
+import { ownVersions } from "./own-versions"
 
-const ROOT = join(import.meta.dirname, "..")
 const out = join(process.argv[2] ?? siteStatic, TEMPLATES_PATH)
 
-const catalog = (
-  JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
-    workspaces: { catalog: Record<string, string> }
-  }
-).workspaces.catalog
-const versions = {
-  kirana: catalog["@kirana-style/core"]!,
-  vitePlus: catalog["vite-plus"]!,
-}
+const versions = ownVersions()
 
 if (existsSync(out)) rmSync(out, { recursive: true })
 mkdirSync(out, { recursive: true })

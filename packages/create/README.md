@@ -36,16 +36,22 @@ declaration unlinked, which would ask for Angular's runtime compiler in the brow
 Each skeleton is packed in its own formatter's layout: `scripts/format-skeleton.ts` writes its files to a
 folder, runs the tooling's formatter there with the skeleton's settings (Prettier, Oxfmt, Biome, or Oxfmt
 with Vite+'s `fmt` options) and packs what it leaves, so a new project's `format:check` passes on what the
-template wrote. The formatters are this repository's development dependencies at the skeletons' releases
-(`versions.ts`); the step fails when one has moved apart.
+template wrote. Prettier and Biome are this repository's development dependencies, and Oxfmt is the one Vite+
+carries; the step fails when Prettier is of another major than the skeletons'.
 
 A project Vite+ checks (as its tooling, alone or in its monorepo) is run with Vite+ throughout:
 `.node-version` (`NODE_VERSION`) and `packageManager` (filled by `init`) for `vp` to read,
 `prepare: vp config` with `.vite-hooks/pre-commit` (`vp staged`) and `pre-push` (`vp run prepush`),
 and in `vite.config.ts` the `staged` block and the `prepush` task over the `check`, `styles`,
 `typecheck` and `build` scripts (`vitePlusOptions`). Its README and `AGENTS.md` write `vpr <script>`
-and, in a monorepo, `vp -C apps/web exec …` from the root (`runner` in `guide.ts`). `versions.ts`'s
-`vite-plus` and core move with each Vite+ release, with this repository's own.
+and, in a monorepo, `vp -C apps/web exec …` from the root (`runner` in `guide.ts`).
+
+What a project has in common with this repository is at this repository's version, filled in as the
+skeletons are packed (`Versions` in `versions.ts`, read by `scripts/own-versions.ts`): Kirana, Vite+ and
+its Vite, the Oxlint and Oxfmt it carries, Biome, Node.js and the CI workflow's actions. A pull request
+that moves one here moves every new project with it; the other packages' ranges are `versions.ts`'s.
+`bun scripts/skeleton-versions.ts` moves those to each package's newest release within its major, and names
+the majors they do not take.
 
 Every project has a `styles` script (`kirana-style check`; over `apps packages` at a workspace's
 root, which has no `kirana.config.ts`) and a `.vscode/` for its tooling (`editorFiles`).

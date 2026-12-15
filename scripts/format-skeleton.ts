@@ -23,35 +23,22 @@ import type { Skeleton } from "../packages/create/src/compose"
 import { APPS } from "../packages/create/src/apps"
 import { vitePlusFmt } from "../packages/create/src/tooling"
 import { VERSIONS } from "../packages/create/src/versions"
+import { carried } from "./own-versions"
 
 const ROOT = join(import.meta.dirname, "..")
 const BIN = join(ROOT, "node_modules", ".bin")
 
-/** The formatter's package per tooling; Vite+ formats with the Oxfmt it carries. */
-const FORMATTERS = {
-  eslint: ["prettier", "prettier-plugin-svelte"],
-  oxlint: ["oxfmt"],
-  biome: ["@biomejs/biome"],
-  "vite-plus": ["oxfmt"],
-} as const
+/** Oxfmt, which Vite+ carries: what it formats with, and what an Oxlint project installs. */
+const OXFMT = carried("oxfmt").bin
 
-/** Fails when an installed formatter is not of the release line the skeletons install. */
+/** Fails when Prettier here is not of the release line the skeletons install. */
 export function formatterVersions(): void {
-  for (const name of new Set(Object.values(FORMATTERS).flat())) {
-    const wanted = VERSIONS[name].replace(/^[\^~]/, "")
+  for (const name of ["prettier", "prettier-plugin-svelte"] as const) {
     const { version } = JSON.parse(
       readFileSync(join(ROOT, "node_modules", name, "package.json"), "utf8")
     ) as { version: string }
-    // A caret's line is the major, a tilde's and a 0.x release's the minor.
-    const line = (release: string) =>
-      release
-        .split(".")
-        .slice(
-          0,
-          VERSIONS[name].startsWith("^") && !wanted.startsWith("0.") ? 1 : 2
-        )
-        .join(".")
-    if (line(version) !== line(wanted))
+    const major = (release: string) => release.replace(/^\^/, "").split(".")[0]
+    if (major(version) !== major(VERSIONS[name]))
       throw new Error(
         `${name} is ${version} here and ${VERSIONS[name]} in the skeletons: move them together (package.json, packages/create/src/versions.ts)`
       )
@@ -101,7 +88,7 @@ export async function formatSkeleton(
         )
         break
       case "oxlint":
-        await run([join(BIN, "oxfmt")], folder)
+        await run([OXFMT], folder)
         break
       case "vite-plus": {
         // `vp fmt` would evaluate `vite.config.ts`, whose plugins are not installed here: Oxfmt
@@ -111,7 +98,7 @@ export async function formatSkeleton(
           settings,
           JSON.stringify(vitePlusFmt(APPS[skeleton.template]))
         )
-        await run([join(BIN, "oxfmt")], folder)
+        await run([OXFMT], folder)
         rmSync(settings)
         break
       }

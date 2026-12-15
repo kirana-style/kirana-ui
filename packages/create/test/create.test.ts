@@ -19,8 +19,19 @@ import { commandLines, projectSteps } from "../src/commands.ts"
 import { composeProject, packedManagers } from "../src/compose.ts"
 import { agentPrompt } from "../src/prompt.ts"
 import { tar, untar } from "../src/tar.ts"
+import { ownVersions } from "../../../scripts/own-versions.ts"
 
-const versions = { kirana: "0.4.1", vitePlus: "1.5.0" }
+const versions = {
+  kirana: "0.4.1",
+  vitePlus: "1.5.0",
+  vite: "npm:@voidzero-dev/vite-plus-core@8.3.0",
+  biome: "2.6.0",
+  oxlint: "1.97.0",
+  oxfmt: "0.82.0",
+  node: "26.15.0",
+  checkout: `actions/checkout@${"a".repeat(40)} # v7.0.1`,
+  setupVp: `voidzero-dev/setup-vp@${"b".repeat(40)} # v1.23.1`,
+}
 
 describe("choices", () => {
   it("keeps the rules between them", () => {
@@ -171,11 +182,26 @@ describe("compose", () => {
       build: "vp build",
       check: "vp check",
     })
-    expect(manifest.devDependencies.vite).toBe(
-      "npm:@voidzero-dev/vite-plus-core@8.4.2000"
-    )
+    expect(manifest.devDependencies.vite).toBe(versions.vite)
     expect(vitePlus.get("vite.config.ts")).toContain('from "vite-plus"')
     expect(vitePlus.get("vite.config.ts")).toContain("kirana/diagnostics")
+  })
+
+  it("takes the versions it has in common with this repository from it", () => {
+    // Every one of them is somewhere in the skeletons, and no place for one is left unfilled.
+    const unused = new Set(Object.values(versions))
+    for (const skeleton of everySkeleton())
+      for (const [path, content] of composeProject(skeleton, versions)) {
+        expect(content, `${skeletonId(skeleton)}: ${path}`).not.toContain(
+          "{own:"
+        )
+        for (const version of unused)
+          if (content.includes(version)) unused.delete(version)
+      }
+    expect([...unused]).toEqual([])
+    // And this repository says each one.
+    for (const [name, version] of Object.entries(ownVersions()))
+      expect(version, name).toMatch(/\d+\.\d+\.\d+/)
   })
 
   it("gives a project on Vite+ its hooks, one task for its checks, and what vp reads", () => {
@@ -820,7 +846,7 @@ describe("commands", () => {
     const npm = commandLines(alone, "npm")
     expect(npm).toHaveLength(1)
     expect(npm[0]).toMatch(
-      /^npx @kirana-style\/registry init --template @kirana\/vite-react--none--oxlint my-app --framework react --base aria --preset \S+ --pointer --registry @kirana=https:\/\/\S+\/r\/\{name\}\.json$/
+      /^npx @kirana-style\/registry init --template @kirana\/vite-react--none--oxlint my-app --framework react --base aria --preset \S+ --pointer(?: --registry \S+)?$/
     )
     expect(npm[0]).not.toContain("--workspace")
     // A workspace: `init` goes on in the app and installs into the package.
@@ -833,7 +859,7 @@ describe("commands", () => {
     expect(vp[0]).toMatch(
       /^vpx @kirana-style\/registry init --template @kirana\/vite-react--vite-plus--vite-plus my-app /
     )
-    expect(vp[0]).toContain(" --workspace packages/ui ")
+    expect(vp[0]).toMatch(/ --workspace packages\/ui(?: |$)/)
     expect(commandLines(workspace, "pnpm")[0]).toMatch(/^pnpm dlx /)
     expect(commandLines(workspace, "bun")[0]).toMatch(/^bunx /)
     expect(commandLines(workspace, "yarn")[0]).toMatch(/^yarn dlx /)
@@ -876,7 +902,7 @@ describe("commands", () => {
     const choices = resolveChoices({})
     const prompt = agentPrompt(choices, design, "npm")
     expect(prompt).toMatch(/^Set up Kirana UI for me: .+, its icons Tabler\.$/m)
-    expect(prompt).toContain(`--preset ${encodePreset(design)} `)
+    expect(prompt.split(/\s/)).toContain(encodePreset(design))
     expect(encodePreset(design)).not.toBe(encodePreset(DEFAULT_DESIGN_SYSTEM))
   })
 

@@ -1,10 +1,16 @@
-# Updates arrive as pull requests, grouped so a week's updates are one review, not twenty.
+# At most three pull requests a week: the actions, what is minor or a patch, and what is major.
+# What moves by hand is left out, with why. Security updates do not wait for any of this.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    # A release is a week old before it is proposed: what is wrong with one is found by then, and
+    # the next release does not replace the pull request the day after.
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci
     groups:
@@ -15,18 +21,29 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: deps
     ignore:
+      # The family's own packages move the day they are released, by hand, each family at one
+      # version: `bun scripts/use-kirana.ts` for Kirana; for Kirana Primitives, the pages and the
+      # skill generated from them too.
+      - dependency-name: "@kirana-style/*"
+      - dependency-name: "kirana-style"
+      - dependency-name: "@kirana-ui/*"
       # Vite+ fixes the versions of what it bundles: the `vite` alias to its core moves with
       # `vite-plus`, through its own upgrade (`vp migrate`), never one by one.
       - dependency-name: "vite-plus"
       - dependency-name: "vite"
-      # vue-tsc 3.3 reads some of the Vue blocks' and examples' template bindings as refs (TS2339
-      # "Property 'value' does not exist" on a `styles` object, 96 errors); `apps/preview-vue`
-      # keeps 3.2 until that is reduced and reported upstream.
-      - dependency-name: "vue-tsc"
-        versions: [">=3.3.0"]
+      # The Angular, Vue and Svelte previews stay on TypeScript 6: their compilers read its
+      # JavaScript API, which 7 does not have. The rest of the workspace is on 7 (the catalog).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Angular's compiler asks for one exact Babel, and its linker, which the Angular preview runs
+      # through it, is not typed for another: it moves when `@angular/compiler-cli` asks for a new one.
+      - dependency-name: "@babel/core"
       # Solid's majors are chosen per base, not per release: Ark UI's base and its preview run
       # Solid 1, the ui-sdk and Kirana Primitives bases Solid 2 in an app of their own. An update gives a
       # package one version in every workspace, so it moved the Solid 2 app back to Solid 1 and
@@ -42,10 +59,7 @@ updates:
       # app): they are bumped by hand, all at once.
       - dependency-name: "@ui-sdk/*"
     groups:
-      # Every Kirana package at one version, the one scripts/use-kirana.ts pins.
-      kirana:
-        patterns:
-          - "@kirana-style/*"
-          - "kirana-style"
       minor-and-patch:
         update-types: [minor, patch]
+      major:
+        update-types: [major]

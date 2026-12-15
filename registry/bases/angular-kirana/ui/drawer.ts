@@ -16,6 +16,7 @@ import {
   KpDialogPortal,
   KpDialogTitle,
   KpDialogTrigger,
+  hostInputs,
 } from "@kirana-ui/angular"
 import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
@@ -51,9 +52,7 @@ class Drawer {
   readonly hasSnapPoints = computed(() => !!this.#root.snapPoints()?.length)
 
   constructor() {
-    // Kirana Primitives' dialog is a drawer when its element has `kpDrawer`, an attribute a directive
-    // that hosts it cannot give: told here, before it starts.
-    Object.assign(this.#root, { drawer: true })
+    hostInputs(KpDialog, { kpDrawer: () => true })
   }
 }
 
