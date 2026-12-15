@@ -79,13 +79,15 @@ const list = (value: unknown): unknown[] =>
       ? [...(value as unknown[])]
       : [value]
 
-/** What the registry's root gives its state: its inputs, read where they are needed. */
+/**
+ * What the registry's root gives its state: its inputs, read where they are needed. The parts
+ * hold the items as `unknown`: a part cannot know the root's `Value`.
+ */
 type Source = {
   items: Signal<readonly unknown[]>
   defaultValue: Signal<unknown>
   value: Signal<unknown>
-  // oxlint-disable-next-line no-explicit-any
-  itemToStringLabel: Signal<((item: any) => string) | undefined>
+  itemToStringLabel: Signal<((item: never) => string) | undefined>
 }
 
 /** A combobox's state, which its parts share: its items, how one is named, and what is chosen. */
@@ -113,7 +115,8 @@ class ComboboxState {
 
   label(item: unknown): string {
     const own = this.source()?.itemToStringLabel()
-    if (own) return own(item)
+    // The item is one of the root's own, so its `itemToStringLabel` takes it.
+    if (own) return (own as (item: unknown) => string)(item)
     return typeof item === "object" && item !== null && "label" in item
       ? String((item as { label: unknown }).label)
       : String(item)
@@ -135,12 +138,34 @@ const IN_CONTENT = new InjectionToken<boolean>("kui combobox in content")
 
 const useCombobox = () => inject(COMBOBOX)
 
+/** A group of a root's items, as Base UI names it: what the group is, and what it holds. */
+type ComboboxGroupItems<Value> = { value: unknown; items: readonly Value[] }
+/**
+ * What is chosen: one item (`null` for none), or a list of them in a `multiple` combobox; either,
+ * where `multiple` is a bare attribute or a bound boolean. Angular's compiler gives an input the
+ * element does not bind `any`, so `Multiple` is `any` where `multiple` is left out: one item.
+ */
+type Chosen<Value, Multiple> = unknown extends Multiple
+  ? Value | null
+  : Multiple extends true
+    ? Value[]
+    : Value | null
+
 /**
  * The combobox: `<ng-container kuiCombobox [items]="…" [(value)]="…">` around its input (or
  * trigger) and content, drawing no element, as Base UI's root; `multiple`, `autoHighlight` and
  * `disabled` are Kirana Primitives' own. Kirana Primitives' root is given the labels of its items as its `items`,
  * and its `defaultValue` as one value or, with `multiple`, a list.
  * `#combo="kuiCombobox"` reads its state, `combo.selected()` the chosen items.
+ *
+ * Typed by its items (`Value`), which Angular's compiler reads from `[items]` alone. The compiler
+ * gives every input the element does not bind `any`, and one `any` makes the items `any`: so every
+ * other input that holds an item takes `NoInfer`. Kirana Primitives' root, whose inputs that hold
+ * an item all infer it, is `any` in a template for that reason; its events are told here again,
+ * as the items' type. `[(value)]` and `(valueChange)` hold an item or `null`, and with
+ * `[multiple]="true"` a list of them; with the bare `multiple` attribute, or a bound boolean,
+ * either. `[(highlightedValue)]` and `[defaultHighlightedValue]`, Kirana Primitives' own, hold an
+ * item too.
  */
 @Directive({
   selector: "[kuiCombobox]",
@@ -153,17 +178,29 @@ const useCombobox = () => inject(COMBOBOX)
     },
   ],
 })
-class Combobox {
-  readonly items = input<readonly unknown[]>([])
-  readonly defaultValue = input<unknown>()
-  readonly value = input<unknown>()
-  readonly valueChange = output<unknown>()
-  // `any`: a caller's callback takes its own items' type.
-  // oxlint-disable-next-line no-explicit-any
-  readonly itemToStringLabel = input<(item: any) => string>()
+class Combobox<Value, Multiple extends boolean = false> {
+  /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
+  readonly items = input<readonly (Value | ComboboxGroupItems<Value>)[]>([])
+  readonly defaultValue = input<NoInfer<Chosen<Value, Multiple>>>()
+  readonly value = input<NoInfer<Chosen<Value, Multiple>>>()
+  readonly valueChange = output<Chosen<Value, Multiple>>()
+  /**
+   * Kirana Primitives' own `multiple`, which its root is given from the element: here it types
+   * the value, a list from a literal `[multiple]="true"`.
+   */
+  readonly multiple = input<Multiple | undefined, "" | Multiple | undefined>(
+    undefined,
+    { transform: (value) => booleanAttribute(value) as Multiple }
+  )
+  readonly itemToStringLabel = input<NoInfer<(item: Value) => string>>()
   /** Base UI's object values' keys: Kirana Primitives compares the values themselves, so taken only. */
-  // oxlint-disable-next-line no-explicit-any
-  readonly itemToStringValue = input<(item: any) => string>()
+  readonly itemToStringValue = input<NoInfer<(item: Value) => string>>()
+  /** The item Enter chooses, `null` for none: the caller's while it binds it. */
+  readonly highlightedValue = input<NoInfer<Value | null>>()
+  /** The item the list is on when it first opens with nothing typed, in place of the chosen one. */
+  readonly defaultHighlightedValue = input<NoInfer<Value | null>>()
+  /** The highlight moved: told `null` when no item is highlighted, as when the list closes. */
+  readonly highlightedValueChange = output<Value | null>()
   readonly state = inject(COMBOBOX)
   readonly selected = this.state.selected
 
@@ -178,18 +215,24 @@ class Combobox {
         root.multiple()
           ? list(this.defaultValue())
           : (this.defaultValue() ?? null),
+      highlightedValue: () => this.highlightedValue(),
+      defaultHighlightedValue: () => this.defaultHighlightedValue(),
     })
     // What is chosen, as Kirana Primitives reports it about to change (with `multiple`, the list there
-    // would then be), reported in the items' shape.
+    // would then be), reported in the items' shape. Kirana Primitives' root holds the items as
+    // `unknown`; they are the caller's own, so `Value`.
     root.valueChanged.subscribe(({ value }) => {
-      if (root.multiple()) {
-        state.chosen.set(list(value))
-        this.valueChange.emit(list(value))
-        return
-      }
       state.chosen.set(list(value))
-      this.valueChange.emit(value ?? null)
+      this.valueChange.emit(
+        (root.multiple() ? list(value) : (value ?? null)) as Chosen<
+          Value,
+          Multiple
+        >
+      )
     })
+    root.highlightedValueChanged.subscribe(({ value }) =>
+      this.highlightedValueChange.emit(value as Value | null)
+    )
     // A value the caller holds goes to Kirana Primitives'.
     effect(() => {
       const controlled = this.value()

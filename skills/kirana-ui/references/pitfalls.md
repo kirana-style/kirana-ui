@@ -76,6 +76,16 @@ as cmdk does. An item with `value="settings-01"` and the text "Settings" is not 
 `value` out, or pass `keywords`; for a ranking of your own, `shouldFilter={false}` on `Command`
 and filter the rows yourself.
 
+## A combobox's value is typed as an item or a list (Angular on Kirana Primitives)
+
+On the Kirana Primitives base a combobox takes the type of its items, on every framework:
+`[(value)]` and `(valueChange)` hold an item or `null`, or a list of items with `multiple`, and
+the highlighted item is an item. Angular's compiler reads the items' type from `[items]` alone,
+and a list only from a literal `[multiple]="true"`: with the bare `multiple` attribute, or a bound
+boolean, `(valueChange)` is either an item or a list. Write `[multiple]="true"`. Items written
+`as const` make the value one of those literals: hold it as that type
+(`(typeof frameworks)[number] | null`), or give the items a wider one (`readonly string[]`).
+
 ## A colour is right in light and wrong in dark
 
 Every colour is a `light-dark()` pair. A raw colour, or a token used for something it was not made

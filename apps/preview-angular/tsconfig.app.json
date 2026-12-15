@@ -22,8 +22,11 @@
     "strictTemplates": true
   },
   "files": ["src/main.ts"],
+  // `test/types/kirana` holds the Kirana Primitives base's type checks, which the build's `ngc`
+  // reads with the rest: what a caller's types make of its parts.
   "include": [
     "src/**/*.ts",
+    "test/types/kirana/**/*.ts",
     "../../registry/bases/angular-ng/**/*.ts",
     "../../registry/bases/angular-kirana/**/*.ts",
     "../../registry/bases/angular-uisdk/**/*.ts"
