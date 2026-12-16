@@ -1,12 +1,12 @@
 /**
  * `/sitemap.xml`: the pages the site's build wrote, every HTML file of its static files but the
- * previews, which are components on a bare page and say `noindex` (`apps/site/public/_headers`); and
- * the docs' other pages, which the Worker draws when they are asked for (every framework's but
- * React's: files for them all are past the number a Worker may hold), from the content's manifest.
+ * previews, which are components on a bare page and say `noindex` (`apps/site/public/_headers`).
  *
- * Each page that is a file is read for its canonical link, which must be its own address: one without,
- * or with another's, fails the build, since a search engine would leave it out or take it for a copy.
- * The others are the same route's (`routes/docs.$.tsx`).
+ * Each page is read for its canonical link, which must be its own address: a page without one, or
+ * with another's, fails the build, since a search engine would leave it out or take it for a copy.
+ * So does a docs page that is not a file: the Worker would draw it on each request, which takes more
+ * processing than Cloudflare's free plan allows when several readers come at once
+ * (`docsPages` in `apps/site/vite.config.ts`).
  *
  * Run with the site's `_redirects` (`scripts/redirects.ts`), by the `build` task after every app.
  */
@@ -51,7 +51,7 @@ export const docsAddresses = (documents: string) =>
     addressOf(`docs/${file}`).replace(/\/$/, "")
   )
 
-/** Writes the file beside the pages, the `docs` with them, and says how many it lists. */
+/** Writes the file beside the pages, every one of the `docs` among them, and says how many it lists. */
 export function writeSitemap(
   folder: string,
   docs: readonly string[] = []
@@ -70,7 +70,17 @@ export function writeSitemap(
     throw new Error(
       `sitemap: ${wrong.length} pages whose canonical link is not their own address:\n${wrong.slice(0, 20).join("\n")}`
     )
-  const all = [...new Set([...pages.map(addressOf), ...docs])].sort()
-  writeFileSync(join(folder, "sitemap.xml"), sitemap(all))
-  return all.length
+  // Once each: a layout's page is written twice, `blocks.html` and `blocks/index.html`.
+  const addresses = [...new Set(pages.map(addressOf))].sort()
+  const files = new Set(addresses)
+  const missing = docs.filter((address) => !files.has(address))
+  if (missing.length > 0)
+    throw new Error(
+      `sitemap: ${missing.length} docs pages the build wrote no file for:\n${missing
+        .slice(0, 20)
+        .map((address) => `  ${address}`)
+        .join("\n")}`
+    )
+  writeFileSync(join(folder, "sitemap.xml"), sitemap(addresses))
+  return addresses.length
 }

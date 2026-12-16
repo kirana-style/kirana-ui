@@ -14,6 +14,8 @@ import { defineAppConfig } from "@workspace/vite-config"
 import { designScript } from "@workspace/vite-config/preview"
 import { siteStatic } from "@workspace/vite-config/site-output"
 
+import { docsAddresses } from "../../scripts/sitemap"
+
 const REGISTRY = fileURLToPath(new URL("../../registry/", import.meta.url))
 const SITE = fileURLToPath(new URL(".", import.meta.url))
 
@@ -289,7 +291,20 @@ function previewsInDev(): Plugin {
 }
 
 // The site deploys as the Cloudflare Worker `ui` (cloudflare.config.ts), its pages prerendered into
-// the static files the Worker's assets serve: those reached from `/`, and the typeset previews.
+// the static files the Worker's assets serve: those reached from `/`, every docs page (below), and the
+// typeset previews.
+/**
+ * Every docs page, from the documents the `content` task wrote before the build: a page per
+ * framework and base is reached from `/` for React alone, the others from a menu or a table that
+ * links them once the page runs. Each must be a file: drawn by the Worker instead, a page takes more
+ * than the 10 ms of processing Cloudflare's free plan gives a request, and a few readers at once get
+ * its error 1102. `scripts/sitemap.ts` fails the build when one is missing.
+ */
+const docsPages = () => {
+  const documents = join(SITE, "src", "generated", "pages")
+  return existsSync(documents) ? docsAddresses(documents) : []
+}
+
 /**
  * Whether a path is one of the docs' shared URLs (`/docs/components/button`): a page whose source
  * lists `variants`, which redirects to the reader's framework and base (`routes/docs.$.tsx`), so
@@ -365,7 +380,7 @@ function docsGroups(): Plugin {
 export default defineAppConfig({
   cloudflare: true,
   prerender: true,
-  pages: TYPESET_PAGES,
+  pages: [...TYPESET_PAGES, ...docsPages()],
   dynamic: isSharedUrl,
   // Each framework's preview app writes its own pages (`@workspace/vite-config/preview`).
   elsewhere: [

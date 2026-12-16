@@ -16,7 +16,7 @@
  * rewrite's page is missing, or when the rules pass Cloudflare's limits for `_redirects` (2,000
  * static, 100 dynamic).
  *
- * Last, the site's sitemap, from the pages the build has left and the docs' manifest (`sitemap.ts`).
+ * Last, the site's sitemap, from the pages the build has left, the docs' manifest saying which must be there (`sitemap.ts`).
  *
  *   bun scripts/redirects.ts
  */

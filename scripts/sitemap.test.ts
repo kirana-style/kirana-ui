@@ -40,16 +40,18 @@ describe("sitemap", () => {
     const folder = built({
       "index.html": "/",
       "docs/cli.html": "/docs/cli",
+      "blocks.html": "/blocks",
+      "blocks/index.html": "/blocks",
       "preview/react/base/button-demo.html": undefined,
     })
-    expect(writeSitemap(folder)).toBe(2)
+    expect(writeSitemap(folder)).toBe(3)
     const text = readFileSync(join(folder, "sitemap.xml"), "utf8")
     expect(text).toContain(`<loc>${SITE}/</loc>`)
     expect(text).toContain(`<loc>${SITE}/docs/cli</loc>`)
     expect(text).not.toContain("preview")
   })
 
-  it("lists the docs the Worker draws too, each page once", () => {
+  it("fails on a docs page that is not a file", () => {
     const documents = folderFor("documents")
     mkdirSync(join(documents, "components/vue/ark"), { recursive: true })
     for (const file of ["index", "cli", "components/vue/ark/button"])
@@ -60,7 +62,13 @@ describe("sitemap", () => {
       "/docs/cli",
       "/docs/components/vue/ark/button",
     ])
-    expect(writeSitemap(built({ "docs/cli.html": "/docs/cli" }), docs)).toBe(3)
+    const files = { "docs.html": "/docs", "docs/cli.html": "/docs/cli" }
+    expect(() => writeSitemap(built(files), docs)).toThrow(
+      "1 docs pages the build wrote no file for:\n  /docs/components/vue/ark/button"
+    )
+    const button = "/docs/components/vue/ark/button"
+    const whole = built({ ...files, [`${button.slice(1)}.html`]: button })
+    expect(writeSitemap(whole, docs)).toBe(3)
   })
 
   it("fails on a page with no canonical link, or with another's", () => {
