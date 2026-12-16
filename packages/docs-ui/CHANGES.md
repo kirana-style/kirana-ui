@@ -333,3 +333,8 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   last one's box (`useSlidingPlate`). The sidebar's highlight no longer renders the sidebar on
   every hover. 44 KB gzip off every docs page.
 - **`::section-cards` reads each page's description from `pages`**, the nav listing titles alone.
+- **`rewrite` in docs-core's config**: a variant's page, once narrowed, changed for that variant
+  (here, its shared samples in its own language); what it throws is told for every page together.
+- **A comment inside a sample stays**: the notes for tools are dropped outside code fences alone.
+- **`::only` blocks nest**: a block inside another is narrowed from the inside out. The first
+  `::end:only` closed the outer one before, and the inner block's text stayed on every variant.

@@ -123,6 +123,8 @@ import {
 } from "@/components/ui/time-field"
 ```
 
+<!-- ::start:only react/kirana,solid/kirana -->
+
 ```tsx
 <TimeField locale="en-US" aria-label="Start time">
   <TimeFieldSegments>
@@ -131,6 +133,53 @@ import {
   <TimeFieldInput />
 </TimeField>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+```vue
+<template>
+  <TimeField locale="en-US" aria-label="Start time">
+    <TimeFieldSegments v-slot="{ segment }">
+      <TimeFieldSegment :segment="segment" />
+    </TimeFieldSegments>
+    <TimeFieldInput />
+  </TimeField>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana -->
+
+```svelte
+<TimeField locale="en-US" aria-label="Start time">
+  <TimeFieldSegments>
+    {#snippet children(segment)}
+      <TimeFieldSegment {segment} />
+    {/snippet}
+  </TimeFieldSegments>
+  <TimeFieldInput />
+</TimeField>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+```html
+<div kuiTimeField locale="en-US" aria-label="Start time">
+  <span
+    *kuiTimeFieldSegments="let segment"
+    kuiTimeFieldSegment
+    [segment]="segment"
+  ></span>
+  <input kuiTimeFieldInput />
+</div>
+```
+
+<!-- ::end:only -->
 
 ## API Reference
 

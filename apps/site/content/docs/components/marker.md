@@ -142,7 +142,7 @@ Marker
 
 - Inline marker, bordered row, and labeled separator variants
 - Decorative icon slot that is hidden from assistive tech
-- Polymorphic root via `render` for link and button markers
+- A root that can be a link or a button
 - Pairs with the [shimmer](/docs/utils/shimmer) for streaming status text
 - Customizable styling through the `className` prop on every part
 
@@ -200,7 +200,17 @@ Use `MarkerIcon` to render an icon alongside the content. Use `flex-col` to stac
 
 ## Links and Buttons
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 Turn a marker into a link or button with the `render` prop on `Marker`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Turn a marker into a link or button by writing `kuiMarker` on an `<a>` or a `<button>`.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="marker-link-button" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
@@ -271,7 +281,7 @@ A separator that carries text, such as a date or a section label, needs no role.
 
 ### Bordered Markers
 
-A bordered marker keeps the same semantics as the default marker. The bottom border is decorative, so choose `role="status"`, `render`, or no role based on the marker's purpose.
+A bordered marker keeps the same semantics as the default marker. The bottom border is decorative, so choose `role="status"`, a link or a button, or no role based on the marker's purpose.
 
 ```tsx
 <Marker variant="border">
@@ -296,7 +306,7 @@ A bordered marker keeps the same semantics as the default marker. The bottom bor
 
 ### Interactive Markers
 
-When a marker links or triggers an action, render it as a real `<button>` or `<a>` with the `render` prop so it is focusable and exposes the correct role. The accessible name comes from the marker text.
+When a marker links or triggers an action, make it a real `<button>` or `<a>`, so it is focusable and exposes the correct role. The accessible name comes from the marker text.
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 

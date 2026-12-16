@@ -97,6 +97,8 @@ You can replace the default spinner icon with any other icon by editing the `Spi
 
 <!-- ::preview item="spinner-custom" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 ```tsx
 import { props } from "@kirana-style/core"
 import { LoaderIcon } from "lucide-react"
@@ -121,8 +123,80 @@ function Spinner({
 export { Spinner }
 ```
 
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue title="components/ui/spinner/Spinner.vue"
+<script setup lang="ts">
+import { LoaderIcon } from "@lucide/vue"
+import { useSx } from "@kirana-style/core/vue"
+
+import { spinner } from "../spinner.styles"
+
+defineOptions({ inheritAttrs: false })
+
+const { sx, attrs } = useSx()
+</script>
+
+<template>
+  <LoaderIcon
+    role="status"
+    aria-label="Loading"
+    v-bind="attrs"
+    :sx="[spinner, sx]"
+  />
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte title="components/ui/spinner/Spinner.svelte"
+<script lang="ts">
+  import { LoaderIcon } from "@lucide/svelte"
+  import type { Sx } from "@kirana-style/core"
+  import type { ClassValue } from "svelte/elements"
+
+  import { spinner } from "../spinner.styles"
+
+  let {
+    class: className,
+    ...rest
+  }: { class?: ClassValue | null; [attribute: string]: unknown } = $props()
+</script>
+
+<LoaderIcon
+  role="status"
+  aria-label="Loading"
+  {...rest}
+  sx={[spinner, className as Sx]}
+/>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+In `components/ui/spinner.tsx`, draw another icon where the spinner's is, with the same `role`,
+`aria-label` and style.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+In `components/ui/spinner.ts`, put another icon's `<svg>` in the template, with the same `width`,
+`height` and `aria-hidden`: the spinner is the `<svg kuiSpinner>` around it, which turns.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 The icon takes its style as `props(…)`, not `sx`: it is a component from a package, which does not
 read `sx`.
+
+<!-- ::end:only -->
 
 ## Size
 

@@ -260,13 +260,13 @@ InputOTP
 
 ## Pattern
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 Use the `pattern` prop to define a custom pattern for the OTP input.
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/base,react/aria,react/uisdk,vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk,angular/ng -->
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 ```tsx
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
@@ -278,21 +278,31 @@ import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
 <!-- ::end:only -->
 
-<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana -->
-
-On Kirana Primitives the input takes `type` in place of `pattern` (`numeric`, `alphabetic` or `alphanumeric`, the primitive's `validationType`), letters and digits when it is left out.
-
-<!-- ::end:only -->
-
-<!-- ::start:only angular/kirana -->
-
-On Kirana Primitives the input takes `type` in place of `pattern` (`numeric`, `alphabetic` or `alphanumeric`, the primitive's `validationType`), any character when it is left out (`text`).
-
-<!-- ::end:only -->
-
 <!-- ::start:only react/kirana -->
 
 On Kirana Primitives the patterns come with the component: `import { REGEXP_ONLY_DIGITS_AND_CHARS } from "@/components/ui/input-otp"`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+Use `type` to say what the input takes: `"numeric"`, `"alphabetic"` or `"alphanumeric"`, letters and digits when it is left out.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `type` to say what the input takes: `"numeric"`, `"alphabetic"` or `"alphanumeric"`, any character when it is left out.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+```tsx
+<InputOTP maxLength={6} type="numeric">
+  ...
+</InputOTP>
+```
 
 <!-- ::end:only -->
 
@@ -312,7 +322,29 @@ Use the `disabled` prop to disable the input.
 
 ## Controlled
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 Use the `value` and `onChange` props to control the input value.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `v-model` to control the input value.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+Use the `value` and `onValueChange` props to control the input value: `onValueChange` is given `{ value }`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `[(value)]` to control the input value.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="input-otp-controlled" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 

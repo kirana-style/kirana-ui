@@ -158,7 +158,7 @@ BubbleGroup
 - Start and end alignment for sender and receiver bubbles
 - Reactions that anchor to the bubble edge with configurable side and alignment
 - Bubbles size to their content, up to 80% of the container width
-- Polymorphic content via `render` for link and button bubbles
+- Content that can be a link or a button
 - Customizable styling through the `sx` prop on every part
 
 ## Variants
@@ -208,7 +208,17 @@ BubbleGroup
 
 ## Links and Buttons
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 You can turn a bubble into a link or button by using the `render` prop on `BubbleContent`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+You can turn a bubble into a link or button by writing `kuiBubbleContent` on an `<a>` or a `<button>`.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="bubble-link-button" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
@@ -298,7 +308,7 @@ When reactions are interactive, render buttons instead and give icon-only button
 
 ### Interactive Bubbles
 
-When a bubble is clickable, render it as a real `<button>` or `<a>` with the `render` prop so it is focusable and exposes the correct role. `BubbleContent` ships a visible focus ring for interactive elements, and the accessible name comes from the bubble text. No extra label is needed.
+When a bubble is clickable, make it a real `<button>` or `<a>`, so it is focusable and exposes the correct role. `BubbleContent` ships a visible focus ring for interactive elements, and the accessible name comes from the bubble text. No extra label is needed.
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 

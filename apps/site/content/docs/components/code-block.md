@@ -429,11 +429,13 @@ To set the direction, see [Right to left](/docs/design-system/rtl). Code always 
 
 ## Syntax Highlighting
 
-`useHighlightedCode` highlights with [TanStack Highlight](https://tanstack.com/highlight) (MIT), in place of shadcn/ui's Shiki, and returns one React node per line for `CodeBlockLine`. Add it beside the code block:
+`useHighlightedCode` highlights with [TanStack Highlight](https://tanstack.com/highlight) (MIT), in place of shadcn/ui's Shiki, and returns the code's lines, each for a `CodeBlockLine`. Add it beside the code block:
 
 <!-- ::installation name="use-highlighted-code" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng" -->
 
 <!-- ::preview item="code-block-highlighting" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx showLineNumbers
 const lines = useHighlightedCode(code, "json")
@@ -446,6 +448,103 @@ const lines = useHighlightedCode(code, "json")
   </CodeBlockContent>
 </CodeBlock>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { HighlightedLine, useHighlightedCode } from "@/lib/use-highlighted-code"
+
+const lines = useHighlightedCode(code, "json")
+</script>
+
+<template>
+  <CodeBlock>
+    <CodeBlockContent>
+      <CodeBlockLine v-for="(line, index) in lines" :key="index">
+        <HighlightedLine :tokens="line" />
+      </CodeBlockLine>
+    </CodeBlockContent>
+  </CodeBlock>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte showLineNumbers
+<script lang="ts">
+  import {
+    HighlightedLine,
+    useHighlightedCode,
+  } from "@/lib/use-highlighted-code"
+
+  const lines = $derived(useHighlightedCode(code, "json"))
+</script>
+
+<CodeBlock>
+  <CodeBlockContent>
+    {#each lines as line, index (index)}
+      <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+    {/each}
+  </CodeBlockContent>
+</CodeBlock>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx showLineNumbers
+import {
+  HighlightedLine,
+  useHighlightedCode,
+} from "@/lib/use-highlighted-code"
+
+const lines = createMemo(() => useHighlightedCode(code, "json"))
+
+<CodeBlock>
+  <CodeBlockContent>
+    <For each={lines()}>
+      {(line) => (
+        <CodeBlockLine>
+          <HighlightedLine tokens={line} />
+        </CodeBlockLine>
+      )}
+    </For>
+  </CodeBlockContent>
+</CodeBlock>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+It takes functions, and returns a signal.
+
+```ts showLineNumbers
+import { HighlightedLine, useHighlightedCode } from "@/lib/use-highlighted-code"
+
+const lines = useHighlightedCode(
+  () => code,
+  () => "json"
+)
+```
+
+```html showLineNumbers
+<div kuiCodeBlock>
+  <pre kuiCodeBlockContent>
+    @for (line of lines(); track $index) {
+      <span kuiCodeBlockLine><kui-highlighted-line [tokens]="line" /></span>
+    }
+  </pre>
+</div>
+```
+
+<!-- ::end:only -->
 
 The highlighter is synchronous, so the first render is already coloured, on the server too. Each token is one of a small set of classes, coloured by `highlight.styles.ts` with GitHub's light and dark colours, each a `light-dark()` pair, as shadcn/ui's.
 
@@ -467,7 +566,19 @@ The colours are the code's nearest token colours (red as a deletion, green as an
 
 ### Server Rendering
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 `highlightCode` is the same highlighter without the hook: synchronous, so a server renders the coloured lines and the browser hydrates the same ones.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+`useHighlightedCode` is synchronous, so a server renders the coloured lines and the browser hydrates the same ones: nothing more is to be done.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx showLineNumbers
 import { highlightCode } from "@/lib/highlighter"
@@ -487,6 +598,8 @@ export function ServerCode({ code }: { code: string }) {
 }
 ```
 
+<!-- ::end:only -->
+
 ### Streaming
 
 The hook highlights the code again each time it changes, so a block that streams in is coloured as it grows.
@@ -495,11 +608,13 @@ The hook highlights the code again each time it changes, so a block that streams
 
 ### Markdown
 
-Render the message with [TanStack Markdown](https://tanstack.com/markdown) and route fenced code to a `CodeBlock`: its React renderer draws a fence as a `pre` naming its language in `data-lang`, around a `code` element holding the text, so `components.pre` draws the `CodeBlock` and `components.code` stays for inline code. (shadcn/ui renders with Streamdown, whose `data-block` marks fenced code.)
+Render the message with [TanStack Markdown](https://tanstack.com/markdown) and route fenced code to a `CodeBlock`: its renderer draws a fence as a `pre` naming its language in `data-lang`, around a `code` element holding the text, so `components.pre` draws the `CodeBlock` and `components.code` stays for inline code. (shadcn/ui renders with Streamdown, whose `data-block` marks fenced code.)
 
 <!-- ::preview item="code-block-markdown" height="520" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" runtimes="ai-sdk,tanstack-ai" -->
 
 While the message streams, pass the streaming extension, which leaves out a half-written trailing block until its text arrives. To disable the copy button until the closing fence arrives (Streamdown's `useIsCodeFenceIncomplete`), count the fences in the streamed text: an odd count means the last one is still open.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx
 <Markdown
@@ -509,6 +624,34 @@ While the message streams, pass the streaming extension, which leaves out a half
   {text}
 </Markdown>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue
+<template>
+  <Markdown
+    :source="text"
+    :components="{ code: MarkdownCode, pre: MarkdownPre }"
+    :extensions="[streamingMarkdownExtension()]"
+  />
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx
+<Markdown
+  source={text}
+  components={{ code: MarkdownCode, pre: MarkdownPre }}
+  extensions={[streamingMarkdownExtension()]}
+/>
+```
+
+<!-- ::end:only -->
 
 ## Accessibility
 
@@ -606,11 +749,52 @@ Angular's parts sit on the elements they draw: `<div kuiCodeBlock>`, `<pre kuiCo
 
 ### useHighlightedCode
 
-```tsx
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+```ts
 const lines = useHighlightedCode(code, language)
 ```
 
-Returns one React node per line, highlighted from the first render. A language that is not in the list comes back as plain text.
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```ts
+const lines = $derived(useHighlightedCode(code, language))
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts
+const lines = useHighlightedCode(
+  () => code,
+  () => language
+)
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+Returns one React node per line, highlighted from the first render.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Returns a ref of the lines, each the tokens `HighlightedLine` draws, highlighted from the first render. Either argument may be a getter or a ref.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+Returns the lines, each the tokens `HighlightedLine` draws, highlighted from the first render.
+
+<!-- ::end:only -->
+
+A language that is not in the list comes back as plain text.
 
 | Argument   | Type     | Description                                                  |
 | ---------- | -------- | ------------------------------------------------------------ |

@@ -7,7 +7,7 @@
  * the first the default. For each, the source is narrowed:
  *
  * - `<!-- ::start:only react/base,react/aria -->` … `<!-- ::end:only -->` stays on the variants it
- *   names and goes from the others;
+ *   names and goes from the others; a block may hold others, for what differs inside it;
  * - a tab group (`::start:tabs`) whose headings are all variant labels keeps the section of the
  *   page's own variant, without its heading, and goes where it has none; a heading may name
  *   several (`### Base UI, React Aria, Solid`), for code they share;
@@ -29,8 +29,9 @@ export type Variant = {
   name: string
 }
 
+/** A block with none inside it: a block in a block is narrowed from the inside out. */
 const ONLY =
-  /<!--\s*::start:only\s+([^>]*?)\s*-->([\s\S]*?)<!--\s*::end:only\s*-->\n?/g
+  /<!--\s*::start:only\s+([^>]*?)\s*-->((?:(?!<!--\s*::start:only\s)[\s\S])*?)<!--\s*::end:only\s*-->\n?/g
 const TABS = /<!--\s*::start:tabs\s*-->([\s\S]*?)<!--\s*::end:tabs\s*-->\n?/g
 const EMBED = /^<!--\s*::([\w-]+)((?:\s+[\w-]+="[^"]*")*)\s*-->\s*$/gm
 
@@ -65,12 +66,16 @@ export function narrow(
   variants: readonly Variant[]
 ): string {
   const known = new Set(variants.map((entry) => entry.id))
-  let out = source.replace(ONLY, (_, list: string, body: string) => {
-    const named = ids(list)
-    for (const id of named)
-      if (!known.has(id)) throw new Error(`::only names ${id}, not a variant`)
-    return named.includes(variant) ? `${body.trim()}\n\n` : ""
-  })
+  let out = source
+  for (let before = ""; before !== out;) {
+    before = out
+    out = out.replace(ONLY, (_, list: string, body: string) => {
+      const named = ids(list)
+      for (const id of named)
+        if (!known.has(id)) throw new Error(`::only names ${id}, not a variant`)
+      return named.includes(variant) ? `${body.trim()}\n\n` : ""
+    })
+  }
   out = out.replace(TABS, (whole, body: string) => {
     const sections = variantTabs(body, variants)
     if (!sections) return whole

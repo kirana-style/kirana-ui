@@ -98,11 +98,13 @@ With a `name`, the value is submitted with the form around it, and empty when no
 
 ### Your own icon
 
-`Rating` takes the stars as its children when they are given: draw each with `RatingItem` inside `RatingItems`, whose child is called once for each place. An item's children are its icon, drawn empty and filled over it.
+`Rating` takes the stars as its children when they are given: draw each with `RatingItem` inside `RatingItems`, which draws what it holds once for each place. An item's children are its icon, drawn empty and filled over it.
 
 ```tsx
 import { Rating, RatingItem, RatingItems } from "@/components/ui/rating"
 ```
+
+<!-- ::start:only react/kirana,solid/kirana -->
 
 ```tsx
 <Rating defaultValue={4} aria-label="Rating">
@@ -115,6 +117,54 @@ import { Rating, RatingItem, RatingItems } from "@/components/ui/rating"
   </RatingItems>
 </Rating>
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+```vue
+<template>
+  <Rating :default-value="4" aria-label="Rating">
+    <RatingItems v-slot="{ place }">
+      <RatingItem :place="place">
+        <HeartIcon />
+      </RatingItem>
+    </RatingItems>
+  </Rating>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana -->
+
+```svelte
+<Rating defaultValue={4} aria-label="Rating">
+  <RatingItems>
+    {#snippet children(place)}
+      <RatingItem {place}>
+        <HeartIcon />
+      </RatingItem>
+    {/snippet}
+  </RatingItems>
+</Rating>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+On Angular an icon of your own is an `<ng-template>` inside the star, since it is drawn twice.
+
+```html
+<div kuiRating [defaultValue]="4" aria-label="Rating">
+  <span *kuiRatingItems="let place" kuiRatingItem [place]="place">
+    <ng-template><svg lucideHeart></svg></ng-template>
+  </span>
+</div>
+```
+
+<!-- ::end:only -->
 
 ## API Reference
 

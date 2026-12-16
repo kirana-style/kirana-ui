@@ -87,6 +87,11 @@ export type DocsConfig = {
     variants: readonly string[]
   ) => string | undefined
   /**
+   * A variant's page once it is narrowed (`narrow`), changed for that variant: its shared samples in
+   * its own language. Throws to fail the build, saying what a writer should do.
+   */
+  rewrite?: (page: string, variant: string, href: string) => string
+  /**
    * Of a page's variants, the one its shared URL leads to and the nav lists. Default: the first.
    */
   defaultVariant?: (variants: readonly string[]) => string | undefined
@@ -291,6 +296,8 @@ export async function generate(config: DocsConfig): Promise<void> {
         }
     }
 
+    // Told together, every page's: a writer mends them in one round.
+    const problems: string[] = []
     for (const file of sources) {
       if (overrides.has(file)) continue
       const where = relative(root, file)
@@ -313,6 +320,14 @@ export async function generate(config: DocsConfig): Promise<void> {
         href: variantHref(of, id),
       }))
       const defaultId = config.defaultVariant?.(ids) ?? ids[0]
+      const rewritten = (page: string, id: string) => {
+        try {
+          return config.rewrite?.(page, id, of) ?? page
+        } catch (error) {
+          problems.push(`${where} for ${id}:\n${(error as Error).message}`)
+          return page
+        }
+      }
       for (const id of ids) {
         const known = variants.find((variant) => variant.id === id)!
         const override = overrideOf(file, id)
@@ -327,7 +342,7 @@ export async function generate(config: DocsConfig): Promise<void> {
         addPage(
           own === undefined ? file : override,
           own === undefined ? where : relative(root, override),
-          narrow(page, id, variants),
+          rewritten(narrow(page, id, variants), id),
           {
             id,
             label: known.label,
@@ -339,6 +354,8 @@ export async function generate(config: DocsConfig): Promise<void> {
         )
       }
     }
+
+    if (problems.length > 0) throw new Error(problems.join("\n"))
 
     function addPage(
       file: string,
@@ -837,7 +854,11 @@ export function withFacts(
 }
 
 export function stripNotes(markdown: string): string {
-  return markdown.replace(/^[ \t]*<!--(?!\s*::)[^\n]*?-->[ \t]*\n/gm, "")
+  // A fence is matched first and kept: a comment inside a sample is the sample's.
+  return markdown.replace(
+    /^(`{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|^[ \t]*<!--(?!\s*::)[^\n]*?-->[ \t]*\n/gm,
+    (found, fence?: string) => (fence ? found : "")
+  )
 }
 
 /**

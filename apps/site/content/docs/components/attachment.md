@@ -296,7 +296,7 @@ Add an `AttachmentTrigger` to make the whole card open a link or dialog. It fill
 
 ## Accessibility
 
-`AttachmentAction` renders a `Button`, and `AttachmentTrigger` renders a real `<button>` (or your element via `render`). Follow the guidance below so both are operable and announced.
+`AttachmentAction` renders a `Button`, and `AttachmentTrigger` renders a real `<button>` (or an element of your own). Follow the guidance below so both are operable and announced.
 
 ### Label icon-only actions
 

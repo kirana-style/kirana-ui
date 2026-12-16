@@ -177,8 +177,21 @@ NavigationMenu
 
 ## Link Component
 
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 Use the `render` prop to draw a link as another element, such as your router's link component, and
 give a link in the bar the trigger's look with `navigationMenuTriggerStyle`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+A link is the element you write the part on, such as your router's `<a routerLink="…">`. Give a link
+in the bar the trigger's look with `navigationMenuTriggerStyle`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 ```tsx
 import {
@@ -200,6 +213,99 @@ export function NavigationMenuDemo() {
   )
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue
+<script setup lang="ts">
+import {
+  NavigationMenuItem,
+  NavigationMenuLink,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+</script>
+
+<template>
+  <NavigationMenuItem>
+    <NavigationMenuLink :sx="navigationMenuTriggerStyle" as-child>
+      <a href="/docs">Documentation</a>
+    </NavigationMenuLink>
+  </NavigationMenuItem>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte
+<script lang="ts">
+  import {
+    NavigationMenuItem,
+    NavigationMenuLink,
+    navigationMenuTriggerStyle,
+  } from "@/components/ui/navigation-menu"
+</script>
+
+<NavigationMenuItem>
+  <NavigationMenuLink sx={navigationMenuTriggerStyle}>
+    {#snippet asChild(props)}
+      <a {...props()} href="/docs">Documentation</a>
+    {/snippet}
+  </NavigationMenuLink>
+</NavigationMenuItem>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx
+import {
+  NavigationMenuItem,
+  NavigationMenuLink,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+
+export function NavigationMenuDemo() {
+  return (
+    <NavigationMenuItem>
+      <NavigationMenuLink
+        sx={navigationMenuTriggerStyle}
+        asChild={(props) => (
+          <a {...props()} href="/docs">
+            Documentation
+          </a>
+        )}
+      />
+    </NavigationMenuItem>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts
+import {
+  NavigationMenuItem,
+  NavigationMenuLink,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu"
+```
+
+```html
+<li kuiNavigationMenuItem>
+  <a kuiNavigationMenuLink href="/docs" [sx]="navigationMenuTriggerStyle">
+    Documentation
+  </a>
+</li>
+```
+
+<!-- ::end:only -->
 
 ## RTL
 

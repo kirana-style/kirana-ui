@@ -114,13 +114,13 @@ A Button that copies `value` when pressed. The icon swap is a short fade and sca
 
 <!-- ::start:only vue/kirana -->
 
-In Vue, `onCopy` and `onError` are the events `copy` (with the value) and `error`, and the children are the default slot.
+In Vue, the children are the default slot.
 
 <!-- ::end:only -->
 
 <!-- ::start:only angular/kirana -->
 
-In Angular it is `<button kuiCopyButton>`: `onCopy` and `onError` are the outputs `copied` (with the value) and `copyError`, and the children are its content.
+In Angular it is `<button kuiCopyButton>`, and the children are its content.
 
 <!-- ::end:only -->
 

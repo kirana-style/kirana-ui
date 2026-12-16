@@ -73,6 +73,15 @@ describe("narrow", () => {
     expect(narrow(SOURCE, "react/base", VARIANTS)).toContain("### npm")
   })
 
+  it("narrows a block inside another", () => {
+    const nested =
+      "<!-- ::start:only react/base,vue/ark -->\n\n## Popup\n\n<!-- ::start:only react/base -->\n\nreact's\n\n<!-- ::end:only -->\n\n<!-- ::start:only vue/ark -->\n\nvue's\n\n<!-- ::end:only -->\n\nboth's\n\n<!-- ::end:only -->\n"
+    expect(narrow(nested, "vue/ark", VARIANTS).trim()).toBe(
+      "## Popup\n\nvue's\n\nboth's"
+    )
+    expect(narrow(nested, "react/aria", VARIANTS).trim()).toBe("")
+  })
+
   it("refuses an unknown variant in ::only", () => {
     expect(() =>
       narrow(

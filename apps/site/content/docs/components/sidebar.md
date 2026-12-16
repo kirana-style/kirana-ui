@@ -324,7 +324,9 @@ The main `Sidebar` component used to render a collapsible sidebar.
 
 ## useSidebar
 
-The `useSidebar` hook is used to control the sidebar.
+`useSidebar` is used to control the sidebar, from a component inside its provider.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx showLineNumbers
 import { useSidebar } from "@/components/ui/sidebar"
@@ -341,6 +343,78 @@ export function AppSidebar() {
   } = useSidebar()
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Its state is refs, so it can be taken apart.
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { useSidebar } from "@/components/ui/sidebar"
+
+const {
+  state,
+  open,
+  setOpen,
+  openMobile,
+  setOpenMobile,
+  isMobile,
+  toggleSidebar,
+} = useSidebar()
+</script>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Read its fields where they are used: taken apart, they stop following.
+
+```svelte showLineNumbers
+<script lang="ts">
+  import { useSidebar } from "@/components/ui/sidebar"
+
+  const sidebar = useSidebar()
+</script>
+
+<p>The sidebar is {sidebar.state}.</p>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Read its fields where they are used: taken apart, they stop following.
+
+```tsx showLineNumbers
+import { useSidebar } from "@/components/ui/sidebar"
+
+export function SidebarState() {
+  const sidebar = useSidebar()
+  return <p>The sidebar is {sidebar.state}.</p>
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts showLineNumbers
+import { Component } from "@angular/core"
+import { useSidebar } from "@/components/ui/sidebar"
+
+@Component({
+  selector: "app-sidebar-state",
+  template: `<p>The sidebar is {{ sidebar.state() }}.</p>`,
+})
+export class SidebarState {
+  protected readonly sidebar = useSidebar()
+}
+```
+
+<!-- ::end:only -->
 
 | Property        | Type                      | Description                                   |
 | --------------- | ------------------------- | --------------------------------------------- |
@@ -437,7 +511,7 @@ Use the `SidebarFooter` component to add a sticky footer to the sidebar.
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton>
-          <User2 /> Username
+          <UserIcon /> Username
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>
@@ -468,7 +542,7 @@ A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optio
 <SidebarGroup>
   <SidebarGroupLabel>Application</SidebarGroupLabel>
   <SidebarGroupAction>
-    <Plus /> <span sx={visuallyHidden}>Add Project</span>
+    <PlusIcon /> <span sx={visuallyHidden}>Add Project</span>
   </SidebarGroupAction>
   <SidebarGroupContent></SidebarGroupContent>
 </SidebarGroup>
@@ -614,7 +688,7 @@ The `SidebarMenuAction` component is used to render a menu action within a `Side
     <span>Home</span>
   </SidebarMenuButton>
   <SidebarMenuAction>
-    <Plus /> <span sx={visuallyHidden}>Add Project</span>
+    <PlusIcon /> <span sx={visuallyHidden}>Add Project</span>
   </SidebarMenuAction>
 </SidebarMenuItem>
 ```
@@ -630,7 +704,7 @@ The `SidebarMenuAction` component is used to render a menu action within a `Side
     <span>Home</span>
   </SidebarMenuButton>
   <SidebarMenuAction>
-    <Plus /> <span sx={visuallyHidden}>Add Project</span>
+    <PlusIcon /> <span sx={visuallyHidden}>Add Project</span>
   </SidebarMenuAction>
 </SidebarMenuItem>
 ```
@@ -667,6 +741,8 @@ The `SidebarMenuBadge` component is used to render a badge within a `SidebarMenu
 
 The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarMenu`.
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 ```tsx showLineNumbers
 <SidebarMenu>
   {Array.from({ length: 5 }).map((_, index) => (
@@ -677,9 +753,71 @@ The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarM
 </SidebarMenu>
 ```
 
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue showLineNumbers
+<template>
+  <SidebarMenu>
+    <SidebarMenuItem v-for="index in 5" :key="index">
+      <SidebarMenuSkeleton />
+    </SidebarMenuItem>
+  </SidebarMenu>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte showLineNumbers
+<SidebarMenu>
+  {#each { length: 5 } as _, index (index)}
+    <SidebarMenuItem>
+      <SidebarMenuSkeleton />
+    </SidebarMenuItem>
+  {/each}
+</SidebarMenu>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx showLineNumbers
+<SidebarMenu>
+  <For each={[1, 2, 3, 4, 5]}>
+    {() => (
+      <SidebarMenuItem>
+        <SidebarMenuSkeleton />
+      </SidebarMenuItem>
+    )}
+  </For>
+</SidebarMenu>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```html showLineNumbers
+<ul kuiSidebarMenu>
+  @for (row of [1, 2, 3, 4, 5]; track row) {
+  <li kuiSidebarMenuItem>
+    <div kuiSidebarMenuSkeleton></div>
+  </li>
+  }
+</ul>
+```
+
+<!-- ::end:only -->
+
 ## SidebarTrigger
 
 Use the `SidebarTrigger` component to render a button that toggles the sidebar.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx showLineNumbers
 import { useSidebar } from "@/components/ui/sidebar"
@@ -690,6 +828,77 @@ export function CustomTrigger() {
   return <button onClick={toggleSidebar}>Toggle Sidebar</button>
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { useSidebar } from "@/components/ui/sidebar"
+
+const { toggleSidebar } = useSidebar()
+</script>
+
+<template>
+  <button type="button" @click="toggleSidebar">Toggle Sidebar</button>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte showLineNumbers
+<script lang="ts">
+  import { useSidebar } from "@/components/ui/sidebar"
+
+  const { toggleSidebar } = useSidebar()
+</script>
+
+<button type="button" onclick={toggleSidebar}>Toggle Sidebar</button>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx showLineNumbers
+import { useSidebar } from "@/components/ui/sidebar"
+
+export function CustomTrigger() {
+  const { toggleSidebar } = useSidebar()
+
+  return (
+    <button type="button" onClick={toggleSidebar}>
+      Toggle Sidebar
+    </button>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts showLineNumbers
+import { Component } from "@angular/core"
+import { useSidebar } from "@/components/ui/sidebar"
+
+@Component({
+  selector: "app-custom-trigger",
+  template: `
+    <button type="button" (click)="sidebar.toggleSidebar()">
+      Toggle Sidebar
+    </button>
+  `,
+})
+export class CustomTrigger {
+  protected readonly sidebar = useSidebar()
+}
+```
+
+<!-- ::end:only -->
 
 ## SidebarRail
 
@@ -708,7 +917,25 @@ The `SidebarRail` component is used to render a rail within a `Sidebar`. This ra
 
 ## Controlled Sidebar
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 Use the `open` and `onOpenChange` props to control the sidebar.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Use `v-model:open` to control the sidebar.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Use `[(open)]` to control the sidebar.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx showLineNumbers
 export function AppSidebar() {
@@ -721,6 +948,87 @@ export function AppSidebar() {
   )
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { ref } from "vue"
+
+import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
+
+const open = ref(false)
+</script>
+
+<template>
+  <SidebarProvider v-model:open="open">
+    <Sidebar />
+  </SidebarProvider>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte showLineNumbers
+<script lang="ts">
+  import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
+
+  let open = $state(false)
+</script>
+
+<SidebarProvider {open} onOpenChange={(next) => (open = next)}>
+  <Sidebar />
+</SidebarProvider>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx showLineNumbers
+import { createSignal } from "solid-js"
+
+import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
+
+export function AppSidebar() {
+  const [open, setOpen] = createSignal(false)
+
+  return (
+    <SidebarProvider open={open()} onOpenChange={setOpen}>
+      <Sidebar />
+    </SidebarProvider>
+  )
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts showLineNumbers
+import { Component, signal } from "@angular/core"
+
+import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
+
+@Component({
+  selector: "app-sidebar",
+  imports: [Sidebar, SidebarProvider],
+  template: `
+    <div kuiSidebarProvider [(open)]="open">
+      <div kuiSidebar></div>
+    </div>
+  `,
+})
+export class AppSidebar {
+  protected readonly open = signal(false)
+}
+```
+
+<!-- ::end:only -->
 
 ## Theming
 
