@@ -54,6 +54,8 @@ We use [TanStack Charts](https://tanstack.com/charts) under the hood, where shad
 
 We designed the `chart` component with composition in mind. **You describe your chart with TanStack Charts' `defineChart` and its marks, and only bring in the custom parts, such as `ChartTooltipContent`, when and where you need them**.
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 ```tsx showLineNumbers
 import { barY, defineChart } from "@tanstack/charts"
 
@@ -83,6 +85,8 @@ export function MyChart() {
   )
 }
 ```
+
+<!-- ::end:only -->
 
 We do not wrap TanStack Charts. A definition is TanStack Charts' own, so you are not locked into an abstraction: its documentation covers every mark, scale and interaction, and when a new version is released you can follow its upgrade path.
 
@@ -507,6 +511,8 @@ It is intentionally decoupled from chart data.
 
 This allows you to share config and color tokens between charts. It can also work independently for cases where your data or color tokens live remotely or in a different format.
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 ```tsx showLineNumbers
 import { Monitor } from "lucide-react"
 
@@ -526,6 +532,32 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+```ts showLineNumbers
+import { type ChartConfig } from "@/components/ui/chart"
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    // A colour like 'hsl(220, 98%, 61%)', 'var(--color-name)' or a token, theme.chart1
+    color: "#2563eb",
+    // OR a theme object with 'light' and 'dark' keys
+    theme: {
+      light: "#2563eb",
+      dark: "#dc2626",
+    },
+  },
+} satisfies ChartConfig
+```
+
+A series' `icon` is a `TemplateRef`, an `<ng-template #icon>` of your component's holding it: read it with
+`viewChild.required<ChartIcon>("icon")`, and give the config from a `computed`.
+
+<!-- ::end:only -->
 
 A `theme` object becomes a `light-dark()` pair, so the colour follows the page's mode as every token does.
 
@@ -635,19 +667,25 @@ const chart = defineChart(spec, { tooltip: chartTooltip })
 
 Use the following props to customize the tooltip.
 
-| Prop             | Type                                              | Description                                             |
-| :--------------- | :------------------------------------------------ | :------------------------------------------------------ |
-| `labelKey`       | string                                            | The config key to use for the label.                    |
-| `nameKey`        | string                                            | The data or config key to use for the name.             |
-| `indicator`      | `dot` `line` or `dashed`                          | The indicator style for the tooltip.                    |
-| `hideLabel`      | boolean                                           | Whether to hide the label.                              |
-| `hideIndicator`  | boolean                                           | Whether to hide the indicator.                          |
-| `label`          | ReactNode                                         | The label, in place of the focused category's.          |
-| `labelFormatter` | `(label, points) => ReactNode`                    | Writes the label, given it and the focused points.      |
-| `formatter`      | `(value, name, point, index, datum) => ReactNode` | Writes a row in place of its indicator, name and value. |
-| `color`          | string                                            | One indicator colour for every row.                     |
-| `rows`           | `(points) => ChartTooltipRow[]`                   | The rows to show in place of the focused points'.       |
-| `sx`, `labelSx`  | `Sx`                                              | Styles for the tooltip and its label.                   |
+| Prop             | Type                                           | Description                                             |
+| :--------------- | :--------------------------------------------- | :------------------------------------------------------ |
+| `labelKey`       | string                                         | The config key to use for the label.                    |
+| `nameKey`        | string                                         | The data or config key to use for the name.             |
+| `indicator`      | `dot` `line` or `dashed`                       | The indicator style for the tooltip.                    |
+| `hideLabel`      | boolean                                        | Whether to hide the label.                              |
+| `hideIndicator`  | boolean                                        | Whether to hide the indicator.                          |
+| `label`          | string                                         | The label, in place of the focused category's.          |
+| `labelFormatter` | `(label, points) => string`                    | Writes the label, given it and the focused points.      |
+| `formatter`      | `(value, name, point, index, datum) => string` | Writes a row in place of its indicator, name and value. |
+| `color`          | string                                         | One indicator colour for every row.                     |
+| `rows`           | `(points) => ChartTooltipRow[]`                | The rows to show in place of the focused points'.       |
+| `sx`, `labelSx`  | `Sx`                                           | Styles for the tooltip and its label.                   |
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+`label`, `labelFormatter` and `formatter` may give an element too, where a string is not enough.
+
+<!-- ::end:only -->
 
 Which points the tooltip lists is the definition's `focus`: `"group-x"` lists every series at the focused category, as Recharts does; a tooltip's `sort` puts them in order.
 
@@ -695,6 +733,8 @@ category, say, on a chart that focuses one bar, so the reader compares them. Eac
 config key, which gives it its label and colour, and its value; `active` sets the focused one in
 the foreground.
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
 ```tsx title="components/example-chart.tsx"
 import type { ChartTooltipRow } from "@/components/ui/chart"
 
@@ -715,6 +755,31 @@ import type { ChartTooltipRow } from "@/components/ui/chart"
   }
 />
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+```ts title="components/example-chart"
+const rows = (points: readonly { datum: unknown }[]) => {
+  const focused = points[0]?.datum as { month: string; series: string }
+  const month = chartData.find((row) => row.month === focused.month)
+  return (["desktop", "mobile"] as const).map((series) => ({
+    name: series,
+    value: month?.[series].toLocaleString(),
+    active: series === focused.series,
+  }))
+}
+```
+
+```tsx
+<ChartContainer
+  definition={chart}
+  tooltip={<ChartTooltipContent rows={rows} />}
+/>
+```
+
+<!-- ::end:only -->
 
 `indicator` and `formatter` are for the points' own rows; `hideIndicator`, `color` and the label's
 props apply to both.

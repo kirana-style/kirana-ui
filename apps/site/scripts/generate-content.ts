@@ -17,7 +17,10 @@ import "./generate-primitives.ts"
 import { UNEXPORTED_BASES } from "@workspace/registry/core/config"
 import { VARIANTS, defaultOf } from "../src/lib/variants.ts"
 import { describeEmpty, missingSections } from "../src/lib/empty-sections.ts"
+import { inFramework } from "../src/lib/framework-code.ts"
+import type { Framework } from "../src/lib/framework-code.ts"
 import { describeGaps, previewGaps } from "../src/lib/preview-bases.ts"
+import { partsOf } from "../src/lib/registry-parts.ts"
 import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
 
 import { FRAMEWORK_BASES, ITEMS } from "../../../packages/builder/src/items.ts"
@@ -193,6 +196,17 @@ await generate({
   check: process.argv.includes("--check"),
   variants: VARIANTS,
   defaultVariant: defaultOf,
+  // A component's shared samples and its props, as each framework writes them.
+  rewrite: (page, variant, href) => {
+    const item = /^\/docs\/components\/([^/]+)$/.exec(href)?.[1]
+    return item
+      ? inFramework(
+          page,
+          variant.split("/")[0] as Framework,
+          partsOf(variant, item)
+        )
+      : page
+  },
   checkVariants: (href, variants) => {
     const component = /^\/docs\/components\/([^/]+)$/.exec(href)?.[1]
     const pattern = /^\/docs\/(ai-elements|forms)\/([^/]+)$/.exec(href)

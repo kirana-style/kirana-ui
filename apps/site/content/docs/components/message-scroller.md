@@ -447,6 +447,8 @@ A scroll container always opens at the top. HTML has no way to set `scrollTop`,
 so a server-rendered transcript shows the oldest messages first. After
 JavaScript runs, `defaultScrollPosition` moves the view, and you see a jump.
 
+<!-- ::start:only react/base,react/aria,react/uisdk -->
+
 When `defaultScrollPosition` is `"end"` or `"last-anchor"`, the viewport has
 `data-pending-scroll` until that position is applied. The styled viewport stays
 hidden while the attribute is present, so you see the frame instead of the jump.
@@ -481,6 +483,8 @@ the viewport. If you use a Content Security Policy, pass a `nonce`.
 
 Do not use this script with `"last-anchor"`. Skip it when messages load on the
 client.
+
+<!-- ::end:only -->
 
 ### Loading Earlier Messages
 
@@ -529,9 +533,23 @@ in any component inside the provider, including controls rendered outside the
 import { useMessageScroller } from "@/components/ui/message-scroller"
 ```
 
-```tsx
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana -->
+
+```ts
 const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+```ts
+// A field of a component inside the provider.
+protected readonly scroller = useMessageScroller()
+// this.scroller.scrollToMessage(id), scrollToEnd(), scrollToStart()
+```
+
+<!-- ::end:only -->
 
 <!-- ::preview item="message-scroller-commands" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
@@ -554,9 +572,31 @@ highlights the current anchored turn.
 import { useMessageScrollerVisibility } from "@/components/ui/message-scroller"
 ```
 
-```tsx
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana -->
+
+```ts
 const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,solid/kirana -->
+
+```ts
+const visibility = useMessageScrollerVisibility()
+// visibility.currentAnchorId, visibility.visibleMessageIds
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+```ts
+protected readonly visibility = useMessageScrollerVisibility()
+// visibility().currentAnchorId, visibility().visibleMessageIds
+```
+
+<!-- ::end:only -->
 
 <!-- ::preview item="message-scroller-visibility" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
@@ -580,9 +620,31 @@ scroller itself, prefer the `data-scrollable` attribute.
 import { useMessageScrollerScrollable } from "@/components/ui/message-scroller"
 ```
 
-```tsx
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana -->
+
+```ts
 const { start, end } = useMessageScrollerScrollable()
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,solid/kirana -->
+
+```ts
+const scrollable = useMessageScrollerScrollable()
+// scrollable.start, scrollable.end
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+```ts
+protected readonly scrollable = useMessageScrollerScrollable()
+// scrollable().start, scrollable().end
+```
+
+<!-- ::end:only -->
 
 <!-- ::preview item="message-scroller-scrollable" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" surface="true" -->
 
@@ -618,6 +680,8 @@ renders real DOM rows and stays fast well into the thousands of turns (see
 When a transcript is large enough to need virtualization, use
 `MessageScrollerViewport` as the scroll element and let the virtualizer own the
 rows.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx
 import * as React from "react"
@@ -674,6 +738,15 @@ function VirtualizedTranscript({
   )
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+[TanStack Virtual](https://tanstack.com/virtual) has an adapter for each framework: give its
+`getScrollElement` the viewport's element, and draw its virtual rows inside `MessageScrollerContent`.
+
+<!-- ::end:only -->
 
 ## Accessibility
 
@@ -736,7 +809,7 @@ Where it differs from the other bases:
 - `scrollToMessage` returns `false` when rows are drawn and none has the id.
   Called before any row is drawn, it is kept and made once they are.
 - `useMessageScrollerVisibility` is what the primitive's root says
-  (`onCurrentItemChange`, `onItemsInViewChange`). Every row in view also writes
+  of the item the reader is in and of those in view. Every row in view also writes
   `data-in-view`, and the turn the reader is in `data-current`.
 - The root and the viewport write `data-at-top`, `data-at-bottom` and
   `data-has-overflow-y`, in place of `data-scrollable`; there is no

@@ -281,7 +281,7 @@ To customize the height of a vertical drawer, give `DrawerContent` a `height` or
 ```tsx
 const half = css({ height: "50vh" })
 
-;<DrawerContent sx={half}>
+;<DrawerContent sx={half}>...</DrawerContent>
 ```
 
 To customize the width of a side drawer, give it a `width` or `maxWidth`.
@@ -289,7 +289,7 @@ To customize the width of a side drawer, give it a `width` or `maxWidth`.
 ```tsx
 const narrow = css({ width: "24rem" })
 
-;<DrawerContent sx={narrow}>
+;<DrawerContent sx={narrow}>...</DrawerContent>
 ```
 
 When the same component renders in multiple directions, scope an override to one axis with its `data-swipe-axis` attribute.
@@ -300,7 +300,7 @@ const sized = css({
   width: { '[data-swipe-axis="x"]': "24rem" },
 })
 
-;<DrawerContent sx={sized}>
+;<DrawerContent sx={sized}>...</DrawerContent>
 ```
 
 To make a region of the drawer scrollable, make the scroll container a flex item. Avoid a `height` of `100%`, which does not resolve inside a content-sized drawer.
@@ -429,7 +429,25 @@ On Solid, `modal` is `true` or `false`: Ark UI's drawer has no focus-only mode.
 
 Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values support `px` and `rem` units. Snap points apply to vertical drawers.
 
-Track the active snap point with the controlled `snapPoint` and `onSnapPointChange` props. At the full snap point, the drawer gets a `data-expanded` attribute you can style with the `data-expanded:` variant.
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+Track the active snap point with the controlled `snapPoint` and `onSnapPointChange` props.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Track the active snap point with `v-model:snap-point`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Track the active snap point with `[(snapPoint)]`.
+
+<!-- ::end:only -->
+
+At the full snap point, the drawer gets a `data-expanded` attribute a style can key on (`'[data-expanded]': …`).
 
 <!-- ::preview item="drawer-snap-points" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 

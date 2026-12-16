@@ -290,7 +290,17 @@ Use this component to display text within a button group.
 </ButtonGroup>
 ```
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 Use the `render` prop to render a custom component as the text, for example a label.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Write `kuiButtonGroupText` on the element that is the text, for example a `<label kuiLabel>`.
+
+<!-- ::end:only -->
 
 <!-- ::start:only react/kirana,react/base,react/uisdk -->
 

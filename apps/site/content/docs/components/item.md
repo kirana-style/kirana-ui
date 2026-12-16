@@ -248,7 +248,17 @@ Use `ItemHeader` to add a header above the item content.
 
 ## Link
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 Use the `render` prop to render the item as a link. The hover and focus states will be applied to the anchor element.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Write `kuiItem` on an `<a>` to render the item as a link. The hover and focus states will be applied to the anchor element.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="item-link" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 

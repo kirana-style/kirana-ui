@@ -304,7 +304,17 @@ We provide a `<BreadcrumbEllipsis />` component to show a collapsed state when t
 
 ## Link component
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
 To use a custom link component from your routing library, you can use the `render` prop on `<BreadcrumbLink />`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+`kuiBreadcrumbLink` goes on the link itself, so your router's directive stands beside it: `<a kuiBreadcrumbLink routerLink="/docs">`.
+
+<!-- ::end:only -->
 
 <!-- ::preview item="breadcrumb-link" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 

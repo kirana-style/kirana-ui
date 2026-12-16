@@ -77,6 +77,15 @@ Concretely, for a component that arrives as Tailwind:
    - a `tabs` block whose headings are variant labels (`### Base UI`, `### Vue`,
      or several sharing code, `### Base UI, React Aria, Solid`) for the usage:
      each page keeps its own section;
+   - a block may hold others, for what differs inside it;
+   - **a sample outside any block is written once, in JSX**, and each page has it in its own
+     framework's code (`apps/site/src/lib/framework-code.ts`): `<Field>` is a template on Vue,
+     `<div kuiField>` on Angular, from the registry's own parts. The tables and the prose follow:
+     `onValueChange` is `@value-change` on Vue and `(valueChanged)` on Angular, `ReactNode`,
+     `className` and `render` what each has for them. What has no counterpart by rule (a component
+     written out, a hook, a child that is a function) fails the content task, naming the page, the
+     heading and the variants: write it for each framework in `::only` blocks, from that
+     framework's own example (`registry/bases/<framework>-<base>/examples/`);
    - a heading stands inside the block it heads: every heading of each variant's
      page has something under it, and the install command is on all of them, or
      the content task fails naming the page, the heading and the variants

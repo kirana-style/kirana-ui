@@ -857,7 +857,7 @@ Use the `isDisabled` prop to disable the combobox.
 
 ## Auto Highlight
 
-<!-- ::start:only react/base -->
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 Use the `autoHighlight` prop to automatically highlight the first item on filter.
 
@@ -895,7 +895,7 @@ Add `autoHighlight` to the combobox (`<ng-container kuiCombobox autoHighlight>`)
 
 ## Popup
 
-<!-- ::start:only react/base -->
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
 
 You can trigger the combobox from a button or any other component by using the `render` prop. Move the `ComboboxInput` inside the `ComboboxContent`.
 

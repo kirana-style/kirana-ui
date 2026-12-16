@@ -175,6 +175,13 @@ describe("stripNotes", () => {
       )
     ).toBe('a\n```tsx\n<!-- ::install dev="x" -->\n')
   })
+
+  it("keeps a comment inside a sample", () => {
+    const sample = "```html\n<App>\n  <!-- Your app -->\n</App>\n```\n"
+    expect(stripNotes(`<!-- a note -->\n${sample}<!-- another -->\nb\n`)).toBe(
+      `${sample}b\n`
+    )
+  })
 })
 
 describe("plainComponents", () => {

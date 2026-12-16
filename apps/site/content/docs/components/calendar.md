@@ -424,7 +424,7 @@ const cells = css({
   [calendarCtx.cellSize]: { base: spacing(11), [breakpoint.md]: spacing(12) },
 })
 
-<Calendar mode="single" selected={date} onSelect={setDate} sx={cells} />
+<Calendar sx={cells} />
 ```
 
 Or use fixed values:

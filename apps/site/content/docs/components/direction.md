@@ -141,7 +141,9 @@ current locale and sets its script to Arabic or Latin, which forces that directi
 
 ## useDirection
 
-The `useDirection` hook is used to get the current direction of the application.
+`useDirection` gives the current direction, to a component inside the provider.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 ```tsx
 import { useDirection } from "@/components/ui/direction"
@@ -151,6 +153,103 @@ function MyComponent() {
   return <div>Current direction: {direction}</div>
 }
 ```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/reka -->
+
+```vue
+<script setup lang="ts">
+import { useDirection } from "@/components/ui/direction"
+
+const direction = useDirection()
+</script>
+
+<template>
+  <div>Current direction: {{ direction }}</div>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark,vue/uisdk -->
+
+```vue
+<script setup lang="ts">
+import { useDirection } from "@/components/ui/direction"
+
+const direction = useDirection()
+</script>
+
+<template>
+  <div>Current direction: {{ direction.dir }}</div>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+```svelte
+<script lang="ts">
+  import { useDirection } from "@/components/ui/direction"
+
+  const direction = useDirection()
+</script>
+
+<div>Current direction: {direction().dir}</div>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+```tsx
+import { useDirection } from "@/components/ui/direction"
+
+function MyComponent() {
+  const direction = useDirection()
+  return <div>Current direction: {direction().dir}</div>
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/uisdk -->
+
+```ts
+import { Component } from "@angular/core"
+import { useDirection } from "@/components/ui/direction"
+
+@Component({
+  selector: "app-my-component",
+  template: `<div>Current direction: {{ direction() }}</div>`,
+})
+export class MyComponent {
+  protected readonly direction = useDirection()
+}
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/ng -->
+
+`useDirection` is the Angular CDK's `Directionality`, which a component injects.
+
+```ts
+import { Component, inject } from "@angular/core"
+import { useDirection } from "@/components/ui/direction"
+
+@Component({
+  selector: "app-my-component",
+  template: `<div>Current direction: {{ direction.valueSignal() }}</div>`,
+})
+export class MyComponent {
+  protected readonly direction = inject(useDirection)
+}
+```
+
+<!-- ::end:only -->
 
 ## API Reference
 
