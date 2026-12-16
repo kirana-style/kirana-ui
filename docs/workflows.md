@@ -1479,7 +1479,9 @@ cd apps/site && KIRANA_UI_DEVTOOLS=1 vp dev
 
 Open `/__devtools/` on the dev server and enter the code the terminal prints. It shows how each
 plugin transforms a module, the `vp run` task graph with the reason a task missed its cache, and,
-after a build run with the flag, the build's chunks and duplicated packages. Never set the flag in
+after a build run with the flag, the build's chunks and duplicated packages. The site's dev
+stylesheet carries its source map then, so the browser's Styles pane names the file and line of the
+key behind each rule (`color` in `button.styles.ts`). Never set the flag in
 CI or for a deploy: it writes its own files into the build, which the budgets and the Worker's
 file limit count.
 

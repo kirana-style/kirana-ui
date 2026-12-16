@@ -190,7 +190,6 @@ function appFiles(
     ...app.devDependencies.filter(
       (entry) => !(vitePlus && typeof entry === "string" && entry === "vite")
     ),
-    ...(alone ? [] : (app.workspaceDevDependencies ?? [])),
     ...(vitePlus
       ? [
           {

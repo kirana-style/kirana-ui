@@ -35,6 +35,9 @@ export function defineAppConfig(options = {}) {
     // task graph and its cache misses), only when asked for: `KIRANA_UI_DEVTOOLS=1 vp dev` or
     // `… vp build`. Never in CI or a deploy, whose static files and budgets it would change.
     devtools: process.env.KIRANA_UI_DEVTOOLS === "1",
+    // With it, the dev stylesheet's source map too: the browser's Styles pane then names the file and
+    // line of the key behind each rule. Over 3 MB for the registry, sent again with every change.
+    dev: { sourcemap: { css: process.env.KIRANA_UI_DEVTOOLS === "1" } },
     // `vp run` reads every package's config to find its tasks; `lazyPlugins` leaves the plugins
     // (and the native engine the Kirana plugin opens) out of that read and in for every build,
     // dev server and test.

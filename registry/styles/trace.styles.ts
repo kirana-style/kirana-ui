@@ -19,7 +19,7 @@ import {
   spacing,
 } from "../core/scales"
 import { alpha, radius, theme } from "../core/tokens"
-import { shimmerHighlight, shimmerProperties } from "./shimmer.styles"
+import { shimmerProperties } from "./shimmer.styles"
 
 const { lyra, maia, mira, luma, rhea, sera } = axes.style
 
@@ -122,7 +122,7 @@ export const trace = {
     // `data-[status=running]:*:data-[slot=trace-title]:shimmer`
     [select.child('[data-slot="trace-title"]')]: {
       [shimmerCtx.highlight]: {
-        '[data-status="running"]': shimmerHighlight,
+        '[data-status="running"]': shimmerProperties[shimmerCtx.highlight],
       },
       backgroundImage: {
         '[data-status="running"]': shimmerProperties.backgroundImage,
