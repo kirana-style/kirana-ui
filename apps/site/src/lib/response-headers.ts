@@ -1,7 +1,6 @@
 /**
- * The headers of what the Worker answers itself: the pages it draws when they are asked for (the
- * docs of every framework but React, which are past the number of files a Worker may hold) and the
- * redirects. What is a file is answered without the Worker, with the same headers from
+ * The headers of what the Worker answers itself: the docs' redirects from a shared address to the
+ * reader's framework, and the page for an address that is not there. What is a file is answered without the Worker, with the same headers from
  * `public/_headers`; `scripts/cache-headers.test.ts` holds the two together.
  */
 import { SITE } from "@workspace/create/site.ts"

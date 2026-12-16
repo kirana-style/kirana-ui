@@ -2,4 +2,4 @@
 export const SITE = "https://ui.kirana.style"
 
 /** Where Kirana's own site answers: the compiler's docs, its editor extension, its partners. */
-export const KIRANA_SITE = "https://site.kirana-style.workers.dev"
+export const KIRANA_SITE = "https://kirana.style"

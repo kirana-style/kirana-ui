@@ -365,9 +365,8 @@ export function ComponentsMatrix({
   // `undefined` until the reader chooses, since the frameworks are only known below.
   const [chosen, setFramework] = useState<string>()
   const [show, setShow] = useState("all")
-  // A dot becomes its link once the page runs. A site that prerenders what its pages link to
-  // would otherwise write a file for every variant page from this one table, where it serves them
-  // on request (over a thousand files here, past the host's limit).
+  // A dot becomes its link once the page runs: the page's HTML stays without a thousand links, and
+  // a site that prerenders what its pages link to says itself which variant pages it writes.
   const linked = useSyncExternalStore(
     never,
     () => true,

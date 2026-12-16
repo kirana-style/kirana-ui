@@ -1591,7 +1591,13 @@ shows: a route's `head` is `pageHead({ title, description, path, card })`
 stylesheet alone. The address is `SITE` in `packages/create/src/site.ts`, the one place it is written.
 
 - **`/sitemap.xml`** lists the pages the build wrote (`scripts/sitemap.ts`, the end of `vp run build`).
-  A page with no canonical link, or with another's address in it, fails the build there.
+  A page with no canonical link, or with another's address in it, fails the build there, and so does
+  a docs page that is not a file.
+- **Every page is a file.** Cloudflare's free plan gives a Worker 10 ms of processing per request, and
+  drawing a docs page takes more: a few readers at once and some get its error 1102. The site's build
+  writes them all (`docsPages` in `apps/site/vite.config.ts`), one per framework and base, and the
+  Worker answers only a shared address's redirect and an address that is not there. A new kind of page
+  is written at build too; `static.files` in `budgets.json` says what room is left.
 - **The share cards** (`og:image`) are `apps/site/public/share/<section>.jpg`, drawn by
   `bun scripts/share-cards.ts` with the Chrome installed here and committed: run it when a section's
   words or the look change.
