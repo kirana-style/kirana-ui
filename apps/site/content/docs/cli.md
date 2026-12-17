@@ -77,10 +77,14 @@ registry's content and of what was written. Commit it: the two hashes are how
 now. A version is made from the component's content, such as `0.0.0-r8a782887`, so it
 changes exactly when the component does. It does not say which of two is newer.
 
-| After the versions  | What changed                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `1 file(s) changed` | A file in your project. `ui diff button` shows the lines, `ui update button` writes them                                            |
-| Nothing             | The component on another framework or base, or a package it needs. `ui update button` records the version, and installs the package |
+| After the versions  | What changed                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| `1 file(s) changed` | A file in your project. `ui diff button` shows the lines, `ui update button` writes them |
+| Nothing             | What it needs: a package, or another component. `ui update button` installs it           |
+
+A component has one version for every framework and base, so it also changes when only another
+framework's files did. Such components are not behind, and are counted in one line:
+`3 item(s) have a new version that changes nothing here`. `ui update` records it and writes no file.
 
 `ui update` keeps a file you changed. Where the registry changed the same file it
 writes nothing and names the file, until you merge it or pass `--overwrite`.

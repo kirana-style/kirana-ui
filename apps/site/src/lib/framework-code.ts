@@ -442,16 +442,16 @@ function proseLine(
 }
 
 /** A fence's title and marks on a translated sample: its file as the framework names it. */
-const infoFor = (info: string, framework: Framework, lang: string) =>
-  info
-    // The lines marked are React's.
-    .replace(/\s*\{[\d,-]+\}/, "")
-    .replace(
-      /(title="[^"]*)\.tsx"/,
-      `$1.${framework === "vue" || framework === "svelte" ? framework : "ts"}"`
-    )
-    // A template beside its class: the title is the class's file.
-    .replace(lang === "html" ? /\s*title="[^"]*"/ : /$^/, "")
+const infoFor = (info: string, framework: Framework, lang: string) => {
+  // The lines marked are React's.
+  const own = info.replace(/\s*\{[\d,-]+\}/, "")
+  // A template beside its class: the title is the class's file.
+  if (lang === "html") return own.replace(/\s*title="[^"]*"/, "")
+  return own.replace(
+    /(title="[^"]*)\.tsx"/,
+    `$1.${framework === "vue" || framework === "svelte" ? framework : "ts"}"`
+  )
+}
 
 /** A page narrowed to one variant, its shared samples and names in that variant's framework. */
 export function inFramework(

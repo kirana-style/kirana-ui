@@ -105,6 +105,22 @@ for your design, the installer writes each style out for your one base and one d
 installed `*.styles.ts` holds its states as strings and its sizes as values. Leave those as
 they are; in what you write, use the names and the scales.
 
+## Find the line behind a rule
+
+A compiled class name does not say where it came from. Turn on the stylesheet's source map while
+you develop, and the browser's Styles pane names the file and line that wrote each rule, such as
+`color` in `button.styles.ts`, and opens it on a click. On Vite:
+
+```ts title="vite.config.ts"
+export default defineConfig({
+  dev: { sourcemap: { css: true } },
+})
+```
+
+The other bundlers are in Kirana's [debugging guide](https://kirana.style/docs/tooling/debugging).
+To ask which of several values wins at a line, use
+`npx kirana-style trace src/card.tsx:24 padding`.
+
 ## A module for every style
 
 The registry's modules hold all eight styles at once: Nova's value as the base of
