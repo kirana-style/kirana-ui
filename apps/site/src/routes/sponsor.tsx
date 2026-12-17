@@ -14,6 +14,8 @@ import { KIRANA_SITE } from "@workspace/create/site.ts"
 import { pageHead } from "@/lib/page-head"
 
 const KIRANA_SPONSORS = `${KIRANA_SITE}/sponsors`
+const TIERS = `${KIRANA_SPONSORS}#tiers`
+const COMPANIES = `${KIRANA_SPONSORS}#companies`
 
 /** `/sponsor`, as the Kirana site's: Kirana UI is part of Kirana, so its sponsors are Kirana's. */
 export const Route = createFileRoute("/sponsor")({
@@ -46,12 +48,10 @@ function Sponsor() {
         art={
           <ListArt
             title="Sponsor Kirana"
-            note="4 channels"
+            note="2 ways"
             rows={[
-              ["GitHub Sponsors", "01"],
-              ["Open Collective", "02"],
-              ["Polar", "03"],
-              ["Invoice", "04"],
+              ["GitHub Sponsors", "By card"],
+              ["sponsor@kirana.style", "By invoice"],
             ]}
           />
         }
@@ -69,21 +69,18 @@ function Sponsor() {
         number="01"
         label="How"
         title="Monthly or once, as a person or a company"
-        lede="Kirana takes support through GitHub Sponsors, Open Collective, Polar or an invoice. Its sponsor page has each channel and its terms."
+        lede="By card through GitHub Sponsors, or by invoice for a company that pays another way. Kirana's sponsor page has the tiers, the terms and what is open today."
       >
         <CardGrid>
-          <Card icon={FavouriteIcon} title="As a person" href={KIRANA_SPONSORS}>
-            Monthly or once, through the channel that suits you.
+          <Card icon={FavouriteIcon} title="As a person" href={TIERS}>
+            Monthly or once, by card, from $5 a month.
           </Card>
-          <Card
-            icon={UserGroupIcon}
-            title="As a company"
-            href={KIRANA_SPONSORS}
-          >
+          <Card icon={UserGroupIcon} title="As a company" href={TIERS}>
             A tier, with the visibility it buys, never features.
           </Card>
-          <Card icon={Invoice01Icon} title="By invoice" href={KIRANA_SPONSORS}>
-            For a company that pays against an invoice.
+          <Card icon={Invoice01Icon} title="By invoice" href={COMPANIES}>
+            Write to sponsor@kirana.style with the tier and how your company
+            pays.
           </Card>
         </CardGrid>
       </PageSection>
