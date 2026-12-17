@@ -21,7 +21,7 @@ function Switch({
     <SwitchPrimitive.Switch
       data-size={size}
       {...props}
-      render={slotRender(slotOf(props, "switch"), "span", props.render)}
+      render={slotRender(slotOf(props, "switch"), "button", props.render)}
       {...styleProps(switchStyles.root, sx)}
     >
       <SwitchPrimitive.SwitchThumb

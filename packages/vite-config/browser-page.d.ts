@@ -42,3 +42,16 @@ export function frames(): Promise<void>
 export function weekdayHeadings(
   container: ParentNode
 ): { text: string; width: number }[]
+
+/** Presses the first label: whether its control was checked before and is after, and the control. */
+export function pressLabel(
+  container: ParentNode,
+  options: {
+    page: {
+      getByTestId: (id: string) => {
+        click: (options?: { timeout?: number }) => Promise<unknown>
+      }
+    }
+    settle: () => Promise<void>
+  }
+): Promise<{ before: boolean; after: boolean; control: string }>

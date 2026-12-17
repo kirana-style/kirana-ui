@@ -40,19 +40,16 @@
     onCheckedChange?.({ checked: next })
   }}
 >
-  <!-- A `span`, as Base UI's switch, where Bits draws a button: focusable, pressed with Space. -->
+  <!-- The track is a button, which a `<label for>` reaches. -->
   {#snippet child({ props })}
-    <!-- Bits' `type` is a button's. -->
-    {@const { type: _button, ...own } = props}
-    <span
-      {...own}
-      tabindex={disabled ? undefined : 0}
+    <button
+      {...props}
       data-slot="switch"
       data-size={size}
       class={className}
       sx={switchStyles.root}
     >
       <Switch.Thumb data-slot="switch-thumb" sx={switchStyles.thumb} />
-    </span>
+    </button>
   {/snippet}
 </Switch.Root>

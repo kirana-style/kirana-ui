@@ -18,13 +18,10 @@
 </script>
 
 <RadioGroup.Item {value} {...rest}>
-  <!-- A `span`, as Base UI's radio, where Bits draws a button: Bits' roving focus makes it
-       focusable, and Bits presses it with Space. -->
+  <!-- The radio is a button, which a `<label for>` reaches. -->
   {#snippet child({ props, checked })}
-    <!-- Bits' `type` is a button's. -->
-    {@const { type: _button, ...own } = props}
-    <span
-      {...own}
+    <button
+      {...props}
       data-slot="radio-group-item"
       class={className}
       sx={radioGroup.item}
@@ -34,6 +31,6 @@
           <span sx={radioGroup.dot}></span>
         </span>
       {/if}
-    </span>
+    </button>
   {/snippet}
 </RadioGroup.Item>

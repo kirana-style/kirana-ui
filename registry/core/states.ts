@@ -372,8 +372,8 @@ export const collapsiblePanel = {
  * carries: the site serves every base's keys at once, and Base UI's checkbox must not read it.
  * Ark UI's box is the root's Control, and its radio's and switch's write the same attributes
  * (`data-state`, `data-focus-visible`, `data-invalid`), so one key reads all three. Reka UI's
- * checkbox, radio and switch are buttons: its checkbox's `data-state` reads all three, and focus,
- * invalidity and disabling are the button's own, as on Base UI.
+ * checkbox, radio and switch are buttons: its checkbox's `data-state` reads all three, and focus and
+ * invalidity are the button's own, as on Base UI.
  */
 export const check = {
   checked: {
@@ -401,15 +401,10 @@ export const check = {
     uisdk: '[aria-invalid="true"]',
   },
   disabled: {
-    base: ":disabled",
+    // React Aria's alone. Base UI's box is a `span`, never `:disabled`, so upstream's `disabled:`
+    // says nothing on it: a disabled one dims through its Field, whose hidden input is `:disabled`.
+    // The bases whose box is a button (Reka UI, Bits UI, ui-sdk) are left as Base UI's.
     aria: `[data-rac]${Aria.Checkbox.disabled}`,
-    // None on Ark UI, as none holds on Base UI (its box is never `:disabled`): a disabled one dims
-    // through its Field, whose hidden input is `:disabled`.
-    reka: ":disabled",
-    bits: ":disabled",
-    // Base UI's, which ui-sdk's box, a `span` as Base UI's, never holds either: it dims through its
-    // Field. A bare `[data-disabled]` would also match React Aria's box.
-    uisdk: ":disabled",
   },
 } as const satisfies Record<string, StateKeys>
 

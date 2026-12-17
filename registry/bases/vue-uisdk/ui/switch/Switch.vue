@@ -8,7 +8,7 @@ import { switchStyles } from "../../../../styles/switch.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * ui-sdk's switch: its root is the box (a `span`, as Base UI's), with its thumb. `v-model:checked`
+ * ui-sdk's switch: its root is the box (a `button`, which a `<label for>` reaches), with its thumb. `v-model:checked`
  * and `default-checked`, as Ark UI's part takes them.
  */
 const { defaultChecked, size = "default" } = defineProps<{
@@ -26,7 +26,7 @@ const { sx, attrs } = useSx()
   <UisdkPart
     :part="Switch"
     slot-name="switch"
-    tag="span"
+    tag="button"
     :data-size="size"
     :default-checked="defaultChecked"
     :checked="checked"

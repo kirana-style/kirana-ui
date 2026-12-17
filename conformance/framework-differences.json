@@ -1549,6 +1549,78 @@
       "property": "(element)",
       "route": "angular/uisdk/sidebar-",
       "reason": "as the picture: the fallback a frame longer, until the cached picture's load event"
+    },
+    {
+      "element": "button[data-slot=\"checkbox\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "Reka UI, Bits UI and ui-sdk draw the checkbox, radio and switch as a button, which a `<label for>` names and presses; Base UI's is a span beside a hidden input the label reaches. The two are the same size in the same place in every style"
+    },
+    {
+      "element": "button[data-slot=\"radio-group-item\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "as the checkbox's"
+    },
+    {
+      "element": "button[data-slot=\"switch\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "as the checkbox's"
+    },
+    {
+      "element": "span[data-slot=\"checkbox\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "as the checkbox's"
+    },
+    {
+      "element": "span[data-slot=\"radio-group-item\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "as the checkbox's"
+    },
+    {
+      "element": "span[data-slot=\"switch\"]",
+      "property": "(element)",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "as the checkbox's"
+    },
+    {
+      "element": "span[data-slot=\"checkbox-indicator\"]",
+      "property": "text-align",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `text-align: center`, inherited by a part that holds no text"
+    },
+    {
+      "element": "span[data-slot=\"checkbox-indicator\"]",
+      "property": "cursor",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `cursor: default`, which the pointer shows over a span without text too"
+    },
+    {
+      "element": "span[data-slot=\"radio-group-indicator\"]",
+      "property": "text-align",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `text-align: center`, inherited by a part that holds no text"
+    },
+    {
+      "element": "span[data-slot=\"radio-group-indicator\"]",
+      "property": "cursor",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `cursor: default`, which the pointer shows over a span without text too"
+    },
+    {
+      "element": "span[data-slot=\"switch-thumb\"]",
+      "property": "text-align",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `text-align: center`, inherited by a part that holds no text"
+    },
+    {
+      "element": "span[data-slot=\"switch-thumb\"]",
+      "property": "cursor",
+      "route": "(vue/reka|svelte/bits|(react|vue|svelte|solid)/uisdk)/",
+      "reason": "a button's own `cursor: default`, which the pointer shows over a span without text too"
     }
   ]
 }

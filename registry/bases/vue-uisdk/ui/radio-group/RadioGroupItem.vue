@@ -16,7 +16,7 @@ const { sx, attrs } = useSx()
   <UisdkPart
     :part="Radio"
     slot-name="radio-group-item"
-    tag="span"
+    tag="button"
     :value="value"
     v-bind="attrs"
     :sx="[radioGroup.item, sx]"

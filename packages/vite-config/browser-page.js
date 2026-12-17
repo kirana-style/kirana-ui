@@ -267,3 +267,25 @@ export function weekdayHeadings(container) {
       width: Math.round(cell.getBoundingClientRect().width),
     }))
 }
+
+/**
+ * Presses `container`'s first label with a real click, and lets the page settle: whether the
+ * control it names (the first checkbox, switch or radio) was checked before, and is after.
+ */
+export async function pressLabel(container, { page, settle }) {
+  // The registry's label, not one a library wraps its own control in.
+  const label = container.querySelector(
+    "label[data-slot=label], label[data-slot=field-label]"
+  )
+  // A part with the role, or the native input of a library that draws its own box around one.
+  const control = container.querySelector(
+    "[role=checkbox], [role=switch], [role=radio], input[type=checkbox], input[type=radio]"
+  )
+  const checked = () =>
+    (control.getAttribute("aria-checked") ?? String(control.checked)) === "true"
+  label.dataset.testid = "label"
+  const before = checked()
+  await page.getByTestId("label").click({ timeout: 10000 })
+  await settle()
+  return { before, after: checked(), control: describe(control) }
+}
