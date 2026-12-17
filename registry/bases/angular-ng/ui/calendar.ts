@@ -505,6 +505,11 @@ class Calendar {
     (_, i) => new Date().getFullYear() - 100 + i
   )
 
+  /**
+   * The weekdays in the row's order, each with its heading: its first two letters, as date-fns'
+   * `cccccc` in English, unless that names two weekdays alike (Arabic's article), where its narrow
+   * name.
+   */
   protected readonly weekdays = computed(() => {
     const start = startOfWeek(
       this.#first(),
@@ -512,13 +517,20 @@ class Calendar {
       this.#firstDay()
     ) as CalendarDate
     const format = this.formatters()?.formatWeekdayName
-    return Array.from({ length: 7 }, (_, i) => {
-      const date = toDate(start.add({ days: i }))
-      const long = date.toLocaleDateString(this.#localeTag(), {
-        weekday: "long",
-      })
-      return { long, short: format ? format(date) : long.slice(0, 2) }
-    })
+    const dates = Array.from({ length: 7 }, (_, i) =>
+      toDate(start.add({ days: i }))
+    )
+    const names = (weekday: "long" | "narrow") =>
+      dates.map((date) =>
+        date.toLocaleDateString(this.#localeTag(), { weekday })
+      )
+    const long = names("long")
+    const two = long.map((name) => name.slice(0, 2))
+    const short = new Set(two).size === two.length ? two : names("narrow")
+    return dates.map((date, i) => ({
+      long: long[i]!,
+      short: format ? format(date) : short[i]!,
+    }))
   })
 
   readonly #today = today(timeZone)

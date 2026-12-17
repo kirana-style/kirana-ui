@@ -148,8 +148,17 @@
     api: { format: (value: DateValue, options: Intl.DateTimeFormatOptions) => string },
     shown: DateValue
   ) => `${api.format(shown, { month: "long" })} ${api.format(shown, { year: "numeric" })}`
-  const weekdayName = (weekday: { long: string; value: DateValue }) =>
-    formatters?.formatWeekdayName?.(toDate(weekday.value)) ?? weekday.long.slice(0, 2)
+  /**
+   * A weekday's heading: its first two letters, as date-fns' `cccccc` in English, unless that names
+   * two weekdays alike (Arabic's article), where its narrow name.
+   */
+  const weekdayName = (weekdays: { long: string; narrow: string; value: DateValue }[], index: number) => {
+    const weekday = weekdays[index]!
+    const formatted = formatters?.formatWeekdayName?.(toDate(weekday.value))
+    if (formatted !== undefined) return formatted
+    const two = weekdays.map(({ long }) => long.slice(0, 2))
+    return new Set(two).size === two.length ? two[index] : weekday.narrow
+  }
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
     return formatters?.formatMonthDropdown?.(date) ?? date.toLocaleString(locale, { month: "short" })
@@ -254,7 +263,7 @@
                                         {/if}
                                         {#each api().weekDays as day, i (i)}
                                           <th aria-label={day.long} scope="col" sx={calendar.weekday}>
-                                            {weekdayName(day)}
+                                            {weekdayName(api().weekDays, i)}
                                           </th>
                                         {/each}
                                       </tr>

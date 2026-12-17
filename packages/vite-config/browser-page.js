@@ -253,3 +253,17 @@ export function frames() {
     requestAnimationFrame(() => requestAnimationFrame(resolve))
   )
 }
+
+/**
+ * The headings of the first month in `container`'s calendar, the week number's left out: each
+ * one's text, and its column's width in whole pixels.
+ */
+export function weekdayHeadings(container) {
+  const head = container.querySelector('[data-slot="calendar"] thead')
+  return [...(head?.querySelectorAll("th") ?? [])]
+    .filter((cell) => cell.getAttribute("aria-label") !== "Week Number")
+    .map((cell) => ({
+      text: cell.textContent.trim(),
+      width: Math.round(cell.getBoundingClientRect().width),
+    }))
+}

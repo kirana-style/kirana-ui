@@ -239,9 +239,22 @@ function Calendar<
     month: DateValue
   ) =>
     `${api.format(month, { month: "long" })} ${api.format(month, { year: "numeric" })}`
-  const weekdayName = (weekday: { long: string; value: DateValue }) =>
-    local.formatters?.formatWeekdayName?.(toDate(weekday.value)) ??
-    weekday.long.slice(0, 2)
+  /**
+   * A weekday's heading: its first two letters, as date-fns' `cccccc` in English, unless that names
+   * two weekdays alike (Arabic's article), where its narrow name.
+   */
+  const weekdayName = (
+    weekdays: { long: string; narrow: string; value: DateValue }[],
+    index: number
+  ) => {
+    const weekday = weekdays[index]
+    const formatted = local.formatters?.formatWeekdayName?.(
+      toDate(weekday.value)
+    )
+    if (formatted !== undefined) return formatted
+    const two = weekdays.map(({ long }) => long.slice(0, 2))
+    return new Set(two).size === two.length ? two[index] : weekday.narrow
+  }
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
     return (
@@ -539,7 +552,10 @@ function Calendar<
                                                               api().weekDays
                                                             }
                                                           >
-                                                            {(weekday) => (
+                                                            {(
+                                                              weekday,
+                                                              column
+                                                            ) => (
                                                               <th
                                                                 aria-label={
                                                                   weekday.long
@@ -550,7 +566,9 @@ function Calendar<
                                                                 }
                                                               >
                                                                 {weekdayName(
-                                                                  weekday
+                                                                  api()
+                                                                    .weekDays,
+                                                                  column()
                                                                 )}
                                                               </th>
                                                             )}

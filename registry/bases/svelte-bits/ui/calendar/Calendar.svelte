@@ -213,9 +213,20 @@
    * writes some locales' year first (`fa-IR`), so each is formatted alone in the calendar's system.
    */
   const caption = (date: DateValue) => `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
-  /** A weekday's name, two letters of it by default, as date-fns' `cccccc` in English. */
-  const weekdayName = (date: DateValue) =>
-    formatters?.formatWeekdayName?.(toDate(date)) ?? format(date, { weekday: "long" }).slice(0, 2)
+  /**
+   * The weekdays' headings from Sunday's on: two letters, as date-fns' `cccccc` in English, unless
+   * that names two weekdays alike (Arabic's article), where their narrow names.
+   */
+  const weekdays = $derived.by(() => {
+    const names = (weekday: "long" | "narrow") => {
+      const formatter = new DateFormatter(locale ?? "en-US", { weekday })
+      // 1 January 2023 is a Sunday.
+      return Array.from({ length: 7 }, (_, index) => formatter.format(new Date(2023, 0, 1 + index)))
+    }
+    const two = names("long").map((name) => name.slice(0, 2))
+    return new Set(two).size === two.length ? two : names("narrow")
+  })
+  const weekdayName = (date: Date) => formatters?.formatWeekdayName?.(date) ?? weekdays[date.getDay()]
   const weekdayLong = (date: DateValue) => format(date, { weekday: "long" })
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
@@ -331,7 +342,7 @@
                 {/if}
                 {#each view.weeks[0] ?? [] as weekday, i (i)}
                   <th aria-label={weekdayLong(weekday)} scope="col" sx={calendar.weekday}>
-                    {weekdayName(weekday)}
+                    {weekdayName(toDate(weekday))}
                   </th>
                 {/each}
               </tr>
