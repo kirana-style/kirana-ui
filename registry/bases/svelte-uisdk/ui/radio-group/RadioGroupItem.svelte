@@ -20,7 +20,7 @@
   } = $props()
 </script>
 
-<UisdkPart part={Radio} slotName="radio-group-item" tag="span" value={value} {...rest} sx={[radioGroup.item, className as Sx]}>
+<UisdkPart part={Radio} slotName="radio-group-item" tag="button" value={value} {...rest} sx={[radioGroup.item, className as Sx]}>
   <UisdkPart part={RadioIndicator} slotName="radio-group-indicator" tag="span" sx={radioGroup.indicator}>
     <span sx={radioGroup.dot}></span>
   </UisdkPart>

@@ -12,7 +12,7 @@ import { IconPlaceholder } from "./icon-placeholder"
 import { checkbox } from "../../../styles/checkbox.styles"
 
 /**
- * ui-sdk's checkbox: its root is the box (a `span`, as Base UI's), its indicator there while
+ * ui-sdk's checkbox: its root is the box (a `button`, which a `<label for>` reaches), its indicator there while
  * checked or indeterminate, and the hidden input ui-sdk renders beside it. Solid's Ark UI parts'
  * props: `checked` (`true`, `false` or `"indeterminate"`), Base UI's `defaultChecked`, and
  * `onCheckedChange` called with `{ checked }`.
@@ -35,7 +35,7 @@ function Checkbox(props: {
     <UisdkPart
       part={CheckboxPrimitive}
       slotName="checkbox"
-      tag="span"
+      tag="button"
       asChild={props.asChild}
       {...rest}
       onCheckedChange={(checked: boolean | "indeterminate") =>

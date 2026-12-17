@@ -35,7 +35,7 @@ function Checkbox({
   return (
     <CheckboxPrimitive.Checkbox
       {...props}
-      render={slotRender(slotOf(props, "checkbox"), "span", props.render)}
+      render={slotRender(slotOf(props, "checkbox"), "button", props.render)}
       checked={indeterminate ? "indeterminate" : checked}
       onCheckedChange={
         onCheckedChange &&

@@ -7,7 +7,7 @@
   import { switchStyles } from "../../../../styles/switch.styles"
 
   /**
-   * ui-sdk's switch: its root is the box (a `span`, as Base UI's), with its thumb. Svelte's Ark UI
+   * ui-sdk's switch: its root is the box (a `button`, which a `<label for>` reaches), with its thumb. Svelte's Ark UI
    * parts' props: `checked`, Base UI's `defaultChecked`, and `onCheckedChange` called with
    * `{ checked }`.
    */
@@ -30,7 +30,7 @@
 <UisdkPart
   part={Switch}
   slotName="switch"
-  tag="span"
+  tag="button"
   data-size={size}
   {...rest}
   onCheckedChange={(checked: boolean) => onCheckedChange?.({ checked })}

@@ -42,7 +42,7 @@ function RadioGroup(props: {
   )
 }
 
-/** A radio (a `span`, as Base UI's), its dot there while checked, and ui-sdk's hidden radio beside it. */
+/** A radio (a `button`, which a `<label for>` reaches), its dot there while checked, and ui-sdk's hidden radio beside it. */
 function RadioGroupItem(props: {
   value: string
   id?: string
@@ -57,7 +57,7 @@ function RadioGroupItem(props: {
     <UisdkPart
       part={Radio}
       slotName="radio-group-item"
-      tag="span"
+      tag="button"
       asChild={props.asChild}
       {...rest}
       {...styleProps(props.class, radioGroup.item, props.sx)}

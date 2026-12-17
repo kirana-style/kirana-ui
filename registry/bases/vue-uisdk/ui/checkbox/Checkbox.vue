@@ -9,7 +9,7 @@ import { checkbox } from "../../../../styles/checkbox.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * ui-sdk's checkbox: its root is the box (a `span`, as Base UI's), its indicator there while checked
+ * ui-sdk's checkbox: its root is the box (a `button`, which a `<label for>` reaches), its indicator there while checked
  * or indeterminate. `v-model:checked` and `default-checked`, as Ark UI's part takes them.
  */
 const { defaultChecked } = defineProps<{
@@ -26,7 +26,7 @@ const { sx, attrs } = useSx()
   <UisdkPart
     :part="Checkbox"
     slot-name="checkbox"
-    tag="span"
+    tag="button"
     :default-checked="defaultChecked"
     :checked="checked"
     @update:checked="(value: boolean | 'indeterminate') => (checked = value)"

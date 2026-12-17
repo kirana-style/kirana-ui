@@ -41,14 +41,11 @@
     onCheckedChange?.({ checked: next })
   }}
 >
-  <!-- A `span`, as Base UI's box, where Bits draws a button: focusable, and Bits presses it with
-       Space. Its indicator is there only while checked or indeterminate, as Base UI mounts it. -->
+  <!-- The box is a button, which a `<label for>` reaches. Its indicator is there only while checked
+       or indeterminate, as Base UI mounts it. -->
   {#snippet child({ props, checked: on, indeterminate })}
-    <!-- Bits' `type` is a button's. -->
-    {@const { type: _button, ...own } = props}
-    <span
-      {...own}
-      tabindex={disabled ? undefined : 0}
+    <button
+      {...props}
       data-slot="checkbox"
       class={className}
       sx={checkbox.root}
@@ -58,6 +55,6 @@
           <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
         </span>
       {/if}
-    </span>
+    </button>
   {/snippet}
 </Checkbox.Root>

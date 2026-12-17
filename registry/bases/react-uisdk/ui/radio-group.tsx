@@ -58,7 +58,7 @@ function RadioGroupItem({
       {...props}
       render={slotRender(
         slotOf(props, "radio-group-item"),
-        "span",
+        "button",
         props.render
       )}
       {...styleProps(radioGroup.item, sx)}

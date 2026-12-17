@@ -8,7 +8,7 @@ import type { AsChild } from "../../../lib/solid2/uisdk-part"
 import { switchStyles } from "../../../styles/switch.styles"
 
 /**
- * ui-sdk's switch: its root is the box (a `span`, as Base UI's), with its thumb, and the hidden
+ * ui-sdk's switch: its root is the box (a `button`, which a `<label for>` reaches), with its thumb, and the hidden
  * input ui-sdk renders beside it. Solid's Ark UI parts' props: `checked`, Base UI's
  * `defaultChecked`, and `onCheckedChange` called with `{ checked }`.
  */
@@ -30,7 +30,7 @@ function Switch(props: {
     <UisdkPart
       part={SwitchPrimitive}
       slotName="switch"
-      tag="span"
+      tag="button"
       asChild={props.asChild}
       data-size={props.size ?? "default"}
       {...rest}
