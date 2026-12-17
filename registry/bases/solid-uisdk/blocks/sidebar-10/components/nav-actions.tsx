@@ -217,9 +217,10 @@ export function NavActions(props: {
   ]
 
   const [isOpen, setIsOpen] = createSignal(false)
-  // The menu opens once the page is shown, as upstream's: a tick later, as on Ark UI, whose Solid
-  // popover drops an `open` changed before its machine has started; harmless here.
-  onSettled(() => queueMicrotask(() => setIsOpen(true)))
+  // The menu opens once the page is shown, as upstream's.
+  onSettled(() => {
+    setIsOpen(true)
+  })
 
   return (
     <div {...styleProps(local.class, styles.navActionsDiv, local.sx)} {...rest}>
