@@ -241,10 +241,23 @@ const format = (value: DateValue, options: Intl.DateTimeFormatOptions) =>
  */
 const caption = (value: DateValue) =>
   `${format(value, { month: "long" })} ${format(value, { year: "numeric" })}`
-/** A weekday's name, two letters of it by default, as date-fns' `cccccc` in English. */
-const weekdayName = (day: DateValue) =>
-  props.formatters?.formatWeekdayName?.(toDate(day)) ??
-  format(day, { weekday: "long" }).slice(0, 2)
+/**
+ * The weekdays' headings from Sunday's on: two letters, as date-fns' `cccccc` in English, unless
+ * that names two weekdays alike (Arabic's article), where their narrow names.
+ */
+const weekdays = computed(() => {
+  const names = (weekday: "long" | "narrow") => {
+    const formatter = new DateFormatter(props.locale ?? "en-US", { weekday })
+    // 1 January 2023 is a Sunday.
+    return Array.from({ length: 7 }, (_, day) =>
+      formatter.format(new Date(2023, 0, 1 + day))
+    )
+  }
+  const two = names("long").map((name) => name.slice(0, 2))
+  return new Set(two).size === two.length ? two : names("narrow")
+})
+const weekdayName = (date: Date) =>
+  props.formatters?.formatWeekdayName?.(date) ?? weekdays.value[date.getDay()]
 
 const monthName = (month: number) => {
   const date = new Date(2000, month, 1)
@@ -428,7 +441,7 @@ function weekNumber(week: DateValue[]) {
                     scope="col"
                     :sx="calendar.weekday"
                   >
-                    {{ weekdayName(day) }}
+                    {{ weekdayName(toDate(day)) }}
                   </th>
                 </tr>
               </thead>

@@ -254,12 +254,17 @@ function Calendar<
   const caption = (date: Date) =>
     `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
   /**
-   * A weekday's name: two letters by default, as date-fns' `cccccc` in English, and the short
-   * name in a language whose two letters would repeat (Arabic's `ال`).
+   * The weekdays' headings from Sunday's on: two letters, as date-fns' `cccccc` in English, unless
+   * that names two weekdays alike (Arabic's article), where ui-sdk gives the short names, as wide as
+   * the long ones in Arabic: there, the narrow names.
    */
-  const weekdays = createMemo(() =>
-    weekdayNames(local.locale ?? "en-US", "two-letter")
-  )
+  const weekdays = createMemo(() => {
+    const tag = local.locale ?? "en-US"
+    const two = weekdayNames(tag, "two-letter")
+    return two.every((name) => name.length <= 2)
+      ? two
+      : weekdayNames(tag, "narrow")
+  })
   const weekdayName = (date: Date) =>
     local.formatters?.formatWeekdayName?.(date) ?? weekdays()[date.getDay()]
   const monthName = (index: number) => {

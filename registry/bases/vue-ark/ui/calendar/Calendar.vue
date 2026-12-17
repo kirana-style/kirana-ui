@@ -164,9 +164,20 @@ const caption = (
   value: DateValue
 ) =>
   `${api.format(value, { month: "long" })} ${api.format(value, { year: "numeric" })}`
-const weekdayName = (day: { long: string; value: DateValue }) =>
-  props.formatters?.formatWeekdayName?.(toDate(day.value)) ??
-  day.long.slice(0, 2)
+/**
+ * A weekday's heading: its first two letters, as date-fns' `cccccc` in English, unless that names
+ * two weekdays alike (Arabic's article), where its narrow name.
+ */
+const weekdayName = (
+  weekdays: { long: string; narrow: string; value: DateValue }[],
+  index: number
+) => {
+  const weekday = weekdays[index]!
+  const formatted = props.formatters?.formatWeekdayName?.(toDate(weekday.value))
+  if (formatted !== undefined) return formatted
+  const two = weekdays.map(({ long }) => long.slice(0, 2))
+  return new Set(two).size === two.length ? two[index] : weekday.narrow
+}
 
 const monthName = (month: number) => {
   const date = new Date(2000, month, 1)
@@ -355,7 +366,7 @@ const monthName = (month: number) => {
                               scope="col"
                               :sx="calendar.weekday"
                             >
-                              {{ weekdayName(day) }}
+                              {{ weekdayName(api.weekDays, i) }}
                             </th>
                           </tr>
                         </thead>

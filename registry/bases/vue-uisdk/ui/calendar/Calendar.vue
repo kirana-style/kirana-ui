@@ -187,12 +187,17 @@ const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
 const caption = (date: Date) =>
   `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
 /**
- * A weekday's name: two letters by default, as date-fns' `cccccc` in English, and the short name
- * in a language whose two letters would repeat (Arabic's `ال`).
+ * The weekdays' headings from Sunday's on: two letters, as date-fns' `cccccc` in English, unless
+ * that names two weekdays alike (Arabic's article), where ui-sdk gives the short names, as wide as
+ * the long ones in Arabic: there, the narrow names.
  */
-const weekdays = computed(() =>
-  weekdayNames(props.locale ?? "en-US", "two-letter")
-)
+const weekdays = computed(() => {
+  const tag = props.locale ?? "en-US"
+  const two = weekdayNames(tag, "two-letter")
+  return two.every((name) => name.length <= 2)
+    ? two
+    : weekdayNames(tag, "narrow")
+})
 const weekdayName = (date: Date) =>
   props.formatters?.formatWeekdayName?.(date) ?? weekdays.value[date.getDay()]
 

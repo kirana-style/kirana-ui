@@ -34,3 +34,11 @@ export function stylesSettled(quiet?: number, limit?: number): Promise<void>
 
 /** Two animation frames. */
 export function frames(): Promise<void>
+
+/**
+ * The headings of the first month in `container`'s calendar, the week number's left out: each
+ * one's text, and its column's width in whole pixels.
+ */
+export function weekdayHeadings(
+  container: ParentNode
+): { text: string; width: number }[]
