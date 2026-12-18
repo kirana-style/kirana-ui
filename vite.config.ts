@@ -50,10 +50,9 @@ const sourcesIn = (...folders: string[]) => [
 
 /**
  * An app's build, traced: Vite+ records the files it reads, so an app rebuilds only when one of
- * them changed (a Vue part rebuilds the Vue preview alone). Only what Node.js reads is traced:
- * a file Bun reads is not (`bun run` reading `package.json`, a script run with `bun`), so such
- * a file is named. The other apps' outputs, which the previews write beside the site's own, are
- * never its inputs.
+ * them changed (a Vue part rebuilds the Vue preview alone). Every program the task starts is
+ * traced, Bun included (`bun run` reading `package.json`). The other apps' outputs, which the
+ * previews write beside the site's own, are never its inputs.
  */
 const BUILD_INPUT = [{ auto: true }, ...EXCLUDED]
 
@@ -166,7 +165,7 @@ export default defineConfig({
         cache: false,
       },
       // `vp build` itself rather than the app's `build` script, whose `prebuild` would generate
-      // the content again under Bun, where no read is traced.
+      // the content again, which the `content` task has just written.
       "build:site": {
         command: "vp build",
         cwd: "apps/site",
@@ -187,7 +186,7 @@ export default defineConfig({
             command: `bun run --cwd apps/preview-${framework} build`,
             dependsOn: ["build:site"],
             cache: {
-              input: [...BUILD_INPUT, `apps/preview-${framework}/package.json`],
+              input: BUILD_INPUT,
               output: [
                 previewOut(framework),
                 `apps/preview-${framework}/dist/**`,
