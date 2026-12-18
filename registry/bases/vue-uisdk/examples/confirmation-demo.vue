@@ -102,8 +102,7 @@ const denied = (part: Extract<Part, { type: "tool-runCommand" }>) =>
 
 function advance() {
   if (nextMessage.value) void sendMessage(nextMessage.value)
-  // A fresh copy: the AI SDK's Vue chat adds to the array it was given, in place.
-  else messages.value = chat.get(0)
+  else messages.value = initialMessages
 }
 </script>
 

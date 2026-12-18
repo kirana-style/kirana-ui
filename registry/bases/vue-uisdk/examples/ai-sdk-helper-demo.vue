@@ -208,9 +208,8 @@ watch(
   }
 )
 
-// A fresh copy: the AI SDK's Vue chat keeps the array it is given and adds to it in place.
 function reset() {
-  messages.value = chat.get(0)
+  messages.value = initialMessages
 }
 
 function send() {

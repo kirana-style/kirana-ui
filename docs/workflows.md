@@ -1445,11 +1445,11 @@ on more rules than Cloudflare takes, counted its way (2,000 static, 100 dynamic)
 
 Two things to know when changing a task:
 
-- **Vite+ does not see what Bun reads.** Recording a build's reads works for
-  Node.js processes; a script run with `bun`, and `bun run` reading `package.json`,
-  read files the cache never hears about, and the task replays a stale result. A
-  traced task therefore runs `vp build` itself (`cwd`), or names what Bun reads in
-  its `input`. A task run with `bun` keeps a named `input` (`SOURCES`, `sourcesIn`).
+- **A traced task records what every program it starts reads**, Bun's included
+  (`bun run` reading `package.json`, a script run with `bun`). A task that reads
+  most of the workspace names it instead (`SOURCES`, `sourcesIn`), for the reasons
+  written over `SOURCES` in `vite.config.ts`: tracing made a native binary fail to
+  start under `vp check`, and could miss reads of workspace packages.
 - **A task given to the cache must not rewrite what it reads** (a `--fix`, a `fmt`):
   the cache then restores the rewritten files over your edits.
 

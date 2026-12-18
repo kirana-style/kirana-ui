@@ -619,9 +619,7 @@ keywords: [react, vue, svelte, solid, angular, custom elements, web components, 
 Pick your framework. The steps are the same on each, and so is the component: one core holds its
 behaviour, and a package per framework draws its parts in that framework's own idiom.
 
-<!-- ::start:picker -->
-
-<!-- ::start:tabs -->
+<!-- ::start:tabs kind="select" -->
 
 ${FRAMEWORKS.map(one).join("\n\n")}
 
@@ -656,8 +654,6 @@ ${example("web")}
 <!-- ::end:steps -->
 
 <!-- ::end:tabs -->
-
-<!-- ::end:picker -->
 
 ## The same on every framework
 

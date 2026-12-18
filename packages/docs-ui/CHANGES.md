@@ -292,7 +292,7 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - `kit/bloom.ts`: `WAYS` and `wayAt(place)`, the colourways a set takes in turn. The primitives'
   demo card and anatomy take theirs from the component's place among the components (`place`,
   written by the generator), so neighbouring pages never share one.
-- **`::start:picker`** around a tab group (`markdown/tabs.tsx`): one picker in place of the row of
+- **`::start:tabs kind="select"`** (`markdown/tabs.tsx`): one picker in place of the row of
   tabs, each choice with its framework's mark, for a choice made once for the page.
 - **A default that is not the first** (`defaultVariant` in docs-core's config,
   `defaultCombination` in the provider's): the variants and combinations keep the order they
