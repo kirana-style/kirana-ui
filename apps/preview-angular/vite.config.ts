@@ -95,6 +95,29 @@ function linkTestedPackages() {
 }
 
 /**
+ * Under Vitest, Angular's whole program compiled before the browser opens a page. In browser mode
+ * Analog puts its first compile off until a page asks for a file, and that compile holds the
+ * process from start to end (half a minute on a fast machine, close to a minute on CI's runners).
+ * Every page opened by then waits on it to connect, and gives up after 60 seconds, which Vitest
+ * does not let a project change for the page. Asked for here, as the server starts, one file of
+ * the program (the tests' setup) runs that compile before Vitest has a server to open pages on.
+ * It asks after every other plugin has set the server up (`order: "post"`): a module transformed
+ * before Kirana's plugin has would get a stylesheet that never updates.
+ */
+function compileBeforePages(): Plugin {
+  return {
+    name: "compile-before-pages",
+    apply: "serve",
+    configureServer: {
+      order: "post",
+      async handler(server) {
+        if (process.env.VITEST) await server.warmupRequest("/test/setup.ts")
+      },
+    },
+  }
+}
+
+/**
  * The Angular preview: the registry's Angular items (NG Primitives', Kirana Primitives' and
  * ui-sdk's) on their own page. Analog's plugin
  * compiles Angular from its own program on disk (`tsconfig.app.json`, which takes the registry's
@@ -156,6 +179,7 @@ export default defineConfig({
     }),
     previewPages({ framework: "angular", base: "kirana", extension: ".ts" }),
     previewPages({ framework: "angular", base: "uisdk", extension: ".ts" }),
+    compileBeforePages(),
   ]),
   // The items in a real browser (`test/`), compiled as this app compiles them: `vp run browser`.
   test: browserTest(playwright, {
