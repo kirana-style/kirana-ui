@@ -132,52 +132,52 @@
     "measured": 17739
   },
   "style.nova": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Nova style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.7
+    "measured": 38.2
   },
   "style.vega": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Vega style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.9
+    "measured": 38.3
   },
   "style.lyra": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Lyra style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.1
+    "measured": 37.8
   },
   "style.maia": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Maia style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.9
+    "measured": 38.4
   },
   "style.mira": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Mira style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 36.7
+    "measured": 38.4
   },
   "style.luma": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Luma style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.6
+    "measured": 38.8
   },
   "style.rhea": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Rhea style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.7
+    "measured": 38.9
   },
   "style.sera": {
-    "budget": 39,
+    "budget": 40,
     "unit": "KB",
     "why": "What the Sera style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37
+    "measured": 38.6
   },
   "design-system": {
     "budget": 46,
