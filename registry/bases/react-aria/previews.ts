@@ -464,6 +464,10 @@ export const previews: Record<
   "item-rtl": () => import("./examples/item-rtl"),
   "item-size": () => import("./examples/item-size"),
   "item-variant": () => import("./examples/item-variant"),
+  "json-render-demo": () => import("./examples/json-render-demo"),
+  "json-render-demo-tanstack-ai": () =>
+    import("./examples/json-render-demo-tanstack-ai"),
+  "json-render-example": () => import("./examples/json-render-example"),
   "kbd-button": () => import("./examples/kbd-button"),
   "kbd-demo": () => import("./examples/kbd-demo"),
   "kbd-example": () => import("./examples/kbd-example"),

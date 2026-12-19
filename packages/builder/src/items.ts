@@ -677,16 +677,18 @@ const ALL_ITEMS: Item[] = [
     description:
       "json-render's shadcn/ui catalog drawn with Kirana UI's components: a model composes an interface from them, and JsonRender renders the spec it streams.",
     // The catalog's data and helpers (`lib/json-render.ts`) are the same on every framework; each
-    // one's markup implements its components. React and Vue on Kirana Primitives so far.
-    files: (combination) =>
-      combination.base === "kirana" &&
-      (combination.framework === "react" || combination.framework === "vue")
-        ? [
-            markupOf("json-render", combination),
-            "styles/json-render.styles.ts",
-            "lib/json-render.ts",
-          ]
-        : undefined,
+    // base's markup implements its components. Angular and Solid 2, which json-render has no
+    // renderer for, draw the spec with the registry's own, on json-render's core.
+    files: (combination) => [
+      markupOf("json-render", combination),
+      "styles/json-render.styles.ts",
+      "lib/json-render.ts",
+      ...(combination.framework === "angular"
+        ? ["lib/angular/json-render.ts"]
+        : solid2(combination)
+          ? ["lib/solid2/json-render.tsx"]
+          : []),
+    ],
   },
   component("kbd", "Kbd", "Used to display textual user input from keyboard.", [
     "react",

@@ -2,9 +2,9 @@
 /**
  * What `/preview/react/uisdk/<item>` can show: every example in `examples/`, by its file's name,
  * every block in `blocks/`, by its folder's (its `page.tsx`), and every chart in `charts/`, each
- * loaded only on its own page. A glob rather than React's other bases' list, as the base is ported
- * part by part (P9): an example appears once its parts are written. The site lists the same names
- * from the folders (`virtual:preview-names`).
+ * loaded only on its own page. A glob rather than React's other bases' list: an example appears
+ * once its file is in the folder. The site lists the same names from the folders
+ * (`virtual:preview-names`).
  */
 import { createElement } from "react"
 import type { ComponentType, ReactNode } from "react"

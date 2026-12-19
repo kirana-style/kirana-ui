@@ -30,6 +30,8 @@
   }
 </script>
 
-<AlertDialog.Root open={current} onOpenChange={setOpen}>
+<!-- Bound through `setOpen`: the root writes the value it opens or closes to, and a value it
+     is only given stops following a derived one once it has written it. -->
+<AlertDialog.Root bind:open={() => current, setOpen}>
   {@render children?.()}
 </AlertDialog.Root>

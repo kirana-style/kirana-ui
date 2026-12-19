@@ -483,7 +483,10 @@ export const { registry } = defineRegistry(catalog, {
     ),
     Tooltip: ({ props }) => (
       <Tooltip>
-        <TooltipTrigger render={<span tabIndex={0} sx={jsonRender.hint} />}>
+        {/* A focusable trigger takes an interactive role, so its text names it. */}
+        <TooltipTrigger
+          render={<span role="button" tabIndex={0} sx={jsonRender.hint} />}
+        >
           {props.text}
         </TooltipTrigger>
         <TooltipContent>{props.content}</TooltipContent>
@@ -720,9 +723,10 @@ export const { registry } = defineRegistry(catalog, {
               <span sx={jsonRender.muted}>{value}</span>
             </div>
           )}
+          {/* A list of one: the slider draws a thumb per value, and takes a lone number as a range. */}
           <Slider
             aria-labelledby={props.label ? id : undefined}
-            value={value}
+            value={[value]}
             min={min}
             max={props.max ?? 100}
             step={props.step ?? 1}

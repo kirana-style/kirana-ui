@@ -62,10 +62,11 @@
 </script>
 
 <!-- Kirana Primitives' drawer: the swipe, the snap points and the nested drawers are its own, and it
-     writes Base UI's variables for the styles. -->
+     writes Base UI's variables for the styles. Bound through `setOpen`: the root writes the value it
+     opens or closes to, and a value it is only given stops following a derived one once it has
+     written it. -->
 <Drawer.Root
-  open={current}
-  onOpenChange={(next: boolean) => setOpen(next)}
+  bind:open={() => current, setOpen}
   {modal}
   {snapPoints}
   {swipeDirection}
