@@ -1433,7 +1433,13 @@ for the one you changed.
 Output (`apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), then the
 previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `preview/<framework>/` into the Worker's static files (`v1/workers/default/assets` there; `packages/vite-config/site-output.js` names the folder for every script and task). The
 site's task runs after `content` and reads what it generated, so a change to the
-registry or the docs rebuilds the site only when the generated content differs.
+registry or the docs rebuilds the site only when the generated content differs. Its
+last step, `scripts/trim-worker.ts`, takes out of the Worker what only the prerender
+read: every docs page's document, a module that throws in its place (the Worker never
+draws a docs page, each being a static file), and the fonts and stylesheets no module
+names, emptied rather than removed so the task's cache replays the Worker as it
+deploys. It fails when a document is reached from anywhere but the documents' module.
+`worker.size` in `budgets.json` holds the result (Cloudflare allows a Worker 64 MiB).
 `build` itself then runs `scripts/redirects.ts`, never cached: the React preview
 leaves out a page byte for byte the same as another base's and lists a rewrite for
 it (`apps/preview-react/dist/rewrites`), which joins the site's `_redirects` as its
@@ -1611,8 +1617,9 @@ stylesheet alone. The address is `SITE` in `packages/create/src/site.ts`, the on
 - **Every page is a file.** Cloudflare's free plan gives a Worker 10 ms of processing per request, and
   drawing a docs page takes more: a few readers at once and some get its error 1102. The site's build
   writes them all (`docsPages` in `apps/site/vite.config.ts`), one per framework and base, and the
-  Worker answers only a shared address's redirect and an address that is not there. A new kind of page
-  is written at build too; `static.files` in `budgets.json` says what room is left.
+  Worker answers only a shared address's redirect and an address that is not there, which is why its
+  deployed code can leave the documents out (`scripts/trim-worker.ts`). A new kind of page is written
+  at build too; `static.files` in `budgets.json` says what room is left.
 - **The share cards** (`og:image`) are `apps/site/public/share/<section>.jpg`, drawn by
   `bun scripts/share-cards.ts` with the Chrome installed here and committed: run it when a section's
   words or the look change.
