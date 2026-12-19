@@ -17,7 +17,7 @@
   "devDependencies": {
     "@a2ui/agent": "0.4.0",
     "@a2ui/web_core": "0.18.0",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "catalog:",
     "ajv": "8.20.0",
     "typescript": "catalog:",
