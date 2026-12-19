@@ -48,8 +48,8 @@ for one, and its changes can be undone.
 
 ## Compose: an agent answers with your components
 
-A model choosing from a catalog of real components and filling their props, never writing code
-that runs. The registry's components are published as that catalog; nothing in Kirana UI draws
-an interface from it.
+A model chooses from a catalog of real components and fills in their props; it never writes code
+that runs. Kirana UI draws json-render's shadcn/ui catalog with your components, on React and Vue
+with Kirana Primitives so far, and the reply streams through the AI SDK or TanStack AI.
 
 [Generative UI](/docs/ai/generative-ui)

@@ -15,7 +15,7 @@
  * before would load twice. The colour mode is not in the address: the framed page reads the site's
  * mode as it loads and follows a change through the theme provider's channel.
  */
-import { useRef, useState, useSyncExternalStore } from "react"
+import { use, useRef, useState, useSyncExternalStore } from "react"
 import { InformationCircleIcon } from "@hugeicons/core-free-icons"
 import type { Sx } from "@workspace/registry/lib/sx"
 import { css } from "@kirana-style/core"
@@ -49,7 +49,9 @@ import { Icon } from "@workspace/shell/icon"
 
 import { fontSize, lineHeight, radius, spacing, theme } from "../tokens.ts"
 import { itemOn, useRuntime } from "../runtime.ts"
+import { PageContext } from "../page-context.ts"
 import { DemoCode } from "./demo-code.tsx"
+import { RuntimePicker } from "./runtime.tsx"
 
 const styles = {
   root: css({ marginBlockEnd: spacing[5] }),
@@ -113,6 +115,16 @@ const styles = {
   picker: css({
     marginBlockEnd: spacing[2],
   }),
+  // The framework picker and the chat runtime's switch in one row, on a page with no row of bases.
+  pickers: css({
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: spacing[2],
+    marginBlockEnd: spacing[2],
+  }),
+  inRow: css({ marginBlockEnd: 0 }),
+  runtime: css({ marginInlineStart: "auto" }),
 
   missing: css({
     marginBlockEnd: spacing[5],
@@ -241,6 +253,9 @@ export function MarkdownPreview({
   const { previewSrc, frameQuery } = useDocs()
   const runtime = useRuntime()
   const chat = Boolean(runtimes)
+  // A chat demo on a page with no row of bases (a guide, not a component's page): its runtime's
+  // switch goes beside the framework picker, since the row that holds it elsewhere is not there.
+  const ownRuntime = chat && !use(PageContext)?.variant
   const item = named && chat ? itemOn(named, runtime) : named
   const hydrated = useSyncExternalStore(subscribeNever, isClient, isServer)
   const only = combinationList(combinations)
@@ -279,7 +294,18 @@ export function MarkdownPreview({
   }
   return (
     <div sx={styles.root} data-slot="markdown-preview">
-      {only ? (
+      {ownRuntime ? (
+        <div sx={styles.pickers}>
+          {only ? (
+            <CombinationPicker
+              available={available}
+              current={current}
+              sx={styles.inRow}
+            />
+          ) : null}
+          <RuntimePicker sx={styles.runtime} />
+        </div>
+      ) : only ? (
         <CombinationPicker available={available} current={current} />
       ) : null}
       <div sx={styles.box}>
