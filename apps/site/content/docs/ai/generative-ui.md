@@ -1,82 +1,285 @@
 ---
 title: Generative UI
-description: A catalog of Kirana UI's components for Google's A2UI protocol, so an agent can describe a screen from real components. No renderer ships with it.
+description: An agent answers with an interface built from your components. json-render's shadcn/ui catalog, drawn with Kirana UI's components on React and Vue, streamed through the AI SDK or TanStack AI.
 section: ai
 order: 4
 status: partial
-keywords: [generative ui, a2ui, catalog, manifest, model, registry, declarative]
+keywords:
+  [
+    generative ui,
+    json-render,
+    catalog,
+    spec,
+    ai sdk,
+    tanstack ai,
+    streaming,
+    a2ui,
+    declarative,
+  ]
 ---
 
 # Generative UI
 
-**Partly built: a catalog exists, a renderer does not.**
+An agent can answer with an interface made of your components: a form to fill in, tabs to
+compare, a table. The model chooses from a catalog of components and fills in their props. It
+never writes code that runs.
 
-Generative UI here means one thing: a model chooses from a catalog of real components and fills
-their props. It never writes code that runs. The registry describes a first set of components
-in the format of [A2UI](https://a2ui.org), Google's protocol for an agent composing an interface
-from a client's own components (version 1.0). Nothing in Kirana UI turns that description into a
-screen.
+The catalog is [json-render](https://json-render.dev)'s shadcn/ui catalog: the same 36
+components, with the same names and props. A prompt or an agent written for that catalog works
+here unchanged. Kirana UI draws each component with the ones your project installed, in your
+design, with no Tailwind.
 
-## What exists
+<!-- ::preview item="json-render-demo" height="1100" combinations="react/kirana,vue/kirana" runtimes="ai-sdk,tanstack-ai" -->
 
-| File                    | What it holds                                                                                                                                                           |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/r/a2ui/catalog.json`  | An A2UI v1.0 catalog, id `https://ui.kirana.style/r/a2ui/catalog.json`: each component's props typed with A2UI's common types, its variants, and where it may be placed |
-| `/r/a2ui/manifest.json` | The same components as plain JSON Schema: each prop, text, child slot and variant, the registry item that installs it and the parts it renders through                  |
+The first reply is already drawn: a form the model composed. Fill it in and press **Join the
+beta**: its checks run, and the alert appears only once the form is valid. Press **Send message**
+and the next reply streams in, one element at a time, with tabs that show one plan at a time.
 
-The registry's builder writes both from one data module, `registry/a2ui/manifest.ts`. Its tests
-hold the data to the code:
+## What is built
 
-| Check                                 | How                                                                                                                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Every component exists everywhere     | Its registry item is on every framework and base, and every part it renders is exported there                                                |
-| Every variant is real                 | Each enum equals the values the component's style module declares, or the data attribute values its markup writes and its style module reads |
-| The catalog is valid A2UI             | It passes A2UI's own `catalog_definition.json`, loads with A2UI's `Catalog`, and A2UI's agent SDK accepts a sample screen against it         |
-| The catalog constrains what it should | The agent SDK rejects a variant that does not exist, a child or parent a component does not allow, and a prop it does not have               |
+| Part                                         | State                                                                                                    |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| React and Vue, on Kirana Primitives          | All 36 components of the catalog, the demo above, and a page that shows every component                  |
+| The AI SDK                                   | The screen arrives as `data-spec` parts of the reply, which json-render's transform writes on the server |
+| TanStack AI                                  | The screen's lines arrive in the reply's text, and the browser separates them from the prose             |
+| Base UI, React Aria, ui-sdk, Ark UI, Reka UI | Not yet                                                                                                  |
+| Svelte, Solid, Angular                       | Not yet                                                                                                  |
 
-The components, 26 in all, from 14 registry items:
+## How it works
 
-| Item        | A2UI components                                                                                 |
-| ----------- | ----------------------------------------------------------------------------------------------- |
-| `card`      | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` |
-| `button`    | `Button`                                                                                        |
-| `badge`     | `Badge`                                                                                         |
-| `alert`     | `Alert`, `AlertTitle`, `AlertDescription`                                                       |
-| `field`     | `Field`, `FieldLabel`, `FieldDescription`                                                       |
-| `input`     | `Input`                                                                                         |
-| `textarea`  | `Textarea`                                                                                      |
-| `select`    | `Select`                                                                                        |
-| `checkbox`  | `Checkbox`                                                                                      |
-| `switch`    | `Switch`                                                                                        |
-| `tabs`      | `Tabs`                                                                                          |
-| `table`     | `Table`, `TableRow`, `TableCell`                                                                |
-| `separator` | `Separator`                                                                                     |
-| `progress`  | `Progress`                                                                                      |
+1. The model gets the catalog as its system prompt, `catalog.prompt({ mode: "inline" })`. It
+   answers with prose, then with the screen as JSON Patch lines: the root element, the starting
+   state, then each element.
+2. On the AI SDK, json-render's transform on your server, `pipeJsonRender()`, turns those lines
+   into `data-spec` parts of the message. On TanStack AI, the lines stay in the reply's text, and
+   `splitSpecText()` separates them from the prose in the browser.
+3. `JsonRender` draws the screen with your components as its elements arrive. A value bound with
+   `{ "$bindState": "/path" }` lives in the screen's state. A button's press runs an action, such
+   as `setState` or `validateForm`. An element with `visible` shows only while the state matches.
 
-A component's props are read from React's Base UI markup, so they are React's names: `checked` on
-a switch, `items` on a select. A control's `value` or `checked` can be bound to a path in A2UI's
-data model, and a button's press is an A2UI action. The catalog has no layout or plain text
-component: an agent uses the A2UI Basic Catalog's `Column`, `Row` and `Text` for those, naming that
-catalog in each one's `@catalogId`, when the renderer holds both catalogs.
+A model writing for this catalog writes data, not code. Every element names one of the 36
+components, and a type the catalog does not have draws nothing.
 
-Alongside the catalog:
+## Installation
 
-- **The registry, served to an agent** by `kirana-style ui mcp`. See
-  [An agent that installs components](/docs/agent-skills#an-agent-that-installs-components).
-- **Every part's states and CSS variables, as data.** `@kirana-ui/vocabulary` holds each part's
-  description, states, variables and where it goes inside its component, and each change
-  callback's reasons. It holds no props.
-- **Every part's props, as text.** Each adapter's `llms.txt`. See
-  [Agents build with it](/docs/ai/agents-build).
+<!-- ::installation name="json-render" combinations="react/kirana,vue/kirana" -->
 
-## What does not exist
+It installs:
 
-| Missing                      | What it means                                                                                                                           |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| A renderer for any framework | Nothing maps the catalog's components to Kirana UI's for React, Vue, Svelte, Solid or Angular; a client would write that mapping itself |
-| Generation                   | Kirana Primitives does not prompt a model or produce A2UI messages; an agent built with A2UI's own SDK could, from the catalog          |
-| The rest of the components   | Charts, dialogs, menus and the other components are not in the catalog                                                                  |
-| Other frameworks' props      | Vue, Svelte, Solid and Angular name some props differently; the catalog follows React's                                                 |
+| File                        | What it holds                                                             |
+| --------------------------- | ------------------------------------------------------------------------- |
+| `ui/json-render`            | Each component of the catalog, drawn with yours, and `JsonRender`         |
+| `lib/kirana/json-render.ts` | The catalog's components as data, the same on every framework             |
+| `ui/json-render.styles.ts`  | The catalog's layout and text: Stack, Grid, Heading, Text, Link and Image |
 
-Kirana UI does not generate interfaces from a prompt or stream them. Its components can be
-described to an A2UI agent.
+It also installs every component the catalog draws with.
+
+## Usage
+
+### In the browser
+
+A reply holds prose and, where the model wrote one, a screen. Draw the screen with `JsonRender`,
+and pass `loading` while the reply streams.
+
+<!-- ::start:tabs -->
+
+### AI SDK
+
+```tsx title="src/reply.tsx" showLineNumbers
+import { useJsonRenderMessage } from "@json-render/react"
+import type { UIMessage } from "ai"
+
+import { JsonRender } from "@/components/ui/json-render"
+
+export function Reply({
+  message,
+  streaming,
+}: {
+  message: UIMessage
+  streaming: boolean
+}) {
+  // The screen the reply's `data-spec` parts build, and its prose.
+  const { spec, text } = useJsonRenderMessage(message.parts)
+  return (
+    <div>
+      {text && <p>{text}</p>}
+      {spec && <JsonRender spec={spec} loading={streaming} />}
+    </div>
+  )
+}
+```
+
+### TanStack AI
+
+```tsx title="src/reply.tsx" showLineNumbers
+import { applySpecPatch, splitSpecText } from "@json-render/core"
+import type { Spec } from "@json-render/core"
+import type { UIMessage } from "@tanstack/ai-react"
+import { useMemo } from "react"
+
+import { JsonRender } from "@/components/ui/json-render"
+
+export function Reply({
+  message,
+  streaming,
+}: {
+  message: UIMessage
+  streaming: boolean
+}) {
+  const text = message.parts
+    .map((part) => (part.type === "text" ? part.content : ""))
+    .join("")
+  // The reply's prose, and the screen its patch lines build. A line still being
+  // written does not parse yet: it is left out of the prose.
+  const { prose, spec } = useMemo(() => {
+    const screen: Spec = { root: "", elements: {} }
+    const words: string[] = []
+    for (const segment of splitSpecText(text).segments) {
+      if (segment.type === "patch") applySpecPatch(screen, segment.patch)
+      else if (!segment.text.trim().startsWith("{")) words.push(segment.text)
+    }
+    return { prose: words.join("").trim(), spec: screen.root ? screen : null }
+  }, [text])
+  return (
+    <div>
+      {prose && <p>{prose}</p>}
+      {spec && <JsonRender spec={spec} loading={streaming} />}
+    </div>
+  )
+}
+```
+
+<!-- ::end:tabs -->
+
+On Vue the same is `useJsonRenderMessage` from `@json-render/vue` and `<JsonRender :spec :loading />`:
+the preview's code shows both, for each runtime.
+
+### On the server
+
+The server builds the same catalog from the installed data, with no component in it, and gives
+it to the model as its system prompt.
+
+<!-- ::start:tabs -->
+
+### AI SDK
+
+```ts title="server/chat.ts" showLineNumbers
+import { anthropic } from "@ai-sdk/anthropic"
+import { defineCatalog, pipeJsonRender } from "@json-render/core"
+import { schema } from "@json-render/react/schema"
+import {
+  convertToModelMessages,
+  createUIMessageStream,
+  createUIMessageStreamResponse,
+  streamText,
+} from "ai"
+import type { UIMessage } from "ai"
+
+import { components } from "@/lib/kirana/json-render"
+
+const catalog = defineCatalog(schema, { components, actions: {} })
+
+export async function POST(request: Request) {
+  // Check who is asking here, as you would for any request to your server.
+  const { messages }: { messages: UIMessage[] } = await request.json()
+
+  const result = streamText({
+    model: anthropic("claude-opus-5-5"),
+    instructions: catalog.prompt({ mode: "inline" }),
+    messages: await convertToModelMessages(messages),
+    abortSignal: request.signal,
+  })
+
+  // The model's patch lines become the reply's `data-spec` parts.
+  const stream = createUIMessageStream({
+    execute: ({ writer }) => {
+      writer.merge(pipeJsonRender(result.toUIMessageStream()))
+    },
+  })
+  return createUIMessageStreamResponse({ stream })
+}
+```
+
+### TanStack AI
+
+```ts title="server/chat.ts" showLineNumbers
+import { defineCatalog } from "@json-render/core"
+import { schema } from "@json-render/react/schema"
+import {
+  chat,
+  chatParamsFromRequestBody,
+  toServerSentEventsResponse,
+} from "@tanstack/ai"
+import { anthropicText } from "@tanstack/ai-anthropic"
+
+import { components } from "@/lib/kirana/json-render"
+
+const catalog = defineCatalog(schema, { components, actions: {} })
+
+export async function POST(request: Request) {
+  // Check who is asking here, as you would for any request to your server.
+  let params
+  try {
+    params = await chatParamsFromRequestBody(await request.json())
+  } catch (error) {
+    return new Response(String(error), { status: 400 })
+  }
+
+  const abortController = new AbortController()
+  request.signal.addEventListener("abort", () => abortController.abort())
+
+  // The model's patch lines stay in the reply's text; the browser splits them.
+  const stream = chat({
+    adapter: anthropicText("claude-opus-5-5"),
+    messages: params.messages,
+    threadId: params.threadId,
+    runId: params.runId,
+    systemPrompts: [catalog.prompt({ mode: "inline" })],
+    abortController,
+  })
+  return toServerSentEventsResponse(stream, { abortController })
+}
+```
+
+<!-- ::end:tabs -->
+
+On a Vue server, the schema is `@json-render/vue/schema`.
+
+## Every component
+
+The catalog's components, each drawn with Kirana UI's own:
+
+<!-- ::preview item="json-render-example" height="2920" combinations="react/kirana,vue/kirana" -->
+
+| Kind         | Components and what draws them                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Layout       | `Card` ([Card](/docs/components/card)), `Stack` and `Grid` (the catalog's own layout), `Separator` ([Separator](/docs/components/separator)), `Tabs` ([Tabs](/docs/components/tabs)), `Accordion` ([Accordion](/docs/components/accordion)), `Collapsible` ([Collapsible](/docs/components/collapsible)), `Dialog` ([Dialog](/docs/components/dialog)), `Drawer` ([Drawer](/docs/components/drawer)), `Carousel` ([Carousel](/docs/components/carousel))                                         |
+| Data display | `Table` ([Table](/docs/components/table)), `Heading` and `Text` (the catalog's own text), `Image`, `Avatar` ([Avatar](/docs/components/avatar)), `Badge` ([Badge](/docs/components/badge)), `Alert` ([Alert](/docs/components/alert)), `Progress` ([Progress](/docs/components/progress)), `Skeleton` ([Skeleton](/docs/components/skeleton)), `Spinner` ([Spinner](/docs/components/spinner)), `Tooltip` ([Tooltip](/docs/components/tooltip)), `Popover` ([Popover](/docs/components/popover)) |
+| Form inputs  | `Input` ([Input](/docs/components/input)), `Textarea` ([Textarea](/docs/components/textarea)), `Select` ([Select](/docs/components/select)), `Checkbox` ([Checkbox](/docs/components/checkbox)), `Radio` ([Radio Group](/docs/components/radio-group)), `Switch` ([Switch](/docs/components/switch)), `Slider` ([Slider](/docs/components/slider)), each in a [Field](/docs/components/field) with its label and its first error                                                                 |
+| Actions      | `Button` ([Button](/docs/components/button)), `Link`, `DropdownMenu` ([Dropdown Menu](/docs/components/dropdown-menu)), `Toggle` ([Toggle](/docs/components/toggle)), `ToggleGroup` ([Toggle Group](/docs/components/toggle-group)), `ButtonGroup` ([Button Group](/docs/components/button-group)), `Pagination` ([Pagination](/docs/components/pagination))                                                                                                                                     |
+
+Where json-render's names differ from the components', the catalog's win: a `Button`'s `primary`,
+`secondary` and `danger` are Button's `default`, `secondary` and `destructive`, and an `Alert` of
+type `error` is Alert's `destructive`.
+
+## A2UI
+
+The registry is also a catalog for [A2UI](https://a2ui.org), Google's protocol for an agent
+composing an interface from a client's components (version 1.0), for A2UI's own agents and
+renderers. Nothing in Kirana UI draws it yet.
+
+| File                    | What it holds                                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `/r/a2ui/catalog.json`  | An A2UI v1.0 catalog of 26 components from 14 registry items, each prop typed with A2UI's common types, valid by A2UI's own schema |
+| `/r/a2ui/manifest.json` | The same components as plain JSON Schema: each prop, child slot and variant, and the registry item that installs it                |
+
+## What does not exist yet
+
+| Missing                        | What it means                                                                                                         |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| The other bases and frameworks | The catalog is drawn on React and Vue with Kirana Primitives only                                                     |
+| Actions of your own            | The catalog has json-render's built-in actions (`setState`, `pushState`, `removeState`, `validateForm`) and no others |
+| A run against a model          | The demos script the model's stream; the server code above follows json-render's and each SDK's documented APIs       |
+| A renderer for A2UI            | The A2UI catalog describes the components; nothing draws it                                                           |
+
+Kirana UI does not run a model or generate a screen itself: your server does, with the catalog.

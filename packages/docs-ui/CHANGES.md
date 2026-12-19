@@ -338,3 +338,6 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - **A comment inside a sample stays**: the notes for tools are dropped outside code fences alone.
 - **`::only` blocks nest**: a block inside another is narrowed from the inside out. The first
   `::end:only` closed the outer one before, and the inner block's text stayed on every variant.
+- **A chat demo's runtime switch on a page with no row of bases**: `::preview … runtimes="…"` on a
+  guide (no variant) draws the runtime's switch beside its framework picker, since the row that
+  holds it on a component's page is not there.

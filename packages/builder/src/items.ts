@@ -670,6 +670,24 @@ const ALL_ITEMS: Item[] = [
     "A control that allows the user to toggle between checked and not checked.",
     ["react", "vue"]
   ),
+  {
+    name: "json-render",
+    type: "registry:ui",
+    title: "json-render",
+    description:
+      "json-render's shadcn/ui catalog drawn with Kirana UI's components: a model composes an interface from them, and JsonRender renders the spec it streams.",
+    // The catalog's data and helpers (`lib/json-render.ts`) are the same on every framework; each
+    // one's markup implements its components. React and Vue on Kirana Primitives so far.
+    files: (combination) =>
+      combination.base === "kirana" &&
+      (combination.framework === "react" || combination.framework === "vue")
+        ? [
+            markupOf("json-render", combination),
+            "styles/json-render.styles.ts",
+            "lib/json-render.ts",
+          ]
+        : undefined,
+  },
   component("kbd", "Kbd", "Used to display textual user input from keyboard.", [
     "react",
     "vue",
