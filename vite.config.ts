@@ -165,9 +165,11 @@ export default defineConfig({
         cache: false,
       },
       // `vp build` itself rather than the app's `build` script, whose `prebuild` would generate
-      // the content again, which the `content` task has just written.
+      // the content again, which the `content` task has just written. Then the Worker loses what
+      // only the prerender used (`scripts/trim-worker.ts`), so the cache keeps the Worker as it
+      // deploys.
       "build:site": {
-        command: "vp build",
+        command: "vp build && bun ../../scripts/trim-worker.ts",
         cwd: "apps/site",
         dependsOn: ["content"],
         cache: {

@@ -1,4 +1,6 @@
 // @ts-check
+// Node's types: nothing else this module imports brings them, and a check of it alone needs them.
+/// <reference types="node" />
 /**
  * Where the `ui` Worker's build is, for every script, task and config that reads or writes it: the
  * Build Output the Cloudflare Vite plugin writes for `apps/site`, which `cf deploy --prebuilt`
@@ -17,4 +19,9 @@ export const SITE_STATIC = `${SITE_OUTPUT}/v1/workers/default/assets`
 /** The Worker's static files as an absolute path, ending in a slash. */
 export const siteStatic = fileURLToPath(
   new URL(`../../${SITE_STATIC}/`, import.meta.url)
+)
+
+/** The Worker's own code, its modules beside `index.js`, as an absolute path ending in a slash. */
+export const siteWorker = fileURLToPath(
+  new URL(`../../${SITE_OUTPUT}/v1/workers/default/bundle/`, import.meta.url)
 )
