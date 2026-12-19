@@ -9,7 +9,10 @@ defineProps(elementProps<"Tooltip">())
 <template>
   <Tooltip>
     <TooltipTrigger as-child>
-      <span tabindex="0" :sx="jsonRender.hint">{{ props.text }}</span>
+      <!-- A focusable trigger takes an interactive role, so its text names it. -->
+      <span role="button" tabindex="0" :sx="jsonRender.hint">
+        {{ props.text }}
+      </span>
     </TooltipTrigger>
     <TooltipContent>{{ props.content }}</TooltipContent>
   </Tooltip>

@@ -12,10 +12,14 @@ import { elementProps } from "./context"
 
 const context = defineProps(elementProps<"Drawer">())
 const [open, setOpen] = useStateBinding<boolean>(context.props.openPath)
+
+function openChange(next: boolean | undefined) {
+  setOpen(next ?? false)
+}
 </script>
 
 <template>
-  <Drawer :open="open ?? false" @update:open="setOpen">
+  <Drawer :open="open ?? false" @update:open="openChange">
     <DrawerContent>
       <DrawerHeader>
         <DrawerTitle>{{ props.title }}</DrawerTitle>

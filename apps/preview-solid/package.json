@@ -10,6 +10,7 @@
   "dependencies": {
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/inter": "catalog:",
+    "@json-render/solid": "catalog:",
     "@kirana-style/core": "catalog:",
     "@workspace/fonts": "workspace:*",
     "@workspace/registry": "workspace:*",

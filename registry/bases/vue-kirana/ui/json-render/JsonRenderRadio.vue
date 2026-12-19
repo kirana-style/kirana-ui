@@ -19,7 +19,7 @@ const field = useChecks(
   "change"
 )
 
-function choose(next: string | undefined) {
+function choose(next: string | null | undefined) {
   choice.set(next ?? "")
   field.on("change")
   context.emit("change")

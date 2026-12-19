@@ -66,11 +66,18 @@ function page(htmlPath: string) {
   return { js: sum(scripts), css: sum(styles) }
 }
 
+/**
+ * Every file under `dir`, sorted by name: a style's cost gzips its items' modules joined in this
+ * order, and gzip's size depends on it (up to 1.5 KB between orders), so the order is the same on
+ * every machine, where a directory's own order is not.
+ */
 function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name)
-    return statSync(path).isDirectory() ? walk(path) : [path]
-  })
+  return readdirSync(dir)
+    .sort()
+    .flatMap((name) => {
+      const path = join(dir, name)
+      return statSync(path).isDirectory() ? walk(path) : [path]
+    })
 }
 
 const home = page("index.html")

@@ -105,6 +105,8 @@
       "@internationalized/date": "^3.12.4",
       "@json-render/core": "0.24.0",
       "@json-render/react": "0.24.0",
+      "@json-render/solid": "0.24.0",
+      "@json-render/svelte": "0.24.0",
       "@json-render/vue": "0.24.0",
       "@kirana-style/angular": "0.4.8",
       "@kirana-style/compiler": "0.4.8",

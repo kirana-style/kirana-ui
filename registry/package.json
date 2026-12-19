@@ -44,6 +44,8 @@
     "@internationalized/date": "catalog:",
     "@json-render/core": "catalog:",
     "@json-render/react": "catalog:",
+    "@json-render/solid": "catalog:",
+    "@json-render/svelte": "catalog:",
     "@json-render/vue": "catalog:",
     "@kirana-style/angular": "catalog:",
     "@kirana-style/core": "catalog:",
