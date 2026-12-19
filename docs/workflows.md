@@ -1542,9 +1542,13 @@ a test:
   otherwise; the app's `vite.config.ts` compiles both ahead of time (`jit: false`, and
   Angular's linker on what Vite optimizes), as its build does, so a component Angular could not
   compile fails its test. The whole program compiles once, some 25 seconds before the first
-  test, and nothing else in that process answers meanwhile, so `vp run browser` runs
-  Angular's tests (`vp run browser:angular`, about four minutes) in a process of their own,
-  ahead of the other apps'.
+  test (close to a minute on CI's runners), and nothing else in that process answers meanwhile,
+  so `vp run browser` runs Angular's tests (`vp run browser:angular`, about four minutes) in a
+  process of their own, ahead of the other apps'. That compile runs as the server starts, before
+  Vitest opens a page (`compileBeforePages` in the app's config): Analog would otherwise start it
+  when the first page asks for a file, and a page that cannot connect within 60 seconds gives up.
+  The hook runs after every other plugin's (`order: "post"`): a module transformed before Kirana's
+  plugin has set the server up is served without the stylesheet's updates.
 
 ## Performance
 
