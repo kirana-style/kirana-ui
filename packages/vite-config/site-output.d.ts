@@ -6,3 +6,6 @@ export const SITE_STATIC: string
 
 /** The `ui` Worker's static files as an absolute path, ending in a slash. */
 export const siteStatic: string
+
+/** The `ui` Worker's own code, its modules beside `index.js`, as an absolute path ending in a slash. */
+export const siteWorker: string

@@ -131,6 +131,12 @@
     "why": "Every static file the Worker serves: its limit is 20,000 per version. Every docs page is one, 1,722 of them, since drawing one takes the Worker more processing than the free plan allows. What keeps it under: the shadcn/ui export is written for React's combinations alone, the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), the React preview leaves out a page the same as another base's and the `build` task rewrites its URL to that one (`scripts/redirects.ts`), a component's docs documents are one chunk for all its variants (`docsGroups` in the site's config), and no app publishes source maps.",
     "measured": 17739
   },
+  "worker.size": {
+    "budget": 8192,
+    "unit": "KB",
+    "why": "The Worker's own code, uncompressed, as Cloudflare counts it: 64 MiB on every plan. Most of what its build makes is every docs page's document, which only the prerender reads: `scripts/trim-worker.ts` leaves them out (35 MiB of 42), since every docs page is a static file the Worker never draws. Over budget, look first at what the Worker has taken on.",
+    "measured": 3238.5
+  },
   "style.nova": {
     "budget": 40,
     "unit": "KB",

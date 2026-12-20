@@ -1,7 +1,7 @@
 /**
  * The site's budgets: `vp run budgets`, after `vp run build` and `vp run registry`. Measures the
- * built site (the `ui` Worker's static files, `siteStatic`) and fails when a measure is over its
- * budget in `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
+ * built site (the `ui` Worker's static files, `siteStatic`, and its code, `siteWorker`) and fails
+ * when a measure is over its budget in `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
  * every script its prerendered HTML loads or preloads, its stylesheet every `<link rel=stylesheet>`.
  * It also fails on a built stylesheet whose `light-dark()` a minifier lowered, as CI does.
  *
@@ -21,7 +21,7 @@ import {
 import { join, relative } from "node:path"
 import { gzipSync } from "node:zlib"
 
-import { siteStatic } from "../packages/vite-config/site-output.js"
+import { siteStatic, siteWorker } from "../packages/vite-config/site-output.js"
 
 const ROOT = new URL("..", import.meta.url).pathname
 const CLIENT = siteStatic
@@ -162,6 +162,16 @@ const measured: Record<string, number> = {
     ])
   ),
   ...(existsSync(designSystem) ? { "design-system": gzip(designSystem) } : {}),
+  // The Worker's own code, uncompressed, as Cloudflare counts it.
+  ...(existsSync(siteWorker)
+    ? {
+        "worker.size":
+          walk(siteWorker).reduce(
+            (total, path) => total + statSync(path).size,
+            0
+          ) / 1024,
+      }
+    : {}),
 }
 
 const budgets = JSON.parse(readFileSync(FILE, "utf8")) as Budgets
