@@ -1,6 +1,7 @@
 /**
- * `bun packages/builder/src/cli.ts [--out <dir>] [--skip-check]`: the registry, into the site's
- * static files by default (`r/` in `siteStatic`), exiting non-zero on any problem:
+ * `bun packages/builder/src/cli.ts [--out <dir>] [--shadcn-out <dir>] [--skip-check]`: the registry,
+ * into the site's static files by default (`r/` in `siteStatic`), and shadcn/ui's export into the
+ * `ui-shadcn` Worker's (`r/shadcn/` in `shadcnStatic`), exiting non-zero on any problem:
  *
  * - in Kirana's format, which `kirana-style ui` reads: `<out>/<item>.json`, one item for every
  *   framework and base with its style modules as written, and `<out>/index.json`;
@@ -9,10 +10,11 @@
  * - for shadcn/ui's CLI, every combination flattened, checked against the live styles with Kirana
  *   (one session, `session.ts`), each handle and each composition of handles in the markup
  *   (`compose.ts`), and validated against shadcn/ui's schema; written for React's combinations
- *   alone, which its CLI installs (the other frameworks install with `kirana-style ui`, and the
- *   Worker serves at most 20,000 static files): `<out>/shadcn/<combination>/<item>.json`,
- *   `<out>/shadcn/<combination>/registry.json` and `<out>/shadcn/index.json`; its design system the
- *   files Kirana's `kirana` item installs on the combination's base without a preset;
+ *   alone, which its CLI installs (the other frameworks install with `kirana-style ui`, and a
+ *   Worker serves at most 20,000 static files): `<shadcn-out>/<combination>/<item>.json`,
+ *   `<shadcn-out>/<combination>/registry.json` and `<shadcn-out>/index.json`, which the
+ *   `ui-shadcn` Worker serves at the site's `/r/shadcn/`; its design system the files Kirana's
+ *   `kirana` item installs on the combination's base without a preset;
  * - for A2UI, the components an agent may compose a screen from (`registry/a2ui/manifest.ts`):
  *   `<out>/a2ui/manifest.json` and the A2UI v1.0 catalog `<out>/a2ui/catalog.json` (`a2ui.ts`).
  */
@@ -22,6 +24,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs"
@@ -53,7 +56,7 @@ import { keepsHandle, perBaseRead } from "./handles"
 import { unreadRelations, unresolvedImports } from "./relations"
 import type { Relations } from "./relations"
 import { UNEXPORTED_BASES } from "../../../registry/core/config"
-import { siteStatic } from "../../vite-config/site-output.js"
+import { shadcnStatic, siteStatic } from "../../vite-config/site-output.js"
 import { COMBINATIONS, FRAMEWORK_BASES, ITEMS } from "./items"
 import { importsFrom, withoutStates } from "./design-system"
 import type { Imported } from "./design-system"
@@ -78,6 +81,10 @@ const { values } = parseArgs({
     out: {
       type: "string",
       default: join(siteStatic, "r"),
+    },
+    "shadcn-out": {
+      type: "string",
+      default: join(shadcnStatic, "r", "shadcn"),
     },
     "skip-check": { type: "boolean", default: false },
   },
@@ -341,6 +348,11 @@ problems.push(
   )
 )
 
+// shadcn/ui's export, written whole each run, so a combination or an item taken out leaves no
+// file behind; the site's static files hold none of it, since the `ui-shadcn` Worker serves it.
+const shadcnOut = values["shadcn-out"]!
+rmSync(shadcnOut, { recursive: true, force: true })
+rmSync(join(values.out!, "shadcn"), { recursive: true, force: true })
 let itemCount = 0
 const index: { combinations: object[] } = { combinations: [] }
 for (const combination of COMBINATIONS) {
@@ -388,7 +400,7 @@ for (const combination of COMBINATIONS) {
   // but for the bases it leaves out (`UNEXPORTED_BASES`).
   if (combination.framework !== "react") continue
   if (UNEXPORTED_BASES.includes(combination.bases)) continue
-  const folder = join(values.out!, "shadcn", combination.id)
+  const folder = join(shadcnOut, combination.id)
   mkdirSync(folder, { recursive: true })
   for (const item of built.items) {
     writeFileSync(
@@ -409,7 +421,7 @@ for (const combination of COMBINATIONS) {
   })
 }
 writeFileSync(
-  join(values.out!, "shadcn", "index.json"),
+  join(shadcnOut, "index.json"),
   `${JSON.stringify(index, null, 2)}\n`
 )
 

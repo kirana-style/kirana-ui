@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url"
 import type { Plugin } from "vite-plus"
 import { defineAppConfig } from "@workspace/vite-config"
 import { designScript } from "@workspace/vite-config/preview"
-import { siteStatic } from "@workspace/vite-config/site-output"
+import { shadcnStatic, siteStatic } from "@workspace/vite-config/site-output"
 
 import { docsAddresses } from "../../scripts/sitemap"
 
@@ -146,7 +146,8 @@ function previewNames(): Plugin {
  * `siteStatic`, `vp run registry`), which the dev server does not serve, so the code panels and
  * the blocks' code read nothing there. This serves the same folder, and writes it first, without
  * the flattening check, when it is missing. It is what the last `vp run registry` wrote: a change
- * to the registry's sources shows in the code after `vp run registry` again.
+ * to the registry's sources shows in the code after `vp run registry` again. `/r/shadcn/` is read
+ * from the `ui-shadcn` Worker's files (`shadcnStatic`), where the builder writes shadcn/ui's export.
  */
 function registryInDev(): Plugin {
   const root = fileURLToPath(new URL("../../", import.meta.url))
@@ -168,9 +169,10 @@ function registryInDev(): Plugin {
       server.middlewares.use((request, response, next) => {
         const path = request.url?.split("?")[0] ?? ""
         if (!path.startsWith("/r/")) return next()
+        const from = path.startsWith("/r/shadcn/") ? shadcnStatic : siteStatic
         void written().then(() => {
-          const file = join(folder, decodeURIComponent(path.slice(3)))
-          if (!file.startsWith(folder) || !existsSync(file)) return next()
+          const file = join(from, decodeURIComponent(path.slice(1)))
+          if (!file.startsWith(`${from}r/`) || !existsSync(file)) return next()
           response.setHeader("Content-Type", "application/json")
           createReadStream(file).pipe(response)
         })

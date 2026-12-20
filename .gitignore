@@ -37,3 +37,6 @@ apps/site/public/docs
 apps/site/content/docs/primitives/components
 apps/site/content/docs/primitives/frameworks.md
 .vitest/
+
+# shadcn/ui's export, written by the registry's builder (`vp run registry`) for the `ui-shadcn` Worker
+apps/shadcn-export/public/r

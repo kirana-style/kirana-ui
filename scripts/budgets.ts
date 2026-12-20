@@ -1,6 +1,7 @@
 /**
  * The site's budgets: `vp run budgets`, after `vp run build` and `vp run registry`. Measures the
- * built site (the `ui` Worker's static files, `siteStatic`, and its code, `siteWorker`) and fails
+ * built site (the `ui` Worker's static files, `siteStatic`, and its code, `siteWorker`; the
+ * `ui-shadcn` Worker's files, shadcn/ui's export, `shadcnStatic`) and fails
  * when a measure is over its budget in `budgets.json`. Sizes are gzip at level 9, as Kirana measures its own: a page's JavaScript is
  * every script its prerendered HTML loads or preloads, its stylesheet every `<link rel=stylesheet>`.
  * It also fails on a built stylesheet whose `light-dark()` a minifier lowered, as CI does.
@@ -21,7 +22,11 @@ import {
 import { join, relative } from "node:path"
 import { gzipSync } from "node:zlib"
 
-import { siteStatic, siteWorker } from "../packages/vite-config/site-output.js"
+import {
+  shadcnStatic,
+  siteStatic,
+  siteWorker,
+} from "../packages/vite-config/site-output.js"
 
 const ROOT = new URL("..", import.meta.url).pathname
 const CLIENT = siteStatic
@@ -110,6 +115,9 @@ const registryFiles = existsSync(join(CLIENT, "r"))
   : []
 const demoFiles = existsSync(DEMOS) ? walk(DEMOS) : []
 const allFiles = walk(CLIENT)
+// shadcn/ui's export: the `ui-shadcn` Worker's files, under its own limits.
+const shadcnFiles = existsSync(shadcnStatic) ? walk(shadcnStatic) : []
+const exportedFiles = shadcnFiles.filter((path) => path.endsWith(".json"))
 
 /**
  * What a style costs a project: every item's style modules flattened for it on Base UI, the
@@ -148,11 +156,16 @@ const measured: Record<string, number> = {
   ...frames,
   "registry.files": registryFiles.length,
   "registry.bytes":
-    registryFiles.reduce((total, path) => total + statSync(path).size, 0) /
-    1024,
+    [...registryFiles, ...exportedFiles].reduce(
+      (total, path) => total + statSync(path).size,
+      0
+    ) / 1024,
   "registry.largest":
-    Math.max(...registryFiles.map((path) => statSync(path).size)) / 1024,
+    Math.max(
+      ...[...registryFiles, ...exportedFiles].map((path) => statSync(path).size)
+    ) / 1024,
   "static.files": allFiles.length,
+  "shadcn.files": shadcnFiles.length,
   "demos.bytes":
     demoFiles.reduce((total, path) => total + statSync(path).size, 0) / 1024,
   ...Object.fromEntries(

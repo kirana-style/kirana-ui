@@ -107,6 +107,7 @@ other agents [`skills`](https://github.com/vercel-labs/skills) supports
 | `registry/bases`                         | Components, blocks and examples per framework and base, holding no style values                           |
 | `apps/site`                              | The site: docs, blocks, charts, `/create`; deployed as a Cloudflare Worker                                |
 | `apps/preview-*`                         | Each framework's preview app, built into the site's `/preview/<framework>/`, and Kirana Primitives' demos |
+| `apps/shadcn-export`                     | shadcn/ui's export of the registry, a Worker of its own serving the site's `/r/shadcn/`                   |
 | `packages/builder`                       | The registry's JSON, every item checked with Kirana (`vp run registry`)                                   |
 | `packages/create`                        | What Get Code starts a project from: templates, monorepos, toolings (`vp run templates`)                  |
 | `packages/docs-core`, `docs-ui`          | The docs framework                                                                                        |
