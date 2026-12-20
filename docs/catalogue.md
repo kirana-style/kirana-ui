@@ -715,8 +715,12 @@ item and preset on both sites):
 
 ## The registry build (`packages/builder`)
 
-`vp run registry` writes the registry into the site's static files,
-`apps/site/.cloudflare/output/v1/workers/default/assets/r`, in two formats:
+`vp run registry` writes the registry in two formats: Kirana's into the site's
+static files, `apps/site/.cloudflare/output/v1/workers/default/assets/r`, and
+shadcn/ui's into `apps/shadcn-export/public/r/shadcn`, the files of a Worker of
+its own (`ui-shadcn`), which serves them at the site's `/r/shadcn/` on a route
+(`apps/shadcn-export/cloudflare.config.ts`), so they count against its 20,000
+static files and not the site's.
 
 - **Kirana's**, which `kirana-style ui` reads (`add`, `view`, `search` …):
   `r/<item>.json`, one item for every framework and base, and `r/index.json`.
@@ -744,8 +748,8 @@ item and preset on both sites):
   styles), each style module flattened. Every combination of every framework and
   base is built and checked, but only those are written: shadcn/ui's CLI installs
   React, the other frameworks install with `kirana-style ui`. React on Kirana
-  Primitives is left out of the export, which keeps the site clear of the 20,000
-  static files the Worker serves (`UNEXPORTED_BASES` in `registry/core/config.ts`). A combination is checked on
+  Primitives is left out of the export (`UNEXPORTED_BASES` in
+  `registry/core/config.ts`). A combination is checked on
   the style modules its items install, and a composition on the bases whose
   markup writes it.
 

@@ -1,6 +1,10 @@
 import { defineConfig } from "vite-plus"
 
-import { SITE_OUTPUT, SITE_STATIC } from "./packages/vite-config/site-output.js"
+import {
+  SHADCN_STATIC,
+  SITE_OUTPUT,
+  SITE_STATIC,
+} from "./packages/vite-config/site-output.js"
 
 /**
  * The workspace's sources, named rather than traced, for the tasks that read most of it. Tracing a
@@ -22,6 +26,8 @@ const SOURCES = [
   "!apps/site/src/generated/**",
   "!apps/site/public/llms*.txt",
   "!apps/site/public/docs/**",
+  // shadcn/ui's export, which the `registry` task writes for the `ui-shadcn` Worker.
+  "!apps/shadcn-export/public/r/**",
   // Local agent files: never part of a build or a check.
   "!.agents/**",
   "!.claude/**",
@@ -200,13 +206,18 @@ export default defineConfig({
       // The registry for every combination (`packages/builder`): each style module flattened to one
       // style and base, checked against the live module with Kirana (one `Driver` session), every
       // item validated against shadcn/ui's schema, written into the site's static files
-      // (`r/` in `SITE_STATIC`), which the `ui` Worker serves at `/r`.
+      // (`r/` in `SITE_STATIC`), which the `ui` Worker serves at `/r`; shadcn/ui's export into the
+      // `ui-shadcn` Worker's (`r/shadcn/` in `SHADCN_STATIC`), which serves it at `/r/shadcn`.
       registry: {
         command: "bun packages/builder/src/cli.ts",
         dependsOn: ["build"],
         cache: {
           input: SOURCES,
-          output: [`${SITE_STATIC}/r/**`, `!${SITE_STATIC}/r/templates/**`],
+          output: [
+            `${SITE_STATIC}/r/**`,
+            `!${SITE_STATIC}/r/templates/**`,
+            `${SHADCN_STATIC}/r/**`,
+          ],
         },
       },
       // Each item of that registry checked as `kirana-style ui add` installs it, on every framework
@@ -415,6 +426,8 @@ export default defineConfig({
       "bun.lock",
       ".agents/**",
       ".claude/**",
+      // shadcn/ui's export, written by the `registry` task.
+      "apps/shadcn-export/public/r/**",
       // The primitives' skill, copied from their package byte for byte (`scripts/skills.ts`).
       "skills/kirana-ui-primitives/**",
     ],

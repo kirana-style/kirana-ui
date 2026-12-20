@@ -1045,8 +1045,7 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   `@kirana-ui/react/runtime`. It installs with `kirana-style ui`, and has no
   shadcn/ui export (`UNEXPORTED_BASES` in `registry/core/config.ts`; its
   component pages show Kirana's command alone): a React base's export is about
-  1,400 files, which the site leaves out to keep clear of the Worker's limit of
-  20,000 static files. It writes no state keys of its own: the builder's
+  1,400 files. It writes no state keys of its own: the builder's
   flattening keeps a `base:` key for the `kirana` target (`writes` in `packages/builder/src/flatten.ts`), and a `kirana:` key in
   `core/states.ts` is only for an attribute that differs. What differs from
   Base UI, each by the registry's choice:
@@ -1279,7 +1278,14 @@ function). Only `ui init --all-designs` installs the whole `kirana.ts` and `stat
 its style modules travel as written, with every base's keys.
 
 The export for shadcn/ui's CLI (`/r/shadcn/<combination>/`) holds the same files as
-`kirana-style ui` installs without a preset. Each combination is one base and one style, so its
+`kirana-style ui` installs without a preset. It is not the site's: the builder writes it into
+`apps/shadcn-export/public/r/shadcn`, the files of the `ui-shadcn` Worker, which a route of
+`ui.kirana.style/r/shadcn/*` puts in front of the site's Worker for those paths, so its files
+count against that Worker's 20,000 static files a version (`shadcn.files` in `budgets.json`) and
+not the site's. It has no code: `cf deploy public` uploads the folder, its `_headers` with it,
+before the site deploys (`.github/workflows/site.yml`, which then checks both addresses). The
+site's other addresses, a pull request's preview among them, send `/r/shadcn/` to the site's
+(`apps/site/public/_redirects`), and the dev server reads the same folder. Each combination is one base and one style, so its
 `kirana.ts` and `config.ts` are that base's; each colour module has every value's colours written
 in, since shadcn/ui's CLI has no preset and the design's colours are chosen at run time by the
 attribute on `<html>`. The builder fails if an exported file imports from `config.ts` a name the

@@ -17,3 +17,8 @@
 /preview/angular/ng/* /preview/angular/ 200
 /preview/angular/kirana/* /preview/angular/ 200
 /preview/angular/uisdk/* /preview/angular/ 200
+
+# shadcn/ui's export is the `ui-shadcn` Worker's, on a route of https://ui.kirana.style that takes
+# these paths before this Worker sees them (apps/shadcn-export). Here only at this Worker's other
+# addresses, a pull request's preview among them: sent to the site's address.
+/r/shadcn/* https://ui.kirana.style/r/shadcn/:splat 302
