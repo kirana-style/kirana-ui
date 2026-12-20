@@ -34,7 +34,7 @@
     {#each entries as key (key)}
       <div sx={styles.legendItem}>
         {#if config[key]!.icon && !hideIcon}
-          {@const Icon = config[key]!.icon}
+          {const Icon = $derived(config[key]!.icon)}
           <Icon />
         {:else}
           <div sx={styles.legendSwatch} style:--color-bg={`var(--color-${key})`}></div>

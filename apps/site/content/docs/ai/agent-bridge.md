@@ -127,6 +127,13 @@ looked for in this order:
 A name two components answer to fails the step, naming both: use a `ref` there. `press` on a name
 that is in no open part of the page looks in each closed menu, as far as `allow` lets it open one.
 
+A component the agent is not shown now is refused, by its `ref` too: one under an open modal
+dialog, inside a closed panel, or marked `data-agent-hidden` after a snapshot listed it. The step
+fails with "Email alerts is hidden now: snapshot lists what is shown", and `query({ within })`
+refuses such a list. What opened a dialog still closes it, and a control an earlier step is
+about to show again is waited for. A change made to a hidden control while it is hidden still
+reaches `subscribe`, and `history()` once `record()` runs, though `snapshot()` leaves it out.
+
 A read-only control is listed with none of the actions that would change it: a read-only select
 keeps `open` and `close`, since its list can still be read. A combobox, a number field and an
 input also say so (`readOnly: true`), and a step that asks one of them to change fails with
@@ -224,7 +231,7 @@ More marks, and the bridge's other options:
 
 | Where                         | What it does                                                                                                                                                                                                                                   |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data-agent-hidden`           | Keeps a component, or everything inside the element, out of what the agent sees                                                                                                                                                                |
+| `data-agent-hidden`           | Keeps a component, or everything inside the element, out of what the agent sees; a step on one fails, by a `ref` read before the mark too                                                                                                      |
 | `data-agent-secret`           | A control inside it is listed with its name and its actions, never its value, its choices or whether it is checked; `query({ within })` opens no list inside it. Passwords and one-time codes are never read, by their type and `autocomplete` |
 | `createAgent({ root })`       | Limits the agent to one part of the page. What is opened from inside it (a dialog, a menu, a select's list) is read too                                                                                                                        |
 | `createAgent({ timeout })`    | How long `allow` and `confirm` may take, in milliseconds; after it the step fails with "No answer"                                                                                                                                             |

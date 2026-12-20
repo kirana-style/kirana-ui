@@ -308,9 +308,9 @@
                         </Message>
                       </MessageScrollerItem>
                     {:else}
-                      {@const streaming = busy && message === conversation.messages.at(-1)}
-                      {@const steps = message.parts.filter(isStep)}
-                      {@const reply = getMessageText(message)}
+                      {const streaming = $derived(busy && message === conversation.messages.at(-1))}
+                      {const steps = $derived(message.parts.filter(isStep))}
+                      {const reply = $derived(getMessageText(message))}
                       <MessageScrollerItem messageId={message.id}>
                         <Message>
                           <MessageContent sx={styles.messageContent}>

@@ -29,9 +29,9 @@
     }
   },
   "dependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@kirana-style/vite": "catalog:",
-    "@tanstack/devtools-vite": "^0.8.7",
+    "@tanstack/devtools-vite": "^0.8.8",
     "@tanstack/react-start": "catalog:",
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/devtools-rolldown": "^0.9.2",

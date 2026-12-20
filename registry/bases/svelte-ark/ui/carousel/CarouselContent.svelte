@@ -1,9 +1,11 @@
 <script lang="ts">
   import emblaCarouselSvelte from "embla-carousel-svelte"
   import type { Snippet } from "svelte"
+  import { fromAction } from "svelte/attachments"
   import type { ClassValue } from "svelte/elements"
 
   import { carousel } from "../../../../styles/carousel.styles"
+  import type { CarouselApi } from "./context"
   import { useCarousel } from "./context"
 
   let {
@@ -17,12 +19,17 @@
   } = $props()
 
   const context = useCarousel()
+  // Embla's action says the carousel is made with an `emblaInit` event on the viewport. Spread from
+  // here, it is set before the attachment runs the action, as an event attribute beside `use:` was.
+  const viewportEvents = {
+    onemblaInit: (event: CustomEvent<CarouselApi>) => context.init(event.detail),
+  }
 </script>
 
-<!-- The viewport Embla moves: its action, with the carousel's options and plugins. -->
+<!-- The viewport Embla moves: its action as an attachment, with the carousel's options and plugins. -->
 <div
-  use:emblaCarouselSvelte={{ options: context.options, plugins: context.plugins }}
-  onemblaInit={(event) => context.init(event.detail)}
+  {@attach fromAction(emblaCarouselSvelte, () => ({ options: context.options, plugins: context.plugins }))}
+  {...viewportEvents}
   sx={carousel.viewport}
   data-slot="carousel-content"
 >

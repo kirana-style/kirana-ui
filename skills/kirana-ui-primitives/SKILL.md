@@ -249,10 +249,12 @@ without the marked text). A bridge given a
 `root` also reads what was opened from inside it (a dialog, a menu, a select's list), by the
 `aria-controls` of what opened it. A step names its control by ref, by its label, by words of
 the label, by the text of its row or by one of its choices; a name two controls answer to
-fails with both. `subscribe((changed, changes) => …)` says of each change its `key`, `value`,
+fails with both, and a control that is hidden now (a modal is over it, the page marked it) is
+refused, by its ref too. `subscribe((changed, changes) => …)` says of each change its `key`, `value`,
 `previous`, `source` and `reason`; `record()` keeps a person's changes in `history()` beside
 the agent's, each with its `source` and a sentence (`text`), and `undoSource("agent")` takes
-back only the agent's. `stage({ steps })` shows a suggestion in the controls and gives
+back only the agent's. Both follow a control that was shown and that a modal dialog hides now,
+though `snapshot()` leaves it out. `stage({ steps })` shows a suggestion in the controls and gives
 `revert()` and `keep()`. `act` takes a `signal`, and `continueOnFailure: true` to go on past
 a step that fails, for steps that do not depend on each other (each failed step is in `steps`
 with its `error`, `ok` is false, and a stop still ends it); `timeout` bounds a wait for

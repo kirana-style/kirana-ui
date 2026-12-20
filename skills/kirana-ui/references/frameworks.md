@@ -55,8 +55,9 @@ settings. Never mix two bases' components in one project.
 ## Framework notes
 
 - **Vue:** a part merges your `:sx` with its own; `v-model` where the shadcn/ui-vue port has it.
-- **Svelte:** components take `sx` and `class`; Svelte 5 runes; the `asChild` snippet is the way
-  to change the element.
+- **Svelte:** components take `sx` and `class`; Svelte 5 runes, from 5.56 (declaration tags,
+  `{const x = $derived(…)}`, never `{@const}`; attachments, `{@attach}`, never `use:`); the
+  `asChild` snippet is the way to change the element.
 - **Solid:** on Ark UI, Solid 1; on Kirana Primitives and UI SDK, Solid 2 (`@solidjs/web`), with their
   own template (`vite-solid2`). Spread `props()` (a function) in `asChild`.
 - **Angular:** each part is a standalone directive (`kuiButton`, `kuiDialogTrigger`); import the

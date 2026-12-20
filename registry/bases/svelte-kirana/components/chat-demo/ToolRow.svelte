@@ -26,7 +26,7 @@
 </script>
 
 {#if part.state === "output-available" || part.state === "output-error"}
-  {@const failed = part.state === "output-error"}
+  {const failed = $derived(part.state === "output-error")}
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
       <TraceLine status={failed ? "error" : undefined}>

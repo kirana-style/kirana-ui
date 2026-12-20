@@ -198,10 +198,9 @@
                       </DatePickerNextTrigger>
                     </nav>
                     {#each Array.from({ length: numberOfMonths }, (_, i) => i + 1) as index (index)}
-                      {@const offset =
-                        index === 1
+                      {const offset = $derived(index === 1
                           ? { weeks: api().weeks, visibleRange: api().visibleRange }
-                          : api().getOffset({ months: index - 1 })}
+                          : api().getOffset({ months: index - 1 }))}
                       <div sx={calendar.month}>
                           <div sx={calendar.monthCaption}>
                             {#if captionLayout !== 'label' && index === 1}

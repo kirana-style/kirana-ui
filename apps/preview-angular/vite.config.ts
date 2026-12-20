@@ -101,18 +101,13 @@ function linkTestedPackages() {
  * Every page opened by then waits on it to connect, and gives up after 60 seconds, which Vitest
  * does not let a project change for the page. Asked for here, as the server starts, one file of
  * the program (the tests' setup) runs that compile before Vitest has a server to open pages on.
- * It asks after every other plugin has set the server up (`order: "post"`): a module transformed
- * before Kirana's plugin has would get a stylesheet that never updates.
  */
 function compileBeforePages(): Plugin {
   return {
     name: "compile-before-pages",
     apply: "serve",
-    configureServer: {
-      order: "post",
-      async handler(server) {
-        if (process.env.VITEST) await server.warmupRequest("/test/setup.ts")
-      },
+    async configureServer(server) {
+      if (process.env.VITEST) await server.warmupRequest("/test/setup.ts")
     },
   }
 }

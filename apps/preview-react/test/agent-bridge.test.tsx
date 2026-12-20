@@ -55,13 +55,14 @@ it("reads, acts, suggests and asks, and its changes are taken back alone", async
   await userEvent.click(button("Keep it"))
   await expect.element(days()).toHaveValue(90)
 
-  await userEvent.fill(name(), "Orion")
-
   await ask("Ask")
   await userEvent.click(button("Decline"))
   await idle()
   expect(said()).toContain("Declined")
   expect(container.textContent).not.toContain("Deleted")
+
+  // Changed as the question's dialog closes, and still the person's.
+  await userEvent.fill(name(), "Orion")
 
   // What the person changed stays as they left it.
   await ask("Undo")

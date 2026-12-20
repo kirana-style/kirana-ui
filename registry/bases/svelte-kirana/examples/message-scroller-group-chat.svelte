@@ -169,7 +169,7 @@
 </script>
 
 {#snippet groupChatMessage(item: Extract<GroupChatItem, { type: "message" }>)}
-  {@const isCurrentUser = item.sender === currentUser}
+  {const isCurrentUser = $derived(item.sender === currentUser)}
   <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
     <Message align={isCurrentUser ? "end" : "start"}>
       <MessageContent>

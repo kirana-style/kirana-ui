@@ -189,6 +189,10 @@ The rules both files hold, in short:
 | Solid     | Kirana Primitives or UI SDK (Solid 2)          | `vite-solid2`                                                                                      | 78, 61         |
 | Angular   | Kirana Primitives, NG Primitives, UI SDK       | `analog-angular`, `angular-cli`                                                                    | 78, 62, 62     |
 
+The Svelte components need Svelte 5.56 or later: they declare a value in their markup with a
+declaration tag (`{const label = $derived(…)}`) and attach the carousel's Embla with `{@attach}`,
+where Svelte 5.62 deprecates `{@const}` and `use:`.
+
 Kirana Primitives has fifteen components no other base has, Rating, Tree, Color Picker and Tour
 among them; [Components](/docs/components) shows where each one is. Every base has the blocks and
 the charts too. Each template is named after Kirana's

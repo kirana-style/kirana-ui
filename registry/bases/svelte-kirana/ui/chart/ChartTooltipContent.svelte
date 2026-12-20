@@ -120,7 +120,7 @@
     {#if own}
     <div sx={styles.tooltipRows}>
       {#each own as entry (entry.name)}
-        {@const rowColor = color ?? `var(--color-${entry.name})`}
+        {const rowColor = $derived(color ?? `var(--color-${entry.name})`)}
         <div sx={[styles.tooltipRow, styles.tooltipRowDot]}>
           {#if !hideIndicator}
             <div sx={[styles.indicator, styles.indicatorDot]} style:--color-bg={rowColor} style:--color-border={rowColor}></div>
@@ -146,7 +146,7 @@
             {formatter(entry.raw, entry.name, entry.point, entry.index, entry.point.datum)}
           {:else}
             {#if entry.item?.icon}
-              {@const Icon = entry.item.icon}
+              {const Icon = $derived(entry.item.icon)}
               <Icon />
             {:else if !hideIndicator}
               <div sx={[
