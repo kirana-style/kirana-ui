@@ -29,7 +29,7 @@
 </script>
 
 {#if typeof node === "string"}{node}{:else if node}
-  {@const Custom = components?.[node.tag]}
+  {const Custom = $derived(components?.[node.tag])}
   {#if Custom}
     <!-- The element itself too (`node`), so a component can read its text. -->
     <Custom {...node.props} {node}>

@@ -257,7 +257,7 @@
         <SelectTrigger size="sm">
           <SelectValue>
             {#snippet children({ items })}
-              {@const selected = (items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]}
+              {const selected = $derived((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0])}
               {#if selected.icon.lucide === "ChartLineIcon"}
                 <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
               {:else if selected.icon.lucide === "ChartBarIcon"}
@@ -290,7 +290,7 @@
         <SelectTrigger size="default">
           <SelectValue>
             {#snippet children({ items })}
-              {@const selected = (items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0]}
+              {const selected = $derived((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0])}
               {#if selected.icon.lucide === "ChartLineIcon"}
                 <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
               {:else if selected.icon.lucide === "ChartBarIcon"}

@@ -35,7 +35,7 @@
 <!-- Ark's toaster is the viewport; each toast its root, Base UI's content inside it. -->
 <Toaster {toaster} data-slot="toast-viewport" style={groupStyle} {...rest} sx={[styles.viewport, className as Sx]}>
   {#snippet children(item)}
-    {@const type = (item().meta as { type?: string } | undefined)?.type}
+    {const type = $derived((item().meta as { type?: string } | undefined)?.type)}
     <ToastRoot data-slot="toast" sx={[styles.root, styles.rootArk]}>
       <div data-slot="toast-content" sx={styles.content}>
         {#if type && TYPES.includes(type)}

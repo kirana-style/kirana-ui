@@ -256,7 +256,7 @@
         </nav>
         <CalendarPrimitive.Months>
           {#snippet children(shownMonth: CalendarMonth)}
-            {@const date = fromIso(shownMonth.month)}
+            {const date = $derived(fromIso(shownMonth.month))}
             <div sx={calendar.month}>
               <div sx={calendar.monthCaption}>
                 {#if captionLayout !== "label" && shownMonth.index === 0}
@@ -368,7 +368,7 @@
                     <tbody>
                       <CalendarPrimitive.Weeks>
                         {#snippet children(week)}
-                          {@const number = weekNumber(fromIso(week[0].date))}
+                          {const number = $derived(weekNumber(fromIso(week[0].date)))}
                           <tr sx={calendar.week}>
                             {#if showWeekNumber}
                               <td aria-label={`Week ${number}`} role="rowheader" sx={calendar.weekNumber}>
@@ -376,7 +376,7 @@
                               </td>
                             {/if}
                             {#each week as cellDay (cellDay.date)}
-                              {@const cellDate = fromIso(cellDay.date)}
+                              {const cellDate = $derived(fromIso(cellDay.date))}
                               <CalendarPrimitive.Cell date={cellDay.date}>
                                 {#snippet child({ props, state })}
                                   <CalendarDay

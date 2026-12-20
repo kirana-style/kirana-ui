@@ -50,7 +50,7 @@
 
 {#snippet nodesOf(nodes: Node[], parent: string)}
   {#each nodes as node (`${parent}${node.name}`)}
-    {@const value = `${parent}${node.name}`}
+    {const value = $derived(`${parent}${node.name}`)}
     <TreeItem {value} branch={Boolean(node.children)}>
       <TreeItemContent>
         {#if node.children}

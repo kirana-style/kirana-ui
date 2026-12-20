@@ -67,7 +67,7 @@
   {/await}
 {:else if previews}
   {#await previews then map}
-    {@const load = item ? map[item] : undefined}
+    {const load = $derived(item ? map[item] : undefined)}
     {#if load}
       {#await load() then module}
         <module.default />

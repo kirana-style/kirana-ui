@@ -32,7 +32,7 @@
 {/snippet}
 
 {#if asChild}
-  {@const child = asChild}
+  {const child = $derived(asChild)}
   <ComboboxTrigger data-slot="combobox-trigger" {...rest} sx={[combobox.triggerOwn, className as Sx]}>
     {#snippet asChild(props)}
       {@render child(props, icon)}

@@ -39,7 +39,7 @@
   <MessageContent sx={styles.messageContent}>
     {#each parsed.segments as segment, index (index)}
       {#if segment.type === "text"}
-        {@const prose = segment.text.trim()}
+        {const prose = $derived(segment.text.trim())}
         {#if prose && !prose.startsWith("{")}
           <p>{prose}</p>
         {/if}
