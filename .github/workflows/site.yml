@@ -95,7 +95,13 @@ jobs:
             echo "::error::https://ui.kirana.style/r/shadcn/index.json answered $status, not 200"
             exit 1
           fi
-          curl -sf https://ui.kirana.style/r/shadcn/index.json | grep -q '"combinations"'
+          # Read whole before searching: `grep -q` stops at the first match, and the write curl is
+          # still making then fails the pipe (curl's 23).
+          index=$(curl -sf https://ui.kirana.style/r/shadcn/index.json)
+          if ! grep -q '"combinations"' <<<"$index"; then
+            echo "::error::https://ui.kirana.style/r/shadcn/index.json lists no combinations"
+            exit 1
+          fi
           sent=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://ui.kirana-style.workers.dev/r/shadcn/index.json)
           if [ "$sent" != "302 https://ui.kirana.style/r/shadcn/index.json" ]; then
             echo "::error::the workers.dev address answered \"$sent\" for /r/shadcn/index.json"
