@@ -944,7 +944,8 @@ For thousands of items, draw only the rows in view with a virtualizer such as
 are, each row's label, the place of a value, and how to bring a row into view. Each
 `ComboboxItem` takes its `index` among them all, so the arrows move through every row and ask for
 the next one to be drawn, and a reopened list goes to the chosen row. You filter the rows yourself
-from `onInputValueChange`; leave out the root's `items`, which a virtualized list does not take.
+from `onInputValueChange` and draw only the rows in view, as the demo does, rather than through
+`ComboboxList`'s function child, which draws every item.
 
 <!-- ::preview item="combobox-virtualized" height="420" combinations="react/kirana" -->
 

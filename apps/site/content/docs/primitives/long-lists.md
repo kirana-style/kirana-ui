@@ -172,15 +172,15 @@ and the [message scroller](/docs/components/react/kirana/message-scroller).
 
 ## What to get right
 
-| What                                        | Why                                                                                                                                                                                                |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The virtualizer lives inside the list       | It mounts with the popup, so each opening starts at the top of a fresh list and asks for the chosen row. One kept from the last opening draws the rows it last showed, in a list that is not there |
-| The list's height has an end                | The positioner writes `--available-height` once the popup is placed. A `max-height` that reads only it has no limit for the first layout, and the virtualizer draws every row; give it a fallback  |
-| A combobox takes `virtualized`, not `items` | The two do not go together ([Coming from Base UI](/docs/primitives/from-base-ui) lists it): the labels come from the collection and the items drawn                                                |
-| You filter                                  | With `virtualized`, the combobox shows every row it is given: filter from `onInputValueChange`, and start a new search at the top of the list                                                      |
-| A select opens below its trigger            | `alignItemWithTrigger` lays the chosen item over the trigger, and a chosen row far down is not drawn when the list opens: pass `alignItemWithTrigger={false}`                                      |
-| The list's padding                          | The rows start below it. Tell the virtualizer (TanStack Virtual's `scrollMargin`) or a row brought to the bottom stops a padding short                                                             |
-| A command palette is a combobox             | Command draws every item it has. A combobox with `inline` keeps its list in the page under the input, and takes `virtualized`; its `Popup` then sits in the root, with no portal or positioner     |
+| What                                  | Why                                                                                                                                                                                                                         |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The virtualizer lives inside the list | It mounts with the popup, so each opening starts at the top of a fresh list and asks for the chosen row. One kept from the last opening draws the rows it last showed, in a list that is not there                          |
+| The list's height has an end          | The positioner writes `--available-height` once the popup is placed. A `max-height` that reads only it has no limit for the first layout, and the virtualizer draws every row; give it a fallback                           |
+| Draw the rows yourself                | With `virtualized`, `items` only names the values (the input's text for a chosen one whose row is not drawn). A `Collection` draws every item `items` leaves, not the rows in view: draw them as the virtualizer gives them |
+| You filter                            | With `virtualized`, the combobox shows every row it is given: filter from `onInputValueChange`, and start a new search at the top of the list                                                                               |
+| A select opens below its trigger      | `alignItemWithTrigger` lays the chosen item over the trigger, and a chosen row far down is not drawn when the list opens: pass `alignItemWithTrigger={false}`                                                               |
+| The list's padding                    | The rows start below it. Tell the virtualizer (TanStack Virtual's `scrollMargin`) or a row brought to the bottom stops a padding short                                                                                      |
+| A command palette is a combobox       | Command draws every item it has. A combobox with `inline` keeps its list in the page under the input, and takes `virtualized`; its `Popup` then sits in the root, with no portal or positioner                              |
 
 ## Each framework
 
