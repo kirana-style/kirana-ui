@@ -935,6 +935,21 @@ You can add an addon to the combobox by using the `InputGroupAddon` component in
 
 <!-- ::preview item="combobox-input-group" height="760" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
+<!-- ::start:only react/kirana -->
+
+## Virtualized
+
+For thousands of items, draw only the rows in view with a virtualizer such as
+[TanStack Virtual](https://tanstack.com/virtual). Give the root `virtualized`: how many rows there
+are, each row's label, the place of a value, and how to bring a row into view. Each
+`ComboboxItem` takes its `index` among them all, so the arrows move through every row and ask for
+the next one to be drawn, and a reopened list goes to the chosen row. You filter the rows yourself
+from `onInputValueChange`; leave out the root's `items`, which a virtualized list does not take.
+
+<!-- ::preview item="combobox-virtualized" height="420" combinations="react/kirana" -->
+
+<!-- ::end:only -->
+
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).

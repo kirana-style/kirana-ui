@@ -337,6 +337,21 @@ Use the [Autocomplete](https://react-aria.adobe.com/Autocomplete) component from
 
 <!-- ::end:only -->
 
+<!-- ::start:only react/kirana -->
+
+## Virtualized
+
+For thousands of items, draw only the rows in view with a virtualizer such as
+[TanStack Virtual](https://tanstack.com/virtual). Give the root `virtualized`: how many rows there
+are, each row's label for typeahead, the place of a value, and how to bring a row into view. Each
+`SelectItem` takes its `index`, so End, Home, the arrows and typing reach every row, and the list
+opens on the chosen one. Pass `alignItemWithTrigger={false}`: the chosen row may not be drawn, so
+the list opens below the trigger rather than over it.
+
+<!-- ::preview item="select-virtualized" height="420" combinations="react/kirana" -->
+
+<!-- ::end:only -->
+
 <!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 ## RTL
