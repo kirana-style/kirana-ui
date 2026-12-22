@@ -24,10 +24,12 @@ export const ANCHOR_WIDTH =
 /**
  * The room a popup has below or beside its trigger, under the same names. ui-sdk registers its
  * `--available-*` as not inherited, so inside its popup they are handed on as
- * `--uisdk-available-*` (`ui/combobox.tsx` in `bases/react-uisdk`).
+ * `--uisdk-available-*` (`ui/combobox.tsx` in `bases/react-uisdk`). Until the positioner has
+ * placed the popup none is set, and the height is the viewport's: without it the popup and its
+ * list grow to their content for that first layout, which a virtualizer measures and fills.
  */
 export const AVAILABLE_HEIGHT =
-  "var(--available-height, var(--reka-popper-available-height, var(--bits-floating-available-height, var(--uisdk-available-height))))"
+  "var(--available-height, var(--reka-popper-available-height, var(--bits-floating-available-height, var(--uisdk-available-height, 100dvh))))"
 export const AVAILABLE_WIDTH =
   "var(--available-width, var(--reka-popper-available-width, var(--bits-floating-available-width, var(--uisdk-available-width))))"
 export const TRANSFORM_ORIGIN =

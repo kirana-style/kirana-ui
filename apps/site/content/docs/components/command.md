@@ -394,6 +394,19 @@ Scrollable command menu with multiple items.
 
 <!-- ::preview item="command-scrollable" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
+<!-- ::start:only react/kirana -->
+
+## Virtualized
+
+The command menu draws every item it has. For thousands of commands, use a combobox whose list is
+always in the page (`inline`), which takes a virtualizer such as
+[TanStack Virtual](https://tanstack.com/virtual) through `virtualized`: the arrows move through
+every command and ask for the next one to be drawn, and Enter or a press tells `onValueChange`.
+
+<!-- ::preview item="command-virtualized" height="420" combinations="react/kirana" -->
+
+<!-- ::end:only -->
+
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).

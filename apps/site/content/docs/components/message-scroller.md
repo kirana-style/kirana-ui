@@ -681,7 +681,19 @@ When a transcript is large enough to need virtualization, use
 `MessageScrollerViewport` as the scroll element and let the virtualizer own the
 rows.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana -->
+
+This transcript holds 10,000 messages and draws the few in view with
+[TanStack Virtual](https://tanstack.com/virtual). Its `anchorTo: "end"` keeps the reader's place
+as the rows above are measured, and `followOnAppend` follows a message added while the reader is at
+the end. The content has no padding below the last message, so the virtualizer's end is the
+viewport's.
+
+<!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana" -->
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/aria,react/uisdk -->
 
 ```tsx
 import * as React from "react"
@@ -693,7 +705,6 @@ function VirtualizedTranscript({
   messages: Array<{ id: string; content: React.ReactNode }>
 }) {
   const viewportRef = React.useRef<HTMLDivElement>(null)
-
   const virtualizer = useVirtualizer({
     count: messages.length,
     getScrollElement: () => viewportRef.current,
@@ -701,34 +712,44 @@ function VirtualizedTranscript({
     getItemKey: (index) => messages[index]?.id ?? index,
     overscan: 8,
   })
+  const items = virtualizer.getVirtualItems()
 
   return (
     <MessageScrollerProvider>
       <MessageScroller>
         <MessageScrollerViewport ref={viewportRef}>
           <MessageScrollerContent>
-            <div style={{ height: virtualizer.getTotalSize() }}>
-              {virtualizer.getVirtualItems().map((virtualItem) => {
-                const message = messages[virtualItem.index]
-
-                if (!message) {
-                  return null
-                }
-
-                return (
-                  <div
-                    key={virtualItem.key}
-                    ref={virtualizer.measureElement}
-                    data-index={virtualItem.index}
-
-                    style={{
-                      transform: `translateY(${virtualItem.start}px)`,
-                    }}
-                  >
-                    <Message>{message.content}</Message>
-                  </div>
-                )
-              })}
+            <div
+              style={{
+                position: "relative",
+                height: virtualizer.getTotalSize(),
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  transform: `translateY(${items[0]?.start ?? 0}px)`,
+                }}
+              >
+                {items.map((virtualItem) => {
+                  const message = messages[virtualItem.index]
+                  if (!message) {
+                    return null
+                  }
+                  return (
+                    <div
+                      key={virtualItem.key}
+                      ref={virtualizer.measureElement}
+                      data-index={virtualItem.index}
+                    >
+                      <Message>{message.content}</Message>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           </MessageScrollerContent>
         </MessageScrollerViewport>

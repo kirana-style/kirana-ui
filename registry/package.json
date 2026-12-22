@@ -70,6 +70,7 @@
     "@tanstack/markdown": "catalog:",
     "@tanstack/react-form": "catalog:",
     "@tanstack/react-table": "catalog:",
+    "@tanstack/react-virtual": "catalog:",
     "@tanstack/solid-table": "catalog:",
     "@tanstack/svelte-table": "catalog:",
     "@tanstack/vue-table": "catalog:",

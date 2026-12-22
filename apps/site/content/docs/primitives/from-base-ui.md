@@ -114,17 +114,17 @@ waits for a feature the library does not have, the rest for someone to need them
 | A menu that filters                    | `Menu.Input`, `Menu.List`, `Menu.Empty`, `Menu.Clear`, `Menu.Viewport`                                                                                                             |
 | A drawer that moves the page behind it | `Drawer.Indent`, `Drawer.IndentBackground`, `Drawer.Provider`, `Drawer.VirtualKeyboardProvider`                                                                                    |
 
-| Component               | Not here                                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------------------------- |
-| Combobox, Autocomplete  | `Arrow`, `Icon`, `InputGroup`, `Row`, `Combobox.Label`, `Autocomplete.Value`, `Autocomplete.Backdrop` |
-| Combobox's data         | `limit`, items as plain values, and `virtualized` together with `items`                               |
-| Select                  | `Select.Arrow`, `Select.Icon`, `Select.Label`                                                         |
-| Menu, ContextMenu       | `Backdrop`                                                                                            |
-| Popover                 | `initialFocus`, `finalFocus`, `onOpenChangeComplete`                                                  |
-| PreviewCard (HoverCard) | `Backdrop`                                                                                            |
-| Checkbox                | `uncheckedValue`, `inputRef`                                                                          |
-| Field, Progress, Slider | `Field.Item`, `Progress.Status`, `Slider.Label`                                                       |
-| Whole components        | `CSPProvider`                                                                                         |
+| Component               | Not here                                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Combobox, Autocomplete  | `Arrow`, `Icon`, `InputGroup`, `Row`, `Combobox.Label`, `Autocomplete.Value`, `Autocomplete.Backdrop`            |
+| Combobox's data         | `limit`, items as plain values, and the combobox filtering `items` for a `virtualized` list (the caller filters) |
+| Select                  | `Select.Arrow`, `Select.Icon`, `Select.Label`                                                                    |
+| Menu, ContextMenu       | `Backdrop`                                                                                                       |
+| Popover                 | `initialFocus`, `finalFocus`, `onOpenChangeComplete`                                                             |
+| PreviewCard (HoverCard) | `Backdrop`                                                                                                       |
+| Checkbox                | `uncheckedValue`, `inputRef`                                                                                     |
+| Field, Progress, Slider | `Field.Item`, `Progress.Status`, `Slider.Label`                                                                  |
+| Whole components        | `CSPProvider`                                                                                                    |
 
 ## What is here and not in Base UI
 

@@ -50,7 +50,7 @@ function markupOf(name: string): string[] | undefined {
     (entry) =>
       item.files({ ...entry, id: `${entry.bases}-nova`, style: "nova" }) &&
       // A guide built on a component (`BUILT_ON`) goes where every demo it previews is.
-      (!BUILT_ON[name] || hasDemos(`components/${name}`, entry.bases))
+      (!BUILT_ON[name] || hasDemos(`components/${name}`, entry.bases, true))
   ).map((entry) => `${entry.framework}/${entry.base}`)
 }
 
@@ -121,20 +121,30 @@ function checkSections(href: string, variants: readonly string[]) {
   )
 }
 
-/** Whether a base's examples hold every demo a page previews. */
-function hasDemos(page: string, bases: string) {
+/**
+ * Whether a base's examples hold every demo a page previews. With `listed`, a guide built on a
+ * component: a preview whose combinations leave the base out (one framework and base's own
+ * section) asks nothing of it.
+ */
+function hasDemos(page: string, bases: string, listed = false) {
   const text = readFileSync(
     new URL(`../content/docs/${page}.md`, import.meta.url),
     "utf8"
   )
   const extension = EXTENSION[bases.split("-")[0]!]
-  return [...text.matchAll(/::preview item="([^"]+)"/g)].every(([, demo]) =>
-    existsSync(
-      new URL(
-        `../../../registry/bases/${bases}/examples/${demo}${extension}`,
-        import.meta.url
+  const variant = bases.replace("-", "/")
+  return [...text.matchAll(/::preview item="([^"]+)"([^>]*)-->/g)].every(
+    ([, demo, rest]) => {
+      const combinations = /combinations="([^"]+)"/.exec(rest ?? "")?.[1]
+      if (listed && combinations && !combinations.split(",").includes(variant))
+        return true
+      return existsSync(
+        new URL(
+          `../../../registry/bases/${bases}/examples/${demo}${extension}`,
+          import.meta.url
+        )
       )
-    )
+    }
   )
 }
 
