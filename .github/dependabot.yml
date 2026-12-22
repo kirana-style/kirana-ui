@@ -7,10 +7,6 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    # A release is a week old before it is proposed: what is wrong with one is found by then, and
-    # the next release does not replace the pull request the day after.
-    cooldown:
-      default-days: 7
     commit-message:
       prefix: ci
     groups:
@@ -22,8 +18,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Yarn and Deno refuse a version for its first 24 hours on npm, and an item's dependencies and
+    # Get Code's templates reach their installs: a release is a day old before it is proposed.
     cooldown:
-      default-days: 7
+      default-days: 1
     commit-message:
       prefix: deps
     ignore:
