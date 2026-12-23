@@ -20,7 +20,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@workspace/vite-config": "workspace:*",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",

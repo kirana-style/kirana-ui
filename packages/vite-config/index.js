@@ -6,6 +6,7 @@
  * Plain ESM rather than TypeScript, so Vite's config loader can import it from
  * the workspace without transpiling a dependency.
  */
+import { existsSync } from "node:fs"
 import { cloudflare } from "@cloudflare/vite-plugin"
 import kirana from "@kirana-style/vite"
 import { devtools } from "@tanstack/devtools-vite"
@@ -13,6 +14,35 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 import { lazyPlugins } from "vite-plus"
+
+/**
+ * Hugeicons' package entry, for every bundler but webpack, is one module holding every icon, and a
+ * build puts a module in one chunk: each icon any page or lazy chunk imports would land in the
+ * chunk every page loads, the Hugeicons shapes `registry/icons/hugeicons.ts` loads only for a
+ * design that draws them included. Its other entry, which it gives webpack, re-exports one module
+ * per icon, which the build splits like any other module; the build takes that one. The dev server
+ * keeps the single module, which its dependency optimizer bundles once.
+ * @returns {import("vite").Plugin}
+ */
+function hugeiconsPerIcon() {
+  return {
+    name: "kirana-ui:hugeicons-per-icon",
+    apply: "build",
+    enforce: "pre",
+    async resolveId(source, importer, options) {
+      if (source !== "@hugeicons/core-free-icons") return null
+      const resolved = await this.resolve(source, importer, {
+        ...options,
+        skipSelf: true,
+      })
+      if (!resolved) return null
+      const perIcon = resolved.id.replace(/\/index\.js$/, "/index.barrel.js")
+      return perIcon !== resolved.id && existsSync(perIcon)
+        ? { ...resolved, id: perIcon }
+        : resolved
+    },
+  }
+}
 
 /**
  * @param {{ cloudflare?: boolean, prerender?: boolean, pages?: string[], elsewhere?: string[], dynamic?: (path: string) => boolean, plugins?: import("vite").PluginOption[] }} [options]
@@ -51,6 +81,7 @@ export function defineAppConfig(options = {}) {
       // the two and multiplies until the tab is closed. Everything else the
       // devtools do is kept.
       devtools({ consolePiping: { enabled: false } }),
+      hugeiconsPerIcon(),
       ...(options.plugins ?? []),
       // Ahead of the framework plugins, so modules reach them already compiled.
       // Layers, targets and diagnostics come from each app's kirana.config.ts.

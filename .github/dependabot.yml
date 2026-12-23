@@ -56,6 +56,14 @@ updates:
       # hold them (each package arrived in a pull request of its own, and Solid's pins are per
       # app): they are bumped by hand, all at once.
       - dependency-name: "@ui-sdk/*"
+      # A2UI's `@a2ui/web_core` 0.19.0 asks for Zod 4 but reads Zod 3's internals, so its checks
+      # find no component's children and crash on an invalid one; `@a2ui/agent` 0.4.1 needs it. The
+      # builder's tests check the A2UI catalog with both, so these two releases are skipped and
+      # the next ones are proposed as usual.
+      - dependency-name: "@a2ui/web_core"
+        versions: ["0.19.0"]
+      - dependency-name: "@a2ui/agent"
+        versions: ["0.4.1"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
