@@ -114,11 +114,23 @@ export function createVirtualizer<
   // A request to bring a row into view, until it is over. Made before the core has its scroll
   // element, a request is dropped when the element is taken: it is held, and written once the
   // element is taken.
+  //
+  // The core also ends a request in flight on a scroll it did not write, as the reader's own, and
+  // a list asks for a row once: a request ended so leaves its row out of the page. In Safari a
+  // scroll's event can come late, after the next request is written. So a request the core ends
+  // short of its row is written again, a few times at most, while the reader has done nothing
+  // since it was made: no key, press, wheel or touch. Anything the reader does makes the next
+  // request, or moves to a row already in the page, or scrolls: the old one is not wanted then.
   type Request = {
     index: number
     given: Parameters<typeof virtualizer.scrollToIndex>[1]
+    // The reader's inputs counted when it was made, and how many times it was written again.
+    inputs: number
+    tries: number
   }
+  const RETRIES = 3
   let request: Request | undefined
+  let inputs = 0
   const scrollToIndex = virtualizer.scrollToIndex
   const send = (sent: Request) => {
     request = sent
@@ -128,12 +140,30 @@ export function createVirtualizer<
       // Only the request still wanted is told how it ended, once.
       onSettled: (reached) => {
         if (request !== sent) return
+        const drawn = virtualizer
+          .getVirtualItems()
+          .some((each) => each.index === sent.index)
+        if (
+          !reached &&
+          !drawn &&
+          sent.tries < RETRIES &&
+          sent.inputs === inputs &&
+          virtualizer.scrollElement?.isConnected
+        )
+          return send({ ...sent, tries: sent.tries + 1 })
         request = undefined
         sent.given?.onSettled?.(reached)
       },
     })
   }
-  virtualizer.scrollToIndex = (index, given) => send({ index, given })
+  virtualizer.scrollToIndex = (index, given) =>
+    send({ index, given, inputs, tries: 0 })
+  // What the reader does, anywhere in the page: a key the list or its input takes, a press, a
+  // wheel or a touch on the list.
+  const READER = ["keydown", "pointerdown", "wheel", "touchstart"] as const
+  const input = () => {
+    inputs++
+  }
 
   // The element taken, and its parent watched for the element being moved. A browser without
   // `moveBefore` (Safari) moves an element by taking it out of the page and putting it back,
@@ -143,14 +173,24 @@ export function createVirtualizer<
   // is put back where the virtualizer had it.
   let taken: TScrollElement | null = null
   let watching: MutationObserver | undefined
+  const listen = (element: TScrollElement | null, on: boolean) => {
+    const page = element?.ownerDocument
+    for (const type of READER) {
+      if (on)
+        page?.addEventListener(type, input, { capture: true, passive: true })
+      else page?.removeEventListener(type, input, { capture: true })
+    }
+  }
   const take = () => {
     const element = virtualizer.scrollElement
     if (element === taken) return
+    listen(taken, false)
     taken = element
     watching?.disconnect()
     watching = undefined
     if (!element) return
-    if (request) send({ ...request })
+    listen(element, true)
+    if (request) send({ ...request, tries: 0 })
     const parent = element.parentNode
     if (!parent) return
     watching = new MutationObserver((records) => {
@@ -158,7 +198,7 @@ export function createVirtualizer<
         [...record.removedNodes].includes(element)
       )
       if (!moved || !element.isConnected) return
-      if (request) return send({ ...request })
+      if (request) return send({ ...request, tries: 0 })
       const offset = virtualizer.scrollOffset ?? 0
       const at = virtualizer.options.horizontal
         ? Math.abs(element.scrollLeft)
@@ -175,6 +215,7 @@ export function createVirtualizer<
     take()
     return () => {
       watching?.disconnect()
+      listen(taken, false)
       request = undefined
       cleanup()
     }
