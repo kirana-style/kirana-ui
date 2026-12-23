@@ -111,17 +111,80 @@ export function createVirtualizer<
     return getTotalSize()
   }
 
+  // A request to bring a row into view, until it is over. Made before the core has its scroll
+  // element, a request is dropped when the element is taken: it is held, and written once the
+  // element is taken.
+  type Request = {
+    index: number
+    given: Parameters<typeof virtualizer.scrollToIndex>[1]
+  }
+  let request: Request | undefined
+  const scrollToIndex = virtualizer.scrollToIndex
+  const send = (sent: Request) => {
+    request = sent
+    if (!virtualizer.scrollElement) return
+    scrollToIndex(sent.index, {
+      ...sent.given,
+      // Only the request still wanted is told how it ended, once.
+      onSettled: (reached) => {
+        if (request !== sent) return
+        request = undefined
+        sent.given?.onSettled?.(reached)
+      },
+    })
+  }
+  virtualizer.scrollToIndex = (index, given) => send({ index, given })
+
+  // The element taken, and its parent watched for the element being moved. A browser without
+  // `moveBefore` (Safari) moves an element by taking it out of the page and putting it back,
+  // which loses its scroll: Solid moves a popup's list so when it puts the popup's scroll
+  // arrows in around it. The core reads the lost scroll as the reader's, and ends a request in
+  // flight. Once the element is back, the request is written again, or, with none, the element
+  // is put back where the virtualizer had it.
+  let taken: TScrollElement | null = null
+  let watching: MutationObserver | undefined
+  const take = () => {
+    const element = virtualizer.scrollElement
+    if (element === taken) return
+    taken = element
+    watching?.disconnect()
+    watching = undefined
+    if (!element) return
+    if (request) send({ ...request })
+    const parent = element.parentNode
+    if (!parent) return
+    watching = new MutationObserver((records) => {
+      const moved = records.some((record) =>
+        [...record.removedNodes].includes(element)
+      )
+      if (!moved || !element.isConnected) return
+      if (request) return send({ ...request })
+      const offset = virtualizer.scrollOffset ?? 0
+      const at = virtualizer.options.horizontal
+        ? Math.abs(element.scrollLeft)
+        : element.scrollTop
+      if (Math.abs(at - offset) > 1) virtualizer.scrollToOffset(offset)
+    })
+    watching.observe(parent, { childList: true })
+  }
+
   // In the page: the scroll element is there to be taken.
   onSettled(() => {
     const cleanup = virtualizer._didMount()
     virtualizer._willUpdate()
-    return cleanup
+    take()
+    return () => {
+      watching?.disconnect()
+      request = undefined
+      cleanup()
+    }
   })
   // After each change is drawn.
   createEffect(
     () => [applied(), version()],
     () => {
       virtualizer._willUpdate()
+      take()
     },
     { defer: true }
   )

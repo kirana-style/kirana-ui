@@ -6,7 +6,20 @@
 import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
-import { mountItem } from "./page"
+import { stylesSettled } from "@workspace/vite-config/browser-page"
+
+import { BASES, mountItem as mountNow } from "./page"
+
+/**
+ * The item mounted once its module has loaded and Kirana's stylesheet has settled, as React's tests
+ * mount every item: a list laid out before its styles arrive has no height to end it, and its
+ * virtualizer draws every row.
+ */
+async function mountItem(base: keyof typeof BASES, item: string) {
+  await BASES[base][item]?.()
+  await stylesSettled()
+  return mountNow(base, item)
+}
 
 const highlighted = () =>
   document.querySelector<HTMLElement>('[role="option"][data-highlighted]')
