@@ -25,7 +25,7 @@ import {
   signal,
   untracked,
 } from "@angular/core"
-import type { Signal } from "@angular/core"
+import type { OnInit, Signal } from "@angular/core"
 import {
   KpCombobox,
   KpComboboxChip,
@@ -45,6 +45,7 @@ import {
   KpComboboxSeparator,
   KpComboboxTrigger,
   hostInputs,
+  presentWhile,
 } from "@kirana-ui/angular"
 import type { Align, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -153,8 +154,10 @@ type Chosen<Value, Multiple> = unknown extends Multiple
 
 /**
  * The combobox: `<ng-container kuiCombobox [items]="…" [(value)]="…">` around its input (or
- * trigger) and content, drawing no element, as Base UI's root; `multiple`, `autoHighlight` and
- * `disabled` are Kirana Primitives' own. Kirana Primitives' root is given the labels of its items as its `items`,
+ * trigger) and content, drawing no element, as Base UI's root; `multiple`, `autoHighlight`,
+ * `disabled`, `virtualized` and `(inputValueChanged)` are Kirana Primitives' own. A long list
+ * (`[virtualized]`, every row drawn or not) shows every row its caller draws, each item given its
+ * `[index]`: the caller filters, from `(inputValueChanged)`. Kirana Primitives' root is given the labels of its items as its `items`,
  * and its `defaultValue` as one value or, with `multiple`, a list.
  * `#combo="kuiCombobox"` reads its state, `combo.selected()` the chosen items.
  *
@@ -173,7 +176,8 @@ type Chosen<Value, Multiple> = unknown extends Multiple
   hostDirectives: [
     {
       directive: KpCombobox,
-      inputs: ["multiple", "autoHighlight", "disabled"],
+      inputs: ["multiple", "autoHighlight", "disabled", "virtualized"],
+      outputs: ["inputValueChanged"],
     },
   ],
 })
@@ -450,6 +454,25 @@ class ComboboxContent {
 }
 
 /**
+ * What the list draws anew each time it opens: `<div *kuiComboboxEachOpening>`, in the page while
+ * the list is (open, or still closing). What the content holds is made once, where it is written,
+ * and only moved into the popup as it opens: a long list's rows, whose virtualizer measures the
+ * list it is drawn in, go inside it, so each opening starts a virtualizer of its own.
+ */
+@Directive({ selector: "[kuiComboboxEachOpening]" })
+class ComboboxEachOpening implements OnInit {
+  readonly #root = useCombobox().root
+  readonly #present = presentWhile()
+
+  ngOnInit() {
+    // Kirana Primitives' docs name no part made per opening: this follows its controller's
+    // `mounted`, as its own portal does. The root's controller is made in the root's `ngOnInit`,
+    // which runs before this one.
+    this.#present(this.#root.controller.mounted)
+  }
+}
+
+/**
  * What it says while nothing matches: Kirana Primitives' structural `*kpComboboxEmpty`, drawn here; its
  * own element draws nothing.
  */
@@ -479,7 +502,9 @@ class ComboboxEmpty {
 
 /**
  * The items: `<div kuiComboboxList><ng-template let-item>…</ng-template></div>`, each of the root's
- * items drawn; Kirana Primitives shows those that match what is typed.
+ * items drawn; Kirana Primitives shows those that match what is typed. What else it holds is drawn
+ * as it is, as React's draws plain children: a virtualized combobox's rows, which its caller draws,
+ * the root's items then drawn by none.
  */
 @Component({
   selector: "[kuiComboboxList]",
@@ -491,17 +516,24 @@ class ComboboxEmpty {
     "[class]": "part().class",
     "[style]": "part().style",
   },
-  template: `@for (item of state.items(); track $index) {
-    <ng-container
-      [ngTemplateOutlet]="template()"
-      [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
-    />
-  }`,
+  template: `@if (template(); as template) {
+      @for (item of drawn(); track $index) {
+        <ng-container
+          [ngTemplateOutlet]="template"
+          [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+        />
+      }
+    }
+    <ng-content />`,
 })
 class ComboboxList {
   readonly sx = input<SxInput>()
   protected readonly state = useCombobox()
-  protected readonly template = contentChild.required(TemplateRef)
+  protected readonly template = contentChild(TemplateRef)
+  /** The root's items, none while it is virtualized: its caller draws the rows in view. */
+  protected readonly drawn = computed(() =>
+    this.state.root.virtualized() ? [] : this.state.items()
+  )
   protected readonly part = computed(() => partSx(combobox.list, this.sx()))
 }
 
@@ -565,14 +597,15 @@ class ComboboxLabel {
 /**
  * An item: `<div kuiComboboxItem [value]="item">`, the item itself as the combobox's `items` hold
  * it. Kirana Primitives' item is given the root's label of its value as its `label`, as Base UI's
- * `itemToStringLabel` names it (the item's text otherwise holds all it draws).
+ * `itemToStringLabel` names it (the item's text otherwise holds all it draws). In a virtualized
+ * combobox, `[index]` is its place among all the rows.
  */
 @Component({
   selector: "[kuiComboboxItem]",
   imports: [IconPlaceholder, KpComboboxItemIndicator, SxDirective],
   providers: [provideSxPart()],
   hostDirectives: [
-    { directive: KpComboboxItem, inputs: ["value", "disabled"] },
+    { directive: KpComboboxItem, inputs: ["value", "disabled", "index"] },
   ],
   host: {
     "data-slot": "combobox-item",
@@ -719,6 +752,7 @@ export {
   ComboboxChipsInput,
   ComboboxCollection,
   ComboboxContent,
+  ComboboxEachOpening,
   ComboboxEmpty,
   ComboboxGroup,
   ComboboxInput,

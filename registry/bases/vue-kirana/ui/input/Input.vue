@@ -6,8 +6,11 @@ import { input } from "../../../../styles/input.styles"
 
 defineOptions({ inheritAttrs: false })
 
-// `v-model`, as on a native one; the primitive binds the value only while the caller keeps one.
-const model = defineModel<string>()
+// `v-model`, as on a native one. The value is held only while the caller holds it: an input no
+// one holds keeps no copy of what was typed, so a part that writes into it (a combobox's chosen
+// label) is not undone by the next render.
+const { modelValue } = defineProps<{ modelValue?: string }>()
+const emit = defineEmits<{ "update:modelValue": [value: string] }>()
 const { sx, attrs } = useSx()
 </script>
 
@@ -15,8 +18,8 @@ const { sx, attrs } = useSx()
   <InputPrimitive
     data-slot="input"
     v-bind="attrs"
-    :model-value="model"
-    @update:model-value="model = $event"
+    :model-value="modelValue"
+    @update:model-value="emit('update:modelValue', $event)"
     :sx="[input, sx]"
   />
 </template>

@@ -15,7 +15,8 @@ type HighlightDetails = Parameters<RootEmits["highlightedValueChange"]>[1]
 /**
  * Kirana Primitives' combobox, with Base UI's items-driven API as Vue's Ark UI parts take it: `items` go
  * to the list's slot (Kirana Primitives filters the items by their text), and their labels to Kirana Primitives'
- * `items`, so the input shows a chosen item before the list opens; `multiple` makes `v-model` and
+ * `items`, so the input shows a chosen item before the list opens (with none, as when a virtualizer
+ * draws the rows, the list's slot is drawn as written); `multiple` makes `v-model` and
  * `default-value` lists. The values are the items themselves, typed by them: `v-model`, the
  * highlight and the callbacks take an item (`Value`), or a list of them with `multiple`.
  */
@@ -55,6 +56,7 @@ const label = (item: unknown) =>
     ? String((item as { label: unknown }).label)
     : String(item))
 const items = computed((): readonly unknown[] => props.items ?? [])
+const listed = computed(() => props.items !== undefined)
 const leaves = computed(() =>
   items.value.flatMap((item) => (isGroup(item) ? item.items : [item]))
 )
@@ -80,7 +82,7 @@ const highlight = (value: unknown) =>
   emit("update:highlightedValue", value as Value | null)
 const highlightMoved = (value: unknown, details: HighlightDetails) =>
   emit("highlightedValueChange", value as Value | null, details)
-provide(COMBOBOX, { items, label, selected })
+provide(COMBOBOX, { items, listed, label, selected })
 </script>
 
 <template>

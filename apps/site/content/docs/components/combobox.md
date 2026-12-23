@@ -935,7 +935,7 @@ You can add an addon to the combobox by using the `InputGroupAddon` component in
 
 <!-- ::preview item="combobox-input-group" height="760" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ## Virtualized
 
@@ -944,10 +944,10 @@ For thousands of items, draw only the rows in view with a virtualizer such as
 are, each row's label, the place of a value, and how to bring a row into view. Each
 `ComboboxItem` takes its `index` among them all, so the arrows move through every row and ask for
 the next one to be drawn, and a reopened list goes to the chosen row. You filter the rows yourself
-from `onInputValueChange` and draw only the rows in view, as the demo does, rather than through
-`ComboboxList`'s function child, which draws every item.
+from `onInputValueChange` and draw only the rows in view inside `ComboboxList`, as the demo does:
+a root given no `items` leaves the list's rows to you.
 
-<!-- ::preview item="combobox-virtualized" height="420" combinations="react/kirana" -->
+<!-- ::preview item="combobox-virtualized" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 <!-- ::end:only -->
 

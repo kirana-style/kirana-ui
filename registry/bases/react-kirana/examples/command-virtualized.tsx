@@ -202,7 +202,9 @@ function VirtualRows({
           const command = shown[each.index]!
           return (
             <ComboboxItem
-              key={command.value}
+              // Keyed by place: the list keeps the place a row first had, so a row kept
+              // while the filter moves it would answer to its old one.
+              key={each.key}
               ref={virtualizer.measureElement}
               data-index={each.index}
               index={each.index}

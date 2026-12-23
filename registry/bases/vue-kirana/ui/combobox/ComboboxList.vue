@@ -7,21 +7,30 @@ import { useCombobox } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-defineSlots<{ default?: (props: { item: any; index: number }) => unknown }>()
+// Each item and its place, or nothing when the root has no items.
+defineSlots<{
+  default?: (
+    props: { item: any; index: number } | Record<string, never>
+  ) => unknown
+}>()
 const { sx, attrs } = useSx()
-const { items } = useCombobox()
+const { items, listed } = useCombobox()
 </script>
 
 <template>
   <!-- Each of the root's items through the slot, as Base UI's list calls its children with each;
-       Kirana Primitives shows the ones that match what is typed. -->
+       Kirana Primitives shows the ones that match what is typed. A root given no items (one whose
+       rows a virtualizer draws) has the slot drawn once, as it is written. -->
   <Combobox.List
     data-slot="combobox-list"
     v-bind="attrs"
     :sx="[combobox.list, sx]"
   >
-    <template v-for="(item, index) in items" :key="index">
-      <slot :item="item" :index="index" />
+    <template v-if="listed">
+      <template v-for="(item, index) in items" :key="index">
+        <slot :item="item" :index="index" />
+      </template>
     </template>
+    <slot v-else />
   </Combobox.List>
 </template>

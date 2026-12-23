@@ -79,6 +79,31 @@ describe("kirana", () => {
     expect(errors).toEqual([])
   })
 
+  // A filter that moves the rows it keeps: the arrows still go one place at a time.
+  it("a combobox's filter moves the rows it keeps, and the arrows follow", async () => {
+    const { errors } = await mountItem("kirana", "combobox-virtualized")
+    const input = page.getByRole("combobox")
+    await userEvent.click(input)
+    await userEvent.fill(input, "Item 1")
+    await press("ArrowDown", 3)
+    await expect.poll(place).toBe("Item 11 3/1112")
+    await press("Enter")
+    await expect.element(input).toHaveValue("Item 11")
+    // The value chosen is the row's own, not the one its place first held: the list, every row
+    // in it again, reopens on it.
+    await press("ArrowDown")
+    await expect.poll(place).toBe("Item 11 11/10000")
+    expect(errors).toEqual([])
+  })
+
+  it("a command palette's search moves the commands it keeps, and the arrows follow", async () => {
+    const { errors } = await mountItem("kirana", "command-virtualized")
+    await userEvent.fill(page.getByRole("combobox"), "1")
+    await press("ArrowDown", 2)
+    await expect.poll(place).toBe("Go: Close 10 2/2084")
+    expect(errors).toEqual([])
+  })
+
   it("a table of ten thousand draws its last rows under a header that stays", async () => {
     const { container, errors } = await mountItem(
       "kirana",
