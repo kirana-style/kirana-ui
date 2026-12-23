@@ -294,8 +294,8 @@
         "@workspace/registry": "workspace:*",
       },
       "devDependencies": {
-        "@a2ui/agent": "0.4.1",
-        "@a2ui/web_core": "0.19.0",
+        "@a2ui/agent": "0.4.0",
+        "@a2ui/web_core": "0.18.0",
         "@types/bun": "^1.5.0",
         "@types/node": "catalog:",
         "ajv": "8.20.0",
@@ -718,9 +718,9 @@
     "zod": "^4.6.7",
   },
   "packages": {
-    "@a2ui/agent": ["@a2ui/agent@0.4.1", "", { "dependencies": { "@a2ui/web_core": "^0.19.0", "antlr4ng": "3.0.16" } }, "sha512-W21Gzope1GeP6SCtknDw0Sk60bjeCNbAOWp0/GSise0fvac8MP+tVd7Nhj/1vmjYKuAxiAq4wV1WFo6h++eHzw=="],
+    "@a2ui/agent": ["@a2ui/agent@0.4.0", "", { "dependencies": { "@a2ui/web_core": "^0.18.0", "antlr4ng": "3.0.16" } }, "sha512-KZ0uPXnsCUwpZpDDxAQIDZI6KnP2RKNogQjgn+jmYiHP8WN+pxgc8IjgxaoQW68pFtGd0Ft4tDVG3bCYkg0MCQ=="],
 
-    "@a2ui/web_core": ["@a2ui/web_core@0.19.0", "", { "dependencies": { "@lit/context": "^1.1.6", "@preact/signals-core": "^1.14.2", "lit": "^3.3.3", "validate-color": "^2.2.4", "zod": "^4.6.6", "zod-to-json-schema": "^3.25.2" } }, "sha512-2fjC9324PtR5dmPafRy4zww8OoElXQXLx9Z6b1lLMmCHftKaWiEiySFWP7aQ4zRq57ovc2a2eP576OJj4LP3lg=="],
+    "@a2ui/web_core": ["@a2ui/web_core@0.18.0", "", { "dependencies": { "@lit/context": "^1.1.6", "@preact/signals-core": "^1.14.2", "lit": "^3.3.3", "validate-color": "^2.2.4", "zod": "^3.25.76", "zod-to-json-schema": "^3.25.2" } }, "sha512-XI8RDE73v3y2PrIlJBbpwWEoi2tlqgrlsJpK0vt/OkK3YTnymerp42N/N47sXLU9S1nDWO/m02UK8npnr91ibQ=="],
 
     "@ag-ui/core": ["@ag-ui/core@1.0.0", "", { "peerDependencies": { "zod": "^3.25.18 || ^4.0.0" }, "optionalPeers": ["zod"] }, "sha512-yCRhsQvb4+lmGMrDsi4TOJxqKpm/kb3H64wwL+Z90jNVrkhy17RErfzsNgybfbjNKLM0nenEDYDVJsZHJJSigQ=="],
 
@@ -3137,6 +3137,8 @@
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "zod-to-json-schema": ["zod-to-json-schema@3.25.2", "", { "peerDependencies": { "zod": "^3.25.28 || ^4" } }, "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA=="],
+
+    "@a2ui/web_core/zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
 
     "@ai-sdk/react/ai": ["ai@7.1.17", "", { "dependencies": { "@ai-sdk/gateway": "4.0.178", "@ai-sdk/provider": "4.0.43", "@ai-sdk/provider-utils": "5.0.98" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-tGMZeaK50RtHaPkBnIdps2TqA7wHp6TmFT7fppwlxpXz/6MO6b/LBRLUdfpCjFtuLCH5JKmdLNUSZkS3mkBvnw=="],
 
