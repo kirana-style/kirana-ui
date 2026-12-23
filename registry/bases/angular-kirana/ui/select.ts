@@ -1,3 +1,4 @@
+import type { OnInit } from "@angular/core"
 import {
   Component,
   Directive,
@@ -29,6 +30,7 @@ import {
   KpSelectSeparator,
   KpSelectTrigger,
   KpSelectValue,
+  presentWhile,
 } from "@kirana-ui/angular"
 import type { Align, SelectShown, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -66,8 +68,9 @@ const SELECT = new InjectionToken<SelectState>("kui select")
 
 /**
  * A select: `<ng-container kuiSelect [items]="fruits" [(value)]="fruit">` around its trigger and
- * content, drawing no element, as Base UI's root: Kirana Primitives' (`KpSelect`), its `disabled` and
- * `multiple` its own. Its `value`, `defaultValue` and `valueChange` are a list with `multiple`,
+ * content, drawing no element, as Base UI's root: Kirana Primitives' (`KpSelect`), its `disabled`,
+ * `multiple` and `virtualized` its own: a long list (`[virtualized]`, every row drawn or not)
+ * whose caller draws the rows in view, each item given its `[index]`. Its `value`, `defaultValue` and `valueChange` are a list with `multiple`,
  * as Base UI's and Kirana Primitives' are. `items` are Base UI's: a `{ label, value }`
  * list, whose entry with a `null` value is the placeholder, read by the value part; without them the
  * items' own text names the value, as Kirana Primitives' does. Each part takes its primitive as a host directive.
@@ -75,7 +78,9 @@ const SELECT = new InjectionToken<SelectState>("kui select")
 @Directive({
   selector: "[kuiSelect]",
   providers: [{ provide: SELECT, useFactory: () => new SelectState() }],
-  hostDirectives: [{ directive: KpSelect, inputs: ["disabled", "multiple"] }],
+  hostDirectives: [
+    { directive: KpSelect, inputs: ["disabled", "multiple", "virtualized"] },
+  ],
 })
 class Select {
   readonly items = input<readonly SelectEntry[] | undefined>()
@@ -325,6 +330,25 @@ class SelectContent {
   )
 }
 
+/**
+ * What the list draws anew each time it opens: `<div *kuiSelectEachOpening>`, in the page while the
+ * list is (open, or still closing). What the content holds is made once, where it is written, and
+ * only moved into the popup as it opens: a long list's rows, whose virtualizer measures the list
+ * they are drawn in, go inside it, so each opening starts a virtualizer of its own.
+ */
+@Directive({ selector: "[kuiSelectEachOpening]" })
+class SelectEachOpening implements OnInit {
+  readonly #root = inject(KpSelect)
+  readonly #present = presentWhile()
+
+  ngOnInit() {
+    // Kirana Primitives' docs name no part made per opening: this follows its controller's
+    // `mounted`, as its own portal does. The root's controller is made in the root's `ngOnInit`,
+    // which runs before this one.
+    this.#present(this.#root.controller.mounted)
+  }
+}
+
 /** A group of items, named by its label. */
 @Directive({
   selector: "[kuiSelectGroup]",
@@ -362,6 +386,7 @@ class SelectLabel {
 /**
  * An item: `<div kuiSelectItem value="apple">Apple</div>`, its text Kirana Primitives' item text (what the
  * trigger shows once it is chosen) and its check Kirana Primitives' indicator, in the page while chosen.
+ * In a virtualized select, `[index]` is its place among all the rows.
  */
 @Component({
   selector: "[kuiSelectItem]",
@@ -372,7 +397,9 @@ class SelectLabel {
     SxDirective,
   ],
   providers: [provideSxPart()],
-  hostDirectives: [{ directive: KpSelectItem, inputs: ["value", "disabled"] }],
+  hostDirectives: [
+    { directive: KpSelectItem, inputs: ["value", "disabled", "index"] },
+  ],
   host: {
     "data-slot": "select-item",
     "[class]": "part().class",
@@ -422,6 +449,7 @@ class SelectSeparator {
 export {
   Select,
   SelectContent,
+  SelectEachOpening,
   SelectGroup,
   SelectItem,
   SelectLabel,

@@ -611,24 +611,32 @@ function ComboboxList(props: {
   asChild?: AsChild<"div">
   class?: string
   sx?: Sx
-  /** Each of the root's items, as Base UI's list calls its children with each. */
-  // oxlint-disable-next-line no-explicit-any
-  children?: (entry: { item: any; index: number }) => JSX.Element
+  /**
+   * Each of the root's items, as Base UI's list calls its children with each; or the rows
+   * themselves, as Base UI's list takes them (a virtualizer's, with the root's `virtualized`).
+   */
+  children?:
+    | JSX.Element
+    // oxlint-disable-next-line no-explicit-any
+    | ((entry: { item: any; index: number }) => JSX.Element)
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
   const ctx = useCombobox()
-  // The primitives show the items that match what is typed.
-  return (
-    <ComboboxPrimitive.List
-      data-slot="combobox-list"
-      render={asRender(props.asChild)}
-      {...rest}
-      {...styleProps(props.class, combobox.list, props.sx)}
-    >
+  // Read once, where it is drawn: a function taking an entry is called for each item, and the
+  // primitives show the ones that match what is typed; anything else is drawn as it is.
+  const content = () => {
+    const children = props.children
+    if (typeof children !== "function" || children.length === 0)
+      return children as JSX.Element
+    const each = children as (entry: {
+      item: unknown
+      index: number
+    }) => JSX.Element
+    return (
       <For each={ctx.items}>
         {(item, index) =>
-          props.children?.({
+          each({
             item,
             get index() {
               return index()
@@ -636,6 +644,16 @@ function ComboboxList(props: {
           })
         }
       </For>
+    )
+  }
+  return (
+    <ComboboxPrimitive.List
+      data-slot="combobox-list"
+      render={asRender(props.asChild)}
+      {...rest}
+      {...styleProps(props.class, combobox.list, props.sx)}
+    >
+      {content()}
     </ComboboxPrimitive.List>
   )
 }

@@ -13,18 +13,26 @@
     ...rest
   }: {
     class?: ClassValue | null
-    /** Each of the root's items, as Base UI's list calls its children with each. */
+    /**
+     * Each of the root's items and its place, as Base UI's list calls its children with each;
+     * nothing when the root has no items.
+     */
     // oxlint-disable-next-line no-explicit-any
-    children?: Snippet<[{ item: any; index: number }]>
+    children?: Snippet<[{ item: any; index: number } | Record<string, never>]>
     [attribute: string]: unknown
   } = $props()
 
   const context = useCombobox()
 </script>
 
-<!-- Kirana Primitives shows the items that match what is typed. -->
+<!-- Kirana Primitives shows the items that match what is typed. A root given no items (one whose
+  rows a virtualizer draws) has its children drawn once, as they are written. -->
 <Combobox.List data-slot="combobox-list" {...rest} sx={[combobox.list, className as Sx]}>
-  {#each context.items as item, index (index)}
-    {@render children?.({ item, index })}
-  {/each}
+  {#if context.listed}
+    {#each context.items as item, index (index)}
+      {@render children?.({ item, index })}
+    {/each}
+  {:else}
+    {@render children?.({})}
+  {/if}
 </Combobox.List>

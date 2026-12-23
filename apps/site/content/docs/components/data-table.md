@@ -1392,8 +1392,8 @@ You can show the number of selected rows using the `table.getFilteredSelectedRow
 ## Virtualized
 
 For thousands of rows, draw only the ones in view with [TanStack Virtual](https://tanstack.com/virtual).
-The table's container is the box that scrolls: a frame of fixed height around `<Table />`, laid
-out as a column, lets the container shrink to it. Empty rows above and below the drawn ones keep
+The table's container is the box that scrolls: a frame of fixed height around the table, laid out
+as a column, lets the container shrink to it. Empty rows above and below the drawn ones keep
 the scroll's height, `table-layout: fixed` keeps the columns' widths, and the header sticks.
 
 <!-- ::preview item="data-table-virtualized" height="520" combinations="react/kirana" -->

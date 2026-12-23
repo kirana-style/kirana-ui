@@ -12,12 +12,13 @@
   /**
    * Kirana Primitives' combobox, with Base UI's items-driven API as Svelte's Ark UI parts take it: `items`
    * go to the list's snippet (Kirana Primitives filters the items by their text), and their labels to
-   * Kirana Primitives' `items`, so the input shows a chosen item before the list opens; `multiple` makes
+   * Kirana Primitives' `items`, so the input shows a chosen item before the list opens (with none, as
+   * when a virtualizer draws the rows, the list's children are drawn as written); `multiple` makes
    * `value` and `defaultValue` lists. The values are the items themselves, typed by them: `value`,
    * the highlight and the callbacks take an item (`Value`), or a list of them with `multiple`.
    */
   let {
-    items = [],
+    items,
     defaultValue,
     value: controlled,
     onValueChange,
@@ -63,7 +64,7 @@
       ? String((item as { label: unknown }).label)
       : String(item))
   const leaves = $derived(
-    (items as readonly unknown[]).flatMap((item) => (isGroup(item) ? item.items : [item]))
+    ((items ?? []) as readonly unknown[]).flatMap((item) => (isGroup(item) ? item.items : [item]))
   )
   const labels = $derived(leaves.map((item) => ({ value: item, label: label(item) })))
   const list = (v: unknown) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v])
@@ -81,7 +82,10 @@
 
   setCombobox({
     get items() {
-      return items as readonly unknown[]
+      return (items ?? []) as readonly unknown[]
+    },
+    get listed() {
+      return items !== undefined
     },
     get selected() {
       return selected

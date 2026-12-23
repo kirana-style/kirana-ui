@@ -4,6 +4,8 @@ import type { ComputedRef, InjectionKey } from "vue"
 /** What a Combobox hands its parts: its items, how an item is named, and what is chosen. */
 export type ComboboxContext = {
   items: ComputedRef<readonly unknown[]>
+  /** Whether the root was given `items`: the list then draws its slot once for each. */
+  listed: ComputedRef<boolean>
   label: (item: unknown) => string
   selected: ComputedRef<unknown[]>
 }

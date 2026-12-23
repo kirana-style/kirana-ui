@@ -641,6 +641,16 @@ const ALL_ITEMS: Item[] = [
     files: (combination) =>
       solid2(combination) ? ["lib/solid2/table.tsx"] : undefined,
   },
+  {
+    // A long list's virtualizer on Solid 2, where `@tanstack/solid-virtual` is Solid 1's.
+    name: "virtualizer-solid2",
+    type: "registry:lib",
+    title: "Virtualizer (Solid 2)",
+    description:
+      "TanStack Virtual's core bridged to Solid 2's signals, for the long lists on Solid 2.",
+    files: (combination) =>
+      solid2(combination) ? ["lib/solid2/virtualizer.ts"] : undefined,
+  },
   component(
     "card",
     "Card",

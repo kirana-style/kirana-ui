@@ -51,8 +51,8 @@ export default defineConfig({
     }),
   ]),
   resolve: {
-    // The table's core and dnd-kit's framework-free packages too, which the registry's Solid 2
-    // files use for want of Solid 2 adapters.
+    // The table's and the virtualizer's cores and dnd-kit's framework-free packages too, which the
+    // registry's Solid 2 files use for want of Solid 2 adapters.
     dedupe: [
       "solid-js",
       "@solidjs/web",
@@ -60,6 +60,7 @@ export default defineConfig({
       "@ui-sdk/core",
       "@kirana-ui/solid",
       "@tanstack/table-core",
+      "@tanstack/virtual-core",
       "@dnd-kit/dom",
       "@dnd-kit/abstract",
       // Sonner's Solid 2 release (1.0), where the root holds Solid 1's (0.3) for the Ark UI base.

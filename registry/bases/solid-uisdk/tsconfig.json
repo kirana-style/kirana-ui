@@ -64,6 +64,9 @@
       ],
       "@tanstack/table-core/*": [
         "../../../apps/preview-solid2/node_modules/@tanstack/table-core/dist/*.d.ts"
+      ],
+      "@tanstack/virtual-core": [
+        "../../../apps/preview-solid2/node_modules/@tanstack/virtual-core/dist/esm/index.d.ts"
       ]
     }
   },

@@ -681,7 +681,7 @@ When a transcript is large enough to need virtualization, use
 `MessageScrollerViewport` as the scroll element and let the virtualizer own the
 rows.
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 This transcript holds 10,000 messages and draws the few in view with
 [TanStack Virtual](https://tanstack.com/virtual). Its `anchorTo: "end"` keeps the reader's place
@@ -689,7 +689,7 @@ as the rows above are measured, and `followOnAppend` follows a message added whi
 the end. The content has no padding below the last message, so the virtualizer's end is the
 viewport's.
 
-<!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana" -->
+<!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 <!-- ::end:only -->
 
@@ -759,13 +759,6 @@ function VirtualizedTranscript({
   )
 }
 ```
-
-<!-- ::end:only -->
-
-<!-- ::start:only vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
-
-[TanStack Virtual](https://tanstack.com/virtual) has an adapter for each framework: give its
-`getScrollElement` the viewport's element, and draw its virtual rows inside `MessageScrollerContent`.
 
 <!-- ::end:only -->
 
