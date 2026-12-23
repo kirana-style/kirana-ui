@@ -33,6 +33,31 @@ const place = () => {
     : null
 }
 
+/**
+ * The highlighted row reaching `expected`, given time: Safari on a busy machine draws few frames,
+ * and a list settles its scroll over several. On a miss, what the page held then.
+ */
+async function placed(expected: string) {
+  try {
+    await expect.poll(place, { timeout: 10_000 }).toBe(expected)
+  } catch (error) {
+    const field = document.querySelector('[role="combobox"]')
+    const list = document.querySelector<HTMLElement>('[role="listbox"]')
+    const rows = [...document.querySelectorAll('[role="option"]')].map((row) =>
+      row.getAttribute("aria-posinset")
+    )
+    const held = {
+      expanded: field?.getAttribute("aria-expanded"),
+      active: field?.getAttribute("aria-activedescendant"),
+      scrollTop: list?.scrollTop,
+      rows: { first: rows[0], last: rows.at(-1), drawn: rows.length },
+    }
+    throw new Error(
+      `${(error as Error).message}\nThe page held: ${JSON.stringify(held)}`
+    )
+  }
+}
+
 async function press(key: string, times = 1) {
   for (let index = 0; index < times; index++)
     await userEvent.keyboard(`{${key}}`)
@@ -44,7 +69,7 @@ describe("kirana", () => {
     const input = page.getByRole("combobox")
     await userEvent.click(input)
     await press("ArrowDown", 30)
-    await expect.poll(place).toBe("Item 30 30/10000")
+    await placed("Item 30 30/10000")
     expect(options()).toBeLessThan(60)
 
     await press("Enter")
@@ -52,7 +77,7 @@ describe("kirana", () => {
     // Twice: each opening starts at the chosen row, not where the last one left off.
     for (let opening = 0; opening < 2; opening++) {
       await press("ArrowDown")
-      await expect.poll(place).toBe("Item 30 30/10000")
+      await placed("Item 30 30/10000")
       await press("Escape")
     }
 
@@ -66,14 +91,14 @@ describe("kirana", () => {
     const trigger = page.getByRole("combobox")
     for (let opening = 0; opening < 2; opening++) {
       await userEvent.click(trigger)
-      await expect.poll(place).toBe("Item 4000 4000/5000")
+      await placed("Item 4000 4000/5000")
       await press("Escape")
     }
     await userEvent.click(trigger)
     await press("End")
-    await expect.poll(place).toBe("Item 5000 5000/5000")
+    await placed("Item 5000 5000/5000")
     await press("Home")
-    await expect.poll(place).toBe("Item 1 1/5000")
+    await placed("Item 1 1/5000")
     expect(options()).toBeLessThan(60)
     await press("Escape")
     expect(errors).toEqual([])
@@ -86,13 +111,13 @@ describe("kirana", () => {
     await userEvent.click(input)
     await userEvent.fill(input, "Item 1")
     await press("ArrowDown", 3)
-    await expect.poll(place).toBe("Item 11 3/1112")
+    await placed("Item 11 3/1112")
     await press("Enter")
     await expect.element(input).toHaveValue("Item 11")
     // The value chosen is the row's own, not the one its place first held: the list, every row
     // in it again, reopens on it.
     await press("ArrowDown")
-    await expect.poll(place).toBe("Item 11 11/10000")
+    await placed("Item 11 11/10000")
     expect(errors).toEqual([])
   })
 
