@@ -5,17 +5,9 @@
 
 <div sx={page.example}>
   <NativeSelect disabled>
-    <NativeSelectOption value="">
-      Disabled
-    </NativeSelectOption>
-    <NativeSelectOption value="apple">
-      Apple
-    </NativeSelectOption>
-    <NativeSelectOption value="banana">
-      Banana
-    </NativeSelectOption>
-    <NativeSelectOption value="blueberry">
-      Blueberry
-    </NativeSelectOption>
+    <NativeSelectOption value="">Disabled</NativeSelectOption>
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+    <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
   </NativeSelect>
 </div>

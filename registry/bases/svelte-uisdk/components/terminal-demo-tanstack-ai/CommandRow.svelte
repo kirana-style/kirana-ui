@@ -16,7 +16,11 @@
   import { space } from "../../../../core/scales"
 
   let {
-    part, result, streaming, defaultOpen }: {
+    part,
+    result,
+    streaming,
+    defaultOpen,
+  }: {
     part: ToolPart
     result?: ToolResultPart | undefined
     streaming: boolean
@@ -46,18 +50,26 @@
     () => streaming && part.state !== "complete" && part.state !== "error"
   )
   const failed = $derived.by(
-    () =>
-      !running && (part.state !== "complete" || part.output?.exitCode !== 0)
+    () => !running && (part.state !== "complete" || part.output?.exitCode !== 0)
   )
   // The output arrives whole with the call's result.
   const output = $derived.by(() => part.output?.output ?? "")
 </script>
 
-<TraceCollapsible open={open ?? (running && output.length > 0)} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<TraceCollapsible
+  open={open ?? (running && output.length > 0)}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <TraceCollapsibleTrigger>
-    <TraceLine status={running ? 'running' : failed ? 'error' : undefined}>
+    <TraceLine status={running ? "running" : failed ? "error" : undefined}>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
       <TraceTitle>
         {getTitle(part, running)}
@@ -66,7 +78,9 @@
   </TraceCollapsibleTrigger>
   <TraceCollapsibleContent>
     <CodeBlock size="sm">
-      <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>{part.state === "error" ? result?.error : output}</CodeBlockContent>
+      <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>
+        {part.state === "error" ? result?.error : output}
+      </CodeBlockContent>
     </CodeBlock>
   </TraceCollapsibleContent>
 </TraceCollapsible>

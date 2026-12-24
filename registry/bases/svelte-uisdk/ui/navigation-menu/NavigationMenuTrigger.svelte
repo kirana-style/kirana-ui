@@ -19,8 +19,22 @@
   } = $props()
 </script>
 
-<UisdkPart part={NavigationMenuTrigger} slotName="navigation-menu-trigger" tag="button" {...rest} sx={[navigationMenu.trigger, className as Sx]}>
+<UisdkPart
+  part={NavigationMenuTrigger}
+  slotName="navigation-menu-trigger"
+  tag="button"
+  {...rest}
+  sx={[navigationMenu.trigger, className as Sx]}
+>
   {@render children?.()}
-  
-  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" aria-hidden="true" sx={navigationMenu.triggerIcon} />
+
+  <IconPlaceholder
+    lucide="ChevronDownIcon"
+    tabler="IconChevronDown"
+    hugeicons="ArrowDown01Icon"
+    phosphor="CaretDownIcon"
+    remixicon="RiArrowDownSLine"
+    aria-hidden="true"
+    sx={navigationMenu.triggerIcon}
+  />
 </UisdkPart>

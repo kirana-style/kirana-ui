@@ -160,19 +160,18 @@
         <MenubarTrigger>
           {translation.t.file}
         </MenubarTrigger>
-        <MenubarContent dir={translation.dir} align={translation.dir === 'rtl' ? 'end' : 'start'}>
+        <MenubarContent
+          dir={translation.dir}
+          align={translation.dir === "rtl" ? "end" : "start"}
+        >
           <MenubarGroup>
             <MenubarItem>
               {translation.t.newTab}
-              <MenubarShortcut>
-                ⌘T
-              </MenubarShortcut>
+              <MenubarShortcut>⌘T</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               {translation.t.newWindow}
-              <MenubarShortcut>
-                ⌘N
-              </MenubarShortcut>
+              <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
             <MenubarItem disabled>
               {translation.t.newIncognitoWindow}
@@ -184,7 +183,12 @@
               <MenubarSubTrigger>
                 {translation.t.share}
               </MenubarSubTrigger>
-              <MenubarSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+              <MenubarSubContent
+                dir={translation.dir}
+                data-lang={
+                  translation.dir === "rtl" ? translation.language : undefined
+                }
+              >
                 <MenubarGroup>
                   <MenubarItem>
                     {translation.t.emailLink}
@@ -203,9 +207,7 @@
           <MenubarGroup>
             <MenubarItem>
               {translation.t.print}
-              <MenubarShortcut>
-                ⌘P
-              </MenubarShortcut>
+              <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
         </MenubarContent>
@@ -214,19 +216,21 @@
         <MenubarTrigger>
           {translation.t.edit}
         </MenubarTrigger>
-        <MenubarContent dir={translation.dir} align={translation.dir === 'rtl' ? 'end' : 'start'} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+        <MenubarContent
+          dir={translation.dir}
+          align={translation.dir === "rtl" ? "end" : "start"}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <MenubarGroup>
             <MenubarItem>
               {translation.t.undo}
-              <MenubarShortcut>
-                ⌘Z
-              </MenubarShortcut>
+              <MenubarShortcut>⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               {translation.t.redo}
-              <MenubarShortcut>
-                ⇧⌘Z
-              </MenubarShortcut>
+              <MenubarShortcut>⇧⌘Z</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
@@ -235,7 +239,12 @@
               <MenubarSubTrigger>
                 {translation.t.find}
               </MenubarSubTrigger>
-              <MenubarSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+              <MenubarSubContent
+                dir={translation.dir}
+                data-lang={
+                  translation.dir === "rtl" ? translation.language : undefined
+                }
+              >
                 <MenubarGroup>
                   <MenubarItem>
                     {translation.t.searchTheWeb}
@@ -274,7 +283,14 @@
         <MenubarTrigger>
           {translation.t.view}
         </MenubarTrigger>
-        <MenubarContent sx={styles.menubarContent} dir={translation.dir} align={translation.dir === 'rtl' ? 'end' : 'start'} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+        <MenubarContent
+          sx={styles.menubarContent}
+          dir={translation.dir}
+          align={translation.dir === "rtl" ? "end" : "start"}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <MenubarGroup>
             <MenubarCheckboxItem>
               {translation.t.bookmarksBar}
@@ -287,15 +303,11 @@
           <MenubarGroup>
             <MenubarItem inset>
               {translation.t.reload}
-              <MenubarShortcut>
-                ⌘R
-              </MenubarShortcut>
+              <MenubarShortcut>⌘R</MenubarShortcut>
             </MenubarItem>
             <MenubarItem disabled inset>
               {translation.t.forceReload}
-              <MenubarShortcut>
-                ⇧⌘R
-              </MenubarShortcut>
+              <MenubarShortcut>⇧⌘R</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
@@ -316,8 +328,19 @@
         <MenubarTrigger>
           {translation.t.profiles}
         </MenubarTrigger>
-        <MenubarContent dir={translation.dir} align={translation.dir === 'rtl' ? 'end' : 'start'} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
-          <MenubarRadioGroup value={profile} onValueChange={(details: { value: typeof profile }) => (profile = details.value)}>
+        <MenubarContent
+          dir={translation.dir}
+          align={translation.dir === "rtl" ? "end" : "start"}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
+          <MenubarRadioGroup
+            value={profile}
+            onValueChange={(details: { value: typeof profile }) =>
+              (profile = details.value)
+            }
+          >
             <MenubarRadioItem value="andy">
               {translation.t.andy}
             </MenubarRadioItem>

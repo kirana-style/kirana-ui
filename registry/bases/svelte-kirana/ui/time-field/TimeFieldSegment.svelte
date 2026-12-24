@@ -17,4 +17,9 @@
   } = $props()
 </script>
 
-<TimeField.Segment data-slot="time-field-segment" {segment} {...rest} sx={[timeField.segment, className as Sx]} />
+<TimeField.Segment
+  data-slot="time-field-segment"
+  {segment}
+  {...rest}
+  sx={[timeField.segment, className as Sx]}
+/>

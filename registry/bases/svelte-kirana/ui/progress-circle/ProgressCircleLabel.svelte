@@ -21,4 +21,9 @@
   } = $props()
 </script>
 
-<Progress.Value data-slot="progress-circle-label" {children} {...rest} sx={[progressCircleParts.label, className as Sx]} />
+<Progress.Value
+  data-slot="progress-circle-label"
+  {children}
+  {...rest}
+  sx={[progressCircleParts.label, className as Sx]}
+/>

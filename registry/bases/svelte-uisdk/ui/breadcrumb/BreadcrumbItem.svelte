@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<li data-slot="breadcrumb-item" {...rest} class={className} sx={breadcrumb.item}>
+<li
+  data-slot="breadcrumb-item"
+  {...rest}
+  class={className}
+  sx={breadcrumb.item}
+>
   {@render children?.()}
 </li>

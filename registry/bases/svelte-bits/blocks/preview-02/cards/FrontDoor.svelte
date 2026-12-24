@@ -46,24 +46,25 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Front Door
-    </CardTitle>
-    <CardDescription>
-      Smart Lock Pro
-    </CardDescription>
+    <CardTitle>Front Door</CardTitle>
+    <CardDescription>Smart Lock Pro</CardDescription>
     <CardAction>
       <div sx={styles.div}>
         Locked
-        <IconPlaceholder lucide="LockIcon" tabler="IconLock" hugeicons="SquareLock02Icon" phosphor="LockKeyIcon" remixicon="RiLockLine" sx={styles.icon} />
+        <IconPlaceholder
+          lucide="LockIcon"
+          tabler="IconLock"
+          hugeicons="SquareLock02Icon"
+          phosphor="LockKeyIcon"
+          remixicon="RiLockLine"
+          sx={styles.icon}
+        />
       </div>
     </CardAction>
   </CardHeader>
   <CardContent>
     <div sx={styles.div2}>
-      <Badge variant="destructive" sx={styles.badge}>
-        Live
-      </Badge>
+      <Badge variant="destructive" sx={styles.badge}>Live</Badge>
     </div>
   </CardContent>
 </Card>

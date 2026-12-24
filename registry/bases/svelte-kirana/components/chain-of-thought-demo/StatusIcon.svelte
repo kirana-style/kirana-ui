@@ -17,10 +17,29 @@
   let { status }: { status?: Status | undefined } = $props()
 </script>
 
-{#if status === 'running'}
-  <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.statusIconIconPlaceholder} />
-{:else if status === 'error'}
-  <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+{#if status === "running"}
+  <IconPlaceholder
+    lucide="LoaderCircleIcon"
+    tabler="IconLoader2"
+    hugeicons="Loading03Icon"
+    phosphor="CircleNotchIcon"
+    remixicon="RiLoader4Line"
+    sx={styles.statusIconIconPlaceholder}
+  />
+{:else if status === "error"}
+  <IconPlaceholder
+    lucide="CircleAlertIcon"
+    tabler="IconExclamationCircle"
+    hugeicons="AlertCircleIcon"
+    phosphor="WarningCircleIcon"
+    remixicon="RiErrorWarningLine"
+  />
 {:else}
-  <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+  <IconPlaceholder
+    lucide="CircleCheckIcon"
+    tabler="IconCircleCheckFilled"
+    hugeicons="CheckmarkCircle01Icon"
+    phosphor="CheckCircleIcon"
+    remixicon="RiCheckboxCircleFill"
+  />
 {/if}

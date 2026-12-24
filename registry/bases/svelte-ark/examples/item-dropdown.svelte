@@ -54,7 +54,13 @@
       {#snippet asChild(props)}
         <Button {...props()} variant="outline">
           Select
-          <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+          <IconPlaceholder
+            lucide="ChevronDownIcon"
+            tabler="IconChevronDown"
+            hugeicons="ArrowDown01Icon"
+            phosphor="CaretDownIcon"
+            remixicon="RiArrowDownSLine"
+          />
         </Button>
       {/snippet}
     </DropdownMenuTrigger>

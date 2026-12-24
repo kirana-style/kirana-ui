@@ -34,11 +34,21 @@
   const id = $props.id()
 </script>
 
-<UisdkPart part={MenuItem} slotName="dropdown-menu-item" tag="div" value={value ?? id} data-inset={inset || undefined} data-variant={variant} {asChild} {...rest} sx={[
+<UisdkPart
+  part={MenuItem}
+  slotName="dropdown-menu-item"
+  tag="div"
+  value={value ?? id}
+  data-inset={inset || undefined}
+  data-variant={variant}
+  {asChild}
+  {...rest}
+  sx={[
     menuRowBase,
     menuRowPadding,
-    variant === 'destructive' && menuRowDestructive,
+    variant === "destructive" && menuRowDestructive,
     className as Sx,
-  ]}>
+  ]}
+>
   {@render children?.()}
 </UisdkPart>

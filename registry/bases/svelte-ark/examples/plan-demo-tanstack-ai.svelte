@@ -95,7 +95,8 @@
     threadId: "plan-demo",
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -120,7 +121,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -135,7 +136,10 @@
           <MessageContent sx={styles.messageContent}>
             {#if planOf(message)}
               <Trace>
-                <PlanRow plan={planOf(message)!} streaming={streaming(message)} />
+                <PlanRow
+                  plan={planOf(message)!}
+                  streaming={streaming(message)}
+                />
               </Trace>
             {/if}
             {#if getMessageText(message)}

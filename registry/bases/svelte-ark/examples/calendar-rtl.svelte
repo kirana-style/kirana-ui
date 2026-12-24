@@ -44,6 +44,17 @@
        week from the locale's tag, and starts an Arabic one on Saturday. -->
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} sx={styles.calendar} captionLayout="dropdown" dir={translation.dir} locale={translation.dir === 'rtl' ? translation.locale : undefined} weekStartsOn={0} />
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelectedChange={(details: { selected: typeof date }) =>
+        (date = details.selected)
+      }
+      sx={styles.calendar}
+      captionLayout="dropdown"
+      dir={translation.dir}
+      locale={translation.dir === "rtl" ? translation.locale : undefined}
+      weekStartsOn={0}
+    />
   </div>
 </DirectionProvider>

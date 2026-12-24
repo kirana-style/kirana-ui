@@ -59,15 +59,16 @@
       <form id="form-with-combobox" sx={styles.wFull} onsubmit={handleSubmit}>
         <FieldGroup>
           <Field>
-            <FieldLabel for="framework">
-              Framework
-            </FieldLabel>
+            <FieldLabel for="framework">Framework</FieldLabel>
             <Combobox items={frameworks}>
-              <ComboboxInput id="framework" name="framework" placeholder="Select a framework" required />
+              <ComboboxInput
+                id="framework"
+                name="framework"
+                placeholder="Select a framework"
+                required
+              />
               <ComboboxContent>
-                <ComboboxEmpty>
-                  No items found.
-                </ComboboxEmpty>
+                <ComboboxEmpty>No items found.</ComboboxEmpty>
                 <ComboboxList>
                   {#snippet children({ item })}
                     <ComboboxItem value={item}>
@@ -82,9 +83,7 @@
       </form>
     </CardContent>
     <CardFooter>
-      <Button type="submit" form="form-with-combobox">
-        Submit
-      </Button>
+      <Button type="submit" form="form-with-combobox">Submit</Button>
     </CardFooter>
   </Card>
 </Example>

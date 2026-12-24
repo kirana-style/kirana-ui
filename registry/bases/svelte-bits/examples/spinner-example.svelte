@@ -13,7 +13,11 @@
     EmptyTitle,
   } from "../ui/empty"
   import { Field, FieldLabel } from "../ui/field"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+  } from "../ui/input-group"
   import { Spinner } from "../ui/spinner"
   import { breakpoint, space } from "../../../core/scales"
   import { theme } from "../../../core/tokens"
@@ -79,9 +83,7 @@
       </Button>
       <Button variant="outline" size="icon" disabled>
         <Spinner data-icon="inline-start" />
-        <span sx={visuallyHidden}>
-          Loading...
-        </span>
+        <span sx={visuallyHidden}>Loading...</span>
       </Button>
     </div>
   </Example>
@@ -109,9 +111,7 @@
   <!-- SpinnerInInputGroup -->
   <Example title="In Input Group">
     <Field>
-      <FieldLabel for="input-group-spinner">
-        Input Group
-      </FieldLabel>
+      <FieldLabel for="input-group-spinner">Input Group</FieldLabel>
       <InputGroup>
         <InputGroupInput id="input-group-spinner" />
         <InputGroupAddon>
@@ -127,31 +127,36 @@
         <EmptyMedia variant="icon">
           <Spinner />
         </EmptyMedia>
-        <EmptyTitle>
-          No projects yet
-        </EmptyTitle>
+        <EmptyTitle>No projects yet</EmptyTitle>
         <EmptyDescription>
-          You haven't created any projects yet. Get started by creating your first project.
+          You haven't created any projects yet. Get started by creating your
+          first project.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div sx={styles.flexGap2}>
           <Button nativeButton={false}>
             {#snippet asChild(props)}
-              <a {...props()} href="#">
-                Create project
-              </a>
+              <a {...props()} href="#">Create project</a>
             {/snippet}
           </Button>
-          <Button variant="outline">
-            Import project
-          </Button>
+          <Button variant="outline">Import project</Button>
         </div>
-        <Button variant="link" nativeButton={false} sx={styles.textMutedForeground}>
+        <Button
+          variant="link"
+          nativeButton={false}
+          sx={styles.textMutedForeground}
+        >
           {#snippet asChild(props)}
             <a {...props()} href="#">
               Learn more
-              <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+              <IconPlaceholder
+                lucide="ArrowRightIcon"
+                tabler="IconArrowRight"
+                hugeicons="ArrowRight02Icon"
+                phosphor="ArrowRightIcon"
+                remixicon="RiArrowRightLine"
+              />
             </a>
           {/snippet}
         </Button>

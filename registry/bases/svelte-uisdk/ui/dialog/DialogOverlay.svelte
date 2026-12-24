@@ -19,6 +19,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={DialogBackdrop} slotName="dialog-overlay" tag="div" {...rest} sx={[backdropMotion, dialog.overlay, className as Sx]}>
+<UisdkPart
+  part={DialogBackdrop}
+  slotName="dialog-overlay"
+  tag="div"
+  {...rest}
+  sx={[backdropMotion, dialog.overlay, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

@@ -79,18 +79,20 @@
           'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with package.json'
         )
       // TanStack AI has no source part: the sources are what a search tool returned.
-      writer.tool("searchDocs", { input: { query: "pnpm frozen-lockfile" } }).output({
-        sources: [
-          {
-            url: "https://pnpm.io/cli/install#--frozen-lockfile",
-            title: "pnpm install | pnpm.io",
-          },
-          {
-            url: "https://pnpm.io/continuous-integration",
-            title: "Continuous Integration | pnpm.io",
-          },
-        ],
-      })
+      writer
+        .tool("searchDocs", { input: { query: "pnpm frozen-lockfile" } })
+        .output({
+          sources: [
+            {
+              url: "https://pnpm.io/cli/install#--frozen-lockfile",
+              title: "pnpm install | pnpm.io",
+            },
+            {
+              url: "https://pnpm.io/continuous-integration",
+              title: "Continuous Integration | pnpm.io",
+            },
+          ],
+        })
       writer.sleep(1000)
       writer.text(
         "The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile."
@@ -107,7 +109,8 @@
     threadId: "trace-demo",
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
 
   /** What each assistant message draws: its trace's rows and sources, and its text. */
@@ -140,7 +143,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -153,24 +156,39 @@
       {:else}
         <Message>
           <MessageContent sx={styles.messageContent}>
-            {#if 
-                reply(message).rows.length + reply(message).sources.length > 0
-              }
+            {#if reply(message).rows.length + reply(message).sources.length > 0}
               <Trace>
-                {#each reply(message).rows as part, index (isRunCommand(part) ? part.id : index)}
-                  {#if part.type === 'thinking'}
+                {#each
+                  reply(message).rows as part, index (isRunCommand(part)
+                    ? part.id
+                    : index)
+                }
+                  {#if part.type === "thinking"}
                     <!-- A thinking part has no state of its own: it streams while it is the last part. -->
-                    <ThinkingRow text={part.content} running={
-                    reply(message).streaming && part === message.parts.at(-1)
-                  } />
+                    <ThinkingRow
+                      text={part.content}
+                      running={
+                        reply(message).streaming &&
+                        part === message.parts.at(-1)
+                      }
+                    />
                   {:else if isRunCommand(part)}
-                    <ToolRow part={part} result={resultOf(message, part.id)} streaming={reply(message).streaming} defaultOpen={index === 2} />
+                    <ToolRow
+                      {part}
+                      result={resultOf(message, part.id)}
+                      streaming={reply(message).streaming}
+                      defaultOpen={index === 2}
+                    />
                   {/if}
                 {/each}
                 {#if reply(message).sources.length > 0}
-                  <SourcesRow sources={reply(message).sources} running={
-                  reply(message).streaming && reply(message).text.length === 0
-                } />
+                  <SourcesRow
+                    sources={reply(message).sources}
+                    running={
+                      reply(message).streaming &&
+                      reply(message).text.length === 0
+                    }
+                  />
                 {/if}
               </Trace>
             {/if}

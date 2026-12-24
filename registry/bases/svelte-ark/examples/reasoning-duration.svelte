@@ -30,18 +30,22 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+            <IconPlaceholder
+              lucide="CircleCheckIcon"
+              tabler="IconCircleCheckFilled"
+              hugeicons="CheckmarkCircle01Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleFill"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Thought
-          </TraceTitle>
-          <TraceDescription>
-            12s
-          </TraceDescription>
+          <TraceTitle>Thought</TraceTitle>
+          <TraceDescription>12s</TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent sx={styles.traceCollapsibleContent}>
-        {"The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash."}
+        {
+          "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash."
+        }
       </TraceCollapsibleContent>
     </TraceCollapsible>
   </Trace>

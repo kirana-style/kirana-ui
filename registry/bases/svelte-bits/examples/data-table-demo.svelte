@@ -15,7 +15,7 @@
     sortFn_alphanumeric,
     sortFn_text,
     tableFeatures,
-    } from "@tanstack/svelte-table"
+  } from "@tanstack/svelte-table"
 
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { Button } from "../ui/button"
@@ -227,22 +227,48 @@
         oninput={(event: Event) =>
           table
             .getColumn("email")
-            ?.setFilterValue((event.currentTarget as HTMLInputElement).value)}
+            ?.setFilterValue((event.currentTarget as HTMLInputElement).value)
+        }
         sx={styles.input}
       />
       <DropdownMenu>
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="outline"
+              sx={styles.button}
+            >
               Columns
-              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+              <IconPlaceholder
+                lucide="ChevronDownIcon"
+                tabler="IconChevronDown"
+                hugeicons="ArrowDown01Icon"
+                phosphor="CaretDownIcon"
+                remixicon="RiArrowDownSLine"
+              />
             </Button>
           {/snippet}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" sx={styles.dataTableDemoDropdownMenuContent}>
+        <DropdownMenuContent
+          align="end"
+          sx={styles.dataTableDemoDropdownMenuContent}
+        >
           <DropdownMenuGroup>
-            {#each table.getAllColumns().filter((column) => column.getCanHide()) as column (column.id)}
-              <DropdownMenuCheckboxItem sx={styles.dropdownMenuCheckboxItem} bind:checked={() => column.getIsVisible(), (value) => column.toggleVisibility(!!value)}>
+            {#each
+              table
+                .getAllColumns()
+                .filter((column) => column.getCanHide()) as column (column.id)
+            }
+              <DropdownMenuCheckboxItem
+                sx={styles.dropdownMenuCheckboxItem}
+                bind:checked={
+                  () => column.getIsVisible(),
+                  (value) => column.toggleVisibility(!!value)
+                }
+              >
                 {column.id}
               </DropdownMenuCheckboxItem>
             {/each}
@@ -258,27 +284,47 @@
               {#each headerGroup.headers as header (header.id)}
                 <TableHead>
                   {#if !header.isPlaceholder}
-                  {#if header.column.id === "select"}
-                    <Checkbox
-                      checked={table.getIsAllPageRowsSelected()
-                        ? true
-                        : table.getIsSomePageRowsSelected()
-                          ? "indeterminate"
-                          : false}
-                      aria-label="Select all"
-                      onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-                        table.toggleAllPageRowsSelected(details.checked === true)}
-                    />
-                  {:else if header.column.id === "email"}
-                    <Button variant="ghost" onclick={() => header.column.toggleSorting(header.column.getIsSorted() === "asc")}>
-                      Email
-                      <IconPlaceholder lucide="ArrowUpDownIcon" tabler="IconArrowsSort" hugeicons="ArrowUpDownIcon" phosphor="ArrowsDownUpIcon" remixicon="RiArrowUpDownLine" />
-                    </Button>
-                  {:else if header.column.id === "amount"}
-                    <div sx={styles.div3}>Amount</div>
-                  {:else}
-                    <FlexRender {header} />
-                  {/if}
+                    {#if header.column.id === "select"}
+                      <Checkbox
+                        checked={
+                          table.getIsAllPageRowsSelected()
+                            ? true
+                            : table.getIsSomePageRowsSelected()
+                              ? "indeterminate"
+                              : false
+                        }
+                        aria-label="Select all"
+                        onCheckedChange={(details: {
+                          checked: boolean | "indeterminate"
+                        }) =>
+                          table.toggleAllPageRowsSelected(
+                            details.checked === true
+                          )
+                        }
+                      />
+                    {:else if header.column.id === "email"}
+                      <Button
+                        variant="ghost"
+                        onclick={() =>
+                          header.column.toggleSorting(
+                            header.column.getIsSorted() === "asc"
+                          )
+                        }
+                      >
+                        Email
+                        <IconPlaceholder
+                          lucide="ArrowUpDownIcon"
+                          tabler="IconArrowsSort"
+                          hugeicons="ArrowUpDownIcon"
+                          phosphor="ArrowsDownUpIcon"
+                          remixicon="RiArrowUpDownLine"
+                        />
+                      </Button>
+                    {:else if header.column.id === "amount"}
+                      <div sx={styles.div3}>Amount</div>
+                    {:else}
+                      <FlexRender {header} />
+                    {/if}
                   {/if}
                 </TableHead>
               {/each}
@@ -288,43 +334,67 @@
         <TableBody>
           {#if table.getRowModel().rows?.length}
             {#each table.getRowModel().rows as row (row.id)}
-              <TableRow data-state={row.getIsSelected() ? "selected" : undefined}>
+              <TableRow
+                data-state={row.getIsSelected() ? "selected" : undefined}
+              >
                 {#each row.getVisibleCells() as cell (cell.id)}
                   <TableCell>
                     {#if cell.column.id === "select"}
                       <Checkbox
                         checked={row.getIsSelected()}
                         aria-label="Select row"
-                        onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-                          row.toggleSelected(details.checked === true)}
+                        onCheckedChange={(details: {
+                          checked: boolean | "indeterminate"
+                        }) => row.toggleSelected(details.checked === true)}
                       />
                     {:else if cell.column.id === "status"}
                       <div sx={styles.div}>{row.getValue("status")}</div>
                     {:else if cell.column.id === "email"}
                       <div sx={styles.div2}>{row.getValue("email")}</div>
                     {:else if cell.column.id === "amount"}
-                      <div sx={styles.div4}>{formatted(row.original.amount)}</div>
+                      <div sx={styles.div4}>
+                        {formatted(row.original.amount)}
+                      </div>
                     {:else if cell.column.id === "actions"}
                       <DropdownMenu>
                         <DropdownMenuTrigger>
                           {#snippet asChild(props)}
-                            <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon-xs">
+                            <Button
+                              {...props()}
+                              class={props().class}
+                              style={props().style}
+                              variant="ghost"
+                              size="icon-xs"
+                            >
                               <span sx={styles.span}>Open menu</span>
-                              <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+                              <IconPlaceholder
+                                lucide="MoreHorizontalIcon"
+                                tabler="IconDots"
+                                hugeicons="MoreHorizontalCircle01Icon"
+                                phosphor="DotsThreeOutlineIcon"
+                                remixicon="RiMoreLine"
+                              />
                             </Button>
                           {/snippet}
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" sx={styles.dropdownMenuContent}>
+                        <DropdownMenuContent
+                          align="end"
+                          sx={styles.dropdownMenuContent}
+                        >
                           <DropdownMenuGroup>
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem onclick={() => copy(row.original.id)}>
+                            <DropdownMenuItem
+                              onclick={() => copy(row.original.id)}
+                            >
                               Copy payment ID
                             </DropdownMenuItem>
                           </DropdownMenuGroup>
                           <DropdownMenuSeparator />
                           <DropdownMenuGroup>
                             <DropdownMenuItem>View customer</DropdownMenuItem>
-                            <DropdownMenuItem>View payment details</DropdownMenuItem>
+                            <DropdownMenuItem>
+                              View payment details
+                            </DropdownMenuItem>
                           </DropdownMenuGroup>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -347,13 +417,24 @@
     </div>
     <div sx={styles.dataTableDemoDiv4}>
       <div sx={styles.div5}>
-        {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s) selected.
+        {table.getFilteredSelectedRowModel().rows.length} of
+        {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>
       <div sx={styles.div6}>
-        <Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
+        >
           Previous
         </Button>
-        <Button variant="outline" size="sm" onclick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
+        >
           Next
         </Button>
       </div>

@@ -251,9 +251,7 @@
   <Sidebar variant="inset">
     <SidebarContent>
       <SidebarGroup>
-        <SidebarGroupLabel>
-          Dashboard
-        </SidebarGroupLabel>
+        <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
         <SidebarMenu>
           {#each data.navMain as item (item.title)}
             <Collapsible defaultOpen={item.isActive}>
@@ -263,19 +261,61 @@
                     {#snippet asChild(props)}
                       <a {...props()} href={item.url}>
                         {#if item.icon.lucide === "HomeIcon"}
-                          <IconPlaceholder lucide="HomeIcon" tabler="IconHome" hugeicons="Home01Icon" phosphor="HouseIcon" remixicon="RiHomeLine" />
+                          <IconPlaceholder
+                            lucide="HomeIcon"
+                            tabler="IconHome"
+                            hugeicons="Home01Icon"
+                            phosphor="HouseIcon"
+                            remixicon="RiHomeLine"
+                          />
                         {:else if item.icon.lucide === "ChartLineIcon"}
-                          <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="ChartIcon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                          <IconPlaceholder
+                            lucide="ChartLineIcon"
+                            tabler="IconChartLine"
+                            hugeicons="ChartIcon"
+                            phosphor="ChartLineIcon"
+                            remixicon="RiLineChartLine"
+                          />
                         {:else if item.icon.lucide === "ShoppingBagIcon"}
-                          <IconPlaceholder lucide="ShoppingBagIcon" tabler="IconShoppingBag" hugeicons="ShoppingBag01Icon" phosphor="BagIcon" remixicon="RiShoppingBagLine" />
+                          <IconPlaceholder
+                            lucide="ShoppingBagIcon"
+                            tabler="IconShoppingBag"
+                            hugeicons="ShoppingBag01Icon"
+                            phosphor="BagIcon"
+                            remixicon="RiShoppingBagLine"
+                          />
                         {:else if item.icon.lucide === "ShoppingCartIcon"}
-                          <IconPlaceholder lucide="ShoppingCartIcon" tabler="IconShoppingCart" hugeicons="ShoppingCart01Icon" phosphor="ShoppingCartIcon" remixicon="RiShoppingCartLine" />
+                          <IconPlaceholder
+                            lucide="ShoppingCartIcon"
+                            tabler="IconShoppingCart"
+                            hugeicons="ShoppingCart01Icon"
+                            phosphor="ShoppingCartIcon"
+                            remixicon="RiShoppingCartLine"
+                          />
                         {:else if item.icon.lucide === "FileIcon"}
-                          <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="File01Icon" phosphor="FileIcon" remixicon="RiFileLine" />
+                          <IconPlaceholder
+                            lucide="FileIcon"
+                            tabler="IconFile"
+                            hugeicons="File01Icon"
+                            phosphor="FileIcon"
+                            remixicon="RiFileLine"
+                          />
                         {:else if item.icon.lucide === "UserIcon"}
-                          <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+                          <IconPlaceholder
+                            lucide="UserIcon"
+                            tabler="IconUser"
+                            hugeicons="UserIcon"
+                            phosphor="UserIcon"
+                            remixicon="RiUserLine"
+                          />
                         {:else if item.icon.lucide === "Settings2Icon"}
-                          <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                          <IconPlaceholder
+                            lucide="Settings2Icon"
+                            tabler="IconSettings"
+                            hugeicons="Settings05Icon"
+                            phosphor="GearIcon"
+                            remixicon="RiSettingsLine"
+                          />
                         {/if}
                         <span>
                           {item.title}
@@ -286,11 +326,20 @@
                   {#if item.items?.length}
                     <CollapsibleTrigger>
                       {#snippet asChild(props)}
-                        <SidebarMenuAction {...props()} class={props().class} style={props().style} sx={styles.sidebarMenuAction}>
-                          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
-                          <span sx={styles.span}>
-                            Toggle
-                          </span>
+                        <SidebarMenuAction
+                          {...props()}
+                          class={props().class}
+                          style={props().style}
+                          sx={styles.sidebarMenuAction}
+                        >
+                          <IconPlaceholder
+                            lucide="ChevronRightIcon"
+                            tabler="IconChevronRight"
+                            hugeicons="ArrowRight01Icon"
+                            phosphor="CaretRightIcon"
+                            remixicon="RiArrowRightSLine"
+                          />
+                          <span sx={styles.span}>Toggle</span>
                         </SidebarMenuAction>
                       {/snippet}
                     </CollapsibleTrigger>
@@ -325,9 +374,21 @@
                   {#snippet asChild(props)}
                     <a {...props()} href={item.url}>
                       {#if item.icon.lucide === "LifeBuoy"}
-                        <IconPlaceholder lucide="LifeBuoy" tabler="IconLifebuoy" hugeicons="ChartRingIcon" phosphor="LifebuoyIcon" remixicon="RiLifebuoyLine" />
+                        <IconPlaceholder
+                          lucide="LifeBuoy"
+                          tabler="IconLifebuoy"
+                          hugeicons="ChartRingIcon"
+                          phosphor="LifebuoyIcon"
+                          remixicon="RiLifebuoyLine"
+                        />
                       {:else if item.icon.lucide === "Send"}
-                        <IconPlaceholder lucide="Send" tabler="IconSend" hugeicons="SentIcon" phosphor="PaperPlaneTiltIcon" remixicon="RiSendPlaneLine" />
+                        <IconPlaceholder
+                          lucide="Send"
+                          tabler="IconSend"
+                          hugeicons="SentIcon"
+                          phosphor="PaperPlaneTiltIcon"
+                          remixicon="RiSendPlaneLine"
+                        />
                       {/if}
                       <span>
                         {item.title}

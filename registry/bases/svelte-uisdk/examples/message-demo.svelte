@@ -36,81 +36,59 @@
     <Message align="end">
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/10.png'} alt="@me" />
-          <AvatarFallback>
-            ME
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/10.png"} alt="@me" />
+          <AvatarFallback>ME</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <Bubble>
-          <BubbleContent>
-            Deploying to prod real quick.
-          </BubbleContent>
+          <BubbleContent>Deploying to prod real quick.</BubbleContent>
         </Bubble>
       </MessageContent>
     </Message>
     <Message>
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/02.png'} alt="@rabbit" />
-          <AvatarFallback>
-            R
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/02.png"} alt="@rabbit" />
+          <AvatarFallback>R</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <Bubble variant="muted">
-          <BubbleContent>
-            It's 4:55 PM. On a Friday.
-          </BubbleContent>
+          <BubbleContent>It's 4:55 PM. On a Friday.</BubbleContent>
         </Bubble>
       </MessageContent>
     </Message>
     <Message align="end">
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/10.png'} alt="@me" />
-          <AvatarFallback>
-            ME
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/10.png"} alt="@me" />
+          <AvatarFallback>ME</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <Bubble>
-          <BubbleContent>
-            It's a one-line change.
-          </BubbleContent>
+          <BubbleContent>It's a one-line change.</BubbleContent>
         </Bubble>
-        <MessageFooter>
-          Delivered
-        </MessageFooter>
+        <MessageFooter>Delivered</MessageFooter>
       </MessageContent>
     </Message>
     <Message>
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/02.png'} alt="@rabbit" />
-          <AvatarFallback>
-            R
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/02.png"} alt="@rabbit" />
+          <AvatarFallback>R</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <BubbleGroup>
           <Bubble variant="muted">
-            <BubbleContent>
-              It's always a one-line change 😭.
-            </BubbleContent>
+            <BubbleContent>It's always a one-line change 😭.</BubbleContent>
           </Bubble>
           <Bubble variant="muted">
-            <BubbleContent>
-              Alright, let me take a look.
-            </BubbleContent>
+            <BubbleContent>Alright, let me take a look.</BubbleContent>
             <BubbleReactions aria-label="Reactions: thumbs up">
-              <span>
-                👍
-              </span>
+              <span>👍</span>
             </BubbleReactions>
           </Bubble>
         </BubbleGroup>
@@ -118,9 +96,7 @@
     </Message>
     <Marker role="status">
       <MarkerContent sx={shimmer}>
-        <span sx={styles.medium}>
-          Oliver
-        </span>
+        <span sx={styles.medium}>Oliver</span>
         is typing...
       </MarkerContent>
     </Marker>

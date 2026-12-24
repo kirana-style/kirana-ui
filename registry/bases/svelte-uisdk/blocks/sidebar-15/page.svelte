@@ -8,7 +8,11 @@
     BreadcrumbPage,
   } from "../../ui/breadcrumb"
   import { Separator } from "../../ui/separator"
-  import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../ui/sidebar"
+  import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+  } from "../../ui/sidebar"
   import { orientation, when } from "../../../../core/states"
   import { css } from "@kirana-style/core"
   import { radius, theme } from "../../../../core/tokens"

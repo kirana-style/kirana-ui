@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<span data-slot="marker-icon" aria-hidden="true" {...rest} class={className} sx={marker.icon}>
+<span
+  data-slot="marker-icon"
+  aria-hidden="true"
+  {...rest}
+  class={className}
+  sx={marker.icon}
+>
   {@render children?.()}
 </span>

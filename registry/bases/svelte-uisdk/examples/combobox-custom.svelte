@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { css } from "@kirana-style/core"
   import {
     Combobox,
@@ -11,7 +10,6 @@
   } from "../ui/combobox"
   import { Item, ItemContent, ItemDescription, ItemTitle } from "../ui/item"
   import { page } from "../../../styles/page.styles"
-
 
   const styles = {
     p0: css({ padding: { "*": null, base: "0" } }),
@@ -26,9 +24,24 @@
       label: "Argentina",
       continent: "South America",
     },
-    { code: "au", value: "australia", label: "Australia", continent: "Oceania" },
-    { code: "br", value: "brazil", label: "Brazil", continent: "South America" },
-    { code: "ca", value: "canada", label: "Canada", continent: "North America" },
+    {
+      code: "au",
+      value: "australia",
+      label: "Australia",
+      continent: "Oceania",
+    },
+    {
+      code: "br",
+      value: "brazil",
+      label: "Brazil",
+      continent: "South America",
+    },
+    {
+      code: "ca",
+      value: "canada",
+      label: "Canada",
+      continent: "North America",
+    },
     { code: "cn", value: "china", label: "China", continent: "Asia" },
     {
       code: "co",
@@ -42,7 +55,12 @@
     { code: "it", value: "italy", label: "Italy", continent: "Europe" },
     { code: "jp", value: "japan", label: "Japan", continent: "Asia" },
     { code: "ke", value: "kenya", label: "Kenya", continent: "Africa" },
-    { code: "mx", value: "mexico", label: "Mexico", continent: "North America" },
+    {
+      code: "mx",
+      value: "mexico",
+      label: "Mexico",
+      continent: "North America",
+    },
     {
       code: "nz",
       value: "new-zealand",
@@ -56,7 +74,12 @@
       label: "South Africa",
       continent: "Africa",
     },
-    { code: "kr", value: "south-korea", label: "South Korea", continent: "Asia" },
+    {
+      code: "kr",
+      value: "south-korea",
+      label: "South Korea",
+      continent: "Asia",
+    },
     {
       code: "gb",
       value: "united-kingdom",
@@ -73,14 +96,13 @@
 </script>
 
 <div sx={page.example}>
-  <Combobox items={countries.filter((country) => country.code !== '')} itemToStringValue={
-        (country: (typeof countries)[number]) => country.label
-      }>
+  <Combobox
+    items={countries.filter((country) => country.code !== "")}
+    itemToStringValue={(country: (typeof countries)[number]) => country.label}
+  >
     <ComboboxInput placeholder="Search countries..." />
     <ComboboxContent>
-      <ComboboxEmpty>
-        No countries found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No countries found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item: country })}
           <ComboboxItem value={country}>

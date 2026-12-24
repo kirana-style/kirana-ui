@@ -70,27 +70,34 @@
     <TableHeader>
       <TableRow>
         <TableHead sx={styles.check}>
-          <Checkbox id="select-all-checkbox" name="select-all-checkbox" checked={selectAll} onCheckedChange={handleSelectAll} />
+          <Checkbox
+            id="select-all-checkbox"
+            name="select-all-checkbox"
+            checked={selectAll}
+            onCheckedChange={handleSelectAll}
+          />
         </TableHead>
-        <TableHead>
-          Name
-        </TableHead>
-        <TableHead>
-          Email
-        </TableHead>
-        <TableHead>
-          Role
-        </TableHead>
+        <TableHead>Name</TableHead>
+        <TableHead>Email</TableHead>
+        <TableHead>Role</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
       {#each tableData as row (row.id)}
-        <TableRow data-state={selectedRows.has(row.id) ? 'selected' : undefined}>
+        <TableRow
+          data-state={selectedRows.has(row.id) ? "selected" : undefined}
+        >
           <TableCell>
-            <Checkbox id={`row-${row.id}-checkbox`} name={`row-${row.id}-checkbox`} checked={selectedRows.has(row.id)} onCheckedChange={
-                ({ checked }: { checked: boolean | 'indeterminate' }) =>
-                  handleSelectRow(row.id, checked === true)
-              } />
+            <Checkbox
+              id={`row-${row.id}-checkbox`}
+              name={`row-${row.id}-checkbox`}
+              checked={selectedRows.has(row.id)}
+              onCheckedChange={({
+                checked,
+              }: {
+                checked: boolean | "indeterminate"
+              }) => handleSelectRow(row.id, checked === true)}
+            />
           </TableCell>
           <TableCell sx={styles.medium}>
             {row.name}

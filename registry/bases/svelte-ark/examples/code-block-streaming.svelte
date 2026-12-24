@@ -1,6 +1,4 @@
 <script lang="ts">
-
-
   import StreamingBlock from "../components/StreamingBlock.svelte"
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { Button } from "../ui/button"
@@ -88,7 +86,9 @@ export async function POST(request: Request) {
   ]
 
   const offsets = blocks.map((_, index) =>
-    blocks.slice(0, index).reduce((total, block) => total + block.code.length, 0)
+    blocks
+      .slice(0, index)
+      .reduce((total, block) => total + block.code.length, 0)
   )
 
   const total = blocks.reduce((sum, block) => sum + block.code.length, 0)
@@ -109,11 +109,28 @@ export async function POST(request: Request) {
   <div sx={styles.div}>
     {#each blocks as block, index (block.code)}
       {#if length > offsets[index]}
-        <StreamingBlock block={block} code={block.code.slice(0, length - offsets[index])} />
+        <StreamingBlock
+          {block}
+          code={block.code.slice(0, length - offsets[index])}
+        />
       {/if}
     {/each}
-    <Button variant="outline" size="sm" sx={styles.button} disabled={length < total} onclick={() => { length = 0 }}>
-      <IconPlaceholder lucide="RotateCcwIcon" tabler="IconRotate" hugeicons="RotateLeft01Icon" phosphor="ArrowCounterClockwiseIcon" remixicon="RiArrowGoBackLine" />
+    <Button
+      variant="outline"
+      size="sm"
+      sx={styles.button}
+      disabled={length < total}
+      onclick={() => {
+        length = 0
+      }}
+    >
+      <IconPlaceholder
+        lucide="RotateCcwIcon"
+        tabler="IconRotate"
+        hugeicons="RotateLeft01Icon"
+        phosphor="ArrowCounterClockwiseIcon"
+        remixicon="RiArrowGoBackLine"
+      />
       Replay
     </Button>
   </div>

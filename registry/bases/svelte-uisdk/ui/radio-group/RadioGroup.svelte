@@ -27,7 +27,9 @@
   part={RadioGroup}
   slotName="radio-group"
   {...rest}
-  onValueChange={(value: string | null) => onValueChange?.({ value: value as string })}
+  onValueChange={(value: string | null) =>
+    onValueChange?.({ value: value as string })
+  }
   sx={[radioGroup.root, className as Sx]}
 >
   {@render children?.()}

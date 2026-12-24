@@ -26,9 +26,7 @@
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>
-        <SelectLabel>
-          Fruits
-        </SelectLabel>
+        <SelectLabel>Fruits</SelectLabel>
         {#each fruits as fruit (fruit.value)}
           <SelectItem value={fruit.value}>
             {fruit.label}

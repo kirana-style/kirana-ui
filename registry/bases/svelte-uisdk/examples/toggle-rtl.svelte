@@ -42,8 +42,20 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Toggle aria-label="Toggle bookmark" size="sm" variant="outline" dir={translation.dir}>
-      <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" sx={styles.icon} />
+    <Toggle
+      aria-label="Toggle bookmark"
+      size="sm"
+      variant="outline"
+      dir={translation.dir}
+    >
+      <IconPlaceholder
+        lucide="BookmarkIcon"
+        tabler="IconBookmark"
+        hugeicons="BookmarkIcon"
+        phosphor="BookmarkIcon"
+        remixicon="RiBookmarkLine"
+        sx={styles.icon}
+      />
       {translation.t.label}
     </Toggle>
   </div>

@@ -38,29 +38,15 @@
   <div sx={page.example}>
     <div sx={styles.div} dir={translation.dir}>
       <KbdGroup>
-        <Kbd>
-          ⌘
-        </Kbd>
-        <Kbd>
-          ⇧
-        </Kbd>
-        <Kbd>
-          ⌥
-        </Kbd>
-        <Kbd>
-          ⌃
-        </Kbd>
+        <Kbd>⌘</Kbd>
+        <Kbd>⇧</Kbd>
+        <Kbd>⌥</Kbd>
+        <Kbd>⌃</Kbd>
       </KbdGroup>
       <KbdGroup>
-        <Kbd>
-          Ctrl
-        </Kbd>
-        <span>
-          +
-        </span>
-        <Kbd>
-          B
-        </Kbd>
+        <Kbd>Ctrl</Kbd>
+        <span>+</span>
+        <Kbd>B</Kbd>
       </KbdGroup>
     </div>
   </div>

@@ -43,10 +43,15 @@
        anchored on the input; the content takes the chips or an outside trigger in its place. -->
   <Combobox.Input>
     {#snippet child({ props })}
-      <InputGroupInput {...props} {disabled} {...rest} oninput={(event: Event) => {
-        ;(props.oninput as ((event: Event) => void) | undefined)?.(event)
-        typed(event)
-      }} />
+      <InputGroupInput
+        {...props}
+        {disabled}
+        {...rest}
+        oninput={(event: Event) => {
+          ;(props.oninput as ((event: Event) => void) | undefined)?.(event)
+          typed(event)
+        }}
+      />
     {/snippet}
   </Combobox.Input>
   <InputGroupAddon align="inline-end">
@@ -54,8 +59,21 @@
     {#if showTrigger}
       <Combobox.Trigger {disabled}>
         {#snippet child({ props })}
-          <InputGroupButton {...props} data-slot="input-group-button" size="icon-xs" variant="ghost" sx={combobox.trigger}>
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={combobox.triggerIcon} />
+          <InputGroupButton
+            {...props}
+            data-slot="input-group-button"
+            size="icon-xs"
+            variant="ghost"
+            sx={combobox.trigger}
+          >
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              sx={combobox.triggerIcon}
+            />
           </InputGroupButton>
         {/snippet}
       </Combobox.Trigger>

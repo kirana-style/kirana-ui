@@ -118,11 +118,10 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Savings Targets
-    </CardTitle>
+    <CardTitle>Savings Targets</CardTitle>
     <CardDescription>
-      Active milestones for 2024 across your portfolio. Monitor how close you are to each savings goal.
+      Active milestones for 2024 across your portfolio. Monitor how close you
+      are to each savings goal.
     </CardDescription>
   </CardHeader>
   <CardContent>
@@ -132,18 +131,12 @@
           <ItemDescription sx={styles.itemDescription}>
             Retirement
           </ItemDescription>
-          <span sx={styles.span}>
-            $420,000
-          </span>
+          <span sx={styles.span}>$420,000</span>
           <Progress value={65} aria-label="Retirement savings progress" />
         </ItemContent>
         <ItemFooter>
-          <span sx={styles.span2}>
-            65% achieved
-          </span>
-          <span sx={styles.span3}>
-            $273,000
-          </span>
+          <span sx={styles.span2}>65% achieved</span>
+          <span sx={styles.span3}>$273,000</span>
         </ItemFooter>
       </Item>
       <Item role="listitem" variant="muted" sx={styles.item2}>
@@ -151,18 +144,12 @@
           <ItemDescription sx={styles.itemDescription2}>
             Real Estate
           </ItemDescription>
-          <span sx={styles.span4}>
-            $85,000
-          </span>
+          <span sx={styles.span4}>$85,000</span>
           <Progress value={32} aria-label="Real estate savings progress" />
         </ItemContent>
         <ItemFooter>
-          <span sx={styles.span5}>
-            32% achieved
-          </span>
-          <span sx={styles.span6}>
-            $27,200
-          </span>
+          <span sx={styles.span5}>32% achieved</span>
+          <span sx={styles.span6}>$27,200</span>
         </ItemFooter>
       </Item>
     </ItemGroup>

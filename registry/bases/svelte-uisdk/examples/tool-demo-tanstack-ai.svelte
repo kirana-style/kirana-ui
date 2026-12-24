@@ -74,7 +74,8 @@
     threadId: "tool-demo",
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -89,7 +90,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -105,7 +106,12 @@
             {#if toolsOf(message).length > 0}
               <Trace>
                 {#each toolsOf(message) as part (part.id)}
-                  <ToolRow part={part} result={resultOf(message, part.id)} streaming={streaming(message)} defaultOpen={busy ? undefined : part.state === 'error'} />
+                  <ToolRow
+                    {part}
+                    result={resultOf(message, part.id)}
+                    streaming={streaming(message)}
+                    defaultOpen={busy ? undefined : part.state === "error"}
+                  />
                 {/each}
               </Trace>
             {/if}

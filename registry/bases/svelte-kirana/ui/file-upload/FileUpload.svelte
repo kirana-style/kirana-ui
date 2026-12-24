@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<FileUpload.Root data-slot="file-upload" bind:files {...rest} sx={[fileUpload.root, className as Sx]}>
+<FileUpload.Root
+  data-slot="file-upload"
+  bind:files
+  {...rest}
+  sx={[fileUpload.root, className as Sx]}
+>
   {@render children?.()}
 </FileUpload.Root>

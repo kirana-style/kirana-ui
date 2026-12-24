@@ -81,7 +81,13 @@
             </Button>
           {/snippet}
         </DialogTrigger>
-        <DialogContent sx={styles.dialogContent} dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+        <DialogContent
+          sx={styles.dialogContent}
+          dir={translation.dir}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <DialogHeader>
             <DialogTitle>
               {translation.t.editProfile}

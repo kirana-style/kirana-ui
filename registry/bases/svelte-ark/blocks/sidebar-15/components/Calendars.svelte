@@ -29,11 +29,11 @@
   } from "../../../../../core/scales"
 
   let {
-    calendars
+    calendars,
   }: {
     calendars: {
-    name: string
-    items: string[]
+      name: string
+      items: string[]
     }[]
   } = $props()
 
@@ -94,7 +94,14 @@
         {#snippet asChild(props)}
           <CollapsibleTrigger {...props()}>
             {calendar.name}
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.icon}
+            />
           </CollapsibleTrigger>
         {/snippet}
       </SidebarGroupLabel>
@@ -105,7 +112,14 @@
               <SidebarMenuItem>
                 <SidebarMenuButton>
                   <div data-active={itemIndex < 2} sx={styles.calendarsDiv}>
-                    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.icon2} />
+                    <IconPlaceholder
+                      lucide="CheckIcon"
+                      tabler="IconCheck"
+                      hugeicons="Tick02Icon"
+                      phosphor="CheckIcon"
+                      remixicon="RiCheckLine"
+                      sx={styles.icon2}
+                    />
                   </div>
                   {item}
                 </SidebarMenuButton>

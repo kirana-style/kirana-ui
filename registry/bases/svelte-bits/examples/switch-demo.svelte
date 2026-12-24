@@ -14,8 +14,6 @@
 <div sx={page.example}>
   <div sx={styles.spaced}>
     <Switch id="airplane-mode" />
-    <Label for="airplane-mode">
-      Airplane Mode
-    </Label>
+    <Label for="airplane-mode">Airplane Mode</Label>
   </div>
 </div>

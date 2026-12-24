@@ -22,11 +22,10 @@
     <FieldLabel for="switch-share">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldTitle>
-            Share across devices
-          </FieldTitle>
+          <FieldTitle>Share across devices</FieldTitle>
           <FieldDescription>
-            Focus is shared across devices, and turns off when you leave the app.
+            Focus is shared across devices, and turns off when you leave the
+            app.
           </FieldDescription>
         </FieldContent>
         <Switch id="switch-share" />
@@ -35,9 +34,7 @@
     <FieldLabel for="switch-notifications">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldTitle>
-            Enable notifications
-          </FieldTitle>
+          <FieldTitle>Enable notifications</FieldTitle>
           <FieldDescription>
             Receive notifications when focus mode is enabled or disabled.
           </FieldDescription>

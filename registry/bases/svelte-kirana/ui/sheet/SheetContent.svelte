@@ -28,15 +28,31 @@
 <!-- The popup in the page's portal beside its backdrop, as Base UI's: no positioner around it. -->
 <Dialog.Portal>
   <SheetOverlay />
-  <Dialog.Popup data-slot="sheet-content" data-side={side} {...rest} sx={[sheet.content, sheet.side[side], className as Sx]}>
+  <Dialog.Popup
+    data-slot="sheet-content"
+    data-side={side}
+    {...rest}
+    sx={[sheet.content, sheet.side[side], className as Sx]}
+  >
     {#snippet child({ props })}
       <div {...props}>
         {@render children?.()}
         {#if showCloseButton}
           <Dialog.Close data-slot="sheet-close">
             {#snippet child({ props: close })}
-              <Button {...close} variant="ghost" size="icon-sm" sx={sheet.close}>
-                <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+              <Button
+                {...close}
+                variant="ghost"
+                size="icon-sm"
+                sx={sheet.close}
+              >
+                <IconPlaceholder
+                  lucide="XIcon"
+                  tabler="IconX"
+                  hugeicons="Cancel01Icon"
+                  phosphor="XIcon"
+                  remixicon="RiCloseLine"
+                />
                 <span sx={visuallyHidden}>Close</span>
               </Button>
             {/snippet}

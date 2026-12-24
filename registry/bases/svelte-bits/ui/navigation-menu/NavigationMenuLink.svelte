@@ -25,13 +25,23 @@
 </script>
 
 {#if asChild}
-  <NavigationMenu.Link data-slot="navigation-menu-link" {active} {...rest} sx={[navigationMenu.link, className as Sx]}>
+  <NavigationMenu.Link
+    data-slot="navigation-menu-link"
+    {active}
+    {...rest}
+    sx={[navigationMenu.link, className as Sx]}
+  >
     {#snippet child({ props })}
       {@render asChild(propsFn(props))}
     {/snippet}
   </NavigationMenu.Link>
 {:else}
-  <NavigationMenu.Link data-slot="navigation-menu-link" {active} {...rest} sx={[navigationMenu.link, className as Sx]}>
+  <NavigationMenu.Link
+    data-slot="navigation-menu-link"
+    {active}
+    {...rest}
+    sx={[navigationMenu.link, className as Sx]}
+  >
     {@render children?.()}
   </NavigationMenu.Link>
 {/if}

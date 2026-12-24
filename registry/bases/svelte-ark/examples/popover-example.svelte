@@ -52,16 +52,20 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open Popover
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
-          <PopoverTitle>
-            Dimensions
-          </PopoverTitle>
+          <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>
             Set the dimensions for the layer.
           </PopoverDescription>
@@ -73,37 +77,45 @@
   <Example title="Sides">
     <div sx={styles.flexFlexColGap2}>
       <div sx={styles.flexFlexWrapGap2}>
-        {#each ['inline-start', 'left', 'top'] as const as side (side)}
+        {#each ["inline-start", "left", "top"] as const as side (side)}
           <Popover>
             <PopoverTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.wFitCapitalize}>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="outline"
+                  sx={styles.wFitCapitalize}
+                >
                   {side.replace("-", " ")}
                 </Button>
               {/snippet}
             </PopoverTrigger>
-            <PopoverContent side={side} sx={styles.w40}>
-              <p>
-                Popover on {side.replace("-", " ")}
-              </p>
+            <PopoverContent {side} sx={styles.w40}>
+              <p>Popover on {side.replace("-", " ")}</p>
             </PopoverContent>
           </Popover>
         {/each}
       </div>
       <div sx={styles.flexFlexWrapGap2}>
-        {#each ['bottom', 'right', 'inline-end'] as const as side (side)}
+        {#each ["bottom", "right", "inline-end"] as const as side (side)}
           <Popover>
             <PopoverTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.wFitCapitalize}>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="outline"
+                  sx={styles.wFitCapitalize}
+                >
                   {side.replace("-", " ")}
                 </Button>
               {/snippet}
             </PopoverTrigger>
-            <PopoverContent side={side} sx={styles.w40}>
-              <p>
-                Popover on {side.replace("-", " ")}
-              </p>
+            <PopoverContent {side} sx={styles.w40}>
+              <p>Popover on {side.replace("-", " ")}</p>
             </PopoverContent>
           </Popover>
         {/each}
@@ -115,31 +127,23 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Popover
-          </Button>
+          <Button {...props()} variant="outline">Open Popover</Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.w64} align="start">
         <PopoverHeader>
-          <PopoverTitle>
-            Dimensions
-          </PopoverTitle>
+          <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>
             Set the dimensions for the layer.
           </PopoverDescription>
         </PopoverHeader>
         <FieldGroup sx={styles.gap4}>
           <Field orientation="horizontal">
-            <FieldLabel for="width" sx={styles.w12}>
-              Width
-            </FieldLabel>
+            <FieldLabel for="width" sx={styles.w12}>Width</FieldLabel>
             <Input id="width" value="100%" />
           </Field>
           <Field orientation="horizontal">
-            <FieldLabel for="height" sx={styles.w12}>
-              Height
-            </FieldLabel>
+            <FieldLabel for="height" sx={styles.w12}>Height</FieldLabel>
             <Input id="height" value="25px" />
           </Field>
         </FieldGroup>
@@ -152,9 +156,7 @@
       <Popover>
         <PopoverTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline" size="sm">
-              Start
-            </Button>
+            <Button {...props()} variant="outline" size="sm">Start</Button>
           {/snippet}
         </PopoverTrigger>
         <PopoverContent align="start" sx={styles.w40}>
@@ -164,9 +166,7 @@
       <Popover>
         <PopoverTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline" size="sm">
-              Center
-            </Button>
+            <Button {...props()} variant="outline" size="sm">Center</Button>
           {/snippet}
         </PopoverTrigger>
         <PopoverContent align="center" sx={styles.w40}>
@@ -176,9 +176,7 @@
       <Popover>
         <PopoverTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline" size="sm">
-              End
-            </Button>
+            <Button {...props()} variant="outline" size="sm">End</Button>
           {/snippet}
         </PopoverTrigger>
         <PopoverContent align="end" sx={styles.w40}>
@@ -192,16 +190,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Popover Example
-          </DialogTitle>
+          <DialogTitle>Popover Example</DialogTitle>
           <DialogDescription>
             Click the button below to see the popover.
           </DialogDescription>
@@ -209,18 +203,23 @@
         <Popover>
           <PopoverTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.fit}
+              >
                 Open Popover
               </Button>
             {/snippet}
           </PopoverTrigger>
           <PopoverContent align="start">
             <PopoverHeader>
-              <PopoverTitle>
-                Popover in Dialog
-              </PopoverTitle>
+              <PopoverTitle>Popover in Dialog</PopoverTitle>
               <PopoverDescription>
-                This popover appears inside a dialog. Click the button to open it.
+                This popover appears inside a dialog. Click the button to open
+                it.
               </PopoverDescription>
             </PopoverHeader>
           </PopoverContent>

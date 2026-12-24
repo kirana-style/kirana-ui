@@ -15,7 +15,6 @@
     children,
     ...rest
   }: {
-
     asChild?: Snippet<[PropsFn<"a">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -28,6 +27,12 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="a" data-slot="breadcrumb-link" {...rest} sx={[breadcrumb.link, className as Sx]} child={asChild && composed}>
+<Primitive
+  as="a"
+  data-slot="breadcrumb-link"
+  {...rest}
+  sx={[breadcrumb.link, className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

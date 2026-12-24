@@ -25,8 +25,16 @@
   if (keep && untrack(() => keepMounted)) keep.value = true
 </script>
 
-<CollapsibleContent data-slot="trace-collapsible-content" {...rest} sx={[trace.content, trace.contentArk]}>
-  <div data-slot="trace-collapsible-content-inner" class={className} sx={trace.contentInner}>
+<CollapsibleContent
+  data-slot="trace-collapsible-content"
+  {...rest}
+  sx={[trace.content, trace.contentArk]}
+>
+  <div
+    data-slot="trace-collapsible-content-inner"
+    class={className}
+    sx={trace.contentInner}
+  >
     {@render children?.()}
   </div>
 </CollapsibleContent>

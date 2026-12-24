@@ -16,18 +16,25 @@
 <ExampleWrapper>
   <!-- SonnerBasic -->
   <Example title="Basic" sx={styles.itemsCenterJustifyCenter}>
-    <Button onclick={() => toast('Event has been created')} variant="outline" sx={styles.fit}>
+    <Button
+      onclick={() => toast("Event has been created")}
+      variant="outline"
+      sx={styles.fit}
+    >
       Show Toast
     </Button>
   </Example>
   <!-- SonnerWithDescription -->
   <Example title="With Description" sx={styles.itemsCenterJustifyCenter}>
-    <Button onclick={
-          () =>
-            toast('Event has been created', {
-              description: 'Monday, January 3rd at 6:00pm',
-            })
-        } variant="outline" sx={styles.fit}>
+    <Button
+      onclick={() =>
+        toast("Event has been created", {
+          description: "Monday, January 3rd at 6:00pm",
+        })
+      }
+      variant="outline"
+      sx={styles.fit}
+    >
       Show Toast
     </Button>
   </Example>

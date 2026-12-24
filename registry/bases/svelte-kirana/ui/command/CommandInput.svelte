@@ -28,7 +28,14 @@
       sx={[command.input, className as Sx]}
     />
     <InputGroupAddon>
-      <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={command.inputIcon} />
+      <IconPlaceholder
+        lucide="SearchIcon"
+        tabler="IconSearch"
+        hugeicons="SearchIcon"
+        phosphor="MagnifyingGlassIcon"
+        remixicon="RiSearchLine"
+        sx={command.inputIcon}
+      />
     </InputGroupAddon>
   </InputGroup>
 </div>

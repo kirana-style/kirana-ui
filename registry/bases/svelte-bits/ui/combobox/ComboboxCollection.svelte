@@ -6,7 +6,7 @@
   import type { ComboboxGroupContext } from "./context"
 
   let {
-    children
+    children,
   }: {
     children?: Snippet<[{ item: any; index: number }]> | undefined
   } = $props()

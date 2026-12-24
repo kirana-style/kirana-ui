@@ -44,7 +44,15 @@
   setColorPicker(() => ({ alpha }))
 </script>
 
-<ColorPicker.Root data-slot="color-picker" bind:value bind:format {alpha} {thumbAlignment} {...rest} sx={[colorPicker.root, className as Sx]}>
+<ColorPicker.Root
+  data-slot="color-picker"
+  bind:value
+  bind:format
+  {alpha}
+  {thumbAlignment}
+  {...rest}
+  sx={[colorPicker.root, className as Sx]}
+>
   <Popover.Root bind:open {defaultOpen} {onOpenChange}>
     {#if children}
       {@render children()}

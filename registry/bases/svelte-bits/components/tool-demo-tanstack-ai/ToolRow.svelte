@@ -13,7 +13,12 @@
   import { space } from "../../../../core/scales"
   import type { ToolPart, ToolResultPart } from "./types"
 
-  let { part, result, streaming, defaultOpen }: {
+  let {
+    part,
+    result,
+    streaming,
+    defaultOpen,
+  }: {
     part: ToolPart
     result?: ToolResultPart | undefined
     streaming: boolean
@@ -29,12 +34,18 @@
   const command = $derived.by(() => part.input?.command)
 </script>
 
-{#if part.state === 'complete' || part.state === 'error'}
-  <TraceCollapsible defaultOpen={defaultOpen}>
+{#if part.state === "complete" || part.state === "error"}
+  <TraceCollapsible {defaultOpen}>
     <TraceCollapsibleTrigger>
-      <TraceLine status={part.state === 'error' ? 'error' : undefined}>
+      <TraceLine status={part.state === "error" ? "error" : undefined}>
         <TraceIcon>
-          <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />
         </TraceIcon>
         <TraceTitle>
           {part.state === "error" ? "Failed to run" : "Ran"} {command}
@@ -43,17 +54,23 @@
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.toolRowCodeBlockContent}>{part.state === "error" ? result?.error : part.output?.stdout}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.toolRowCodeBlockContent}>
+          {part.state === "error" ? result?.error : part.output?.stdout}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
-  <TraceLine status={streaming ? 'running' : 'error'}>
+  <TraceLine status={streaming ? "running" : "error"}>
     <TraceIcon>
-      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+      <IconPlaceholder
+        lucide="CommandIcon"
+        tabler="IconCommand"
+        hugeicons="CommandIcon"
+        phosphor="CommandIcon"
+        remixicon="RiCommandLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      {streaming ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{streaming ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

@@ -29,38 +29,46 @@
   <div sx={styles.mxAutoFlexWFullMaxWSmFle}>
     <Attachment size="default" sx={styles.full}>
       <AttachmentMedia>
-        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+        <IconPlaceholder
+          lucide="FileTextIcon"
+          tabler="IconFileText"
+          hugeicons="FileIcon"
+          phosphor="FileTextIcon"
+          remixicon="RiFileTextLine"
+        />
       </AttachmentMedia>
       <AttachmentContent>
-        <AttachmentTitle>
-          Default attachment
-        </AttachmentTitle>
-        <AttachmentDescription>
-          PDF · 2.4 MB
-        </AttachmentDescription>
+        <AttachmentTitle>Default attachment</AttachmentTitle>
+        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
       </AttachmentContent>
     </Attachment>
     <Attachment size="sm" sx={styles.full}>
       <AttachmentMedia>
-        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+        <IconPlaceholder
+          lucide="FileTextIcon"
+          tabler="IconFileText"
+          hugeicons="FileIcon"
+          phosphor="FileTextIcon"
+          remixicon="RiFileTextLine"
+        />
       </AttachmentMedia>
       <AttachmentContent>
-        <AttachmentTitle>
-          Small attachment
-        </AttachmentTitle>
-        <AttachmentDescription>
-          PDF · 2.4 MB
-        </AttachmentDescription>
+        <AttachmentTitle>Small attachment</AttachmentTitle>
+        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
       </AttachmentContent>
     </Attachment>
     <Attachment size="xs" sx={styles.full}>
       <AttachmentMedia>
-        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+        <IconPlaceholder
+          lucide="FileTextIcon"
+          tabler="IconFileText"
+          hugeicons="FileIcon"
+          phosphor="FileTextIcon"
+          remixicon="RiFileTextLine"
+        />
       </AttachmentMedia>
       <AttachmentContent>
-        <AttachmentTitle>
-          Extra small attachment
-        </AttachmentTitle>
+        <AttachmentTitle>Extra small attachment</AttachmentTitle>
       </AttachmentContent>
     </Attachment>
   </div>

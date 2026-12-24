@@ -65,12 +65,24 @@
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label={`Remove ${image.name}`}>
-              <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+              <IconPlaceholder
+                lucide="XIcon"
+                tabler="IconX"
+                hugeicons="Cancel01Icon"
+                phosphor="XIcon"
+                remixicon="RiCloseLine"
+              />
             </AttachmentAction>
           </AttachmentActions>
           <AttachmentTrigger>
             {#snippet asChild(props)}
-              <a {...props()} href={image.src} target="_blank" rel="noreferrer" aria-label={`Open ${image.name}`}></a>
+              <a
+                {...props()}
+                href={image.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${image.name}`}
+              ></a>
             {/snippet}
           </AttachmentTrigger>
         </Attachment>

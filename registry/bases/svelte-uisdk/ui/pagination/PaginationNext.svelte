@@ -17,9 +17,22 @@
   } = $props()
 </script>
 
-<PaginationLink aria-label="Go to next page" size="default" {...rest} sx={[pagination.next, className as Sx]}>
+<PaginationLink
+  aria-label="Go to next page"
+  size="default"
+  {...rest}
+  sx={[pagination.next, className as Sx]}
+>
   <span sx={pagination.text}>
     {text}
   </span>
-  <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" data-icon="inline-end" sx={pagination.flip} />
+  <IconPlaceholder
+    lucide="ChevronRightIcon"
+    tabler="IconChevronRight"
+    hugeicons="ArrowRight01Icon"
+    phosphor="CaretRightIcon"
+    remixicon="RiArrowRightSLine"
+    data-icon="inline-end"
+    sx={pagination.flip}
+  />
 </PaginationLink>

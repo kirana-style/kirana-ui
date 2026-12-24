@@ -39,37 +39,53 @@
     <Dialog>
       <Attachment sx={styles.full}>
         <AttachmentMedia>
-          <IconPlaceholder lucide="FileSearchIcon" tabler="IconFileSearch" hugeicons="FileSearchIcon" phosphor="FileSearchIcon" remixicon="RiFileSearchLine" />
+          <IconPlaceholder
+            lucide="FileSearchIcon"
+            tabler="IconFileSearch"
+            hugeicons="FileSearchIcon"
+            phosphor="FileSearchIcon"
+            remixicon="RiFileSearchLine"
+          />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>
-            research-summary.pdf
-          </AttachmentTitle>
-          <AttachmentDescription>
-            Open preview dialog
-          </AttachmentDescription>
+          <AttachmentTitle>research-summary.pdf</AttachmentTitle>
+          <AttachmentDescription>Open preview dialog</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
           <AttachmentAction aria-label="Copy link">
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
           </AttachmentAction>
           <AttachmentAction aria-label="Remove research-summary.pdf">
-            <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+            <IconPlaceholder
+              lucide="XIcon"
+              tabler="IconX"
+              hugeicons="Cancel01Icon"
+              phosphor="XIcon"
+              remixicon="RiCloseLine"
+            />
           </AttachmentAction>
         </AttachmentActions>
         <DialogTrigger>
           {#snippet asChild(props)}
-            <AttachmentTrigger {...props()} aria-label="Preview research-summary.pdf" />
+            <AttachmentTrigger
+              {...props()}
+              aria-label="Preview research-summary.pdf"
+            />
           {/snippet}
         </DialogTrigger>
       </Attachment>
       <DialogContent sx={styles.smMaxWMd}>
         <DialogHeader>
-          <DialogTitle>
-            research-summary.pdf
-          </DialogTitle>
+          <DialogTitle>research-summary.pdf</DialogTitle>
           <DialogDescription>
-            The attachment trigger fills the card and opens the dialog, while the actions stay independently clickable above it.
+            The attachment trigger fills the card and opens the dialog, while
+            the actions stay independently clickable above it.
           </DialogDescription>
         </DialogHeader>
       </DialogContent>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ClassValue,HTMLAttributes } from "svelte/elements"
+  import type { ClassValue, HTMLAttributes } from "svelte/elements"
   import type { Snippet } from "svelte"
 
   import { card } from "../../../../styles/card.styles"
@@ -14,6 +14,11 @@
   } = $props()
 </script>
 
-<div data-slot="card-description" {...rest} class={className} sx={card.description}>
+<div
+  data-slot="card-description"
+  {...rest}
+  class={className}
+  sx={card.description}
+>
   {@render children?.()}
 </div>

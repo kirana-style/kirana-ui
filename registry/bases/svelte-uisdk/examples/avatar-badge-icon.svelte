@@ -1,6 +1,11 @@
 <script lang="ts">
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
-  import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "../ui/avatar"
+  import {
+    Avatar,
+    AvatarBadge,
+    AvatarFallback,
+    AvatarImage,
+  } from "../ui/avatar"
   import { css } from "@kirana-style/core"
   import { page } from "../../../styles/page.styles"
 
@@ -14,11 +19,15 @@
 <div sx={page.example}>
   <Avatar sx={styles.exampleAvatar}>
     <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
-    <AvatarFallback>
-      PP
-    </AvatarFallback>
+    <AvatarFallback>PP</AvatarFallback>
     <AvatarBadge>
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+      />
     </AvatarBadge>
   </Avatar>
 </div>

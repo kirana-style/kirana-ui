@@ -21,6 +21,11 @@
   } = $props()
 </script>
 
-<ProgressRange {...(asChild === undefined ? {} : { asChild })} data-slot="progress-indicator" {...rest} sx={[progress.indicator, className as Sx]}>
+<ProgressRange
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="progress-indicator"
+  {...rest}
+  sx={[progress.indicator, className as Sx]}
+>
   {@render children?.()}
 </ProgressRange>

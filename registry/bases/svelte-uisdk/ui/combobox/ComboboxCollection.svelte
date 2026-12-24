@@ -3,7 +3,10 @@
 
   import { useGroupItems } from "./context"
 
-  let { children: row }: { children?: Snippet<[{ item: any; index: number }]> | undefined } = $props()
+  let {
+    children: row,
+  }: { children?: Snippet<[{ item: any; index: number }]> | undefined } =
+    $props()
 
   const items = useGroupItems()
 </script>

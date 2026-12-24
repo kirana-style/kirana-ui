@@ -9,7 +9,8 @@
   import { badge } from "../../../../styles/badge.styles"
 
   let {
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -24,6 +25,13 @@
   type BadgeVariants = NonNullable<Parameters<typeof badge>[0]>
 </script>
 
-<Ark as="span" data-slot="badge" data-variant={variant} {...rest} sx={[badge({ variant }), className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="span"
+  data-slot="badge"
+  data-variant={variant}
+  {...rest}
+  sx={[badge({ variant }), className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

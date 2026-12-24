@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={ComboboxSeparator} slotName="combobox-separator" tag="div" {...rest} sx={[menuSeparator, className as Sx]}>
+<UisdkPart
+  part={ComboboxSeparator}
+  slotName="combobox-separator"
+  tag="div"
+  {...rest}
+  sx={[menuSeparator, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

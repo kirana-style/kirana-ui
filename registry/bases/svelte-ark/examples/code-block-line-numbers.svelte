@@ -24,7 +24,7 @@
 <div sx={page.example}>
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
-      <CodeBlockContent lineNumbers code={code} />
+      <CodeBlockContent lineNumbers {code} />
     </CodeBlock>
   </div>
 </div>

@@ -4,7 +4,7 @@
 </script>
 
 <div sx={page.example}>
-  <a href="#" sx={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+  <a href="#" sx={buttonVariants({ variant: "secondary", size: "sm" })}>
     Login
   </a>
 </div>

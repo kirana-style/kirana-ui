@@ -13,8 +13,6 @@
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
-
-
 </script>
 
 <div class={className} sx={styles.div3} {...rest}>

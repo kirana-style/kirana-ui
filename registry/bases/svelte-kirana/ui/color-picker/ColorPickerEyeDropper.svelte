@@ -26,7 +26,13 @@
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="PipetteIcon" tabler="IconColorPicker" hugeicons="PipetteIcon" phosphor="EyedropperIcon" remixicon="RiDropperLine" />
+        <IconPlaceholder
+          lucide="PipetteIcon"
+          tabler="IconColorPicker"
+          hugeicons="PipetteIcon"
+          phosphor="EyedropperIcon"
+          remixicon="RiDropperLine"
+        />
         <span sx={visuallyHidden}>Pick a colour from the screen</span>
       {/if}
     </Button>

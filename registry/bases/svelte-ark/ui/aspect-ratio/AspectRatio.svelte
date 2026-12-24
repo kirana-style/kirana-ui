@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<div data-slot="aspect-ratio" style:--ratio={ratio} {...rest} class={className} sx={aspectRatio}>
+<div
+  data-slot="aspect-ratio"
+  style:--ratio={ratio}
+  {...rest}
+  class={className}
+  sx={aspectRatio}
+>
   {@render children?.()}
 </div>

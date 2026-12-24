@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { useTranslation } from "../components/language-selector"
   import type { Translations } from "../components/language-selector"
   import {
@@ -17,7 +16,6 @@
   import { css } from "@kirana-style/core"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-
 
   const styles = {
     field: css({
@@ -97,14 +95,20 @@
     <FieldLabel>
       {translation.t.label}
     </FieldLabel>
-    <Combobox multiple autoHighlight items={categories} defaultValue={[categories[0]]} itemToStringValue={
-          (item: (typeof categories)[number]) => categoryLabels[item] || item
-        }>
+    <Combobox
+      multiple
+      autoHighlight
+      items={categories}
+      defaultValue={[categories[0]]}
+      itemToStringValue={(item: (typeof categories)[number]) =>
+        categoryLabels[item] || item
+      }
+    >
       <ComboboxChips>
         <ComboboxValue>
           {#snippet children(values)}
             {#each values as value (value)}
-              <ComboboxChip value={value}>
+              <ComboboxChip {value}>
                 {categoryLabels[value] || value}
               </ComboboxChip>
             {/each}
@@ -112,7 +116,10 @@
           {/snippet}
         </ComboboxValue>
       </ComboboxChips>
-      <ComboboxContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+      <ComboboxContent
+        dir={translation.dir}
+        data-lang={translation.dir === "rtl" ? translation.language : undefined}
+      >
         <ComboboxEmpty>
           {translation.t.empty}
         </ComboboxEmpty>

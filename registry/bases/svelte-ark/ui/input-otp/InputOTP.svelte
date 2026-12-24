@@ -1,7 +1,11 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
-  import { PinInputControl, PinInputHiddenInput, PinInputRoot } from "@ark-ui/svelte"
+  import {
+    PinInputControl,
+    PinInputHiddenInput,
+    PinInputRoot,
+  } from "@ark-ui/svelte"
   import type { Snippet } from "svelte"
 
   import { inputOtp } from "../../../../styles/input-otp.styles"

@@ -20,16 +20,20 @@
   <Popover>
     <PopoverTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="outline"
+          sx={styles.fit}
+        >
           Open Popover
         </Button>
       {/snippet}
     </PopoverTrigger>
     <PopoverContent align="start">
       <PopoverHeader>
-        <PopoverTitle>
-          Dimensions
-        </PopoverTitle>
+        <PopoverTitle>Dimensions</PopoverTitle>
         <PopoverDescription>
           Set the dimensions for the layer.
         </PopoverDescription>

@@ -16,44 +16,55 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapGap2}>
-    <Button variant="outline" onclick={() => toast.add({ description: 'Event has been created.' })}>
+    <Button
+      variant="outline"
+      onclick={() => toast.add({ description: "Event has been created." })}
+    >
       Default
     </Button>
-    <Button variant="outline" onclick={
-          () =>
-            toast.add({
-              type: 'success',
-              description: 'Event has been created.',
-            })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.add({
+          type: "success",
+          description: "Event has been created.",
+        })
+      }
+    >
       Success
     </Button>
-    <Button variant="outline" onclick={
-          () =>
-            toast.add({
-              type: 'info',
-              description: 'Arrive 10 minutes before the event.',
-            })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.add({
+          type: "info",
+          description: "Arrive 10 minutes before the event.",
+        })
+      }
+    >
       Info
     </Button>
-    <Button variant="outline" onclick={
-          () =>
-            toast.add({
-              type: 'warning',
-              description: 'The event cannot start before 8:00 AM.',
-            })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.add({
+          type: "warning",
+          description: "The event cannot start before 8:00 AM.",
+        })
+      }
+    >
       Warning
     </Button>
-    <Button variant="outline" onclick={
-          () =>
-            toast.add({
-              type: 'error',
-              description: 'The event could not be created.',
-              priority: 'high',
-            })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.add({
+          type: "error",
+          description: "The event could not be created.",
+          priority: "high",
+        })
+      }
+    >
       Error
     </Button>
   </div>

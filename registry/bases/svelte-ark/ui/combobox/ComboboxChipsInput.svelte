@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<ComboboxInput {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-chip-input" {...rest} sx={[combobox.chipInput, className as Sx]} />
+<ComboboxInput
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="combobox-chip-input"
+  {...rest}
+  sx={[combobox.chipInput, className as Sx]}
+/>

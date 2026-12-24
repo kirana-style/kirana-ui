@@ -1,6 +1,11 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "../ui/field"
+  import {
+    Field,
+    FieldContent,
+    FieldDescription,
+    FieldLabel,
+  } from "../ui/field"
   import { Switch } from "../ui/switch"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
@@ -13,9 +18,7 @@
 <div sx={page.example}>
   <Field orientation="horizontal" sx={styles.narrow}>
     <FieldContent>
-      <FieldLabel for="switch-focus-mode">
-        Share across devices
-      </FieldLabel>
+      <FieldLabel for="switch-focus-mode">Share across devices</FieldLabel>
       <FieldDescription>
         Focus is shared across devices, and turns off when you leave the app.
       </FieldDescription>

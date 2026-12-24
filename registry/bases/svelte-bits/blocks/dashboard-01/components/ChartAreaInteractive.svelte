@@ -338,19 +338,23 @@
 
 <Card sx={[styles.chartAreaInteractiveCard, className as Sx]} {...rest}>
   <CardHeader>
-    <CardTitle>
-      Total Visitors
-    </CardTitle>
+    <CardTitle>Total Visitors</CardTitle>
     <CardDescription>
       <span sx={styles.chartAreaInteractiveSpan}>
         Total for the last 3 months
       </span>
-      <span sx={styles.span2}>
-        Last 3 months
-      </span>
+      <span sx={styles.span2}>Last 3 months</span>
     </CardDescription>
     <CardAction>
-      <ToggleGroup multiple={false} value={timeRange ? [timeRange] : []} onValueChange={(details: { value: string[] }) => (timeRange = details.value[0] ?? "90d")} variant="outline" sx={styles.toggleGroup}>
+      <ToggleGroup
+        multiple={false}
+        value={timeRange ? [timeRange] : []}
+        onValueChange={(details: { value: string[] }) =>
+          (timeRange = details.value[0] ?? "90d")
+        }
+        variant="outline"
+        sx={styles.toggleGroup}
+      >
         <ToggleGroupItem value="90d" sx={styles.toggleItem}>
           Last 3 months
         </ToggleGroupItem>
@@ -361,8 +365,17 @@
           Last 7 days
         </ToggleGroupItem>
       </ToggleGroup>
-      <Select value={timeRange} onValueChange={(details: { value: string | null }) => details.value !== null && (timeRange = String(details.value))}>
-        <SelectTrigger sx={styles.selectTrigger} size="sm" aria-label="Select a value">
+      <Select
+        value={timeRange}
+        onValueChange={(details: { value: string | null }) =>
+          details.value !== null && (timeRange = String(details.value))
+        }
+      >
+        <SelectTrigger
+          sx={styles.selectTrigger}
+          size="sm"
+          aria-label="Select a value"
+        >
           <SelectValue placeholder="Last 3 months" sx={styles.selectValue} />
         </SelectTrigger>
         <SelectContent sx={styles.selectContent}>
@@ -380,9 +393,19 @@
     </CardAction>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors by day, April to June 2024" initialWidth={960} height={250} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and mobile visitors by day, April to June 2024"
+      initialWidth={960}
+      height={250}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
-        <ChartTooltipContent labelFormatter={(value) => day(String(value))} indicator="dot" />
+        <ChartTooltipContent
+          labelFormatter={(value) => day(String(value))}
+          indicator="dot"
+        />
       {/snippet}
     </ChartContainer>
   </CardContent>

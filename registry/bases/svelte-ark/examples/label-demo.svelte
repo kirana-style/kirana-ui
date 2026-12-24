@@ -13,8 +13,6 @@
 <div sx={page.example}>
   <div sx={styles.flexGap2}>
     <Checkbox id="terms" />
-    <Label for="terms">
-      Accept terms and conditions
-    </Label>
+    <Label for="terms">Accept terms and conditions</Label>
   </div>
 </div>

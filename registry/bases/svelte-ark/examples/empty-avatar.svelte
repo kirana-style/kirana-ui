@@ -27,23 +27,18 @@
     <EmptyHeader>
       <EmptyMedia variant="default">
         <Avatar sx={styles.size12}>
-          <AvatarImage src={'/avatars/kirana.png'} sx={styles.grayscale} />
-          <AvatarFallback>
-            LR
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/kirana.png"} sx={styles.grayscale} />
+          <AvatarFallback>LR</AvatarFallback>
         </Avatar>
       </EmptyMedia>
-      <EmptyTitle>
-        User Offline
-      </EmptyTitle>
+      <EmptyTitle>User Offline</EmptyTitle>
       <EmptyDescription>
-        This user is currently offline. You can leave a message to notify them or try again later.
+        This user is currently offline. You can leave a message to notify them
+        or try again later.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent>
-      <Button size="sm">
-        Leave Message
-      </Button>
+      <Button size="sm">Leave Message</Button>
     </EmptyContent>
   </Empty>
 </div>

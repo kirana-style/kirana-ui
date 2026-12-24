@@ -1,5 +1,8 @@
 <script lang="ts">
-  import type { ChangeDetails, ComboboxInputValueChangeReason } from "@kirana-ui/svelte"
+  import type {
+    ChangeDetails,
+    ComboboxInputValueChangeReason,
+  } from "@kirana-ui/svelte"
 
   import VirtualRows from "../components/combobox-virtualized/VirtualRows.svelte"
   import {
@@ -47,7 +50,8 @@
       details: ChangeDetails<ComboboxInputValueChangeReason>
     ) =>
       // A chosen row's label fills the input: only typing filters.
-      (query = details.reason === "input-change" ? value : "")}
+      (query = details.reason === "input-change" ? value : "")
+    }
   >
     <ComboboxInput placeholder="Search 10,000 items" />
     <ComboboxContent>

@@ -225,17 +225,37 @@
 </script>
 
 <div class={className} sx={styles.navActionsDiv} {...rest}>
-  <div sx={styles.div2}>
-    Edit Oct 08
-  </div>
+  <div sx={styles.div2}>Edit Oct 08</div>
   <Button variant="ghost" size="icon" sx={styles.navActionsButton}>
-    <IconPlaceholder lucide="StarIcon" tabler="IconStar" hugeicons="StarIcon" phosphor="StarIcon" remixicon="RiStarLine" />
+    <IconPlaceholder
+      lucide="StarIcon"
+      tabler="IconStar"
+      hugeicons="StarIcon"
+      phosphor="StarIcon"
+      remixicon="RiStarLine"
+    />
   </Button>
-  <Popover open={isOpen} onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)}>
+  <Popover
+    open={isOpen}
+    onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)}
+  >
     <PopoverTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.button2}>
-          <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="ghost"
+          size="icon"
+          sx={styles.button2}
+        >
+          <IconPlaceholder
+            lucide="MoreHorizontalIcon"
+            tabler="IconDots"
+            hugeicons="MoreHorizontalCircle01Icon"
+            phosphor="DotsThreeOutlineIcon"
+            remixicon="RiMoreLine"
+          />
         </Button>
       {/snippet}
     </PopoverTrigger>

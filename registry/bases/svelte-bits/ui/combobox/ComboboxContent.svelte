@@ -21,7 +21,14 @@
     children,
     ...rest
   }: {
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -45,7 +52,9 @@
    * input outside the popup (the usual combobox) is left alone.
    */
   const focusOwnInput = (node: HTMLElement) => {
-    const timer = setTimeout(() => node.querySelector<HTMLInputElement>("input")?.focus())
+    const timer = setTimeout(() =>
+      node.querySelector<HTMLInputElement>("input")?.focus()
+    )
     return () => clearTimeout(timer)
   }
 </script>
@@ -64,7 +73,13 @@
     customAnchor={ctx.anchor}
     {...rest}
     {@attach focusOwnInput}
-    sx={[popupMotion, menuSurface, combobox.content, combobox.contentBits, className as Sx]}
+    sx={[
+      popupMotion,
+      menuSurface,
+      combobox.content,
+      combobox.contentBits,
+      className as Sx,
+    ]}
   >
     {@render children?.()}
   </Combobox.Content>

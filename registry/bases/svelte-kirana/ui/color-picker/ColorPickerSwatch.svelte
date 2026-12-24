@@ -15,4 +15,8 @@
   } = $props()
 </script>
 
-<ColorPicker.Swatch data-slot="color-picker-swatch" {...rest} sx={[colorPicker.swatch, className as Sx]} />
+<ColorPicker.Swatch
+  data-slot="color-picker-swatch"
+  {...rest}
+  sx={[colorPicker.swatch, className as Sx]}
+/>

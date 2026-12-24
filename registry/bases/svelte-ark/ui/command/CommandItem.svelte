@@ -55,11 +55,33 @@
 </script>
 
 <!-- Mounted while it does not match, so it stays registered; shown when it matches. -->
-<ListboxItem item={item}>
+<ListboxItem {item}>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} style:display={!own || visible(own) ? undefined : "none"} bind:this={el} data-slot="command-item" {...{ "cmdk-item": "" }} role="option" aria-disabled={disabled} aria-selected={highlighted === own} data-disabled={String(disabled)} data-selected={String(highlighted === own)} {...rest} sx={[command.item, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      style:display={!own || visible(own) ? undefined : "none"}
+      bind:this={el}
+      data-slot="command-item"
+      {...{ "cmdk-item": "" }}
+      role="option"
+      aria-disabled={disabled}
+      aria-selected={highlighted === own}
+      data-disabled={String(disabled)}
+      data-selected={String(highlighted === own)}
+      {...rest}
+      sx={[command.item, className as Sx]}
+    >
       {@render children?.()}
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={command.itemIndicator} />
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+        sx={command.itemIndicator}
+      />
     </div>
   {/snippet}
 </ListboxItem>

@@ -87,19 +87,44 @@
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+          <IconPlaceholder
+            lucide="DotIcon"
+            tabler="IconPoint"
+            hugeicons="DotIcon"
+            phosphor="DotIcon"
+            remixicon="RiCheckboxBlankCircleFill"
+          />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <button {...props()} class={props().class} style={props().style} sx={styles.button}>
+                <button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  sx={styles.button}
+                >
                   {translation.t.components}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" sx={styles.icon} />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                    data-icon="inline-end"
+                    sx={styles.icon}
+                  />
                 </button>
               {/snippet}
             </DropdownMenuTrigger>
-            <DropdownMenuContent align={translation.dir === 'rtl' ? 'end' : 'start'} data-lang={translation.dir === 'rtl' ? translation.language : undefined} dir={translation.dir}>
+            <DropdownMenuContent
+              align={translation.dir === "rtl" ? "end" : "start"}
+              data-lang={
+                translation.dir === "rtl" ? translation.language : undefined
+              }
+              dir={translation.dir}
+            >
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   {translation.t.documentation}
@@ -115,7 +140,13 @@
           </DropdownMenu>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+          <IconPlaceholder
+            lucide="DotIcon"
+            tabler="IconPoint"
+            hugeicons="DotIcon"
+            phosphor="DotIcon"
+            remixicon="RiCheckboxBlankCircleFill"
+          />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <BreadcrumbPage>

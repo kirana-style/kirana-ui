@@ -8,8 +8,6 @@
 <div sx={page.example}>
   <Field orientation="horizontal">
     <Input type="search" placeholder="Search..." />
-    <Button>
-      Search
-    </Button>
+    <Button>Search</Button>
   </Field>
 </div>

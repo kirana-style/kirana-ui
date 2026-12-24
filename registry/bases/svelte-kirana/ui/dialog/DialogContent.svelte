@@ -27,15 +27,30 @@
 <!-- The popup in the page's portal beside its backdrop, as Base UI's: no positioner around it. -->
 <Dialog.Portal>
   <DialogOverlay />
-  <Dialog.Popup data-slot="dialog-content" {...rest} sx={[modalMotion, dialog.content, className as Sx]}>
+  <Dialog.Popup
+    data-slot="dialog-content"
+    {...rest}
+    sx={[modalMotion, dialog.content, className as Sx]}
+  >
     {#snippet child({ props })}
       <div {...props}>
         {@render children?.()}
         {#if showCloseButton}
           <Dialog.Close data-slot="dialog-close">
             {#snippet child({ props: close })}
-              <Button {...close} variant="ghost" size="icon-sm" sx={dialog.close}>
-                <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+              <Button
+                {...close}
+                variant="ghost"
+                size="icon-sm"
+                sx={dialog.close}
+              >
+                <IconPlaceholder
+                  lucide="XIcon"
+                  tabler="IconX"
+                  hugeicons="Cancel01Icon"
+                  phosphor="XIcon"
+                  remixicon="RiCloseLine"
+                />
                 <span sx={visuallyHidden}>Close</span>
               </Button>
             {/snippet}

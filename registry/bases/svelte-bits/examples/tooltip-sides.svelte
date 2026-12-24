@@ -20,19 +20,23 @@
 
 <div sx={page.example}>
   <div sx={styles.div}>
-    {#each ['left', 'top', 'bottom', 'right'] as const as side (side)}
+    {#each ["left", "top", "bottom", "right"] as const as side (side)}
       <Tooltip>
         <TooltipTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="outline"
+              sx={styles.button}
+            >
               {side}
             </Button>
           {/snippet}
         </TooltipTrigger>
-        <TooltipContent side={side}>
-          <p>
-            Add to library
-          </p>
+        <TooltipContent {side}>
+          <p>Add to library</p>
         </TooltipContent>
       </Tooltip>
     {/each}

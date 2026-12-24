@@ -38,13 +38,16 @@
     [attribute: string]: unknown
   } = $props()
 
-  const labels = textLabels("button-label", styleProps(buttonLabel).className ?? "")
+  const labels = textLabels(
+    "button-label",
+    styleProps(buttonLabel).className ?? ""
+  )
 </script>
 
 <Ark
   as="button"
   data-slot="button"
-  {...(asChild === undefined ? {} : { asChild })}
+  {...asChild === undefined ? {} : { asChild }}
   {...rest}
   sx={[button({ variant, size }), className as Sx]}
   {@attach labelText ? labels : undefined}

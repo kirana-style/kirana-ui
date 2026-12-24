@@ -14,10 +14,12 @@
   <Field>
     <FieldLabel for="input-badge">
       Webhook URL
-      <Badge variant="secondary" sx={styles.mlAuto}>
-        Beta
-      </Badge>
+      <Badge variant="secondary" sx={styles.mlAuto}>Beta</Badge>
     </FieldLabel>
-    <Input id="input-badge" type="url" placeholder="https://api.example.com/webhook" />
+    <Input
+      id="input-badge"
+      type="url"
+      placeholder="https://api.example.com/webhook"
+    />
   </Field>
 </div>

@@ -16,5 +16,13 @@
 </script>
 
 <div sx={page.example}>
-  <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} sx={styles.bordered} captionLayout="dropdown" />
+  <Calendar
+    mode="single"
+    selected={date}
+    onSelectedChange={(details: { selected: typeof date }) =>
+      (date = details.selected)
+    }
+    sx={styles.bordered}
+    captionLayout="dropdown"
+  />
 </div>

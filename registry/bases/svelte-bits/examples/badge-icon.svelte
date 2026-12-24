@@ -17,12 +17,26 @@
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapGap2}>
     <Badge variant="secondary">
-      <IconPlaceholder lucide="BadgeCheckIcon" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadgeIcon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+      <IconPlaceholder
+        lucide="BadgeCheckIcon"
+        tabler="IconRosetteDiscountCheck"
+        hugeicons="CheckmarkBadgeIcon"
+        phosphor="CheckCircleIcon"
+        remixicon="RiCheckboxCircleLine"
+        data-icon="inline-start"
+      />
       Verified
     </Badge>
     <Badge variant="outline">
       Bookmark
-      <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" data-icon="inline-end" />
+      <IconPlaceholder
+        lucide="BookmarkIcon"
+        tabler="IconBookmark"
+        hugeicons="BookmarkIcon"
+        phosphor="BookmarkIcon"
+        remixicon="RiBookmarkLine"
+        data-icon="inline-end"
+      />
     </Badge>
   </div>
 </div>

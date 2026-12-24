@@ -21,10 +21,29 @@
   const takesItems = (value: string[]) => value
 </script>
 
-<Combobox items={frameworks} value={one} onValueChange={(details) => (one = details.value)} />
-<Combobox items={fixed} value={one} defaultValue="Next.js" onValueChange={(details) => (one = details.value)} />
-<Combobox items={timezones} value={one} onValueChange={(details) => (one = details.value)} />
-<Combobox multiple items={frameworks} value={many} defaultValue={[frameworks[0]!]} onValueChange={(details) => (many = details.value)} />
+<Combobox
+  items={frameworks}
+  value={one}
+  onValueChange={(details) => (one = details.value)}
+/>
+<Combobox
+  items={fixed}
+  value={one}
+  defaultValue="Next.js"
+  onValueChange={(details) => (one = details.value)}
+/>
+<Combobox
+  items={timezones}
+  value={one}
+  onValueChange={(details) => (one = details.value)}
+/>
+<Combobox
+  multiple
+  items={frameworks}
+  value={many}
+  defaultValue={[frameworks[0]!]}
+  onValueChange={(details) => (many = details.value)}
+/>
 <Combobox
   items={frameworks}
   highlightedValue={highlighted}

@@ -38,13 +38,20 @@
 <div sx={page.example}>
   <div sx={styles.mxAutoGridWFullMaxWXsGap}>
     <div sx={styles.flexItemsCenterJustifyBe}>
-      <Label for="slider-demo-temperature">
-        Temperature
-      </Label>
+      <Label for="slider-demo-temperature">Temperature</Label>
       <span sx={styles.textSmTextMutedForegroun}>
         {value.join(", ")}
       </span>
     </div>
-    <Slider id="slider-demo-temperature" value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)} min={0} max={1} step={0.1} />
+    <Slider
+      id="slider-demo-temperature"
+      {value}
+      onValueChange={(details: { value: typeof value }) =>
+        (value = details.value)
+      }
+      min={0}
+      max={1}
+      step={0.1}
+    />
   </div>
 </div>

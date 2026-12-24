@@ -19,4 +19,10 @@
   } = $props()
 </script>
 
-<ColorPicker.SwatchTrigger data-slot="color-picker-swatch-trigger" {value} aria-label={ariaLabel ?? value} {...rest} sx={[colorPicker.swatchTrigger, className as Sx]} />
+<ColorPicker.SwatchTrigger
+  data-slot="color-picker-swatch-trigger"
+  {value}
+  aria-label={ariaLabel ?? value}
+  {...rest}
+  sx={[colorPicker.swatchTrigger, className as Sx]}
+/>

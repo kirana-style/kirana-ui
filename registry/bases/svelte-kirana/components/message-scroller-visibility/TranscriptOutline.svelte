@@ -5,7 +5,11 @@
    * to each through `useMessageScroller()`.
    */
   import { css } from "@kirana-style/core"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../../ui/hover-card"
   import {
     useMessageScroller,
     useMessageScrollerVisibility,
@@ -105,20 +109,39 @@
 <HoverCard>
   <HoverCardTrigger>
     {#snippet asChild(props)}
-      <button {...props()} class={props().class} style={props().style} type="button" aria-label="Open transcript outline" sx={styles.transcriptOutlineButton}>
+      <button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        type="button"
+        aria-label="Open transcript outline"
+        sx={styles.transcriptOutlineButton}
+      >
         {#each messages as message (message.id)}
-          <span data-current={message.id === visibility.currentAnchorId} sx={styles.transcriptOutlineSpan}></span>
+          <span
+            data-current={message.id === visibility.currentAnchorId}
+            sx={styles.transcriptOutlineSpan}
+          ></span>
         {/each}
       </button>
     {/snippet}
   </HoverCardTrigger>
-  <HoverCardContent align="center" side="left" sideOffset={-28} sx={styles.transcriptOutlineHoverCardContent}>
+  <HoverCardContent
+    align="center"
+    side="left"
+    sideOffset={-28}
+    sx={styles.transcriptOutlineHoverCardContent}
+  >
     {#each messages as message (message.id)}
       <button
         type="button"
-        aria-current={visibility.currentAnchorId === message.id ? "location" : undefined}
+        aria-current={
+          visibility.currentAnchorId === message.id ? "location" : undefined
+        }
         sx={styles.transcriptOutlineButton2}
-        onclick={() => scrollToMessage(message.id, { align: "start", behavior: "smooth" })}
+        onclick={() =>
+          scrollToMessage(message.id, { align: "start", behavior: "smooth" })
+        }
       >
         <span sx={styles.transcriptOutlineSpan2}>
           {getTrimmedMessageText(message.text)}

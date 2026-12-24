@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<Command.List data-slot="command-list" {...{ "cmdk-list": "" }} aria-label="Suggestions" {...rest} sx={[command.list, className as Sx]}>
+<Command.List
+  data-slot="command-list"
+  {...{ "cmdk-list": "" }}
+  aria-label="Suggestions"
+  {...rest}
+  sx={[command.list, className as Sx]}
+>
   <div {...{ "cmdk-list-sizer": "" }}>{@render children?.()}</div>
 </Command.List>

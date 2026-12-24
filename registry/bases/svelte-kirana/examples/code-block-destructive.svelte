@@ -27,7 +27,7 @@
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock variant="destructive">
       <CodeBlockHeader>
-        <CodeBlockTitle> Error</CodeBlockTitle>
+        <CodeBlockTitle>Error</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={error} />
         </CodeBlockActions>

@@ -28,7 +28,7 @@
 <Collapsible.Trigger
   data-slot="collapsible-trigger"
   {...rest}
-  {...(asChild ? { child: bridge } : {})}
+  {...asChild ? { child: bridge } : {}}
   sx={className as Sx}
 >
   {@render children?.()}

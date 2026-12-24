@@ -21,7 +21,14 @@
 <!-- A div, as Base UI's trigger: a region, not a button. -->
 <MenuContextTrigger>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="context-menu-trigger" {...rest} sx={[contextMenu.trigger, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="context-menu-trigger"
+      {...rest}
+      sx={[contextMenu.trigger, className as Sx]}
+    >
       {@render children?.()}
     </div>
   {/snippet}

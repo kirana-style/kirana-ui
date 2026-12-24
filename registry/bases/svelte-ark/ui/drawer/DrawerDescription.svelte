@@ -21,7 +21,14 @@
 <!-- A paragraph, as Base UI's description. -->
 <DrawerDescription>
   {#snippet asChild(props)}
-    <p {...props()} class={props().class} style={props().style} data-slot="drawer-description" {...rest} sx={[drawer.description, className as Sx]}>
+    <p
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="drawer-description"
+      {...rest}
+      sx={[drawer.description, className as Sx]}
+    >
       {@render children?.()}
     </p>
   {/snippet}

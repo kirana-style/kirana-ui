@@ -49,13 +49,38 @@
 <div sx={page.example}>
   <div sx={styles.stack}>
     <div sx={styles.toolbar}>
-      <Button {@attach (element: HTMLElement) => void (search = element)} variant="outline">
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+      <Button
+        {@attach (element: HTMLElement) => void (search = element)}
+        variant="outline"
+      >
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
         Search
       </Button>
-      <Button {@attach (element: HTMLElement) => void (share = element)} variant="outline">Share</Button>
-      <Button {@attach (element: HTMLElement) => void (settings = element)} variant="outline" size="icon" aria-label="Settings">
-        <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+      <Button
+        {@attach (element: HTMLElement) => void (share = element)}
+        variant="outline"
+      >
+        Share
+      </Button>
+      <Button
+        {@attach (element: HTMLElement) => void (settings = element)}
+        variant="outline"
+        size="icon"
+        aria-label="Settings"
+      >
+        <IconPlaceholder
+          lucide="SettingsIcon"
+          tabler="IconSettings"
+          hugeicons="SettingsIcon"
+          phosphor="GearIcon"
+          remixicon="RiSettingsLine"
+        />
       </Button>
     </div>
     <Button onclick={() => (open = true)}>Start the tour</Button>

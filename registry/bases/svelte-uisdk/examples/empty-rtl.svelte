@@ -74,7 +74,13 @@
     <Empty dir={translation.dir}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconPlaceholder lucide="FolderCodeIcon" tabler="IconFolderCode" hugeicons="FolderCodeIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+          <IconPlaceholder
+            lucide="FolderCodeIcon"
+            tabler="IconFolderCode"
+            hugeicons="FolderCodeIcon"
+            phosphor="FolderIcon"
+            remixicon="RiFolderLine"
+          />
         </EmptyMedia>
         <EmptyTitle>
           {translation.t.title}
@@ -95,7 +101,15 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             {translation.t.learnMore}
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" sx={styles.icon} data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ArrowUpRightIcon"
+              tabler="IconArrowUpRight"
+              hugeicons="ArrowUpRightIcon"
+              phosphor="ArrowUpRightIcon"
+              remixicon="RiArrowRightUpLine"
+              sx={styles.icon}
+              data-icon="inline-end"
+            />
           </a>
         {/snippet}
       </Button>

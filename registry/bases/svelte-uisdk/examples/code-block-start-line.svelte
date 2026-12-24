@@ -40,9 +40,13 @@
   <div sx={styles.div}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle> app/dashboard/page.tsx</CodeBlockTitle>
+        <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
       </CodeBlockHeader>
-      <CodeBlockContent lineNumbers startLine={995}>{#each lines as line, index (index)}<CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent lineNumbers startLine={995}>
+        {#each lines as line, index (index)}
+          <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

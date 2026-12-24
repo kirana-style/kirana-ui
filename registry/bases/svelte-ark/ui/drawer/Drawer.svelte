@@ -28,7 +28,8 @@
   // Zag's sides are logical (`start`, `end`) and it writes the physical one; Base UI's are physical.
   const locale = useLocaleContext()
   const logicalDirection = $derived.by(() => {
-    if (swipeDirection === "up" || swipeDirection === "down") return swipeDirection
+    if (swipeDirection === "up" || swipeDirection === "down")
+      return swipeDirection
     const rtl = locale?.()?.dir === "rtl"
     return (swipeDirection === "left") !== rtl ? "start" : "end"
   })

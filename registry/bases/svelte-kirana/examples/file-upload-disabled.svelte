@@ -4,8 +4,18 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty"
-  import { FileUpload, FileUploadDropzone, FileUploadList, FileUploadTrigger } from "../ui/file-upload"
+  import {
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+  } from "../ui/empty"
+  import {
+    FileUpload,
+    FileUploadDropzone,
+    FileUploadList,
+    FileUploadTrigger,
+  } from "../ui/file-upload"
 
   const styles = {
     upload: css({ maxWidth: containerSize.sm }),
@@ -23,10 +33,18 @@
     <FileUploadDropzone aria-label="Upload the signed contract">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconPlaceholder lucide="UploadCloudIcon" tabler="IconCloudUpload" hugeicons="CloudUploadIcon" phosphor="CloudArrowUpIcon" remixicon="RiUploadCloudLine" />
+          <IconPlaceholder
+            lucide="UploadCloudIcon"
+            tabler="IconCloudUpload"
+            hugeicons="CloudUploadIcon"
+            phosphor="CloudArrowUpIcon"
+            remixicon="RiUploadCloudLine"
+          />
         </EmptyMedia>
         <EmptyTitle>Contract received</EmptyTitle>
-        <EmptyDescription>Uploads are closed while it is reviewed.</EmptyDescription>
+        <EmptyDescription>
+          Uploads are closed while it is reviewed.
+        </EmptyDescription>
       </EmptyHeader>
       <FileUploadTrigger size="sm">Browse files</FileUploadTrigger>
     </FileUploadDropzone>

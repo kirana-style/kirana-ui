@@ -65,12 +65,18 @@
 <Card>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
-      <svg viewBox="0 0 21 21" sx={styles.svg} role="img" aria-label="Connect device QR code" shape-rendering="crispEdges">
+      <svg
+        viewBox="0 0 21 21"
+        sx={styles.svg}
+        role="img"
+        aria-label="Connect device QR code"
+        shape-rendering="crispEdges"
+      >
         <rect width="21" height="21" fill="white"></rect>
         {#each qrCells as row, y (y)}
-          {#each row.split('') as cell, x (`${x}-${y}`)}
-            {#if cell === '1'}
-              <rect x={x} y={y} width="1" height="1"></rect>
+          {#each row.split("") as cell, x (`${x}-${y}`)}
+            {#if cell === "1"}
+              <rect {x} {y} width="1" height="1"></rect>
             {/if}
           {/each}
         {/each}
@@ -78,9 +84,7 @@
     </div>
   </CardContent>
   <CardHeader sx={styles.cardHeader}>
-    <CardTitle>
-      Scan to connect your mobile device
-    </CardTitle>
+    <CardTitle>Scan to connect your mobile device</CardTitle>
     <CardDescription sx={styles.cardDescription}>
       Open the Ledger mobile app and scan this code to link your device.
     </CardDescription>

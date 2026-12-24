@@ -25,8 +25,8 @@
 
 <Menu
   container={popupContainer()}
-  {...(open === undefined ? {} : { open })}
-  {...(defaultOpen === undefined ? {} : { defaultOpen })}
+  {...open === undefined ? {} : { open }}
+  {...defaultOpen === undefined ? {} : { defaultOpen }}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

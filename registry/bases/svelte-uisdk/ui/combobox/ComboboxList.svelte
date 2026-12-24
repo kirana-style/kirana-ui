@@ -23,7 +23,12 @@
 
 <!-- Each of the root's items through the snippet, as Base UI's list calls its children with each;
      ui-sdk hides those that do not match what is typed. -->
-<UisdkPart part={ComboboxList} slotName="combobox-list" {...rest} sx={[combobox.list, className as Sx]}>
+<UisdkPart
+  part={ComboboxList}
+  slotName="combobox-list"
+  {...rest}
+  sx={[combobox.list, className as Sx]}
+>
   {#each items?.() ?? [] as item, index (index)}
     {@render row?.({ item, index })}
   {/each}

@@ -15,4 +15,8 @@
   } = $props()
 </script>
 
-<Editable.Input data-slot="editable-input" {...rest} sx={[input, editable.input, className as Sx]} />
+<Editable.Input
+  data-slot="editable-input"
+  {...rest}
+  sx={[input, editable.input, className as Sx]}
+/>

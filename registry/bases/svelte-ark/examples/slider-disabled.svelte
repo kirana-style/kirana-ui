@@ -14,5 +14,11 @@
 </script>
 
 <div sx={page.example}>
-  <Slider defaultValue={[50]} max={100} step={1} disabled sx={styles.mxAutoWFullMaxWXs} />
+  <Slider
+    defaultValue={[50]}
+    max={100}
+    step={1}
+    disabled
+    sx={styles.mxAutoWFullMaxWXs}
+  />
 </div>

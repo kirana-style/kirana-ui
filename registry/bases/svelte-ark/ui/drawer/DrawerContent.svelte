@@ -24,7 +24,9 @@
   const context = getContext<DrawerContext | undefined>(DRAWER)
   if (!context) throw new Error("DrawerContent must be used within a Drawer.")
   const swipeAxis = $derived(
-    context.swipeDirection === "down" || context.swipeDirection === "up" ? "y" : "x"
+    context.swipeDirection === "down" || context.swipeDirection === "up"
+      ? "y"
+      : "x"
   )
 </script>
 
@@ -33,7 +35,11 @@
   {#if context.modal}
     <DrawerOverlay data-snap-points={context.hasSnapPoints ? "" : undefined} />
   {/if}
-  <DrawerPositioner data-slot="drawer-viewport" data-modal={String(context.modal)} sx={drawer.viewport}>
+  <DrawerPositioner
+    data-slot="drawer-viewport"
+    data-modal={String(context.modal)}
+    sx={drawer.viewport}
+  >
     <DrawerContent
       data-slot="drawer-popup"
       data-swipe-axis={swipeAxis}

@@ -33,9 +33,7 @@
 <div sx={page.example}>
   <ScrollArea sx={styles.h72W48RoundedMdBorder}>
     <div sx={styles.p4}>
-      <h4 sx={styles.mb4TextSmLeadingNoneFont}>
-        Tags
-      </h4>
+      <h4 sx={styles.mb4TextSmLeadingNoneFont}>Tags</h4>
       {#each tags as tag (tag)}
         <div sx={styles.textSm}>
           {tag}

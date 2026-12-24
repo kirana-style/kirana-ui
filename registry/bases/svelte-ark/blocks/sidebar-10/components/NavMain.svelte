@@ -15,16 +15,16 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
-    isActive?: boolean | undefined
+      title: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
+      isActive?: boolean | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown

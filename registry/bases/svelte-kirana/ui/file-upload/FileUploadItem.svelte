@@ -32,11 +32,29 @@
   setFileUploadEntry(() => entry)
 </script>
 
-<FileUpload.Item data-slot="file-upload-item" {entry} {...rest} sx={[item.root({ variant: "outline", size: "sm" }), fileUpload.item, className as Sx]}>
+<FileUpload.Item
+  data-slot="file-upload-item"
+  {entry}
+  {...rest}
+  sx={[
+    item.root({ variant: "outline", size: "sm" }),
+    fileUpload.item,
+    className as Sx,
+  ]}
+>
   {#if children}
     {@render children()}
   {:else}
-    <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" aria-hidden="true" data-slot="file-upload-item-icon" sx={fileUpload.itemIcon} />
+    <IconPlaceholder
+      lucide="FileIcon"
+      tabler="IconFile"
+      hugeicons="FileIcon"
+      phosphor="FileIcon"
+      remixicon="RiFileLine"
+      aria-hidden="true"
+      data-slot="file-upload-item-icon"
+      sx={fileUpload.itemIcon}
+    />
     <FileUploadItemName />
     <FileUploadItemSize />
     <FileUploadItemRemove />

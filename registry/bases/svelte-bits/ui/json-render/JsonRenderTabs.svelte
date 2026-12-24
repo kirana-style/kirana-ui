@@ -19,7 +19,8 @@
 <Tabs
   value={tab.value}
   onValueChange={(details: { value: string | null | undefined }) =>
-    choose(details.value)}
+    choose(details.value)
+  }
 >
   <TabsList>
     {#each props.tabs ?? [] as item (item.value)}

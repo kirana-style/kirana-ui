@@ -23,7 +23,9 @@
     [attribute: string]: unknown
   } = $props()
 
-  const context = getContext<SegmentedControlContext | undefined>(SEGMENTED_CONTROL)
+  const context = getContext<SegmentedControlContext | undefined>(
+    SEGMENTED_CONTROL
+  )
 </script>
 
 <SegmentedControl.Item

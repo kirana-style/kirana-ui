@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<DropdownMenuSubTrigger data-slot="menubar-sub-trigger" {inset} {...rest} sx={[menubar.inset, className as Sx]}>
+<DropdownMenuSubTrigger
+  data-slot="menubar-sub-trigger"
+  {inset}
+  {...rest}
+  sx={[menubar.inset, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenuSubTrigger>

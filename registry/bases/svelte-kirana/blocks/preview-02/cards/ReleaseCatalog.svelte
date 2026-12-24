@@ -131,20 +131,20 @@
     <div sx={styles.div}>
       <InputGroup sx={styles.inputGroup}>
         <InputGroupAddon>
-          <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+          <IconPlaceholder
+            lucide="SearchIcon"
+            tabler="IconSearch"
+            hugeicons="Search01Icon"
+            phosphor="MagnifyingGlassIcon"
+            remixicon="RiSearchLine"
+          />
         </InputGroupAddon>
         <InputGroupInput placeholder="Search holdings or tickers..." />
       </InputGroup>
-      <ToggleGroup defaultValue={['etfs']} variant="outline" spacing={1}>
-        <ToggleGroupItem value="stocks">
-          Stocks
-        </ToggleGroupItem>
-        <ToggleGroupItem value="etfs">
-          ETFs
-        </ToggleGroupItem>
-        <ToggleGroupItem value="reits">
-          REITs
-        </ToggleGroupItem>
+      <ToggleGroup defaultValue={["etfs"]} variant="outline" spacing={1}>
+        <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
+        <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>
+        <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
       </ToggleGroup>
     </div>
   </CardHeader>
@@ -170,9 +170,7 @@
               {holding.type}
             </Badge>
             <div sx={styles.div4}>
-              <span sx={styles.span}>
-                Value
-              </span>
+              <span sx={styles.span}>Value</span>
               <span sx={styles.span2}>
                 {holding.value}
               </span>

@@ -25,7 +25,9 @@
   }: {
     value?: IsoTime | null | undefined
     defaultValue?: IsoTime | null | undefined
-    onValueChange?: ((value: IsoTime | null, details: ChangeDetails) => void) | undefined
+    onValueChange?:
+      | ((value: IsoTime | null, details: ChangeDetails) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -39,7 +41,13 @@
   }
 </script>
 
-<TimeField.Root data-slot="time-field" bind:value={get, set} {onValueChange} {...rest} sx={[input, timeField.root, className as Sx]}>
+<TimeField.Root
+  data-slot="time-field"
+  bind:value={get, set}
+  {onValueChange}
+  {...rest}
+  sx={[input, timeField.root, className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}

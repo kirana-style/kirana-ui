@@ -14,4 +14,15 @@
   } = $props()
 </script>
 
-<IconPlaceholder data-slot="spinner" lucide="Loader2Icon" tabler="IconLoader" hugeicons="Loading03Icon" phosphor="SpinnerIcon" remixicon="RiLoaderLine" role="status" aria-label="Loading" {...rest} sx={[spinner, className as Sx]} />
+<IconPlaceholder
+  data-slot="spinner"
+  lucide="Loader2Icon"
+  tabler="IconLoader"
+  hugeicons="Loading03Icon"
+  phosphor="SpinnerIcon"
+  remixicon="RiLoaderLine"
+  role="status"
+  aria-label="Loading"
+  {...rest}
+  sx={[spinner, className as Sx]}
+/>

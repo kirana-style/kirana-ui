@@ -20,7 +20,13 @@
   <!-- A span, as Base UI's fallback, gone once the picture has loaded, as Base UI's is. -->
   {#snippet child({ props })}
     {#if props["data-status"] !== "loaded"}
-      <span {...props} style={undefined} data-slot="avatar-fallback" class={className} sx={avatar.fallback}>
+      <span
+        {...props}
+        style={undefined}
+        data-slot="avatar-fallback"
+        class={className}
+        sx={avatar.fallback}
+      >
         {@render children?.()}
       </span>
     {/if}

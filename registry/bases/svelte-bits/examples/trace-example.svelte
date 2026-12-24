@@ -103,27 +103,37 @@ Keying the cache on the lockfile and the image directory should let most deploys
       <TraceLine status="running">
         <TraceIcon>
           <!-- FileSearchGlyph -->
-          <IconPlaceholder lucide="FileSearchIcon" tabler="IconFileSearch" hugeicons="FileSearchIcon" phosphor="FileSearchIcon" remixicon="RiFileSearchLine" />
+          <IconPlaceholder
+            lucide="FileSearchIcon"
+            tabler="IconFileSearch"
+            hugeicons="FileSearchIcon"
+            phosphor="FileSearchIcon"
+            remixicon="RiFileSearchLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Scanning 52 files
-        </TraceTitle>
+        <TraceTitle>Scanning 52 files</TraceTitle>
       </TraceLine>
       <TraceCollapsible>
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
               <!-- TerminalGlyph -->
-              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+              <IconPlaceholder
+                lucide="TerminalIcon"
+                tabler="IconTerminal"
+                hugeicons="ComputerTerminal01Icon"
+                phosphor="TerminalIcon"
+                remixicon="RiTerminalBoxLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Ran node --version
-            </TraceTitle>
+            <TraceTitle>Ran node --version</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
           <CodeBlock size="sm">
-            <CodeBlockContent wrap sx={styles.maxH64}>v24.18.0</CodeBlockContent>
+            <CodeBlockContent wrap sx={styles.maxH64}>
+              v24.18.0
+            </CodeBlockContent>
           </CodeBlock>
         </TraceCollapsibleContent>
       </TraceCollapsible>
@@ -131,14 +141,24 @@ Keying the cache on the lockfile and the image directory should let most deploys
         <TraceLine>
           <TraceIcon>
             <!-- FileGlyph -->
-            <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+            <IconPlaceholder
+              lucide="FileTextIcon"
+              tabler="IconFileText"
+              hugeicons="File02Icon"
+              phosphor="FileTextIcon"
+              remixicon="RiFileTextLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Read apps/v4/lib/docs.ts
-          </TraceTitle>
+          <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
           <TraceIcon>
             <!-- ChevronRightGlyph -->
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+            />
           </TraceIcon>
         </TraceLine>
       </a>
@@ -147,39 +167,39 @@ Keying the cache on the lockfile and the image directory should let most deploys
           <TraceLine>
             <TraceIcon>
               <!-- FileSearchGlyph -->
-              <IconPlaceholder lucide="FileSearchIcon" tabler="IconFileSearch" hugeicons="FileSearchIcon" phosphor="FileSearchIcon" remixicon="RiFileSearchLine" />
+              <IconPlaceholder
+                lucide="FileSearchIcon"
+                tabler="IconFileSearch"
+                hugeicons="FileSearchIcon"
+                phosphor="FileSearchIcon"
+                remixicon="RiFileSearchLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Explored 4 files
-            </TraceTitle>
+            <TraceTitle>Explored 4 files</TraceTitle>
             <TraceIcon>
               <!-- ChevronRightGlyph -->
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+              <IconPlaceholder
+                lucide="ChevronRightIcon"
+                tabler="IconChevronRight"
+                hugeicons="ArrowRight01Icon"
+                phosphor="CaretRightIcon"
+                remixicon="RiArrowRightSLine"
+              />
             </TraceIcon>
           </TraceLine>
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>
-              Explored 4 files
-            </SheetTitle>
+            <SheetTitle>Explored 4 files</SheetTitle>
             <SheetDescription>
               Files read while preparing the response.
             </SheetDescription>
           </SheetHeader>
           <ul sx={styles.flexFlexColGap2Px4FontMo}>
-            <li>
-              apps/v4/lib/docs.ts
-            </li>
-            <li>
-              apps/v4/lib/components.ts
-            </li>
-            <li>
-              apps/v4/next.config.mjs
-            </li>
-            <li>
-              apps/v4/package.json
-            </li>
+            <li>apps/v4/lib/docs.ts</li>
+            <li>apps/v4/lib/components.ts</li>
+            <li>apps/v4/next.config.mjs</li>
+            <li>apps/v4/package.json</li>
           </ul>
         </SheetContent>
       </Sheet>
@@ -188,36 +208,38 @@ Keying the cache on the lockfile and the image directory should let most deploys
           <TraceLine>
             <TraceIcon>
               <!-- GlobeGlyph -->
-              <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+              <IconPlaceholder
+                lucide="GlobeIcon"
+                tabler="IconGlobe"
+                hugeicons="Globe02Icon"
+                phosphor="GlobeIcon"
+                remixicon="RiGlobeLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Searched the web for cache keys
-            </TraceTitle>
+            <TraceTitle>Searched the web for cache keys</TraceTitle>
             <TraceIcon>
               <!-- ChevronRightGlyph -->
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+              <IconPlaceholder
+                lucide="ChevronRightIcon"
+                tabler="IconChevronRight"
+                hugeicons="ArrowRight01Icon"
+                phosphor="CaretRightIcon"
+                remixicon="RiArrowRightSLine"
+              />
             </TraceIcon>
           </TraceLine>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              Searched the web for cache keys
-            </DialogTitle>
+            <DialogTitle>Searched the web for cache keys</DialogTitle>
             <DialogDescription>
               Three results were used in the response.
             </DialogDescription>
           </DialogHeader>
           <ul sx={styles.flexFlexColGap2TextSm}>
-            <li>
-              Caching build outputs
-            </li>
-            <li>
-              Image optimization reference
-            </li>
-            <li>
-              Deploy hooks and cache keys
-            </li>
+            <li>Caching build outputs</li>
+            <li>Image optimization reference</li>
+            <li>Deploy hooks and cache keys</li>
           </ul>
         </DialogContent>
       </Dialog>
@@ -228,9 +250,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
     <TraceCollapsible sx={styles.maxWMd} defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status="running">
-          <TraceTitle>
-            Looking into the slow deploy
-          </TraceTitle>
+          <TraceTitle>Looking into the slow deploy</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -240,23 +260,21 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine>
                 <TraceIcon>
                   <!-- SearchGlyph -->
-                  <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+                  <IconPlaceholder
+                    lucide="SearchIcon"
+                    tabler="IconSearch"
+                    hugeicons="Search01Icon"
+                    phosphor="MagnifyingGlassIcon"
+                    remixicon="RiSearchLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Searched for the checkout build log
-                </TraceTitle>
+                <TraceTitle>Searched for the checkout build log</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent sx={styles.flexFlexWrapGap15}>
-              <Badge variant="secondary">
-                vercel.com
-              </Badge>
-              <Badge variant="secondary">
-                github.com
-              </Badge>
-              <Badge variant="secondary">
-                nextjs.org
-              </Badge>
+              <Badge variant="secondary">vercel.com</Badge>
+              <Badge variant="secondary">github.com</Badge>
+              <Badge variant="secondary">nextjs.org</Badge>
             </TraceCollapsibleContent>
           </TraceCollapsible>
           <TraceCollapsible defaultOpen>
@@ -264,15 +282,20 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine>
                 <TraceIcon>
                   <!-- FileGlyph -->
-                  <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                  <IconPlaceholder
+                    lucide="FileTextIcon"
+                    tabler="IconFileText"
+                    hugeicons="File02Icon"
+                    phosphor="FileTextIcon"
+                    remixicon="RiFileTextLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Read the last twelve deploys
-                </TraceTitle>
+                <TraceTitle>Read the last twelve deploys</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent>
-              Image optimization takes almost four minutes on every deploy. The other steps finish in under a minute.
+              Image optimization takes almost four minutes on every deploy. The
+              other steps finish in under a minute.
             </TraceCollapsibleContent>
           </TraceCollapsible>
           <TraceCollapsible>
@@ -280,16 +303,22 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine status="running">
                 <TraceIcon>
                   <!-- SearchGlyph -->
-                  <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+                  <IconPlaceholder
+                    lucide="SearchIcon"
+                    tabler="IconSearch"
+                    hugeicons="Search01Icon"
+                    phosphor="MagnifyingGlassIcon"
+                    remixicon="RiSearchLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Searching for the cache key
-                </TraceTitle>
+                <TraceTitle>Searching for the cache key</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent>
               <CodeBlock size="sm">
-                <CodeBlockContent wrap sx={styles.maxH64}>cache key image optimization</CodeBlockContent>
+                <CodeBlockContent wrap sx={styles.maxH64}>
+                  cache key image optimization
+                </CodeBlockContent>
               </CodeBlock>
             </TraceCollapsibleContent>
           </TraceCollapsible>
@@ -302,9 +331,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
     <TraceCollapsible sx={styles.maxWMd} defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine>
-          <TraceTitle>
-            Found the project files
-          </TraceTitle>
+          <TraceTitle>Found the project files</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -312,48 +339,76 @@ Keying the cache on the lockfile and the image directory should let most deploys
           <TraceLine>
             <TraceIcon>
               <!-- SearchGlyph -->
-              <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+              <IconPlaceholder
+                lucide="SearchIcon"
+                tabler="IconSearch"
+                hugeicons="Search01Icon"
+                phosphor="MagnifyingGlassIcon"
+                remixicon="RiSearchLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Searched for app/page.tsx
-            </TraceTitle>
+            <TraceTitle>Searched for app/page.tsx</TraceTitle>
           </TraceLine>
           <a href="#task">
             <TraceLine>
               <TraceIcon>
                 <!-- FileGlyph -->
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="File02Icon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </TraceIcon>
-              <TraceTitle>
-                Read app/page.tsx
-              </TraceTitle>
+              <TraceTitle>Read app/page.tsx</TraceTitle>
               <TraceIcon>
                 <!-- ChevronRightGlyph -->
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>
           <TraceLine>
             <TraceIcon>
               <!-- FileSearchGlyph -->
-              <IconPlaceholder lucide="FileSearchIcon" tabler="IconFileSearch" hugeicons="FileSearchIcon" phosphor="FileSearchIcon" remixicon="RiFileSearchLine" />
+              <IconPlaceholder
+                lucide="FileSearchIcon"
+                tabler="IconFileSearch"
+                hugeicons="FileSearchIcon"
+                phosphor="FileSearchIcon"
+                remixicon="RiFileSearchLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Scanned 52 files
-            </TraceTitle>
+            <TraceTitle>Scanned 52 files</TraceTitle>
           </TraceLine>
           <a href="#task">
             <TraceLine>
               <TraceIcon>
                 <!-- FileGlyph -->
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="File02Icon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </TraceIcon>
-              <TraceTitle>
-                Read app/layout.tsx
-              </TraceTitle>
+              <TraceTitle>Read app/layout.tsx</TraceTitle>
               <TraceIcon>
                 <!-- ChevronRightGlyph -->
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>
@@ -366,9 +421,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
     <TraceCollapsible sx={styles.maxWMd} defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine>
-          <TraceTitle>
-            Used {SOURCES.length} sources
-          </TraceTitle>
+          <TraceTitle>Used {SOURCES.length} sources</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
@@ -378,17 +431,27 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine>
                 <TraceIcon>
                   <!-- GlobeGlyph -->
-                  <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                  <IconPlaceholder
+                    lucide="GlobeIcon"
+                    tabler="IconGlobe"
+                    hugeicons="Globe02Icon"
+                    phosphor="GlobeIcon"
+                    remixicon="RiGlobeLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {source.title}
-                  <span sx={visuallyHidden}>
-                    (opens in a new tab)
-                  </span>
+                  <span sx={visuallyHidden}>(opens in a new tab)</span>
                 </TraceTitle>
                 <TraceIcon>
                   <!-- ArrowUpRightGlyph -->
-                  <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRight01Icon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+                  <IconPlaceholder
+                    lucide="ArrowUpRightIcon"
+                    tabler="IconArrowUpRight"
+                    hugeicons="ArrowUpRight01Icon"
+                    phosphor="ArrowUpRightIcon"
+                    remixicon="RiArrowRightUpLine"
+                  />
                 </TraceIcon>
               </TraceLine>
             </a>
@@ -402,9 +465,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
     <TraceCollapsible sx={styles.maxWMd} defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
-          <TraceTitle>
-            Worked for 2m 4s, 1 command failed
-          </TraceTitle>
+          <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted sx={styles.flexFlexColGap2}>
@@ -414,11 +475,15 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine>
                 <TraceIcon>
                   <!-- BrainGlyph -->
-                  <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" />
+                  <IconPlaceholder
+                    lucide="BrainIcon"
+                    tabler="IconBrain"
+                    hugeicons="AiBrainIcon"
+                    phosphor="BrainIcon"
+                    remixicon="RiBrainLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Thought for 12 seconds
-                </TraceTitle>
+                <TraceTitle>Thought for 12 seconds</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent sx={styles.whitespacePreWrap}>
@@ -430,11 +495,15 @@ Keying the cache on the lockfile and the image directory should let most deploys
               <TraceLine status="error">
                 <TraceIcon>
                   <!-- TerminalGlyph -->
-                  <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                  <IconPlaceholder
+                    lucide="TerminalIcon"
+                    tabler="IconTerminal"
+                    hugeicons="ComputerTerminal01Icon"
+                    phosphor="TerminalIcon"
+                    remixicon="RiTerminalBoxLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Ran 3 commands, 1 failed
-                </TraceTitle>
+                <TraceTitle>Ran 3 commands, 1 failed</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent keepMounted>
@@ -444,43 +513,59 @@ Keying the cache on the lockfile and the image directory should let most deploys
                     <TraceLine>
                       <TraceIcon>
                         <!-- TerminalGlyph -->
-                        <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                        <IconPlaceholder
+                          lucide="TerminalIcon"
+                          tabler="IconTerminal"
+                          hugeicons="ComputerTerminal01Icon"
+                          phosphor="TerminalIcon"
+                          remixicon="RiTerminalBoxLine"
+                        />
                       </TraceIcon>
-                      <TraceTitle>
-                        Ran node --version
-                      </TraceTitle>
+                      <TraceTitle>Ran node --version</TraceTitle>
                     </TraceLine>
                   </TraceCollapsibleTrigger>
                   <TraceCollapsibleContent>
                     <CodeBlock size="sm">
-                      <CodeBlockContent wrap sx={styles.maxH64}>v24.18.0</CodeBlockContent>
+                      <CodeBlockContent wrap sx={styles.maxH64}>
+                        v24.18.0
+                      </CodeBlockContent>
                     </CodeBlock>
                   </TraceCollapsibleContent>
                 </TraceCollapsible>
                 <TraceLine>
                   <TraceIcon>
                     <!-- TerminalGlyph -->
-                    <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                    <IconPlaceholder
+                      lucide="TerminalIcon"
+                      tabler="IconTerminal"
+                      hugeicons="ComputerTerminal01Icon"
+                      phosphor="TerminalIcon"
+                      remixicon="RiTerminalBoxLine"
+                    />
                   </TraceIcon>
-                  <TraceTitle>
-                    Ran mkdir -p dist
-                  </TraceTitle>
+                  <TraceTitle>Ran mkdir -p dist</TraceTitle>
                 </TraceLine>
                 <TraceCollapsible>
                   <TraceCollapsibleTrigger>
                     <TraceLine status="error">
                       <TraceIcon>
                         <!-- TerminalGlyph -->
-                        <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                        <IconPlaceholder
+                          lucide="TerminalIcon"
+                          tabler="IconTerminal"
+                          hugeicons="ComputerTerminal01Icon"
+                          phosphor="TerminalIcon"
+                          remixicon="RiTerminalBoxLine"
+                        />
                       </TraceIcon>
-                      <TraceTitle>
-                        Failed to run pnpm --version
-                      </TraceTitle>
+                      <TraceTitle>Failed to run pnpm --version</TraceTitle>
                     </TraceLine>
                   </TraceCollapsibleTrigger>
                   <TraceCollapsibleContent>
                     <CodeBlock size="sm" variant="destructive">
-                      <CodeBlockContent wrap sx={styles.maxH64}>command not found: pnpm</CodeBlockContent>
+                      <CodeBlockContent wrap sx={styles.maxH64}>
+                        command not found: pnpm
+                      </CodeBlockContent>
                     </CodeBlock>
                   </TraceCollapsibleContent>
                 </TraceCollapsible>
@@ -488,22 +573,30 @@ Keying the cache on the lockfile and the image directory should let most deploys
             </TraceCollapsibleContent>
           </TraceCollapsible>
         </Trace>
-        <p>
-          Node is installed and pnpm is not. Reading the docs config.
-        </p>
+        <p>Node is installed and pnpm is not. Reading the docs config.</p>
         <Trace>
           <a href="#whole-turn">
             <TraceLine>
               <TraceIcon>
                 <!-- FileGlyph -->
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="File02Icon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </TraceIcon>
-              <TraceTitle>
-                Read apps/v4/lib/docs.ts
-              </TraceTitle>
+              <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
               <TraceIcon>
                 <!-- ChevronRightGlyph -->
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>

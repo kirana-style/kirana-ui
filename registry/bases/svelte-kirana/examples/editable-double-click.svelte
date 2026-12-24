@@ -11,10 +11,12 @@
 
 <div sx={page.example}>
   <Field sx={page.narrow}>
-    <FieldLabel for="editable-double-click-title">
-      Board title
-    </FieldLabel>
-    <Editable activation="dblclick" defaultValue="Spring launch" placeholder="Untitled board">
+    <FieldLabel for="editable-double-click-title">Board title</FieldLabel>
+    <Editable
+      activation="dblclick"
+      defaultValue="Spring launch"
+      placeholder="Untitled board"
+    >
       <EditablePreview />
       <EditableInput id="editable-double-click-title" />
       <EditableEditTrigger />

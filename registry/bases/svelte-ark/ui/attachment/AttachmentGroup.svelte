@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<div data-slot="attachment-group" {...rest} class={className} sx={attachment.group}>
+<div
+  data-slot="attachment-group"
+  {...rest}
+  class={className}
+  sx={attachment.group}
+>
   {@render children?.()}
 </div>

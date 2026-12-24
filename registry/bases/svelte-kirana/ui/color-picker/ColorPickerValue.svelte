@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<ColorPicker.ValueText data-slot="color-picker-value" {...(children === undefined ? {} : { children })} {...rest} sx={[colorPicker.valueText, className as Sx]} />
+<ColorPicker.ValueText
+  data-slot="color-picker-value"
+  {...children === undefined ? {} : { children }}
+  {...rest}
+  sx={[colorPicker.valueText, className as Sx]}
+/>

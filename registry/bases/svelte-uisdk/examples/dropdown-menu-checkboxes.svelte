@@ -29,23 +29,35 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent sx={styles.dropdownMenuContent}>
       <DropdownMenuGroup>
-        <DropdownMenuLabel>
-          Appearance
-        </DropdownMenuLabel>
-        <DropdownMenuCheckboxItem checked={showStatusBar} onCheckedChange={(details: { checked: typeof showStatusBar }) => (showStatusBar = details.checked)}>
+        <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+        <DropdownMenuCheckboxItem
+          checked={showStatusBar}
+          onCheckedChange={(details: { checked: typeof showStatusBar }) =>
+            (showStatusBar = details.checked)
+          }
+        >
           Status Bar
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={showActivityBar} onCheckedChange={(details: { checked: typeof showActivityBar }) => (showActivityBar = details.checked)} disabled>
+        <DropdownMenuCheckboxItem
+          checked={showActivityBar}
+          onCheckedChange={(details: { checked: typeof showActivityBar }) =>
+            (showActivityBar = details.checked)
+          }
+          disabled
+        >
           Activity Bar
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={showPanel} onCheckedChange={(details: { checked: typeof showPanel }) => (showPanel = details.checked)}>
+        <DropdownMenuCheckboxItem
+          checked={showPanel}
+          onCheckedChange={(details: { checked: typeof showPanel }) =>
+            (showPanel = details.checked)
+          }
+        >
           Panel
         </DropdownMenuCheckboxItem>
       </DropdownMenuGroup>

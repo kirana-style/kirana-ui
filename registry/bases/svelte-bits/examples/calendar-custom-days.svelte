@@ -33,11 +33,22 @@
 <div sx={page.example}>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="range" defaultMonth={range?.from} selected={range} onSelectedChange={(details: { selected: typeof range }) => (range = details.selected)} numberOfMonths={1} captionLayout="dropdown" sx={styles.cellSizeSpacing10MdCellS} formatters={{
-            formatMonthDropdown: (date) => {
-              return date.toLocaleString('default', { month: 'long' })
-            },
-          }}>
+      <Calendar
+        mode="range"
+        defaultMonth={range?.from}
+        selected={range}
+        onSelectedChange={(details: { selected: typeof range }) =>
+          (range = details.selected)
+        }
+        numberOfMonths={1}
+        captionLayout="dropdown"
+        sx={styles.cellSizeSpacing10MdCellS}
+        formatters={{
+          formatMonthDropdown: (date) => {
+            return date.toLocaleString("default", { month: "long" })
+          },
+        }}
+      >
         {#snippet day({ date, outside })}
           {date.getDate()}
           {#if !outside}

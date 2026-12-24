@@ -85,13 +85,14 @@
   const transport = chat.transport({ delayMs: 20 })
 
   const conversation = new Chat<ChatMessage>({
-      messages: initialMessages,
-      transport,
-      sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
-    })
+    messages: initialMessages,
+    transport,
+    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+  })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   type Part = ChatMessage["parts"][number]
   const denied = (part: Extract<Part, { type: "tool-runCommand" }>) =>
@@ -107,7 +108,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -121,64 +122,87 @@
         <Message>
           <MessageContent sx={styles.messageContent}>
             {#each message.parts as part, index (index)}
-              {#if part.type === 'text'}
+              {#if part.type === "text"}
                 <p>
                   {part.text}
                 </p>
-              {:else if part.type === 'reasoning'}
+              {:else if part.type === "reasoning"}
                 <Trace>
-                  <ReasoningLine text={part.text} running={part.state === 'streaming'} />
+                  <ReasoningLine
+                    text={part.text}
+                    running={part.state === "streaming"}
+                  />
                 </Trace>
-              {:else if part.type === 'tool-runCommand'}
+              {:else if part.type === "tool-runCommand"}
                 <!-- A pending approval is a prompt, not activity, so it sits outside Trace. -->
-                {#if part.state === 'approval-requested'}
+                {#if part.state === "approval-requested"}
                   <Item variant="outline" size="sm">
                     <ItemMedia variant="icon">
-                      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                      <IconPlaceholder
+                        lucide="CommandIcon"
+                        tabler="IconCommand"
+                        hugeicons="CommandIcon"
+                        phosphor="CommandIcon"
+                        remixicon="RiCommandLine"
+                      />
                     </ItemMedia>
                     <ItemContent>
-                      <ItemTitle>
-                        Run {part.input.command}?
-                      </ItemTitle>
+                      <ItemTitle>Run {part.input.command}?</ItemTitle>
                       <ItemDescription>
                         The command runs in this project.
                       </ItemDescription>
                     </ItemContent>
                     <ItemActions>
-                      <Button size="sm" variant="outline" onclick={() => { 
-                        conversation.addToolApprovalResponse({
-                          id: part.approval.id,
-                          approved: false,
-                        })
-                       }}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onclick={() => {
+                          conversation.addToolApprovalResponse({
+                            id: part.approval.id,
+                            approved: false,
+                          })
+                        }}
+                      >
                         Deny
                       </Button>
-                      <Button size="sm" onclick={() => { 
-                        conversation.addToolApprovalResponse({
-                          id: part.approval.id,
-                          approved: true,
-                        })
-                       }}>
+                      <Button
+                        size="sm"
+                        onclick={() => {
+                          conversation.addToolApprovalResponse({
+                            id: part.approval.id,
+                            approved: true,
+                          })
+                        }}
+                      >
                         Approve
                       </Button>
                     </ItemActions>
                   </Item>
                 {:else}
                   <Trace>
-                    <TraceLine status={
-                      !denied(part) && part.state !== 'output-available'
-                        ? 'running'
-                        : undefined
-                    }>
+                    <TraceLine
+                      status={
+                        !denied(part) && part.state !== "output-available"
+                          ? "running"
+                          : undefined
+                      }
+                    >
                       <TraceIcon>
-                        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                        <IconPlaceholder
+                          lucide="CommandIcon"
+                          tabler="IconCommand"
+                          hugeicons="CommandIcon"
+                          phosphor="CommandIcon"
+                          remixicon="RiCommandLine"
+                        />
                       </TraceIcon>
                       <TraceTitle>
                         {denied(part)
                           ? "Denied"
                           : part.state === "output-available"
                             ? "Ran"
-                            : "Running"} {part.input?.command}
+                            : "Running"}
+                        {part.input?.command}
                       </TraceTitle>
                     </TraceLine>
                   </Trace>

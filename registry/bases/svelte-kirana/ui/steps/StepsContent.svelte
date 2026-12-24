@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<Steps.Content data-slot="steps-content" {index} {...rest} sx={[steps.content, className as Sx]}>
+<Steps.Content
+  data-slot="steps-content"
+  {index}
+  {...rest}
+  sx={[steps.content, className as Sx]}
+>
   {@render children?.()}
 </Steps.Content>

@@ -20,14 +20,10 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker role="status">
-      <MarkerContent sx={shimmer}>
-        Thinking...
-      </MarkerContent>
+      <MarkerContent sx={shimmer}>Thinking...</MarkerContent>
     </Marker>
     <Marker variant="separator" role="status">
-      <MarkerContent sx={shimmer}>
-        Reading 4 files
-      </MarkerContent>
+      <MarkerContent sx={shimmer}>Reading 4 files</MarkerContent>
     </Marker>
   </div>
 </div>

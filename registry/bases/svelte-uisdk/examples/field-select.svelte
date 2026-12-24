@@ -31,10 +31,8 @@
 
 <div sx={page.example}>
   <Field sx={styles.narrow}>
-    <FieldLabel>
-      Department
-    </FieldLabel>
-    <Select items={items}>
+    <FieldLabel>Department</FieldLabel>
+    <Select {items}>
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
@@ -48,8 +46,6 @@
         </SelectGroup>
       </SelectContent>
     </Select>
-    <FieldDescription>
-      Select your department or area of work.
-    </FieldDescription>
+    <FieldDescription>Select your department or area of work.</FieldDescription>
   </Field>
 </div>

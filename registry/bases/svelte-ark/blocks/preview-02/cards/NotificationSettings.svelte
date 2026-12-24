@@ -54,7 +54,8 @@
   let checked = $state<Record<string, boolean>>(
     Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, n.defaultChecked]))
   )
-  const allChecked = $derived.by(() => NOTIFICATIONS.every((n) => checked[n.id])
+  const allChecked = $derived.by(() =>
+    NOTIFICATIONS.every((n) => checked[n.id])
   )
   const someChecked = $derived.by(
     () => NOTIFICATIONS.some((n) => checked[n.id]) && !allChecked
@@ -70,9 +71,7 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Notifications
-    </CardTitle>
+    <CardTitle>Notifications</CardTitle>
     <CardDescription>
       Choose what you want to be notified about.
     </CardDescription>
@@ -80,20 +79,26 @@
   <CardContent>
     <FieldGroup>
       <Field orientation="horizontal">
-        <Checkbox id="notify-all" checked={someChecked ? 'indeterminate' : allChecked} onCheckedChange={
-              (d: CheckedChange) => handleSelectAll(d.checked === true)
-            } />
+        <Checkbox
+          id="notify-all"
+          checked={someChecked ? "indeterminate" : allChecked}
+          onCheckedChange={(d: CheckedChange) =>
+            handleSelectAll(d.checked === true)
+          }
+        />
         <FieldContent>
-          <FieldLabel for="notify-all">
-            Select all
-          </FieldLabel>
+          <FieldLabel for="notify-all">Select all</FieldLabel>
         </FieldContent>
       </Field>
       {#each NOTIFICATIONS as n (n.id)}
         <Field orientation="horizontal">
-          <Checkbox id={`notify-${n.id}`} checked={checked[n.id]} onCheckedChange={
-              (d: CheckedChange) => handleToggle(n.id, d.checked === true)
-            } />
+          <Checkbox
+            id={`notify-${n.id}`}
+            checked={checked[n.id]}
+            onCheckedChange={(d: CheckedChange) =>
+              handleToggle(n.id, d.checked === true)
+            }
+          />
           <FieldContent>
             <FieldLabel for={`notify-${n.id}`}>
               {n.label}
@@ -107,8 +112,6 @@
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      Save Preferences
-    </Button>
+    <Button sx={styles.button}>Save Preferences</Button>
   </CardFooter>
 </Card>

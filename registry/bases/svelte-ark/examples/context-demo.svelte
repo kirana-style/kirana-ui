@@ -1,6 +1,10 @@
 <script lang="ts">
   import { Button } from "../ui/button"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../ui/hover-card"
   import { Progress } from "../ui/progress"
   import { css } from "@kirana-style/core"
   import { theme } from "../../../core/tokens"
@@ -88,9 +92,7 @@
       </HoverCardTrigger>
       <HoverCardContent sx={styles.hoverCardContent}>
         <div sx={styles.div2}>
-          <span sx={styles.span}>
-            Context
-          </span>
+          <span sx={styles.span}>Context</span>
           <span sx={styles.span2}>
             {formatTokens(used)} / {formatTokens(usage.limit)}
           </span>

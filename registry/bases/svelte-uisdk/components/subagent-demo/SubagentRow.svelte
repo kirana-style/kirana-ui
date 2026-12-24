@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Trace,
     TraceCollapsible,
@@ -12,7 +11,10 @@
   import SubagentLine from "./SubagentLine.svelte"
   import type { Part } from "./types"
 
-  let { part, streaming }: {
+  let {
+    part,
+    streaming,
+  }: {
     part: Extract<Part, { type: "tool-researchAgent" }>
     streaming: boolean
   } = $props()
@@ -31,30 +33,35 @@
   const running = $derived.by(
     () => !done && part.state !== "output-error" && streaming
   )
-  const parts = $derived.by(() => part.state === "output-available" ? part.output.parts : []
+  const parts = $derived.by(() =>
+    part.state === "output-available" ? part.output.parts : []
   )
-  const report = $derived.by(() => parts
+  const report = $derived.by(() =>
+    parts
       .map((agentPart) => (agentPart.type === "text" ? agentPart.text : ""))
       .join("")
   )
 </script>
 
 {#if parts.length === 0}
-  <SubagentLine done={done} running={running} />
+  <SubagentLine {done} {running} />
 {:else}
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
-      <SubagentLine done={done} running={running} />
+      <SubagentLine {done} {running} />
     </TraceCollapsibleTrigger>
-    <TraceCollapsibleContent keepMounted sx={styles.subagentRowTraceCollapsibleContent}>
+    <TraceCollapsibleContent
+      keepMounted
+      sx={styles.subagentRowTraceCollapsibleContent}
+    >
       <Trace>
-        {#each parts as agentPart (
-            agentPart.type === 'tool-runCommand'
-              ? agentPart.toolCallId
-              : undefined
-          )}
-          {#if agentPart.type === 'tool-runCommand'}
-            <StepRow part={agentPart} running={running} />
+        {#each
+          parts as agentPart (agentPart.type === "tool-runCommand"
+            ? agentPart.toolCallId
+            : undefined)
+        }
+          {#if agentPart.type === "tool-runCommand"}
+            <StepRow part={agentPart} {running} />
           {/if}
         {/each}
       </Trace>

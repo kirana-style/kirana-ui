@@ -9,7 +9,14 @@
     {#snippet asChild(props)}
       <a {...props()} href="#link">
         Open Link
-        <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowUpRightIcon"
+          tabler="IconArrowUpRight"
+          hugeicons="ArrowUpRightIcon"
+          phosphor="ArrowUpRightIcon"
+          remixicon="RiArrowRightUpLine"
+          data-icon="inline-end"
+        />
       </a>
     {/snippet}
   </Badge>

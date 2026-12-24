@@ -50,22 +50,27 @@
       <ItemMedia>
         <Avatar sx={styles.size10}>
           <AvatarImage src="https://github.com/evilrabbit.png" />
-          <AvatarFallback>
-            ER
-          </AvatarFallback>
+          <AvatarFallback>ER</AvatarFallback>
         </Avatar>
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          Evil Rabbit
-        </ItemTitle>
-        <ItemDescription>
-          Last seen 5 months ago
-        </ItemDescription>
+        <ItemTitle>Evil Rabbit</ItemTitle>
+        <ItemDescription>Last seen 5 months ago</ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button size="icon-sm" variant="outline" sx={styles.roundedFull} aria-label="Invite">
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <Button
+          size="icon-sm"
+          variant="outline"
+          sx={styles.roundedFull}
+          aria-label="Invite"
+        >
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </Button>
       </ItemActions>
     </Item>
@@ -73,37 +78,33 @@
       <ItemMedia>
         <div sx={styles.flexSpaceX2DataSlotAvata}>
           <Avatar sx={styles.hiddenSmFlex}>
-            <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
           <Avatar sx={styles.hiddenSmFlex}>
-            <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-            <AvatarFallback>
-              LR
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/maxleiter.png"
+              alt="@maxleiter"
+            />
+            <AvatarFallback>LR</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </div>
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          No Team Members
-        </ItemTitle>
+        <ItemTitle>No Team Members</ItemTitle>
         <ItemDescription>
           Invite your team to collaborate on this project.
         </ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button size="sm" variant="outline">
-          Invite
-        </Button>
+        <Button size="sm" variant="outline">Invite</Button>
       </ItemActions>
     </Item>
   </div>

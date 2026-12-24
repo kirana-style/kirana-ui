@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<AvatarImage {...(asChild === undefined ? {} : { asChild })} data-slot="avatar-image" {...rest} sx={[avatar.image, className as Sx]} />
+<AvatarImage
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="avatar-image"
+  {...rest}
+  sx={[avatar.image, className as Sx]}
+/>

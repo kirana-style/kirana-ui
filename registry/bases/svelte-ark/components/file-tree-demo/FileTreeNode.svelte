@@ -53,17 +53,41 @@
     }),
   }
 
-
-  let { node, selected, onselect }: { node: FileNode; selected: string; onselect: (path: string) => void } = $props()
+  let {
+    node,
+    selected,
+    onselect,
+  }: { node: FileNode; selected: string; onselect: (path: string) => void } =
+    $props()
 </script>
 
-{#if node.type === 'folder'}
+{#if node.type === "folder"}
   <Collapsible defaultOpen>
     <CollapsibleTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="ghost" size="sm" sx={[styles.fileTreeNodeButton, styles.fileTreeNodeTrigger]}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.fileTreeNodeIconPlaceholder} />
-          <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="ghost"
+          size="sm"
+          sx={[styles.fileTreeNodeButton, styles.fileTreeNodeTrigger]}
+        >
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={styles.fileTreeNodeIconPlaceholder}
+          />
+          <IconPlaceholder
+            lucide="FolderIcon"
+            tabler="IconFolder"
+            hugeicons="FolderIcon"
+            phosphor="FolderIcon"
+            remixicon="RiFolderLine"
+          />
           {node.name}
         </Button>
       {/snippet}
@@ -71,14 +95,28 @@
     <CollapsibleContent>
       <div sx={styles.fileTreeNodeDiv}>
         {#each node.children as child (child.path)}
-          <FileTreeNode node={child} selected={selected} {onselect} />
+          <FileTreeNode node={child} {selected} {onselect} />
         {/each}
       </div>
     </CollapsibleContent>
   </Collapsible>
 {:else}
-  <Button variant="ghost" size="sm" sx={[styles.fileTreeNodeButton, selected === node.path && styles.selected]} aria-current={selected === node.path ? 'true' : undefined} onclick={() => { onselect(node.path) }}>
-    <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
+  <Button
+    variant="ghost"
+    size="sm"
+    sx={[styles.fileTreeNodeButton, selected === node.path && styles.selected]}
+    aria-current={selected === node.path ? "true" : undefined}
+    onclick={() => {
+      onselect(node.path)
+    }}
+  >
+    <IconPlaceholder
+      lucide="FileIcon"
+      tabler="IconFile"
+      hugeicons="FileIcon"
+      phosphor="FileIcon"
+      remixicon="RiFileLine"
+    />
     {node.name}
   </Button>
 {/if}

@@ -22,17 +22,13 @@
   <CardContent>
     <Empty sx={styles.empty}>
       <EmptyHeader>
-        <EmptyTitle>
-          Get alerted for anomalies
-        </EmptyTitle>
+        <EmptyTitle>Get alerted for anomalies</EmptyTitle>
         <EmptyDescription>
           Automatically monitor your projects for anomalies and get notified.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button>
-          Upgrade to Observability Plus
-        </Button>
+        <Button>Upgrade to Observability Plus</Button>
       </EmptyContent>
     </Empty>
   </CardContent>

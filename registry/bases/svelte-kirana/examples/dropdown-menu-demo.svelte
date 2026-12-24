@@ -29,86 +29,56 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent sx={styles.dropdownMenuContent} align="start">
       <DropdownMenuGroup>
-        <DropdownMenuLabel>
-          My Account
-        </DropdownMenuLabel>
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuItem>
           Profile
-          <DropdownMenuShortcut>
-            ⇧⌘P
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
           Billing
-          <DropdownMenuShortcut>
-            ⌘B
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
           Settings
-          <DropdownMenuShortcut>
-            ⌘S
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem>
-          Team
-        </DropdownMenuItem>
+        <DropdownMenuItem>Team</DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            Invite users
-          </DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuItem>
-                Email
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Message
-              </DropdownMenuItem>
+              <DropdownMenuItem>Email</DropdownMenuItem>
+              <DropdownMenuItem>Message</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                More...
-              </DropdownMenuItem>
+              <DropdownMenuItem>More...</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
         <DropdownMenuItem>
           New Team
-          <DropdownMenuShortcut>
-            ⌘+T
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem>
-          GitHub
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Support
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled>
-          API
-        </DropdownMenuItem>
+        <DropdownMenuItem>GitHub</DropdownMenuItem>
+        <DropdownMenuItem>Support</DropdownMenuItem>
+        <DropdownMenuItem disabled>API</DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <!-- Upstream's item, in the destructive colour the maintainer keeps for it. -->
         <DropdownMenuItem variant="destructive">
           Log out
-          <DropdownMenuShortcut>
-            ⇧⌘Q
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>

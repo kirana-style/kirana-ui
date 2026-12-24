@@ -2,11 +2,16 @@
   import type { Snippet } from "svelte"
   import { ComboboxValue } from "@ui-sdk/svelte/combobox"
 
-  let { children: render }: { children?: Snippet<[any[]]> | undefined } = $props()
+  let { children: render }: { children?: Snippet<[any[]]> | undefined } =
+    $props()
 
   /** The value as a list: none, one, or a `multiple` combobox's. */
   const list = (value: unknown): unknown[] =>
-    value === undefined || value === null ? [] : Array.isArray(value) ? value : [value]
+    value === undefined || value === null
+      ? []
+      : Array.isArray(value)
+        ? value
+        : [value]
 </script>
 
 <!-- The selection, through the snippet as Base UI's value calls its children; else its labels. -->

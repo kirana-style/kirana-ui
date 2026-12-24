@@ -87,7 +87,9 @@
     () => state,
     () => barCount
   )
-  const volumeBands = $derived(demo ? fakeVolumeBands.current : realVolumeBands.current)
+  const volumeBands = $derived(
+    demo ? fakeVolumeBands.current : realVolumeBands.current
+  )
 
   const highlighted = useBarAnimator(
     () => state,
@@ -106,12 +108,24 @@
     Math.min(maxHeight, Math.max(minHeight, volume * 100 + 5))
 </script>
 
-<div data-state={state} {...rest} class={className} sx={[styles.root, centerAlign ? styles.center : styles.end, styles.box]}>
+<div
+  data-state={state}
+  {...rest}
+  class={className}
+  sx={[styles.root, centerAlign ? styles.center : styles.end, styles.box]}
+>
   {#each volumeBands as volume, index (index)}
-    <div data-highlighted={highlighted.current.includes(index)} sx={[
+    <div
+      data-highlighted={highlighted.current.includes(index)}
+      sx={[
         styles.bar,
-        state === 'speaking' && styles.speaking,
-        state === 'thinking' && highlighted.current.includes(index) && styles.thinking,
-      ]} style:height={`${heightOf(volume)}%`} style:animation-duration={state === 'thinking' ? '300ms' : undefined}></div>
+        state === "speaking" && styles.speaking,
+        state === "thinking" &&
+          highlighted.current.includes(index) &&
+          styles.thinking,
+      ]}
+      style:height={`${heightOf(volume)}%`}
+      style:animation-duration={state === "thinking" ? "300ms" : undefined}
+    ></div>
   {/each}
 </div>

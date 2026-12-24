@@ -34,17 +34,26 @@
     { length: 15 },
     (_, i) => new Date(new Date().getFullYear(), 1, 12 + i)
   )
-
 </script>
 
 <Example title="Booked Dates" {...rest} sx={className as Sx}>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="single" defaultMonth={date} selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} disabled={bookedDates} modifiers={{
-            booked: bookedDates,
-          }} modifiersClassNames={{
-            booked: styleProps(styles.booked).className ?? "",
-          }} />
+      <Calendar
+        mode="single"
+        defaultMonth={date}
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        disabled={bookedDates}
+        modifiers={{
+          booked: bookedDates,
+        }}
+        modifiersClassNames={{
+          booked: styleProps(styles.booked).className ?? "",
+        }}
+      />
     </CardContent>
   </Card>
 </Example>

@@ -19,7 +19,11 @@
   } = $props()
 </script>
 
-<FileUpload.List data-slot="file-upload-list" {...rest} sx={[fileUpload.list, className as Sx]}>
+<FileUpload.List
+  data-slot="file-upload-list"
+  {...rest}
+  sx={[fileUpload.list, className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}

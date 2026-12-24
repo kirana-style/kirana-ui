@@ -126,18 +126,32 @@
   }
 </script>
 
-<MessageScrollerItem messageId={message.id} scrollAnchor={isUserMessage ? (scrollAnchor ?? true) : scrollAnchor} sx={[isUserMessage && entrance.sx, className as Sx]}>
+<MessageScrollerItem
+  messageId={message.id}
+  scrollAnchor={isUserMessage ? (scrollAnchor ?? true) : scrollAnchor}
+  sx={[isUserMessage && entrance.sx, className as Sx]}
+>
   <Message align={isUserMessage ? "end" : "start"}>
     <MessageContent>
       {#each contentParts as part (part.key)}
         {#if part.type === "reasoning"}
           <div sx={styles.reasoning}>
             <div sx={styles.reasoningTitle}>
-              <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" />
+              <IconPlaceholder
+                lucide="BrainIcon"
+                tabler="IconBrain"
+                hugeicons="AiBrainIcon"
+                phosphor="BrainIcon"
+                remixicon="RiBrainLine"
+              />
               Reasoning
             </div>
             <div sx={styles.reasoningText}>
-              {#each paragraphsOf(part.text) as paragraph, paragraphIndex (paragraphIndex)}
+              {#each
+                paragraphsOf(
+                  part.text
+                ) as paragraph, paragraphIndex (paragraphIndex)
+              }
                 <p sx={styles.paragraph}>{paragraph}</p>
               {/each}
             </div>
@@ -145,7 +159,11 @@
         {:else}
           <Bubble variant={isUserMessage ? userVariant : assistantVariant}>
             <BubbleContent sx={styles.paragraphs}>
-              {#each paragraphsOf(part.text) as paragraph, paragraphIndex (paragraphIndex)}
+              {#each
+                paragraphsOf(
+                  part.text
+                ) as paragraph, paragraphIndex (paragraphIndex)
+              }
                 <p sx={styles.paragraph}>{paragraph}</p>
               {/each}
             </BubbleContent>

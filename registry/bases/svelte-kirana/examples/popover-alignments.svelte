@@ -16,9 +16,7 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline" size="sm">
-            Start
-          </Button>
+          <Button {...props()} variant="outline" size="sm">Start</Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent align="start" sx={styles.w40}>
@@ -28,9 +26,7 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline" size="sm">
-            Center
-          </Button>
+          <Button {...props()} variant="outline" size="sm">Center</Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent align="center" sx={styles.w40}>
@@ -40,9 +36,7 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline" size="sm">
-            End
-          </Button>
+          <Button {...props()} variant="outline" size="sm">End</Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent align="end" sx={styles.w40}>

@@ -67,10 +67,26 @@
 </script>
 
 <!-- Closed panels unmount, as Base UI's do. -->
-<NavigationMenu.Root bind:ref={root} bind:value data-slot="navigation-menu" {dir} {...rest} sx={[navigationMenu.root, className as Sx]}>
+<NavigationMenu.Root
+  bind:ref={root}
+  bind:value
+  data-slot="navigation-menu"
+  {dir}
+  {...rest}
+  sx={[navigationMenu.root, className as Sx]}
+>
   {@render children?.()}
   <div sx={[navigationMenu.positioner, navigationMenu.positionerArk]}>
     <!-- The popup clips the panel as Base UI's viewport inside it does. -->
-    <NavigationMenu.Viewport bind:ref={viewport} style={MEASURES} sx={[navigationMenu.viewport, navigationMenu.popup, navigationMenu.popupArk, popupSx]} />
+    <NavigationMenu.Viewport
+      bind:ref={viewport}
+      style={MEASURES}
+      sx={[
+        navigationMenu.viewport,
+        navigationMenu.popup,
+        navigationMenu.popupArk,
+        popupSx,
+      ]}
+    />
   </div>
 </NavigationMenu.Root>

@@ -35,6 +35,11 @@
   }
 </script>
 
-<DropdownMenu.RadioGroup data-slot="dropdown-menu-radio-group" bind:value={get, set} {...rest} sx={className as Sx}>
+<DropdownMenu.RadioGroup
+  data-slot="dropdown-menu-radio-group"
+  bind:value={get, set}
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DropdownMenu.RadioGroup>

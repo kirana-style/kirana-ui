@@ -15,7 +15,6 @@
     children,
     ...rest
   }: {
-  
     asChild?: Snippet<[PropsFn<"div">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -28,6 +27,12 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="div" data-slot="button-group-text" {...rest} sx={[buttonGroup.text, className as Sx]} child={asChild && composed}>
+<Primitive
+  as="div"
+  data-slot="button-group-text"
+  {...rest}
+  sx={[buttonGroup.text, className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={ProgressLabel} slotName="progress-label" tag="span" {...rest} sx={[progress.label, className as Sx]}>
+<UisdkPart
+  part={ProgressLabel}
+  slotName="progress-label"
+  tag="span"
+  {...rest}
+  sx={[progress.label, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

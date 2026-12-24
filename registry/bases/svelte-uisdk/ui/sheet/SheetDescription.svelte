@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={DialogDescription} slotName="sheet-description" tag="p" {...rest} sx={[sheet.description, className as Sx]}>
+<UisdkPart
+  part={DialogDescription}
+  slotName="sheet-description"
+  tag="p"
+  {...rest}
+  sx={[sheet.description, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

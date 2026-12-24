@@ -48,16 +48,32 @@
 <!-- Closed panels unmount, as Base UI's do. -->
 <NavigationMenuRoot lazyMount unmountOnExit {...rest}>
   {#snippet asChild(props)}
-    <nav {...props()} class={props().class} style={props().style} data-slot="navigation-menu" sx={[navigationMenu.root, className as Sx]}>
+    <nav
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="navigation-menu"
+      sx={[navigationMenu.root, className as Sx]}
+    >
       {@render children?.()}
-      <NavigationMenuViewportPositioner align={align}>
+      <NavigationMenuViewportPositioner {align}>
         {#snippet asChild(props)}
-          <div {...props()} class={props().class} style={props().style} sx={[navigationMenu.positioner, navigationMenu.positionerArk]}>
+          <div
+            {...props()}
+            class={props().class}
+            style={props().style}
+            sx={[navigationMenu.positioner, navigationMenu.positionerArk]}
+          >
             <!-- The viewport takes its alignment from the positioner; an `align` here would land on the
                div as HTML's presentational attribute, a `text-align`. -->
             <NavigationMenuViewport>
               {#snippet asChild(props)}
-                <div {...props()} class={props().class} style={props().style} sx={[navigationMenu.popup, navigationMenu.popupArk, popupSx]}>
+                <div
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  sx={[navigationMenu.popup, navigationMenu.popupArk, popupSx]}
+                >
                   <div bind:this={viewport} sx={navigationMenu.viewport}></div>
                 </div>
               {/snippet}

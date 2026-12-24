@@ -31,7 +31,9 @@
   {#if heading}
     <CommandGroupLabel>
       {#snippet render({ props }: { props: Record<PropertyKey, unknown> })}
-        <div {...props} data-slot={undefined} {...{ "cmdk-group-heading": "" }}>{heading}</div>
+        <div {...props} data-slot={undefined} {...{ "cmdk-group-heading": "" }}>
+          {heading}
+        </div>
       {/snippet}
     </CommandGroupLabel>
   {/if}

@@ -14,4 +14,9 @@
   } = $props()
 </script>
 
-<Input data-slot="sidebar-input" data-sidebar="input" {...rest} sx={[sidebar.input, className as Sx]} />
+<Input
+  data-slot="sidebar-input"
+  data-sidebar="input"
+  {...rest}
+  sx={[sidebar.input, className as Sx]}
+/>

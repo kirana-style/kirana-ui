@@ -95,11 +95,29 @@
           {:else if item.icon}
             <AttachmentMedia>
               {#if item.icon.lucide === "FileTextIcon"}
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="FileIcon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               {:else if item.icon.lucide === "TableIcon"}
-                <IconPlaceholder lucide="TableIcon" tabler="IconTable" hugeicons="TableIcon" phosphor="TableIcon" remixicon="RiTableLine" />
+                <IconPlaceholder
+                  lucide="TableIcon"
+                  tabler="IconTable"
+                  hugeicons="TableIcon"
+                  phosphor="TableIcon"
+                  remixicon="RiTableLine"
+                />
               {:else if item.icon.lucide === "FileCodeIcon"}
-                <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+                <IconPlaceholder
+                  lucide="FileCodeIcon"
+                  tabler="IconFileCode"
+                  hugeicons="File01Icon"
+                  phosphor="FileCodeIcon"
+                  remixicon="RiFileCodeLine"
+                />
               {/if}
             </AttachmentMedia>
           {/if}
@@ -113,7 +131,13 @@
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label={`Remove ${item.name}`}>
-              <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+              <IconPlaceholder
+                lucide="XIcon"
+                tabler="IconX"
+                hugeicons="Cancel01Icon"
+                phosphor="XIcon"
+                remixicon="RiCloseLine"
+              />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>

@@ -13,15 +13,27 @@
     children: _children,
     ...rest
   }: {
-   value: string 
+    value: string
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={Radio} slotName="radio-group-item" tag="button" value={value} {...rest} sx={[radioGroup.item, className as Sx]}>
-  <UisdkPart part={RadioIndicator} slotName="radio-group-indicator" tag="span" sx={radioGroup.indicator}>
+<UisdkPart
+  part={Radio}
+  slotName="radio-group-item"
+  tag="button"
+  {value}
+  {...rest}
+  sx={[radioGroup.item, className as Sx]}
+>
+  <UisdkPart
+    part={RadioIndicator}
+    slotName="radio-group-indicator"
+    tag="span"
+    sx={radioGroup.indicator}
+  >
     <span sx={radioGroup.dot}></span>
   </UisdkPart>
 </UisdkPart>

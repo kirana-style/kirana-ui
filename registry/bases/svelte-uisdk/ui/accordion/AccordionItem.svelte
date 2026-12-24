@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   value: string 
+    value: string
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={AccordionItem} slotName="accordion-item" tag="div" value={value} {...rest} sx={[accordion.item, className as Sx]}>
+<UisdkPart
+  part={AccordionItem}
+  slotName="accordion-item"
+  tag="div"
+  {value}
+  {...rest}
+  sx={[accordion.item, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

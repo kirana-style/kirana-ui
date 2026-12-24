@@ -27,7 +27,9 @@
   part={Tabs}
   slotName="tabs"
   {...rest}
-  onValueChange={(value: string | null) => onValueChange?.({ value: value as string })}
+  onValueChange={(value: string | null) =>
+    onValueChange?.({ value: value as string })
+  }
   sx={[tabs.root, className as Sx]}
 >
   {@render children?.()}

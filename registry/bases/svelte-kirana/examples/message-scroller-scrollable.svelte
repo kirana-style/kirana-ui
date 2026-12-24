@@ -88,8 +88,7 @@
       <CardHeader sx={styles.cardHeader}>
         <CardTitle>Scroll Status</CardTitle>
         <CardDescription>
-          Where the reader can go scroll to based on current scroll
-          position.
+          Where the reader can go scroll to based on current scroll position.
         </CardDescription>
       </CardHeader>
       <MessageScrollerProvider defaultScrollPosition="start">
@@ -98,7 +97,12 @@
             <MessageScrollerViewport>
               <MessageScrollerContent sx={styles.messageScrollerContent}>
                 {#each messages as message (message.id)}
-                  <MessageAnimated {message} scrollAnchor={message.role === "user"} userVariant="muted" assistantVariant="ghost" />
+                  <MessageAnimated
+                    {message}
+                    scrollAnchor={message.role === "user"}
+                    userVariant="muted"
+                    assistantVariant="ghost"
+                  />
                 {/each}
               </MessageScrollerContent>
             </MessageScrollerViewport>
@@ -108,8 +112,6 @@
         <ScrollStateFooter />
       </MessageScrollerProvider>
     </Card>
-    <div sx={styles.div2}>
-      Scroll the transcript to see the footer update.
-    </div>
+    <div sx={styles.div2}>Scroll the transcript to see the footer update.</div>
   </div>
 </div>

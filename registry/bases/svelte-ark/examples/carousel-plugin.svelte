@@ -45,7 +45,16 @@
 </script>
 
 <div sx={page.example}>
-  <Carousel plugins={[plugin]} sx={styles.frame10} onmouseenter={() => { plugin.stop() }} onmouseleave={() => { plugin.reset() }}>
+  <Carousel
+    plugins={[plugin]}
+    sx={styles.frame10}
+    onmouseenter={() => {
+      plugin.stop()
+    }}
+    onmouseleave={() => {
+      plugin.reset()
+    }}
+  >
     <CarouselContent>
       {#each Array.from({ length: 5 }) as _, index (index)}
         <CarouselItem>

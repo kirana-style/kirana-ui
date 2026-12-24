@@ -36,7 +36,11 @@
       </Field>
       <Field>
         <FieldLabel for="rating-form-comment">Comment</FieldLabel>
-        <Textarea id="rating-form-comment" name="comment" placeholder="What could be better?" />
+        <Textarea
+          id="rating-form-comment"
+          name="comment"
+          placeholder="What could be better?"
+        />
         <FieldDescription>Optional.</FieldDescription>
       </Field>
       <Field orientation="horizontal">

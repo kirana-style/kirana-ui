@@ -29,7 +29,9 @@
 
   const context = useDrawer()
   const axis = $derived(
-    context.swipeDirection === "down" || context.swipeDirection === "up" ? "y" : "x"
+    context.swipeDirection === "down" || context.swipeDirection === "up"
+      ? "y"
+      : "x"
   )
 </script>
 

@@ -9,7 +9,12 @@
     CommandInput,
     CommandList,
   } from "../ui/command"
-  import { containerSize, fontSize, lineHeight, space } from "../../../core/scales"
+  import {
+    containerSize,
+    fontSize,
+    lineHeight,
+    space,
+  } from "../../../core/scales"
   import { axes } from "../../../core/axes"
   import { radius, theme } from "../../../core/tokens"
   import { page } from "../../../styles/page.styles"
@@ -75,7 +80,8 @@
   const collection = $derived({
     count: shown.length,
     label: (index: number) => shown[index]?.label ?? "",
-    indexOf: (value: unknown) => shown.findIndex((command) => command.value === value),
+    indexOf: (value: unknown) =>
+      shown.findIndex((command) => command.value === value),
     scrollToIndex: (index: number) => scrollTo.current(index),
   })
 </script>
@@ -88,7 +94,8 @@
       sx={styles.framed}
       onInputValueChange={(value: string) => (query = value)}
       onSelect={(value: string) =>
-        (ran = commands.find((command) => command.value === value) ?? null)}
+        (ran = commands.find((command) => command.value === value) ?? null)
+      }
     >
       <CommandInput placeholder="Search 5,000 commands..." />
       <CommandList>

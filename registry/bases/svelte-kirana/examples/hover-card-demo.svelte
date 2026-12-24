@@ -1,7 +1,11 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
   import { Button } from "../ui/button"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../ui/hover-card"
   import {
     fontSize,
     fontWeight,
@@ -33,21 +37,13 @@
   <HoverCard openDelay={10} closeDelay={100}>
     <HoverCardTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="link">
-          Hover Here
-        </Button>
+        <Button {...props()} variant="link">Hover Here</Button>
       {/snippet}
     </HoverCardTrigger>
     <HoverCardContent sx={styles.flexW64FlexColGap05}>
-      <div sx={styles.fontSemibold}>
-        @nextjs
-      </div>
-      <div>
-        The React Framework – created and maintained by @vercel.
-      </div>
-      <div sx={styles.mt1TextXsTextMutedForegr}>
-        Joined December 2021
-      </div>
+      <div sx={styles.fontSemibold}>@nextjs</div>
+      <div>The React Framework – created and maintained by @vercel.</div>
+      <div sx={styles.mt1TextXsTextMutedForegr}>Joined December 2021</div>
     </HoverCardContent>
   </HoverCard>
 </div>

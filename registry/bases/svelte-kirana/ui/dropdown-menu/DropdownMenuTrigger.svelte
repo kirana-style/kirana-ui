@@ -21,13 +21,21 @@
 </script>
 
 {#if asChild}
-  <Menu.Trigger data-slot="dropdown-menu-trigger" {...rest} sx={className as Sx}>
+  <Menu.Trigger
+    data-slot="dropdown-menu-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {#snippet child({ props })}
       {@render asChild(propsFn({ type: "button", ...props }))}
     {/snippet}
   </Menu.Trigger>
 {:else}
-  <Menu.Trigger data-slot="dropdown-menu-trigger" {...rest} sx={className as Sx}>
+  <Menu.Trigger
+    data-slot="dropdown-menu-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {@render children?.()}
   </Menu.Trigger>
 {/if}

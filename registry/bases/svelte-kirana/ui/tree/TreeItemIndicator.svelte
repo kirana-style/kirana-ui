@@ -19,10 +19,20 @@
   } = $props()
 </script>
 
-<Tree.ItemIndicator data-slot="tree-item-indicator" {...rest} sx={[tree.indicator, className as Sx]}>
+<Tree.ItemIndicator
+  data-slot="tree-item-indicator"
+  {...rest}
+  sx={[tree.indicator, className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}
-    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+    <IconPlaceholder
+      lucide="ChevronRightIcon"
+      tabler="IconChevronRight"
+      hugeicons="ArrowRight01Icon"
+      phosphor="CaretRightIcon"
+      remixicon="RiArrowRightSLine"
+    />
   {/if}
 </Tree.ItemIndicator>

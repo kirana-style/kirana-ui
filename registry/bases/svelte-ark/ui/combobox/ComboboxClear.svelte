@@ -18,8 +18,21 @@
 
 <ComboboxClearTrigger data-slot="combobox-clear" {...rest}>
   {#snippet asChild(props)}
-    <InputGroupButton {...props()} class={props().class} style={props().style} variant="ghost" size="icon-xs" sx={[className as Sx]}>
-      <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+    <InputGroupButton
+      {...props()}
+      class={props().class}
+      style={props().style}
+      variant="ghost"
+      size="icon-xs"
+      sx={[className as Sx]}
+    >
+      <IconPlaceholder
+        lucide="XIcon"
+        tabler="IconX"
+        hugeicons="Cancel01Icon"
+        phosphor="XIcon"
+        remixicon="RiCloseLine"
+      />
     </InputGroupButton>
   {/snippet}
 </ComboboxClearTrigger>

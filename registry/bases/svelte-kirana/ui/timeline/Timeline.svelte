@@ -19,6 +19,13 @@
   } = $props()
 </script>
 
-<ol data-slot="timeline" data-orientation={orientation} data-align={align} {...rest} class={className} sx={timeline.root}>
+<ol
+  data-slot="timeline"
+  data-orientation={orientation}
+  data-align={align}
+  {...rest}
+  class={className}
+  sx={timeline.root}
+>
   {@render children?.()}
 </ol>

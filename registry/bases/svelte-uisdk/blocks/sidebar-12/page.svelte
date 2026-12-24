@@ -7,7 +7,11 @@
     BreadcrumbPage,
   } from "../../ui/breadcrumb"
   import { Separator } from "../../ui/separator"
-  import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../ui/sidebar"
+  import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+  } from "../../ui/sidebar"
   import { css } from "@kirana-style/core"
   import { radius, theme } from "../../../../core/tokens"
   import { breakpoint, space } from "../../../../core/scales"
@@ -66,9 +70,7 @@
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbPage>
-              October 2024
-            </BreadcrumbPage>
+            <BreadcrumbPage>October 2024</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

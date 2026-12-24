@@ -16,7 +16,14 @@
 
 <div sx={page.example}>
   <Toggle aria-label="Toggle bookmark" size="sm" variant="outline">
-    <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" sx={styles.groupAriaPressedToggleFi} />
+    <IconPlaceholder
+      lucide="BookmarkIcon"
+      tabler="IconBookmark"
+      hugeicons="BookmarkIcon"
+      phosphor="BookmarkIcon"
+      remixicon="RiBookmarkLine"
+      sx={styles.groupAriaPressedToggleFi}
+    />
     Bookmark
   </Toggle>
 </div>

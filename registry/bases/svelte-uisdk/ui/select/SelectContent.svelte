@@ -27,7 +27,14 @@
   }: {
     // Declared here, not imported: Vue resolves an imported props type through TypeScript's
     // JavaScript API, which TypeScript 7 does not have.
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -38,10 +45,33 @@
   } = $props()
 </script>
 
-<UisdkPart part={SelectContent} slotName="select-content" tag="div" data-align-trigger={false} side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[menuPositioner, popupMotion, menuSurface, select.content, select.popover, className as Sx]}>
+<UisdkPart
+  part={SelectContent}
+  slotName="select-content"
+  tag="div"
+  data-align-trigger={false}
+  {side}
+  {sideOffset}
+  {align}
+  {alignOffset}
+  {...rest}
+  sx={[
+    menuPositioner,
+    popupMotion,
+    menuSurface,
+    select.content,
+    select.popover,
+    className as Sx,
+  ]}
+>
   <SelectScrollButton direction="up" />
   <!-- ui-sdk's list part: the list box inside the popup, as Base UI's List is. It scrolls, not the popup, so the scroll arrows and the popup's edges stay where they are. -->
-  <UisdkPart part={SelectList} slotName="select-list" tag="div" sx={select.list}>
+  <UisdkPart
+    part={SelectList}
+    slotName="select-list"
+    tag="div"
+    sx={select.list}
+  >
     {@render children?.()}
   </UisdkPart>
   <SelectScrollButton direction="down" />

@@ -79,30 +79,31 @@ Pass the debounced value to your fetch instead of the raw input.`
   const fenceOpen = (text: string) =>
     (text.match(/^ {0,3}(?:`{3,}|~{3,})/gm)?.length ?? 0) % 2 === 1
 
-const components = {
-  code: MarkdownCode,
-  pre: MarkdownPre,
-}
+  const components = {
+    code: MarkdownCode,
+    pre: MarkdownPre,
+  }
 
-const conversation = createChat({
-  initialMessages: transcript,
-  connection,
-  threadId: "code-block-markdown",
-})
-const busy = $derived.by(
-  () => conversation.status === "submitted" || conversation.status === "streaming"
-)
+  const conversation = createChat({
+    initialMessages: transcript,
+    connection,
+    threadId: "code-block-markdown",
+  })
+  const busy = $derived.by(
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
+  )
 
-function replay() {
-  conversation.setMessages([])
-  void conversation.append(question)
-}
+  function replay() {
+    conversation.setMessages([])
+    void conversation.append(question)
+  }
 </script>
 
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -115,13 +116,19 @@ function replay() {
       {:else}
         <Message>
           <MessageContent>
-            <FenceOpen value={
+            <FenceOpen
+              value={
                 busy &&
                 message === conversation.messages.at(-1) &&
                 fenceOpen(getMessageText(message))
-              }>
+              }
+            >
               <div sx={styles.markdown}>
-                <Markdown source={getMessageText(message)} components={components} extensions={extensions} />
+                <Markdown
+                  source={getMessageText(message)}
+                  {components}
+                  {extensions}
+                />
               </div>
             </FenceOpen>
           </MessageContent>

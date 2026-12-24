@@ -19,9 +19,7 @@
 
 <div sx={page.example}>
   <FieldSet sx={styles.narrow}>
-    <FieldLegend variant="label">
-      Subscription Plan
-    </FieldLegend>
+    <FieldLegend variant="label">Subscription Plan</FieldLegend>
     <FieldDescription>
       Yearly and lifetime plans offer significant savings.
     </FieldDescription>

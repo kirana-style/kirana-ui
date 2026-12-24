@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<DropdownMenuLabel data-slot="menubar-label" {inset} {...rest} sx={[menubar.label, className as Sx]}>
+<DropdownMenuLabel
+  data-slot="menubar-label"
+  {inset}
+  {...rest}
+  sx={[menubar.label, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenuLabel>

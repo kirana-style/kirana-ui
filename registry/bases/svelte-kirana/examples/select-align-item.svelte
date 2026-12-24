@@ -39,21 +39,25 @@
   <FieldGroup sx={styles.narrow}>
     <Field orientation="horizontal">
       <FieldContent>
-        <FieldLabel for="align-item">
-          Align Item
-        </FieldLabel>
+        <FieldLabel for="align-item">Align Item</FieldLabel>
         <FieldDescription>
           Toggle to align the item with the trigger.
         </FieldDescription>
       </FieldContent>
-      <Switch id="align-item" checked={alignItemWithTrigger} onCheckedChange={(details: { checked: typeof alignItemWithTrigger }) => (alignItemWithTrigger = details.checked)} />
+      <Switch
+        id="align-item"
+        checked={alignItemWithTrigger}
+        onCheckedChange={(details: { checked: typeof alignItemWithTrigger }) =>
+          (alignItemWithTrigger = details.checked)
+        }
+      />
     </Field>
     <Field>
-      <Select items={items} defaultValue="banana">
+      <Select {items} defaultValue="banana">
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
-        <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
+        <SelectContent {alignItemWithTrigger}>
           <SelectGroup>
             {#each items as item (item.label)}
               <SelectItem value={item.value}>

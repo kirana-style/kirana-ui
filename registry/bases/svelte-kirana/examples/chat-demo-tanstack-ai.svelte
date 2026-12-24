@@ -266,7 +266,13 @@
                   }}
                   disabled={busy}
                 >
-                  <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                  <IconPlaceholder
+                    lucide="RotateCwIcon"
+                    tabler="IconRotateClockwise2"
+                    hugeicons="Rotate01Icon"
+                    phosphor="ArrowClockwiseIcon"
+                    remixicon="RiRefreshLine"
+                  />
                 </Button>
               {/snippet}
             </TooltipTrigger>
@@ -280,23 +286,36 @@
             <Empty sx={styles.empty}>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                  <IconPlaceholder
+                    lucide="MessageCircleDashedIcon"
+                    tabler="IconMessageCircle"
+                    hugeicons="BubbleChatIcon"
+                    phosphor="ChatCircleDotsIcon"
+                    remixicon="RiChat3Line"
+                  />
                 </EmptyMedia>
                 <EmptyTitle>What should we build?</EmptyTitle>
                 <EmptyDescription>
-                  The agent can read your code, run commands and make
-                  changes. Press send to start.
+                  The agent can read your code, run commands and make changes.
+                  Press send to start.
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
           {:else}
             <MessageScroller>
               <MessageScrollerViewport>
-                <MessageScrollerContent aria-busy={busy} sx={styles.messageScrollerContent}>
+                <MessageScrollerContent
+                  aria-busy={busy}
+                  sx={styles.messageScrollerContent}
+                >
                   {#each conversation.messages as message (message.id)}
                     {#if message.role === "user"}
                       <!-- Motion's `slide-up` variants there, its CSS keyframes here. -->
-                      <MessageScrollerItem messageId={message.id} scrollAnchor sx={MESSAGE_ANIMATIONS["slide-up"].sx}>
+                      <MessageScrollerItem
+                        messageId={message.id}
+                        scrollAnchor
+                        sx={MESSAGE_ANIMATIONS["slide-up"].sx}
+                      >
                         <Message align="end">
                           <MessageContent>
                             <Bubble align="end" variant="muted">
@@ -308,7 +327,9 @@
                         </Message>
                       </MessageScrollerItem>
                     {:else}
-                      {const streaming = $derived(busy && message === conversation.messages.at(-1))}
+                      {const streaming = $derived(
+                        busy && message === conversation.messages.at(-1)
+                      )}
                       {const steps = $derived(message.parts.filter(isStep))}
                       {const reply = $derived(getMessageText(message))}
                       <MessageScrollerItem messageId={message.id}>
@@ -319,13 +340,20 @@
                                 {#each steps as part, index (index)}
                                   {#if part.type === "thinking"}
                                     <!-- Thinking has no state of its own: it streams while it is the last part. -->
-                                    <ReasoningRow text={part.content} running={streaming && part === message.parts.at(-1)} />
+                                    <ReasoningRow
+                                      text={part.content}
+                                      running={
+                                        streaming &&
+                                        part === message.parts.at(-1)
+                                      }
+                                    />
                                   {:else}
                                     <ToolRow
                                       {part}
                                       result={message.parts.find(
                                         (result): result is ToolResultPart =>
-                                          result.type === "tool-result" && result.toolCallId === part.id
+                                          result.type === "tool-result" &&
+                                          result.toolCallId === part.id
                                       )}
                                       {streaming}
                                     />
@@ -352,7 +380,9 @@
             <InputGroup>
               <InputGroupTextarea
                 value={text}
-                oninput={(event: Event) => (draft = (event.currentTarget as HTMLTextAreaElement).value)}
+                oninput={(event: Event) =>
+                  (draft = (event.currentTarget as HTMLTextAreaElement).value)
+                }
                 placeholder="Ask the agent..."
                 aria-label="Message"
                 sx={styles.inputGroupTextarea}
@@ -367,29 +397,77 @@
                 <DropdownMenu>
                   <DropdownMenuTrigger>
                     {#snippet asChild(props)}
-                      <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add context" type="button" size="icon-sm" variant="outline">
-                        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                      <InputGroupButton
+                        {...props()}
+                        class={props().class}
+                        style={props().style}
+                        aria-label="Add context"
+                        type="button"
+                        size="icon-sm"
+                        variant="outline"
+                      >
+                        <IconPlaceholder
+                          lucide="PlusIcon"
+                          tabler="IconPlus"
+                          hugeicons="PlusSignIcon"
+                          phosphor="PlusIcon"
+                          remixicon="RiAddLine"
+                        />
                       </InputGroupButton>
                     {/snippet}
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                  <DropdownMenuContent
+                    align="start"
+                    side="top"
+                    sx={styles.dropdownMenuContent}
+                  >
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                      <IconPlaceholder
+                        lucide="PaperclipIcon"
+                        tabler="IconPaperclip"
+                        hugeicons="AttachmentIcon"
+                        phosphor="PaperclipIcon"
+                        remixicon="RiAttachmentLine"
+                      />
                       Add Photos & Files
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                      <IconPlaceholder
+                        lucide="TelescopeIcon"
+                        tabler="IconTelescope"
+                        hugeicons="Telescope01Icon"
+                        phosphor="BinocularsIcon"
+                        remixicon="RiSearchEyeLine"
+                      />
                       Deep Research
                     </DropdownMenuItem>
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                      <IconPlaceholder
+                        lucide="GlobeIcon"
+                        tabler="IconGlobe"
+                        hugeicons="Globe02Icon"
+                        phosphor="GlobeIcon"
+                        remixicon="RiGlobeLine"
+                      />
                       Web Search
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!canSend} sx={styles.inputGroupButton}>
-                  <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+                <InputGroupButton
+                  type="submit"
+                  variant="default"
+                  size="icon-sm"
+                  disabled={!canSend}
+                  sx={styles.inputGroupButton}
+                >
+                  <IconPlaceholder
+                    lucide="ArrowUpIcon"
+                    tabler="IconArrowUp"
+                    hugeicons="ArrowUp02Icon"
+                    phosphor="ArrowUpIcon"
+                    remixicon="RiArrowUpLine"
+                  />
                   <span sx={styles.span}>Send</span>
                 </InputGroupButton>
               </InputGroupAddon>

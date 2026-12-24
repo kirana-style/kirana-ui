@@ -59,93 +59,53 @@
   <div sx={styles.gridWFullMaxWSmGridCols2}>
     <ContextMenu>
       <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-        <span sx={styles.hiddenPointerFineInlineB}>
-          Right click (top)
-        </span>
-        <span sx={styles.hiddenPointerCoarseInlin}>
-          Long press (top)
-        </span>
+        <span sx={styles.hiddenPointerFineInlineB}>Right click (top)</span>
+        <span sx={styles.hiddenPointerCoarseInlin}>Long press (top)</span>
       </ContextMenuTrigger>
       <ContextMenuContent side="top">
         <ContextMenuGroup>
-          <ContextMenuItem>
-            Back
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Forward
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-          </ContextMenuItem>
+          <ContextMenuItem>Back</ContextMenuItem>
+          <ContextMenuItem>Forward</ContextMenuItem>
+          <ContextMenuItem>Reload</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
     <ContextMenu>
       <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-        <span sx={styles.hiddenPointerFineInlineB}>
-          Right click (right)
-        </span>
-        <span sx={styles.hiddenPointerCoarseInlin}>
-          Long press (right)
-        </span>
+        <span sx={styles.hiddenPointerFineInlineB}>Right click (right)</span>
+        <span sx={styles.hiddenPointerCoarseInlin}>Long press (right)</span>
       </ContextMenuTrigger>
       <ContextMenuContent side="right">
         <ContextMenuGroup>
-          <ContextMenuItem>
-            Back
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Forward
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-          </ContextMenuItem>
+          <ContextMenuItem>Back</ContextMenuItem>
+          <ContextMenuItem>Forward</ContextMenuItem>
+          <ContextMenuItem>Reload</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
     <ContextMenu>
       <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-        <span sx={styles.hiddenPointerFineInlineB}>
-          Right click (bottom)
-        </span>
-        <span sx={styles.hiddenPointerCoarseInlin}>
-          Long press (bottom)
-        </span>
+        <span sx={styles.hiddenPointerFineInlineB}>Right click (bottom)</span>
+        <span sx={styles.hiddenPointerCoarseInlin}>Long press (bottom)</span>
       </ContextMenuTrigger>
       <ContextMenuContent side="bottom">
         <ContextMenuGroup>
-          <ContextMenuItem>
-            Back
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Forward
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-          </ContextMenuItem>
+          <ContextMenuItem>Back</ContextMenuItem>
+          <ContextMenuItem>Forward</ContextMenuItem>
+          <ContextMenuItem>Reload</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
     <ContextMenu>
       <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-        <span sx={styles.hiddenPointerFineInlineB}>
-          Right click (left)
-        </span>
-        <span sx={styles.hiddenPointerCoarseInlin}>
-          Long press (left)
-        </span>
+        <span sx={styles.hiddenPointerFineInlineB}>Right click (left)</span>
+        <span sx={styles.hiddenPointerCoarseInlin}>Long press (left)</span>
       </ContextMenuTrigger>
       <ContextMenuContent side="left">
         <ContextMenuGroup>
-          <ContextMenuItem>
-            Back
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Forward
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-          </ContextMenuItem>
+          <ContextMenuItem>Back</ContextMenuItem>
+          <ContextMenuItem>Forward</ContextMenuItem>
+          <ContextMenuItem>Reload</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

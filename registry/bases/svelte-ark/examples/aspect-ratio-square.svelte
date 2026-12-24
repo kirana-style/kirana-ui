@@ -33,6 +33,10 @@
 
 <div sx={page.example}>
   <AspectRatio ratio={1 / 1} sx={styles.wFullMaxW12RemRoundedLgB}>
-    <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.roundedLgObjectCoverGray} />
+    <img
+      src="https://avatar.vercel.sh/shadcn1"
+      alt="Photo"
+      sx={styles.roundedLgObjectCoverGray}
+    />
   </AspectRatio>
 </div>

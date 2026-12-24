@@ -4,8 +4,18 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty"
-  import { FileUpload, FileUploadDropzone, FileUploadList, FileUploadTrigger } from "../ui/file-upload"
+  import {
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+  } from "../ui/empty"
+  import {
+    FileUpload,
+    FileUploadDropzone,
+    FileUploadList,
+    FileUploadTrigger,
+  } from "../ui/file-upload"
 
   const styles = {
     upload: css({ maxWidth: containerSize.sm }),
@@ -17,7 +27,13 @@
     <FileUploadDropzone aria-label="Upload receipts">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconPlaceholder lucide="UploadCloudIcon" tabler="IconCloudUpload" hugeicons="CloudUploadIcon" phosphor="CloudArrowUpIcon" remixicon="RiUploadCloudLine" />
+          <IconPlaceholder
+            lucide="UploadCloudIcon"
+            tabler="IconCloudUpload"
+            hugeicons="CloudUploadIcon"
+            phosphor="CloudArrowUpIcon"
+            remixicon="RiUploadCloudLine"
+          />
         </EmptyMedia>
         <EmptyTitle>Drop your receipts here</EmptyTitle>
         <EmptyDescription>Or choose them from your device.</EmptyDescription>

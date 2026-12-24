@@ -44,43 +44,32 @@
 <div sx={page.example}>
   <div sx={styles.list}>
     <Bubble>
-      <BubbleContent>
-        This is the default primary bubble.
-      </BubbleContent>
+      <BubbleContent>This is the default primary bubble.</BubbleContent>
     </Bubble>
     <Bubble variant="secondary" align="end">
-      <BubbleContent>
-        This is the secondary variant.
-      </BubbleContent>
+      <BubbleContent>This is the secondary variant.</BubbleContent>
     </Bubble>
     <Bubble variant="muted">
       <BubbleContent>
         This one is muted. It uses a lower emphasis color for the chat bubble.
       </BubbleContent>
       <BubbleReactions role="img" aria-label="Reaction: thumbs up">
-        <span>
-          👍
-        </span>
+        <span>👍</span>
       </BubbleReactions>
     </Bubble>
     <Bubble variant="tinted" align="end">
       <BubbleContent>
-        This one is tinted. The tint is a softer color derived from the primary color.
+        This one is tinted. The tint is a softer color derived from the primary
+        color.
       </BubbleContent>
     </Bubble>
     <Bubble variant="outline">
-      <BubbleContent>
-        We can also use an outlined variant.
-      </BubbleContent>
+      <BubbleContent>We can also use an outlined variant.</BubbleContent>
     </Bubble>
     <Bubble variant="destructive" align="end">
-      <BubbleContent>
-        Or a destructive variant with a reaction.
-      </BubbleContent>
+      <BubbleContent>Or a destructive variant with a reaction.</BubbleContent>
       <BubbleReactions role="img" aria-label="Reaction: fire">
-        <span>
-          🔥
-        </span>
+        <span>🔥</span>
       </BubbleReactions>
     </Bubble>
     <Bubble variant="ghost">
@@ -88,20 +77,18 @@
         <div sx={styles.markdown}>
           <p>
             Ghost bubbles work for assistant text,
-            <strong sx={styles.strong}>
-              markdown
-            </strong>
+            <strong sx={styles.strong}>markdown</strong>
             , and other content that should not be framed.
           </p>
           <p>
-            This is perfect for assistant messages that should not have a frame and can take the full width of the container. You can also render
-            <code sx={styles.code}>
-              code
-            </code>
+            This is perfect for assistant messages that should not have a frame
+            and can take the full width of the container. You can also render
+            <code sx={styles.code}>code</code>
             in it.
           </p>
           <p>
-            Ghost bubbles are full width and can take the full width of the container.
+            Ghost bubbles are full width and can take the full width of the
+            container.
           </p>
         </div>
       </BubbleContent>

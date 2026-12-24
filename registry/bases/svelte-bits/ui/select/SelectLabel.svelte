@@ -19,6 +19,10 @@
   } = $props()
 </script>
 
-<Select.GroupHeading data-slot="select-label" {...rest} sx={[menuLabel, select.label, className as Sx]}>
+<Select.GroupHeading
+  data-slot="select-label"
+  {...rest}
+  sx={[menuLabel, select.label, className as Sx]}
+>
   {@render children?.()}
 </Select.GroupHeading>

@@ -19,19 +19,13 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker variant="separator">
-      <MarkerContent>
-        Today
-      </MarkerContent>
+      <MarkerContent>Today</MarkerContent>
     </Marker>
     <Marker variant="separator">
-      <MarkerContent>
-        Worked for 42s
-      </MarkerContent>
+      <MarkerContent>Worked for 42s</MarkerContent>
     </Marker>
     <Marker variant="separator">
-      <MarkerContent>
-        Conversation compacted
-      </MarkerContent>
+      <MarkerContent>Conversation compacted</MarkerContent>
     </Marker>
   </div>
 </div>

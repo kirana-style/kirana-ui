@@ -50,7 +50,7 @@
           <div sx={styles.pageDiv4}>
             <ChartAreaInteractive />
           </div>
-          <DataTable data={data} />
+          <DataTable {data} />
         </div>
       </div>
     </div>

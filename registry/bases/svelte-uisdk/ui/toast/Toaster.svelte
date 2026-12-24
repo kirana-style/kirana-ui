@@ -52,7 +52,13 @@
   sx={[styles.viewport, className as Sx]}
 >
   {#snippet children(toast: { type?: string; action?: { label: string } })}
-    <UisdkPart part={Toast} slotName="toast" tag="li" style={STACK} sx={styles.root}>
+    <UisdkPart
+      part={Toast}
+      slotName="toast"
+      tag="li"
+      style={STACK}
+      sx={styles.root}
+    >
       {#snippet children(state: { front: boolean; expanded: boolean })}
         <!-- Base UI's attributes on its content: behind the front toast, and the stack expanded. -->
         <div
@@ -63,75 +69,98 @@
         >
           {#if toast.type && TYPES.includes(toast.type)}
             <span data-slot="toast-icon" sx={styles.icon}>
-        {#if toast.type === "success"}
-          <IconPlaceholder
-          lucide="CircleCheckIcon"
-          tabler="IconCircleCheck"
-          hugeicons="CheckmarkCircle02Icon"
-          phosphor="CheckCircleIcon"
-          remixicon="RiCheckboxCircleLine"
-          sx={styles.iconSuccess}
-          aria-hidden="true"
-          />
-        {:else if toast.type === "info"}
-          <IconPlaceholder
-          lucide="InfoIcon"
-          tabler="IconInfoCircle"
-          hugeicons="InformationCircleIcon"
-          phosphor="InfoIcon"
-          remixicon="RiInformationLine"
-          sx={styles.iconInfo}
-          aria-hidden="true"
-          />
-        {:else if toast.type === "warning"}
-          <IconPlaceholder
-          lucide="TriangleAlertIcon"
-          tabler="IconAlertTriangle"
-          hugeicons="Alert02Icon"
-          phosphor="WarningIcon"
-          remixicon="RiErrorWarningLine"
-          sx={styles.iconWarning}
-          aria-hidden="true"
-          />
-        {:else if toast.type === "error"}
-          <IconPlaceholder
-          lucide="OctagonXIcon"
-          tabler="IconAlertOctagon"
-          hugeicons="MultiplicationSignCircleIcon"
-          phosphor="XCircleIcon"
-          remixicon="RiCloseCircleLine"
-          sx={styles.iconError}
-          aria-hidden="true"
-          />
-        {:else if toast.type === "loading"}
-          <IconPlaceholder
-          lucide="Loader2Icon"
-          tabler="IconLoader"
-          hugeicons="Loading03Icon"
-          phosphor="SpinnerIcon"
-          remixicon="RiLoaderLine"
-          sx={styles.iconLoading}
-          aria-hidden="true"
-          />
-        {/if}
+              {#if toast.type === "success"}
+                <IconPlaceholder
+                  lucide="CircleCheckIcon"
+                  tabler="IconCircleCheck"
+                  hugeicons="CheckmarkCircle02Icon"
+                  phosphor="CheckCircleIcon"
+                  remixicon="RiCheckboxCircleLine"
+                  sx={styles.iconSuccess}
+                  aria-hidden="true"
+                />
+              {:else if toast.type === "info"}
+                <IconPlaceholder
+                  lucide="InfoIcon"
+                  tabler="IconInfoCircle"
+                  hugeicons="InformationCircleIcon"
+                  phosphor="InfoIcon"
+                  remixicon="RiInformationLine"
+                  sx={styles.iconInfo}
+                  aria-hidden="true"
+                />
+              {:else if toast.type === "warning"}
+                <IconPlaceholder
+                  lucide="TriangleAlertIcon"
+                  tabler="IconAlertTriangle"
+                  hugeicons="Alert02Icon"
+                  phosphor="WarningIcon"
+                  remixicon="RiErrorWarningLine"
+                  sx={styles.iconWarning}
+                  aria-hidden="true"
+                />
+              {:else if toast.type === "error"}
+                <IconPlaceholder
+                  lucide="OctagonXIcon"
+                  tabler="IconAlertOctagon"
+                  hugeicons="MultiplicationSignCircleIcon"
+                  phosphor="XCircleIcon"
+                  remixicon="RiCloseCircleLine"
+                  sx={styles.iconError}
+                  aria-hidden="true"
+                />
+              {:else if toast.type === "loading"}
+                <IconPlaceholder
+                  lucide="Loader2Icon"
+                  tabler="IconLoader"
+                  hugeicons="Loading03Icon"
+                  phosphor="SpinnerIcon"
+                  remixicon="RiLoaderLine"
+                  sx={styles.iconLoading}
+                  aria-hidden="true"
+                />
+              {/if}
             </span>
           {/if}
           <div sx={styles.body}>
-            <UisdkPart part={ToastTitle} slotName="toast-title" sx={styles.title} />
-            <UisdkPart part={ToastDescription} slotName="toast-description" sx={styles.description} />
+            <UisdkPart
+              part={ToastTitle}
+              slotName="toast-title"
+              sx={styles.title}
+            />
+            <UisdkPart
+              part={ToastDescription}
+              slotName="toast-description"
+              sx={styles.description}
+            />
           </div>
           {#if toast.action}
             <UisdkPart part={ToastAction} slotName="toast-action" tag="button">
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline" size="sm" sx={styles.action}>
+                <Button
+                  {...props()}
+                  variant="outline"
+                  size="sm"
+                  sx={styles.action}
+                >
                   {toast.action?.label}
                 </Button>
               {/snippet}
             </UisdkPart>
           {/if}
-          <UisdkPart part={ToastClose} slotName="toast-close" tag="button" aria-label="Close toast">
+          <UisdkPart
+            part={ToastClose}
+            slotName="toast-close"
+            tag="button"
+            aria-label="Close toast"
+          >
             {#snippet asChild(props)}
-              <Button {...props()} variant="ghost" size="icon-sm" sx={styles.close}>
+              <Button
+                {...props()}
+                variant="ghost"
+                size="icon-sm"
+                sx={styles.close}
+              >
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"

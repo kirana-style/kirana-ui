@@ -153,18 +153,22 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Contribution History
-    </CardTitle>
-    <CardDescription>
-      Last 6 months of activity
-    </CardDescription>
+    <CardTitle>Contribution History</CardTitle>
+    <CardDescription>Last 6 months of activity</CardDescription>
   </CardHeader>
   <CardContent>
-    <div sx={styles.div} role="img" aria-label="Last 6 months of contribution activity">
+    <div
+      sx={styles.div}
+      role="img"
+      aria-label="Last 6 months of contribution activity"
+    >
       {#each chartData as item, index (item.month)}
         <div sx={styles.div2}>
-          <div data-index={index} sx={styles.div3} style:height={`${(item.amount / maxAmount) * 100}%`}></div>
+          <div
+            data-index={index}
+            sx={styles.div3}
+            style:height={`${(item.amount / maxAmount) * 100}%`}
+          ></div>
           <span sx={styles.span}>
             {item.month}
           </span>
@@ -179,12 +183,8 @@
           <ItemDescription sx={styles.itemDescription}>
             Upcoming
           </ItemDescription>
-          <span sx={styles.span2}>
-            May 2024
-          </span>
-          <span sx={styles.span3}>
-            Scheduled
-          </span>
+          <span sx={styles.span2}>May 2024</span>
+          <span sx={styles.span3}>Scheduled</span>
         </ItemContent>
       </Item>
       <Item variant="muted" sx={styles.item2}>
@@ -192,19 +192,13 @@
           <ItemDescription sx={styles.itemDescription2}>
             Savings Plan
           </ItemDescription>
-          <span sx={styles.span4}>
-            Accelerated
-          </span>
-          <span sx={styles.span5}>
-            Recurring
-          </span>
+          <span sx={styles.span4}>Accelerated</span>
+          <span sx={styles.span5}>Recurring</span>
         </ItemContent>
       </Item>
     </div>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      View Full Report
-    </Button>
+    <Button sx={styles.button}>View Full Report</Button>
   </CardFooter>
 </Card>

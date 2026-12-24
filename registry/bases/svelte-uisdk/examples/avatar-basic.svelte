@@ -12,9 +12,11 @@
 
 <div sx={page.example}>
   <Avatar>
-    <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" sx={styles.avatarDemoAvatarImage} />
-    <AvatarFallback>
-      CN
-    </AvatarFallback>
+    <AvatarImage
+      src={"/avatars/kirana.png"}
+      alt="@kirana"
+      sx={styles.avatarDemoAvatarImage}
+    />
+    <AvatarFallback>CN</AvatarFallback>
   </Avatar>
 </div>

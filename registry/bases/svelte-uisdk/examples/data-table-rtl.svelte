@@ -15,7 +15,7 @@
     sortFn_alphanumeric,
     sortFn_text,
     tableFeatures,
-    } from "@tanstack/svelte-table"
+  } from "@tanstack/svelte-table"
 
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { useTranslation } from "../components/language-selector"
@@ -209,7 +209,6 @@
     },
   }
 
-
   // New in v9: declare the features this table uses — anything you don't
   // register is tree-shaken out of the bundle.
   const features = tableFeatures({
@@ -318,22 +317,50 @@
         oninput={(event: Event) =>
           table
             .getColumn("email")
-            ?.setFilterValue((event.currentTarget as HTMLInputElement).value)}
+            ?.setFilterValue((event.currentTarget as HTMLInputElement).value)
+        }
         sx={styles.input}
       />
       <DropdownMenu>
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="outline"
+              sx={styles.button}
+            >
               {t.columns}
-              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+              <IconPlaceholder
+                lucide="ChevronDownIcon"
+                tabler="IconChevronDown"
+                hugeicons="ArrowDown01Icon"
+                phosphor="CaretDownIcon"
+                remixicon="RiArrowDownSLine"
+              />
             </Button>
           {/snippet}
         </DropdownMenuTrigger>
-        <DropdownMenuContent {align} data-lang={translation.dir === "rtl" ? translation.language : undefined}>
+        <DropdownMenuContent
+          {align}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <DropdownMenuGroup>
-            {#each table.getAllColumns().filter((column) => column.getCanHide()) as column (column.id)}
-              <DropdownMenuCheckboxItem sx={styles.dropdownMenuCheckboxItem} bind:checked={() => column.getIsVisible(), (value) => column.toggleVisibility(!!value)}>
+            {#each
+              table
+                .getAllColumns()
+                .filter((column) => column.getCanHide()) as column (column.id)
+            }
+              <DropdownMenuCheckboxItem
+                sx={styles.dropdownMenuCheckboxItem}
+                bind:checked={
+                  () => column.getIsVisible(),
+                  (value) => column.toggleVisibility(!!value)
+                }
+              >
                 {column.id}
               </DropdownMenuCheckboxItem>
             {/each}
@@ -349,29 +376,49 @@
               {#each headerGroup.headers as header (header.id)}
                 <TableHead>
                   {#if !header.isPlaceholder}
-                  {#if header.column.id === "select"}
-                    <Checkbox
-                      checked={table.getIsAllPageRowsSelected()
-                        ? true
-                        : table.getIsSomePageRowsSelected()
-                          ? "indeterminate"
-                          : false}
-                      aria-label={t.selectAll}
-                      onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-                        table.toggleAllPageRowsSelected(details.checked === true)}
-                    />
-                  {:else if header.column.id === "email"}
-                    <Button variant="ghost" onclick={() => header.column.toggleSorting(header.column.getIsSorted() === "asc")}>
-                      {t.email}
-                      <IconPlaceholder lucide="ArrowUpDownIcon" tabler="IconArrowsSort" hugeicons="ArrowUpDownIcon" phosphor="ArrowsDownUpIcon" remixicon="RiArrowUpDownLine" />
-                    </Button>
-                  {:else if header.column.id === "amount"}
-                    <div sx={styles.div3}>{t.amount}</div>
-                  {:else if header.column.id === "status"}
-                    {t.status}
-                  {:else}
-                    <FlexRender {header} />
-                  {/if}
+                    {#if header.column.id === "select"}
+                      <Checkbox
+                        checked={
+                          table.getIsAllPageRowsSelected()
+                            ? true
+                            : table.getIsSomePageRowsSelected()
+                              ? "indeterminate"
+                              : false
+                        }
+                        aria-label={t.selectAll}
+                        onCheckedChange={(details: {
+                          checked: boolean | "indeterminate"
+                        }) =>
+                          table.toggleAllPageRowsSelected(
+                            details.checked === true
+                          )
+                        }
+                      />
+                    {:else if header.column.id === "email"}
+                      <Button
+                        variant="ghost"
+                        onclick={() =>
+                          header.column.toggleSorting(
+                            header.column.getIsSorted() === "asc"
+                          )
+                        }
+                      >
+                        {t.email}
+                        <IconPlaceholder
+                          lucide="ArrowUpDownIcon"
+                          tabler="IconArrowsSort"
+                          hugeicons="ArrowUpDownIcon"
+                          phosphor="ArrowsDownUpIcon"
+                          remixicon="RiArrowUpDownLine"
+                        />
+                      </Button>
+                    {:else if header.column.id === "amount"}
+                      <div sx={styles.div3}>{t.amount}</div>
+                    {:else if header.column.id === "status"}
+                      {t.status}
+                    {:else}
+                      <FlexRender {header} />
+                    {/if}
                   {/if}
                 </TableHead>
               {/each}
@@ -381,43 +428,74 @@
         <TableBody>
           {#if table.getRowModel().rows?.length}
             {#each table.getRowModel().rows as row (row.id)}
-              <TableRow data-state={row.getIsSelected() ? "selected" : undefined}>
+              <TableRow
+                data-state={row.getIsSelected() ? "selected" : undefined}
+              >
                 {#each row.getVisibleCells() as cell (cell.id)}
                   <TableCell>
                     {#if cell.column.id === "select"}
                       <Checkbox
                         checked={row.getIsSelected()}
                         aria-label={t.selectRow}
-                        onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-                          row.toggleSelected(details.checked === true)}
+                        onCheckedChange={(details: {
+                          checked: boolean | "indeterminate"
+                        }) => row.toggleSelected(details.checked === true)}
                       />
                     {:else if cell.column.id === "status"}
                       <div sx={styles.div}>{statuses[row.original.status]}</div>
                     {:else if cell.column.id === "email"}
                       <div sx={styles.div2}>{row.getValue("email")}</div>
                     {:else if cell.column.id === "amount"}
-                      <div sx={styles.div4}>{formatted(row.original.amount)}</div>
+                      <div sx={styles.div4}>
+                        {formatted(row.original.amount)}
+                      </div>
                     {:else if cell.column.id === "actions"}
                       <DropdownMenu>
                         <DropdownMenuTrigger>
                           {#snippet asChild(props)}
-                            <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon-xs">
+                            <Button
+                              {...props()}
+                              class={props().class}
+                              style={props().style}
+                              variant="ghost"
+                              size="icon-xs"
+                            >
                               <span sx={styles.span}>{t.openMenu}</span>
-                              <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+                              <IconPlaceholder
+                                lucide="MoreHorizontalIcon"
+                                tabler="IconDots"
+                                hugeicons="MoreHorizontalCircle01Icon"
+                                phosphor="DotsThreeOutlineIcon"
+                                remixicon="RiMoreLine"
+                              />
                             </Button>
                           {/snippet}
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent {align} data-lang={translation.dir === "rtl" ? translation.language : undefined} sx={styles.dropdownMenuContent}>
+                        <DropdownMenuContent
+                          {align}
+                          data-lang={
+                            translation.dir === "rtl"
+                              ? translation.language
+                              : undefined
+                          }
+                          sx={styles.dropdownMenuContent}
+                        >
                           <DropdownMenuGroup>
                             <DropdownMenuLabel>{t.actions}</DropdownMenuLabel>
-                            <DropdownMenuItem onclick={() => copy(row.original.id)}>
+                            <DropdownMenuItem
+                              onclick={() => copy(row.original.id)}
+                            >
                               {t.copyPaymentId}
                             </DropdownMenuItem>
                           </DropdownMenuGroup>
                           <DropdownMenuSeparator />
                           <DropdownMenuGroup>
-                            <DropdownMenuItem>{t.viewCustomer}</DropdownMenuItem>
-                            <DropdownMenuItem>{t.viewPaymentDetails}</DropdownMenuItem>
+                            <DropdownMenuItem>
+                              {t.viewCustomer}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              {t.viewPaymentDetails}
+                            </DropdownMenuItem>
                           </DropdownMenuGroup>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -440,13 +518,24 @@
     </div>
     <div sx={styles.div8}>
       <div sx={styles.div9}>
-        {table.getFilteredSelectedRowModel().rows.length} {t.rowsSelected} {table.getFilteredRowModel().rows.length} {t.rowsSelectedSuffix}
+        {table.getFilteredSelectedRowModel().rows.length} {t.rowsSelected}
+        {table.getFilteredRowModel().rows.length} {t.rowsSelectedSuffix}
       </div>
       <div sx={styles.div10}>
-        <Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
+        >
           {t.previous}
         </Button>
-        <Button variant="outline" size="sm" onclick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+        <Button
+          variant="outline"
+          size="sm"
+          onclick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
+        >
           {t.next}
         </Button>
       </div>

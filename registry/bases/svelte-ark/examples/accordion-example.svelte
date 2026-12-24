@@ -315,15 +315,13 @@
   <Example title="In Card">
     <Card sx={styles.mxAutoWFullMaxWLgGap4}>
       <CardHeader>
-        <CardTitle>
-          Subscription & Billing
-        </CardTitle>
+        <CardTitle>Subscription & Billing</CardTitle>
         <CardDescription>
           Common questions about your account, plans, and payments
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Accordion multiple defaultValue={['plans']} sx={styles.inCard}>
+        <Accordion multiple defaultValue={["plans"]} sx={styles.inCard}>
           {#each accordionInCardItems as item (item.value)}
             <AccordionItem value={item.value}>
               <AccordionTrigger>
@@ -331,19 +329,24 @@
               </AccordionTrigger>
               <AccordionContent>
                 <!-- The plans' answer holds a link and a button, as upstream's. -->
-                {#if item.value === 'plans'}
+                {#if item.value === "plans"}
                   <p>
                     {item.content[0]}
                   </p>
                   <p>
-                    <a href="#">
-                      Annual billing is available
-                    </a>
-                    with a 20% discount. All plans include a 14-day free trial with no credit card required.
+                    <a href="#">Annual billing is available</a>
+                    with a 20% discount. All plans include a 14-day free trial
+                    with no credit card required.
                   </p>
                   <Button size="sm">
                     View plans
-                    <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRight01Icon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+                    <IconPlaceholder
+                      lucide="ArrowUpRightIcon"
+                      tabler="IconArrowUpRight"
+                      hugeicons="ArrowUpRight01Icon"
+                      phosphor="ArrowUpRightIcon"
+                      remixicon="RiArrowRightUpLine"
+                    />
                   </Button>
                 {:else if Array.isArray(item.content)}
                   {#each item.content as text (text)}
@@ -365,7 +368,11 @@
   <Example title="With Disabled">
     <Accordion sx={styles.framed}>
       {#each accordionWithDisabledItems as item (item.value)}
-        <AccordionItem value={item.value} disabled={item.disabled} sx={styles.framedItem}>
+        <AccordionItem
+          value={item.value}
+          disabled={item.disabled}
+          sx={styles.framedItem}
+        >
           <AccordionTrigger sx={styles.framedPart}>
             {item.trigger}
           </AccordionTrigger>

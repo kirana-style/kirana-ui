@@ -156,47 +156,38 @@
 <Card>
   <CardContent>
     <div sx={styles.ring}>
-      <ChartContainer config={chartConfig} definition={chart} ariaLabel="$24,000 saved, 80% of $30,000" initialWidth={220} height={220} sx={styles.chartContainer}>
+      <ChartContainer
+        config={chartConfig}
+        definition={chart}
+        ariaLabel="$24,000 saved, 80% of $30,000"
+        initialWidth={220}
+        height={220}
+        sx={styles.chartContainer}
+      >
         {#snippet tooltip()}
           <ChartTooltipContent hideLabel nameKey="name" />
         {/snippet}
       </ChartContainer>
       <div sx={styles.centre}>
-        <span sx={styles.total}>
-          $24,000
-        </span>
-        <span sx={styles.of}>
-          80% of $30,000
-        </span>
+        <span sx={styles.total}>$24,000</span>
+        <span sx={styles.of}>80% of $30,000</span>
       </div>
     </div>
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
     <div sx={styles.div}>
-      <span sx={styles.span}>
-        Projected Finish
-      </span>
-      <span sx={styles.span2}>
-        October 2024
-      </span>
+      <span sx={styles.span}>Projected Finish</span>
+      <span sx={styles.span2}>October 2024</span>
     </div>
     <Separator />
     <div sx={styles.div2}>
-      <span sx={styles.span3}>
-        Monthly Average
-      </span>
-      <span sx={styles.span4}>
-        $1,250
-      </span>
+      <span sx={styles.span3}>Monthly Average</span>
+      <span sx={styles.span4}>$1,250</span>
     </div>
     <Separator />
     <div sx={styles.div3}>
-      <span sx={styles.span5}>
-        Top Contributor
-      </span>
-      <span sx={styles.span6}>
-        Auto-Transfer
-      </span>
+      <span sx={styles.span5}>Top Contributor</span>
+      <span sx={styles.span6}>Auto-Transfer</span>
     </div>
   </CardFooter>
 </Card>

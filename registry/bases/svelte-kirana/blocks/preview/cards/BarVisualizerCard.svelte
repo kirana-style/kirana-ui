@@ -34,19 +34,30 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Audio Frequency Visualizer
-    </CardTitle>
+    <CardTitle>Audio Frequency Visualizer</CardTitle>
     <CardDescription>
       Real-time frequency band visualization with animated state transitions
     </CardDescription>
   </CardHeader>
   <CardContent>
-    <BarVisualizer state={state} demo barCount={20} minHeight={15} maxHeight={90} sx={styles.barVisualizer} />
+    <BarVisualizer
+      {state}
+      demo
+      barCount={20}
+      minHeight={15}
+      maxHeight={90}
+      sx={styles.barVisualizer}
+    />
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
     {#each states as option (option.value)}
-      <Button size="sm" variant={state === option.value ? 'default' : 'outline'} onclick={() => { state = option.value }}>
+      <Button
+        size="sm"
+        variant={state === option.value ? "default" : "outline"}
+        onclick={() => {
+          state = option.value
+        }}
+      >
         {option.label}
       </Button>
     {/each}

@@ -41,7 +41,10 @@
       return orientation
     },
     get options() {
-      return { ...opts, axis: (orientation === "horizontal" ? "x" : "y") as "x" | "y" }
+      return {
+        ...opts,
+        axis: (orientation === "horizontal" ? "x" : "y") as "x" | "y",
+      }
     },
     get plugins() {
       return plugins ?? []
@@ -78,7 +81,8 @@
   aria-roledescription="carousel"
   data-slot="carousel"
   {...rest}
-  class={className} sx={carousel.root}
+  class={className}
+  sx={carousel.root}
   onkeydowncapture={onkeydown}
 >
   {@render children?.()}

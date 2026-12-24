@@ -40,11 +40,11 @@
       {#snippet asChild(props)}
         <Button {...props()} variant="ghost" size="icon-sm" sx={sheet.close}>
           <IconPlaceholder
-        lucide="XIcon"
-        tabler="IconX"
-        hugeicons="Cancel01Icon"
-        phosphor="XIcon"
-        remixicon="RiCloseLine"
+            lucide="XIcon"
+            tabler="IconX"
+            hugeicons="Cancel01Icon"
+            phosphor="XIcon"
+            remixicon="RiCloseLine"
           />
           <span sx={visuallyHidden}>Close</span>
         </Button>

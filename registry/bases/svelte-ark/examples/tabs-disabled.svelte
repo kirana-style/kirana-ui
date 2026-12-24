@@ -6,12 +6,8 @@
 <div sx={page.example}>
   <Tabs defaultValue="home">
     <TabsList>
-      <TabsTrigger value="home">
-        Home
-      </TabsTrigger>
-      <TabsTrigger value="settings" disabled>
-        Disabled
-      </TabsTrigger>
+      <TabsTrigger value="home">Home</TabsTrigger>
+      <TabsTrigger value="settings" disabled>Disabled</TabsTrigger>
     </TabsList>
   </Tabs>
 </div>

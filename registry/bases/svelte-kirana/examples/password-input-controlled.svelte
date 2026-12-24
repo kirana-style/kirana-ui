@@ -10,10 +10,12 @@
 <div sx={page.example}>
   <FieldGroup sx={page.narrow}>
     <Field>
-      <FieldLabel for="password-input-controlled">
-        Wi-Fi password
-      </FieldLabel>
-      <PasswordInput id="password-input-controlled" value="sunflower-42" bind:visible />
+      <FieldLabel for="password-input-controlled">Wi-Fi password</FieldLabel>
+      <PasswordInput
+        id="password-input-controlled"
+        value="sunflower-42"
+        bind:visible
+      />
     </Field>
     <Field orientation="horizontal">
       <Checkbox

@@ -145,25 +145,53 @@
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={translation.dir === 'rtl' ? 'end' : 'start'} dir={translation.dir} sx={styles.dropdownMenuContent} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+      <DropdownMenuContent
+        align={translation.dir === "rtl" ? "end" : "start"}
+        dir={translation.dir}
+        sx={styles.dropdownMenuContent}
+        data-lang={translation.dir === "rtl" ? translation.language : undefined}
+      >
         <DropdownMenuGroup>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               {translation.t.account}
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
-              <DropdownMenuSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+              <DropdownMenuSubContent
+                dir={translation.dir}
+                data-lang={
+                  translation.dir === "rtl" ? translation.language : undefined
+                }
+              >
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+                    <IconPlaceholder
+                      lucide="UserIcon"
+                      tabler="IconUser"
+                      hugeicons="UserIcon"
+                      phosphor="UserIcon"
+                      remixicon="RiUserLine"
+                    />
                     {translation.t.profile}
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+                    <IconPlaceholder
+                      lucide="CreditCardIcon"
+                      tabler="IconCreditCard"
+                      hugeicons="CreditCardIcon"
+                      phosphor="CreditCardIcon"
+                      remixicon="RiBankCardLine"
+                    />
                     {translation.t.billing}
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="TerminalIcon" remixicon="RiSettingsLine" />
+                    <IconPlaceholder
+                      lucide="SettingsIcon"
+                      tabler="IconSettings"
+                      hugeicons="SettingsIcon"
+                      phosphor="TerminalIcon"
+                      remixicon="RiSettingsLine"
+                    />
                     {translation.t.settings}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -184,7 +212,12 @@
               {translation.t.inviteUsers}
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
-              <DropdownMenuSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+              <DropdownMenuSubContent
+                dir={translation.dir}
+                data-lang={
+                  translation.dir === "rtl" ? translation.language : undefined
+                }
+              >
                 <DropdownMenuItem>
                   {translation.t.email}
                 </DropdownMenuItem>
@@ -196,7 +229,14 @@
                     {translation.t.more}
                   </DropdownMenuSubTrigger>
                   <DropdownMenuPortal>
-                    <DropdownMenuSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+                    <DropdownMenuSubContent
+                      dir={translation.dir}
+                      data-lang={
+                        translation.dir === "rtl"
+                          ? translation.language
+                          : undefined
+                      }
+                    >
                       <DropdownMenuItem>
                         {translation.t.calendar}
                       </DropdownMenuItem>
@@ -219,9 +259,7 @@
           </DropdownMenuSub>
           <DropdownMenuItem>
             {translation.t.newTeam}
-            <DropdownMenuShortcut>
-              ⌘+T
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
@@ -229,13 +267,28 @@
           <DropdownMenuLabel>
             {translation.t.view}
           </DropdownMenuLabel>
-          <DropdownMenuCheckboxItem checked={showStatusBar} onCheckedChange={(details: { checked: typeof showStatusBar }) => (showStatusBar = details.checked)}>
+          <DropdownMenuCheckboxItem
+            checked={showStatusBar}
+            onCheckedChange={(details: { checked: typeof showStatusBar }) =>
+              (showStatusBar = details.checked)
+            }
+          >
             {translation.t.statusBar}
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={showActivityBar} onCheckedChange={(details: { checked: typeof showActivityBar }) => (showActivityBar = details.checked)}>
+          <DropdownMenuCheckboxItem
+            checked={showActivityBar}
+            onCheckedChange={(details: { checked: typeof showActivityBar }) =>
+              (showActivityBar = details.checked)
+            }
+          >
             {translation.t.activityBar}
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={showPanel} onCheckedChange={(details: { checked: typeof showPanel }) => (showPanel = details.checked)}>
+          <DropdownMenuCheckboxItem
+            checked={showPanel}
+            onCheckedChange={(details: { checked: typeof showPanel }) =>
+              (showPanel = details.checked)
+            }
+          >
             {translation.t.panel}
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
@@ -244,7 +297,12 @@
           <DropdownMenuLabel>
             {translation.t.position}
           </DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={position} onValueChange={(details: { value: typeof position }) => (position = details.value)}>
+          <DropdownMenuRadioGroup
+            value={position}
+            onValueChange={(details: { value: typeof position }) =>
+              (position = details.value)
+            }
+          >
             <DropdownMenuRadioItem value="top">
               {translation.t.top}
             </DropdownMenuRadioItem>

@@ -21,6 +21,13 @@
 </script>
 
 <!-- A closed panel leaves the page, as Base UI's does. -->
-<CollapsibleRoot {...(asChild === undefined ? {} : { asChild })} data-slot="collapsible" lazyMount unmountOnExit {...rest} sx={className as Sx}>
+<CollapsibleRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="collapsible"
+  lazyMount
+  unmountOnExit
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </CollapsibleRoot>

@@ -9,7 +9,8 @@
   import { Button } from "../button"
 
   let {
-    variant = "outline", size = "default",
+    variant = "outline",
+    size = "default",
     class: className,
     children,
     ...rest
@@ -26,7 +27,14 @@
 
 <DialogCloseTrigger data-slot="alert-dialog-cancel" {...rest}>
   {#snippet asChild(props)}
-    <Button {...props()} class={props().class} style={props().style} variant={variant} size={size} sx={[className as Sx]}>
+    <Button
+      {...props()}
+      class={props().class}
+      style={props().style}
+      {variant}
+      {size}
+      sx={[className as Sx]}
+    >
       {@render children?.()}
     </Button>
   {/snippet}

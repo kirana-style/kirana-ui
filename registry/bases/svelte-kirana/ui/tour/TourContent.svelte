@@ -6,7 +6,10 @@
   import { Tour } from "@kirana-ui/svelte/tour"
   import type { TourShownStep } from "@kirana-ui/svelte/tour"
 
-  import { backdropMotion, popupMotion } from "../../../../styles/overlay.styles"
+  import {
+    backdropMotion,
+    popupMotion,
+  } from "../../../../styles/overlay.styles"
   import { popover } from "../../../../styles/popover.styles"
   import { tour } from "../../../../styles/tour.styles"
   import type { TourStep } from "./context"
@@ -51,9 +54,22 @@
 {/snippet}
 
 <Tour.Portal>
-  <Tour.Spotlight data-slot="tour-spotlight" sx={[backdropMotion, tour.spotlight]} />
-  <Tour.Positioner {side} {align} {sideOffset} {alignOffset} sx={popover.positioner}>
-    <Tour.Popup data-slot="tour-content" {...rest} sx={[popupMotion, popover.content, tour.content, className as Sx]}>
+  <Tour.Spotlight
+    data-slot="tour-spotlight"
+    sx={[backdropMotion, tour.spotlight]}
+  />
+  <Tour.Positioner
+    {side}
+    {align}
+    {sideOffset}
+    {alignOffset}
+    sx={popover.positioner}
+  >
+    <Tour.Popup
+      data-slot="tour-content"
+      {...rest}
+      sx={[popupMotion, popover.content, tour.content, className as Sx]}
+    >
       {#snippet children(shown: TourShownStep<Step>)}
         <TourShown shown={shown as TourShownStep}>
           <Tour.Arrow data-slot="tour-arrow" sx={tour.arrow} />
@@ -63,7 +79,9 @@
             <TourHeader>
               <TourTitle>{@render text(shown.step?.title)}</TourTitle>
               {#if shown.step?.description != null}
-                <TourDescription>{@render text(shown.step.description)}</TourDescription>
+                <TourDescription>
+                  {@render text(shown.step.description)}
+                </TourDescription>
               {/if}
             </TourHeader>
             <TourFooter>

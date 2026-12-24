@@ -23,7 +23,12 @@
   <!-- Only the chosen panel is in the page, as Base UI's: Bits keeps the others, `hidden`. -->
   {#snippet child({ props })}
     {#if !props.hidden}
-      <div {...props} data-slot="tabs-content" class={className} sx={tabs.content}>
+      <div
+        {...props}
+        data-slot="tabs-content"
+        class={className}
+        sx={tabs.content}
+      >
         {@render children?.()}
       </div>
     {/if}

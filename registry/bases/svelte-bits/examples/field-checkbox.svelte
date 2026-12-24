@@ -24,22 +24,27 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.narrow}>
     <FieldSet>
-      <FieldLegend variant="label">
-        Show these items on the desktop
-      </FieldLegend>
+      <FieldLegend variant="label">Show these items on the desktop</FieldLegend>
       <FieldDescription>
         Select the items you want to show on the desktop.
       </FieldDescription>
       <FieldGroup sx={styles.gap3}>
         <Field orientation="horizontal">
           <Checkbox id="finder-pref-9k2-hard-disks-ljj" />
-          <FieldLabel for="finder-pref-9k2-hard-disks-ljj" sx={styles.normal} defaultChecked>
+          <FieldLabel
+            for="finder-pref-9k2-hard-disks-ljj"
+            sx={styles.normal}
+            defaultChecked
+          >
             Hard disks
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Checkbox id="finder-pref-9k2-external-disks-1yg" />
-          <FieldLabel for="finder-pref-9k2-external-disks-1yg" sx={styles.normal}>
+          <FieldLabel
+            for="finder-pref-9k2-external-disks-1yg"
+            sx={styles.normal}
+          >
             External disks
           </FieldLabel>
         </Field>
@@ -51,7 +56,10 @@
         </Field>
         <Field orientation="horizontal">
           <Checkbox id="finder-pref-9k2-connected-servers-6l2" />
-          <FieldLabel for="finder-pref-9k2-connected-servers-6l2" sx={styles.normal}>
+          <FieldLabel
+            for="finder-pref-9k2-connected-servers-6l2"
+            sx={styles.normal}
+          >
             Connected servers
           </FieldLabel>
         </Field>
@@ -65,7 +73,8 @@
           Sync Desktop & Documents folders
         </FieldLabel>
         <FieldDescription>
-          Your Desktop & Documents folders are being synced with iCloud Drive. You can access them from other devices.
+          Your Desktop & Documents folders are being synced with iCloud Drive.
+          You can access them from other devices.
         </FieldDescription>
       </FieldContent>
     </Field>

@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Dialog.Title data-slot="sheet-title" {...rest} sx={[sheet.title, className as Sx]}>
+<Dialog.Title
+  data-slot="sheet-title"
+  {...rest}
+  sx={[sheet.title, className as Sx]}
+>
   {@render children?.()}
 </Dialog.Title>

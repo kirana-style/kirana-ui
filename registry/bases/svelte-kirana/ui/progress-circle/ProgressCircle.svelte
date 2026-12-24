@@ -4,11 +4,16 @@
   import type { Snippet } from "svelte"
   import { Progress } from "@kirana-ui/svelte/progress"
 
-  import { progressCircle, progressCircleParts } from "../../../../styles/progress-circle.styles"
+  import {
+    progressCircle,
+    progressCircleParts,
+  } from "../../../../styles/progress-circle.styles"
   import ProgressCircleIndicator from "./ProgressCircleIndicator.svelte"
   import ProgressCircleTrack from "./ProgressCircleTrack.svelte"
 
-  type ProgressCircleVariants = NonNullable<Parameters<typeof progressCircle>[0]>
+  type ProgressCircleVariants = NonNullable<
+    Parameters<typeof progressCircle>[0]
+  >
 
   /**
    * A progress ring: draws its track and its arc, and `children` in the middle. Its other props are
@@ -42,7 +47,11 @@
   {...rest}
   sx={[progressCircleParts.scope, progressCircle({ size }), className as Sx]}
 >
-  <svg data-slot="progress-circle-svg" aria-hidden="true" sx={progressCircleParts.svg}>
+  <svg
+    data-slot="progress-circle-svg"
+    aria-hidden="true"
+    sx={progressCircleParts.svg}
+  >
     <ProgressCircleTrack />
     <ProgressCircleIndicator />
   </svg>

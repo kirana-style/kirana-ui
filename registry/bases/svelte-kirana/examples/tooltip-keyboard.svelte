@@ -11,15 +11,19 @@
     <TooltipTrigger>
       {#snippet asChild(props)}
         <Button {...props()} variant="outline" size="icon-sm">
-          <IconPlaceholder lucide="SaveIcon" tabler="IconDeviceFloppy" hugeicons="FloppyDiskIcon" phosphor="FloppyDiskIcon" remixicon="RiSaveLine" />
+          <IconPlaceholder
+            lucide="SaveIcon"
+            tabler="IconDeviceFloppy"
+            hugeicons="FloppyDiskIcon"
+            phosphor="FloppyDiskIcon"
+            remixicon="RiSaveLine"
+          />
         </Button>
       {/snippet}
     </TooltipTrigger>
     <TooltipContent>
       Save Changes
-      <Kbd>
-        S
-      </Kbd>
+      <Kbd>S</Kbd>
     </TooltipContent>
   </Tooltip>
 </div>

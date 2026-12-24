@@ -31,22 +31,37 @@
 <div sx={page.example}>
   <ButtonGroup>
     <Button variant="outline">
-      <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+      <IconPlaceholder
+        lucide="BotIcon"
+        tabler="IconRobot"
+        hugeicons="RoboticIcon"
+        phosphor="RobotIcon"
+        remixicon="RiRobotLine"
+      />
       Copilot
     </Button>
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline" size="icon" aria-label="Open Popover">
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+          <Button
+            {...props()}
+            variant="outline"
+            size="icon"
+            aria-label="Open Popover"
+          >
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+            />
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent align="end" sx={styles.roundedXlTextSm}>
         <PopoverHeader>
-          <PopoverTitle>
-            Start a new task with Copilot
-          </PopoverTitle>
+          <PopoverTitle>Start a new task with Copilot</PopoverTitle>
           <PopoverDescription>
             Describe your task in natural language.
           </PopoverDescription>
@@ -55,7 +70,11 @@
           <FieldLabel for="task" sx={visuallyHidden}>
             Task Description
           </FieldLabel>
-          <Textarea id="task" placeholder="I need to..." sx={styles.resizeNone} />
+          <Textarea
+            id="task"
+            placeholder="I need to..."
+            sx={styles.resizeNone}
+          />
           <FieldDescription>
             Copilot will open a pull request for review.
           </FieldDescription>

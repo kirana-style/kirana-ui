@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Combobox,
     ComboboxCollection,
@@ -13,7 +12,6 @@
     ComboboxSeparator,
   } from "../ui/combobox"
   import { page } from "../../../styles/page.styles"
-
 
   const timezones = [
     {
@@ -56,9 +54,7 @@
   <Combobox items={timezones}>
     <ComboboxInput placeholder="Select a timezone" />
     <ComboboxContent>
-      <ComboboxEmpty>
-        No timezones found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No timezones found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item: group, index })}
           <ComboboxGroup items={group.items}>

@@ -20,8 +20,14 @@
   const NEWLINE = "\n"
 </script>
 
-<span data-slot="code-block-line" data-variant={variant} {...rest} class={className} sx={codeBlock.line}
-  ><span data-slot="code-block-line-content" sx={codeBlock.lineContent}
-    >{#if children}{@render children()}{:else}{NEWLINE}{/if}</span
-  ></span
+<span
+  data-slot="code-block-line"
+  data-variant={variant}
+  {...rest}
+  class={className}
+  sx={codeBlock.line}
 >
+  <span data-slot="code-block-line-content" sx={codeBlock.lineContent}>
+    {#if children}{@render children()}{:else}{NEWLINE}{/if}
+  </span>
+</span>

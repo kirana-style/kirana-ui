@@ -19,7 +19,11 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.w72}>
     <Field orientation="horizontal">
-      <Checkbox id="terms-checkbox-desc" name="terms-checkbox-desc" defaultChecked />
+      <Checkbox
+        id="terms-checkbox-desc"
+        name="terms-checkbox-desc"
+        defaultChecked
+      />
       <FieldContent>
         <FieldLabel for="terms-checkbox-desc">
           Accept terms and conditions

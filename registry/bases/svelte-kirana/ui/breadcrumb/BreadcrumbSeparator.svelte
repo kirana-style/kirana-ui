@@ -16,8 +16,23 @@
   } = $props()
 </script>
 
-<li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" {...rest} class={className} sx={breadcrumb.separator}>
-  {#if children}{@render children()}{:else}
-    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+<li
+  data-slot="breadcrumb-separator"
+  role="presentation"
+  aria-hidden="true"
+  {...rest}
+  class={className}
+  sx={breadcrumb.separator}
+>
+  {#if children}
+    {@render children()}
+  {:else}
+    <IconPlaceholder
+      lucide="ChevronRightIcon"
+      tabler="IconChevronRight"
+      hugeicons="ArrowRight01Icon"
+      phosphor="CaretRightIcon"
+      remixicon="RiArrowRightSLine"
+    />
   {/if}
 </li>

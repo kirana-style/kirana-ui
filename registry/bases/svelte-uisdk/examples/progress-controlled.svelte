@@ -21,7 +21,15 @@
 
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
-    <Progress value={value} sx={styles.full} />
-    <Slider value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)} min={0} max={100} step={1} />
+    <Progress {value} sx={styles.full} />
+    <Slider
+      {value}
+      onValueChange={(details: { value: typeof value }) =>
+        (value = details.value)
+      }
+      min={0}
+      max={100}
+      step={1}
+    />
   </div>
 </div>

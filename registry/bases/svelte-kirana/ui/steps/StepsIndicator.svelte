@@ -20,15 +20,29 @@
 
 <!-- The step's mark: given no children, its number, or a check once the step is done. -->
 {#if children}
-  <Steps.Indicator data-slot="steps-indicator" {...rest} sx={[steps.indicator, className as Sx]}>
+  <Steps.Indicator
+    data-slot="steps-indicator"
+    {...rest}
+    sx={[steps.indicator, className as Sx]}
+  >
     {@render children()}
   </Steps.Indicator>
 {:else}
-  <Steps.Indicator data-slot="steps-indicator" {...rest} sx={[steps.indicator, className as Sx]}>
+  <Steps.Indicator
+    data-slot="steps-indicator"
+    {...rest}
+    sx={[steps.indicator, className as Sx]}
+  >
     {#snippet child({ props, state })}
       <span {...props}>
         {#if state.complete}
-          <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+          <IconPlaceholder
+            lucide="CheckIcon"
+            tabler="IconCheck"
+            hugeicons="Tick02Icon"
+            phosphor="CheckIcon"
+            remixicon="RiCheckLine"
+          />
         {/if}
       </span>
     {/snippet}

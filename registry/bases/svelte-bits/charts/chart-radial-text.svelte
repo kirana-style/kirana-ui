@@ -139,23 +139,31 @@
 
 <Card sx={styles.card}>
   <CardHeader sx={styles.header}>
-    <CardTitle>
-      Radial Chart - Text
-    </CardTitle>
-    <CardDescription>
-      January - June 2024
-    </CardDescription>
+    <CardTitle>Radial Chart - Text</CardTitle>
+    <CardDescription>January - June 2024</CardDescription>
   </CardHeader>
   <CardContent sx={styles.content}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Safari visitors, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.chart} />
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Safari visitors, January to June 2024"
+      initialWidth={250}
+      aspectRatio={1}
+      sx={styles.chart}
+    />
   </CardContent>
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      Showing total visitors for the last 6 months
-    </div>
+    <div sx={styles.note}>Showing total visitors for the last 6 months</div>
   </CardFooter>
 </Card>

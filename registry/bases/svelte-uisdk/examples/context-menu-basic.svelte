@@ -46,24 +46,14 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
-        <ContextMenuItem>
-          Back
-        </ContextMenuItem>
-        <ContextMenuItem disabled>
-          Forward
-        </ContextMenuItem>
-        <ContextMenuItem>
-          Reload
-        </ContextMenuItem>
+        <ContextMenuItem>Back</ContextMenuItem>
+        <ContextMenuItem disabled>Forward</ContextMenuItem>
+        <ContextMenuItem>Reload</ContextMenuItem>
       </ContextMenuGroup>
     </ContextMenuContent>
   </ContextMenu>

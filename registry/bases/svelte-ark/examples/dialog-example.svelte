@@ -61,45 +61,34 @@
       <form>
         <DialogTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Edit Profile
-            </Button>
+            <Button {...props()} variant="outline">Edit Profile</Button>
           {/snippet}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              Edit profile
-            </DialogTitle>
+            <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you're done. Your profile will be updated immediately.
+              Make changes to your profile here. Click save when you're done.
+              Your profile will be updated immediately.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>
-              <FieldLabel for="name-1">
-                Name
-              </FieldLabel>
+              <FieldLabel for="name-1">Name</FieldLabel>
               <Input id="name-1" name="name" value="Pedro Duarte" />
             </Field>
             <Field>
-              <FieldLabel for="username-1">
-                Username
-              </FieldLabel>
+              <FieldLabel for="username-1">Username</FieldLabel>
               <Input id="username-1" name="username" value="@peduarte" />
             </Field>
           </FieldGroup>
           <DialogFooter>
             <DialogClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Cancel
-                </Button>
+                <Button {...props()} variant="outline">Cancel</Button>
               {/snippet}
             </DialogClose>
-            <Button type="submit">
-              Save changes
-            </Button>
+            <Button type="submit">Save changes</Button>
           </DialogFooter>
         </DialogContent>
       </form>
@@ -110,16 +99,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Scrollable Content
-          </Button>
+          <Button {...props()} variant="outline">Scrollable Content</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Scrollable Content
-          </DialogTitle>
+          <DialogTitle>Scrollable Content</DialogTitle>
           <DialogDescription>
             This is a dialog with scrollable content.
           </DialogDescription>
@@ -127,7 +112,13 @@
         <div sx={styles.scroll}>
           {#each Array.from({ length: 10 }) as _, index (index)}
             <p sx={styles.paragraph}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+              reprehenderit in voluptate velit esse cillum dolore eu fugiat
+              nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+              sunt in culpa qui officia deserunt mollit anim id est laborum.
             </p>
           {/each}
         </div>
@@ -139,16 +130,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Sticky Footer
-          </Button>
+          <Button {...props()} variant="outline">Sticky Footer</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Scrollable Content
-          </DialogTitle>
+          <DialogTitle>Scrollable Content</DialogTitle>
           <DialogDescription>
             This is a dialog with scrollable content.
           </DialogDescription>
@@ -156,16 +143,20 @@
         <div sx={styles.scroll}>
           {#each Array.from({ length: 10 }) as _, index (index)}
             <p sx={styles.paragraph}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+              reprehenderit in voluptate velit esse cillum dolore eu fugiat
+              nulla pariatur. Excepteur sint occaecat cupidatat non proident,
+              sunt in culpa qui officia deserunt mollit anim id est laborum.
             </p>
           {/each}
         </div>
         <DialogFooter>
           <DialogClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Close
-              </Button>
+              <Button {...props()} variant="outline">Close</Button>
             {/snippet}
           </DialogClose>
         </DialogFooter>
@@ -177,16 +168,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            No Close Button
-          </Button>
+          <Button {...props()} variant="outline">No Close Button</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>
-            No Close Button
-          </DialogTitle>
+          <DialogTitle>No Close Button</DialogTitle>
           <DialogDescription>
             This dialog doesn't have a close button in the top-right corner.
           </DialogDescription>
@@ -194,9 +181,7 @@
         <DialogFooter>
           <DialogClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Close
-              </Button>
+              <Button {...props()} variant="outline">Close</Button>
             {/snippet}
           </DialogClose>
         </DialogFooter>

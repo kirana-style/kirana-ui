@@ -28,11 +28,22 @@
   {#if children}
     {@render children()}
   {:else}
-    <IconPlaceholder lucide="StarIcon" tabler="IconStar" hugeicons="StarIcon" phosphor="StarIcon" remixicon="RiStarLine" />
+    <IconPlaceholder
+      lucide="StarIcon"
+      tabler="IconStar"
+      hugeicons="StarIcon"
+      phosphor="StarIcon"
+      remixicon="RiStarLine"
+    />
   {/if}
 {/snippet}
 
-<Rating.Item data-slot="rating-item" {place} {...rest} sx={[ratingItem.item, className as Sx]}>
+<Rating.Item
+  data-slot="rating-item"
+  {place}
+  {...rest}
+  sx={[ratingItem.item, className as Sx]}
+>
   {@render icon()}
   <span data-slot="rating-item-fill" aria-hidden="true" sx={ratingItem.fill}>
     {@render icon()}

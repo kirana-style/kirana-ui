@@ -9,7 +9,8 @@
   import { tabs } from "../../../../styles/tabs.styles"
 
   let {
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -22,6 +23,16 @@
   } = $props()
 </script>
 
-<TabList {...(asChild === undefined ? {} : { asChild })} data-slot="tabs-list" data-variant={variant} {...rest} sx={[tabs.list, variant === 'line' ? tabs.listLine : tabs.listDefault, className as Sx]}>
+<TabList
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="tabs-list"
+  data-variant={variant}
+  {...rest}
+  sx={[
+    tabs.list,
+    variant === "line" ? tabs.listLine : tabs.listDefault,
+    className as Sx,
+  ]}
+>
   {@render children?.()}
 </TabList>

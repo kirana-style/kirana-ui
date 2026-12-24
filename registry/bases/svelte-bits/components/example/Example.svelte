@@ -7,7 +7,8 @@
   import { example } from "../../../../styles/example.styles"
 
   let {
-    title, containerSx,
+    title,
+    containerSx,
     class: className,
     children,
     ...rest

@@ -21,6 +21,7 @@
     {checked}
     aria-label={label}
     onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-      onToggle(details.checked === true)}
+      onToggle(details.checked === true)
+    }
   />
 </div>

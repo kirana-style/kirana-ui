@@ -154,7 +154,8 @@
       tooltip: {
         ...chartTooltip,
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -162,15 +163,18 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Area Chart - Legend
-    </CardTitle>
+    <CardTitle>Area Chart - Legend</CardTitle>
     <CardDescription>
       Showing total visitors for the last 6 months
     </CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and Mobile visitors, January to June 2024" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and Mobile visitors, January to June 2024"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="line" />
       {/snippet}
@@ -184,11 +188,16 @@
       <div sx={styles.lines}>
         <div sx={styles.trend}>
           Trending up by 5.2% this month
-          <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+          <IconPlaceholder
+            lucide="TrendingUpIcon"
+            tabler="IconTrendingUp"
+            hugeicons="ChartUpIcon"
+            phosphor="TrendUpIcon"
+            remixicon="RiLineChartLine"
+            sx={styles.icon}
+          />
         </div>
-        <div sx={styles.note}>
-          January - June 2024
-        </div>
+        <div sx={styles.note}>January - June 2024</div>
       </div>
     </div>
   </CardFooter>

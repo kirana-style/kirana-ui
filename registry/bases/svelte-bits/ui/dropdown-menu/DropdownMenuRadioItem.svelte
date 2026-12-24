@@ -29,11 +29,24 @@
   } = $props()
 </script>
 
-<DropdownMenu.RadioItem data-slot="dropdown-menu-radio-item" {value} {closeOnSelect} data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuCheckableRowPadding, className as Sx]}>
+<DropdownMenu.RadioItem
+  data-slot="dropdown-menu-radio-item"
+  {value}
+  {closeOnSelect}
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuRowBase, menuCheckableRowPadding, className as Sx]}
+>
   {#snippet children({ checked })}
     <span data-slot="dropdown-menu-radio-item-indicator" sx={menuIndicator}>
       {#if checked}
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       {/if}
     </span>
     {@render rowChildren?.()}

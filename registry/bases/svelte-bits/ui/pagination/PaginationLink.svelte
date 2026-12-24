@@ -7,7 +7,8 @@
   import type { button } from "../../../../styles/button.styles"
 
   let {
-    isActive = false, size = "icon",
+    isActive = false,
+    size = "icon",
     class: className,
     children,
     ...rest
@@ -22,9 +23,20 @@
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 </script>
 
-<Button variant={isActive ? 'outline' : 'ghost'} size={size} labelText={false} sx={className as Sx}>
+<Button
+  variant={isActive ? "outline" : "ghost"}
+  {size}
+  labelText={false}
+  sx={className as Sx}
+>
   {#snippet asChild(props)}
-    <a {...props()} aria-current={isActive ? 'page' : undefined} data-slot="pagination-link" data-active={isActive || undefined} {...rest}>
+    <a
+      {...props()}
+      aria-current={isActive ? "page" : undefined}
+      data-slot="pagination-link"
+      data-active={isActive || undefined}
+      {...rest}
+    >
       {@render children?.()}
     </a>
   {/snippet}

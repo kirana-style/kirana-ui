@@ -14,4 +14,12 @@
   } = $props()
 </script>
 
-<div data-slot="separator" role="separator" aria-orientation={orientation} data-orientation={orientation} {...rest} class={className} sx={separator}></div>
+<div
+  data-slot="separator"
+  role="separator"
+  aria-orientation={orientation}
+  data-orientation={orientation}
+  {...rest}
+  class={className}
+  sx={separator}
+></div>

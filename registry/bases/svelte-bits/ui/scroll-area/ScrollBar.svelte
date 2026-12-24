@@ -16,6 +16,11 @@
   } = $props()
 </script>
 
-<ScrollArea.Scrollbar data-slot="scroll-area-scrollbar" {orientation} {...rest} sx={[scrollArea.scrollbar, className as Sx]}>
+<ScrollArea.Scrollbar
+  data-slot="scroll-area-scrollbar"
+  {orientation}
+  {...rest}
+  sx={[scrollArea.scrollbar, className as Sx]}
+>
   <ScrollArea.Thumb data-slot="scroll-area-thumb" sx={scrollArea.thumb} />
 </ScrollArea.Scrollbar>

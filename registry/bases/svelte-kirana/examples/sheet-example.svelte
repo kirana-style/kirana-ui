@@ -38,7 +38,10 @@
       textTransform: { "*": null, base: "capitalize" },
     }),
     sheetWithSidesSheetContent: css({
-      maxHeight: { '[data-side="bottom"]': "50vh", '[data-side="top"]': "50vh" },
+      maxHeight: {
+        '[data-side="bottom"]': "50vh",
+        '[data-side="top"]': "50vh",
+      },
     }),
     sheetWithSidesDiv2: css({
       scrollbarWidth: "none",
@@ -68,16 +71,12 @@
     <Sheet>
       <SheetTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open
-          </Button>
+          <Button {...props()} variant="outline">Open</Button>
         {/snippet}
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>
-            Edit profile
-          </SheetTitle>
+          <SheetTitle>Edit profile</SheetTitle>
           <SheetDescription>
             Make changes to your profile here. Click save when you're done.
           </SheetDescription>
@@ -85,28 +84,20 @@
         <div sx={styles.sheetWithFormDiv}>
           <FieldGroup>
             <Field>
-              <FieldLabel for="sheet-demo-name">
-                Name
-              </FieldLabel>
+              <FieldLabel for="sheet-demo-name">Name</FieldLabel>
               <Input id="sheet-demo-name" value="Pedro Duarte" />
             </Field>
             <Field>
-              <FieldLabel for="sheet-demo-username">
-                Username
-              </FieldLabel>
+              <FieldLabel for="sheet-demo-username">Username</FieldLabel>
               <Input id="sheet-demo-username" value="@peduarte" />
             </Field>
           </FieldGroup>
         </div>
         <SheetFooter>
-          <Button type="submit">
-            Save changes
-          </Button>
+          <Button type="submit">Save changes</Button>
           <SheetClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Close
-              </Button>
+              <Button {...props()} variant="outline">Close</Button>
             {/snippet}
           </SheetClose>
         </SheetFooter>
@@ -118,18 +109,15 @@
     <Sheet>
       <SheetTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            No Close Button
-          </Button>
+          <Button {...props()} variant="outline">No Close Button</Button>
         {/snippet}
       </SheetTrigger>
       <SheetContent showCloseButton={false}>
         <SheetHeader>
-          <SheetTitle>
-            No Close Button
-          </SheetTitle>
+          <SheetTitle>No Close Button</SheetTitle>
           <SheetDescription>
-            This sheet doesn't have a close button in the top-right corner. You can only close it using the button below.
+            This sheet doesn't have a close button in the top-right corner. You
+            can only close it using the button below.
           </SheetDescription>
         </SheetHeader>
       </SheetContent>
@@ -142,16 +130,20 @@
         <Sheet>
           <SheetTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.sheetWithSidesButton}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.sheetWithSidesButton}
+              >
                 {side}
               </Button>
             {/snippet}
           </SheetTrigger>
-          <SheetContent side={side} sx={styles.sheetWithSidesSheetContent}>
+          <SheetContent {side} sx={styles.sheetWithSidesSheetContent}>
             <SheetHeader>
-              <SheetTitle>
-                Edit profile
-              </SheetTitle>
+              <SheetTitle>Edit profile</SheetTitle>
               <SheetDescription>
                 Make changes to your profile here. Click save when you're done.
               </SheetDescription>
@@ -159,19 +151,22 @@
             <div sx={styles.sheetWithSidesDiv2}>
               {#each Array.from({ length: 10 }) as _, index (index)}
                 <p sx={styles.sheetWithSidesP}>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
+                  irure dolor in reprehenderit in voluptate velit esse cillum
+                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                  cupidatat non proident, sunt in culpa qui officia deserunt
+                  mollit anim id est laborum.
                 </p>
               {/each}
             </div>
             <SheetFooter>
-              <Button type="submit">
-                Save changes
-              </Button>
+              <Button type="submit">Save changes</Button>
               <SheetClose>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline">
-                    Cancel
-                  </Button>
+                  <Button {...props()} variant="outline">Cancel</Button>
                 {/snippet}
               </SheetClose>
             </SheetFooter>

@@ -16,7 +16,11 @@
 
   type Part = UIMessage["parts"][number]
 
-  let { part, result, live }: {
+  let {
+    part,
+    result,
+    live,
+  }: {
     part: Extract<Part, { type: "tool-call" }>
     result?: Extract<Part, { type: "tool-result" }> | undefined
     live: boolean
@@ -35,7 +39,8 @@
     () => part.state === "complete" || part.state === "error"
   )
   const failed = $derived.by(() => part.state === "error")
-  const output = $derived.by(() => part.state === "error"
+  const output = $derived.by(() =>
+    part.state === "error"
       ? result?.error
       : part.state === "complete"
         ? (part.output as { stdout: string }).stdout
@@ -46,37 +51,51 @@
 {#if done}
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
-      <TraceLine status={failed ? 'error' : undefined}>
+      <TraceLine status={failed ? "error" : undefined}>
         <TraceIcon>
-          <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          {failed ? "Failed to run" : "Ran"} {command}
-        </TraceTitle>
+        <TraceTitle>{failed ? "Failed to run" : "Ran"} {command}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.codeBlockContent}>{output}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.codeBlockContent}>
+          {output}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else if part.approval?.approved === false}
   <TraceLine>
     <TraceIcon>
-      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+      <IconPlaceholder
+        lucide="CommandIcon"
+        tabler="IconCommand"
+        hugeicons="CommandIcon"
+        phosphor="CommandIcon"
+        remixicon="RiCommandLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      Denied {command}
-    </TraceTitle>
+    <TraceTitle>Denied {command}</TraceTitle>
   </TraceLine>
 {:else}
-  <TraceLine status={live ? 'running' : 'error'}>
+  <TraceLine status={live ? "running" : "error"}>
     <TraceIcon>
-      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+      <IconPlaceholder
+        lucide="CommandIcon"
+        tabler="IconCommand"
+        hugeicons="CommandIcon"
+        phosphor="CommandIcon"
+        remixicon="RiCommandLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      {live ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{live ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

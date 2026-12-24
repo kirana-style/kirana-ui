@@ -19,7 +19,12 @@
   } = $props()
 </script>
 
-<div data-slot="color-picker-swatches" {...rest} class={className} sx={colorPicker.swatches}>
+<div
+  data-slot="color-picker-swatches"
+  {...rest}
+  class={className}
+  sx={colorPicker.swatches}
+>
   {#if children}
     {@render children()}
   {:else}

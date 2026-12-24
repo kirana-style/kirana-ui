@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { css } from "@kirana-style/core"
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import {
@@ -16,7 +15,6 @@
   import { InputGroupAddon } from "../ui/input-group"
   import { space } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-
 
   const styles = {
     w60: css({ width: { "*": null, base: space[60] } }),
@@ -63,13 +61,17 @@
   <Combobox items={timezones}>
     <ComboboxInput placeholder="Select a timezone">
       <InputGroupAddon>
-        <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+        <IconPlaceholder
+          lucide="GlobeIcon"
+          tabler="IconGlobe"
+          hugeicons="Globe02Icon"
+          phosphor="GlobeIcon"
+          remixicon="RiGlobeLine"
+        />
       </InputGroupAddon>
     </ComboboxInput>
     <ComboboxContent alignOffset={-28} sx={styles.w60}>
-      <ComboboxEmpty>
-        No timezones found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No timezones found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item: group })}
           <ComboboxGroup items={group.items}>

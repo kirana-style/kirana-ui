@@ -15,16 +15,23 @@
     children,
     ...rest
   }: {
-   value?: number | null | undefined 
+    value?: number | null | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={Progress} slotName="progress" tag="div" value={value} {...rest} sx={[progress.root, className as Sx]}>
+<UisdkPart
+  part={Progress}
+  slotName="progress"
+  tag="div"
+  {value}
+  {...rest}
+  sx={[progress.root, className as Sx]}
+>
   {@render children?.()}
-  <ProgressTrack >
-    <ProgressIndicator  />
+  <ProgressTrack>
+    <ProgressIndicator />
   </ProgressTrack>
 </UisdkPart>

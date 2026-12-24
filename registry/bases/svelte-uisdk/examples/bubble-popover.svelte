@@ -39,20 +39,30 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Bubble align="end">
-      <BubbleContent>
-        Run the build script.
-      </BubbleContent>
+      <BubbleContent>Run the build script.</BubbleContent>
     </Bubble>
     <Bubble variant="destructive">
-      <BubbleContent>
-        Failed to run the command.
-      </BubbleContent>
+      <BubbleContent>Failed to run the command.</BubbleContent>
       <BubbleReactions>
         <Popover>
           <PopoverTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon-xs" aria-label="Show error details" sx={styles.ariaExpandedTextDestruct}>
-                <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Show error details"
+                sx={styles.ariaExpandedTextDestruct}
+              >
+                <IconPlaceholder
+                  lucide="InfoIcon"
+                  tabler="IconInfoCircle"
+                  hugeicons="AlertCircleIcon"
+                  phosphor="InfoIcon"
+                  remixicon="RiInformationLine"
+                />
               </Button>
             {/snippet}
           </PopoverTrigger>

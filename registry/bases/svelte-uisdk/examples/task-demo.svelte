@@ -60,10 +60,12 @@
   function taskAt(task: (typeof TASKS)[number], done: number) {
     return {
       title: task.title[done < task.steps.length ? 0 : 1],
-      steps: task.steps.slice(0, done + 1).map(([running, finished], index) => ({
-        title: index < done ? finished : running,
-        status: index < done ? "done" : "running",
-      })),
+      steps: task.steps
+        .slice(0, done + 1)
+        .map(([running, finished], index) => ({
+          title: index < done ? finished : running,
+          status: index < done ? "done" : "running",
+        })),
     } satisfies TaskPart["data"]
   }
 
@@ -93,7 +95,8 @@
     transport,
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: ChatMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -109,7 +112,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">

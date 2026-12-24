@@ -64,7 +64,13 @@
       {#each models as model (model.name)}
         <Item variant="outline">
           <ItemHeader>
-            <img src={model.image} alt={model.name} width={128} height={128} sx={styles.aspectSquareWFullRounded} />
+            <img
+              src={model.image}
+              alt={model.name}
+              width={128}
+              height={128}
+              sx={styles.aspectSquareWFullRounded}
+            />
           </ItemHeader>
           <ItemContent>
             <ItemTitle>

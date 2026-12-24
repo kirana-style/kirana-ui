@@ -19,7 +19,12 @@
 </script>
 
 <!-- `type="auto"`: a scrollbar while there is something to scroll that way, as Base UI's. -->
-<ScrollArea.Root type="auto" data-slot="scroll-area" {...rest} sx={[scrollArea.root, className as Sx]}>
+<ScrollArea.Root
+  type="auto"
+  data-slot="scroll-area"
+  {...rest}
+  sx={[scrollArea.root, className as Sx]}
+>
   <!-- Bits UI's global, unlayered `:where([data-scroll-area-viewport])` lays the viewport out as a
        flex column, which beats any layered style: Base UI's is a block, its content as tall as it
        is, so the area overflows and scrolls. -->

@@ -17,15 +17,15 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
+      title: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown

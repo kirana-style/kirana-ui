@@ -64,7 +64,7 @@
 
 <div sx={page.example}>
   <div sx={styles.narrow}>
-    <Carousel setApi={setApi} sx={styles.narrow2}>
+    <Carousel {setApi} sx={styles.narrow2}>
       <CarouselContent>
         {#each Array.from({ length: 5 }) as _, index (index)}
           <CarouselItem>
@@ -81,8 +81,6 @@
       <CarouselPrevious />
       <CarouselNext />
     </Carousel>
-    <div sx={styles.py2TextCenterTextSmTextM}>
-      Slide {current} of {count}
-    </div>
+    <div sx={styles.py2TextCenterTextSmTextM}>Slide {current} of {count}</div>
   </div>
 </div>

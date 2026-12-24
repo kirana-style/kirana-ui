@@ -15,27 +15,49 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent>
       <DropdownMenuItem>
-        <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+        <IconPlaceholder
+          lucide="UserIcon"
+          tabler="IconUser"
+          hugeicons="UserIcon"
+          phosphor="UserIcon"
+          remixicon="RiUserLine"
+        />
         Profile
       </DropdownMenuItem>
       <DropdownMenuItem>
-        <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+        <IconPlaceholder
+          lucide="CreditCardIcon"
+          tabler="IconCreditCard"
+          hugeicons="CreditCardIcon"
+          phosphor="CreditCardIcon"
+          remixicon="RiBankCardLine"
+        />
         Billing
       </DropdownMenuItem>
       <DropdownMenuItem>
-        <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="TerminalIcon" remixicon="RiSettingsLine" />
+        <IconPlaceholder
+          lucide="SettingsIcon"
+          tabler="IconSettings"
+          hugeicons="SettingsIcon"
+          phosphor="TerminalIcon"
+          remixicon="RiSettingsLine"
+        />
         Settings
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem variant="destructive">
-        <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+        <IconPlaceholder
+          lucide="LogOutIcon"
+          tabler="IconLogout"
+          hugeicons="LogoutIcon"
+          phosphor="SignOutIcon"
+          remixicon="RiLogoutBoxLine"
+        />
         Log out
       </DropdownMenuItem>
     </DropdownMenuContent>

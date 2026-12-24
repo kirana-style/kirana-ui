@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   value?: string | undefined 
+    value?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={NavigationMenuItem} slotName="navigation-menu-item" tag="li" value={value} {...rest} sx={[navigationMenu.item, className as Sx]}>
+<UisdkPart
+  part={NavigationMenuItem}
+  slotName="navigation-menu-item"
+  tag="li"
+  {value}
+  {...rest}
+  sx={[navigationMenu.item, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

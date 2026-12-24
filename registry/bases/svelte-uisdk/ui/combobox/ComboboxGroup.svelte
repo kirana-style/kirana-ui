@@ -23,6 +23,11 @@
   setGroupItems(() => items ?? [])
 </script>
 
-<UisdkPart part={ComboboxGroup} slotName="combobox-group" {...rest} sx={className as Sx}>
+<UisdkPart
+  part={ComboboxGroup}
+  slotName="combobox-group"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

@@ -61,18 +61,58 @@ export async function POST(request: Request) {
   <div sx={styles.div}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />app/api/chat/route.ts</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="FileCodeIcon"
+            tabler="IconFileCode"
+            hugeicons="File01Icon"
+            phosphor="FileCodeIcon"
+            remixicon="RiFileCodeLine"
+          />app/api/chat/route.ts
+        </CodeBlockTitle>
         <CodeBlockActions>
-          <Button variant="ghost" size="icon-xs" aria-label="Wrap lines" aria-pressed={wrap} sx={styles.button} onclick={() => (wrap = !wrap)}>
-            <IconPlaceholder lucide="WrapTextIcon" tabler="IconTextWrap" hugeicons="TextWrapIcon" phosphor="ArrowUDownLeftIcon" remixicon="RiTextWrap" />
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Wrap lines"
+            aria-pressed={wrap}
+            sx={styles.button}
+            onclick={() => (wrap = !wrap)}
+          >
+            <IconPlaceholder
+              lucide="WrapTextIcon"
+              tabler="IconTextWrap"
+              hugeicons="TextWrapIcon"
+              phosphor="ArrowUDownLeftIcon"
+              remixicon="RiTextWrap"
+            />
           </Button>
-          <Button variant="ghost" size="icon-xs" aria-label="Download" onclick={() => download(code, 'route.ts')}>
-            <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="DownloadIcon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Download"
+            onclick={() => download(code, "route.ts")}
+          >
+            <IconPlaceholder
+              lucide="DownloadIcon"
+              tabler="IconDownload"
+              hugeicons="DownloadIcon"
+              phosphor="DownloadIcon"
+              remixicon="RiDownloadLine"
+            />
           </Button>
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent wrap={wrap} lineNumbers>{#each lines as line, index (index)}<CodeBlockLine variant={index >= 5 && index <= 9 ? 'highlighted' : 'default'}><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent {wrap} lineNumbers>
+        {#each lines as line, index (index)}
+          <CodeBlockLine
+            variant={index >= 5 && index <= 9 ? "highlighted" : "default"}
+          >
+            <HighlightedLine tokens={line} />
+          </CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

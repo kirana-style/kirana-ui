@@ -36,5 +36,10 @@
   onCheckedChange={(checked: boolean) => onCheckedChange?.({ checked })}
   sx={[switchStyles.root, className as Sx]}
 >
-  <UisdkPart part={SwitchThumb} slotName="switch-thumb" tag="span" sx={switchStyles.thumb} />
+  <UisdkPart
+    part={SwitchThumb}
+    slotName="switch-thumb"
+    tag="span"
+    sx={switchStyles.thumb}
+  />
 </UisdkPart>

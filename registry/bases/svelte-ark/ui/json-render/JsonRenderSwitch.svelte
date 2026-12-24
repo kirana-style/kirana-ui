@@ -33,7 +33,8 @@
     checked={state.value}
     aria-invalid={field.error ? true : undefined}
     onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
-      change(details.checked)}
+      change(details.checked)
+    }
   />
   {#if field.error}
     <FieldError>{field.error}</FieldError>

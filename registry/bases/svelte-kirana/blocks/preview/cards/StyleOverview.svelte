@@ -137,7 +137,9 @@
   const style = useDesign("style")
   const bodyFont = useDesign("font")
   const fontHeading = useDesign("fontHeading")
-  const heading = $derived.by(() => fontHeading.current !== "inherit" && fontHeading.current !== bodyFont.current
+  const heading = $derived.by(() =>
+    fontHeading.current !== "inherit" &&
+    fontHeading.current !== bodyFont.current
       ? FONT_INFO[fontHeading.current].title
       : FONT_INFO[bodyFont.current].title
   )
@@ -146,11 +148,10 @@
 <Card>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
-      <div sx={styles.div2}>
-        {STYLE_INFO[style.current].title} - {heading}
-      </div>
+      <div sx={styles.div2}>{STYLE_INFO[style.current].title} - {heading}</div>
       <div sx={styles.div3}>
-        Designers love packing quirky glyphs into test phrases. This is a preview of the typography styles.
+        Designers love packing quirky glyphs into test phrases. This is a
+        preview of the typography styles.
       </div>
     </div>
     <div sx={styles.div4}>

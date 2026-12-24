@@ -20,34 +20,58 @@
 
 <div sx={page.example}>
   <FieldSet>
-    <FieldLegend variant="label">
-      Show these items on the desktop:
-    </FieldLegend>
+    <FieldLegend variant="label">Show these items on the desktop:</FieldLegend>
     <FieldDescription>
       Select the items you want to show on the desktop.
     </FieldDescription>
     <FieldGroup sx={styles.gap3}>
       <Field orientation="horizontal">
-        <Checkbox id="finder-pref-9k2-hard-disks-ljj-checkbox" name="finder-pref-9k2-hard-disks-ljj-checkbox" defaultChecked />
-        <FieldLabel for="finder-pref-9k2-hard-disks-ljj-checkbox" sx={styles.normal}>
+        <Checkbox
+          id="finder-pref-9k2-hard-disks-ljj-checkbox"
+          name="finder-pref-9k2-hard-disks-ljj-checkbox"
+          defaultChecked
+        />
+        <FieldLabel
+          for="finder-pref-9k2-hard-disks-ljj-checkbox"
+          sx={styles.normal}
+        >
           Hard disks
         </FieldLabel>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="finder-pref-9k2-external-disks-1yg-checkbox" name="finder-pref-9k2-external-disks-1yg-checkbox" defaultChecked />
-        <FieldLabel for="finder-pref-9k2-external-disks-1yg-checkbox" sx={styles.normal}>
+        <Checkbox
+          id="finder-pref-9k2-external-disks-1yg-checkbox"
+          name="finder-pref-9k2-external-disks-1yg-checkbox"
+          defaultChecked
+        />
+        <FieldLabel
+          for="finder-pref-9k2-external-disks-1yg-checkbox"
+          sx={styles.normal}
+        >
           External disks
         </FieldLabel>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="finder-pref-9k2-cds-dvds-fzt-checkbox" name="finder-pref-9k2-cds-dvds-fzt-checkbox" />
-        <FieldLabel for="finder-pref-9k2-cds-dvds-fzt-checkbox" sx={styles.normal}>
+        <Checkbox
+          id="finder-pref-9k2-cds-dvds-fzt-checkbox"
+          name="finder-pref-9k2-cds-dvds-fzt-checkbox"
+        />
+        <FieldLabel
+          for="finder-pref-9k2-cds-dvds-fzt-checkbox"
+          sx={styles.normal}
+        >
           CDs, DVDs, and iPods
         </FieldLabel>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="finder-pref-9k2-connected-servers-6l2-checkbox" name="finder-pref-9k2-connected-servers-6l2-checkbox" />
-        <FieldLabel for="finder-pref-9k2-connected-servers-6l2-checkbox" sx={styles.normal}>
+        <Checkbox
+          id="finder-pref-9k2-connected-servers-6l2-checkbox"
+          name="finder-pref-9k2-connected-servers-6l2-checkbox"
+        />
+        <FieldLabel
+          for="finder-pref-9k2-connected-servers-6l2-checkbox"
+          sx={styles.normal}
+        >
           Connected servers
         </FieldLabel>
       </Field>

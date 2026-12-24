@@ -19,9 +19,7 @@
 
 <div sx={page.example}>
   <FieldSet sx={styles.narrow}>
-    <FieldLegend variant="label">
-      Notification Preferences
-    </FieldLegend>
+    <FieldLegend variant="label">Notification Preferences</FieldLegend>
     <FieldDescription>
       Choose how you want to receive notifications.
     </FieldDescription>
@@ -34,9 +32,7 @@
       </Field>
       <Field orientation="horizontal" data-invalid="true">
         <RadioGroupItem value="sms" id="invalid-sms" aria-invalid="true" />
-        <FieldLabel for="invalid-sms" sx={styles.normal}>
-          SMS only
-        </FieldLabel>
+        <FieldLabel for="invalid-sms" sx={styles.normal}>SMS only</FieldLabel>
       </Field>
       <Field orientation="horizontal" data-invalid="true">
         <RadioGroupItem value="both" id="invalid-both" aria-invalid="true" />

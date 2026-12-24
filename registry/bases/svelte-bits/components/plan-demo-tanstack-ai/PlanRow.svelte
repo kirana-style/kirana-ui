@@ -6,7 +6,6 @@
 </script>
 
 <script lang="ts">
-
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import {
     Trace,
@@ -21,7 +20,6 @@
 
   let { plan, streaming }: { plan: Plan; streaming: boolean } = $props()
 
-
   const done = $derived.by(
     () => plan.steps.filter((step) => step.status === "done").length
   )
@@ -30,36 +28,60 @@
 
 <TraceCollapsible defaultOpen>
   <TraceCollapsibleTrigger>
-    <TraceLine status={running ? 'running' : undefined}>
+    <TraceLine status={running ? "running" : undefined}>
       <TraceIcon>
-        <IconPlaceholder lucide="RouteIcon" tabler="IconRoute" hugeicons="Route01Icon" phosphor="PathIcon" remixicon="RiRouteLine" />
+        <IconPlaceholder
+          lucide="RouteIcon"
+          tabler="IconRoute"
+          hugeicons="Route01Icon"
+          phosphor="PathIcon"
+          remixicon="RiRouteLine"
+        />
       </TraceIcon>
       <TraceTitle>
         {plan.title}
       </TraceTitle>
-      <TraceDescription>
-        {done} of {plan.steps.length} done
-      </TraceDescription>
+      <TraceDescription>{done} of {plan.steps.length} done</TraceDescription>
     </TraceLine>
   </TraceCollapsibleTrigger>
   <TraceCollapsibleContent>
     <Trace>
       {#each plan.steps as step (step.title)}
-        <TraceLine status={
-            step.status === 'pending'
-              ? 'pending'
-              : streaming && step.status === 'running'
-                ? 'running'
+        <TraceLine
+          status={
+            step.status === "pending"
+              ? "pending"
+              : streaming && step.status === "running"
+                ? "running"
                 : undefined
-          }>
+          }
+        >
           <TraceIcon>
-            {#if step.status === 'done'}
-              <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+            {#if step.status === "done"}
+              <IconPlaceholder
+                lucide="CircleCheckIcon"
+                tabler="IconCircleCheckFilled"
+                hugeicons="CheckmarkCircle01Icon"
+                phosphor="CheckCircleIcon"
+                remixicon="RiCheckboxCircleFill"
+              />
             {:else}
-              {#if step.status === 'running'}
-                <IconPlaceholder lucide="CircleDotIcon" tabler="IconCircleDot" hugeicons="RecordIcon" phosphor="RecordIcon" remixicon="RiRecordCircleLine" />
+              {#if step.status === "running"}
+                <IconPlaceholder
+                  lucide="CircleDotIcon"
+                  tabler="IconCircleDot"
+                  hugeicons="RecordIcon"
+                  phosphor="RecordIcon"
+                  remixicon="RiRecordCircleLine"
+                />
               {:else}
-                <IconPlaceholder lucide="CircleIcon" tabler="IconCircle" hugeicons="CircleIcon" phosphor="CircleIcon" remixicon="RiCheckboxBlankCircleLine" />
+                <IconPlaceholder
+                  lucide="CircleIcon"
+                  tabler="IconCircle"
+                  hugeicons="CircleIcon"
+                  phosphor="CircleIcon"
+                  remixicon="RiCheckboxBlankCircleLine"
+                />
               {/if}
             {/if}
           </TraceIcon>

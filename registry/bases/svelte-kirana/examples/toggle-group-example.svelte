@@ -97,22 +97,38 @@
   <Example title="Basic">
     <ToggleGroup multiple spacing={1}>
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <IconPlaceholder lucide="BoldIcon" tabler="IconBold" hugeicons="TextBoldIcon" phosphor="TextBIcon" remixicon="RiBold" />
+        <IconPlaceholder
+          lucide="BoldIcon"
+          tabler="IconBold"
+          hugeicons="TextBoldIcon"
+          phosphor="TextBIcon"
+          remixicon="RiBold"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <IconPlaceholder lucide="ItalicIcon" tabler="IconItalic" hugeicons="TextItalicIcon" phosphor="TextItalicIcon" remixicon="RiItalic" />
+        <IconPlaceholder
+          lucide="ItalicIcon"
+          tabler="IconItalic"
+          hugeicons="TextItalicIcon"
+          phosphor="TextItalicIcon"
+          remixicon="RiItalic"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <IconPlaceholder lucide="UnderlineIcon" tabler="IconUnderline" hugeicons="TextUnderlineIcon" phosphor="TextUnderlineIcon" remixicon="RiUnderline" />
+        <IconPlaceholder
+          lucide="UnderlineIcon"
+          tabler="IconUnderline"
+          hugeicons="TextUnderlineIcon"
+          phosphor="TextUnderlineIcon"
+          remixicon="RiUnderline"
+        />
       </ToggleGroupItem>
     </ToggleGroup>
   </Example>
   <!-- ToggleGroupOutline -->
   <Example title="Outline">
-    <ToggleGroup variant="outline" defaultValue={['all']}>
-      <ToggleGroupItem value="all" aria-label="Toggle all">
-        All
-      </ToggleGroupItem>
+    <ToggleGroup variant="outline" defaultValue={["all"]}>
+      <ToggleGroupItem value="all" aria-label="Toggle all">All</ToggleGroupItem>
       <ToggleGroupItem value="missed" aria-label="Toggle missed">
         Missed
       </ToggleGroupItem>
@@ -122,20 +138,38 @@
   <Example title="Outline With Icons">
     <ToggleGroup variant="outline" multiple size="sm">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <IconPlaceholder lucide="BoldIcon" tabler="IconBold" hugeicons="TextBoldIcon" phosphor="TextBIcon" remixicon="RiBold" />
+        <IconPlaceholder
+          lucide="BoldIcon"
+          tabler="IconBold"
+          hugeicons="TextBoldIcon"
+          phosphor="TextBIcon"
+          remixicon="RiBold"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <IconPlaceholder lucide="ItalicIcon" tabler="IconItalic" hugeicons="TextItalicIcon" phosphor="TextItalicIcon" remixicon="RiItalic" />
+        <IconPlaceholder
+          lucide="ItalicIcon"
+          tabler="IconItalic"
+          hugeicons="TextItalicIcon"
+          phosphor="TextItalicIcon"
+          remixicon="RiItalic"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <IconPlaceholder lucide="UnderlineIcon" tabler="IconUnderline" hugeicons="TextUnderlineIcon" phosphor="TextUnderlineIcon" remixicon="RiUnderline" />
+        <IconPlaceholder
+          lucide="UnderlineIcon"
+          tabler="IconUnderline"
+          hugeicons="TextUnderlineIcon"
+          phosphor="TextUnderlineIcon"
+          remixicon="RiUnderline"
+        />
       </ToggleGroupItem>
     </ToggleGroup>
   </Example>
   <!-- ToggleGroupSizes -->
   <Example title="Sizes">
     <div sx={styles.flexFlexColGap4}>
-      <ToggleGroup size="sm" defaultValue={['top']} variant="outline">
+      <ToggleGroup size="sm" defaultValue={["top"]} variant="outline">
         <ToggleGroupItem value="top" aria-label="Toggle top">
           Top
         </ToggleGroupItem>
@@ -149,7 +183,7 @@
           Right
         </ToggleGroupItem>
       </ToggleGroup>
-      <ToggleGroup defaultValue={['top']} variant="outline">
+      <ToggleGroup defaultValue={["top"]} variant="outline">
         <ToggleGroupItem value="top" aria-label="Toggle top">
           Top
         </ToggleGroupItem>
@@ -167,10 +201,8 @@
   </Example>
   <!-- ToggleGroupSpacing -->
   <Example title="With Spacing">
-    <ToggleGroup size="sm" defaultValue={['top']} spacing={2}>
-      <ToggleGroupItem value="top" aria-label="Toggle top">
-        Top
-      </ToggleGroupItem>
+    <ToggleGroup size="sm" defaultValue={["top"]} spacing={2}>
+      <ToggleGroupItem value="top" aria-label="Toggle top">Top</ToggleGroupItem>
       <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
         Bottom
       </ToggleGroupItem>
@@ -185,26 +217,54 @@
   <!-- ToggleGroupWithIcons -->
   <Example title="With Icons">
     <ToggleGroup multiple variant="outline" spacing={2} size="sm">
-      <ToggleGroupItem value="star" aria-label="Toggle star" sx={styles.ariaPressedBgTransparent}>
-        <IconPlaceholder lucide="StarIcon" tabler="IconStar" hugeicons="StarIcon" phosphor="StarIcon" remixicon="RiStarLine" />
+      <ToggleGroupItem
+        value="star"
+        aria-label="Toggle star"
+        sx={styles.ariaPressedBgTransparent}
+      >
+        <IconPlaceholder
+          lucide="StarIcon"
+          tabler="IconStar"
+          hugeicons="StarIcon"
+          phosphor="StarIcon"
+          remixicon="RiStarLine"
+        />
         Star
       </ToggleGroupItem>
-      <ToggleGroupItem value="heart" aria-label="Toggle heart" sx={styles.ariaPressedBgTransparent}>
-        <IconPlaceholder lucide="HeartIcon" tabler="IconHeart" hugeicons="FavouriteIcon" phosphor="HeartIcon" remixicon="RiHeartLine" />
+      <ToggleGroupItem
+        value="heart"
+        aria-label="Toggle heart"
+        sx={styles.ariaPressedBgTransparent}
+      >
+        <IconPlaceholder
+          lucide="HeartIcon"
+          tabler="IconHeart"
+          hugeicons="FavouriteIcon"
+          phosphor="HeartIcon"
+          remixicon="RiHeartLine"
+        />
         Heart
       </ToggleGroupItem>
-      <ToggleGroupItem value="bookmark" aria-label="Toggle bookmark" sx={styles.ariaPressedBgTransparent}>
-        <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" />
+      <ToggleGroupItem
+        value="bookmark"
+        aria-label="Toggle bookmark"
+        sx={styles.ariaPressedBgTransparent}
+      >
+        <IconPlaceholder
+          lucide="BookmarkIcon"
+          tabler="IconBookmark"
+          hugeicons="BookmarkIcon"
+          phosphor="BookmarkIcon"
+          remixicon="RiBookmarkLine"
+        />
         Bookmark
       </ToggleGroupItem>
     </ToggleGroup>
   </Example>
   <!-- ToggleGroupFilter -->
   <Example title="Filter">
-    <ToggleGroup defaultValue={['all']} variant="outline" size="sm">
-      <ToggleGroupItem value="all" aria-label="All">
-        All
-      </ToggleGroupItem>
+    <ToggleGroup defaultValue={["all"]} variant="outline" size="sm">
+      <ToggleGroupItem value="all" aria-label="All">All</ToggleGroupItem>
       <ToggleGroupItem value="active" aria-label="Active">
         Active
       </ToggleGroupItem>
@@ -218,10 +278,13 @@
   </Example>
   <!-- ToggleGroupDateRange -->
   <Example title="Date Range">
-    <ToggleGroup defaultValue={['today']} variant="outline" size="sm" spacing={2}>
-      <ToggleGroupItem value="today" aria-label="Today">
-        Today
-      </ToggleGroupItem>
+    <ToggleGroup
+      defaultValue={["today"]}
+      variant="outline"
+      size="sm"
+      spacing={2}
+    >
+      <ToggleGroupItem value="today" aria-label="Today">Today</ToggleGroupItem>
       <ToggleGroupItem value="week" aria-label="This Week">
         This Week
       </ToggleGroupItem>
@@ -235,17 +298,35 @@
   </Example>
   <!-- ToggleGroupSort -->
   <Example title="Sort">
-    <ToggleGroup defaultValue={['newest']} variant="outline" size="sm">
+    <ToggleGroup defaultValue={["newest"]} variant="outline" size="sm">
       <ToggleGroupItem value="newest" aria-label="Newest">
-        <IconPlaceholder lucide="ArrowDownIcon" tabler="IconArrowDown" hugeicons="ArrowDownIcon" phosphor="ArrowDownIcon" remixicon="RiArrowDownLine" />
+        <IconPlaceholder
+          lucide="ArrowDownIcon"
+          tabler="IconArrowDown"
+          hugeicons="ArrowDownIcon"
+          phosphor="ArrowDownIcon"
+          remixicon="RiArrowDownLine"
+        />
         Newest
       </ToggleGroupItem>
       <ToggleGroupItem value="oldest" aria-label="Oldest">
-        <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUpIcon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+        <IconPlaceholder
+          lucide="ArrowUpIcon"
+          tabler="IconArrowUp"
+          hugeicons="ArrowUpIcon"
+          phosphor="ArrowUpIcon"
+          remixicon="RiArrowUpLine"
+        />
         Oldest
       </ToggleGroupItem>
       <ToggleGroupItem value="popular" aria-label="Popular">
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="TradeUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" />
+        <IconPlaceholder
+          lucide="TrendingUpIcon"
+          tabler="IconTrendingUp"
+          hugeicons="TradeUpIcon"
+          phosphor="TrendUpIcon"
+          remixicon="RiLineChartLine"
+        />
         Popular
       </ToggleGroupItem>
     </ToggleGroup>
@@ -254,7 +335,7 @@
   <Example title="With Input and Select">
     <div sx={styles.pair}>
       <Input type="search" placeholder="Search..." sx={styles.flex1} />
-      <Select items={items} defaultValue={items[0].value}>
+      <Select {items} defaultValue={items[0].value}>
         <SelectTrigger sx={styles.w32}>
           <SelectValue />
         </SelectTrigger>
@@ -268,7 +349,7 @@
           </SelectGroup>
         </SelectContent>
       </Select>
-      <ToggleGroup defaultValue={['grid']} variant="outline">
+      <ToggleGroup defaultValue={["grid"]} variant="outline">
         <ToggleGroupItem value="grid" aria-label="Grid view">
           Grid
         </ToggleGroupItem>
@@ -282,22 +363,43 @@
   <Example title="Vertical">
     <ToggleGroup multiple orientation="vertical" spacing={1}>
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <IconPlaceholder lucide="BoldIcon" tabler="IconBold" hugeicons="TextBoldIcon" phosphor="TextBIcon" remixicon="RiBold" />
+        <IconPlaceholder
+          lucide="BoldIcon"
+          tabler="IconBold"
+          hugeicons="TextBoldIcon"
+          phosphor="TextBIcon"
+          remixicon="RiBold"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <IconPlaceholder lucide="ItalicIcon" tabler="IconItalic" hugeicons="TextItalicIcon" phosphor="TextItalicIcon" remixicon="RiItalic" />
+        <IconPlaceholder
+          lucide="ItalicIcon"
+          tabler="IconItalic"
+          hugeicons="TextItalicIcon"
+          phosphor="TextItalicIcon"
+          remixicon="RiItalic"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <IconPlaceholder lucide="UnderlineIcon" tabler="IconUnderline" hugeicons="TextUnderlineIcon" phosphor="TextUnderlineIcon" remixicon="RiUnderline" />
+        <IconPlaceholder
+          lucide="UnderlineIcon"
+          tabler="IconUnderline"
+          hugeicons="TextUnderlineIcon"
+          phosphor="TextUnderlineIcon"
+          remixicon="RiUnderline"
+        />
       </ToggleGroupItem>
     </ToggleGroup>
   </Example>
   <!-- ToggleGroupVerticalOutline -->
   <Example title="Vertical Outline">
-    <ToggleGroup variant="outline" defaultValue={['all']} orientation="vertical" size="sm">
-      <ToggleGroupItem value="all" aria-label="Toggle all">
-        All
-      </ToggleGroupItem>
+    <ToggleGroup
+      variant="outline"
+      defaultValue={["all"]}
+      orientation="vertical"
+      size="sm"
+    >
+      <ToggleGroupItem value="all" aria-label="Toggle all">All</ToggleGroupItem>
       <ToggleGroupItem value="active" aria-label="Toggle active">
         Active
       </ToggleGroupItem>
@@ -313,22 +415,43 @@
   <Example title="Vertical Outline With Icons">
     <ToggleGroup variant="outline" multiple orientation="vertical" size="sm">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <IconPlaceholder lucide="BoldIcon" tabler="IconBold" hugeicons="TextBoldIcon" phosphor="TextBIcon" remixicon="RiBold" />
+        <IconPlaceholder
+          lucide="BoldIcon"
+          tabler="IconBold"
+          hugeicons="TextBoldIcon"
+          phosphor="TextBIcon"
+          remixicon="RiBold"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <IconPlaceholder lucide="ItalicIcon" tabler="IconItalic" hugeicons="TextItalicIcon" phosphor="TextItalicIcon" remixicon="RiItalic" />
+        <IconPlaceholder
+          lucide="ItalicIcon"
+          tabler="IconItalic"
+          hugeicons="TextItalicIcon"
+          phosphor="TextItalicIcon"
+          remixicon="RiItalic"
+        />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <IconPlaceholder lucide="UnderlineIcon" tabler="IconUnderline" hugeicons="TextUnderlineIcon" phosphor="TextUnderlineIcon" remixicon="RiUnderline" />
+        <IconPlaceholder
+          lucide="UnderlineIcon"
+          tabler="IconUnderline"
+          hugeicons="TextUnderlineIcon"
+          phosphor="TextUnderlineIcon"
+          remixicon="RiUnderline"
+        />
       </ToggleGroupItem>
     </ToggleGroup>
   </Example>
   <!-- ToggleGroupVerticalWithSpacing -->
   <Example title="Vertical With Spacing">
-    <ToggleGroup size="sm" defaultValue={['top']} orientation="vertical" spacing={1}>
-      <ToggleGroupItem value="top" aria-label="Toggle top">
-        Top
-      </ToggleGroupItem>
+    <ToggleGroup
+      size="sm"
+      defaultValue={["top"]}
+      orientation="vertical"
+      spacing={1}
+    >
+      <ToggleGroupItem value="top" aria-label="Toggle top">Top</ToggleGroupItem>
       <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
         Bottom
       </ToggleGroupItem>
@@ -343,48 +466,52 @@
   <!-- ToggleGroupFontWeightSelector -->
   <Example title="Font Weight Selector">
     <Field>
-      <FieldLabel>
-        Font Weight
-      </FieldLabel>
-      <ToggleGroup value={[weight]} onValueChange={(details: { value: string[] }) => (weight = details.value[0])} variant="outline" spacing={2} size="lg">
-        <ToggleGroupItem value="light" aria-label="Light" sx={styles.flexSize16FlexColItemsCe}>
-          <span sx={styles.text2XlLeadingNoneFontLi}>
-            Aa
-          </span>
-          <span sx={styles.textXsTextMutedForegroun}>
-            Light
-          </span>
+      <FieldLabel>Font Weight</FieldLabel>
+      <ToggleGroup
+        value={[weight]}
+        onValueChange={(details: { value: string[] }) =>
+          (weight = details.value[0])
+        }
+        variant="outline"
+        spacing={2}
+        size="lg"
+      >
+        <ToggleGroupItem
+          value="light"
+          aria-label="Light"
+          sx={styles.flexSize16FlexColItemsCe}
+        >
+          <span sx={styles.text2XlLeadingNoneFontLi}>Aa</span>
+          <span sx={styles.textXsTextMutedForegroun}>Light</span>
         </ToggleGroupItem>
-        <ToggleGroupItem value="normal" aria-label="Normal" sx={styles.flexSize16FlexColItemsCe}>
-          <span sx={styles.text2XlLeadingNoneFontNo}>
-            Aa
-          </span>
-          <span sx={styles.textXsTextMutedForegroun}>
-            Normal
-          </span>
+        <ToggleGroupItem
+          value="normal"
+          aria-label="Normal"
+          sx={styles.flexSize16FlexColItemsCe}
+        >
+          <span sx={styles.text2XlLeadingNoneFontNo}>Aa</span>
+          <span sx={styles.textXsTextMutedForegroun}>Normal</span>
         </ToggleGroupItem>
-        <ToggleGroupItem value="medium" aria-label="Medium" sx={styles.flexSize16FlexColItemsCe}>
-          <span sx={styles.text2XlLeadingNoneFontMe}>
-            Aa
-          </span>
-          <span sx={styles.textXsTextMutedForegroun}>
-            Medium
-          </span>
+        <ToggleGroupItem
+          value="medium"
+          aria-label="Medium"
+          sx={styles.flexSize16FlexColItemsCe}
+        >
+          <span sx={styles.text2XlLeadingNoneFontMe}>Aa</span>
+          <span sx={styles.textXsTextMutedForegroun}>Medium</span>
         </ToggleGroupItem>
-        <ToggleGroupItem value="bold" aria-label="Bold" sx={styles.flexSize16FlexColItemsCe}>
-          <span sx={styles.text2XlLeadingNoneFontBo}>
-            Aa
-          </span>
-          <span sx={styles.textXsTextMutedForegroun}>
-            Bold
-          </span>
+        <ToggleGroupItem
+          value="bold"
+          aria-label="Bold"
+          sx={styles.flexSize16FlexColItemsCe}
+        >
+          <span sx={styles.text2XlLeadingNoneFontBo}>Aa</span>
+          <span sx={styles.textXsTextMutedForegroun}>Bold</span>
         </ToggleGroupItem>
       </ToggleGroup>
       <FieldDescription>
         Use
-        <code sx={styles.roundedMdBgMutedPx1Py05F}>
-          font-{weight}
-        </code>
+        <code sx={styles.roundedMdBgMutedPx1Py05F}>font-{weight}</code>
         to set the font weight.
       </FieldDescription>
     </Field>

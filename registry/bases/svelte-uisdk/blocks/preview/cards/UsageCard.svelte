@@ -108,9 +108,7 @@
 
 <Card sx={styles.card}>
   <CardHeader>
-    <CardTitle sx={styles.cardTitle}>
-      5 days remaining in cycle
-    </CardTitle>
+    <CardTitle sx={styles.cardTitle}>5 days remaining in cycle</CardTitle>
   </CardHeader>
   <CardContent>
     <ItemGroup sx={styles.itemGroup}>

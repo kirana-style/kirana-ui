@@ -19,6 +19,13 @@
   type AlertVariants = NonNullable<Parameters<typeof alert.root>[0]>
 </script>
 
-<div data-slot="alert" data-variant={variant} role="alert" {...rest} class={className} sx={[alert.scope, alert.root({ variant })]}>
+<div
+  data-slot="alert"
+  data-variant={variant}
+  role="alert"
+  {...rest}
+  class={className}
+  sx={[alert.scope, alert.root({ variant })]}
+>
   {@render children?.()}
 </div>

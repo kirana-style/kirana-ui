@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<circle data-slot="progress-circle-indicator" pathLength="100" {...rest} sx={[progressCircleParts.indicator, className as Sx]} />
+<circle
+  data-slot="progress-circle-indicator"
+  pathLength="100"
+  {...rest}
+  sx={[progressCircleParts.indicator, className as Sx]}
+/>

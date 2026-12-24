@@ -18,7 +18,11 @@
   } = $props()
 </script>
 
-<Dialog.Title data-slot="dialog-title" {...rest} sx={[dialog.title, className as Sx]}>
+<Dialog.Title
+  data-slot="dialog-title"
+  {...rest}
+  sx={[dialog.title, className as Sx]}
+>
   {#snippet child({ props })}
     <h2 {...props}>
       {@render children?.()}

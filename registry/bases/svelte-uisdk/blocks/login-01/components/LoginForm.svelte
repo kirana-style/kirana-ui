@@ -45,9 +45,7 @@
 <div class={className} sx={styles.root} {...rest}>
   <Card>
     <CardHeader>
-      <CardTitle>
-        Login to your account
-      </CardTitle>
+      <CardTitle>Login to your account</CardTitle>
       <CardDescription>
         Enter your email below to login to your account
       </CardDescription>
@@ -56,34 +54,27 @@
       <form>
         <FieldGroup>
           <Field>
-            <FieldLabel for="email">
-              Email
-            </FieldLabel>
-            <Input id="email" type="email" placeholder="m@example.com" required />
+            <FieldLabel for="email">Email</FieldLabel>
+            <Input
+              id="email"
+              type="email"
+              placeholder="m@example.com"
+              required
+            />
           </Field>
           <Field>
             <div sx={styles.labelRow}>
-              <FieldLabel for="password">
-                Password
-              </FieldLabel>
-              <a href="#" sx={styles.forgot}>
-                Forgot your password?
-              </a>
+              <FieldLabel for="password">Password</FieldLabel>
+              <a href="#" sx={styles.forgot}>Forgot your password?</a>
             </div>
             <Input id="password" type="password" required />
           </Field>
           <Field>
-            <Button type="submit">
-              Login
-            </Button>
-            <Button variant="outline" type="button">
-              Login with Google
-            </Button>
+            <Button type="submit">Login</Button>
+            <Button variant="outline" type="button">Login with Google</Button>
             <FieldDescription sx={styles.centred}>
               Don't have an account?
-              <a href="#">
-                Sign up
-              </a>
+              <a href="#">Sign up</a>
             </FieldDescription>
           </Field>
         </FieldGroup>

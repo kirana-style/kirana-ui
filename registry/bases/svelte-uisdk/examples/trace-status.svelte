@@ -22,35 +22,52 @@
   <Trace sx={styles.narrow}>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+        <IconPlaceholder
+          lucide="CircleCheckIcon"
+          tabler="IconCircleCheckFilled"
+          hugeicons="CheckmarkCircle01Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleFill"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Ran pnpm install
-      </TraceTitle>
+      <TraceTitle>Ran pnpm install</TraceTitle>
     </TraceLine>
     <TraceLine status="error">
       <TraceIcon>
-        <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+        <IconPlaceholder
+          lucide="CircleAlertIcon"
+          tabler="IconExclamationCircle"
+          hugeicons="AlertCircleIcon"
+          phosphor="WarningCircleIcon"
+          remixicon="RiErrorWarningLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Failed to run pnpm lint
-      </TraceTitle>
+      <TraceTitle>Failed to run pnpm lint</TraceTitle>
     </TraceLine>
     <TraceLine status="running">
       <TraceIcon>
-        <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.animateSpin} />
+        <IconPlaceholder
+          lucide="LoaderCircleIcon"
+          tabler="IconLoader2"
+          hugeicons="Loading03Icon"
+          phosphor="CircleNotchIcon"
+          remixicon="RiLoader4Line"
+          sx={styles.animateSpin}
+        />
       </TraceIcon>
-      <TraceTitle>
-        Running pnpm build
-      </TraceTitle>
+      <TraceTitle>Running pnpm build</TraceTitle>
     </TraceLine>
     <TraceLine status="pending">
       <TraceIcon>
-        <IconPlaceholder lucide="CircleIcon" tabler="IconCircle" hugeicons="CircleIcon" phosphor="CircleIcon" remixicon="RiCheckboxBlankCircleLine" />
+        <IconPlaceholder
+          lucide="CircleIcon"
+          tabler="IconCircle"
+          hugeicons="CircleIcon"
+          phosphor="CircleIcon"
+          remixicon="RiCheckboxBlankCircleLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Run pnpm test
-      </TraceTitle>
+      <TraceTitle>Run pnpm test</TraceTitle>
     </TraceLine>
   </Trace>
 </div>

@@ -32,4 +32,10 @@
   } = $props()
 </script>
 
-<ColorPicker.ChannelInput data-slot="color-picker-input" {channel} aria-label={ariaLabel ?? CHANNEL_LABELS[channel]} {...rest} sx={[input, colorPicker.input, className as Sx]} />
+<ColorPicker.ChannelInput
+  data-slot="color-picker-input"
+  {channel}
+  aria-label={ariaLabel ?? CHANNEL_LABELS[channel]}
+  {...rest}
+  sx={[input, colorPicker.input, className as Sx]}
+/>

@@ -17,9 +17,19 @@
   } = $props()
 </script>
 
-<UisdkPart part={ComboboxClear} slotName="combobox-clear" tag="button" {...rest}>
+<UisdkPart
+  part={ComboboxClear}
+  slotName="combobox-clear"
+  tag="button"
+  {...rest}
+>
   {#snippet asChild(props)}
-    <InputGroupButton {...props()} variant="ghost" size="icon-xs" sx={className as Sx}>
+    <InputGroupButton
+      {...props()}
+      variant="ghost"
+      size="icon-xs"
+      sx={className as Sx}
+    >
       <IconPlaceholder
         lucide="XIcon"
         tabler="IconX"

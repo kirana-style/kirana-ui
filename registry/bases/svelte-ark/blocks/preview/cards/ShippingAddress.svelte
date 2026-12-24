@@ -48,57 +48,42 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Shipping Address
-    </CardTitle>
-    <CardDescription>
-      Where should we deliver?
-    </CardDescription>
+    <CardTitle>Shipping Address</CardTitle>
+    <CardDescription>Where should we deliver?</CardDescription>
   </CardHeader>
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="shipping-street">
-          Street address
-        </FieldLabel>
+        <FieldLabel for="shipping-street">Street address</FieldLabel>
         <Input id="shipping-street" placeholder="123 Main Street" />
       </Field>
       <Field>
-        <FieldLabel for="shipping-apt">
-          Apt / Suite
-        </FieldLabel>
+        <FieldLabel for="shipping-apt">Apt / Suite</FieldLabel>
         <Input id="shipping-apt" placeholder="Apt 4B" />
       </Field>
       <FieldGroup sx={styles.fieldGroup}>
         <Field>
-          <FieldLabel for="shipping-city">
-            City
-          </FieldLabel>
+          <FieldLabel for="shipping-city">City</FieldLabel>
           <Input id="shipping-city" placeholder="San Francisco" />
         </Field>
         <Field>
-          <FieldLabel for="shipping-state">
-            State
-          </FieldLabel>
-          <Select items={[
-                { label: 'California', value: 'CA' },
-                { label: 'New York', value: 'NY' },
-                { label: 'Texas', value: 'TX' },
-              ]} defaultValue="CA">
+          <FieldLabel for="shipping-state">State</FieldLabel>
+          <Select
+            items={[
+              { label: "California", value: "CA" },
+              { label: "New York", value: "NY" },
+              { label: "Texas", value: "TX" },
+            ]}
+            defaultValue="CA"
+          >
             <SelectTrigger id="shipping-state" sx={styles.selectTrigger}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="CA">
-                  California
-                </SelectItem>
-                <SelectItem value="NY">
-                  New York
-                </SelectItem>
-                <SelectItem value="TX">
-                  Texas
-                </SelectItem>
+                <SelectItem value="CA">California</SelectItem>
+                <SelectItem value="NY">New York</SelectItem>
+                <SelectItem value="TX">Texas</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -106,34 +91,27 @@
       </FieldGroup>
       <FieldGroup sx={styles.fieldGroup2}>
         <Field>
-          <FieldLabel for="shipping-zip">
-            ZIP Code
-          </FieldLabel>
+          <FieldLabel for="shipping-zip">ZIP Code</FieldLabel>
           <Input id="shipping-zip" placeholder="94102" />
         </Field>
         <Field>
-          <FieldLabel for="shipping-country">
-            Country
-          </FieldLabel>
-          <Select items={[
-                { label: 'United States', value: 'US' },
-                { label: 'Canada', value: 'CA' },
-                { label: 'United Kingdom', value: 'UK' },
-              ]} defaultValue="US">
+          <FieldLabel for="shipping-country">Country</FieldLabel>
+          <Select
+            items={[
+              { label: "United States", value: "US" },
+              { label: "Canada", value: "CA" },
+              { label: "United Kingdom", value: "UK" },
+            ]}
+            defaultValue="US"
+          >
             <SelectTrigger id="shipping-country" sx={styles.selectTrigger2}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="US">
-                  United States
-                </SelectItem>
-                <SelectItem value="CA">
-                  Canada
-                </SelectItem>
-                <SelectItem value="UK">
-                  United Kingdom
-                </SelectItem>
+                <SelectItem value="US">United States</SelectItem>
+                <SelectItem value="CA">Canada</SelectItem>
+                <SelectItem value="UK">United Kingdom</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -148,11 +126,7 @@
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button variant="outline" size="sm">
-      Cancel
-    </Button>
-    <Button size="sm" sx={styles.button}>
-      Save Address
-    </Button>
+    <Button variant="outline" size="sm">Cancel</Button>
+    <Button size="sm" sx={styles.button}>Save Address</Button>
   </CardFooter>
 </Card>

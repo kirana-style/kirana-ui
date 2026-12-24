@@ -47,31 +47,60 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.fieldGroup}>
     <Field>
-      <FieldLabel for="date-picker-optional">
-        Date
-      </FieldLabel>
-      <Popover open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+      <FieldLabel for="date-picker-optional">Date</FieldLabel>
+      <Popover
+        {open}
+        onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+      >
         <PopoverTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="outline" id="date-picker-optional" sx={styles.button}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="outline"
+              id="date-picker-optional"
+              sx={styles.button}
+            >
               {date ? format(date, "PPP") : "Select date"}
-              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" />
+              <IconPlaceholder
+                lucide="ChevronDownIcon"
+                tabler="IconChevronDown"
+                hugeicons="ArrowDown01Icon"
+                phosphor="CaretDownIcon"
+                remixicon="RiArrowDownSLine"
+                data-icon="inline-end"
+              />
             </Button>
           {/snippet}
         </PopoverTrigger>
         <PopoverContent sx={styles.popoverContent} align="start">
-          <Calendar mode="single" selected={date} captionLayout="dropdown" defaultMonth={date} onSelectedChange={({ selected }: { selected: Date | undefined }) => {
-                  date = selected
-                  open = false
-                }} />
+          <Calendar
+            mode="single"
+            selected={date}
+            captionLayout="dropdown"
+            defaultMonth={date}
+            onSelectedChange={({
+              selected,
+            }: {
+              selected: Date | undefined
+            }) => {
+              date = selected
+              open = false
+            }}
+          />
         </PopoverContent>
       </Popover>
     </Field>
     <Field sx={styles.field}>
-      <FieldLabel for="time-picker-optional">
-        Time
-      </FieldLabel>
-      <Input type="time" id="time-picker-optional" step="1" value="10:30:00" sx={styles.input} />
+      <FieldLabel for="time-picker-optional">Time</FieldLabel>
+      <Input
+        type="time"
+        id="time-picker-optional"
+        step="1"
+        value="10:30:00"
+        sx={styles.input}
+      />
     </Field>
   </FieldGroup>
 </div>

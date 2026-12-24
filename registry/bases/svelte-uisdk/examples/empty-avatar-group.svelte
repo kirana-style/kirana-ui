@@ -37,35 +37,39 @@
       <EmptyMedia>
         <div sx={styles.flexSpaceX2DataSlotAvata}>
           <Avatar>
-            <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-            <AvatarFallback>
-              LR
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/maxleiter.png"
+              alt="@maxleiter"
+            />
+            <AvatarFallback>LR</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </div>
       </EmptyMedia>
-      <EmptyTitle>
-        No Team Members
-      </EmptyTitle>
+      <EmptyTitle>No Team Members</EmptyTitle>
       <EmptyDescription>
         Invite your team to collaborate on this project.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent>
       <Button size="sm">
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
         Invite Members
       </Button>
     </EmptyContent>

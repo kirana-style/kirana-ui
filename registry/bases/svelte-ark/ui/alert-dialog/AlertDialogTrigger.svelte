@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<Dialog.Trigger {...(asChild === undefined ? {} : { asChild })} data-slot="alert-dialog-trigger" {...rest} sx={className as Sx}>
+<Dialog.Trigger
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="alert-dialog-trigger"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </Dialog.Trigger>

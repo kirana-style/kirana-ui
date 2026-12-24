@@ -16,12 +16,13 @@
   }: {
     type?: "button" | "submit" | "reset" | undefined
     variant?:
-    | "default"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "destructive"
-    | "link" | undefined
+      | "default"
+      | "outline"
+      | "secondary"
+      | "ghost"
+      | "destructive"
+      | "link"
+      | undefined
     size?: ButtonOptions["size"] | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -31,6 +32,12 @@
   type ButtonOptions = NonNullable<Parameters<typeof inputGroup.button>[0]>
 </script>
 
-<Button type={type} data-size={size} variant={variant} {...rest} sx={[inputGroup.button({ size }), className as Sx]}>
+<Button
+  {type}
+  data-size={size}
+  {variant}
+  {...rest}
+  sx={[inputGroup.button({ size }), className as Sx]}
+>
   {@render children?.()}
 </Button>

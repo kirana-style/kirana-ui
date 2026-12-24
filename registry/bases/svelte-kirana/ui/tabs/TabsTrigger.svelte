@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<Tabs.Tab data-slot="tabs-trigger" {value} {...rest} sx={[tabs.trigger, className as Sx]}>
+<Tabs.Tab
+  data-slot="tabs-trigger"
+  {value}
+  {...rest}
+  sx={[tabs.trigger, className as Sx]}
+>
   {@render children?.()}
 </Tabs.Tab>

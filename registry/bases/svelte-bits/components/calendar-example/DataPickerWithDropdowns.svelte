@@ -46,28 +46,54 @@
 
 <Example title="Date Picker with Dropdowns" {...rest} sx={className as Sx}>
   <Field sx={styles.w72}>
-    <Popover open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
-      <FieldLabel for="date-picker-with-dropdowns-desktop">
-        Date
-      </FieldLabel>
+    <Popover
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
+      <FieldLabel for="date-picker-with-dropdowns-desktop">Date</FieldLabel>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" id="date-picker-with-dropdowns-desktop" sx={styles.justifyStartPx25FontNorm}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            id="date-picker-with-dropdowns-desktop"
+            sx={styles.justifyStartPx25FontNorm}
+          >
             {#if date}
               {format(date, "PPP")}
             {:else}
-              <span>
-                Pick a date
-              </span>
+              <span>Pick a date</span>
             {/if}
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-start" sx={styles.mlAuto} />
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDownIcon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              data-icon="inline-start"
+              sx={styles.mlAuto}
+            />
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.wAutoP0} align="start">
-        <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} captionLayout="dropdown" />
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelectedChange={(details: { selected: typeof date }) =>
+            (date = details.selected)
+          }
+          captionLayout="dropdown"
+        />
         <div sx={styles.flexGap2BorderTP2}>
-          <Button variant="outline" size="sm" sx={styles.full} onclick={() => (open = false)}>
+          <Button
+            variant="outline"
+            size="sm"
+            sx={styles.full}
+            onclick={() => (open = false)}
+          >
             Done
           </Button>
         </div>

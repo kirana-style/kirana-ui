@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<Separator data-slot="button-group-separator" orientation={orientation} {...rest} sx={[buttonGroup.separator, className as Sx]} />
+<Separator
+  data-slot="button-group-separator"
+  {orientation}
+  {...rest}
+  sx={[buttonGroup.separator, className as Sx]}
+/>

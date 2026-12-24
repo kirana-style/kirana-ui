@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Steps.Completed data-slot="steps-completed" {...rest} sx={[steps.content, className as Sx]}>
+<Steps.Completed
+  data-slot="steps-completed"
+  {...rest}
+  sx={[steps.content, className as Sx]}
+>
   {@render children?.()}
 </Steps.Completed>

@@ -19,4 +19,11 @@
 </script>
 
 <!-- Hidden while something is typed, as cmdk's: ui-sdk's composed separators hide while it filters. -->
-<UisdkPart part={CommandSeparator} slotName="command-separator" tag="div" cmdk-separator {...rest} sx={[command.separator, className as Sx]}></UisdkPart>
+<UisdkPart
+  part={CommandSeparator}
+  slotName="command-separator"
+  tag="div"
+  cmdk-separator
+  {...rest}
+  sx={[command.separator, className as Sx]}
+></UisdkPart>

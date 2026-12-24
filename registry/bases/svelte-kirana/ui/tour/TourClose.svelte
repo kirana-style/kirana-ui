@@ -23,11 +23,22 @@
 
 <Tour.Close data-slot="tour-close" {...rest}>
   {#snippet child({ props })}
-    <Button {...props} variant="ghost" size="icon-sm" sx={[dialog.close, className as Sx]}>
+    <Button
+      {...props}
+      variant="ghost"
+      size="icon-sm"
+      sx={[dialog.close, className as Sx]}
+    >
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
         <span sx={visuallyHidden}>Close</span>
       {/if}
     </Button>

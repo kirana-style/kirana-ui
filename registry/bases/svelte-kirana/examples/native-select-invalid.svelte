@@ -5,17 +5,9 @@
 
 <div sx={page.example}>
   <NativeSelect aria-invalid="true">
-    <NativeSelectOption value="">
-      Error state
-    </NativeSelectOption>
-    <NativeSelectOption value="apple">
-      Apple
-    </NativeSelectOption>
-    <NativeSelectOption value="banana">
-      Banana
-    </NativeSelectOption>
-    <NativeSelectOption value="blueberry">
-      Blueberry
-    </NativeSelectOption>
+    <NativeSelectOption value="">Error state</NativeSelectOption>
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+    <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
   </NativeSelect>
 </div>

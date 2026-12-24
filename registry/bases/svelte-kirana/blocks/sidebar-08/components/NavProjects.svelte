@@ -31,15 +31,15 @@
     ...rest
   }: {
     projects: {
-    name: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
+      name: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -81,9 +81,7 @@
 </script>
 
 <SidebarGroup sx={[styles.sidebarGroup, className as Sx]} {...rest}>
-  <SidebarGroupLabel>
-    Projects
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Projects</SidebarGroupLabel>
   <SidebarMenu>
     {#each projects as item (item.name)}
       <SidebarMenuItem>
@@ -102,33 +100,62 @@
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <SidebarMenuAction {...props()} class={props().class} style={props().style} showOnHover sx={styles.sidebarMenuAction}>
-                <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                <span sx={styles.navProjectsSpan}>
-                  More
-                </span>
+              <SidebarMenuAction
+                {...props()}
+                class={props().class}
+                style={props().style}
+                showOnHover
+                sx={styles.sidebarMenuAction}
+              >
+                <IconPlaceholder
+                  lucide="MoreHorizontalIcon"
+                  tabler="IconDots"
+                  hugeicons="MoreHorizontalCircle01Icon"
+                  phosphor="DotsThreeOutlineIcon"
+                  remixicon="RiMoreLine"
+                />
+                <span sx={styles.navProjectsSpan}>More</span>
               </SidebarMenuAction>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent sx={styles.dropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'right'} align={ctx.isMobile ? 'end' : 'start'}>
+          <DropdownMenuContent
+            sx={styles.dropdownMenuContent}
+            side={ctx.isMobile ? "bottom" : "right"}
+            align={ctx.isMobile ? "end" : "start"}
+          >
             <DropdownMenuItem>
-              <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" sx={styles.icon} />
-              <span>
-                View Project
-              </span>
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+                sx={styles.icon}
+              />
+              <span>View Project</span>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ShareIcon" tabler="IconShare2" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" sx={styles.icon2} />
-              <span>
-                Share Project
-              </span>
+              <IconPlaceholder
+                lucide="ShareIcon"
+                tabler="IconShare2"
+                hugeicons="Share03Icon"
+                phosphor="ShareIcon"
+                remixicon="RiShareLine"
+                sx={styles.icon2}
+              />
+              <span>Share Project</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" sx={styles.icon3} />
-              <span>
-                Delete Project
-              </span>
+              <IconPlaceholder
+                lucide="Trash2Icon"
+                tabler="IconTrash"
+                hugeicons="Delete02Icon"
+                phosphor="TrashIcon"
+                remixicon="RiDeleteBinLine"
+                sx={styles.icon3}
+              />
+              <span>Delete Project</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -136,10 +163,14 @@
     {/each}
     <SidebarMenuItem>
       <SidebarMenuButton>
-        <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-        <span>
-          More
-        </span>
+        <IconPlaceholder
+          lucide="MoreHorizontalIcon"
+          tabler="IconDots"
+          hugeicons="MoreHorizontalCircle01Icon"
+          phosphor="DotsThreeOutlineIcon"
+          remixicon="RiMoreLine"
+        />
+        <span>More</span>
       </SidebarMenuButton>
     </SidebarMenuItem>
   </SidebarMenu>

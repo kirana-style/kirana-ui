@@ -55,12 +55,25 @@
 
 <TraceCollapsible {...rest} sx={className as Sx}>
   <TraceCollapsibleTrigger>
-    <TraceLine status={running ? 'running' : undefined}>
+    <TraceLine status={running ? "running" : undefined}>
       <TraceIcon>
         {#if running}
-          <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.sourcesRowIconPlaceholder} />
+          <IconPlaceholder
+            lucide="LoaderCircleIcon"
+            tabler="IconLoader2"
+            hugeicons="Loading03Icon"
+            phosphor="CircleNotchIcon"
+            remixicon="RiLoader4Line"
+            sx={styles.sourcesRowIconPlaceholder}
+          />
         {:else}
-          <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+          <IconPlaceholder
+            lucide="GlobeIcon"
+            tabler="IconGlobe"
+            hugeicons="Globe02Icon"
+            phosphor="GlobeIcon"
+            remixicon="RiGlobeLine"
+          />
         {/if}
       </TraceIcon>
       <TraceTitle>
@@ -74,16 +87,26 @@
         <a href={source.url} target="_blank" rel="noreferrer">
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+              <IconPlaceholder
+                lucide="GlobeIcon"
+                tabler="IconGlobe"
+                hugeicons="Globe02Icon"
+                phosphor="GlobeIcon"
+                remixicon="RiGlobeLine"
+              />
             </TraceIcon>
             <TraceTitle>
               {source.title ?? hostname(source.url)}
-              <span sx={styles.sourcesRowSpan}>
-                (opens in a new tab)
-              </span>
+              <span sx={styles.sourcesRowSpan}>(opens in a new tab)</span>
             </TraceTitle>
             <TraceIcon>
-              <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+              <IconPlaceholder
+                lucide="ArrowUpRightIcon"
+                tabler="IconArrowUpRight"
+                hugeicons="ArrowUpRightIcon"
+                phosphor="ArrowUpRightIcon"
+                remixicon="RiArrowRightUpLine"
+              />
             </TraceIcon>
           </TraceLine>
         </a>

@@ -70,7 +70,11 @@
         </Label>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="terms-checkbox-2-rtl" name="terms-checkbox-2" defaultChecked />
+        <Checkbox
+          id="terms-checkbox-2-rtl"
+          name="terms-checkbox-2"
+          defaultChecked
+        />
         <FieldContent>
           <FieldLabel for="terms-checkbox-2-rtl">
             {translation.t.acceptTerms}

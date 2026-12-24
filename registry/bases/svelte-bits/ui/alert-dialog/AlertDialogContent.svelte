@@ -25,13 +25,20 @@
    * `outline: none` stays, as Base UI's popup draws no outline either.
    */
   const withoutContain = (style: unknown) =>
-    typeof style === "string" ? style.replace(/(^|;)\s*contain:[^;]*/g, "$1") : undefined
+    typeof style === "string"
+      ? style.replace(/(^|;)\s*contain:[^;]*/g, "$1")
+      : undefined
 </script>
 
 <!-- The popup in the page's portal beside its backdrop, as Base UI's: no positioner around it. -->
 <AlertDialog.Portal>
   <AlertDialogOverlay />
-  <AlertDialog.Content data-slot="alert-dialog-content" data-size={size} {...rest} sx={[modalMotion, alertDialog.content, className as Sx]}>
+  <AlertDialog.Content
+    data-slot="alert-dialog-content"
+    data-size={size}
+    {...rest}
+    sx={[modalMotion, alertDialog.content, className as Sx]}
+  >
     {#snippet child({ props })}
       <div {...props} style={withoutContain(props.style)}>
         {@render children?.()}

@@ -22,26 +22,26 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Bubble variant="secondary">
-      <BubbleContent>
-        Did you remove the stale route?
-      </BubbleContent>
+      <BubbleContent>Did you remove the stale route?</BubbleContent>
     </Bubble>
     <Bubble align="end">
-      <BubbleContent>
-        Yes, removed it from the registry.
-      </BubbleContent>
+      <BubbleContent>Yes, removed it from the registry.</BubbleContent>
       <BubbleReactions>
         <Tooltip>
           <TooltipTrigger>
             {#snippet asChild(props)}
               <Button {...props()} variant="ghost" size="icon-xs">
-                <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+                <IconPlaceholder
+                  lucide="CheckIcon"
+                  tabler="IconCheck"
+                  hugeicons="Tick02Icon"
+                  phosphor="CheckIcon"
+                  remixicon="RiCheckLine"
+                />
               </Button>
             {/snippet}
           </TooltipTrigger>
-          <TooltipContent>
-            Read on Jan 5, 2026 at 4:32 PM
-          </TooltipContent>
+          <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>
         </Tooltip>
       </BubbleReactions>
     </Bubble>

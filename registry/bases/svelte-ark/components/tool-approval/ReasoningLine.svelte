@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import {
     TraceCollapsible,
@@ -10,7 +9,6 @@
     TraceTitle,
   } from "../../ui/trace"
   import { css, keyframes } from "@kirana-style/core"
-
 
   const spin = keyframes({ to: { transform: "rotate(360deg)" } })
 
@@ -31,14 +29,30 @@
   let open = $state<boolean>()
 </script>
 
-<TraceCollapsible open={open ?? running} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<TraceCollapsible
+  open={open ?? running}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <TraceCollapsibleTrigger>
-    <TraceLine status={running ? 'running' : undefined}>
+    <TraceLine status={running ? "running" : undefined}>
       <TraceIcon>
         {#if running}
-          <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.reasoningLineIconPlaceholder} />
+          <IconPlaceholder
+            lucide="LoaderCircleIcon"
+            tabler="IconLoader2"
+            hugeicons="Loading03Icon"
+            phosphor="CircleNotchIcon"
+            remixicon="RiLoader4Line"
+            sx={styles.reasoningLineIconPlaceholder}
+          />
         {:else}
-          <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+          <IconPlaceholder
+            lucide="CircleCheckIcon"
+            tabler="IconCircleCheckFilled"
+            hugeicons="CheckmarkCircle01Icon"
+            phosphor="CheckCircleIcon"
+            remixicon="RiCheckboxCircleFill"
+          />
         {/if}
       </TraceIcon>
       <TraceTitle>

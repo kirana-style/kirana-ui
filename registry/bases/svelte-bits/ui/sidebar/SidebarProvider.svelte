@@ -47,12 +47,17 @@
     openMobile = typeof value === "function" ? value(openMobile) : value
   }
   const toggleSidebar = () =>
-    isMobile.current ? setOpenMobile((current) => !current) : setOpen((current) => !current)
+    isMobile.current
+      ? setOpenMobile((current) => !current)
+      : setOpen((current) => !current)
 
   // ⌘B or Ctrl+B toggles the sidebar.
   onMount(() => {
     const onKeydown = (event: KeyboardEvent) => {
-      if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
+      if (
+        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+        (event.metaKey || event.ctrlKey)
+      ) {
         event.preventDefault()
         toggleSidebar()
       }
@@ -81,6 +86,11 @@
   })
 </script>
 
-<div data-slot="sidebar-wrapper" {...rest} class={className} sx={sidebar.wrapper}>
+<div
+  data-slot="sidebar-wrapper"
+  {...rest}
+  class={className}
+  sx={sidebar.wrapper}
+>
   {@render children?.()}
 </div>

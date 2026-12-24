@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={SelectGroup} slotName="select-group" tag="div" {...rest} sx={[select.group, className as Sx]}>
+<UisdkPart
+  part={SelectGroup}
+  slotName="select-group"
+  tag="div"
+  {...rest}
+  sx={[select.group, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

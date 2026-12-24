@@ -25,31 +25,23 @@
   <Popover>
     <PopoverTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open Popover
-        </Button>
+        <Button {...props()} variant="outline">Open Popover</Button>
       {/snippet}
     </PopoverTrigger>
     <PopoverContent sx={styles.w64} align="start">
       <PopoverHeader>
-        <PopoverTitle>
-          Dimensions
-        </PopoverTitle>
+        <PopoverTitle>Dimensions</PopoverTitle>
         <PopoverDescription>
           Set the dimensions for the layer.
         </PopoverDescription>
       </PopoverHeader>
       <FieldGroup sx={styles.gap4}>
         <Field orientation="horizontal">
-          <FieldLabel for="width" sx={styles.w12}>
-            Width
-          </FieldLabel>
+          <FieldLabel for="width" sx={styles.w12}>Width</FieldLabel>
           <Input id="width" value="100%" />
         </Field>
         <Field orientation="horizontal">
-          <FieldLabel for="height" sx={styles.w12}>
-            Height
-          </FieldLabel>
+          <FieldLabel for="height" sx={styles.w12}>Height</FieldLabel>
           <Input id="height" value="25px" />
         </Field>
       </FieldGroup>

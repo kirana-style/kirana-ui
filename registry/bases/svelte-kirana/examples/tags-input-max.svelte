@@ -19,10 +19,11 @@
   <Field sx={styles.narrow}>
     <FieldLabel for="tags-input-topics">Topics</FieldLabel>
     <TagsInput bind:value={topics} max={MAX}>
-      <TagsInputInput id="tags-input-topics" placeholder={topics.length < MAX ? "Add a topic" : undefined} />
+      <TagsInputInput
+        id="tags-input-topics"
+        placeholder={topics.length < MAX ? "Add a topic" : undefined}
+      />
     </TagsInput>
-    <FieldDescription>
-      {topics.length} of {MAX} topics.
-    </FieldDescription>
+    <FieldDescription>{topics.length} of {MAX} topics.</FieldDescription>
   </Field>
 </div>

@@ -2,7 +2,12 @@
   import { barCharts } from "./bars"
   import { Badge } from "../../../ui/badge"
   import { Button } from "../../../ui/button"
-  import { Card, CardContent, CardDescription, CardTitle } from "../../../ui/card"
+  import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardTitle,
+  } from "../../../ui/card"
   import { ChartContainer, ChartTooltipContent } from "../../../ui/chart"
   import type { ChartConfig } from "../../../ui/chart"
   import { css } from "@kirana-style/core"
@@ -118,12 +123,8 @@
 <div sx={styles.div}>
   <Card>
     <CardContent>
-      <CardDescription>
-        Card Balance
-      </CardDescription>
-      <CardTitle sx={styles.cardTitle}>
-        US$12.94
-      </CardTitle>
+      <CardDescription>Card Balance</CardDescription>
+      <CardTitle sx={styles.cardTitle}>US$12.94</CardTitle>
       <CardDescription sx={styles.cardDescription}>
         US$11,337.06 Available
       </CardDescription>
@@ -132,29 +133,26 @@
   <Card sx={styles.card}>
     <CardContent sx={styles.cardContent}>
       <div sx={styles.div2}>
-        <CardDescription>
-          Payment Due
-        </CardDescription>
-        <CardTitle sx={styles.cardTitle2}>
-          1 Apr
-        </CardTitle>
+        <CardDescription>Payment Due</CardDescription>
+        <CardTitle sx={styles.cardTitle2}>1 Apr</CardTitle>
       </div>
-      <Button variant="outline" size="sm" sx={styles.button}>
-        Pay Early
-      </Button>
+      <Button variant="outline" size="sm" sx={styles.button}>Pay Early</Button>
     </CardContent>
   </Card>
   <Card sx={styles.card2}>
     <CardContent sx={styles.cardContent2}>
       <div sx={styles.div3}>
-        <CardDescription>
-          Yearly Activity
-        </CardDescription>
-        <Badge variant="secondary">
-          +US$0.25 Daily Cash
-        </Badge>
+        <CardDescription>Yearly Activity</CardDescription>
+        <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
       </div>
-      <ChartContainer config={chartConfig} definition={charts.rounded} ariaLabel="Card activity by month" initialWidth={280} height={80} sx={styles.chartContainer}>
+      <ChartContainer
+        config={chartConfig}
+        definition={charts.rounded}
+        ariaLabel="Card activity by month"
+        initialWidth={280}
+        height={80}
+        sx={styles.chartContainer}
+      >
         {#snippet tooltip()}
           <ChartTooltipContent hideLabel />
         {/snippet}

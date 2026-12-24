@@ -2,7 +2,12 @@
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
-  import { Dialog, DialogCloseTrigger, DialogContent, Portal } from "@ark-ui/svelte"
+  import {
+    Dialog,
+    DialogCloseTrigger,
+    DialogContent,
+    Portal,
+  } from "@ark-ui/svelte"
 
   // Ark's Svelte package exports these Dialog parts only as `Dialog.*`.
 
@@ -13,7 +18,8 @@
   import SheetOverlay from "./SheetOverlay.svelte"
 
   let {
-    side = "right", showCloseButton = true,
+    side = "right",
+    showCloseButton = true,
     class: className,
     children,
     ...rest
@@ -29,16 +35,32 @@
 <Portal>
   <SheetOverlay />
   <Dialog.Positioner>
-    <DialogContent data-slot="sheet-content" data-side={side} {...rest} sx={[sheet.content, sheet.side[side], className as Sx]}>
+    <DialogContent
+      data-slot="sheet-content"
+      data-side={side}
+      {...rest}
+      sx={[sheet.content, sheet.side[side], className as Sx]}
+    >
       {@render children?.()}
       {#if showCloseButton}
         <DialogCloseTrigger data-slot="sheet-close">
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon-sm" sx={sheet.close}>
-              <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
-              <span sx={visuallyHidden}>
-                Close
-              </span>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="ghost"
+              size="icon-sm"
+              sx={sheet.close}
+            >
+              <IconPlaceholder
+                lucide="XIcon"
+                tabler="IconX"
+                hugeicons="Cancel01Icon"
+                phosphor="XIcon"
+                remixicon="RiCloseLine"
+              />
+              <span sx={visuallyHidden}>Close</span>
             </Button>
           {/snippet}
         </DialogCloseTrigger>

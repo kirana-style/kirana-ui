@@ -98,7 +98,15 @@ export async function POST(request: Request) {
   <Example title="Header">
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />Terminal</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="TerminalIcon"
+            tabler="IconTerminal"
+            hugeicons="ComputerTerminal01Icon"
+            phosphor="TerminalIcon"
+            remixicon="RiTerminalBoxLine"
+          />Terminal
+        </CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={install} />
         </CodeBlockActions>
@@ -110,7 +118,7 @@ export async function POST(request: Request) {
   <Example title="Destructive">
     <CodeBlock variant="destructive">
       <CodeBlockHeader>
-        <CodeBlockTitle> Error</CodeBlockTitle>
+        <CodeBlockTitle>Error</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={error} />
         </CodeBlockActions>
@@ -122,7 +130,7 @@ export async function POST(request: Request) {
   <Example title="Height">
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle> Logs</CodeBlockTitle>
+        <CodeBlockTitle>Logs</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={log} />
         </CodeBlockActions>
@@ -140,7 +148,15 @@ export async function POST(request: Request) {
   <Example title="Small">
     <CodeBlock size="sm">
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />pnpm add ai @ai-sdk/react zod</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="TerminalIcon"
+            tabler="IconTerminal"
+            hugeicons="ComputerTerminal01Icon"
+            phosphor="TerminalIcon"
+            remixicon="RiTerminalBoxLine"
+          />pnpm add ai @ai-sdk/react zod
+        </CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={install} />
         </CodeBlockActions>
@@ -161,11 +177,15 @@ export async function POST(request: Request) {
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+              <IconPlaceholder
+                lucide="TerminalIcon"
+                tabler="IconTerminal"
+                hugeicons="ComputerTerminal01Icon"
+                phosphor="TerminalIcon"
+                remixicon="RiTerminalBoxLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Ran pnpm add ai @ai-sdk/react zod
-            </TraceTitle>
+            <TraceTitle>Ran pnpm add ai @ai-sdk/react zod</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -178,11 +198,15 @@ export async function POST(request: Request) {
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
             <TraceIcon>
-              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+              <IconPlaceholder
+                lucide="TerminalIcon"
+                tabler="IconTerminal"
+                hugeicons="ComputerTerminal01Icon"
+                phosphor="TerminalIcon"
+                remixicon="RiTerminalBoxLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Failed to run pnpm dev
-            </TraceTitle>
+            <TraceTitle>Failed to run pnpm dev</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -198,7 +222,7 @@ export async function POST(request: Request) {
     <div sx={styles.flexFlexColGap4}>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle> Title only</CodeBlockTitle>
+          <CodeBlockTitle>Title only</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent>console.log("title, no actions")</CodeBlockContent>
       </CodeBlock>
@@ -210,12 +234,22 @@ export async function POST(request: Request) {
       </CodeBlock>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle><IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="CodeIcon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx</CodeBlockTitle>
+          <CodeBlockTitle>
+            <IconPlaceholder
+              lucide="FileCodeIcon"
+              tabler="IconFileCode"
+              hugeicons="CodeIcon"
+              phosphor="FileCodeIcon"
+              remixicon="RiFileCodeLine"
+            />apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx
+          </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={source} />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent>export default function Page() {'{'}{'}'}</CodeBlockContent>
+        <CodeBlockContent>
+          export default function Page() {"{"}{"}"}
+        </CodeBlockContent>
       </CodeBlock>
     </div>
   </Example>

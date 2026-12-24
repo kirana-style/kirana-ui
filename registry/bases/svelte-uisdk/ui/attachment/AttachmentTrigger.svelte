@@ -9,12 +9,12 @@
   import { attachment } from "../../../../styles/attachment.styles"
 
   let {
-    asChild, type,
+    asChild,
+    type,
     class: className,
     children,
     ...rest
   }: {
-  
     type?: "button" | "submit" | "reset" | undefined
     asChild?: Snippet<[PropsFn<"button">]> | undefined
     class?: ClassValue | null | undefined
@@ -23,6 +23,13 @@
   } = $props()
 </script>
 
-<Element as="button" data-slot="attachment-trigger" type={asChild ? type : (type ?? 'button')} {...rest} sx={[attachment.trigger, className as Sx]} {asChild}>
+<Element
+  as="button"
+  data-slot="attachment-trigger"
+  type={asChild ? type : (type ?? "button")}
+  {...rest}
+  sx={[attachment.trigger, className as Sx]}
+  {asChild}
+>
   {@render children?.()}
 </Element>

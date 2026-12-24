@@ -21,5 +21,14 @@
 </script>
 
 <div sx={page.example}>
-  <Calendar mode="range" defaultMonth={dateRange?.from} selected={dateRange} onSelectedChange={(details: { selected: typeof dateRange }) => (dateRange = details.selected)} numberOfMonths={2} sx={styles.bordered} />
+  <Calendar
+    mode="range"
+    defaultMonth={dateRange?.from}
+    selected={dateRange}
+    onSelectedChange={(details: { selected: typeof dateRange }) =>
+      (dateRange = details.selected)
+    }
+    numberOfMonths={2}
+    sx={styles.bordered}
+  />
 </div>

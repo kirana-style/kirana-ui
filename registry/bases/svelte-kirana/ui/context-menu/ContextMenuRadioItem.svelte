@@ -29,10 +29,28 @@
   } = $props()
 </script>
 
-<ContextMenu.RadioItem data-slot="context-menu-radio-item" {value} closeOnClick={closeOnSelect} data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuCheckableRowPadding, contextMenu.checkableRow, className as Sx]}>
+<ContextMenu.RadioItem
+  data-slot="context-menu-radio-item"
+  {value}
+  closeOnClick={closeOnSelect}
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[
+    menuRowBase,
+    menuCheckableRowPadding,
+    contextMenu.checkableRow,
+    className as Sx,
+  ]}
+>
   <span sx={contextMenu.indicator}>
     <ContextMenu.RadioItemIndicator>
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+      />
     </ContextMenu.RadioItemIndicator>
   </span>
   {@render rowChildren?.()}

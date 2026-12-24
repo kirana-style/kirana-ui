@@ -27,7 +27,12 @@
   } = $props()
 </script>
 
-<TagsInput.Root data-slot="tags-input" bind:value {...rest} sx={[combobox.chips, tagsInput.root, className as Sx]}>
+<TagsInput.Root
+  data-slot="tags-input"
+  bind:value
+  {...rest}
+  sx={[combobox.chips, tagsInput.root, className as Sx]}
+>
   <TagsInput.List data-slot="tags-input-list" sx={combobox.contents}>
     <TagsInput.Items>
       {#snippet children(entry)}

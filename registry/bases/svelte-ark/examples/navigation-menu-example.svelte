@@ -80,9 +80,7 @@
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>
-            Getting started
-          </NavigationMenuTrigger>
+          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul sx={styles.w96}>
               <ListItem href="/docs" title="Introduction">
@@ -98,9 +96,7 @@
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>
-            Components
-          </NavigationMenuTrigger>
+          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul sx={styles.componentsGrid}>
               {#each components as component (component.title)}
@@ -112,16 +108,20 @@
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>
-            With Icon
-          </NavigationMenuTrigger>
+          <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul sx={styles.grid200}>
               <li>
                 <NavigationMenuLink sx={styles.rowCenter2}>
                   {#snippet asChild(props)}
                     <a {...props()} href="#">
-                      <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+                      <IconPlaceholder
+                        lucide="CircleAlertIcon"
+                        tabler="IconExclamationCircle"
+                        hugeicons="AlertCircleIcon"
+                        phosphor="WarningCircleIcon"
+                        remixicon="RiErrorWarningLine"
+                      />
                       Backlog
                     </a>
                   {/snippet}
@@ -129,7 +129,13 @@
                 <NavigationMenuLink sx={styles.rowCenter2}>
                   {#snippet asChild(props)}
                     <a {...props()} href="#">
-                      <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+                      <IconPlaceholder
+                        lucide="CircleAlertIcon"
+                        tabler="IconExclamationCircle"
+                        hugeicons="AlertCircleIcon"
+                        phosphor="WarningCircleIcon"
+                        remixicon="RiErrorWarningLine"
+                      />
                       To Do
                     </a>
                   {/snippet}
@@ -137,7 +143,13 @@
                 <NavigationMenuLink sx={styles.rowCenter2}>
                   {#snippet asChild(props)}
                     <a {...props()} href="#">
-                      <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+                      <IconPlaceholder
+                        lucide="CircleAlertIcon"
+                        tabler="IconExclamationCircle"
+                        hugeicons="AlertCircleIcon"
+                        phosphor="WarningCircleIcon"
+                        remixicon="RiErrorWarningLine"
+                      />
                       Done
                     </a>
                   {/snippet}
@@ -149,9 +161,7 @@
         <NavigationMenuItem>
           <NavigationMenuLink sx={navigationMenuTriggerStyle}>
             {#snippet asChild(props)}
-              <a {...props()} href="/docs">
-                Documentation
-              </a>
+              <a {...props()} href="/docs">Documentation</a>
             {/snippet}
           </NavigationMenuLink>
         </NavigationMenuItem>

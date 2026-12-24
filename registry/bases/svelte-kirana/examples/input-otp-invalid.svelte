@@ -11,7 +11,13 @@
 </script>
 
 <div sx={page.example}>
-  <InputOTP maxLength={6} value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)}>
+  <InputOTP
+    maxLength={6}
+    {value}
+    onValueChange={(details: { value: typeof value }) =>
+      (value = details.value)
+    }
+  >
     <InputOTPGroup>
       <InputOTPSlot index={0} aria-invalid="true" />
       <InputOTPSlot index={1} aria-invalid="true" />

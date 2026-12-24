@@ -9,12 +9,12 @@
   import { sidebar } from "../../../../styles/sidebar.styles"
 
   let {
-    asChild, showOnHover = false,
+    asChild,
+    showOnHover = false,
     class: className,
     children,
     ...rest
   }: {
-  
     showOnHover?: boolean | undefined
     asChild?: Snippet<[PropsFn<"button">]> | undefined
     class?: ClassValue | null | undefined
@@ -23,6 +23,17 @@
   } = $props()
 </script>
 
-<Element as="button" data-slot="sidebar-menu-action" data-sidebar="menu-action" {...rest} sx={[sidebar.menuAction, showOnHover && sidebar.menuActionOnHover, className as Sx]} {asChild}>
+<Element
+  as="button"
+  data-slot="sidebar-menu-action"
+  data-sidebar="menu-action"
+  {...rest}
+  sx={[
+    sidebar.menuAction,
+    showOnHover && sidebar.menuActionOnHover,
+    className as Sx,
+  ]}
+  {asChild}
+>
   {@render children?.()}
 </Element>

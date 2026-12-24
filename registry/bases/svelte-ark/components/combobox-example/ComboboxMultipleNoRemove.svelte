@@ -37,12 +37,17 @@
 </script>
 
 <Example title="Combobox Multiple (No Remove)" {...rest} sx={className as Sx}>
-  <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0], frameworks[1]]}>
+  <Combobox
+    multiple
+    autoHighlight
+    items={frameworks}
+    defaultValue={[frameworks[0], frameworks[1]]}
+  >
     <ComboboxChips sx={example.row}>
       <ComboboxValue>
         {#snippet children(values)}
           {#each values as value (value)}
-            <ComboboxChip value={value} showRemove={false}>
+            <ComboboxChip {value} showRemove={false}>
               {value}
             </ComboboxChip>
           {/each}
@@ -51,9 +56,7 @@
       </ComboboxValue>
     </ComboboxChips>
     <ComboboxContent>
-      <ComboboxEmpty>
-        No items found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item })}
           <ComboboxItem value={item}>

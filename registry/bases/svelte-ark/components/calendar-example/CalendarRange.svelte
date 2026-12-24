@@ -41,12 +41,24 @@
   })
 </script>
 
-<Example title="Range" containerSx={styles.fullRow} sx={[styles.p12, className as Sx]} {...rest}>
+<Example
+  title="Range"
+  containerSx={styles.fullRow}
+  sx={[styles.p12, className as Sx]}
+  {...rest}
+>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="range" defaultMonth={dateRange?.from} selected={dateRange} onSelectedChange={(details: { selected: typeof dateRange }) => (dateRange = details.selected)} numberOfMonths={2} disabled={
-            (date) => date > new Date() || date < new Date('1900-01-01')
-          } />
+      <Calendar
+        mode="range"
+        defaultMonth={dateRange?.from}
+        selected={dateRange}
+        onSelectedChange={(details: { selected: typeof dateRange }) =>
+          (dateRange = details.selected)
+        }
+        numberOfMonths={2}
+        disabled={(date) => date > new Date() || date < new Date("1900-01-01")}
+      />
     </CardContent>
   </Card>
 </Example>

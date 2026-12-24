@@ -45,10 +45,23 @@
   }
 </script>
 
-<Menu.CheckboxItem data-slot="menubar-checkbox-item" bind:checked={get, set} closeOnClick={closeOnSelect} data-inset={inset || undefined} {...rest} sx={[menuRowBase, menubar.checkableRow, menubar.checkboxRow, className as Sx]}>
+<Menu.CheckboxItem
+  data-slot="menubar-checkbox-item"
+  bind:checked={get, set}
+  closeOnClick={closeOnSelect}
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuRowBase, menubar.checkableRow, menubar.checkboxRow, className as Sx]}
+>
   <span sx={menubar.indicator}>
     <Menu.CheckboxItemIndicator>
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+      />
     </Menu.CheckboxItemIndicator>
   </span>
   {@render rowChildren?.()}

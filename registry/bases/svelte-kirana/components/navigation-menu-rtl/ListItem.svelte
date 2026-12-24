@@ -13,7 +13,8 @@
   } from "../../../../core/scales"
 
   let {
-    title, href,
+    title,
+    href,
     class: className,
     children,
     ...rest
@@ -50,7 +51,7 @@
 <li {...rest} class={className}>
   <NavigationMenuLink>
     {#snippet asChild(props)}
-      <a {...props()} href={href}>
+      <a {...props()} {href}>
         <div sx={styles.listItemDiv}>
           <div sx={styles.listItemDiv2}>
             {title}

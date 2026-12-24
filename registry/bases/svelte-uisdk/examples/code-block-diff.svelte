@@ -43,12 +43,18 @@
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle> components/greeting.tsx</CodeBlockTitle>
+        <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={patch} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent>{#each patch.split('\n') as line, index (index)}<CodeBlockLine variant={getVariant(line)}>{line.slice(1)}</CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent>
+        {#each patch.split("\n") as line, index (index)}
+          <CodeBlockLine variant={getVariant(line)}>
+            {line.slice(1)}
+          </CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

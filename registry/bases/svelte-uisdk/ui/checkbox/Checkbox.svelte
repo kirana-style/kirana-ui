@@ -19,7 +19,9 @@
   }: {
     defaultChecked?: boolean | undefined
     checked?: boolean | "indeterminate" | undefined
-    onCheckedChange?: ((details: { checked: boolean | "indeterminate" }) => void) | undefined
+    onCheckedChange?:
+      | ((details: { checked: boolean | "indeterminate" }) => void)
+      | undefined
     disabled?: boolean | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -31,10 +33,17 @@
   slotName="checkbox"
   tag="button"
   {...rest}
-  onCheckedChange={(checked: boolean | "indeterminate") => onCheckedChange?.({ checked })}
+  onCheckedChange={(checked: boolean | "indeterminate") =>
+    onCheckedChange?.({ checked })
+  }
   sx={[checkbox.root, className as Sx]}
 >
-  <UisdkPart part={CheckboxIndicator} slotName="checkbox-indicator" tag="span" sx={checkbox.indicator}>
+  <UisdkPart
+    part={CheckboxIndicator}
+    slotName="checkbox-indicator"
+    tag="span"
+    sx={checkbox.indicator}
+  >
     <IconPlaceholder
       lucide="CheckIcon"
       tabler="IconCheck"

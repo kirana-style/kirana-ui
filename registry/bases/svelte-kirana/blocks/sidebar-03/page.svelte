@@ -9,7 +9,11 @@
     BreadcrumbSeparator,
   } from "../../ui/breadcrumb"
   import { Separator } from "../../ui/separator"
-  import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../ui/sidebar"
+  import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+  } from "../../ui/sidebar"
   import { css } from "@kirana-style/core"
   import { radius, theme } from "../../../../core/tokens"
   import { breakpoint, space } from "../../../../core/scales"
@@ -90,15 +94,11 @@
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem sx={styles.pageBreadcrumbItem}>
-              <BreadcrumbLink href="#">
-                Build Your Application
-              </BreadcrumbLink>
+              <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator sx={styles.pageBreadcrumbSeparator} />
             <BreadcrumbItem>
-              <BreadcrumbPage>
-                Data Fetching
-              </BreadcrumbPage>
+              <BreadcrumbPage>Data Fetching</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

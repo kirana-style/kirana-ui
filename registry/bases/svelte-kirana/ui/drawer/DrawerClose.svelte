@@ -7,7 +7,6 @@
   import { propsFn } from "../../../../lib/svelte/as-child"
   import type { AsChild } from "../../../../lib/svelte/as-child"
 
-
   let {
     asChild,
     class: className,

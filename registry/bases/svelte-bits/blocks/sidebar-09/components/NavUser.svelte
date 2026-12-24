@@ -37,9 +37,9 @@
     ...rest
   }: {
     user: {
-    name: string
-    email: string
-    avatar: string
+      name: string
+      email: string
+      avatar: string
     }
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -160,12 +160,16 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarMenuButton}>
+          <SidebarMenuButton
+            {...props()}
+            class={props().class}
+            style={props().style}
+            size="lg"
+            sx={styles.sidebarMenuButton}
+          >
             <Avatar sx={[styles.navUserAvatar, styles.avatarSquare]}>
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback sx={styles.avatarFallback}>
-                CN
-              </AvatarFallback>
+              <AvatarFallback sx={styles.avatarFallback}>CN</AvatarFallback>
             </Avatar>
             <div sx={styles.navUserDiv}>
               <span sx={styles.navUserSpan}>
@@ -175,20 +179,30 @@
                 {user.email}
               </span>
             </div>
-            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="ChevronsUpDownIcon"
+              tabler="IconSelector"
+              hugeicons="UnfoldMoreIcon"
+              phosphor="CaretUpDownIcon"
+              remixicon="RiArrowUpDownLine"
+              sx={styles.icon}
+            />
           </SidebarMenuButton>
         {/snippet}
       </DropdownMenuTrigger>
-      <DropdownMenuContent sx={styles.dropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'right'} align="end" sideOffset={4}>
+      <DropdownMenuContent
+        sx={styles.dropdownMenuContent}
+        side={ctx.isMobile ? "bottom" : "right"}
+        align="end"
+        sideOffset={4}
+      >
         <!-- A label must sit inside a group: Base UI throws on open otherwise. -->
         <DropdownMenuGroup>
           <DropdownMenuLabel sx={styles.dropdownMenuLabel}>
             <div sx={styles.div2}>
               <Avatar sx={[styles.avatar2, styles.avatarSquare]}>
                 <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback sx={styles.avatarFallback2}>
-                  CN
-                </AvatarFallback>
+                <AvatarFallback sx={styles.avatarFallback2}>CN</AvatarFallback>
               </Avatar>
               <div sx={styles.div3}>
                 <span sx={styles.span3}>
@@ -204,28 +218,58 @@
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="SparklesIcon" tabler="IconSparkles" hugeicons="SparklesIcon" phosphor="SparkleIcon" remixicon="RiSparklingLine" />
+            <IconPlaceholder
+              lucide="SparklesIcon"
+              tabler="IconSparkles"
+              hugeicons="SparklesIcon"
+              phosphor="SparkleIcon"
+              remixicon="RiSparklingLine"
+            />
             Upgrade to Pro
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="BadgeCheckIcon" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadgeIcon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" />
+            <IconPlaceholder
+              lucide="BadgeCheckIcon"
+              tabler="IconRosetteDiscountCheck"
+              hugeicons="CheckmarkBadgeIcon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleLine"
+            />
             Account
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+            <IconPlaceholder
+              lucide="CreditCardIcon"
+              tabler="IconCreditCard"
+              hugeicons="CreditCardIcon"
+              phosphor="CreditCardIcon"
+              remixicon="RiBankCardLine"
+            />
             Billing
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="NotificationIcon" phosphor="BellIcon" remixicon="RiNotificationLine" />
+            <IconPlaceholder
+              lucide="BellIcon"
+              tabler="IconBell"
+              hugeicons="NotificationIcon"
+              phosphor="BellIcon"
+              remixicon="RiNotificationLine"
+            />
             Notifications
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+          <IconPlaceholder
+            lucide="LogOutIcon"
+            tabler="IconLogout"
+            hugeicons="LogoutIcon"
+            phosphor="SignOutIcon"
+            remixicon="RiLogoutBoxLine"
+          />
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>

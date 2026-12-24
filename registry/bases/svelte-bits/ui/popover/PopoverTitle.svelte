@@ -21,6 +21,12 @@
   } = $props()
 </script>
 
-<Element as="h2" {asChild} data-slot="popover-title" {...rest} sx={[popover.title, className as Sx]}>
+<Element
+  as="h2"
+  {asChild}
+  data-slot="popover-title"
+  {...rest}
+  sx={[popover.title, className as Sx]}
+>
   {@render children?.()}
 </Element>

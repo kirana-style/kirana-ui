@@ -40,26 +40,42 @@
       <TraceCollapsibleTrigger>
         <TraceLine status="running">
           <TraceIcon>
-            <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="LoaderCircleIcon"
+              tabler="IconLoader2"
+              hugeicons="Loading03Icon"
+              phosphor="CircleNotchIcon"
+              remixicon="RiLoader4Line"
+              sx={styles.icon}
+            />
           </TraceIcon>
-          <TraceTitle>
-            Running the research agent
-          </TraceTitle>
+          <TraceTitle>Running the research agent</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
         <Trace>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+              <IconPlaceholder
+                lucide="CircleCheckIcon"
+                tabler="IconCircleCheckFilled"
+                hugeicons="CheckmarkCircle01Icon"
+                phosphor="CheckCircleIcon"
+                remixicon="RiCheckboxCircleFill"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Ran grep -rn cacheKey scripts
-            </TraceTitle>
+            <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
           </TraceLine>
           <TraceLine status="running">
             <TraceIcon>
-              <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.icon2} />
+              <IconPlaceholder
+                lucide="LoaderCircleIcon"
+                tabler="IconLoader2"
+                hugeicons="Loading03Icon"
+                phosphor="CircleNotchIcon"
+                remixicon="RiLoader4Line"
+                sx={styles.icon2}
+              />
             </TraceIcon>
             <TraceTitle>
               Running sed -n 13,15p scripts/optimize-images.ts

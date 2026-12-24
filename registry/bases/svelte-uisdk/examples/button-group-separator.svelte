@@ -6,12 +6,8 @@
 
 <div sx={page.example}>
   <ButtonGroup>
-    <Button variant="secondary" size="sm">
-      Copy
-    </Button>
+    <Button variant="secondary" size="sm">Copy</Button>
     <ButtonGroupSeparator />
-    <Button variant="secondary" size="sm">
-      Paste
-    </Button>
+    <Button variant="secondary" size="sm">Paste</Button>
   </ButtonGroup>
 </div>

@@ -7,7 +7,8 @@
   import { SplitterPanel } from "@ark-ui/svelte"
 
   let {
-    id, asChild,
+    id,
+    asChild,
     class: className,
     children,
     ...rest
@@ -22,6 +23,12 @@
   // Ark's required `id`, one of the group's `panels`, declared here and passed on.
 </script>
 
-<SplitterPanel {...(asChild === undefined ? {} : { asChild })} data-slot="resizable-panel" id={id} {...rest} sx={className as Sx}>
+<SplitterPanel
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="resizable-panel"
+  {id}
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </SplitterPanel>

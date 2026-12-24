@@ -38,7 +38,10 @@
     [attribute: string]: unknown
   } = $props()
 
-  const labels = textLabels("button-label", styleProps(buttonLabel).className ?? "")
+  const labels = textLabels(
+    "button-label",
+    styleProps(buttonLabel).className ?? ""
+  )
 </script>
 
 <Element

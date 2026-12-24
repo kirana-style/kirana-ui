@@ -22,12 +22,18 @@
   let { test }: { test: Test } = $props()
 </script>
 
-{#if test.status === 'failed'}
+{#if test.status === "failed"}
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
       <TraceLine status="error">
         <TraceIcon>
-          <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+          <IconPlaceholder
+            lucide="XIcon"
+            tabler="IconX"
+            hugeicons="Cancel01Icon"
+            phosphor="XIcon"
+            remixicon="RiCloseLine"
+          />
         </TraceIcon>
         <TraceTitle>
           {test.name}
@@ -36,17 +42,31 @@
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.testRowCodeBlockContent}>{test.error}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.testRowCodeBlockContent}>
+          {test.error}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
   <TraceLine>
     <TraceIcon>
-      {#if test.status === 'skipped'}
-        <IconPlaceholder lucide="CircleDashedIcon" tabler="IconCircleDashed" hugeicons="DashedLineCircleIcon" phosphor="CircleDashedIcon" remixicon="RiLoaderLine" />
+      {#if test.status === "skipped"}
+        <IconPlaceholder
+          lucide="CircleDashedIcon"
+          tabler="IconCircleDashed"
+          hugeicons="DashedLineCircleIcon"
+          phosphor="CircleDashedIcon"
+          remixicon="RiLoaderLine"
+        />
       {:else}
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       {/if}
     </TraceIcon>
     <TraceTitle>

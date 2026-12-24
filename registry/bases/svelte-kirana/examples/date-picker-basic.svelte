@@ -28,25 +28,35 @@
 
 <div sx={page.example}>
   <Field sx={styles.datePickerSimpleField}>
-    <FieldLabel for="date-picker-simple">
-      Date
-    </FieldLabel>
+    <FieldLabel for="date-picker-simple">Date</FieldLabel>
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" id="date-picker-simple" sx={styles.datePickerSimpleButton}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            id="date-picker-simple"
+            sx={styles.datePickerSimpleButton}
+          >
             {#if date}
               {format(date, "PPP")}
             {:else}
-              <span>
-                Pick a date
-              </span>
+              <span>Pick a date</span>
             {/if}
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.datePickerSimplePopoverContent} align="start">
-        <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} defaultMonth={date} />
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelectedChange={(details: { selected: typeof date }) =>
+            (date = details.selected)
+          }
+          defaultMonth={date}
+        />
       </PopoverContent>
     </Popover>
   </Field>

@@ -28,8 +28,18 @@
 </script>
 
 <HoverCard.Portal>
-  <HoverCard.Positioner {side} {sideOffset} {align} {alignOffset} sx={hoverCard.positioner}>
-    <HoverCard.Popup data-slot="hover-card-content" {...rest} sx={[popupMotion, hoverCard.content, className as Sx]}>
+  <HoverCard.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    sx={hoverCard.positioner}
+  >
+    <HoverCard.Popup
+      data-slot="hover-card-content"
+      {...rest}
+      sx={[popupMotion, hoverCard.content, className as Sx]}
+    >
       {@render children?.()}
     </HoverCard.Popup>
   </HoverCard.Positioner>

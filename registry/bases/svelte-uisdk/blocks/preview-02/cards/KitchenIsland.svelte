@@ -122,22 +122,30 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Kitchen Island
-    </CardTitle>
-    <CardDescription>
-      Hue Color Ambient
-    </CardDescription>
+    <CardTitle>Kitchen Island</CardTitle>
+    <CardDescription>Hue Color Ambient</CardDescription>
     <CardAction>
-      <Switch checked={enabled} onCheckedChange={(details: { checked: typeof enabled }) => (enabled = details.checked)} />
+      <Switch
+        checked={enabled}
+        onCheckedChange={(details: { checked: typeof enabled }) =>
+          (enabled = details.checked)
+        }
+      />
     </CardAction>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
-      <span sx={styles.span}>
-        Scenes
-      </span>
-      <ToggleGroup value={[scene]} onValueChange={(details: { value: string[] }) => { const value = details.value; handleSceneChange(value[0] ?? 'cooking') }} variant="outline" spacing={1} sx={styles.toggleGroup}>
+      <span sx={styles.span}>Scenes</span>
+      <ToggleGroup
+        value={[scene]}
+        onValueChange={(details: { value: string[] }) => {
+          const value = details.value
+          handleSceneChange(value[0] ?? "cooking")
+        }}
+        variant="outline"
+        spacing={1}
+        sx={styles.toggleGroup}
+      >
         <ToggleGroupItem value="cooking" disabled={!enabled}>
           Cooking
         </ToggleGroupItem>
@@ -155,54 +163,99 @@
     <ItemGroup>
       <Item size="sm" variant="outline">
         <ItemMedia variant="icon">
-          <IconPlaceholder lucide="SunIcon" tabler="IconSun" hugeicons="Sun03Icon" phosphor="SunIcon" remixicon="RiSunLine" />
+          <IconPlaceholder
+            lucide="SunIcon"
+            tabler="IconSun"
+            hugeicons="Sun03Icon"
+            phosphor="SunIcon"
+            remixicon="RiSunLine"
+          />
         </ItemMedia>
         <ItemContent sx={styles.itemContent}>
-          <ItemTitle sx={styles.itemTitle}>
-            Brightness
-          </ItemTitle>
+          <ItemTitle sx={styles.itemTitle}>Brightness</ItemTitle>
         </ItemContent>
         <ItemActions sx={styles.itemActions}>
-          <Slider value={brightness} onValueChange={(details: { value: typeof brightness }) => (brightness = details.value)} max={100} disabled={!enabled} sx={styles.slider} />
+          <Slider
+            value={brightness}
+            onValueChange={(details: { value: typeof brightness }) =>
+              (brightness = details.value)
+            }
+            max={100}
+            disabled={!enabled}
+            sx={styles.slider}
+          />
         </ItemActions>
       </Item>
       <Item size="sm" variant="outline">
         <ItemMedia variant="icon">
-          <IconPlaceholder lucide="ThermometerIcon" tabler="IconThermometer" hugeicons="ThermometerWarmIcon" phosphor="ThermometerIcon" remixicon="RiThermometerLine" />
+          <IconPlaceholder
+            lucide="ThermometerIcon"
+            tabler="IconThermometer"
+            hugeicons="ThermometerWarmIcon"
+            phosphor="ThermometerIcon"
+            remixicon="RiThermometerLine"
+          />
         </ItemMedia>
         <ItemContent sx={styles.itemContent2}>
-          <ItemTitle sx={styles.itemTitle2}>
-            Color Temp
-          </ItemTitle>
+          <ItemTitle sx={styles.itemTitle2}>Color Temp</ItemTitle>
         </ItemContent>
         <ItemActions sx={styles.itemActions2}>
-          <Slider value={colorTemp} onValueChange={(details: { value: typeof colorTemp }) => (colorTemp = details.value)} max={100} disabled={!enabled} />
+          <Slider
+            value={colorTemp}
+            onValueChange={(details: { value: typeof colorTemp }) =>
+              (colorTemp = details.value)
+            }
+            max={100}
+            disabled={!enabled}
+          />
         </ItemActions>
       </Item>
       <Item size="sm" variant="outline">
         <ItemMedia variant="icon">
-          <IconPlaceholder lucide="Volume2Icon" tabler="IconVolume" hugeicons="VolumeHighIcon" phosphor="SpeakerHighIcon" remixicon="RiVolumeUpLine" />
+          <IconPlaceholder
+            lucide="Volume2Icon"
+            tabler="IconVolume"
+            hugeicons="VolumeHighIcon"
+            phosphor="SpeakerHighIcon"
+            remixicon="RiVolumeUpLine"
+          />
         </ItemMedia>
         <ItemContent sx={styles.itemContent3}>
-          <ItemTitle sx={styles.itemTitle3}>
-            Volume
-          </ItemTitle>
+          <ItemTitle sx={styles.itemTitle3}>Volume</ItemTitle>
         </ItemContent>
         <ItemActions sx={styles.itemActions3}>
-          <Slider value={volume} onValueChange={(details: { value: typeof volume }) => (volume = details.value)} max={100} disabled={!enabled} />
+          <Slider
+            value={volume}
+            onValueChange={(details: { value: typeof volume }) =>
+              (volume = details.value)
+            }
+            max={100}
+            disabled={!enabled}
+          />
         </ItemActions>
       </Item>
       <Item size="sm" variant="outline">
         <ItemMedia variant="icon">
-          <IconPlaceholder lucide="TimerIcon" tabler="IconClock" hugeicons="Clock03Icon" phosphor="TimerIcon" remixicon="RiTimerLine" />
+          <IconPlaceholder
+            lucide="TimerIcon"
+            tabler="IconClock"
+            hugeicons="Clock03Icon"
+            phosphor="TimerIcon"
+            remixicon="RiTimerLine"
+          />
         </ItemMedia>
         <ItemContent sx={styles.itemContent4}>
-          <ItemTitle sx={styles.itemTitle4}>
-            Fade
-          </ItemTitle>
+          <ItemTitle sx={styles.itemTitle4}>Fade</ItemTitle>
         </ItemContent>
         <ItemActions sx={styles.itemActions4}>
-          <Slider value={fade} onValueChange={(details: { value: typeof fade }) => (fade = details.value)} max={100} disabled={!enabled} />
+          <Slider
+            value={fade}
+            onValueChange={(details: { value: typeof fade }) =>
+              (fade = details.value)
+            }
+            max={100}
+            disabled={!enabled}
+          />
         </ItemActions>
       </Item>
     </ItemGroup>

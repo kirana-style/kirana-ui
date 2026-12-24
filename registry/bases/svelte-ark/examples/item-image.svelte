@@ -21,7 +21,10 @@
       gap: { "*": null, base: space[6] },
     }),
     gap4: css({ gap: { "*": null, base: space[4] } }),
-    objectCoverGrayscale: css({ objectFit: "cover", filter: "grayscale(100%)" }),
+    objectCoverGrayscale: css({
+      objectFit: "cover",
+      filter: "grayscale(100%)",
+    }),
     lineClamp1: css({
       overflow: "hidden",
       display: "-webkit-box",
@@ -62,7 +65,13 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <ItemMedia variant="image">
-                <img src={`https://avatar.vercel.sh/${song.title}`} alt={song.title} width={32} height={32} sx={styles.objectCoverGrayscale} />
+                <img
+                  src={`https://avatar.vercel.sh/${song.title}`}
+                  alt={song.title}
+                  width={32}
+                  height={32}
+                  sx={styles.objectCoverGrayscale}
+                />
               </ItemMedia>
               <ItemContent>
                 <ItemTitle sx={styles.lineClamp1}>

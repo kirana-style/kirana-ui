@@ -45,12 +45,27 @@
   {...rest}
 >
   {#snippet child({ props, state })}
-    <Button {...props} data-direction={direction} data-active={state.active === true ? "true" : "false"} {variant} {size} sx={[messageScroller.button, className as Sx]}>
+    <Button
+      {...props}
+      data-direction={direction}
+      data-active={state.active === true ? "true" : "false"}
+      {variant}
+      {size}
+      sx={[messageScroller.button, className as Sx]}
+    >
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="ArrowDownIcon" tabler="IconArrowDown" hugeicons="ArrowDown02Icon" phosphor="ArrowDownIcon" remixicon="RiArrowDownLine" />
-        <span sx={visuallyHidden}>{direction === "end" ? "Scroll to end" : "Scroll to start"}</span>
+        <IconPlaceholder
+          lucide="ArrowDownIcon"
+          tabler="IconArrowDown"
+          hugeicons="ArrowDown02Icon"
+          phosphor="ArrowDownIcon"
+          remixicon="RiArrowDownLine"
+        />
+        <span sx={visuallyHidden}>
+          {direction === "end" ? "Scroll to end" : "Scroll to start"}
+        </span>
       {/if}
     </Button>
   {/snippet}

@@ -51,34 +51,30 @@
   <Dialog>
     <DialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Share
-        </Button>
+        <Button {...props()} variant="outline">Share</Button>
       {/snippet}
     </DialogTrigger>
     <DialogContent sx={styles.dialogContent}>
       <DialogHeader>
-        <DialogTitle>
-          Share link
-        </DialogTitle>
+        <DialogTitle>Share link</DialogTitle>
         <DialogDescription>
           Anyone who has this link will be able to view this.
         </DialogDescription>
       </DialogHeader>
       <div sx={styles.div}>
         <div sx={styles.div2}>
-          <Label for="link" sx={styles.label}>
-            Link
-          </Label>
-          <Input id="link" value="https://ui.shadcn.com/docs/installation" readonly />
+          <Label for="link" sx={styles.label}>Link</Label>
+          <Input
+            id="link"
+            value="https://ui.shadcn.com/docs/installation"
+            readonly
+          />
         </div>
       </div>
       <DialogFooter sx={styles.dialogFooter}>
         <DialogClose>
           {#snippet asChild(props)}
-            <Button {...props()} type="button">
-              Close
-            </Button>
+            <Button {...props()} type="button">Close</Button>
           {/snippet}
         </DialogClose>
       </DialogFooter>

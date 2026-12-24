@@ -14,6 +14,10 @@
   } = $props()
 </script>
 
-<NavigationMenu.Icon data-slot="navigation-menu-indicator" {...rest} sx={[navigationMenu.indicator, className as Sx]}>
+<NavigationMenu.Icon
+  data-slot="navigation-menu-indicator"
+  {...rest}
+  sx={[navigationMenu.indicator, className as Sx]}
+>
   <div sx={navigationMenu.arrow}></div>
 </NavigationMenu.Icon>

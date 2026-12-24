@@ -11,7 +11,8 @@
   import { menuRowBase, menuRowPadding } from "../../../../styles/menu.styles"
 
   let {
-    inset = false, asChild,
+    inset = false,
+    asChild,
     class: className,
     children,
     ...rest
@@ -24,7 +25,20 @@
   } = $props()
 </script>
 
-<MenuTriggerItem {...(asChild === undefined ? {} : { asChild })} data-slot="context-menu-sub-trigger" data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuRowPadding, contextMenu.subTrigger, className as Sx]}>
+<MenuTriggerItem
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="context-menu-sub-trigger"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuRowBase, menuRowPadding, contextMenu.subTrigger, className as Sx]}
+>
   {@render children?.()}
-  <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={contextMenu.subTriggerIcon} />
+  <IconPlaceholder
+    lucide="ChevronRightIcon"
+    tabler="IconChevronRight"
+    hugeicons="ArrowRight01Icon"
+    phosphor="CaretRightIcon"
+    remixicon="RiArrowRightSLine"
+    sx={contextMenu.subTriggerIcon}
+  />
 </MenuTriggerItem>

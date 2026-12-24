@@ -196,16 +196,10 @@
 <div sx={styles.div}>
   <Card>
     <CardHeader>
-      <CardTitle>
-        Savings Targets
-      </CardTitle>
-      <CardDescription>
-        Active milestones for 2024
-      </CardDescription>
+      <CardTitle>Savings Targets</CardTitle>
+      <CardDescription>Active milestones for 2024</CardDescription>
       <CardAction>
-        <Button variant="outline" size="sm">
-          New Goal
-        </Button>
+        <Button variant="outline" size="sm">New Goal</Button>
       </CardAction>
     </CardHeader>
     <CardContent>
@@ -215,18 +209,12 @@
             <ItemDescription sx={styles.itemDescription}>
               Retirement
             </ItemDescription>
-            <span sx={styles.span}>
-              $420,000
-            </span>
+            <span sx={styles.span}>$420,000</span>
             <Progress value={65} />
           </ItemContent>
           <ItemFooter>
-            <span sx={styles.span2}>
-              65% achieved
-            </span>
-            <span sx={styles.span3}>
-              $273,000
-            </span>
+            <span sx={styles.span2}>65% achieved</span>
+            <span sx={styles.span3}>$273,000</span>
           </ItemFooter>
         </Item>
         <Item variant="muted" sx={styles.item2}>
@@ -234,18 +222,12 @@
             <ItemDescription sx={styles.itemDescription2}>
               Real Estate
             </ItemDescription>
-            <span sx={styles.span4}>
-              $85,000
-            </span>
+            <span sx={styles.span4}>$85,000</span>
             <Progress value={32} />
           </ItemContent>
           <ItemFooter>
-            <span sx={styles.span5}>
-              32% achieved
-            </span>
-            <span sx={styles.span6}>
-              $27,200
-            </span>
+            <span sx={styles.span5}>32% achieved</span>
+            <span sx={styles.span6}>$27,200</span>
           </ItemFooter>
         </Item>
       </ItemGroup>
@@ -258,39 +240,25 @@
   </Card>
   <Card>
     <CardHeader>
-      <CardTitle>
-        Buy Investment
-      </CardTitle>
+      <CardTitle>Buy Investment</CardTitle>
     </CardHeader>
     <CardContent sx={styles.cardContent}>
       <FieldGroup sx={styles.fieldGroup}>
         <Field>
-          <FieldLabel for="invest-amount">
-            Amount to Invest
-          </FieldLabel>
+          <FieldLabel for="invest-amount">Amount to Invest</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
-              <InputGroupText>
-                $
-              </InputGroupText>
+              <InputGroupText>$</InputGroupText>
             </InputGroupAddon>
             <InputGroupInput id="invest-amount" defaultValue="1,000.00" />
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel for="invest-type">
-            Order Type
-          </FieldLabel>
+          <FieldLabel for="invest-type">Order Type</FieldLabel>
           <NativeSelect id="invest-type" value="market">
-            <NativeSelectOption value="market">
-              Market Order
-            </NativeSelectOption>
-            <NativeSelectOption value="limit">
-              Limit Order
-            </NativeSelectOption>
-            <NativeSelectOption value="stop">
-              Stop Order
-            </NativeSelectOption>
+            <NativeSelectOption value="market">Market Order</NativeSelectOption>
+            <NativeSelectOption value="limit">Limit Order</NativeSelectOption>
+            <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
           </NativeSelect>
           <FieldDescription>
             Market orders execute at the current price.
@@ -298,28 +266,18 @@
         </Field>
         <div sx={styles.div2}>
           <div sx={styles.div3}>
-            <span sx={styles.span7}>
-              Estimated Shares
-            </span>
-            <span sx={styles.span8}>
-              1.95
-            </span>
+            <span sx={styles.span7}>Estimated Shares</span>
+            <span sx={styles.span8}>1.95</span>
           </div>
           <div sx={styles.div4}>
-            <span sx={styles.span9}>
-              Buying Power
-            </span>
-            <span sx={styles.span10}>
-              $12,450.00
-            </span>
+            <span sx={styles.span9}>Buying Power</span>
+            <span sx={styles.span10}>$12,450.00</span>
           </div>
         </div>
       </FieldGroup>
     </CardContent>
     <CardFooter sx={styles.cardFooter}>
-      <Button sx={styles.button}>
-        Review Order
-      </Button>
+      <Button sx={styles.button}>Review Order</Button>
       <CardDescription sx={styles.cardDescription2}>
         Trades are typically executed within minutes during market hours.
       </CardDescription>

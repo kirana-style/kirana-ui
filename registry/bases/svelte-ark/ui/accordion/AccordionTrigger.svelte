@@ -20,9 +20,29 @@
 </script>
 
 <h3 sx={accordion.header}>
-  <AccordionItemTrigger data-slot="accordion-trigger" {...rest} sx={[accordion.trigger, className as Sx]}>
+  <AccordionItemTrigger
+    data-slot="accordion-trigger"
+    {...rest}
+    sx={[accordion.trigger, className as Sx]}
+  >
     {@render children?.()}
-    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" data-slot="accordion-trigger-icon" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={accordion.iconClosed} />
-    <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" data-slot="accordion-trigger-icon" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" sx={accordion.iconOpen} />
+    <IconPlaceholder
+      lucide="ChevronDownIcon"
+      tabler="IconChevronDown"
+      data-slot="accordion-trigger-icon"
+      hugeicons="ArrowDown01Icon"
+      phosphor="CaretDownIcon"
+      remixicon="RiArrowDownSLine"
+      sx={accordion.iconClosed}
+    />
+    <IconPlaceholder
+      lucide="ChevronUpIcon"
+      tabler="IconChevronUp"
+      data-slot="accordion-trigger-icon"
+      hugeicons="ArrowUp01Icon"
+      phosphor="CaretUpIcon"
+      remixicon="RiArrowUpSLine"
+      sx={accordion.iconOpen}
+    />
   </AccordionItemTrigger>
 </h3>

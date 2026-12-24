@@ -87,15 +87,9 @@
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuItem>
-            Back
-          </ContextMenuItem>
-          <ContextMenuItem disabled>
-            Forward
-          </ContextMenuItem>
-          <ContextMenuItem>
-            Reload
-          </ContextMenuItem>
+          <ContextMenuItem>Back</ContextMenuItem>
+          <ContextMenuItem disabled>Forward</ContextMenuItem>
+          <ContextMenuItem>Reload</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
@@ -109,22 +103,46 @@
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="CopyIcon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="CopyIcon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
             Copy
           </ContextMenuItem>
           <ContextMenuItem>
-            <IconPlaceholder lucide="ScissorsIcon" tabler="IconCut" hugeicons="ScissorIcon" phosphor="ScissorsIcon" remixicon="RiScissorsLine" />
+            <IconPlaceholder
+              lucide="ScissorsIcon"
+              tabler="IconCut"
+              hugeicons="ScissorIcon"
+              phosphor="ScissorsIcon"
+              remixicon="RiScissorsLine"
+            />
             Cut
           </ContextMenuItem>
           <ContextMenuItem>
-            <IconPlaceholder lucide="ClipboardPasteIcon" tabler="IconClipboard" hugeicons="ClipboardIcon" phosphor="ClipboardIcon" remixicon="RiClipboardLine" />
+            <IconPlaceholder
+              lucide="ClipboardPasteIcon"
+              tabler="IconClipboard"
+              hugeicons="ClipboardIcon"
+              phosphor="ClipboardIcon"
+              remixicon="RiClipboardLine"
+            />
             Paste
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
-            <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+            <IconPlaceholder
+              lucide="TrashIcon"
+              tabler="IconTrash"
+              hugeicons="DeleteIcon"
+              phosphor="TrashIcon"
+              remixicon="RiDeleteBinLine"
+            />
             Delete
           </ContextMenuItem>
         </ContextMenuGroup>
@@ -134,29 +152,25 @@
   <!-- ContextMenuWithSides -->
   <Example title="With Sides" containerSx={styles.span2}>
     <div sx={styles.flexFlexWrapJustifyCente}>
-      {#each [
-            'inline-start',
-            'left',
-            'top',
-            'bottom',
-            'right',
-            'inline-end',
-          ] as const as side (side)}
+      {#each
+        [
+          "inline-start",
+          "left",
+          "top",
+          "bottom",
+          "right",
+          "inline-end",
+        ] as const as side (side)
+      }
         <ContextMenu>
           <ContextMenuTrigger sx={styles.flexAspect205ItemsCenter}>
             {side.replace("-", " ")}
           </ContextMenuTrigger>
-          <ContextMenuContent side={side}>
+          <ContextMenuContent {side}>
             <ContextMenuGroup>
-              <ContextMenuItem>
-                Back
-              </ContextMenuItem>
-              <ContextMenuItem>
-                Forward
-              </ContextMenuItem>
-              <ContextMenuItem>
-                Reload
-              </ContextMenuItem>
+              <ContextMenuItem>Back</ContextMenuItem>
+              <ContextMenuItem>Forward</ContextMenuItem>
+              <ContextMenuItem>Reload</ContextMenuItem>
             </ContextMenuGroup>
           </ContextMenuContent>
         </ContextMenu>
@@ -173,36 +187,26 @@
         <ContextMenuGroup>
           <ContextMenuItem>
             Back
-            <ContextMenuShortcut>
-              ⌘[
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem disabled>
             Forward
-            <ContextMenuShortcut>
-              ⌘]
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Reload
-            <ContextMenuShortcut>
-              ⌘R
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem>
             Save
-            <ContextMenuShortcut>
-              ⌘S
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Save As...
-            <ContextMenuShortcut>
-              ⇧⌘S
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⇧⌘S</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
@@ -218,44 +222,28 @@
         <ContextMenuGroup>
           <ContextMenuItem>
             Copy
-            <ContextMenuShortcut>
-              ⌘C
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Cut
-            <ContextMenuShortcut>
-              ⌘X
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘X</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSub>
-          <ContextMenuSubTrigger>
-            More Tools
-          </ContextMenuSubTrigger>
+          <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuGroup>
-              <ContextMenuItem>
-                Save Page...
-              </ContextMenuItem>
-              <ContextMenuItem>
-                Create Shortcut...
-              </ContextMenuItem>
-              <ContextMenuItem>
-                Name Window...
-              </ContextMenuItem>
+              <ContextMenuItem>Save Page...</ContextMenuItem>
+              <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+              <ContextMenuItem>Name Window...</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>
-              <ContextMenuItem>
-                Developer Tools
-              </ContextMenuItem>
+              <ContextMenuItem>Developer Tools</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>
-              <ContextMenuItem variant="destructive">
-                Delete
-              </ContextMenuItem>
+              <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
             </ContextMenuGroup>
           </ContextMenuSubContent>
         </ContextMenuSub>
@@ -270,74 +258,52 @@
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            File
-          </ContextMenuLabel>
+          <ContextMenuLabel>File</ContextMenuLabel>
           <ContextMenuItem>
             New File
-            <ContextMenuShortcut>
-              ⌘N
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘N</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Open File
-            <ContextMenuShortcut>
-              ⌘O
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘O</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Save
-            <ContextMenuShortcut>
-              ⌘S
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            Edit
-          </ContextMenuLabel>
+          <ContextMenuLabel>Edit</ContextMenuLabel>
           <ContextMenuItem>
             Undo
-            <ContextMenuShortcut>
-              ⌘Z
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Redo
-            <ContextMenuShortcut>
-              ⇧⌘Z
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⇧⌘Z</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem>
             Cut
-            <ContextMenuShortcut>
-              ⌘X
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘X</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Copy
-            <ContextMenuShortcut>
-              ⌘C
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Paste
-            <ContextMenuShortcut>
-              ⌘V
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌘V</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
             Delete
-            <ContextMenuShortcut>
-              ⌫
-            </ContextMenuShortcut>
+            <ContextMenuShortcut>⌫</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
@@ -354,9 +320,7 @@
           <ContextMenuCheckboxItem defaultChecked>
             Show Bookmarks Bar
           </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>
-            Show Full URLs
-          </ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
           <ContextMenuCheckboxItem defaultChecked>
             Show Developer Tools
           </ContextMenuCheckboxItem>
@@ -372,33 +336,31 @@
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            People
-          </ContextMenuLabel>
-          <ContextMenuRadioGroup value={user} onValueChange={(details: { value: typeof user }) => (user = details.value)}>
+          <ContextMenuLabel>People</ContextMenuLabel>
+          <ContextMenuRadioGroup
+            value={user}
+            onValueChange={(details: { value: typeof user }) =>
+              (user = details.value)
+            }
+          >
             <ContextMenuRadioItem value="pedro">
               Pedro Duarte
             </ContextMenuRadioItem>
-            <ContextMenuRadioItem value="colm">
-              Colm Tuite
-            </ContextMenuRadioItem>
+            <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            Theme
-          </ContextMenuLabel>
-          <ContextMenuRadioGroup value={colorTheme} onValueChange={(details: { value: typeof colorTheme }) => (colorTheme = details.value)}>
-            <ContextMenuRadioItem value="light">
-              Light
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem value="dark">
-              Dark
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem value="system">
-              System
-            </ContextMenuRadioItem>
+          <ContextMenuLabel>Theme</ContextMenuLabel>
+          <ContextMenuRadioGroup
+            value={colorTheme}
+            onValueChange={(details: { value: typeof colorTheme }) =>
+              (colorTheme = details.value)
+            }
+          >
+            <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent>
@@ -413,22 +375,46 @@
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+            <IconPlaceholder
+              lucide="PencilIcon"
+              tabler="IconPencil"
+              hugeicons="EditIcon"
+              phosphor="PencilIcon"
+              remixicon="RiPencilLine"
+            />
             Edit
           </ContextMenuItem>
           <ContextMenuItem>
-            <IconPlaceholder lucide="ShareIcon" tabler="IconShare" hugeicons="ShareIcon" phosphor="ShareIcon" remixicon="RiShareLine" />
+            <IconPlaceholder
+              lucide="ShareIcon"
+              tabler="IconShare"
+              hugeicons="ShareIcon"
+              phosphor="ShareIcon"
+              remixicon="RiShareLine"
+            />
             Share
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem>
-            <IconPlaceholder lucide="ArchiveIcon" tabler="IconArchive" hugeicons="Archive02Icon" phosphor="ArchiveIcon" remixicon="RiArchiveLine" />
+            <IconPlaceholder
+              lucide="ArchiveIcon"
+              tabler="IconArchive"
+              hugeicons="Archive02Icon"
+              phosphor="ArchiveIcon"
+              remixicon="RiArchiveLine"
+            />
             Archive
           </ContextMenuItem>
           <ContextMenuItem variant="destructive">
-            <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+            <IconPlaceholder
+              lucide="TrashIcon"
+              tabler="IconTrash"
+              hugeicons="DeleteIcon"
+              phosphor="TrashIcon"
+              remixicon="RiDeleteBinLine"
+            />
             Delete
           </ContextMenuItem>
         </ContextMenuGroup>
@@ -440,16 +426,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Context Menu Example
-          </DialogTitle>
+          <DialogTitle>Context Menu Example</DialogTitle>
           <DialogDescription>
             Right click on the area below to see the context menu.
           </DialogDescription>
@@ -461,47 +443,61 @@
           <ContextMenuContent>
             <ContextMenuGroup>
               <ContextMenuItem>
-                <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="CopyIcon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+                <IconPlaceholder
+                  lucide="CopyIcon"
+                  tabler="IconCopy"
+                  hugeicons="CopyIcon"
+                  phosphor="CopyIcon"
+                  remixicon="RiFileCopyLine"
+                />
                 Copy
               </ContextMenuItem>
               <ContextMenuItem>
-                <IconPlaceholder lucide="ScissorsIcon" tabler="IconCut" hugeicons="ScissorIcon" phosphor="ScissorsIcon" remixicon="RiScissorsLine" />
+                <IconPlaceholder
+                  lucide="ScissorsIcon"
+                  tabler="IconCut"
+                  hugeicons="ScissorIcon"
+                  phosphor="ScissorsIcon"
+                  remixicon="RiScissorsLine"
+                />
                 Cut
               </ContextMenuItem>
               <ContextMenuItem>
-                <IconPlaceholder lucide="ClipboardPasteIcon" tabler="IconClipboard" hugeicons="ClipboardIcon" phosphor="ClipboardIcon" remixicon="RiClipboardLine" />
+                <IconPlaceholder
+                  lucide="ClipboardPasteIcon"
+                  tabler="IconClipboard"
+                  hugeicons="ClipboardIcon"
+                  phosphor="ClipboardIcon"
+                  remixicon="RiClipboardLine"
+                />
                 Paste
               </ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuSub>
-              <ContextMenuSubTrigger>
-                More Options
-              </ContextMenuSubTrigger>
+              <ContextMenuSubTrigger>More Options</ContextMenuSubTrigger>
               <ContextMenuSubContent>
                 <ContextMenuGroup>
-                  <ContextMenuItem>
-                    Save Page...
-                  </ContextMenuItem>
-                  <ContextMenuItem>
-                    Create Shortcut...
-                  </ContextMenuItem>
-                  <ContextMenuItem>
-                    Name Window...
-                  </ContextMenuItem>
+                  <ContextMenuItem>Save Page...</ContextMenuItem>
+                  <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+                  <ContextMenuItem>Name Window...</ContextMenuItem>
                 </ContextMenuGroup>
                 <ContextMenuSeparator />
                 <ContextMenuGroup>
-                  <ContextMenuItem>
-                    Developer Tools
-                  </ContextMenuItem>
+                  <ContextMenuItem>Developer Tools</ContextMenuItem>
                 </ContextMenuGroup>
               </ContextMenuSubContent>
             </ContextMenuSub>
             <ContextMenuSeparator />
             <ContextMenuGroup>
               <ContextMenuItem variant="destructive">
-                <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+                <IconPlaceholder
+                  lucide="TrashIcon"
+                  tabler="IconTrash"
+                  hugeicons="DeleteIcon"
+                  phosphor="TrashIcon"
+                  remixicon="RiDeleteBinLine"
+                />
                 Delete
               </ContextMenuItem>
             </ContextMenuGroup>
@@ -518,45 +514,64 @@
       </ContextMenuTrigger>
       <ContextMenuContent sx={styles.w44}>
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            Actions
-          </ContextMenuLabel>
+          <ContextMenuLabel>Actions</ContextMenuLabel>
           <ContextMenuItem>
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="CopyIcon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="CopyIcon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
             Copy
           </ContextMenuItem>
           <ContextMenuItem>
-            <IconPlaceholder lucide="ScissorsIcon" tabler="IconCut" hugeicons="ScissorIcon" phosphor="ScissorsIcon" remixicon="RiScissorsLine" />
+            <IconPlaceholder
+              lucide="ScissorsIcon"
+              tabler="IconCut"
+              hugeicons="ScissorIcon"
+              phosphor="ScissorsIcon"
+              remixicon="RiScissorsLine"
+            />
             Cut
           </ContextMenuItem>
-          <ContextMenuItem inset>
-            Paste
-          </ContextMenuItem>
+          <ContextMenuItem inset>Paste</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel inset>
-            Appearance
-          </ContextMenuLabel>
-          <ContextMenuCheckboxItem inset checked={showBookmarks} onCheckedChange={(details: { checked: typeof showBookmarks }) => (showBookmarks = details.checked)}>
+          <ContextMenuLabel inset>Appearance</ContextMenuLabel>
+          <ContextMenuCheckboxItem
+            inset
+            checked={showBookmarks}
+            onCheckedChange={(details: { checked: typeof showBookmarks }) =>
+              (showBookmarks = details.checked)
+            }
+          >
             Bookmarks
           </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem inset checked={showUrls} onCheckedChange={(details: { checked: typeof showUrls }) => (showUrls = details.checked)}>
+          <ContextMenuCheckboxItem
+            inset
+            checked={showUrls}
+            onCheckedChange={(details: { checked: typeof showUrls }) =>
+              (showUrls = details.checked)
+            }
+          >
             Full URLs
           </ContextMenuCheckboxItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel inset>
-            Theme
-          </ContextMenuLabel>
-          <ContextMenuRadioGroup value={insetColorTheme} onValueChange={(details: { value: typeof insetColorTheme }) => (insetColorTheme = details.value)}>
+          <ContextMenuLabel inset>Theme</ContextMenuLabel>
+          <ContextMenuRadioGroup
+            value={insetColorTheme}
+            onValueChange={(details: { value: typeof insetColorTheme }) =>
+              (insetColorTheme = details.value)
+            }
+          >
             <ContextMenuRadioItem inset value="light">
               Light
             </ContextMenuRadioItem>
-            <ContextMenuRadioItem inset value="dark">
-              Dark
-            </ContextMenuRadioItem>
+            <ContextMenuRadioItem inset value="dark">Dark</ContextMenuRadioItem>
             <ContextMenuRadioItem inset value="system">
               System
             </ContextMenuRadioItem>
@@ -564,17 +579,11 @@
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuSub>
-          <ContextMenuSubTrigger inset>
-            More Options
-          </ContextMenuSubTrigger>
+          <ContextMenuSubTrigger inset>More Options</ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuGroup>
-              <ContextMenuItem>
-                Save Page...
-              </ContextMenuItem>
-              <ContextMenuItem>
-                Create Shortcut...
-              </ContextMenuItem>
+              <ContextMenuItem>Save Page...</ContextMenuItem>
+              <ContextMenuItem>Create Shortcut...</ContextMenuItem>
             </ContextMenuGroup>
           </ContextMenuSubContent>
         </ContextMenuSub>

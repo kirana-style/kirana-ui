@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   asChild?: AsChild | undefined 
+    asChild?: AsChild | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={PopoverTrigger} slotName="popover-trigger" tag="button" asChild={asChild} {...rest} sx={className as Sx}>
+<UisdkPart
+  part={PopoverTrigger}
+  slotName="popover-trigger"
+  tag="button"
+  {asChild}
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

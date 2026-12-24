@@ -117,9 +117,7 @@
       <Drawer>
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Open Drawer
-            </Button>
+            <Button {...props()} variant="outline">Open Drawer</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent>
@@ -131,16 +129,12 @@
       <Drawer>
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Header
-            </Button>
+            <Button {...props()} variant="outline">Header</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>
-              Edit profile
-            </DrawerTitle>
+            <DrawerTitle>Edit profile</DrawerTitle>
             <DrawerDescription>
               Make changes to your profile here. Click save when you're done.
             </DrawerDescription>
@@ -153,9 +147,7 @@
       <Drawer>
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Footer
-            </Button>
+            <Button {...props()} variant="outline">Footer</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent>
@@ -163,14 +155,10 @@
             <div sx={styles.h80WFullBgMuted}></div>
           </div>
           <DrawerFooter>
-            <Button>
-              Submit
-            </Button>
+            <Button>Submit</Button>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Cancel
-                </Button>
+                <Button {...props()} variant="outline">Cancel</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -179,16 +167,12 @@
       <Drawer>
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Header and Footer
-            </Button>
+            <Button {...props()} variant="outline">Header and Footer</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>
-              Edit profile
-            </DrawerTitle>
+            <DrawerTitle>Edit profile</DrawerTitle>
             <DrawerDescription>
               Make changes to your profile here. Click save when you're done.
             </DrawerDescription>
@@ -197,14 +181,10 @@
             <div sx={styles.h80WFullBgMuted}></div>
           </div>
           <DrawerFooter>
-            <Button>
-              Submit
-            </Button>
+            <Button>Submit</Button>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Cancel
-                </Button>
+                <Button {...props()} variant="outline">Cancel</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -213,9 +193,7 @@
       <Drawer>
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Edge to Edge
-            </Button>
+            <Button {...props()} variant="outline">Edge to Edge</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent>
@@ -231,19 +209,21 @@
         <Drawer swipeDirection={side} showSwipeHandle>
           <DrawerTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.capitalize}
+              >
                 {side}
               </Button>
             {/snippet}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle sx={styles.capitalize}>
-                Drawer
-              </DrawerTitle>
-              <DrawerDescription>
-                Drawer with a swipe handle.
-              </DrawerDescription>
+              <DrawerTitle sx={styles.capitalize}>Drawer</DrawerTitle>
+              <DrawerDescription>Drawer with a swipe handle.</DrawerDescription>
             </DrawerHeader>
             <div sx={styles.flex1P4}>
               <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
@@ -260,16 +240,20 @@
         <Drawer swipeDirection={side}>
           <DrawerTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.capitalize}
+              >
                 {side}
               </Button>
             {/snippet}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>
-                Move Goal
-              </DrawerTitle>
+              <DrawerTitle>Move Goal</DrawerTitle>
               <DrawerDescription>
                 Set your daily activity goal.
               </DrawerDescription>
@@ -278,14 +262,10 @@
               <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
             </div>
             <DrawerFooter>
-              <Button>
-                Submit
-              </Button>
+              <Button>Submit</Button>
               <DrawerClose>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline">
-                    Cancel
-                  </Button>
+                  <Button {...props()} variant="outline">Cancel</Button>
                 {/snippet}
               </DrawerClose>
             </DrawerFooter>
@@ -300,19 +280,13 @@
       <Drawer swipeDirection="down">
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Down
-            </Button>
+            <Button {...props()} variant="outline">Down</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent sx={styles.dataSwipeDirectionDownH6}>
           <DrawerHeader>
-            <DrawerTitle>
-              Down drawer
-            </DrawerTitle>
-            <DrawerDescription>
-              Drawer with a custom height.
-            </DrawerDescription>
+            <DrawerTitle>Down drawer</DrawerTitle>
+            <DrawerDescription>Drawer with a custom height.</DrawerDescription>
           </DrawerHeader>
           <div sx={[scrollFade, styles.flex1ScrollFadeScrollbar]}>
             {#each Array.from({ length: 10 }) as _, index (index)}
@@ -324,9 +298,7 @@
           <DrawerFooter>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Close
-                </Button>
+                <Button {...props()} variant="outline">Close</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -335,19 +307,13 @@
       <Drawer swipeDirection="up">
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Up
-            </Button>
+            <Button {...props()} variant="outline">Up</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent sx={styles.dataSwipeDirectionUpH50V}>
           <DrawerHeader>
-            <DrawerTitle>
-              Up drawer
-            </DrawerTitle>
-            <DrawerDescription>
-              Drawer with a custom height.
-            </DrawerDescription>
+            <DrawerTitle>Up drawer</DrawerTitle>
+            <DrawerDescription>Drawer with a custom height.</DrawerDescription>
           </DrawerHeader>
           <div sx={[scrollFade, styles.flex1ScrollFadeOverflowY]}>
             {#each Array.from({ length: 10 }) as _, index (index)}
@@ -359,9 +325,7 @@
           <DrawerFooter>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Close
-                </Button>
+                <Button {...props()} variant="outline">Close</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -370,19 +334,13 @@
       <Drawer swipeDirection="left">
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Left
-            </Button>
+            <Button {...props()} variant="outline">Left</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent sx={styles.dataSwipeDirectionLeftWX}>
           <DrawerHeader>
-            <DrawerTitle>
-              Left drawer
-            </DrawerTitle>
-            <DrawerDescription>
-              Drawer with a custom width.
-            </DrawerDescription>
+            <DrawerTitle>Left drawer</DrawerTitle>
+            <DrawerDescription>Drawer with a custom width.</DrawerDescription>
           </DrawerHeader>
           <div sx={[scrollFade, styles.flex1ScrollFadeOverflowY]}>
             {#each Array.from({ length: 10 }) as _, index (index)}
@@ -394,9 +352,7 @@
           <DrawerFooter>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Close
-                </Button>
+                <Button {...props()} variant="outline">Close</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -405,19 +361,13 @@
       <Drawer swipeDirection="right">
         <DrawerTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Right
-            </Button>
+            <Button {...props()} variant="outline">Right</Button>
           {/snippet}
         </DrawerTrigger>
         <DrawerContent sx={styles.dataSwipeDirectionRightW}>
           <DrawerHeader>
-            <DrawerTitle>
-              Right drawer
-            </DrawerTitle>
-            <DrawerDescription>
-              Drawer with a custom width.
-            </DrawerDescription>
+            <DrawerTitle>Right drawer</DrawerTitle>
+            <DrawerDescription>Drawer with a custom width.</DrawerDescription>
           </DrawerHeader>
           <div sx={[scrollFade, styles.flex1ScrollFadeOverflowY]}>
             {#each Array.from({ length: 10 }) as _, index (index)}
@@ -429,9 +379,7 @@
           <DrawerFooter>
             <DrawerClose>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline">
-                  Close
-                </Button>
+                <Button {...props()} variant="outline">Close</Button>
               {/snippet}
             </DrawerClose>
           </DrawerFooter>
@@ -446,16 +394,20 @@
         <Drawer swipeDirection={side}>
           <DrawerTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.capitalize}
+              >
                 {side}
               </Button>
             {/snippet}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>
-                Move Goal
-              </DrawerTitle>
+              <DrawerTitle>Move Goal</DrawerTitle>
               <DrawerDescription>
                 Set your daily activity goal.
               </DrawerDescription>
@@ -468,14 +420,10 @@
               {/each}
             </div>
             <DrawerFooter>
-              <Button>
-                Submit
-              </Button>
+              <Button>Submit</Button>
               <DrawerClose>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline">
-                    Cancel
-                  </Button>
+                  <Button {...props()} variant="outline">Cancel</Button>
                 {/snippet}
               </DrawerClose>
             </DrawerFooter>
@@ -489,18 +437,15 @@
     <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
       <DrawerTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Snap Drawer
-          </Button>
+          <Button {...props()} variant="outline">Open Snap Drawer</Button>
         {/snippet}
       </DrawerTrigger>
       <DrawerContent sx={styles.maxHCalc100Dvh1Rem}>
         <DrawerHeader>
-          <DrawerTitle>
-            Snap points
-          </DrawerTitle>
+          <DrawerTitle>Snap points</DrawerTitle>
           <DrawerDescription>
-            Drag the drawer to snap between a compact peek and a near full-height view.
+            Drag the drawer to snap between a compact peek and a near
+            full-height view.
           </DrawerDescription>
         </DrawerHeader>
         <div sx={[scrollFade, styles.gridFlex1ScrollFadeGap3O]}>
@@ -518,16 +463,20 @@
         <Drawer swipeDirection={side} showSwipeHandle>
           <DrawerTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.capitalize}
+              >
                 {side}
               </Button>
             {/snippet}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle sx={styles.capitalize}>
-                {side} drawer
-              </DrawerTitle>
+              <DrawerTitle sx={styles.capitalize}>{side} drawer</DrawerTitle>
               <DrawerDescription>
                 Open another drawer from the same direction.
               </DrawerDescription>
@@ -539,16 +488,12 @@
               <Drawer swipeDirection={side}>
                 <DrawerTrigger>
                   {#snippet asChild(props)}
-                    <Button {...props()}>
-                      Open nested drawer
-                    </Button>
+                    <Button {...props()}>Open nested drawer</Button>
                   {/snippet}
                 </DrawerTrigger>
                 <DrawerContent>
                   <DrawerHeader>
-                    <DrawerTitle>
-                      Nested drawer
-                    </DrawerTitle>
+                    <DrawerTitle>Nested drawer</DrawerTitle>
                     <DrawerDescription>
                       The parent drawer stays mounted behind this one.
                     </DrawerDescription>
@@ -560,16 +505,12 @@
                     <Drawer swipeDirection={side}>
                       <DrawerTrigger>
                         {#snippet asChild(props)}
-                          <Button {...props()}>
-                            Open third drawer
-                          </Button>
+                          <Button {...props()}>Open third drawer</Button>
                         {/snippet}
                       </DrawerTrigger>
                       <DrawerContent>
                         <DrawerHeader>
-                          <DrawerTitle>
-                            Third drawer
-                          </DrawerTitle>
+                          <DrawerTitle>Third drawer</DrawerTitle>
                           <DrawerDescription>
                             This is the frontmost drawer in the stack.
                           </DrawerDescription>
@@ -590,9 +531,7 @@
                     </Drawer>
                     <DrawerClose>
                       {#snippet asChild(props)}
-                        <Button {...props()} variant="outline">
-                          Close
-                        </Button>
+                        <Button {...props()} variant="outline">Close</Button>
                       {/snippet}
                     </DrawerClose>
                   </DrawerFooter>
@@ -600,9 +539,7 @@
               </Drawer>
               <DrawerClose>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline">
-                    Close
-                  </Button>
+                  <Button {...props()} variant="outline">Close</Button>
                 {/snippet}
               </DrawerClose>
             </DrawerFooter>
@@ -616,16 +553,12 @@
     <Drawer modal={false} disablePointerDismissal swipeDirection="right">
       <DrawerTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Non Modal
-          </Button>
+          <Button {...props()} variant="outline">Non Modal</Button>
         {/snippet}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>
-            Non Modal Drawer
-          </DrawerTitle>
+          <DrawerTitle>Non Modal Drawer</DrawerTitle>
         </DrawerHeader>
         <div sx={styles.flex1P4}>
           <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
@@ -633,9 +566,7 @@
         <DrawerFooter>
           <DrawerClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Close
-              </Button>
+              <Button {...props()} variant="outline">Close</Button>
             {/snippet}
           </DrawerClose>
         </DrawerFooter>

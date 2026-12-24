@@ -242,5 +242,11 @@
 </script>
 
 <SidebarProvider {...rest} sx={className as Sx}>
-  <SidebarContentInner dir={translation.dir} t={translation.t} navMain={navMain} projects={projects} user={user} />
+  <SidebarContentInner
+    dir={translation.dir}
+    t={translation.t}
+    {navMain}
+    {projects}
+    {user}
+  />
 </SidebarProvider>

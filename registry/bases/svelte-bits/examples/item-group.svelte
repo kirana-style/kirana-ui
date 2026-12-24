@@ -64,7 +64,13 @@
         </ItemContent>
         <ItemActions>
           <Button variant="ghost" size="icon" sx={styles.roundedFull}>
-            <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+            <IconPlaceholder
+              lucide="PlusIcon"
+              tabler="IconPlus"
+              hugeicons="PlusSignIcon"
+              phosphor="PlusIcon"
+              remixicon="RiAddLine"
+            />
           </Button>
         </ItemActions>
       </Item>

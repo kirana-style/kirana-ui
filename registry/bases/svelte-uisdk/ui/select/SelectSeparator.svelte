@@ -19,6 +19,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={SelectSeparator} slotName="select-separator" tag="div" {...rest} sx={[menuSeparator, select.separator, className as Sx]}>
+<UisdkPart
+  part={SelectSeparator}
+  slotName="select-separator"
+  tag="div"
+  {...rest}
+  sx={[menuSeparator, select.separator, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

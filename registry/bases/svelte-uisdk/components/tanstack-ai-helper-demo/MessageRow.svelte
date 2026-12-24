@@ -87,11 +87,22 @@
         {#if part.reasoning}
           <div sx={styles.reasoning}>
             <div sx={styles.reasoningLabel}>
-              <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" sx={styles.reasoningIcon} />
+              <IconPlaceholder
+                lucide="BrainIcon"
+                tabler="IconBrain"
+                hugeicons="AiBrainIcon"
+                phosphor="BrainIcon"
+                remixicon="RiBrainLine"
+                sx={styles.reasoningIcon}
+              />
               Reasoning
             </div>
             <div sx={styles.reasoningText}>
-              {#each paragraphs(part.text) as paragraph, paragraphIndex (paragraphIndex)}
+              {#each
+                paragraphs(
+                  part.text
+                ) as paragraph, paragraphIndex (paragraphIndex)
+              }
                 <p sx={styles.paragraph}>{paragraph}</p>
               {/each}
             </div>
@@ -99,7 +110,11 @@
         {:else}
           <Bubble variant={user ? "muted" : "ghost"}>
             <BubbleContent sx={styles.paragraphs}>
-              {#each paragraphs(part.text) as paragraph, paragraphIndex (paragraphIndex)}
+              {#each
+                paragraphs(
+                  part.text
+                ) as paragraph, paragraphIndex (paragraphIndex)
+              }
                 <p sx={styles.paragraph}>{paragraph}</p>
               {/each}
             </BubbleContent>

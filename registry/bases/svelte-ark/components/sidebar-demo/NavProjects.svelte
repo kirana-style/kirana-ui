@@ -30,15 +30,15 @@
     ...rest
   }: {
     projects: {
-    name: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
+      name: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -84,9 +84,7 @@
 </script>
 
 <SidebarGroup sx={[styles.navProjectsSidebarGroup, className as Sx]} {...rest}>
-  <SidebarGroupLabel>
-    Projects
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Projects</SidebarGroupLabel>
   <SidebarMenu>
     {#each projects as item (item.name)}
       <SidebarMenuItem>
@@ -95,11 +93,29 @@
             <a {...props()} href={item.url}>
               {#if item.icon}
                 {#if item.icon.lucide === "FrameIcon"}
-                  <IconPlaceholder lucide="FrameIcon" tabler="IconFrame" hugeicons="CropIcon" phosphor="CropIcon" remixicon="RiCropLine" />
+                  <IconPlaceholder
+                    lucide="FrameIcon"
+                    tabler="IconFrame"
+                    hugeicons="CropIcon"
+                    phosphor="CropIcon"
+                    remixicon="RiCropLine"
+                  />
                 {:else if item.icon.lucide === "PieChartIcon"}
-                  <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                  <IconPlaceholder
+                    lucide="PieChartIcon"
+                    tabler="IconChartPie"
+                    hugeicons="PieChartIcon"
+                    phosphor="ChartPieIcon"
+                    remixicon="RiPieChartLine"
+                  />
                 {:else if item.icon.lucide === "MapIcon"}
-                  <IconPlaceholder lucide="MapIcon" tabler="IconMap" hugeicons="MapsIcon" phosphor="MapTrifoldIcon" remixicon="RiMapLine" />
+                  <IconPlaceholder
+                    lucide="MapIcon"
+                    tabler="IconMap"
+                    hugeicons="MapsIcon"
+                    phosphor="MapTrifoldIcon"
+                    remixicon="RiMapLine"
+                  />
                 {/if}
               {/if}
               <span>
@@ -112,32 +128,55 @@
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
               <SidebarMenuAction {...props()} showOnHover>
-                <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                <span sx={styles.navProjectsSpan}>
-                  More
-                </span>
+                <IconPlaceholder
+                  lucide="MoreHorizontalIcon"
+                  tabler="IconDots"
+                  hugeicons="MoreHorizontalCircle01Icon"
+                  phosphor="DotsThreeOutlineIcon"
+                  remixicon="RiMoreLine"
+                />
+                <span sx={styles.navProjectsSpan}>More</span>
               </SidebarMenuAction>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent sx={styles.navProjectsDropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'right'} align={ctx.isMobile ? 'end' : 'start'}>
+          <DropdownMenuContent
+            sx={styles.navProjectsDropdownMenuContent}
+            side={ctx.isMobile ? "bottom" : "right"}
+            align={ctx.isMobile ? "end" : "start"}
+          >
             <DropdownMenuItem>
-              <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" sx={styles.navProjectsIconPlaceholder} />
-              <span>
-                View Project
-              </span>
+              <IconPlaceholder
+                lucide="FolderIcon"
+                tabler="IconFolder"
+                hugeicons="FolderIcon"
+                phosphor="FolderIcon"
+                remixicon="RiFolderLine"
+                sx={styles.navProjectsIconPlaceholder}
+              />
+              <span>View Project</span>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ForwardIcon" tabler="IconCornerUpRight" hugeicons="RedoIcon" phosphor="ArrowBendUpRightIcon" remixicon="RiCornerUpRightLine" sx={styles.navProjectsIconPlaceholder2} />
-              <span>
-                Share Project
-              </span>
+              <IconPlaceholder
+                lucide="ForwardIcon"
+                tabler="IconCornerUpRight"
+                hugeicons="RedoIcon"
+                phosphor="ArrowBendUpRightIcon"
+                remixicon="RiCornerUpRightLine"
+                sx={styles.navProjectsIconPlaceholder2}
+              />
+              <span>Share Project</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" sx={styles.navProjectsIconPlaceholder3} />
-              <span>
-                Delete Project
-              </span>
+              <IconPlaceholder
+                lucide="Trash2Icon"
+                tabler="IconTrash"
+                hugeicons="Delete02Icon"
+                phosphor="TrashIcon"
+                remixicon="RiDeleteBinLine"
+                sx={styles.navProjectsIconPlaceholder3}
+              />
+              <span>Delete Project</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -145,10 +184,15 @@
     {/each}
     <SidebarMenuItem>
       <SidebarMenuButton sx={styles.navProjectsSidebarMenuButton}>
-        <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.navProjectsIconPlaceholder4} />
-        <span>
-          More
-        </span>
+        <IconPlaceholder
+          lucide="MoreHorizontalIcon"
+          tabler="IconDots"
+          hugeicons="MoreHorizontalCircle01Icon"
+          phosphor="DotsThreeOutlineIcon"
+          remixicon="RiMoreLine"
+          sx={styles.navProjectsIconPlaceholder4}
+        />
+        <span>More</span>
       </SidebarMenuButton>
     </SidebarMenuItem>
   </SidebarMenu>

@@ -12,16 +12,12 @@
 
 <div sx={page.example}>
   <Alert sx={styles.maxWMd}>
-    <AlertTitle>
-      Dark mode is now available
-    </AlertTitle>
+    <AlertTitle>Dark mode is now available</AlertTitle>
     <AlertDescription>
       Enable it under your profile settings to get started.
     </AlertDescription>
     <AlertAction>
-      <Button size="xs" variant="default">
-        Enable
-      </Button>
+      <Button size="xs" variant="default">Enable</Button>
     </AlertAction>
   </Alert>
 </div>

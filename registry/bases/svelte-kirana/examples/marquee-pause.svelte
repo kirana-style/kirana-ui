@@ -9,7 +9,12 @@
     CardTitle,
   } from "../ui/card"
   import { Marquee, MarqueeItem } from "../ui/marquee"
-  import { containerSize, fontSize, lineHeight, space } from "../../../core/scales"
+  import {
+    containerSize,
+    fontSize,
+    lineHeight,
+    space,
+  } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
 
   const styles = {

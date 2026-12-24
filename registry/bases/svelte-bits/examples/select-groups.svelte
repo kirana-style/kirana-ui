@@ -14,7 +14,10 @@
   import { page } from "../../../styles/page.styles"
 
   const styles = {
-    wFullMaxW48: css({ width: { "*": null, base: "100%" }, maxWidth: space[48] }),
+    wFullMaxW48: css({
+      width: { "*": null, base: "100%" },
+      maxWidth: space[48],
+    }),
   }
 
   const fruits = [
@@ -43,9 +46,7 @@
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>
-        <SelectLabel>
-          Fruits
-        </SelectLabel>
+        <SelectLabel>Fruits</SelectLabel>
         {#each fruits as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}
@@ -54,9 +55,7 @@
       </SelectGroup>
       <SelectSeparator />
       <SelectGroup>
-        <SelectLabel>
-          Vegetables
-        </SelectLabel>
+        <SelectLabel>Vegetables</SelectLabel>
         {#each vegetables as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}

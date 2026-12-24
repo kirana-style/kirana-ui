@@ -32,17 +32,29 @@
   const entry = useFileUploadEntry()
   const label = $derived.by(() => {
     const current = entry?.()
-    return children === undefined && current ? `Remove ${current.file.name}` : undefined
+    return children === undefined && current
+      ? `Remove ${current.file.name}`
+      : undefined
   })
 </script>
 
-<FileUpload.ItemRemove data-slot="file-upload-item-remove" aria-label={label} {...rest}>
+<FileUpload.ItemRemove
+  data-slot="file-upload-item-remove"
+  aria-label={label}
+  {...rest}
+>
   {#snippet child({ props })}
     <Button {...props} {variant} {size} sx={[className as Sx]}>
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       {/if}
     </Button>
   {/snippet}

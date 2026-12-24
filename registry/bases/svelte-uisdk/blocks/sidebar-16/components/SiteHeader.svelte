@@ -72,22 +72,29 @@
 
 <header class={className} sx={styles.siteHeaderHeader} {...rest}>
   <div sx={styles.siteHeaderDiv}>
-    <Button sx={styles.siteHeaderButton} variant="ghost" size="icon" onclick={ctx.toggleSidebar}>
-      <IconPlaceholder lucide="PanelLeftIcon" tabler="IconLayoutSidebar" hugeicons="SidebarLeftIcon" phosphor="SidebarIcon" remixicon="RiLayoutLeftLine" />
+    <Button
+      sx={styles.siteHeaderButton}
+      variant="ghost"
+      size="icon"
+      onclick={ctx.toggleSidebar}
+    >
+      <IconPlaceholder
+        lucide="PanelLeftIcon"
+        tabler="IconLayoutSidebar"
+        hugeicons="SidebarLeftIcon"
+        phosphor="SidebarIcon"
+        remixicon="RiLayoutLeftLine"
+      />
     </Button>
     <Separator orientation="vertical" sx={styles.siteHeaderSeparator} />
     <Breadcrumb sx={styles.siteHeaderBreadcrumb}>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">
-            Build Your Application
-          </BreadcrumbLink>
+          <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>
-            Data Fetching
-          </BreadcrumbPage>
+          <BreadcrumbPage>Data Fetching</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

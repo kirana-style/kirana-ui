@@ -34,7 +34,9 @@
 
   const list = (next: number | number[] | undefined) =>
     typeof next === "number" ? [next] : next
-  const single = $derived(typeof value === "number" || typeof defaultValue === "number")
+  const single = $derived(
+    typeof value === "number" || typeof defaultValue === "number"
+  )
 
   /**
    * The thumbs' size, which Ark's `contain` needs to keep them inside the track (Base UI's `edge`)
@@ -54,7 +56,9 @@
   })
 
   /** A thumb per value, or two over the whole range when none is given. */
-  const thumbs = $derived((list(value) ?? list(defaultValue) ?? [min, max]).length)
+  const thumbs = $derived(
+    (list(value) ?? list(defaultValue) ?? [min, max]).length
+  )
 </script>
 
 <!-- `thumbAlignment="contain"`, Base UI's `edge`: the thumbs stay inside the track. -->
@@ -69,7 +73,9 @@
   {thumbSize}
   {...rest}
   sx={[slider.root, className as Sx]}
-  onValueChange={(details) => (value = single ? (details.value[0] ?? min) : details.value)}
+  onValueChange={(details) =>
+    (value = single ? (details.value[0] ?? min) : details.value)
+  }
 >
   <SliderControl sx={slider.control}>
     <SliderTrack data-slot="slider-track" sx={slider.track}>

@@ -83,7 +83,11 @@
   <svg x="50%" y="50%" overflow="visible">
     {#each chartData as row, i (row.browser)}
       <text fill="white" font-size={11} dominant-baseline="central">
-        <path id={`${id}-${row.browser}`} d={`M${point(middles[i]!, -85)}A${middles[i]},${middles[i]},0,1,0,${point(middles[i]!, -86)}`} fill="none"></path>
+        <path
+          id={`${id}-${row.browser}`}
+          d={`M${point(middles[i]!, -85)}A${middles[i]},${middles[i]},0,1,0,${point(middles[i]!, -86)}`}
+          fill="none"
+        ></path>
         <textPath href={`#${id}-${row.browser}`}>
           {chartConfig[row.browser as keyof typeof chartConfig].label}
         </textPath>

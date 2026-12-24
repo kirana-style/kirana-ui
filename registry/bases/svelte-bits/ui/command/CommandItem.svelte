@@ -56,7 +56,14 @@
       sx={command.item}
     >
       {@render children?.()}
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={command.itemIndicator} />
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+        sx={command.itemIndicator}
+      />
     </div>
   {/snippet}
 </Command.Item>

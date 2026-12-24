@@ -66,10 +66,24 @@
       </Button>
       <Button variant="outline">
         {translation.t.submit}
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" sx={styles.icon} data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight01Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          sx={styles.icon}
+          data-icon="inline-end"
+        />
       </Button>
       <Button variant="outline" size="icon" aria-label="Add">
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </Button>
       <Button variant="secondary" disabled>
         <Spinner data-icon="inline-start" />

@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<ContextMenu.Group data-slot="context-menu-group" {...rest} sx={className as Sx}>
+<ContextMenu.Group
+  data-slot="context-menu-group"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </ContextMenu.Group>

@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<ContextMenu.GroupHeading data-slot="context-menu-label" data-inset={inset || undefined} {...rest} sx={[menuLabel, menuLabelWeight, className as Sx]}>
+<ContextMenu.GroupHeading
+  data-slot="context-menu-label"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuLabel, menuLabelWeight, className as Sx]}
+>
   {@render children?.()}
 </ContextMenu.GroupHeading>

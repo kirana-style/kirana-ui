@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={AlertDialogDescription} slotName="alert-dialog-description" tag="p" {...rest} sx={[alertDialog.description, className as Sx]}>
+<UisdkPart
+  part={AlertDialogDescription}
+  slotName="alert-dialog-description"
+  tag="p"
+  {...rest}
+  sx={[alertDialog.description, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

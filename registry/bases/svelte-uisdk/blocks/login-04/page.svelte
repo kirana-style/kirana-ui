@@ -16,7 +16,10 @@
     }),
     loginPageDiv2: css({
       width: "100%",
-      maxWidth: { base: containerSize.sm, [breakpoint.md]: containerSize["4xl"] },
+      maxWidth: {
+        base: containerSize.sm,
+        [breakpoint.md]: containerSize["4xl"],
+      },
     }),
   }
 </script>

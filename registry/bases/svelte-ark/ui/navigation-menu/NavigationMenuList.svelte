@@ -21,7 +21,14 @@
 <!-- Zag writes `position: relative` on the list for its indicator; Base UI's list is static. -->
 <NavigationMenuList style="position: static">
   {#snippet asChild(props)}
-    <ul {...props()} class={props().class} style={props().style} data-slot="navigation-menu-list" {...rest} sx={[navigationMenu.list, className as Sx]}>
+    <ul
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="navigation-menu-list"
+      {...rest}
+      sx={[navigationMenu.list, className as Sx]}
+    >
       {@render children?.()}
     </ul>
   {/snippet}

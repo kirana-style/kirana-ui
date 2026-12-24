@@ -31,40 +31,35 @@
 <div sx={page.example}>
   <div sx={styles.row}>
     <Avatar>
-      <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" sx={styles.grayscale} />
-      <AvatarFallback>
-        CN
-      </AvatarFallback>
+      <AvatarImage
+        src={"/avatars/kirana.png"}
+        alt="@kirana"
+        sx={styles.grayscale}
+      />
+      <AvatarFallback>CN</AvatarFallback>
     </Avatar>
     <Avatar>
       <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-      <AvatarFallback>
-        ER
-      </AvatarFallback>
+      <AvatarFallback>ER</AvatarFallback>
       <AvatarBadge sx={styles.online} />
     </Avatar>
     <AvatarGroup sx={styles.grayscale}>
       <Avatar>
-        <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
-      <AvatarGroupCount>
-        +3
-      </AvatarGroupCount>
+      <AvatarGroupCount>+3</AvatarGroupCount>
     </AvatarGroup>
   </div>
 </div>

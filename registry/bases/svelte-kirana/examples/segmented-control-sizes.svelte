@@ -1,7 +1,10 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
 
-  import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control"
+  import {
+    SegmentedControl,
+    SegmentedControlItem,
+  } from "../ui/segmented-control"
   import { space } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
 

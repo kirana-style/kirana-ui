@@ -30,7 +30,8 @@
 
   let sizer = $state<HTMLDivElement>()
   // The command list a row is in: what scrolls.
-  const list = () => sizer?.closest<HTMLElement>('[data-slot="command-list"]') ?? null
+  const list = () =>
+    sizer?.closest<HTMLElement>('[data-slot="command-list"]') ?? null
   // The commands start below the list's padding and the group's, which each style sets.
   let offset = $state(0)
 
@@ -73,11 +74,23 @@
   const measure = (element: HTMLElement) => instance().measureElement(element)
 </script>
 
-<div bind:this={sizer} sx={styles.sizer} style:height={`${$virtualizer.getTotalSize()}px`}>
-  <div sx={styles.window} style:transform={`translateY(${(drawn[0]?.start ?? offset) - offset}px)`}>
+<div
+  bind:this={sizer}
+  sx={styles.sizer}
+  style:height={`${$virtualizer.getTotalSize()}px`}
+>
+  <div
+    sx={styles.window}
+    style:transform={`translateY(${(drawn[0]?.start ?? offset) - offset}px)`}
+  >
     {#each drawn as each (shown[each.index]?.value)}
       {const command = $derived(shown[each.index]!)}
-      <CommandItem {@attach measure} data-index={each.index} index={each.index} value={command.value}>
+      <CommandItem
+        {@attach measure}
+        data-index={each.index}
+        index={each.index}
+        value={command.value}
+      >
         {command.label}
       </CommandItem>
     {/each}

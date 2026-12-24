@@ -28,20 +28,22 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
-    isActive?: boolean | undefined
-    items?: {
-    title: string
-    url: string
-    }[] | undefined
+      title: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
+      isActive?: boolean | undefined
+      items?:
+        | {
+            title: string
+            url: string
+          }[]
+        | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -66,9 +68,7 @@
 </script>
 
 <SidebarGroup {...rest} sx={className as Sx}>
-  <SidebarGroupLabel>
-    Platform
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Platform</SidebarGroupLabel>
   <SidebarMenu>
     {#each items as item (item.title)}
       <Collapsible defaultOpen={item.isActive}>
@@ -90,10 +90,14 @@
               <SidebarMenuAction sx={styles.sidebarMenuAction}>
                 {#snippet asChild(props)}
                   <CollapsibleTrigger {...props()}>
-                    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
-                    <span sx={styles.navMainSpan}>
-                      Toggle
-                    </span>
+                    <IconPlaceholder
+                      lucide="ChevronRightIcon"
+                      tabler="IconChevronRight"
+                      hugeicons="ArrowRight01Icon"
+                      phosphor="CaretRightIcon"
+                      remixicon="RiArrowRightSLine"
+                    />
+                    <span sx={styles.navMainSpan}>Toggle</span>
                   </CollapsibleTrigger>
                 {/snippet}
               </SidebarMenuAction>

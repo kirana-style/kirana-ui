@@ -51,27 +51,44 @@
 <Example title="With Presets" {...rest} sx={className as Sx}>
   <Card sx={styles.mxAutoWFitMaxW300Px} size="sm">
     <CardContent>
-      <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} month={currentMonth} onMonthChange={(details: { month: typeof currentMonth }) => (currentMonth = details.month)} fixedWeeks sx={styles.p0CellSizeSpacing95} />
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        month={currentMonth}
+        onMonthChange={(details: { month: typeof currentMonth }) =>
+          (currentMonth = details.month)
+        }
+        fixedWeeks
+        sx={styles.p0CellSizeSpacing95}
+      />
     </CardContent>
     <CardFooter sx={styles.flexFlexWrapGap2BorderT}>
-      {#each [
-            { label: 'Today', value: 0 },
-            { label: 'Tomorrow', value: 1 },
-            { label: 'In 3 days', value: 3 },
-            { label: 'In a week', value: 7 },
-            { label: 'In 2 weeks', value: 14 },
-          ] as preset (preset.value)}
-        <Button variant="outline" size="sm" sx={styles.flex1} onclick={
-            () => {
-              const newDate = addDays(new Date(), preset.value)
-              date = newDate
-              currentMonth = new Date(
-                newDate.getFullYear(),
-                newDate.getMonth(),
-                1
-              )
-            }
-          }>
+      {#each
+        [
+          { label: "Today", value: 0 },
+          { label: "Tomorrow", value: 1 },
+          { label: "In 3 days", value: 3 },
+          { label: "In a week", value: 7 },
+          { label: "In 2 weeks", value: 14 },
+        ] as preset (preset.value)
+      }
+        <Button
+          variant="outline"
+          size="sm"
+          sx={styles.flex1}
+          onclick={() => {
+            const newDate = addDays(new Date(), preset.value)
+            date = newDate
+            currentMonth = new Date(
+              newDate.getFullYear(),
+              newDate.getMonth(),
+              1
+            )
+          }}
+        >
           {preset.label}
         </Button>
       {/each}

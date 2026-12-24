@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<MessageScroller.Content data-slot="message-scroller-content" {...rest} sx={[messageScroller.content, className as Sx]}>
+<MessageScroller.Content
+  data-slot="message-scroller-content"
+  {...rest}
+  sx={[messageScroller.content, className as Sx]}
+>
   {@render children?.()}
 </MessageScroller.Content>

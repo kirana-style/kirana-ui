@@ -23,12 +23,19 @@
   } = $props()
 </script>
 
-<ColorPicker.ChannelSlider data-slot="color-picker-slider" {channel} {...rest} sx={[colorPicker.slider, className as Sx]}>
+<ColorPicker.ChannelSlider
+  data-slot="color-picker-slider"
+  {channel}
+  {...rest}
+  sx={[colorPicker.slider, className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}
     <ColorPickerSliderTrack>
-      <ColorPickerSliderThumb aria-label={channel === "alpha" ? "Alpha" : "Hue"} />
+      <ColorPickerSliderThumb
+        aria-label={channel === "alpha" ? "Alpha" : "Hue"}
+      />
     </ColorPickerSliderTrack>
   {/if}
 </ColorPicker.ChannelSlider>

@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<div data-slot="timeline-connector" aria-hidden="true" {...rest} class={className} sx={timeline.connector}>
+<div
+  data-slot="timeline-connector"
+  aria-hidden="true"
+  {...rest}
+  class={className}
+  sx={timeline.connector}
+>
   {@render children?.()}
 </div>

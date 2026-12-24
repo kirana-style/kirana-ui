@@ -14,7 +14,10 @@
   import { Badge } from "@workspace/registry/bases/svelte-ark/ui/badge/index.ts"
   import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
   import { ButtonGroup } from "@workspace/registry/bases/svelte-ark/ui/button-group/index.ts"
-  import { Card, CardContent } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  import {
+    Card,
+    CardContent,
+  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
   import { Checkbox } from "@workspace/registry/bases/svelte-ark/ui/checkbox/index.ts"
   import {
     DropdownMenu,
@@ -25,7 +28,10 @@
     DropdownMenuSeparator,
     DropdownMenuTrigger,
   } from "@workspace/registry/bases/svelte-ark/ui/dropdown-menu/index.ts"
-  import { Field, FieldGroup } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
+  import {
+    Field,
+    FieldGroup,
+  } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
   import {
     InputGroup,
     InputGroupAddon,
@@ -137,14 +143,17 @@
     <div sx={styles.div}>
       <Button>
         Button{" "}
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Button>
-      <Button variant="secondary">
-        Secondary
-      </Button>
-      <Button variant="outline">
-        Outline
-      </Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
     </div>
     <FieldGroup>
       <Field>
@@ -152,7 +161,13 @@
           <InputGroupInput placeholder="Name" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>
-              <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+              <IconPlaceholder
+                lucide="SearchIcon"
+                tabler="IconSearch"
+                hugeicons="Search01Icon"
+                phosphor="MagnifyingGlassIcon"
+                remixicon="RiSearchLine"
+              />
             </InputGroupText>
           </InputGroupAddon>
         </InputGroup>
@@ -163,17 +178,15 @@
     </FieldGroup>
     <div sx={styles.div2}>
       <div sx={styles.div3}>
-        <Badge>
-          Badge
-        </Badge>
-        <Badge variant="secondary">
-          Secondary
-        </Badge>
-        <Badge variant="outline" sx={styles.badge}>
-          Outline
-        </Badge>
+        <Badge>Badge</Badge>
+        <Badge variant="secondary">Secondary</Badge>
+        <Badge variant="outline" sx={styles.badge}>Outline</Badge>
       </div>
-      <RadioGroup defaultValue="apple" sx={styles.radioGroup} aria-label="Fruit preference">
+      <RadioGroup
+        defaultValue="apple"
+        sx={styles.radioGroup}
+        aria-label="Fruit preference"
+      >
         <RadioGroupItem value="apple" aria-label="Apple" />
         <RadioGroupItem value="banana" aria-label="Banana" />
       </RadioGroup>
@@ -181,72 +194,70 @@
         <Checkbox defaultChecked aria-label="Enable email alerts" />
         <Checkbox sx={styles.checkbox} aria-label="Enable push alerts" />
       </div>
-      <Switch defaultChecked sx={styles.switch} aria-label="Enable compact notifications" />
+      <Switch
+        defaultChecked
+        sx={styles.switch}
+        aria-label="Enable compact notifications"
+      />
     </div>
     <div sx={styles.div5}>
       <AlertDialog>
         <AlertDialogTrigger>
           {#snippet asChild(props)}
             <Button {...props()} variant="outline">
-              <span sx={styles.span}>
-                Alert Dialog
-              </span>
-              <span sx={styles.span2}>
-                Dialog
-              </span>
+              <span sx={styles.span}>Alert Dialog</span>
+              <span sx={styles.span2}>Dialog</span>
             </Button>
           {/snippet}
         </AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Allow accessory to connect?
-            </AlertDialogTitle>
+            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
             <AlertDialogDescription>
-              Do you want to allow the USB accessory to connect to this device and your data?
+              Do you want to allow the USB accessory to connect to this device
+              and your data?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>
-              Don't allow
-            </AlertDialogCancel>
-            <AlertDialogAction>
-              Allow
-            </AlertDialogAction>
+            <AlertDialogCancel>Don't allow</AlertDialogCancel>
+            <AlertDialogAction>Allow</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <ButtonGroup sx={styles.buttonGroup}>
         <Button variant="outline">
-          <span sx={styles.span3}>
-            Button Group
-          </span>
-          <span sx={styles.span4}>
-            Group
-          </span>
+          <span sx={styles.span3}>Button Group</span>
+          <span sx={styles.span4}>Group</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline" size="icon" aria-label="Open quick actions">
-                <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" />
+              <Button
+                {...props()}
+                variant="outline"
+                size="icon"
+                aria-label="Open quick actions"
+              >
+                <IconPlaceholder
+                  lucide="ChevronUpIcon"
+                  tabler="IconChevronUp"
+                  hugeicons="ArrowUp01Icon"
+                  phosphor="CaretUpIcon"
+                  remixicon="RiArrowUpSLine"
+                />
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" side="top" sx={styles.dropdownMenuContent}>
+          <DropdownMenuContent
+            align="end"
+            side="top"
+            sx={styles.dropdownMenuContent}
+          >
             <DropdownMenuGroup>
-              <DropdownMenuLabel>
-                Quick Actions
-              </DropdownMenuLabel>
-              <DropdownMenuItem>
-                Mute Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Mark as Read
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Block User
-              </DropdownMenuItem>
+              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+              <DropdownMenuItem>Mark as Read</DropdownMenuItem>
+              <DropdownMenuItem>Block User</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
@@ -257,7 +268,11 @@
           </DropdownMenuContent>
         </DropdownMenu>
       </ButtonGroup>
-      <Switch defaultChecked sx={styles.switch2} aria-label="Enable advanced setting" />
+      <Switch
+        defaultChecked
+        sx={styles.switch2}
+        aria-label="Enable advanced setting"
+      />
     </div>
   </CardContent>
 </Card>

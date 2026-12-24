@@ -14,7 +14,11 @@
   } from "../ui/dropdown-menu"
   import { Field, FieldGroup } from "../ui/field"
   import { Input } from "../ui/input"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+  } from "../ui/input-group"
   import { Label } from "../ui/label"
   import {
     Select,
@@ -71,12 +75,8 @@
   <Example title="Basic">
     <div sx={styles.flexFlexColGap4}>
       <ButtonGroup>
-        <Button variant="outline">
-          Button
-        </Button>
-        <Button variant="outline">
-          Another Button
-        </Button>
+        <Button variant="outline">Button</Button>
+        <Button variant="outline">Another Button</Button>
       </ButtonGroup>
     </div>
   </Example>
@@ -84,16 +84,12 @@
   <Example title="With Input">
     <div sx={styles.flexFlexColGap4}>
       <ButtonGroup>
-        <Button variant="outline">
-          Button
-        </Button>
+        <Button variant="outline">Button</Button>
         <Input placeholder="Type something here..." />
       </ButtonGroup>
       <ButtonGroup>
         <Input placeholder="Type something here..." />
-        <Button variant="outline">
-          Button
-        </Button>
+        <Button variant="outline">Button</Button>
       </ButtonGroup>
     </div>
   </Example>
@@ -101,22 +97,20 @@
   <Example title="With Text">
     <div sx={styles.flexFlexColGap4}>
       <ButtonGroup>
-        <ButtonGroupText>
-          Text
-        </ButtonGroupText>
-        <Button variant="outline">
-          Another Button
-        </Button>
+        <ButtonGroupText>Text</ButtonGroupText>
+        <Button variant="outline">Another Button</Button>
       </ButtonGroup>
       <ButtonGroup>
         <ButtonGroupText>
           {#snippet asChild(props)}
-            <Label {...props()} for="input-text">
-              GPU Size
-            </Label>
+            <Label {...props()} for="input-text">GPU Size</Label>
           {/snippet}
         </ButtonGroupText>
-        <Input id="input-text" placeholder="Type something here..." sx={styles.styleLumaBorderBorder} />
+        <Input
+          id="input-text"
+          placeholder="Type something here..."
+          sx={styles.styleLumaBorderBorder}
+        />
       </ButtonGroup>
     </div>
   </Example>
@@ -124,70 +118,116 @@
   <Example title="With Dropdown">
     <div sx={styles.flexFlexColGap4}>
       <ButtonGroup>
-        <Button variant="outline">
-          Update
-        </Button>
+        <Button variant="outline">Update</Button>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
               <Button {...props()} variant="outline" size="icon">
-                <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                <IconPlaceholder
+                  lucide="ChevronDownIcon"
+                  tabler="IconChevronDown"
+                  hugeicons="ArrowDown01Icon"
+                  phosphor="CaretDownIcon"
+                  remixicon="RiArrowDownSLine"
+                />
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>
-              Disable
-            </DropdownMenuItem>
-            <DropdownMenuItem variant="destructive">
-              Uninstall
-            </DropdownMenuItem>
+            <DropdownMenuItem>Disable</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">Uninstall</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">
-          Follow
-        </Button>
+        <Button variant="outline">Follow</Button>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
               <Button {...props()} variant="outline" size="icon">
-                <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                <IconPlaceholder
+                  lucide="ChevronDownIcon"
+                  tabler="IconChevronDown"
+                  hugeicons="ArrowDown01Icon"
+                  phosphor="CaretDownIcon"
+                  remixicon="RiArrowDownSLine"
+                />
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" sx={styles.w50}>
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="VolumeX" tabler="IconVolume" hugeicons="VolumeOffIcon" phosphor="SpeakerSlashIcon" remixicon="RiVolumeMuteLine" />
+                <IconPlaceholder
+                  lucide="VolumeX"
+                  tabler="IconVolume"
+                  hugeicons="VolumeOffIcon"
+                  phosphor="SpeakerSlashIcon"
+                  remixicon="RiVolumeMuteLine"
+                />
                 Mute Conversation
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+                <IconPlaceholder
+                  lucide="CheckIcon"
+                  tabler="IconCheck"
+                  hugeicons="Tick02Icon"
+                  phosphor="CheckIcon"
+                  remixicon="RiCheckLine"
+                />
                 Mark as Read
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="AlertTriangleIcon" tabler="IconAlertTriangle" hugeicons="AlertCircleIcon" phosphor="WarningIcon" remixicon="RiErrorWarningLine" />
+                <IconPlaceholder
+                  lucide="AlertTriangleIcon"
+                  tabler="IconAlertTriangle"
+                  hugeicons="AlertCircleIcon"
+                  phosphor="WarningIcon"
+                  remixicon="RiErrorWarningLine"
+                />
                 Report Conversation
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="UserRoundXIcon" tabler="IconUserX" hugeicons="UserRemove01Icon" phosphor="UserMinusIcon" remixicon="RiUserUnfollowLine" />
+                <IconPlaceholder
+                  lucide="UserRoundXIcon"
+                  tabler="IconUserX"
+                  hugeicons="UserRemove01Icon"
+                  phosphor="UserMinusIcon"
+                  remixicon="RiUserUnfollowLine"
+                />
                 Block User
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="ShareIcon" tabler="IconShare" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+                <IconPlaceholder
+                  lucide="ShareIcon"
+                  tabler="IconShare"
+                  hugeicons="Share03Icon"
+                  phosphor="ShareIcon"
+                  remixicon="RiShareLine"
+                />
                 Share Conversation
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+                <IconPlaceholder
+                  lucide="CopyIcon"
+                  tabler="IconCopy"
+                  hugeicons="Copy01Icon"
+                  phosphor="CopyIcon"
+                  remixicon="RiFileCopyLine"
+                />
                 Copy Conversation
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem variant="destructive">
-                <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+                <IconPlaceholder
+                  lucide="TrashIcon"
+                  tabler="IconTrash"
+                  hugeicons="Delete02Icon"
+                  phosphor="TrashIcon"
+                  remixicon="RiDeleteBinLine"
+                />
                 Delete Conversation
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -199,9 +239,7 @@
   <!-- ButtonGroupWithSelect -->
   <Example title="With Select">
     <Field>
-      <Label for="amount">
-        Amount
-      </Label>
+      <Label for="amount">Amount</Label>
       <ButtonGroup>
         <Select items={currencyItems} defaultValue={currencyItems[0].value}>
           <SelectTrigger>
@@ -219,7 +257,13 @@
         </Select>
         <Input placeholder="Enter amount to send" />
         <Button variant="outline">
-          <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+          <IconPlaceholder
+            lucide="ArrowRightIcon"
+            tabler="IconArrowRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="ArrowRightIcon"
+            remixicon="RiArrowRightLine"
+          />
         </Button>
       </ButtonGroup>
     </Field>
@@ -229,13 +273,31 @@
     <div sx={styles.flexFlexColGap4}>
       <ButtonGroup>
         <Button variant="outline">
-          <IconPlaceholder lucide="FlipHorizontalIcon" tabler="IconFlipHorizontal" hugeicons="FlipHorizontalIcon" phosphor="ArrowsHorizontalIcon" remixicon="RiArrowLeftRightLine" />
+          <IconPlaceholder
+            lucide="FlipHorizontalIcon"
+            tabler="IconFlipHorizontal"
+            hugeicons="FlipHorizontalIcon"
+            phosphor="ArrowsHorizontalIcon"
+            remixicon="RiArrowLeftRightLine"
+          />
         </Button>
         <Button variant="outline">
-          <IconPlaceholder lucide="FlipVerticalIcon" tabler="IconFlipVertical" hugeicons="FlipVerticalIcon" phosphor="ArrowsVerticalIcon" remixicon="RiArrowUpDownLine" />
+          <IconPlaceholder
+            lucide="FlipVerticalIcon"
+            tabler="IconFlipVertical"
+            hugeicons="FlipVerticalIcon"
+            phosphor="ArrowsVerticalIcon"
+            remixicon="RiArrowUpDownLine"
+          />
         </Button>
         <Button variant="outline">
-          <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <IconPlaceholder
+            lucide="RotateCwIcon"
+            tabler="IconRotateClockwise2"
+            hugeicons="Rotate01Icon"
+            phosphor="ArrowClockwiseIcon"
+            remixicon="RiRefreshLine"
+          />
         </Button>
       </ButtonGroup>
     </div>
@@ -246,7 +308,13 @@
       <InputGroup>
         <InputGroupInput placeholder="Type to search..." />
         <InputGroupAddon align="inline-start" sx={styles.textMutedForeground}>
-          <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+          <IconPlaceholder
+            lucide="SearchIcon"
+            tabler="IconSearch"
+            hugeicons="Search01Icon"
+            phosphor="MagnifyingGlassIcon"
+            remixicon="RiSearchLine"
+          />
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -255,24 +323,32 @@
   <Example title="With Fields">
     <FieldGroup sx={styles.gridGridCols3Gap4}>
       <Field sx={styles.colSpan2}>
-        <Label for="width">
-          Width
-        </Label>
+        <Label for="width">Width</Label>
         <ButtonGroup>
           <InputGroup>
             <InputGroupInput id="width" />
-            <InputGroupAddon sx={styles.textMutedForeground}>
-              W
-            </InputGroupAddon>
+            <InputGroupAddon sx={styles.textMutedForeground}>W</InputGroupAddon>
             <InputGroupAddon align="inline-end" sx={styles.textMutedForeground}>
               px
             </InputGroupAddon>
           </InputGroup>
           <Button variant="outline" size="icon">
-            <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+            <IconPlaceholder
+              lucide="MinusIcon"
+              tabler="IconMinus"
+              hugeicons="MinusSignIcon"
+              phosphor="MinusIcon"
+              remixicon="RiSubtractLine"
+            />
           </Button>
           <Button variant="outline" size="icon">
-            <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+            <IconPlaceholder
+              lucide="PlusIcon"
+              tabler="IconPlus"
+              hugeicons="PlusSignIcon"
+              phosphor="PlusIcon"
+              remixicon="RiAddLine"
+            />
           </Button>
         </ButtonGroup>
       </Field>
@@ -282,14 +358,24 @@
   <Example title="With Like">
     <ButtonGroup>
       <Button variant="outline">
-        <IconPlaceholder lucide="HeartIcon" tabler="IconBell" hugeicons="Notification02Icon" phosphor="HeartIcon" remixicon="RiHeartLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="HeartIcon"
+          tabler="IconBell"
+          hugeicons="Notification02Icon"
+          phosphor="HeartIcon"
+          remixicon="RiHeartLine"
+          data-icon="inline-start"
+        />
         Like
       </Button>
-      <Button variant="outline" size="icon" sx={styles.w12} nativeButton={false}>
+      <Button
+        variant="outline"
+        size="icon"
+        sx={styles.w12}
+        nativeButton={false}
+      >
         {#snippet asChild(props)}
-          <span {...props()}>
-            1.2K
-          </span>
+          <span {...props()}>1.2K</span>
         {/snippet}
       </Button>
     </ButtonGroup>
@@ -319,7 +405,13 @@
     <ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
@@ -329,13 +421,17 @@
             <TooltipTrigger>
               {#snippet asChild(props)}
                 <InputGroupAddon {...props()} align="inline-end">
-                  <IconPlaceholder lucide="AudioLinesIcon" tabler="IconHeadphones" hugeicons="AudioWave01Icon" phosphor="MicrophoneIcon" remixicon="RiMicLine" />
+                  <IconPlaceholder
+                    lucide="AudioLinesIcon"
+                    tabler="IconHeadphones"
+                    hugeicons="AudioWave01Icon"
+                    phosphor="MicrophoneIcon"
+                    remixicon="RiMicLine"
+                  />
                 </InputGroupAddon>
               {/snippet}
             </TooltipTrigger>
-            <TooltipContent>
-              Voice Mode
-            </TooltipContent>
+            <TooltipContent>Voice Mode</TooltipContent>
           </Tooltip>
         </InputGroup>
       </ButtonGroup>
@@ -345,27 +441,31 @@
   <Example title="Pagination">
     <ButtonGroup>
       <Button variant="outline" size="sm">
-        <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft02Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="ArrowLeftIcon"
+          tabler="IconArrowLeft"
+          hugeicons="ArrowLeft02Icon"
+          phosphor="ArrowLeftIcon"
+          remixicon="RiArrowLeftLine"
+          data-icon="inline-start"
+        />
         Previous
       </Button>
-      <Button variant="outline" size="sm">
-        1
-      </Button>
-      <Button variant="outline" size="sm">
-        2
-      </Button>
-      <Button variant="outline" size="sm">
-        3
-      </Button>
-      <Button variant="outline" size="sm">
-        4
-      </Button>
-      <Button variant="outline" size="sm">
-        5
-      </Button>
+      <Button variant="outline" size="sm">1</Button>
+      <Button variant="outline" size="sm">2</Button>
+      <Button variant="outline" size="sm">3</Button>
+      <Button variant="outline" size="sm">4</Button>
+      <Button variant="outline" size="sm">5</Button>
       <Button variant="outline" size="sm">
         Next
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Button>
     </ButtonGroup>
   </Example>
@@ -373,28 +473,30 @@
   <Example title="Pagination Split">
     <ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="sm">
-          1
-        </Button>
-        <Button variant="outline" size="sm">
-          2
-        </Button>
-        <Button variant="outline" size="sm">
-          3
-        </Button>
-        <Button variant="outline" size="sm">
-          4
-        </Button>
-        <Button variant="outline" size="sm">
-          5
-        </Button>
+        <Button variant="outline" size="sm">1</Button>
+        <Button variant="outline" size="sm">2</Button>
+        <Button variant="outline" size="sm">3</Button>
+        <Button variant="outline" size="sm">4</Button>
+        <Button variant="outline" size="sm">5</Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="icon-xs">
-          <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" />
+          <IconPlaceholder
+            lucide="ArrowLeftIcon"
+            tabler="IconArrowLeft"
+            hugeicons="ArrowLeft01Icon"
+            phosphor="ArrowLeftIcon"
+            remixicon="RiArrowLeftLine"
+          />
         </Button>
         <Button variant="outline" size="icon-xs">
-          <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+          <IconPlaceholder
+            lucide="ArrowRightIcon"
+            tabler="IconArrowRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="ArrowRightIcon"
+            remixicon="RiArrowRightLine"
+          />
         </Button>
       </ButtonGroup>
     </ButtonGroup>
@@ -404,15 +506,33 @@
     <ButtonGroup>
       <ButtonGroup>
         <Button variant="outline">
-          <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" />
+          <IconPlaceholder
+            lucide="ArrowLeftIcon"
+            tabler="IconArrowLeft"
+            hugeicons="ArrowLeft01Icon"
+            phosphor="ArrowLeftIcon"
+            remixicon="RiArrowLeftLine"
+          />
         </Button>
         <Button variant="outline">
-          <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+          <IconPlaceholder
+            lucide="ArrowRightIcon"
+            tabler="IconArrowRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="ArrowRightIcon"
+            remixicon="RiArrowRightLine"
+          />
         </Button>
       </ButtonGroup>
       <ButtonGroup aria-label="Single navigation button">
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" />
+          <IconPlaceholder
+            lucide="ArrowLeftIcon"
+            tabler="IconArrowLeft"
+            hugeicons="ArrowLeft01Icon"
+            phosphor="ArrowLeftIcon"
+            remixicon="RiArrowLeftLine"
+          />
         </Button>
       </ButtonGroup>
     </ButtonGroup>
@@ -420,34 +540,40 @@
   <!-- ButtonGroupTextAlignment -->
   <Example title="Text Alignment">
     <Field>
-      <Label id="alignment-label">
-        Text Alignment
-      </Label>
+      <Label id="alignment-label">Text Alignment</Label>
       <ButtonGroup aria-labelledby="alignment-label">
-        <Button variant="outline" size="sm">
-          Left
-        </Button>
-        <Button variant="outline" size="sm">
-          Center
-        </Button>
-        <Button variant="outline" size="sm">
-          Right
-        </Button>
-        <Button variant="outline" size="sm">
-          Justify
-        </Button>
+        <Button variant="outline" size="sm">Left</Button>
+        <Button variant="outline" size="sm">Center</Button>
+        <Button variant="outline" size="sm">Right</Button>
+        <Button variant="outline" size="sm">Justify</Button>
       </ButtonGroup>
     </Field>
   </Example>
   <!-- ButtonGroupVertical -->
   <Example title="Vertical">
     <div sx={styles.flexGap6}>
-      <ButtonGroup orientation="vertical" aria-label="Media controls" sx={styles.hFit}>
+      <ButtonGroup
+        orientation="vertical"
+        aria-label="Media controls"
+        sx={styles.hFit}
+      >
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </Button>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+          <IconPlaceholder
+            lucide="MinusIcon"
+            tabler="IconMinus"
+            hugeicons="MinusSignIcon"
+            phosphor="MinusIcon"
+            remixicon="RiSubtractLine"
+          />
         </Button>
       </ButtonGroup>
     </div>
@@ -457,29 +583,71 @@
     <ButtonGroup orientation="vertical" aria-label="Design tools palette">
       <ButtonGroup orientation="vertical">
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+          <IconPlaceholder
+            lucide="SearchIcon"
+            tabler="IconSearch"
+            hugeicons="Search01Icon"
+            phosphor="MagnifyingGlassIcon"
+            remixicon="RiSearchLine"
+          />
         </Button>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+          <IconPlaceholder
+            lucide="CopyIcon"
+            tabler="IconCopy"
+            hugeicons="Copy01Icon"
+            phosphor="CopyIcon"
+            remixicon="RiFileCopyLine"
+          />
         </Button>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="ShareIcon" tabler="IconShare" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+          <IconPlaceholder
+            lucide="ShareIcon"
+            tabler="IconShare"
+            hugeicons="Share03Icon"
+            phosphor="ShareIcon"
+            remixicon="RiShareLine"
+          />
         </Button>
       </ButtonGroup>
       <ButtonGroup orientation="vertical">
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="FlipHorizontalIcon" tabler="IconFlipHorizontal" hugeicons="FlipHorizontalIcon" phosphor="ArrowsHorizontalIcon" remixicon="RiArrowLeftRightLine" />
+          <IconPlaceholder
+            lucide="FlipHorizontalIcon"
+            tabler="IconFlipHorizontal"
+            hugeicons="FlipHorizontalIcon"
+            phosphor="ArrowsHorizontalIcon"
+            remixicon="RiArrowLeftRightLine"
+          />
         </Button>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="FlipVerticalIcon" tabler="IconFlipVertical" hugeicons="FlipVerticalIcon" phosphor="ArrowsVerticalIcon" remixicon="RiArrowUpDownLine" />
+          <IconPlaceholder
+            lucide="FlipVerticalIcon"
+            tabler="IconFlipVertical"
+            hugeicons="FlipVerticalIcon"
+            phosphor="ArrowsVerticalIcon"
+            remixicon="RiArrowUpDownLine"
+          />
         </Button>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <IconPlaceholder
+            lucide="RotateCwIcon"
+            tabler="IconRotateClockwise2"
+            hugeicons="Rotate01Icon"
+            phosphor="ArrowClockwiseIcon"
+            remixicon="RiRefreshLine"
+          />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="icon">
-          <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+          <IconPlaceholder
+            lucide="TrashIcon"
+            tabler="IconTrash"
+            hugeicons="Delete02Icon"
+            phosphor="TrashIcon"
+            remixicon="RiDeleteBinLine"
+          />
         </Button>
       </ButtonGroup>
     </ButtonGroup>

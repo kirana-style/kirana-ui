@@ -15,4 +15,8 @@
   } = $props()
 </script>
 
-<PasswordInput.Input data-slot="password-input-input" {...rest} sx={[input, inputGroup.input, className as Sx]} />
+<PasswordInput.Input
+  data-slot="password-input-input"
+  {...rest}
+  sx={[input, inputGroup.input, className as Sx]}
+/>

@@ -76,7 +76,11 @@
   <div sx={page.example}>
     <figure sx={styles.figure} dir={translation.dir}>
       <AspectRatio ratio={16 / 9} sx={styles.aspectRatio}>
-        <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.img} />
+        <img
+          src="https://avatar.vercel.sh/shadcn1"
+          alt="Photo"
+          sx={styles.img}
+        />
       </AspectRatio>
       <figcaption sx={styles.figcaption}>
         {translation.t.caption}

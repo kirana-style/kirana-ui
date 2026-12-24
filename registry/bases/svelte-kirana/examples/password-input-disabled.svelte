@@ -7,6 +7,10 @@
 <div sx={page.example}>
   <Field sx={page.narrow} data-disabled="true">
     <FieldLabel for="password-input-disabled">Password</FieldLabel>
-    <PasswordInput id="password-input-disabled" value="correct-horse" disabled />
+    <PasswordInput
+      id="password-input-disabled"
+      value="correct-horse"
+      disabled
+    />
   </Field>
 </div>

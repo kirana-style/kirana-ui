@@ -39,28 +39,43 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="RouteIcon" tabler="IconRoute" hugeicons="Route01Icon" phosphor="PathIcon" remixicon="RiRouteLine" />
+            <IconPlaceholder
+              lucide="RouteIcon"
+              tabler="IconRoute"
+              hugeicons="Route01Icon"
+              phosphor="PathIcon"
+              remixicon="RiRouteLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Plan: add dark mode
-          </TraceTitle>
-          <TraceDescription>
-            1 of {steps.length} done
-          </TraceDescription>
+          <TraceTitle>Plan: add dark mode</TraceTitle>
+          <TraceDescription>1 of {steps.length} done</TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent sx={styles.traceCollapsibleContent}>
         <p>
-          Store the theme in a cookie so the server renders the right one and the page does not flash on load.
+          Store the theme in a cookie so the server renders the right one and
+          the page does not flash on load.
         </p>
         <Trace>
           {#each steps as step, index (step)}
-            <TraceLine status={index > 0 ? 'pending' : undefined}>
+            <TraceLine status={index > 0 ? "pending" : undefined}>
               <TraceIcon>
                 {#if index === 0}
-                  <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+                  <IconPlaceholder
+                    lucide="CircleCheckIcon"
+                    tabler="IconCircleCheckFilled"
+                    hugeicons="CheckmarkCircle01Icon"
+                    phosphor="CheckCircleIcon"
+                    remixicon="RiCheckboxCircleFill"
+                  />
                 {:else}
-                  <IconPlaceholder lucide="CircleIcon" tabler="IconCircle" hugeicons="CircleIcon" phosphor="CircleIcon" remixicon="RiCheckboxBlankCircleLine" />
+                  <IconPlaceholder
+                    lucide="CircleIcon"
+                    tabler="IconCircle"
+                    hugeicons="CircleIcon"
+                    phosphor="CircleIcon"
+                    remixicon="RiCheckboxBlankCircleLine"
+                  />
                 {/if}
               </TraceIcon>
               <TraceTitle>

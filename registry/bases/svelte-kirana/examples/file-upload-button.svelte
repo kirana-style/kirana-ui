@@ -4,7 +4,11 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { FileUpload, FileUploadList, FileUploadTrigger } from "../ui/file-upload"
+  import {
+    FileUpload,
+    FileUploadList,
+    FileUploadTrigger,
+  } from "../ui/file-upload"
 
   const styles = {
     upload: css({ maxWidth: containerSize.sm }),
@@ -14,7 +18,13 @@
 <div sx={page.example}>
   <FileUpload accept=".pdf,.doc,.docx" sx={styles.upload}>
     <FileUploadTrigger>
-      <IconPlaceholder lucide="UploadCloudIcon" tabler="IconCloudUpload" hugeicons="CloudUploadIcon" phosphor="CloudArrowUpIcon" remixicon="RiUploadCloudLine" />
+      <IconPlaceholder
+        lucide="UploadCloudIcon"
+        tabler="IconCloudUpload"
+        hugeicons="CloudUploadIcon"
+        phosphor="CloudArrowUpIcon"
+        remixicon="RiUploadCloudLine"
+      />
       Upload your CV
     </FileUploadTrigger>
     <FileUploadList />

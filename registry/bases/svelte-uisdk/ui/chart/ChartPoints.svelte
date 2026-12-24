@@ -7,7 +7,11 @@
   import { POINTS } from "./chart"
   import type { PointsContext } from "./chart"
 
-  let { points, children }: { points: readonly ChartPoint[]; children?: Snippet | undefined } = $props()
+  let {
+    points,
+    children,
+  }: { points: readonly ChartPoint[]; children?: Snippet | undefined } =
+    $props()
 
   setContext<PointsContext>(POINTS, {
     get points() {

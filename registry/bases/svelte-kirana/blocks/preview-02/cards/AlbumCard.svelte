@@ -116,15 +116,15 @@
 <Card>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
-      <img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800&h=800&fit=crop" alt="Synthetic Horizons EP cover art" sx={styles.img} />
-      <Badge sx={styles.badge}>
-        $26,033.79
-      </Badge>
+      <img
+        src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800&h=800&fit=crop"
+        alt="Synthetic Horizons EP cover art"
+        sx={styles.img}
+      />
+      <Badge sx={styles.badge}>$26,033.79</Badge>
     </div>
     <div sx={styles.div2}>
-      <CardTitle>
-        Synthetic Horizons EP
-      </CardTitle>
+      <CardTitle>Synthetic Horizons EP</CardTitle>
       <CardDescription sx={styles.cardDescription}>
         Released Aug 14, 2023
       </CardDescription>
@@ -134,20 +134,12 @@
     <Separator />
     <div sx={styles.div3}>
       <div sx={styles.div4}>
-        <span sx={styles.span}>
-          Tracks
-        </span>
-        <span sx={styles.span2}>
-          6 Tracks
-        </span>
+        <span sx={styles.span}>Tracks</span>
+        <span sx={styles.span2}>6 Tracks</span>
       </div>
       <div sx={styles.div5}>
-        <span sx={styles.span3}>
-          Cumulative Streams
-        </span>
-        <span sx={styles.span4}>
-          6,198,524
-        </span>
+        <span sx={styles.span3}>Cumulative Streams</span>
+        <span sx={styles.span4}>6,198,524</span>
       </div>
     </div>
   </CardFooter>

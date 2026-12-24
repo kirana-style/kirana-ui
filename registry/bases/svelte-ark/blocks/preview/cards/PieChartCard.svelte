@@ -152,11 +152,16 @@
     { tooltip: chartTooltip }
   )
 
-  const totalVisitors = pieChartData.reduce((sum, item) => sum + item.visitors, 0)
+  const totalVisitors = pieChartData.reduce(
+    (sum, item) => sum + item.visitors,
+    0
+  )
   const topBrowser = pieChartData.reduce((max, item) =>
     item.visitors > max.visitors ? item : max
   )
-  const topBrowserShare = Math.round((topBrowser.visitors / totalVisitors) * 100)
+  const topBrowserShare = Math.round(
+    (topBrowser.visitors / totalVisitors) * 100
+  )
   const topBrowserLabel =
     pieChartConfig[topBrowser.browser as keyof typeof pieChartConfig]?.label ??
     "Top"
@@ -164,12 +169,8 @@
 
 <Card>
   <CardHeader sx={styles.cardHeader}>
-    <CardTitle>
-      Browser Share
-    </CardTitle>
-    <CardDescription>
-      January - June 2026
-    </CardDescription>
+    <CardTitle>Browser Share</CardTitle>
+    <CardDescription>January - June 2026</CardDescription>
     <CardAction>
       <Badge variant="outline">
         {topBrowserLabel}
@@ -178,7 +179,14 @@
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.ring}>
-      <ChartContainer config={pieChartConfig} definition={chart} ariaLabel={`${TOTAL.toLocaleString('en-US')} visitors by browser`} initialWidth={190} height={160} sx={styles.chartContainer}>
+      <ChartContainer
+        config={pieChartConfig}
+        definition={chart}
+        ariaLabel={`${TOTAL.toLocaleString("en-US")} visitors by browser`}
+        initialWidth={190}
+        height={160}
+        sx={styles.chartContainer}
+      >
         {#snippet tooltip()}
           <ChartTooltipContent hideLabel nameKey="browser" />
         {/snippet}
@@ -190,9 +198,7 @@
         <span sx={styles.total}>
           {TOTAL.toLocaleString("en-US")}
         </span>
-        <span sx={styles.of}>
-          Visitors
-        </span>
+        <span sx={styles.of}>Visitors</span>
       </div>
     </div>
   </CardContent>
@@ -201,9 +207,7 @@
       <span sx={styles.span}>
         {topBrowserLabel}
       </span>
-      <span sx={styles.span2}>
-        {topBrowserShare}%
-      </span>
+      <span sx={styles.span2}>{topBrowserShare}%</span>
     </div>
     <Progress value={topBrowserShare} sx={styles.progress} />
   </CardFooter>

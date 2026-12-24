@@ -36,13 +36,36 @@
         </Bubble>
         <MessageFooter>
           <Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
           </Button>
           <Button variant="ghost" size="icon" aria-label="Like" title="Like">
-            <IconPlaceholder lucide="ThumbsUpIcon" tabler="IconThumbUp" hugeicons="ThumbsUpIcon" phosphor="ThumbsUpIcon" remixicon="RiThumbUpLine" />
+            <IconPlaceholder
+              lucide="ThumbsUpIcon"
+              tabler="IconThumbUp"
+              hugeicons="ThumbsUpIcon"
+              phosphor="ThumbsUpIcon"
+              remixicon="RiThumbUpLine"
+            />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Dislike" title="Dislike">
-            <IconPlaceholder lucide="ThumbsDownIcon" tabler="IconThumbDown" hugeicons="ThumbsDownIcon" phosphor="ThumbsDownIcon" remixicon="RiThumbDownLine" />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Dislike"
+            title="Dislike"
+          >
+            <IconPlaceholder
+              lucide="ThumbsDownIcon"
+              tabler="IconThumbDown"
+              hugeicons="ThumbsDownIcon"
+              phosphor="ThumbsDownIcon"
+              remixicon="RiThumbDownLine"
+            />
           </Button>
         </MessageFooter>
       </MessageContent>
@@ -50,16 +73,23 @@
     <Message align="end">
       <MessageContent>
         <Bubble>
-          <BubbleContent>
-            Okay drop me a link. Taking a look...
-          </BubbleContent>
+          <BubbleContent>Okay drop me a link. Taking a look...</BubbleContent>
         </Bubble>
         <MessageFooter sx={styles.gap2}>
-          <span sx={styles.fontNormalTextDestructiv}>
-            Failed to send
-          </span>
-          <Button variant="ghost" size="icon-xs" title="Retry" aria-label="Retry">
-            <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <span sx={styles.fontNormalTextDestructiv}>Failed to send</span>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            title="Retry"
+            aria-label="Retry"
+          >
+            <IconPlaceholder
+              lucide="RefreshCcwIcon"
+              tabler="IconRefresh"
+              hugeicons="ReloadIcon"
+              phosphor="ArrowClockwiseIcon"
+              remixicon="RiRefreshLine"
+            />
           </Button>
         </MessageFooter>
       </MessageContent>

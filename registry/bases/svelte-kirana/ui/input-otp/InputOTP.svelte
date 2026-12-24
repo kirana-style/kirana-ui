@@ -27,7 +27,9 @@
     value?: string | undefined
     type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
     disabled?: boolean | undefined
-    onValueChange?: ((details: { value: string; valueAsString: string }) => void) | undefined
+    onValueChange?:
+      | ((details: { value: string; valueAsString: string }) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -51,7 +53,11 @@
   sx={[inputOtp.container, inputOtp.containerKirana]}
 >
   {#snippet child({ props })}
-    <div {...props} bind:offsetHeight={height} style={`--root-height: ${height}px`}>
+    <div
+      {...props}
+      bind:offsetHeight={height}
+      style={`--root-height: ${height}px`}
+    >
       {@render children?.()}
       <Otp.Input
         data-slot="input-otp"

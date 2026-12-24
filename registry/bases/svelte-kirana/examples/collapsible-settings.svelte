@@ -94,15 +94,17 @@
 <div sx={page.example}>
   <Card sx={styles.card} size="sm">
     <CardHeader>
-      <CardTitle>
-        Radius
-      </CardTitle>
-      <CardDescription>
-        Set the corner radius of the element.
-      </CardDescription>
+      <CardTitle>Radius</CardTitle>
+      <CardDescription>Set the corner radius of the element.</CardDescription>
     </CardHeader>
     <CardContent>
-      <Collapsible open={isOpen} onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)} sx={styles.collapsible}>
+      <Collapsible
+        open={isOpen}
+        onOpenChange={(details: { open: typeof isOpen }) =>
+          (isOpen = details.open)
+        }
+        sx={styles.collapsible}
+      >
         <FieldGroup sx={styles.fieldGroup}>
           <Field>
             <FieldLabel for="radius-x" sx={styles.fieldLabel}>
@@ -135,9 +137,21 @@
           {#snippet asChild(props)}
             <Button {...props()} variant="outline" size="icon">
               {#if isOpen}
-                <IconPlaceholder lucide="MinimizeIcon" tabler="IconMinimize" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+                <IconPlaceholder
+                  lucide="MinimizeIcon"
+                  tabler="IconMinimize"
+                  hugeicons="MinusSignIcon"
+                  phosphor="MinusIcon"
+                  remixicon="RiSubtractLine"
+                />
               {:else}
-                <IconPlaceholder lucide="MaximizeIcon" tabler="IconMaximize" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                <IconPlaceholder
+                  lucide="MaximizeIcon"
+                  tabler="IconMaximize"
+                  hugeicons="PlusSignIcon"
+                  phosphor="PlusIcon"
+                  remixicon="RiAddLine"
+                />
               {/if}
             </Button>
           {/snippet}

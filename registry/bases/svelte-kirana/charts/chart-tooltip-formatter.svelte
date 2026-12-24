@@ -127,7 +127,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -135,15 +136,16 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Tooltip - Formatter
-    </CardTitle>
-    <CardDescription>
-      Tooltip with custom formatter .
-    </CardDescription>
+    <CardTitle>Tooltip - Formatter</CardTitle>
+    <CardDescription>Tooltip with custom formatter .</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Running and swimming by day, 15 to 20 July 2024" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Running and swimming by day, 15 to 20 July 2024"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel>
           {#snippet row({ value, name })}
@@ -151,9 +153,7 @@
               {chartConfig[name as keyof typeof chartConfig]?.label || name}
               <div sx={styles.value}>
                 {String(value)}
-                <span sx={styles.unit}>
-                  kcal
-                </span>
+                <span sx={styles.unit}>kcal</span>
               </div>
             </div>
           {/snippet}

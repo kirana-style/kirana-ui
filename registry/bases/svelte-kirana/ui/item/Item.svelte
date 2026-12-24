@@ -33,6 +33,14 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="div" data-slot="item" data-variant={variant} data-size={size} {...rest} sx={[item.scope, item.root({ variant, size }), className as Sx]} child={asChild && composed}>
+<Primitive
+  as="div"
+  data-slot="item"
+  data-variant={variant}
+  data-size={size}
+  {...rest}
+  sx={[item.scope, item.root({ variant, size }), className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

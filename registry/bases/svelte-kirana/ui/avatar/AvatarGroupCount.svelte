@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<div data-slot="avatar-group-count" {...rest} class={className} sx={avatar.groupCount}>
+<div
+  data-slot="avatar-group-count"
+  {...rest}
+  class={className}
+  sx={avatar.groupCount}
+>
   {@render children?.()}
 </div>

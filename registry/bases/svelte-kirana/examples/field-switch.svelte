@@ -11,9 +11,7 @@
 
 <div sx={page.example}>
   <Field orientation="horizontal" sx={styles.fit}>
-    <FieldLabel for="2fa">
-      Multi-factor authentication
-    </FieldLabel>
+    <FieldLabel for="2fa">Multi-factor authentication</FieldLabel>
     <Switch id="2fa" />
   </Field>
 </div>

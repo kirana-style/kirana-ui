@@ -63,48 +63,52 @@
 <div sx={page.example}>
   <!-- Upstream's preview narrows the field (`*:data-[slot=field]:max-w-xs`). -->
   <Field sx={page.narrow}>
-    <FieldLabel>
-      Font Weight
-    </FieldLabel>
-    <ToggleGroup value={[weight]} onValueChange={(details: { value: string[] }) => (weight = details.value[0])} variant="outline" spacing={2} size="lg">
-      <ToggleGroupItem value="light" aria-label="Light" sx={styles.flexSize16FlexColItemsCe}>
-        <span sx={styles.text2XlLeadingNoneFontLi}>
-          Aa
-        </span>
-        <span sx={styles.textXsTextMutedForegroun}>
-          Light
-        </span>
+    <FieldLabel>Font Weight</FieldLabel>
+    <ToggleGroup
+      value={[weight]}
+      onValueChange={(details: { value: string[] }) =>
+        (weight = details.value[0])
+      }
+      variant="outline"
+      spacing={2}
+      size="lg"
+    >
+      <ToggleGroupItem
+        value="light"
+        aria-label="Light"
+        sx={styles.flexSize16FlexColItemsCe}
+      >
+        <span sx={styles.text2XlLeadingNoneFontLi}>Aa</span>
+        <span sx={styles.textXsTextMutedForegroun}>Light</span>
       </ToggleGroupItem>
-      <ToggleGroupItem value="normal" aria-label="Normal" sx={styles.flexSize16FlexColItemsCe}>
-        <span sx={styles.text2XlLeadingNoneFontNo}>
-          Aa
-        </span>
-        <span sx={styles.textXsTextMutedForegroun}>
-          Normal
-        </span>
+      <ToggleGroupItem
+        value="normal"
+        aria-label="Normal"
+        sx={styles.flexSize16FlexColItemsCe}
+      >
+        <span sx={styles.text2XlLeadingNoneFontNo}>Aa</span>
+        <span sx={styles.textXsTextMutedForegroun}>Normal</span>
       </ToggleGroupItem>
-      <ToggleGroupItem value="medium" aria-label="Medium" sx={styles.flexSize16FlexColItemsCe}>
-        <span sx={styles.text2XlLeadingNoneFontMe}>
-          Aa
-        </span>
-        <span sx={styles.textXsTextMutedForegroun}>
-          Medium
-        </span>
+      <ToggleGroupItem
+        value="medium"
+        aria-label="Medium"
+        sx={styles.flexSize16FlexColItemsCe}
+      >
+        <span sx={styles.text2XlLeadingNoneFontMe}>Aa</span>
+        <span sx={styles.textXsTextMutedForegroun}>Medium</span>
       </ToggleGroupItem>
-      <ToggleGroupItem value="bold" aria-label="Bold" sx={styles.flexSize16FlexColItemsCe}>
-        <span sx={styles.text2XlLeadingNoneFontBo}>
-          Aa
-        </span>
-        <span sx={styles.textXsTextMutedForegroun}>
-          Bold
-        </span>
+      <ToggleGroupItem
+        value="bold"
+        aria-label="Bold"
+        sx={styles.flexSize16FlexColItemsCe}
+      >
+        <span sx={styles.text2XlLeadingNoneFontBo}>Aa</span>
+        <span sx={styles.textXsTextMutedForegroun}>Bold</span>
       </ToggleGroupItem>
     </ToggleGroup>
     <FieldDescription>
       Use
-      <code sx={styles.roundedMdBgMutedPx1Py05F}>
-        font-{weight}
-      </code>
+      <code sx={styles.roundedMdBgMutedPx1Py05F}>font-{weight}</code>
       to set the font weight.
     </FieldDescription>
   </Field>

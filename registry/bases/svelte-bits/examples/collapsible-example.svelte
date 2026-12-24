@@ -120,7 +120,6 @@
     }),
   }
 
-
   const fileTree: FileTreeEntry[] = [
     {
       name: "components",
@@ -158,7 +157,11 @@
     },
     {
       name: "public",
-      items: [{ name: "favicon.ico" }, { name: "logo.svg" }, { name: "images" }],
+      items: [
+        { name: "favicon.ico" },
+        { name: "logo.svg" },
+        { name: "images" },
+      ],
     },
     { name: "app.tsx" },
     { name: "layout.tsx" },
@@ -179,19 +182,19 @@
       <CardHeader>
         <Tabs defaultValue="explorer">
           <TabsList sx={styles.collapsibleFileTreeTabsList}>
-            <TabsTrigger value="explorer">
-              Explorer
-            </TabsTrigger>
-            <TabsTrigger value="settings">
-              Outline
-            </TabsTrigger>
+            <TabsTrigger value="explorer">Explorer</TabsTrigger>
+            <TabsTrigger value="settings">Outline</TabsTrigger>
           </TabsList>
         </Tabs>
       </CardHeader>
       <CardContent>
         <div sx={styles.collapsibleFileTreeDiv}>
           {#each fileTree as item (item.name)}
-            <FileTreeItem item={item} folderIcon="Folder01Icon" fileIcon="File01Icon" />
+            <FileTreeItem
+              {item}
+              folderIcon="Folder01Icon"
+              fileIcon="File01Icon"
+            />
           {/each}
         </div>
       </CardContent>
@@ -201,37 +204,53 @@
   <Example title="Settings" sx={styles.collapsibleSettingsExample}>
     <Card sx={styles.collapsibleSettingsCard} size="sm">
       <CardHeader>
-        <CardTitle>
-          Radius
-        </CardTitle>
-        <CardDescription>
-          Set the corner radius of the element.
-        </CardDescription>
+        <CardTitle>Radius</CardTitle>
+        <CardDescription>Set the corner radius of the element.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Collapsible open={isOpen} onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)} sx={styles.collapsibleSettingsCollapsible}>
+        <Collapsible
+          open={isOpen}
+          onOpenChange={(details: { open: typeof isOpen }) =>
+            (isOpen = details.open)
+          }
+          sx={styles.collapsibleSettingsCollapsible}
+        >
           <FieldGroup sx={styles.collapsibleSettingsFieldGroup}>
             <Field>
-              <FieldLabel for="radius-x" sx={styles.collapsibleSettingsFieldLabel}>
+              <FieldLabel
+                for="radius-x"
+                sx={styles.collapsibleSettingsFieldLabel}
+              >
                 Radius X
               </FieldLabel>
               <Input id="radius" placeholder="0" value={0} />
             </Field>
             <Field>
-              <FieldLabel for="radius-y" sx={styles.collapsibleSettingsFieldLabel2}>
+              <FieldLabel
+                for="radius-y"
+                sx={styles.collapsibleSettingsFieldLabel2}
+              >
                 Radius Y
               </FieldLabel>
               <Input id="radius" placeholder="0" value={0} />
             </Field>
-            <CollapsibleContent sx={styles.collapsibleSettingsCollapsibleContent}>
+            <CollapsibleContent
+              sx={styles.collapsibleSettingsCollapsibleContent}
+            >
               <Field>
-                <FieldLabel for="radius-x" sx={styles.collapsibleSettingsFieldLabel3}>
+                <FieldLabel
+                  for="radius-x"
+                  sx={styles.collapsibleSettingsFieldLabel3}
+                >
                   Radius X
                 </FieldLabel>
                 <Input id="radius" placeholder="0" value={0} />
               </Field>
               <Field>
-                <FieldLabel for="radius-y" sx={styles.collapsibleSettingsFieldLabel4}>
+                <FieldLabel
+                  for="radius-y"
+                  sx={styles.collapsibleSettingsFieldLabel4}
+                >
                   Radius Y
                 </FieldLabel>
                 <Input id="radius" placeholder="0" value={0} />
@@ -242,9 +261,21 @@
             {#snippet asChild(props)}
               <Button {...props()} variant="outline" size="icon">
                 {#if isOpen}
-                  <IconPlaceholder lucide="MinimizeIcon" tabler="IconMinimize" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+                  <IconPlaceholder
+                    lucide="MinimizeIcon"
+                    tabler="IconMinimize"
+                    hugeicons="MinusSignIcon"
+                    phosphor="MinusIcon"
+                    remixicon="RiSubtractLine"
+                  />
                 {:else}
-                  <IconPlaceholder lucide="MaximizeIcon" tabler="IconMaximize" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                  <IconPlaceholder
+                    lucide="MaximizeIcon"
+                    tabler="IconMaximize"
+                    hugeicons="PlusSignIcon"
+                    phosphor="PlusIcon"
+                    remixicon="RiAddLine"
+                  />
                 {/if}
               </Button>
             {/snippet}

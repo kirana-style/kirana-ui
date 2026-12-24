@@ -30,19 +30,15 @@
         <MessageAvatar />
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>
-              I checked the registry addresses.
-            </BubbleContent>
+            <BubbleContent>I checked the registry addresses.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src={'/avatars/02.png'} alt="@avatar" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage src={"/avatars/02.png"} alt="@avatar" />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>

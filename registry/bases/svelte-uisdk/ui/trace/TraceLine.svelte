@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<span data-slot="trace-line" data-status={status} {...rest} class={className} sx={trace.line}>
+<span
+  data-slot="trace-line"
+  data-status={status}
+  {...rest}
+  class={className}
+  sx={trace.line}
+>
   {@render children?.()}
 </span>

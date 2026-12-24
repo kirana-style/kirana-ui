@@ -28,13 +28,23 @@
   } = $props()
 
   const cells = getContext<CellsContext>(CELLS)
-  const cell = $derived(cells?.()[index] ?? { char: null, isActive: false, hasFakeCaret: false })
+  const cell = $derived(
+    cells?.()[index] ?? { char: null, isActive: false, hasFakeCaret: false }
+  )
 </script>
 
-<PinInput.Cell {cell} data-slot="input-otp-slot" {...rest} sx={[inputOtp.slot, className as Sx]}>
+<PinInput.Cell
+  {cell}
+  data-slot="input-otp-slot"
+  {...rest}
+  sx={[inputOtp.slot, className as Sx]}
+>
   {#snippet child({ props })}
     {#if asChild}
-      {@render asChild(() => ({ ...props, "data-active": String(cell.isActive) }))}
+      {@render asChild(() => ({
+        ...props,
+        "data-active": String(cell.isActive),
+      }))}
     {:else}
       <div {...props} data-active={String(cell.isActive)}>
         {cell.char}

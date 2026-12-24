@@ -26,6 +26,14 @@
   } = $props()
 </script>
 
-<DropdownMenuContent data-slot="menubar-content" {side} {sideOffset} {align} {alignOffset} {...rest} sx={[menubar.content, className as Sx]}>
+<DropdownMenuContent
+  data-slot="menubar-content"
+  {side}
+  {sideOffset}
+  {align}
+  {alignOffset}
+  {...rest}
+  sx={[menubar.content, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenuContent>

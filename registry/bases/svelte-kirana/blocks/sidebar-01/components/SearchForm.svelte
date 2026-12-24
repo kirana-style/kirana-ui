@@ -63,11 +63,20 @@
 <form {...rest} class={className}>
   <SidebarGroup sx={styles.sidebarGroup}>
     <SidebarGroupContent sx={styles.sidebarGroupContent}>
-      <Label for="search" sx={styles.searchFormLabel}>
-        Search
-      </Label>
-      <SidebarInput id="search" placeholder="Search the docs..." sx={styles.sidebarInput} />
-      <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.icon} />
+      <Label for="search" sx={styles.searchFormLabel}>Search</Label>
+      <SidebarInput
+        id="search"
+        placeholder="Search the docs..."
+        sx={styles.sidebarInput}
+      />
+      <IconPlaceholder
+        lucide="SearchIcon"
+        tabler="IconSearch"
+        hugeicons="SearchIcon"
+        phosphor="MagnifyingGlassIcon"
+        remixicon="RiSearchLine"
+        sx={styles.icon}
+      />
     </SidebarGroupContent>
   </SidebarGroup>
 </form>

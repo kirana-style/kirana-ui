@@ -160,23 +160,13 @@
   <!-- TableBasic -->
   <Example title="Basic">
     <Table>
-      <TableCaption>
-        A list of your recent invoices.
-      </TableCaption>
+      <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead sx={styles.invoice}>
-            Invoice
-          </TableHead>
-          <TableHead>
-            Status
-          </TableHead>
-          <TableHead>
-            Method
-          </TableHead>
-          <TableHead sx={styles.end}>
-            Amount
-          </TableHead>
+          <TableHead sx={styles.invoice}>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead sx={styles.end}>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -202,23 +192,13 @@
   <!-- TableWithFooter -->
   <Example title="With Footer">
     <Table>
-      <TableCaption>
-        A list of your recent invoices.
-      </TableCaption>
+      <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead sx={styles.invoice}>
-            Invoice
-          </TableHead>
-          <TableHead>
-            Status
-          </TableHead>
-          <TableHead>
-            Method
-          </TableHead>
-          <TableHead sx={styles.end}>
-            Amount
-          </TableHead>
+          <TableHead sx={styles.invoice}>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead sx={styles.end}>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -241,12 +221,8 @@
       </TableBody>
       <TableFooter>
         <TableRow>
-          <TableCell colspan={3}>
-            Total
-          </TableCell>
-          <TableCell sx={styles.end}>
-            $2,500.00
-          </TableCell>
+          <TableCell colspan={3}>Total</TableCell>
+          <TableCell sx={styles.end}>$2,500.00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -256,50 +232,26 @@
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Name
-          </TableHead>
-          <TableHead>
-            Email
-          </TableHead>
-          <TableHead sx={styles.end}>
-            Role
-          </TableHead>
+          <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
+          <TableHead sx={styles.end}>Role</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Sarah Chen
-          </TableCell>
-          <TableCell>
-            sarah.chen@acme.com
-          </TableCell>
-          <TableCell sx={styles.end}>
-            Admin
-          </TableCell>
+          <TableCell sx={styles.medium}>Sarah Chen</TableCell>
+          <TableCell>sarah.chen@acme.com</TableCell>
+          <TableCell sx={styles.end}>Admin</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Marc Rodriguez
-          </TableCell>
-          <TableCell>
-            marcus.rodriguez@acme.com
-          </TableCell>
-          <TableCell sx={styles.end}>
-            User
-          </TableCell>
+          <TableCell sx={styles.medium}>Marc Rodriguez</TableCell>
+          <TableCell>marcus.rodriguez@acme.com</TableCell>
+          <TableCell sx={styles.end}>User</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Emily Watson
-          </TableCell>
-          <TableCell>
-            emily.watson@acme.com
-          </TableCell>
-          <TableCell sx={styles.end}>
-            User
-          </TableCell>
+          <TableCell sx={styles.medium}>Emily Watson</TableCell>
+          <TableCell>emily.watson@acme.com</TableCell>
+          <TableCell sx={styles.end}>User</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -309,61 +261,37 @@
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Task
-          </TableHead>
-          <TableHead>
-            Status
-          </TableHead>
-          <TableHead sx={styles.end}>
-            Priority
-          </TableHead>
+          <TableHead>Task</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead sx={styles.end}>Priority</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Design homepage
-          </TableCell>
+          <TableCell sx={styles.medium}>Design homepage</TableCell>
           <TableCell>
-            <span sx={[styles.badge, styles.green]}>
-              Completed
-            </span>
+            <span sx={[styles.badge, styles.green]}>Completed</span>
           </TableCell>
           <TableCell sx={styles.end}>
-            <span sx={[styles.badge, styles.blue]}>
-              High
-            </span>
+            <span sx={[styles.badge, styles.blue]}>High</span>
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Implement API
-          </TableCell>
+          <TableCell sx={styles.medium}>Implement API</TableCell>
           <TableCell>
-            <span sx={[styles.badge, styles.yellow]}>
-              In Progress
-            </span>
+            <span sx={[styles.badge, styles.yellow]}>In Progress</span>
           </TableCell>
           <TableCell sx={styles.end}>
-            <span sx={[styles.badge, styles.gray]}>
-              Medium
-            </span>
+            <span sx={[styles.badge, styles.gray]}>Medium</span>
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Write tests
-          </TableCell>
+          <TableCell sx={styles.medium}>Write tests</TableCell>
           <TableCell>
-            <span sx={[styles.badge, styles.gray]}>
-              Pending
-            </span>
+            <span sx={[styles.badge, styles.gray]}>Pending</span>
           </TableCell>
           <TableCell sx={styles.end}>
-            <span sx={[styles.badge, styles.gray]}>
-              Low
-            </span>
+            <span sx={[styles.badge, styles.gray]}>Low</span>
           </TableCell>
         </TableRow>
       </TableBody>
@@ -374,44 +302,41 @@
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Product
-          </TableHead>
-          <TableHead>
-            Price
-          </TableHead>
-          <TableHead sx={styles.end}>
-            Actions
-          </TableHead>
+          <TableHead>Product</TableHead>
+          <TableHead>Price</TableHead>
+          <TableHead sx={styles.end}>Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Wireless Mouse
-          </TableCell>
-          <TableCell>
-            $29.99
-          </TableCell>
+          <TableCell sx={styles.medium}>Wireless Mouse</TableCell>
+          <TableCell>$29.99</TableCell>
           <TableCell sx={styles.end}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
-                  <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                    <span sx={visuallyHidden}>
-                      Open menu
-                    </span>
+                  <Button
+                    {...props()}
+                    class={props().class}
+                    style={props().style}
+                    variant="ghost"
+                    size="icon"
+                    sx={styles.more}
+                  >
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDots"
+                      hugeicons="MoreHorizontalCircle01Icon"
+                      phosphor="DotsThreeOutlineIcon"
+                      remixicon="RiMoreLine"
+                    />
+                    <span sx={visuallyHidden}>Open menu</span>
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  Edit
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Duplicate
-                </DropdownMenuItem>
+                <DropdownMenuItem>Edit</DropdownMenuItem>
+                <DropdownMenuItem>Duplicate</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
                   Delete
@@ -421,31 +346,34 @@
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Mechanical Keyboard
-          </TableCell>
-          <TableCell>
-            $129.99
-          </TableCell>
+          <TableCell sx={styles.medium}>Mechanical Keyboard</TableCell>
+          <TableCell>$129.99</TableCell>
           <TableCell sx={styles.end}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
-                  <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                    <span sx={visuallyHidden}>
-                      Open menu
-                    </span>
+                  <Button
+                    {...props()}
+                    class={props().class}
+                    style={props().style}
+                    variant="ghost"
+                    size="icon"
+                    sx={styles.more}
+                  >
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDots"
+                      hugeicons="MoreHorizontalCircle01Icon"
+                      phosphor="DotsThreeOutlineIcon"
+                      remixicon="RiMoreLine"
+                    />
+                    <span sx={visuallyHidden}>Open menu</span>
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  Edit
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Duplicate
-                </DropdownMenuItem>
+                <DropdownMenuItem>Edit</DropdownMenuItem>
+                <DropdownMenuItem>Duplicate</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
                   Delete
@@ -455,31 +383,34 @@
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            USB-C Hub
-          </TableCell>
-          <TableCell>
-            $49.99
-          </TableCell>
+          <TableCell sx={styles.medium}>USB-C Hub</TableCell>
+          <TableCell>$49.99</TableCell>
           <TableCell sx={styles.end}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
-                  <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                    <span sx={visuallyHidden}>
-                      Open menu
-                    </span>
+                  <Button
+                    {...props()}
+                    class={props().class}
+                    style={props().style}
+                    variant="ghost"
+                    size="icon"
+                    sx={styles.more}
+                  >
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDots"
+                      hugeicons="MoreHorizontalCircle01Icon"
+                      phosphor="DotsThreeOutlineIcon"
+                      remixicon="RiMoreLine"
+                    />
+                    <span sx={visuallyHidden}>Open menu</span>
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  Edit
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Duplicate
-                </DropdownMenuItem>
+                <DropdownMenuItem>Edit</DropdownMenuItem>
+                <DropdownMenuItem>Duplicate</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
                   Delete
@@ -496,15 +427,9 @@
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Task
-          </TableHead>
-          <TableHead>
-            Assignee
-          </TableHead>
-          <TableHead>
-            Status
-          </TableHead>
+          <TableHead>Task</TableHead>
+          <TableHead>Assignee</TableHead>
+          <TableHead>Status</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -542,50 +467,32 @@
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Product
-          </TableHead>
-          <TableHead>
-            Quantity
-          </TableHead>
-          <TableHead>
-            Price
-          </TableHead>
+          <TableHead>Product</TableHead>
+          <TableHead>Quantity</TableHead>
+          <TableHead>Price</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Wireless Mouse
-          </TableCell>
+          <TableCell sx={styles.medium}>Wireless Mouse</TableCell>
           <TableCell>
             <Input type="number" value="1" sx={styles.quantity} min="0" />
           </TableCell>
-          <TableCell>
-            $29.99
-          </TableCell>
+          <TableCell>$29.99</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            Mechanical Keyboard
-          </TableCell>
+          <TableCell sx={styles.medium}>Mechanical Keyboard</TableCell>
           <TableCell>
             <Input type="number" value="2" sx={styles.quantity} min="0" />
           </TableCell>
-          <TableCell>
-            $129.99
-          </TableCell>
+          <TableCell>$129.99</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell sx={styles.medium}>
-            USB-C Hub
-          </TableCell>
+          <TableCell sx={styles.medium}>USB-C Hub</TableCell>
           <TableCell>
             <Input type="number" value="1" sx={styles.quantity} min="0" />
           </TableCell>
-          <TableCell>
-            $49.99
-          </TableCell>
+          <TableCell>$49.99</TableCell>
         </TableRow>
       </TableBody>
     </Table>

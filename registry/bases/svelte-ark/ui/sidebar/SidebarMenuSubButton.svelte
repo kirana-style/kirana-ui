@@ -16,7 +16,6 @@
     children,
     ...rest
   }: {
-  
     size?: "sm" | "md" | undefined
     isActive?: boolean | undefined
     asChild?: Snippet<[PropsFn<"a">]> | undefined
@@ -26,6 +25,15 @@
   } = $props()
 </script>
 
-<Ark as="a" data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuSubButton, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="a"
+  data-slot="sidebar-menu-sub-button"
+  data-sidebar="menu-sub-button"
+  data-size={size}
+  data-active={isActive ? "" : undefined}
+  {...rest}
+  sx={[sidebar.menuSubButton, className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

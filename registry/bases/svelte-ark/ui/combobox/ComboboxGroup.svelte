@@ -11,7 +11,8 @@
   import type { ComboboxGroupContext } from "./context"
 
   let {
-    items, asChild,
+    items,
+    asChild,
     class: className,
     children,
     ...rest
@@ -31,6 +32,11 @@
   })
 </script>
 
-<ComboboxItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-group" {...rest} sx={className as Sx}>
+<ComboboxItemGroup
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="combobox-group"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </ComboboxItemGroup>

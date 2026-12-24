@@ -19,24 +19,22 @@
   ]
 </script>
 
-{#if item.reviewer !== 'Assign reviewer'}
+{#if item.reviewer !== "Assign reviewer"}
   {item.reviewer}
 {:else}
-  <Label for={`${item.id}-reviewer`} sx={styles.label3}>
-    Reviewer
-  </Label>
+  <Label for={`${item.id}-reviewer`} sx={styles.label3}>Reviewer</Label>
   <Select items={reviewers}>
-    <SelectTrigger sx={styles.selectTrigger} size="sm" id={`${item.id}-reviewer`}>
+    <SelectTrigger
+      sx={styles.selectTrigger}
+      size="sm"
+      id={`${item.id}-reviewer`}
+    >
       <SelectValue sx={styles.selectValue} placeholder="Assign reviewer" />
     </SelectTrigger>
     <SelectContent align="end">
       <SelectGroup>
-        <SelectItem value="Eddie Lake">
-          Eddie Lake
-        </SelectItem>
-        <SelectItem value="Jamik Tashpulatov">
-          Jamik Tashpulatov
-        </SelectItem>
+        <SelectItem value="Eddie Lake">Eddie Lake</SelectItem>
+        <SelectItem value="Jamik Tashpulatov">Jamik Tashpulatov</SelectItem>
       </SelectGroup>
     </SelectContent>
   </Select>

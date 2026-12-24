@@ -61,10 +61,19 @@
 >
   <SliderControl sx={slider.control}>
     <UisdkPart part={SliderTrack} slotName="slider-track" sx={slider.track}>
-      <UisdkPart part={SliderIndicator} slotName="slider-range" sx={slider.range} />
+      <UisdkPart
+        part={SliderIndicator}
+        slotName="slider-range"
+        sx={slider.range}
+      />
     </UisdkPart>
     {#each { length: thumbs }, index (index)}
-      <UisdkPart part={SliderThumb} slotName="slider-thumb" {index} sx={slider.thumb} />
+      <UisdkPart
+        part={SliderThumb}
+        slotName="slider-thumb"
+        {index}
+        sx={slider.thumb}
+      />
     {/each}
   </SliderControl>
 </UisdkPart>

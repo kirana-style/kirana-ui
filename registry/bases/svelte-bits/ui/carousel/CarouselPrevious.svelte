@@ -10,7 +10,8 @@
   import { useCarousel } from "./context"
 
   let {
-    variant = "outline", size = "icon-sm",
+    variant = "outline",
+    size = "icon-sm",
     class: className,
     ...rest
   }: {
@@ -25,11 +26,27 @@
   const context = useCarousel()
 </script>
 
-<Button data-slot="carousel-previous" variant={variant} size={size} sx={[context.orientation === 'horizontal'
-        ? carousel.previous
-        : carousel.previousVertical, className as Sx]} disabled={!context.canScrollPrev} {...rest} onclick={context.scrollPrev}>
-  <IconPlaceholder lucide="ChevronLeftIcon" tabler="IconChevronLeft" hugeicons="ArrowLeft01Icon" phosphor="CaretLeftIcon" remixicon="RiArrowLeftSLine" sx={carousel.flip} />
-  <span sx={visuallyHidden}>
-    Previous slide
-  </span>
+<Button
+  data-slot="carousel-previous"
+  {variant}
+  {size}
+  sx={[
+    context.orientation === "horizontal"
+      ? carousel.previous
+      : carousel.previousVertical,
+    className as Sx,
+  ]}
+  disabled={!context.canScrollPrev}
+  {...rest}
+  onclick={context.scrollPrev}
+>
+  <IconPlaceholder
+    lucide="ChevronLeftIcon"
+    tabler="IconChevronLeft"
+    hugeicons="ArrowLeft01Icon"
+    phosphor="CaretLeftIcon"
+    remixicon="RiArrowLeftSLine"
+    sx={carousel.flip}
+  />
+  <span sx={visuallyHidden}>Previous slide</span>
 </Button>

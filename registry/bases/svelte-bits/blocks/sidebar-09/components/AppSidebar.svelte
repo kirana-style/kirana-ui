@@ -376,7 +376,11 @@
   const ctx = useSidebar()
 </script>
 
-<Sidebar collapsible="icon" sx={[styles.appSidebarSidebar, className as Sx]} {...rest}>
+<Sidebar
+  collapsible="icon"
+  sx={[styles.appSidebarSidebar, className as Sx]}
+  {...rest}
+>
   <div sx={styles.row}>
     <!-- This is the first sidebar -->
     <!-- We disable collapsible and adjust width to icon. -->
@@ -389,15 +393,18 @@
               {#snippet asChild(props)}
                 <a {...props()} href="#">
                   <div sx={styles.appSidebarDiv}>
-                    <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.icon} />
+                    <IconPlaceholder
+                      lucide="CommandIcon"
+                      tabler="IconCommand"
+                      hugeicons="CommandIcon"
+                      phosphor="CommandIcon"
+                      remixicon="RiCommandLine"
+                      sx={styles.icon}
+                    />
                   </div>
                   <div sx={styles.div2}>
-                    <span sx={styles.appSidebarSpan}>
-                      Acme Inc
-                    </span>
-                    <span sx={styles.span2}>
-                      Enterprise
-                    </span>
+                    <span sx={styles.appSidebarSpan}>Acme Inc</span>
+                    <span sx={styles.span2}>Enterprise</span>
                   </div>
                 </a>
               {/snippet}
@@ -411,21 +418,58 @@
             <SidebarMenu>
               {#each data.navMain as item (item.title)}
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip={{
+                  <SidebarMenuButton
+                    tooltip={{
                       children: item.title,
                       hidden: false,
-                    }} onclick={() => { select(item) }} isActive={activeItem?.title === item.title} sx={styles.sidebarMenuButton2}>
+                    }}
+                    onclick={() => {
+                      select(item)
+                    }}
+                    isActive={activeItem?.title === item.title}
+                    sx={styles.sidebarMenuButton2}
+                  >
                     {#if item.icon}
-                      {#if item.icon.lucide === 'InboxIcon'}
-                        <IconPlaceholder lucide="InboxIcon" tabler="IconInbox" hugeicons="InboxIcon" phosphor="TrayIcon" remixicon="RiInboxLine" />
-                      {:else if item.icon.lucide === 'FileIcon'}
-                        <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
-                      {:else if item.icon.lucide === 'SendIcon'}
-                        <IconPlaceholder lucide="SendIcon" tabler="IconSend" hugeicons="SentIcon" phosphor="PaperPlaneTiltIcon" remixicon="RiSendPlaneLine" />
-                      {:else if item.icon.lucide === 'ArchiveXIcon'}
-                        <IconPlaceholder lucide="ArchiveXIcon" tabler="IconArchiveOff" hugeicons="ArchiveIcon" phosphor="ArchiveIcon" remixicon="RiArchiveLine" />
-                      {:else if item.icon.lucide === 'Trash2Icon'}
-                        <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+                      {#if item.icon.lucide === "InboxIcon"}
+                        <IconPlaceholder
+                          lucide="InboxIcon"
+                          tabler="IconInbox"
+                          hugeicons="InboxIcon"
+                          phosphor="TrayIcon"
+                          remixicon="RiInboxLine"
+                        />
+                      {:else if item.icon.lucide === "FileIcon"}
+                        <IconPlaceholder
+                          lucide="FileIcon"
+                          tabler="IconFile"
+                          hugeicons="FileIcon"
+                          phosphor="FileIcon"
+                          remixicon="RiFileLine"
+                        />
+                      {:else if item.icon.lucide === "SendIcon"}
+                        <IconPlaceholder
+                          lucide="SendIcon"
+                          tabler="IconSend"
+                          hugeicons="SentIcon"
+                          phosphor="PaperPlaneTiltIcon"
+                          remixicon="RiSendPlaneLine"
+                        />
+                      {:else if item.icon.lucide === "ArchiveXIcon"}
+                        <IconPlaceholder
+                          lucide="ArchiveXIcon"
+                          tabler="IconArchiveOff"
+                          hugeicons="ArchiveIcon"
+                          phosphor="ArchiveIcon"
+                          remixicon="RiArchiveLine"
+                        />
+                      {:else if item.icon.lucide === "Trash2Icon"}
+                        <IconPlaceholder
+                          lucide="Trash2Icon"
+                          tabler="IconTrash"
+                          hugeicons="Delete02Icon"
+                          phosphor="TrashIcon"
+                          remixicon="RiDeleteBinLine"
+                        />
                       {/if}
                     {/if}
                     <span>
@@ -451,9 +495,7 @@
             {activeItem?.title}
           </div>
           <Label sx={styles.appSidebarLabel}>
-            <span>
-              Unreads
-            </span>
+            <span>Unreads</span>
             <Switch sx={styles.appSidebarSwitch} />
           </Label>
         </div>
@@ -468,7 +510,7 @@
                   <span>
                     {mail.name}
                   </span>
-                  
+
                   <span sx={styles.span3}>
                     {mail.date}
                   </span>

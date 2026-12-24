@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<DropdownMenuShortcut data-slot="menubar-shortcut" {...rest} sx={className as Sx}>
+<DropdownMenuShortcut
+  data-slot="menubar-shortcut"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DropdownMenuShortcut>

@@ -28,19 +28,44 @@
   } = $props()
 
   // The Hugeicons names, which upstream's two copies of the tree draw differently.
-
 </script>
 
-{#if 'items' in item}
+{#if "items" in item}
   <Collapsible>
     <CollapsibleTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="ghost" size="sm" sx={fileTree.folder}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={fileTree.chevron} />
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="ghost"
+          size="sm"
+          sx={fileTree.folder}
+        >
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={fileTree.chevron}
+          />
           {#if folderIcon === "Folder01Icon"}
-            <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="Folder01Icon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+            <IconPlaceholder
+              lucide="FolderIcon"
+              tabler="IconFolder"
+              hugeicons="Folder01Icon"
+              phosphor="FolderIcon"
+              remixicon="RiFolderLine"
+            />
           {:else}
-            <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+            <IconPlaceholder
+              lucide="FolderIcon"
+              tabler="IconFolder"
+              hugeicons="FolderIcon"
+              phosphor="FolderIcon"
+              remixicon="RiFolderLine"
+            />
           {/if}
           {item.name}
         </Button>
@@ -49,7 +74,7 @@
     <CollapsibleContent sx={fileTree.content}>
       <div sx={fileTree.entries}>
         {#each item.items as child (child.name)}
-          <FileTreeItem item={child} folderIcon={folderIcon} fileIcon={fileIcon} />
+          <FileTreeItem item={child} {folderIcon} {fileIcon} />
         {/each}
       </div>
     </CollapsibleContent>
@@ -57,9 +82,21 @@
 {:else}
   <Button variant="link" size="sm" sx={fileTree.file}>
     {#if fileIcon === "File01Icon"}
-      <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="File01Icon" phosphor="FileIcon" remixicon="RiFileLine" />
+      <IconPlaceholder
+        lucide="FileIcon"
+        tabler="IconFile"
+        hugeicons="File01Icon"
+        phosphor="FileIcon"
+        remixicon="RiFileLine"
+      />
     {:else}
-      <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
+      <IconPlaceholder
+        lucide="FileIcon"
+        tabler="IconFile"
+        hugeicons="FileIcon"
+        phosphor="FileIcon"
+        remixicon="RiFileLine"
+      />
     {/if}
     <span>
       {item.name}

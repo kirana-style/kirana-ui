@@ -19,6 +19,13 @@
   type ButtonGroupVariants = NonNullable<Parameters<typeof buttonGroup.root>[0]>
 </script>
 
-<div data-slot="button-group" role="group" data-orientation={orientation} {...rest} class={className} sx={[buttonGroup.root({ orientation }), buttonGroup.width]}>
+<div
+  data-slot="button-group"
+  role="group"
+  data-orientation={orientation}
+  {...rest}
+  class={className}
+  sx={[buttonGroup.root({ orientation }), buttonGroup.width]}
+>
   {@render children?.()}
 </div>

@@ -34,7 +34,8 @@
     },
     {
       title: "Shipped",
-      description: "Handed to the courier. The tracking number is in your email.",
+      description:
+        "Handed to the courier. The tracking number is in your email.",
       time: "2026-11-19T08:05",
       label: "19 Nov, 08:05",
       done: true,

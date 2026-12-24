@@ -34,9 +34,7 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Set a new milestone
-    </CardTitle>
+    <CardTitle>Set a new milestone</CardTitle>
     <CardDescription>
       Define your financial target and we'll help you pace your savings.
     </CardDescription>
@@ -44,33 +42,23 @@
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="goal-name">
-          Goal Name
-        </FieldLabel>
+        <FieldLabel for="goal-name">Goal Name</FieldLabel>
         <Input id="goal-name" placeholder="e.g. New Car, Home Downpayment" />
       </Field>
       <div sx={styles.div}>
         <Field>
-          <FieldLabel for="target-amount">
-            Target Amount
-          </FieldLabel>
+          <FieldLabel for="target-amount">Target Amount</FieldLabel>
           <Input id="target-amount" value="$15,000" />
         </Field>
         <Field>
-          <FieldLabel for="target-date">
-            Target Date
-          </FieldLabel>
+          <FieldLabel for="target-date">Target Date</FieldLabel>
           <Input id="target-date" value="Dec 2025" />
         </Field>
       </div>
     </FieldGroup>
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
-    <Button sx={styles.button}>
-      Create Goal
-    </Button>
-    <Button variant="outline" sx={styles.button2}>
-      Cancel
-    </Button>
+    <Button sx={styles.button}>Create Goal</Button>
+    <Button variant="outline" sx={styles.button2}>Cancel</Button>
   </CardFooter>
 </Card>

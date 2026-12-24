@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<div data-slot="attachment-media" data-variant={variant} {...rest} class={className} sx={[attachment.media, variant === 'image' && attachment.mediaImage]}>
+<div
+  data-slot="attachment-media"
+  data-variant={variant}
+  {...rest}
+  class={className}
+  sx={[attachment.media, variant === "image" && attachment.mediaImage]}
+>
   {@render children?.()}
 </div>

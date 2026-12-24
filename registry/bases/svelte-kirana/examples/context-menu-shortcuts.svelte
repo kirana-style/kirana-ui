@@ -48,47 +48,33 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
         <ContextMenuItem>
           Back
-          <ContextMenuShortcut>
-            ⌘[
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem disabled>
           Forward
-          <ContextMenuShortcut>
-            ⌘]
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘]</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Reload
-          <ContextMenuShortcut>
-            ⌘R
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘R</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
         <ContextMenuItem>
           Save
-          <ContextMenuShortcut>
-            ⌘S
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘S</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Save As...
-          <ContextMenuShortcut>
-            ⇧⌘S
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⇧⌘S</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
     </ContextMenuContent>

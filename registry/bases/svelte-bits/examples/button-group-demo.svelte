@@ -33,61 +33,113 @@
   <ButtonGroup>
     <ButtonGroup sx={styles.hiddenSmFlex}>
       <Button variant="outline" size="icon" aria-label="Go Back">
-        <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" />
+        <IconPlaceholder
+          lucide="ArrowLeftIcon"
+          tabler="IconArrowLeft"
+          hugeicons="ArrowLeft01Icon"
+          phosphor="ArrowLeftIcon"
+          remixicon="RiArrowLeftLine"
+        />
       </Button>
     </ButtonGroup>
     <ButtonGroup>
-      <Button variant="outline">
-        Archive
-      </Button>
-      <Button variant="outline">
-        Report
-      </Button>
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
     </ButtonGroup>
     <ButtonGroup>
-      <Button variant="outline">
-        Snooze
-      </Button>
+      <Button variant="outline">Snooze</Button>
       <DropdownMenu>
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline" size="icon" aria-label="More Options">
-              <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+            <Button
+              {...props()}
+              variant="outline"
+              size="icon"
+              aria-label="More Options"
+            >
+              <IconPlaceholder
+                lucide="MoreHorizontalIcon"
+                tabler="IconDots"
+                hugeicons="MoreHorizontalCircle01Icon"
+                phosphor="DotsThreeOutlineIcon"
+                remixicon="RiMoreLine"
+              />
             </Button>
           {/snippet}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sx={styles.w40}>
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="MailCheckIcon" tabler="IconMailCheck" hugeicons="MailValidation01Icon" phosphor="EnvelopeIcon" remixicon="RiMailCheckLine" />
+              <IconPlaceholder
+                lucide="MailCheckIcon"
+                tabler="IconMailCheck"
+                hugeicons="MailValidation01Icon"
+                phosphor="EnvelopeIcon"
+                remixicon="RiMailCheckLine"
+              />
               Mark as Read
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ArchiveIcon" tabler="IconArchive" hugeicons="Archive02Icon" phosphor="ArchiveIcon" remixicon="RiArchiveLine" />
+              <IconPlaceholder
+                lucide="ArchiveIcon"
+                tabler="IconArchive"
+                hugeicons="Archive02Icon"
+                phosphor="ArchiveIcon"
+                remixicon="RiArchiveLine"
+              />
               Archive
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ClockIcon" tabler="IconClock" hugeicons="Clock01Icon" phosphor="ClockIcon" remixicon="RiTimeLine" />
+              <IconPlaceholder
+                lucide="ClockIcon"
+                tabler="IconClock"
+                hugeicons="Clock01Icon"
+                phosphor="ClockIcon"
+                remixicon="RiTimeLine"
+              />
               Snooze
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="CalendarPlusIcon" tabler="IconCalendarPlus" hugeicons="CalendarAdd01Icon" phosphor="CalendarPlusIcon" remixicon="RiCalendarEventLine" />
+              <IconPlaceholder
+                lucide="CalendarPlusIcon"
+                tabler="IconCalendarPlus"
+                hugeicons="CalendarAdd01Icon"
+                phosphor="CalendarPlusIcon"
+                remixicon="RiCalendarEventLine"
+              />
               Add to Calendar
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ListFilterIcon" tabler="IconFilter" hugeicons="FilterHorizontalIcon" phosphor="FunnelIcon" remixicon="RiFilterLine" />
+              <IconPlaceholder
+                lucide="ListFilterIcon"
+                tabler="IconFilter"
+                hugeicons="FilterHorizontalIcon"
+                phosphor="FunnelIcon"
+                remixicon="RiFilterLine"
+              />
               Add to List
             </DropdownMenuItem>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
-                <IconPlaceholder lucide="TagIcon" tabler="IconTag" hugeicons="Tag01Icon" phosphor="TagIcon" remixicon="RiPriceTag3Line" />
+                <IconPlaceholder
+                  lucide="TagIcon"
+                  tabler="IconTag"
+                  hugeicons="Tag01Icon"
+                  phosphor="TagIcon"
+                  remixicon="RiPriceTag3Line"
+                />
                 Label As...
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                <DropdownMenuRadioGroup value={label} onValueChange={(details: { value: typeof label }) => (label = details.value)}>
+                <DropdownMenuRadioGroup
+                  value={label}
+                  onValueChange={(details: { value: typeof label }) =>
+                    (label = details.value)
+                  }
+                >
                   <DropdownMenuRadioItem value="personal">
                     Personal
                   </DropdownMenuRadioItem>
@@ -104,7 +156,13 @@
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem variant="destructive">
-              <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+              <IconPlaceholder
+                lucide="Trash2Icon"
+                tabler="IconTrash"
+                hugeicons="Delete02Icon"
+                phosphor="TrashIcon"
+                remixicon="RiDeleteBinLine"
+              />
               Trash
             </DropdownMenuItem>
           </DropdownMenuGroup>

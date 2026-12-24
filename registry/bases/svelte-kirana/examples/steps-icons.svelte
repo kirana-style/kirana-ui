@@ -35,11 +35,29 @@
           <StepsTrigger>
             <StepsIndicator>
               {#if index === 0}
-                <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+                <IconPlaceholder
+                  lucide="UserIcon"
+                  tabler="IconUser"
+                  hugeicons="UserIcon"
+                  phosphor="UserIcon"
+                  remixicon="RiUserLine"
+                />
               {:else if index === 1}
-                <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+                <IconPlaceholder
+                  lucide="CreditCardIcon"
+                  tabler="IconCreditCard"
+                  hugeicons="CreditCardIcon"
+                  phosphor="CreditCardIcon"
+                  remixicon="RiBankCardLine"
+                />
               {:else}
-                <IconPlaceholder lucide="MailIcon" tabler="IconMail" hugeicons="Mail01Icon" phosphor="EnvelopeIcon" remixicon="RiMailLine" />
+                <IconPlaceholder
+                  lucide="MailIcon"
+                  tabler="IconMail"
+                  hugeicons="Mail01Icon"
+                  phosphor="EnvelopeIcon"
+                  remixicon="RiMailLine"
+                />
               {/if}
             </StepsIndicator>
             <StepsTitle>{each.title}</StepsTitle>

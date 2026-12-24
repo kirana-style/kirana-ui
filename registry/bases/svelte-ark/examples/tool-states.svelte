@@ -33,16 +33,22 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran git status --short
-          </TraceTitle>
+          <TraceTitle>Ran git status --short</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.codeBlockContent}>{` M app/api/chat/route.tsM components/chat.tsx`}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.codeBlockContent}>
+            {` M app/api/chat/route.tsM components/chat.tsx`}
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>
@@ -50,34 +56,48 @@
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Failed to run pnpm dev
-          </TraceTitle>
+          <TraceTitle>Failed to run pnpm dev</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.codeBlockContent2}>Command timed out after 120 seconds.</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.codeBlockContent2}>
+            Command timed out after 120 seconds.
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Denied rm -rf dist
-      </TraceTitle>
+      <TraceTitle>Denied rm -rf dist</TraceTitle>
     </TraceLine>
     <TraceLine status="running">
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Running pnpm test
-      </TraceTitle>
+      <TraceTitle>Running pnpm test</TraceTitle>
     </TraceLine>
   </Trace>
 </div>

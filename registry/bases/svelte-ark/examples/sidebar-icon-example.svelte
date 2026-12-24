@@ -359,14 +359,43 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarMenuButton}>
+                <SidebarMenuButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  size="lg"
+                  sx={styles.sidebarMenuButton}
+                >
                   <Button size="icon-sm" sx={styles.button}>
                     {#snippet asChild(props)}
                       <span {...props()}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 256 256"
+                        >
                           <rect width="256" height="256" fill="none"></rect>
-                          <line x1="208" y1="128" x2="128" y2="208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"></line>
-                          <line x1="192" y1="40" x2="40" y2="192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"></line>
+                          <line
+                            x1="208"
+                            y1="128"
+                            x2="128"
+                            y2="208"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="32"
+                          ></line>
+                          <line
+                            x1="192"
+                            y1="40"
+                            x2="40"
+                            y2="192"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="32"
+                          ></line>
                         </svg>
                       </span>
                     {/snippet}
@@ -379,15 +408,19 @@
                       {activeTeam.plan}
                     </span>
                   </div>
-                  <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" />
+                  <IconPlaceholder
+                    lucide="ChevronsUpDownIcon"
+                    tabler="IconSelector"
+                    hugeicons="UnfoldMoreIcon"
+                    phosphor="CaretUpDownIcon"
+                    remixicon="RiArrowUpDownLine"
+                  />
                 </SidebarMenuButton>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>
-                  Teams
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>Teams</DropdownMenuLabel>
               </DropdownMenuGroup>
               <DropdownMenuGroup>
                 {#each data.teams as team (team.name)}
@@ -403,29 +436,61 @@
     </SidebarHeader>
     <SidebarContent>
       <SidebarGroup>
-        <SidebarGroupLabel>
-          Platform
-        </SidebarGroupLabel>
+        <SidebarGroupLabel>Platform</SidebarGroupLabel>
         <SidebarMenu>
           {#each data.navMain as item (item.title)}
-            <Collapsible defaultOpen={item.isActive} sx={collapsibleScope.anchor}>
+            <Collapsible
+              defaultOpen={item.isActive}
+              sx={collapsibleScope.anchor}
+            >
               <SidebarMenuItem>
                 <CollapsibleTrigger>
                   {#snippet asChild(props)}
                     <SidebarMenuButton {...props()} tooltip={item.title}>
                       {#if item.icon.lucide === "TerminalSquareIcon"}
-                        <IconPlaceholder lucide="TerminalSquareIcon" tabler="IconTerminal2" hugeicons="ComputerTerminalIcon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                        <IconPlaceholder
+                          lucide="TerminalSquareIcon"
+                          tabler="IconTerminal2"
+                          hugeicons="ComputerTerminalIcon"
+                          phosphor="TerminalIcon"
+                          remixicon="RiTerminalBoxLine"
+                        />
                       {:else if item.icon.lucide === "BotIcon"}
-                        <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+                        <IconPlaceholder
+                          lucide="BotIcon"
+                          tabler="IconRobot"
+                          hugeicons="RoboticIcon"
+                          phosphor="RobotIcon"
+                          remixicon="RiRobotLine"
+                        />
                       {:else if item.icon.lucide === "BookOpen"}
-                        <IconPlaceholder lucide="BookOpen" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                        <IconPlaceholder
+                          lucide="BookOpen"
+                          tabler="IconBook"
+                          hugeicons="BookOpen02Icon"
+                          phosphor="BookOpenIcon"
+                          remixicon="RiBookOpenLine"
+                        />
                       {:else if item.icon.lucide === "Settings2Icon"}
-                        <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                        <IconPlaceholder
+                          lucide="Settings2Icon"
+                          tabler="IconSettings"
+                          hugeicons="Settings05Icon"
+                          phosphor="GearIcon"
+                          remixicon="RiSettingsLine"
+                        />
                       {/if}
                       <span>
                         {item.title}
                       </span>
-                      <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
+                      <IconPlaceholder
+                        lucide="ChevronRightIcon"
+                        tabler="IconChevronRight"
+                        hugeicons="ArrowRight01Icon"
+                        phosphor="CaretRightIcon"
+                        remixicon="RiArrowRightSLine"
+                        sx={styles.icon}
+                      />
                     </SidebarMenuButton>
                   {/snippet}
                 </CollapsibleTrigger>
@@ -450,9 +515,7 @@
         </SidebarMenu>
       </SidebarGroup>
       <SidebarGroup sx={styles.sidebarGroup}>
-        <SidebarGroupLabel>
-          Projects
-        </SidebarGroupLabel>
+        <SidebarGroupLabel>Projects</SidebarGroupLabel>
         <SidebarMenu>
           {#each data.projects as item (item.name)}
             <SidebarMenuItem>
@@ -460,11 +523,29 @@
                 {#snippet asChild(props)}
                   <a {...props()} href={item.url}>
                     {#if item.icon.lucide === "FrameIcon"}
-                      <IconPlaceholder lucide="FrameIcon" tabler="IconFrame" hugeicons="CropIcon" phosphor="CropIcon" remixicon="RiCropLine" />
+                      <IconPlaceholder
+                        lucide="FrameIcon"
+                        tabler="IconFrame"
+                        hugeicons="CropIcon"
+                        phosphor="CropIcon"
+                        remixicon="RiCropLine"
+                      />
                     {:else if item.icon.lucide === "PieChartIcon"}
-                      <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                      <IconPlaceholder
+                        lucide="PieChartIcon"
+                        tabler="IconChartPie"
+                        hugeicons="PieChartIcon"
+                        phosphor="ChartPieIcon"
+                        remixicon="RiPieChartLine"
+                      />
                     {:else if item.icon.lucide === "MapIcon"}
-                      <IconPlaceholder lucide="MapIcon" tabler="IconMap" hugeicons="MapsIcon" phosphor="MapTrifoldIcon" remixicon="RiMapLine" />
+                      <IconPlaceholder
+                        lucide="MapIcon"
+                        tabler="IconMap"
+                        hugeicons="MapsIcon"
+                        phosphor="MapTrifoldIcon"
+                        remixicon="RiMapLine"
+                      />
                     {/if}
                     {item.name}
                   </a>
@@ -481,7 +562,13 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarMenuButton2}>
+                <SidebarMenuButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  size="lg"
+                  sx={styles.sidebarMenuButton2}
+                >
                   <Avatar>
                     <AvatarImage src={data.user.avatar} alt={data.user.name} />
                     <AvatarFallback sx={styles.avatarFallback}>
@@ -496,7 +583,13 @@
                       {data.user.email}
                     </span>
                   </div>
-                  <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" />
+                  <IconPlaceholder
+                    lucide="ChevronsUpDownIcon"
+                    tabler="IconSelector"
+                    hugeicons="UnfoldMoreIcon"
+                    phosphor="CaretUpDownIcon"
+                    remixicon="RiArrowUpDownLine"
+                  />
                 </SidebarMenuButton>
               {/snippet}
             </DropdownMenuTrigger>
@@ -506,10 +599,11 @@
                   <Item size="xs">
                     <ItemMedia>
                       <Avatar>
-                        <AvatarImage src={data.user.avatar} alt={data.user.name} />
-                        <AvatarFallback>
-                          CN
-                        </AvatarFallback>
+                        <AvatarImage
+                          src={data.user.avatar}
+                          alt={data.user.name}
+                        />
+                        <AvatarFallback>CN</AvatarFallback>
                       </Avatar>
                     </ItemMedia>
                     <ItemContent>
@@ -525,21 +619,13 @@
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  Account
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Billing
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Settings
-                </DropdownMenuItem>
+                <DropdownMenuItem>Account</DropdownMenuItem>
+                <DropdownMenuItem>Billing</DropdownMenuItem>
+                <DropdownMenuItem>Settings</DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  Log out
-                </DropdownMenuItem>
+                <DropdownMenuItem>Log out</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>

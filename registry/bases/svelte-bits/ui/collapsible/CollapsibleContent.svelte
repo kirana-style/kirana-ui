@@ -30,7 +30,8 @@
       <div
         data-slot="collapsible-content"
         {...props}
-        style="--height: var(--bits-collapsible-content-height); {props.style ?? ''}"
+        style="--height: var(--bits-collapsible-content-height); {props.style ??
+        ''}"
         class={className}
       >
         {@render children?.()}

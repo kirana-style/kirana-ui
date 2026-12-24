@@ -49,11 +49,15 @@
     locale?: string | undefined
     class?: ClassValue | null | undefined
     /** The day's button content, given its date: the calendar's own, or the caller's `day`. */
-    children?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]> | undefined
+    children?:
+      | Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
+      | undefined
   } = $props()
 
   const parts = $derived(
-    (range ? { Cell: RangeCalendar.Cell, Day: RangeCalendar.Day } : { Cell: Calendar.Cell, Day: Calendar.Day }) as unknown as {
+    (range
+      ? { Cell: RangeCalendar.Cell, Day: RangeCalendar.Day }
+      : { Cell: Calendar.Cell, Day: Calendar.Day }) as unknown as {
       Cell: Part
       Day: Part
     }
@@ -64,7 +68,9 @@
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
   )
   const isRange = $derived(mode === "range")
-  const middle = $derived(cell.inRange && !cell.firstInRange && !cell.lastInRange)
+  const middle = $derived(
+    cell.inRange && !cell.firstInRange && !cell.lastInRange
+  )
   const flag = (on: boolean) => (on ? "true" : undefined)
   const empty = $derived((cell.outsideRange && hidden) || !!beyond)
   // Focused as react-day-picker's `focused`: the day that has the focus, not Bits' roving target.
@@ -115,9 +121,16 @@
               data-range-start={isRange ? String(cell.firstInRange) : undefined}
               data-range-end={isRange ? String(cell.lastInRange) : undefined}
               data-range-middle={isRange ? String(middle) : undefined}
-              sx={[calendar.dayButton, second ? calendar.dayButtonSecond : calendar.dayButtonFirst]}
+              sx={[
+                calendar.dayButton,
+                second ? calendar.dayButtonSecond : calendar.dayButtonFirst,
+              ]}
             >
-              {@render children?.({ date, value: day, outside: cell.outsideRange })}
+              {@render children?.({
+                date,
+                value: day,
+                outside: cell.outsideRange,
+              })}
             </Button>
           {/snippet}
         </parts.Day>

@@ -73,12 +73,26 @@
         {translation.t.outline}
       </Badge>
       <Badge variant="secondary">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         {translation.t.verified}
       </Badge>
       <Badge variant="outline">
         {translation.t.bookmark}
-        <IconPlaceholder lucide="BookmarkIcon" tabler="IconBookmark" hugeicons="BookmarkIcon" phosphor="BookmarkIcon" remixicon="RiBookmarkLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="BookmarkIcon"
+          tabler="IconBookmark"
+          hugeicons="BookmarkIcon"
+          phosphor="BookmarkIcon"
+          remixicon="RiBookmarkLine"
+          data-icon="inline-end"
+        />
       </Badge>
     </div>
   </div>

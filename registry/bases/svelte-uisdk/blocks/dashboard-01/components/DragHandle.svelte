@@ -12,7 +12,19 @@
   const attach = (node: HTMLElement) => handle?.attach(node)
 </script>
 
-<Button {@attach attach} variant="ghost" size="icon" sx={styles.dragHandleButton}>
-  <IconPlaceholder lucide="GripVerticalIcon" tabler="IconGripVertical" hugeicons="DragDropVerticalIcon" phosphor="DotsSixVerticalIcon" remixicon="RiDraggable" sx={styles.dragHandleIconPlaceholder} />
+<Button
+  {@attach attach}
+  variant="ghost"
+  size="icon"
+  sx={styles.dragHandleButton}
+>
+  <IconPlaceholder
+    lucide="GripVerticalIcon"
+    tabler="IconGripVertical"
+    hugeicons="DragDropVerticalIcon"
+    phosphor="DotsSixVerticalIcon"
+    remixicon="RiDraggable"
+    sx={styles.dragHandleIconPlaceholder}
+  />
   <span sx={styles.dragHandleSpan}>Drag to reorder</span>
 </Button>

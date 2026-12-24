@@ -9,7 +9,8 @@
   import { tabs } from "../../../../styles/tabs.styles"
 
   let {
-    value, asChild,
+    value,
+    asChild,
     class: className,
     children,
     ...rest
@@ -24,6 +25,12 @@
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
 </script>
 
-<TabContent {...(asChild === undefined ? {} : { asChild })} data-slot="tabs-content" value={value} {...rest} sx={[tabs.content, className as Sx]}>
+<TabContent
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="tabs-content"
+  {value}
+  {...rest}
+  sx={[tabs.content, className as Sx]}
+>
   {@render children?.()}
 </TabContent>

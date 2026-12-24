@@ -294,7 +294,8 @@
       tooltip: {
         ...chartTooltip,
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -417,7 +418,9 @@
 
   const radarScales = {
     angle: {
-      scale: scalePoint<string>().domain(radarChartData.map((row) => row.month)),
+      scale: scalePoint<string>().domain(
+        radarChartData.map((row) => row.month)
+      ),
       wrap: true,
     },
     radius: { scale: scaleLinear().domain(radarTicks.domain) },
@@ -494,7 +497,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -598,15 +602,18 @@
   <Example title="Area Chart">
     <Card sx={styles.card}>
       <CardHeader>
-        <CardTitle>
-          Area Chart
-        </CardTitle>
+        <CardTitle>Area Chart</CardTitle>
         <CardDescription>
           Showing total visitors for the last 6 months
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={areaChartConfig} definition={areaChart} ariaLabel="Desktop visitors, January to June 2024" initialWidth={480}>
+        <ChartContainer
+          config={areaChartConfig}
+          definition={areaChart}
+          ariaLabel="Desktop visitors, January to June 2024"
+          initialWidth={480}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent indicator="line" />
           {/snippet}
@@ -619,15 +626,16 @@
   <Example title="Bar Chart">
     <Card sx={styles.card}>
       <CardHeader>
-        <CardTitle>
-          Bar Chart - Multiple
-        </CardTitle>
-        <CardDescription>
-          January - June 2024
-        </CardDescription>
+        <CardTitle>Bar Chart - Multiple</CardTitle>
+        <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={barChartConfig} definition={barChart} ariaLabel="Desktop and mobile visitors, January to June 2024" initialWidth={480}>
+        <ChartContainer
+          config={barChartConfig}
+          definition={barChart}
+          ariaLabel="Desktop and mobile visitors, January to June 2024"
+          initialWidth={480}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent indicator="dashed" />
           {/snippet}
@@ -636,11 +644,16 @@
       <CardFooter sx={styles.footer}>
         <div sx={styles.trend}>
           Trending up by 5.2% this month
-          <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+          <IconPlaceholder
+            lucide="TrendingUpIcon"
+            tabler="IconTrendingUp"
+            hugeicons="ChartUpIcon"
+            phosphor="TrendUpIcon"
+            remixicon="RiLineChartLine"
+            sx={styles.icon}
+          />
         </div>
-        <div sx={styles.note}>
-          Showing total visitors for the last 6 months
-        </div>
+        <div sx={styles.note}>Showing total visitors for the last 6 months</div>
       </CardFooter>
     </Card>
   </Example>
@@ -648,15 +661,16 @@
   <Example title="Line Chart">
     <Card sx={styles.card}>
       <CardHeader>
-        <CardTitle>
-          Line Chart - Multiple
-        </CardTitle>
-        <CardDescription>
-          January - June 2024
-        </CardDescription>
+        <CardTitle>Line Chart - Multiple</CardTitle>
+        <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={lineChartConfig} definition={lineChart} ariaLabel="Desktop and mobile visitors, January to June 2024" initialWidth={480}>
+        <ChartContainer
+          config={lineChartConfig}
+          definition={lineChart}
+          ariaLabel="Desktop and mobile visitors, January to June 2024"
+          initialWidth={480}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent />
           {/snippet}
@@ -669,15 +683,18 @@
   <Example title="Pie Chart">
     <Card sx={styles.card}>
       <CardHeader sx={styles.polarHeader}>
-        <CardTitle>
-          Pie Chart - Donut with Text
-        </CardTitle>
-        <CardDescription>
-          January - June 2024
-        </CardDescription>
+        <CardTitle>Pie Chart - Donut with Text</CardTitle>
+        <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent sx={styles.polarContent}>
-        <ChartContainer config={pieChartConfig} definition={pieChart} ariaLabel="Visitors by browser, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.polarChart}>
+        <ChartContainer
+          config={pieChartConfig}
+          definition={pieChart}
+          ariaLabel="Visitors by browser, January to June 2024"
+          initialWidth={250}
+          aspectRatio={1}
+          sx={styles.polarChart}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent hideLabel />
           {/snippet}
@@ -690,15 +707,18 @@
   <Example title="Radial Chart">
     <Card sx={styles.card}>
       <CardHeader>
-        <CardTitle>
-          Radial Chart - Shape
-        </CardTitle>
-        <CardDescription>
-          January - June 2024
-        </CardDescription>
+        <CardTitle>Radial Chart - Shape</CardTitle>
+        <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent sx={styles.polarContent}>
-        <ChartContainer config={radialChartConfig} definition={radialChart} ariaLabel="Safari visitors, January to June 2024" initialWidth={210} aspectRatio={1} sx={styles.radialChart} />
+        <ChartContainer
+          config={radialChartConfig}
+          definition={radialChart}
+          ariaLabel="Safari visitors, January to June 2024"
+          initialWidth={210}
+          aspectRatio={1}
+          sx={styles.radialChart}
+        />
       </CardContent>
       <PolarFooter note="Showing total visitors for the last 6 months" />
     </Card>
@@ -707,15 +727,20 @@
   <Example title="Radar Chart">
     <Card sx={styles.card}>
       <CardHeader sx={styles.radarHeader}>
-        <CardTitle>
-          Radar Chart - Multiple
-        </CardTitle>
+        <CardTitle>Radar Chart - Multiple</CardTitle>
         <CardDescription>
           Showing total visitors for the last 6 months
         </CardDescription>
       </CardHeader>
       <CardContent sx={styles.radarContent}>
-        <ChartContainer config={radarChartConfig} definition={radarChart} ariaLabel="Desktop and mobile visitors by month, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.polarChart}>
+        <ChartContainer
+          config={radarChartConfig}
+          definition={radarChart}
+          ariaLabel="Desktop and mobile visitors by month, January to June 2024"
+          initialWidth={250}
+          aspectRatio={1}
+          sx={styles.polarChart}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent indicator="line" />
           {/snippet}

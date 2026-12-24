@@ -32,12 +32,25 @@
 </script>
 
 <Select.Portal>
-  <Select.Positioner {side} {sideOffset} {align} {alignOffset} {alignItemWithTrigger} sx={menuPositioner}>
+  <Select.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    {alignItemWithTrigger}
+    sx={menuPositioner}
+  >
     <Select.Popup
       data-slot="select-content"
       data-align-trigger={String(alignItemWithTrigger)}
       {...rest}
-      sx={[popupMotion, menuSurface, select.content, select.popover, className as Sx]}
+      sx={[
+        popupMotion,
+        menuSurface,
+        select.content,
+        select.popover,
+        className as Sx,
+      ]}
     >
       <SelectScrollButton direction="up" />
       <!-- The list scrolls, not the popup, whose scroll buttons and edges then stay where they are. -->

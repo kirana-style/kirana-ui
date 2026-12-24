@@ -28,18 +28,33 @@
 </script>
 
 {#snippet icon()}
-  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={combobox.triggerIcon} />
+  <IconPlaceholder
+    lucide="ChevronDownIcon"
+    tabler="IconChevronDown"
+    hugeicons="ArrowDown01Icon"
+    phosphor="CaretDownIcon"
+    remixicon="RiArrowDownSLine"
+    sx={combobox.triggerIcon}
+  />
 {/snippet}
 
 {#if asChild}
   {const child = $derived(asChild)}
-  <ComboboxTrigger data-slot="combobox-trigger" {...rest} sx={[combobox.triggerOwn, className as Sx]}>
+  <ComboboxTrigger
+    data-slot="combobox-trigger"
+    {...rest}
+    sx={[combobox.triggerOwn, className as Sx]}
+  >
     {#snippet asChild(props)}
       {@render child(props, icon)}
     {/snippet}
   </ComboboxTrigger>
 {:else}
-  <ComboboxTrigger data-slot="combobox-trigger" {...rest} sx={[combobox.triggerOwn, className as Sx]}>
+  <ComboboxTrigger
+    data-slot="combobox-trigger"
+    {...rest}
+    sx={[combobox.triggerOwn, className as Sx]}
+  >
     {@render children?.()}
     {@render icon()}
   </ComboboxTrigger>

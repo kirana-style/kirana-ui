@@ -12,8 +12,6 @@
 <div sx={page.example}>
   <Field orientation="horizontal" data-disabled="true" sx={styles.fit}>
     <Switch id="switch-disabled-unchecked" disabled />
-    <FieldLabel for="switch-disabled-unchecked">
-      Disabled
-    </FieldLabel>
+    <FieldLabel for="switch-disabled-unchecked">Disabled</FieldLabel>
   </Field>
 </div>

@@ -60,9 +60,7 @@
 <Card>
   <CardContent>
     <div sx={styles.div}>
-      <div sx={styles.div2}>
-        Shortcuts
-      </div>
+      <div sx={styles.div2}>Shortcuts</div>
       <ItemGroup sx={styles.itemGroup} data-size="xs">
         {#each shortcuts as { label, keys }, i (label)}
           {#if i > 0}

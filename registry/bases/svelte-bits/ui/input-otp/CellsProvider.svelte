@@ -7,7 +7,10 @@
   import type { CellsContext } from "./context"
 
   // The root's cells, as its snippet gives them, for each slot to read by its index.
-  let { cells, children }: { cells: PinInputCell[]; children?: Snippet | undefined } = $props()
+  let {
+    cells,
+    children,
+  }: { cells: PinInputCell[]; children?: Snippet | undefined } = $props()
   setContext<CellsContext>(CELLS, () => cells)
 </script>
 

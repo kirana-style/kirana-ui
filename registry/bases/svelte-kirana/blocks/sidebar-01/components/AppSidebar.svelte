@@ -159,7 +159,10 @@
 
 <Sidebar {...rest} sx={className as Sx}>
   <SidebarHeader>
-    <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]} />
+    <VersionSwitcher
+      versions={data.versions}
+      defaultVersion={data.versions[0]}
+    />
     <SearchForm />
   </SidebarHeader>
   <SidebarContent>

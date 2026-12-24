@@ -30,20 +30,39 @@
   <Popover>
     <PopoverTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="outline" data-empty={!date} sx={styles.button}>
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="outline"
+          data-empty={!date}
+          sx={styles.button}
+        >
           {#if date}
             {format(date, "PPP")}
           {:else}
-            <span>
-              Pick a date
-            </span>
+            <span>Pick a date</span>
           {/if}
-          <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" />
+          <IconPlaceholder
+            lucide="ChevronDownIcon"
+            tabler="IconChevronDown"
+            hugeicons="ArrowDown01Icon"
+            phosphor="CaretDownIcon"
+            remixicon="RiArrowDownSLine"
+            data-icon="inline-end"
+          />
         </Button>
       {/snippet}
     </PopoverTrigger>
     <PopoverContent sx={styles.popoverContent} align="start">
-      <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} defaultMonth={date} />
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        defaultMonth={date}
+      />
     </PopoverContent>
   </Popover>
 </div>

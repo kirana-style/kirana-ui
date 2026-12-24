@@ -23,10 +23,21 @@
   } = $props()
 </script>
 
-<UisdkPart part={ScrollArea} slotName="scroll-area" tag="div" {...rest} sx={[scrollArea.root, className as Sx]}>
-  <UisdkPart part={ScrollAreaViewport} slotName="scroll-area-viewport" tag="div" sx={scrollArea.viewport}>
+<UisdkPart
+  part={ScrollArea}
+  slotName="scroll-area"
+  tag="div"
+  {...rest}
+  sx={[scrollArea.root, className as Sx]}
+>
+  <UisdkPart
+    part={ScrollAreaViewport}
+    slotName="scroll-area-viewport"
+    tag="div"
+    sx={scrollArea.viewport}
+  >
     {@render children?.()}
   </UisdkPart>
-  <ScrollBar  />
-  <ScrollAreaCorner  />
+  <ScrollBar />
+  <ScrollAreaCorner />
 </UisdkPart>

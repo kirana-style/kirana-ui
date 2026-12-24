@@ -35,9 +35,13 @@
   <div sx={styles.div}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle> getWeather output</CodeBlockTitle>
+        <CodeBlockTitle>getWeather output</CodeBlockTitle>
       </CodeBlockHeader>
-      <CodeBlockContent>{#each lines as line, index (index)}<CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent>
+        {#each lines as line, index (index)}
+          <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

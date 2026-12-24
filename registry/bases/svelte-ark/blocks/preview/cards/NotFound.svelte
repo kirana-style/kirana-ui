@@ -32,28 +32,29 @@
   <CardContent>
     <Empty sx={styles.empty}>
       <EmptyHeader>
-        <EmptyTitle>
-          404 - Not Found
-        </EmptyTitle>
+        <EmptyTitle>404 - Not Found</EmptyTitle>
         <EmptyDescription>
-          The page you're looking for doesn't exist. Try searching for what you need below.
+          The page you're looking for doesn't exist. Try searching for what you
+          need below.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <InputGroup sx={styles.inputGroup}>
           <InputGroupInput placeholder="Try searching for pages..." />
           <InputGroupAddon>
-            <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+            <IconPlaceholder
+              lucide="SearchIcon"
+              tabler="IconSearch"
+              hugeicons="Search01Icon"
+              phosphor="MagnifyingGlassIcon"
+              remixicon="RiSearchLine"
+            />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>
-              /
-            </Kbd>
+            <Kbd>/</Kbd>
           </InputGroupAddon>
         </InputGroup>
-        <Button variant="link">
-          Go to homepage
-        </Button>
+        <Button variant="link">Go to homepage</Button>
       </EmptyContent>
     </Empty>
   </CardContent>

@@ -80,22 +80,23 @@
 
 <Card sx={styles.card} size="sm">
   <CardHeader>
-    <CardTitle>
-      Analytics
-    </CardTitle>
+    <CardTitle>Analytics</CardTitle>
     <CardDescription>
       418.2K Visitors
-      <Badge>
-        +10%
-      </Badge>
+      <Badge>+10%</Badge>
     </CardDescription>
     <CardAction>
-      <Button variant="outline" size="sm">
-        View Analytics
-      </Button>
+      <Button variant="outline" size="sm">View Analytics</Button>
     </CardAction>
   </CardHeader>
-  <ChartContainer config={chartConfig} definition={chart} ariaLabel="Visitors, January to June" initialWidth={380} aspectRatio={1 / 0.35} sx={styles.chartContainer}>
+  <ChartContainer
+    config={chartConfig}
+    definition={chart}
+    ariaLabel="Visitors, January to June"
+    initialWidth={380}
+    aspectRatio={1 / 0.35}
+    sx={styles.chartContainer}
+  >
     {#snippet tooltip()}
       <ChartTooltipContent indicator="line" hideLabel />
     {/snippet}

@@ -21,7 +21,13 @@
 <Avatar.Root {...rest}>
   <!-- A span, as Base UI's avatar, where Bits draws a `div`. -->
   {#snippet child({ props })}
-    <span {...props} data-slot="avatar" data-size={size} class={className} sx={avatar.root}>
+    <span
+      {...props}
+      data-slot="avatar"
+      data-size={size}
+      class={className}
+      sx={avatar.root}
+    >
       {@render children?.()}
     </span>
   {/snippet}

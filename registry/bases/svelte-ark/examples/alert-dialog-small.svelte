@@ -18,27 +18,19 @@
   <AlertDialog>
     <AlertDialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Show Dialog
-        </Button>
+        <Button {...props()} variant="outline">Show Dialog</Button>
       {/snippet}
     </AlertDialogTrigger>
     <AlertDialogContent size="sm">
       <AlertDialogHeader>
-        <AlertDialogTitle>
-          Allow accessory to connect?
-        </AlertDialogTitle>
+        <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
         <AlertDialogDescription>
           Do you want to allow the USB accessory to connect to this device?
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>
-          Don't allow
-        </AlertDialogCancel>
-        <AlertDialogAction>
-          Allow
-        </AlertDialogAction>
+        <AlertDialogCancel>Don't allow</AlertDialogCancel>
+        <AlertDialogAction>Allow</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

@@ -19,7 +19,11 @@
   } = $props()
 </script>
 
-<ColorPicker.Area data-slot="color-picker-area" {...rest} sx={[colorPicker.area, className as Sx]}>
+<ColorPicker.Area
+  data-slot="color-picker-area"
+  {...rest}
+  sx={[colorPicker.area, className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}

@@ -41,9 +41,13 @@
 </script>
 
 <div sx={page.example}>
-  <Carousel opts={{
-        align: 'start',
-      }} orientation="vertical" sx={styles.narrow}>
+  <Carousel
+    opts={{
+      align: "start",
+    }}
+    orientation="vertical"
+    sx={styles.narrow}
+  >
     <CarouselContent sx={styles.tall}>
       {#each Array.from({ length: 5 }) as _, index (index)}
         <CarouselItem sx={styles.half}>

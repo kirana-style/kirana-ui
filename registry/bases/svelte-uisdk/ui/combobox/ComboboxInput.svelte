@@ -45,7 +45,12 @@
 </script>
 
 <InputGroup {@attach anchor} sx={[combobox.input, className as Sx]}>
-  <UisdkPart part={ComboboxInput} slotName="input-group-control" tag="input" {...rest}>
+  <UisdkPart
+    part={ComboboxInput}
+    slotName="input-group-control"
+    tag="input"
+    {...rest}
+  >
     {#snippet asChild(props)}
       <InputGroupInput {...props()} {disabled} />
     {/snippet}
@@ -53,15 +58,25 @@
   <InputGroupAddon align="inline-end">
     <!-- The trigger renders the InputGroup's button, so the button keeps its own styles. -->
     {#if showTrigger}
-      <UisdkPart part={ComboboxTrigger} slotName="input-group-button" tag="button" {disabled}>
+      <UisdkPart
+        part={ComboboxTrigger}
+        slotName="input-group-button"
+        tag="button"
+        {disabled}
+      >
         {#snippet asChild(props)}
-          <InputGroupButton {...props()} size="icon-xs" variant="ghost" sx={combobox.trigger}>
+          <InputGroupButton
+            {...props()}
+            size="icon-xs"
+            variant="ghost"
+            sx={combobox.trigger}
+          >
             <IconPlaceholder
               lucide="ChevronDownIcon"
-        tabler="IconChevronDown"
-        hugeicons="ArrowDown01Icon"
-        phosphor="CaretDownIcon"
-        remixicon="RiArrowDownSLine"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
               sx={combobox.triggerIcon}
             />
           </InputGroupButton>

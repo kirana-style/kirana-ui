@@ -129,9 +129,7 @@
       <Card sx={styles.card}>
         <CardHeader sx={styles.cardHeader}>
           <CardTitle>Commands</CardTitle>
-          <CardDescription>
-            Drive the transcript from outside.
-          </CardDescription>
+          <CardDescription>Drive the transcript from outside.</CardDescription>
           <CardAction>
             <CommandMenu messages={commands} />
           </CardAction>
@@ -141,12 +139,21 @@
             <MessageScrollerViewport>
               <MessageScrollerContent sx={styles.messageScrollerContent}>
                 {#each messages as message (message.id)}
-                  <MessageScrollerItem messageId={message.id} scrollAnchor={message.role === "user"}>
+                  <MessageScrollerItem
+                    messageId={message.id}
+                    scrollAnchor={message.role === "user"}
+                  >
                     <Message align={message.role === "user" ? "end" : "start"}>
                       <MessageContent>
-                        <Bubble variant={message.role === "user" ? "muted" : "ghost"}>
+                        <Bubble
+                          variant={message.role === "user" ? "muted" : "ghost"}
+                        >
                           <BubbleContent sx={styles.bubbleContent}>
-                            {#each paragraphsOf(getMessageText(message)) as paragraph, index (index)}
+                            {#each
+                              paragraphsOf(
+                                getMessageText(message)
+                              ) as paragraph, index (index)
+                            }
                               <p sx={styles.p}>{paragraph}</p>
                             {/each}
                           </BubbleContent>

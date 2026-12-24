@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<div data-slot="drawer-swipe-handle" aria-hidden="true" {...rest} sx={[drawer.swipeHandle, className as Sx]}></div>
+<div
+  data-slot="drawer-swipe-handle"
+  aria-hidden="true"
+  {...rest}
+  sx={[drawer.swipeHandle, className as Sx]}
+></div>

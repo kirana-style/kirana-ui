@@ -19,9 +19,29 @@
 </script>
 
 <Accordion.Header sx={accordion.header}>
-  <Accordion.Trigger data-slot="accordion-trigger" {...rest} sx={[accordion.trigger, className as Sx]}>
+  <Accordion.Trigger
+    data-slot="accordion-trigger"
+    {...rest}
+    sx={[accordion.trigger, className as Sx]}
+  >
     {@render children?.()}
-    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" data-slot="accordion-trigger-icon" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={accordion.iconClosed} />
-    <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" data-slot="accordion-trigger-icon" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" sx={accordion.iconOpen} />
+    <IconPlaceholder
+      lucide="ChevronDownIcon"
+      tabler="IconChevronDown"
+      data-slot="accordion-trigger-icon"
+      hugeicons="ArrowDown01Icon"
+      phosphor="CaretDownIcon"
+      remixicon="RiArrowDownSLine"
+      sx={accordion.iconClosed}
+    />
+    <IconPlaceholder
+      lucide="ChevronUpIcon"
+      tabler="IconChevronUp"
+      data-slot="accordion-trigger-icon"
+      hugeicons="ArrowUp01Icon"
+      phosphor="CaretUpIcon"
+      remixicon="RiArrowUpSLine"
+      sx={accordion.iconOpen}
+    />
   </Accordion.Trigger>
 </Accordion.Header>

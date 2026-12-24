@@ -78,12 +78,8 @@
   <Example title="Basic">
     <Tabs defaultValue="home" sx={example.row}>
       <TabsList>
-        <TabsTrigger value="home">
-          Home
-        </TabsTrigger>
-        <TabsTrigger value="settings">
-          Settings
-        </TabsTrigger>
+        <TabsTrigger value="home">Home</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
     </Tabs>
   </Example>
@@ -91,15 +87,9 @@
   <Example title="Line">
     <Tabs defaultValue="overview" sx={example.row}>
       <TabsList variant="line">
-        <TabsTrigger value="overview">
-          Overview
-        </TabsTrigger>
-        <TabsTrigger value="analytics">
-          Analytics
-        </TabsTrigger>
-        <TabsTrigger value="reports">
-          Reports
-        </TabsTrigger>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="reports">Reports</TabsTrigger>
       </TabsList>
     </Tabs>
   </Example>
@@ -108,22 +98,14 @@
     <div sx={[styles.row, example.row]}>
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">
-            Overview
-          </TabsTrigger>
-          <TabsTrigger value="analytics">
-            Analytics
-          </TabsTrigger>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
       </Tabs>
       <Tabs defaultValue="overview">
         <TabsList variant="line">
-          <TabsTrigger value="overview">
-            Overview
-          </TabsTrigger>
-          <TabsTrigger value="analytics">
-            Analytics
-          </TabsTrigger>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
       </Tabs>
     </div>
@@ -132,12 +114,8 @@
   <Example title="Disabled">
     <Tabs defaultValue="home" sx={example.row}>
       <TabsList>
-        <TabsTrigger value="home">
-          Home
-        </TabsTrigger>
-        <TabsTrigger value="settings" disabled>
-          Disabled
-        </TabsTrigger>
+        <TabsTrigger value="home">Home</TabsTrigger>
+        <TabsTrigger value="settings" disabled>Disabled</TabsTrigger>
       </TabsList>
     </Tabs>
   </Example>
@@ -146,11 +124,23 @@
     <Tabs defaultValue="preview" sx={example.row}>
       <TabsList>
         <TabsTrigger value="preview">
-          <IconPlaceholder lucide="AppWindowIcon" tabler="IconAppWindow" hugeicons="CursorInWindowIcon" phosphor="AppWindowIcon" remixicon="RiWindowLine" />
+          <IconPlaceholder
+            lucide="AppWindowIcon"
+            tabler="IconAppWindow"
+            hugeicons="CursorInWindowIcon"
+            phosphor="AppWindowIcon"
+            remixicon="RiWindowLine"
+          />
           Preview
         </TabsTrigger>
         <TabsTrigger value="code">
-          <IconPlaceholder lucide="CodeIcon" tabler="IconCode" hugeicons="CodeIcon" phosphor="CodeIcon" remixicon="RiCodeLine" />
+          <IconPlaceholder
+            lucide="CodeIcon"
+            tabler="IconCode"
+            hugeicons="CodeIcon"
+            phosphor="CodeIcon"
+            remixicon="RiCodeLine"
+          />
           Code
         </TabsTrigger>
       </TabsList>
@@ -161,13 +151,31 @@
     <Tabs defaultValue="home" sx={example.row}>
       <TabsList>
         <TabsTrigger value="home">
-          <IconPlaceholder lucide="HomeIcon" tabler="IconHome" hugeicons="HomeIcon" phosphor="HouseIcon" remixicon="RiHomeLine" />
+          <IconPlaceholder
+            lucide="HomeIcon"
+            tabler="IconHome"
+            hugeicons="HomeIcon"
+            phosphor="HouseIcon"
+            remixicon="RiHomeLine"
+          />
         </TabsTrigger>
         <TabsTrigger value="search">
-          <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+          <IconPlaceholder
+            lucide="SearchIcon"
+            tabler="IconSearch"
+            hugeicons="SearchIcon"
+            phosphor="MagnifyingGlassIcon"
+            remixicon="RiSearchLine"
+          />
         </TabsTrigger>
         <TabsTrigger value="settings">
-          <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+          <IconPlaceholder
+            lucide="SettingsIcon"
+            tabler="IconSettings"
+            hugeicons="SettingsIcon"
+            phosphor="GearIcon"
+            remixicon="RiSettingsLine"
+          />
         </TabsTrigger>
       </TabsList>
     </Tabs>
@@ -176,18 +184,10 @@
   <Example title="Multiple">
     <Tabs defaultValue="overview" sx={example.row}>
       <TabsList>
-        <TabsTrigger value="overview">
-          Overview
-        </TabsTrigger>
-        <TabsTrigger value="analytics">
-          Analytics
-        </TabsTrigger>
-        <TabsTrigger value="reports">
-          Reports
-        </TabsTrigger>
-        <TabsTrigger value="settings">
-          Settings
-        </TabsTrigger>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="reports">Reports</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
       </TabsList>
     </Tabs>
   </Example>
@@ -195,15 +195,9 @@
   <Example title="With Content">
     <Tabs defaultValue="account" sx={example.row}>
       <TabsList>
-        <TabsTrigger value="account">
-          Account
-        </TabsTrigger>
-        <TabsTrigger value="password">
-          Password
-        </TabsTrigger>
-        <TabsTrigger value="notifications">
-          Notifications
-        </TabsTrigger>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
       </TabsList>
       <div sx={styles.panel}>
         <TabsContent value="account">
@@ -222,15 +216,9 @@
   <Example title="Line With Content">
     <Tabs defaultValue="account" sx={example.row}>
       <TabsList variant="line">
-        <TabsTrigger value="account">
-          Account
-        </TabsTrigger>
-        <TabsTrigger value="password">
-          Password
-        </TabsTrigger>
-        <TabsTrigger value="notifications">
-          Notifications
-        </TabsTrigger>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
       </TabsList>
       <div sx={styles.panel}>
         <TabsContent value="account">
@@ -249,15 +237,9 @@
   <Example title="Line Disabled">
     <Tabs defaultValue="overview" sx={example.row}>
       <TabsList variant="line">
-        <TabsTrigger value="overview">
-          Overview
-        </TabsTrigger>
-        <TabsTrigger value="analytics">
-          Analytics
-        </TabsTrigger>
-        <TabsTrigger value="reports" disabled>
-          Reports
-        </TabsTrigger>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="reports" disabled>Reports</TabsTrigger>
       </TabsList>
     </Tabs>
   </Example>
@@ -266,38 +248,37 @@
     <Tabs defaultValue="overview" sx={example.row}>
       <div sx={styles.spread}>
         <TabsList>
-          <TabsTrigger value="overview">
-            Overview
-          </TabsTrigger>
-          <TabsTrigger value="analytics">
-            Analytics
-          </TabsTrigger>
-          <TabsTrigger value="reports">
-            Reports
-          </TabsTrigger>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+          <TabsTrigger value="reports">Reports</TabsTrigger>
         </TabsList>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                <span sx={visuallyHidden}>
-                  More options
-                </span>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="ghost"
+                size="icon"
+                sx={styles.more}
+              >
+                <IconPlaceholder
+                  lucide="MoreHorizontalIcon"
+                  tabler="IconDots"
+                  hugeicons="MoreHorizontalCircle01Icon"
+                  phosphor="DotsThreeOutlineIcon"
+                  remixicon="RiMoreLine"
+                />
+                <span sx={visuallyHidden}>More options</span>
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>
-              Settings
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              Export
-            </DropdownMenuItem>
+            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem>Export</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              Archive
-            </DropdownMenuItem>
+            <DropdownMenuItem>Archive</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -318,25 +299,21 @@
   <Example title="Vertical">
     <Tabs defaultValue="account" orientation="vertical" sx={example.row}>
       <TabsList>
-        <TabsTrigger value="account">
-          Account
-        </TabsTrigger>
-        <TabsTrigger value="password">
-          Password
-        </TabsTrigger>
-        <TabsTrigger value="notifications">
-          Notifications
-        </TabsTrigger>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
       </TabsList>
       <div sx={styles.panel}>
         <TabsContent value="account">
           Manage your account preferences and profile information.
         </TabsContent>
         <TabsContent value="password">
-          Update your password to keep your account secure. Use a strong password with a mix of letters, numbers, and symbols.
+          Update your password to keep your account secure. Use a strong
+          password with a mix of letters, numbers, and symbols.
         </TabsContent>
         <TabsContent value="notifications">
-          Configure how you receive notifications and alerts. Choose which types of notifications you want to receive and how you want to receive them.
+          Configure how you receive notifications and alerts. Choose which types
+          of notifications you want to receive and how you want to receive them.
         </TabsContent>
       </div>
     </Tabs>
@@ -346,18 +323,12 @@
     <Tabs defaultValue="overview" sx={styles.centred}>
       <div sx={styles.toolbar}>
         <TabsList>
-          <TabsTrigger value="overview">
-            Overview
-          </TabsTrigger>
-          <TabsTrigger value="analytics">
-            Analytics
-          </TabsTrigger>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
         <div sx={styles.actions}>
           <Input placeholder="Search..." sx={styles.search} />
-          <Button>
-            Action
-          </Button>
+          <Button>Action</Button>
         </div>
       </div>
       <div sx={styles.panel}>

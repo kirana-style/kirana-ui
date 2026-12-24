@@ -27,6 +27,12 @@
   })
 </script>
 
-<div data-slot="progress-indicator" {style} {...rest} class={className} sx={progress.indicator}>
+<div
+  data-slot="progress-indicator"
+  {style}
+  {...rest}
+  class={className}
+  sx={progress.indicator}
+>
   {@render children?.()}
 </div>

@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Tour.Title data-slot="tour-title" {...rest} sx={[popover.title, className as Sx]}>
+<Tour.Title
+  data-slot="tour-title"
+  {...rest}
+  sx={[popover.title, className as Sx]}
+>
   {@render children?.()}
 </Tour.Title>

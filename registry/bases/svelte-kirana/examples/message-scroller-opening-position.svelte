@@ -129,7 +129,11 @@
           value={position}
           onValueChange={(details: { value: string }) => {
             const value = details.value
-            if (value === "start" || value === "end" || value === "last-anchor") {
+            if (
+              value === "start" ||
+              value === "end" ||
+              value === "last-anchor"
+            ) {
               position = value
               positionKey += 1
             }
@@ -147,8 +151,8 @@
       </CardFooter>
     </Card>
     <div sx={styles.mxAutoMaxWSmPx05TextCent}>
-      Toggle the defaultScrollPosition to see where the transcript starts
-      when you open the thread
+      Toggle the defaultScrollPosition to see where the transcript starts when
+      you open the thread
     </div>
   </div>
 </div>

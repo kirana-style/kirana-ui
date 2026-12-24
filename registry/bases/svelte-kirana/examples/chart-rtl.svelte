@@ -107,7 +107,8 @@
         scales: {
           x: {
             // Recharts' `barCategoryGap` of 10% each side, as band padding.
-            scale: () => scaleBand<string>().paddingInner(0.2).paddingOuter(0.1),
+            scale: () =>
+              scaleBand<string>().paddingInner(0.2).paddingOuter(0.1),
             reverse: rtl,
             axis: {
               line: false,
@@ -136,7 +137,9 @@
   }
 
   const translation = useTranslation(translations, "ar")
-  const chart = $derived.by(() => chartIn(translation.t, translation.dir === "rtl"))
+  const chart = $derived.by(() =>
+    chartIn(translation.t, translation.dir === "rtl")
+  )
   const chartConfig = $derived.by(() => ({
     desktop: {
       label: translation.t.desktop,
@@ -151,9 +154,18 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example} dir={translation.dir}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors, January to June" initialWidth={480} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and mobile visitors, January to June"
+      initialWidth={480}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
-        <ChartTooltipContent labelFormatter={(value) => translation.t[String(value)] ?? value} labelSx={styles.label} />
+        <ChartTooltipContent
+          labelFormatter={(value) => translation.t[String(value)] ?? value}
+          labelSx={styles.label}
+        />
       {/snippet}
       {#snippet legend()}
         <ChartLegendContent />

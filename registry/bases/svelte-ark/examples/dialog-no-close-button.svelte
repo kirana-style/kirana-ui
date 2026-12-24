@@ -15,16 +15,12 @@
   <Dialog>
     <DialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          No Close Button
-        </Button>
+        <Button {...props()} variant="outline">No Close Button</Button>
       {/snippet}
     </DialogTrigger>
     <DialogContent showCloseButton={false}>
       <DialogHeader>
-        <DialogTitle>
-          No Close Button
-        </DialogTitle>
+        <DialogTitle>No Close Button</DialogTitle>
         <DialogDescription>
           This dialog doesn't have a close button in the top-right corner.
         </DialogDescription>

@@ -21,13 +21,21 @@
 </script>
 
 {#if asChild}
-  <LinkPreview.Trigger data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
+  <LinkPreview.Trigger
+    data-slot="hover-card-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {#snippet child({ props })}
       {@render asChild(propsFn(props))}
     {/snippet}
   </LinkPreview.Trigger>
 {:else}
-  <LinkPreview.Trigger data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
+  <LinkPreview.Trigger
+    data-slot="hover-card-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {@render children?.()}
   </LinkPreview.Trigger>
 {/if}

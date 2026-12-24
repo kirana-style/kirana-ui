@@ -16,7 +16,7 @@
     children,
     ...rest
   }: {
-   size?: "sm" | "default" | undefined 
+    size?: "sm" | "default" | undefined
     asChild?: AsChild<"button"> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -24,7 +24,22 @@
   } = $props()
 </script>
 
-<UisdkPart part={SelectTrigger} slotName="select-trigger" tag="button" data-size={size} {asChild} {...rest} sx={[select.trigger, className as Sx]}>
+<UisdkPart
+  part={SelectTrigger}
+  slotName="select-trigger"
+  tag="button"
+  data-size={size}
+  {asChild}
+  {...rest}
+  sx={[select.trigger, className as Sx]}
+>
   {@render children?.()}
-  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={select.triggerIcon} />
+  <IconPlaceholder
+    lucide="ChevronDownIcon"
+    tabler="IconSelector"
+    hugeicons="UnfoldMoreIcon"
+    phosphor="CaretDownIcon"
+    remixicon="RiArrowDownSLine"
+    sx={select.triggerIcon}
+  />
 </UisdkPart>

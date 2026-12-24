@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<MenuItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="context-menu-group" {...rest} sx={className as Sx}>
+<MenuItemGroup
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="context-menu-group"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </MenuItemGroup>

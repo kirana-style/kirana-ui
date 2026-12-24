@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Steps.Trigger data-slot="steps-trigger" {...rest} sx={[steps.trigger, className as Sx]}>
+<Steps.Trigger
+  data-slot="steps-trigger"
+  {...rest}
+  sx={[steps.trigger, className as Sx]}
+>
   {@render children?.()}
 </Steps.Trigger>

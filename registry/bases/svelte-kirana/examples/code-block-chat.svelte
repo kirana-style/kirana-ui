@@ -59,29 +59,27 @@ export async function POST(request: Request) {
     <Message align="end">
       <MessageContent>
         <Bubble variant="muted">
-          <BubbleContent>
-            How do I stream a response?
-          </BubbleContent>
+          <BubbleContent>How do I stream a response?</BubbleContent>
         </Bubble>
       </MessageContent>
     </Message>
     <Message>
       <MessageContent sx={styles.messageContent}>
-        <p>
-          Create a route handler that returns the stream:
-        </p>
+        <p>Create a route handler that returns the stream:</p>
         <CodeBlock>
           <CodeBlockHeader>
-            <CodeBlockTitle> app/api/chat/route.ts </CodeBlockTitle>
+            <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value={code} />
             </CodeBlockActions>
           </CodeBlockHeader>
-          <CodeBlockContent>{#each lines as line, index (index)}<CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+          <CodeBlockContent>
+            {#each lines as line, index (index)}
+              <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+            {/each}
+          </CodeBlockContent>
         </CodeBlock>
-        <p>
-          The client reads it with useChat.
-        </p>
+        <p>The client reads it with useChat.</p>
       </MessageContent>
     </Message>
   </div>

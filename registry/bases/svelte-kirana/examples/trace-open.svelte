@@ -35,33 +35,48 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran node --version
-          </TraceTitle>
+          <TraceTitle>Ran node --version</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.maxH64}>{"$ node --version\nv24.18.0"}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.maxH64}>
+            {"$ node --version\nv24.18.0"}
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>
-    <TraceCollapsible open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+    <TraceCollapsible
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran pnpm --version
-          </TraceTitle>
+          <TraceTitle>Ran pnpm --version</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.maxH64}>{"$ pnpm --version\n10.33.4"}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.maxH64}>
+            {"$ pnpm --version\n10.33.4"}
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>

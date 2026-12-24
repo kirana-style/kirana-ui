@@ -10,12 +10,12 @@
   import { attachment } from "../../../../styles/attachment.styles"
 
   let {
-    asChild, type,
+    asChild,
+    type,
     class: className,
     children,
     ...rest
   }: {
-  
     type?: "button" | "submit" | "reset" | undefined
     asChild?: Snippet<[PropsFn<"button">]> | undefined
     class?: ClassValue | null | undefined
@@ -29,6 +29,13 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="button" data-slot="attachment-trigger" type={asChild ? type : (type ?? 'button')} {...rest} sx={[attachment.trigger, className as Sx]} child={asChild && composed}>
+<Primitive
+  as="button"
+  data-slot="attachment-trigger"
+  type={asChild ? type : (type ?? "button")}
+  {...rest}
+  sx={[attachment.trigger, className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

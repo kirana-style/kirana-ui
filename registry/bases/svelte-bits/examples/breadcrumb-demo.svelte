@@ -26,9 +26,7 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="#">
-              Home
-            </a>
+            <a {...props()} href="#">Home</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
@@ -39,23 +37,15 @@
             {#snippet asChild(props)}
               <Button {...props()} size="icon-sm" variant="ghost">
                 <BreadcrumbEllipsis />
-                <span sx={visuallyHidden}>
-                  Toggle menu
-                </span>
+                <span sx={visuallyHidden}>Toggle menu</span>
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                Documentation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Themes
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                GitHub
-              </DropdownMenuItem>
+              <DropdownMenuItem>Documentation</DropdownMenuItem>
+              <DropdownMenuItem>Themes</DropdownMenuItem>
+              <DropdownMenuItem>GitHub</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -64,17 +54,13 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="#">
-              Components
-            </a>
+            <a {...props()} href="#">Components</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbPage>
-          Breadcrumb
-        </BreadcrumbPage>
+        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

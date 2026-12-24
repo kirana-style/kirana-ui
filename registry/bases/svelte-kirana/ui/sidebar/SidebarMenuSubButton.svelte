@@ -17,7 +17,6 @@
     children,
     ...rest
   }: {
-  
     size?: "sm" | "md" | undefined
     isActive?: boolean | undefined
     asChild?: Snippet<[PropsFn<"a">]> | undefined
@@ -32,6 +31,15 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="a" data-slot="sidebar-menu-sub-button" data-sidebar="menu-sub-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuSubButton, className as Sx]} child={asChild && composed}>
+<Primitive
+  as="a"
+  data-slot="sidebar-menu-sub-button"
+  data-sidebar="menu-sub-button"
+  data-size={size}
+  data-active={isActive ? "" : undefined}
+  {...rest}
+  sx={[sidebar.menuSubButton, className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

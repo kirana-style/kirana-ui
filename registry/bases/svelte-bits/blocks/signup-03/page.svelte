@@ -56,7 +56,14 @@
   <div sx={styles.signupPageDiv2}>
     <a href="#" sx={styles.signupPageA}>
       <div sx={styles.signupPageDiv3}>
-        <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.signupPageIconPlaceholder} />
+        <IconPlaceholder
+          lucide="GalleryVerticalEndIcon"
+          tabler="IconLayoutRows"
+          hugeicons="LayoutBottomIcon"
+          phosphor="RowsIcon"
+          remixicon="RiGalleryLine"
+          sx={styles.signupPageIconPlaceholder}
+        />
       </div>
       Acme Inc.
     </a>

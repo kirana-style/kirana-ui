@@ -5,9 +5,20 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty"
+  import {
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+  } from "../ui/empty"
   import { FieldError } from "../ui/field"
-  import { FileUpload, FileUploadClear, FileUploadDropzone, FileUploadList, FileUploadTrigger } from "../ui/file-upload"
+  import {
+    FileUpload,
+    FileUploadClear,
+    FileUploadDropzone,
+    FileUploadList,
+    FileUploadTrigger,
+  } from "../ui/file-upload"
 
   const styles = {
     upload: css({ maxWidth: containerSize.sm }),
@@ -28,7 +39,9 @@
   let error = $state<string | null>(null)
 
   const reject = (rejections: FileRejection[]) => {
-    const tooMany = rejections.filter((each) => each.reasons.includes("too-many"))
+    const tooMany = rejections.filter((each) =>
+      each.reasons.includes("too-many")
+    )
     error =
       tooMany.length > 0
         ? `Only ${MAX_FILES} files can be attached: ${tooMany.map((each) => each.file.name).join(", ")} left out.`
@@ -37,11 +50,24 @@
 </script>
 
 <div sx={page.example}>
-  <FileUpload multiple maxFiles={MAX_FILES} {defaultFiles} onFilesChange={() => (error = null)} onFilesReject={reject} sx={styles.upload}>
+  <FileUpload
+    multiple
+    maxFiles={MAX_FILES}
+    {defaultFiles}
+    onFilesChange={() => (error = null)}
+    onFilesReject={reject}
+    sx={styles.upload}
+  >
     <FileUploadDropzone aria-label="Attach documents">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+          <IconPlaceholder
+            lucide="FileTextIcon"
+            tabler="IconFileText"
+            hugeicons="FileIcon"
+            phosphor="FileTextIcon"
+            remixicon="RiFileTextLine"
+          />
         </EmptyMedia>
         <EmptyTitle>Attach documents</EmptyTitle>
         <EmptyDescription>Up to {MAX_FILES} files.</EmptyDescription>

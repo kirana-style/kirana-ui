@@ -40,8 +40,6 @@
     [attribute: string]: unknown
   } = $props()
 
-
-
   const isMobile = useIsMobile()
 
   const typeItems = [
@@ -66,10 +64,20 @@
   ]
 </script>
 
-<Drawer swipeDirection={isMobile.current ? 'down' : 'right'} {...rest} sx={className as Sx}>
+<Drawer
+  swipeDirection={isMobile.current ? "down" : "right"}
+  {...rest}
+  sx={className as Sx}
+>
   <DrawerTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} class={props().class} style={props().style} variant="link" sx={styles.tableCellViewerButton}>
+      <Button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        variant="link"
+        sx={styles.tableCellViewerButton}
+      >
         {item.header}
       </Button>
     {/snippet}
@@ -85,7 +93,12 @@
     </DrawerHeader>
     <div sx={styles.tableCellViewerDiv}>
       {#if !isMobile.current}
-        <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors, January to June" initialWidth={400}>
+        <ChartContainer
+          config={chartConfig}
+          definition={chart}
+          ariaLabel="Desktop and mobile visitors, January to June"
+          initialWidth={400}
+        >
           {#snippet tooltip()}
             <ChartTooltipContent indicator="dot" />
           {/snippet}
@@ -94,26 +107,31 @@
         <div sx={styles.tableCellViewerDiv2}>
           <div sx={styles.tableCellViewerDiv3}>
             Trending up by 5.2% this month
-            <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.tableCellViewerIconPlaceholder} />
+            <IconPlaceholder
+              lucide="TrendingUpIcon"
+              tabler="IconTrendingUp"
+              hugeicons="ChartUpIcon"
+              phosphor="TrendUpIcon"
+              remixicon="RiArrowUpLine"
+              sx={styles.tableCellViewerIconPlaceholder}
+            />
           </div>
           <div sx={styles.tableCellViewerDiv4}>
-            Showing total visitors for the last 6 months. This is just some random text to test the layout. It spans multiple lines and should wrap around.
+            Showing total visitors for the last 6 months. This is just some
+            random text to test the layout. It spans multiple lines and should
+            wrap around.
           </div>
         </div>
         <Separator />
       {/if}
       <form sx={styles.tableCellViewerForm}>
         <div sx={styles.tableCellViewerDiv5}>
-          <Label for="header">
-            Header
-          </Label>
+          <Label for="header">Header</Label>
           <Input id="header" value={item.header} />
         </div>
         <div sx={styles.tableCellViewerDiv6}>
           <div sx={styles.tableCellViewerDiv7}>
-            <Label for="type">
-              Type
-            </Label>
+            <Label for="type">Type</Label>
             <Select defaultValue={item.type} items={typeItems}>
               <SelectTrigger id="type" sx={styles.tableCellViewerSelectTrigger}>
                 <SelectValue placeholder="Select a type" />
@@ -129,44 +147,31 @@
                   <SelectItem value="Technical Approach">
                     Technical Approach
                   </SelectItem>
-                  <SelectItem value="Design">
-                    Design
-                  </SelectItem>
-                  <SelectItem value="Capabilities">
-                    Capabilities
-                  </SelectItem>
+                  <SelectItem value="Design">Design</SelectItem>
+                  <SelectItem value="Capabilities">Capabilities</SelectItem>
                   <SelectItem value="Focus Documents">
                     Focus Documents
                   </SelectItem>
-                  <SelectItem value="Narrative">
-                    Narrative
-                  </SelectItem>
-                  <SelectItem value="Cover Page">
-                    Cover Page
-                  </SelectItem>
+                  <SelectItem value="Narrative">Narrative</SelectItem>
+                  <SelectItem value="Cover Page">Cover Page</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
           </div>
           <div sx={styles.tableCellViewerDiv8}>
-            <Label for="status">
-              Status
-            </Label>
+            <Label for="status">Status</Label>
             <Select defaultValue={item.status} items={statusItems}>
-              <SelectTrigger id="status" sx={styles.tableCellViewerSelectTrigger2}>
+              <SelectTrigger
+                id="status"
+                sx={styles.tableCellViewerSelectTrigger2}
+              >
                 <SelectValue placeholder="Select a status" />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="Done">
-                    Done
-                  </SelectItem>
-                  <SelectItem value="In Progress">
-                    In Progress
-                  </SelectItem>
-                  <SelectItem value="Not Started">
-                    Not Started
-                  </SelectItem>
+                  <SelectItem value="Done">Done</SelectItem>
+                  <SelectItem value="In Progress">In Progress</SelectItem>
+                  <SelectItem value="Not Started">Not Started</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -174,37 +179,30 @@
         </div>
         <div sx={styles.tableCellViewerDiv9}>
           <div sx={styles.tableCellViewerDiv10}>
-            <Label for="target">
-              Target
-            </Label>
+            <Label for="target">Target</Label>
             <Input id="target" value={item.target} />
           </div>
           <div sx={styles.tableCellViewerDiv11}>
-            <Label for="limit">
-              Limit
-            </Label>
+            <Label for="limit">Limit</Label>
             <Input id="limit" value={item.limit} />
           </div>
         </div>
         <div sx={styles.tableCellViewerDiv12}>
-          <Label for="reviewer">
-            Reviewer
-          </Label>
+          <Label for="reviewer">Reviewer</Label>
           <Select defaultValue={item.reviewer} items={reviewerItems}>
-            <SelectTrigger id="reviewer" sx={styles.tableCellViewerSelectTrigger3}>
+            <SelectTrigger
+              id="reviewer"
+              sx={styles.tableCellViewerSelectTrigger3}
+            >
               <SelectValue placeholder="Select a reviewer" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="Eddie Lake">
-                  Eddie Lake
-                </SelectItem>
+                <SelectItem value="Eddie Lake">Eddie Lake</SelectItem>
                 <SelectItem value="Jamik Tashpulatov">
                   Jamik Tashpulatov
                 </SelectItem>
-                <SelectItem value="Emily Whalen">
-                  Emily Whalen
-                </SelectItem>
+                <SelectItem value="Emily Whalen">Emily Whalen</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -212,14 +210,10 @@
       </form>
     </div>
     <DrawerFooter>
-      <Button>
-        Submit
-      </Button>
+      <Button>Submit</Button>
       <DrawerClose>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Done
-          </Button>
+          <Button {...props()} variant="outline">Done</Button>
         {/snippet}
       </DrawerClose>
     </DrawerFooter>

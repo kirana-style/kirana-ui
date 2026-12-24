@@ -32,7 +32,13 @@
 <div sx={page.example}>
   <ButtonGroup>
     <ButtonGroup>
-      <Select items={CURRENCIES} value={currency} onValueChange={(details: { value: typeof currency }) => (currency = details.value)}>
+      <Select
+        items={CURRENCIES}
+        value={currency}
+        onValueChange={(details: { value: typeof currency }) =>
+          (currency = details.value)
+        }
+      >
         <SelectTrigger sx={styles.fontMono}>
           {currency}
         </SelectTrigger>
@@ -53,7 +59,13 @@
     </ButtonGroup>
     <ButtonGroup>
       <Button aria-label="Send" size="icon" variant="outline">
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight01Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+        />
       </Button>
     </ButtonGroup>
   </ButtonGroup>

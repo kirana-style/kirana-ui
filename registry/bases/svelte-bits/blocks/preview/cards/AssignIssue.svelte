@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { Avatar, AvatarFallback, AvatarImage } from "../../../ui/avatar"
   import { Button } from "../../../ui/button"
   import {
@@ -33,7 +32,6 @@
     lineHeight,
     space,
   } from "../../../../../core/scales"
-
 
   const styles = {
     card: css({
@@ -95,9 +93,7 @@
 
 <Card sx={styles.card} size="sm">
   <CardHeader sx={styles.cardHeader}>
-    <CardTitle sx={styles.cardTitle}>
-      Assign Issue
-    </CardTitle>
+    <CardTitle sx={styles.cardTitle}>Assign Issue</CardTitle>
     <CardDescription sx={styles.cardDescription}>
       Select users to assign to this issue.
     </CardDescription>
@@ -106,13 +102,17 @@
         <TooltipTrigger>
           {#snippet asChild(props)}
             <Button {...props()} variant="outline" size="icon-xs">
-              <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+              <IconPlaceholder
+                lucide="PlusIcon"
+                tabler="IconPlus"
+                hugeicons="PlusSignIcon"
+                phosphor="PlusIcon"
+                remixicon="RiAddLine"
+              />
             </Button>
           {/snippet}
         </TooltipTrigger>
-        <TooltipContent>
-          Add user
-        </TooltipContent>
+        <TooltipContent>Add user</TooltipContent>
       </Tooltip>
     </CardAction>
   </CardHeader>
@@ -124,7 +124,10 @@
             {#each values as username (username)}
               <ComboboxChip>
                 <Avatar sx={styles.avatar}>
-                  <AvatarImage src={`https://github.com/${username}.png`} alt={username} />
+                  <AvatarImage
+                    src={`https://github.com/${username}.png`}
+                    alt={username}
+                  />
                   <AvatarFallback>
                     {username.charAt(0)}
                   </AvatarFallback>
@@ -132,19 +135,22 @@
                 {username}
               </ComboboxChip>
             {/each}
-            <ComboboxChipsInput placeholder={values.length > 0 ? undefined : 'Select a item...'} />
+            <ComboboxChipsInput
+              placeholder={values.length > 0 ? undefined : "Select a item..."}
+            />
           {/snippet}
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent>
-        <ComboboxEmpty>
-          No users found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No users found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item: username })}
             <ComboboxItem value={username}>
               <Avatar sx={styles.avatar2}>
-                <AvatarImage src={`https://github.com/${username}.png`} alt={username} />
+                <AvatarImage
+                  src={`https://github.com/${username}.png`}
+                  alt={username}
+                />
                 <AvatarFallback>
                   {username.charAt(0)}
                 </AvatarFallback>

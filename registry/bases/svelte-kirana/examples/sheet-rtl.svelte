@@ -79,7 +79,11 @@
           </Button>
         {/snippet}
       </SheetTrigger>
-      <SheetContent dir={translation.dir} side={translation.dir === 'rtl' ? 'left' : 'right'} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+      <SheetContent
+        dir={translation.dir}
+        side={translation.dir === "rtl" ? "left" : "right"}
+        data-lang={translation.dir === "rtl" ? translation.language : undefined}
+      >
         <SheetHeader>
           <SheetTitle>
             {translation.t.editProfile}

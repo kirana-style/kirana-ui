@@ -1,6 +1,10 @@
 <script lang="ts">
   import type { Sx } from "@kirana-style/core"
-  import type { CarouselActions, CarouselAutoplay, CarouselState } from "@kirana-ui/svelte"
+  import type {
+    CarouselActions,
+    CarouselAutoplay,
+    CarouselState,
+  } from "@kirana-ui/svelte"
   import { Carousel as CarouselPrimitive } from "@kirana-ui/svelte/carousel"
   import { onMount, setContext } from "svelte"
   import type { Snippet } from "svelte"
@@ -8,7 +12,11 @@
 
   import { carousel } from "../../../../styles/carousel.styles"
   import { CAROUSEL, createCarouselApi } from "./context"
-  import type { CarouselApi, CarouselContext, CarouselSnapshot } from "./context"
+  import type {
+    CarouselApi,
+    CarouselContext,
+    CarouselSnapshot,
+  } from "./context"
 
   /**
    * The carousel, which scrolls natively: the slides snap in the content's scroll box, and a mouse
@@ -24,16 +32,18 @@
     children,
     ...rest
   }: {
-    opts?: {
-      /**
-       * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
-       * A slide as wide as the view rests the same whichever it is.
-       */
-      align?: "start" | "center" | "end" | undefined
-      loop?: boolean | undefined
-      /** The page's direction for the carousel, written as its root's `dir`. */
-      direction?: "ltr" | "rtl" | undefined
-    } | undefined
+    opts?:
+      | {
+          /**
+           * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
+           * A slide as wide as the view rests the same whichever it is.
+           */
+          align?: "start" | "center" | "end" | undefined
+          loop?: boolean | undefined
+          /** The page's direction for the carousel, written as its root's `dir`. */
+          direction?: "ltr" | "rtl" | undefined
+        }
+      | undefined
     /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
     autoplay?: boolean | number | CarouselAutoplay | undefined
     orientation?: "horizontal" | "vertical" | undefined
@@ -46,7 +56,12 @@
   const actions: { current: CarouselActions | null } = { current: null }
   const loop = $derived(opts?.loop ?? false)
   // The root's state as last drawn, read by the api's methods when they are called.
-  let snapshot: CarouselSnapshot = { index: 0, count: 0, atStart: true, atEnd: true }
+  let snapshot: CarouselSnapshot = {
+    index: 0,
+    count: 0,
+    atStart: true,
+    atEnd: true,
+  }
   const { api, emit } = createCarouselApi(
     () => snapshot,
     () => loop,

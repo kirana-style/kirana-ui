@@ -20,7 +20,16 @@
 
 <ListboxContent>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="command-list" {...{ "cmdk-list": "" }} aria-label="Suggestions" {...rest} sx={[command.list, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="command-list"
+      {...{ "cmdk-list": "" }}
+      aria-label="Suggestions"
+      {...rest}
+      sx={[command.list, className as Sx]}
+    >
       <div {...{ "cmdk-list-sizer": "" }}>
         {@render children?.()}
       </div>

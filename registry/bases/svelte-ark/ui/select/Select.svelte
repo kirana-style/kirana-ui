@@ -19,7 +19,11 @@
   import { positioning as place } from "../../../../lib/placement"
   import { select } from "../../../../styles/select.styles"
   import { PLACEHOLDER, REGISTER } from "./placeholder"
-  import type { Entry, PlaceholderContext, RegisterContext } from "./placeholder"
+  import type {
+    Entry,
+    PlaceholderContext,
+    RegisterContext,
+  } from "./placeholder"
   import { PLACEMENT, TRIGGER_ID } from "./placement"
   import type { PlacementState, TriggerIdState } from "./placement"
 
@@ -71,13 +75,17 @@
   const trigger = $state<TriggerIdState>({})
   setContext(TRIGGER_ID, trigger)
   const locale = useLocaleContext()
-  const positioning = $derived(place(placement, { rtl: locale?.()?.dir === "rtl" }))
+  const positioning = $derived(
+    place(placement, { rtl: locale?.()?.dir === "rtl" })
+  )
 
   const list = (next: string | string[] | null | undefined) =>
     next === null ? [] : typeof next === "string" ? [next] : next
   /** A value reported in the shape the caller gave it: one, or the list. */
   const report = (next: string[]) =>
-    Array.isArray(value) || Array.isArray(defaultValue) ? next : (next[0] ?? null)
+    Array.isArray(value) || Array.isArray(defaultValue)
+      ? next
+      : (next[0] ?? null)
 </script>
 
 <!-- Closed, the popup leaves the page, as BaseUI's does; Ark keeps it while its exit runs. -->

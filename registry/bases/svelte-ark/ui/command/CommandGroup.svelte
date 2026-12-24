@@ -25,13 +25,25 @@
 </script>
 
 <!-- A group with no match leaves the list, as cmdk's; its items stay mounted to be counted. -->
-<div style:display={ctx.groupVisible(group) ? undefined : "none"} data-slot="command-group" {...{ "cmdk-group": "" }} role="presentation" {...rest} class={className} sx={command.group}>
+<div
+  style:display={ctx.groupVisible(group) ? undefined : "none"}
+  data-slot="command-group"
+  {...{ "cmdk-group": "" }}
+  role="presentation"
+  {...rest}
+  class={className}
+  sx={command.group}
+>
   {#if heading}
-    <div id={id} {...{ "cmdk-group-heading": "" }} aria-hidden="true">
+    <div {id} {...{ "cmdk-group-heading": "" }} aria-hidden="true">
       {heading}
     </div>
   {/if}
-  <div {...{ "cmdk-group-items": "" }} role="group" aria-labelledby={heading ? id : undefined}>
+  <div
+    {...{ "cmdk-group-items": "" }}
+    role="group"
+    aria-labelledby={heading ? id : undefined}
+  >
     {@render children?.()}
   </div>
 </div>

@@ -26,13 +26,23 @@
 </script>
 
 <!-- Starts an edit: a ghost icon button with a pencil unless given children. -->
-<Editable.EditTrigger data-slot="editable-edit-trigger" aria-label={children ? undefined : "Edit"} {...rest}>
+<Editable.EditTrigger
+  data-slot="editable-edit-trigger"
+  aria-label={children ? undefined : "Edit"}
+  {...rest}
+>
   {#snippet child({ props })}
     <Button {...props} {variant} {size} sx={[className as Sx]}>
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+        <IconPlaceholder
+          lucide="PencilIcon"
+          tabler="IconPencil"
+          hugeicons="EditIcon"
+          phosphor="PencilIcon"
+          remixicon="RiPencilLine"
+        />
       {/if}
     </Button>
   {/snippet}

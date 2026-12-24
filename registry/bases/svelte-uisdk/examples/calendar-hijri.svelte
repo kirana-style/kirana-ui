@@ -36,7 +36,19 @@
 <DirectionProvider locale="fa-IR">
   <div sx={page.example}>
     <div sx={styles.font}>
-      <Calendar selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} mode="single" defaultMonth={date} locale="fa-IR" dir="rtl" createCalendar={createCalendar} formatters={formatters} sx={styles.calendar} />
+      <Calendar
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        mode="single"
+        defaultMonth={date}
+        locale="fa-IR"
+        dir="rtl"
+        {createCalendar}
+        {formatters}
+        sx={styles.calendar}
+      />
     </div>
   </div>
 </DirectionProvider>

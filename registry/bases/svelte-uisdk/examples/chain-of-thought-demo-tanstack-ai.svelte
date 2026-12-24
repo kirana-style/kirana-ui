@@ -85,7 +85,8 @@
     threadId: "chain-of-thought-demo",
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -100,7 +101,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -114,7 +115,12 @@
         <Message>
           <MessageContent sx={styles.messageContent}>
             {#if stepsOf(message).length > 0}
-              <ChainOfThought message={message} steps={stepsOf(message)} streaming={streaming(message)} answering={getMessageText(message).length > 0} />
+              <ChainOfThought
+                {message}
+                steps={stepsOf(message)}
+                streaming={streaming(message)}
+                answering={getMessageText(message).length > 0}
+              />
             {/if}
             {#if getMessageText(message)}
               <p>

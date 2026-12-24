@@ -218,15 +218,17 @@
 <div class={className} sx={styles.sectionCardsDiv} {...rest}>
   <Card sx={styles.sectionCardsCard}>
     <CardHeader>
-      <CardDescription>
-        Total Revenue
-      </CardDescription>
-      <CardTitle sx={styles.cardTitle}>
-        $1,250.00
-      </CardTitle>
+      <CardDescription>Total Revenue</CardDescription>
+      <CardTitle sx={styles.cardTitle}>$1,250.00</CardTitle>
       <CardAction>
         <Badge variant="outline">
-          <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" />
+          <IconPlaceholder
+            lucide="TrendingUpIcon"
+            tabler="IconTrendingUp"
+            hugeicons="ChartUpIcon"
+            phosphor="TrendUpIcon"
+            remixicon="RiArrowUpLine"
+          />
           +12.5%
         </Badge>
       </CardAction>
@@ -234,24 +236,31 @@
     <CardFooter sx={styles.cardFooter}>
       <div sx={styles.div2}>
         Trending up this month
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon} />
+        <IconPlaceholder
+          lucide="TrendingUpIcon"
+          tabler="IconTrendingUp"
+          hugeicons="ChartUpIcon"
+          phosphor="TrendUpIcon"
+          remixicon="RiArrowUpLine"
+          sx={styles.icon}
+        />
       </div>
-      <div sx={styles.div3}>
-        Visitors for the last 6 months
-      </div>
+      <div sx={styles.div3}>Visitors for the last 6 months</div>
     </CardFooter>
   </Card>
   <Card sx={styles.card2}>
     <CardHeader>
-      <CardDescription>
-        New Customers
-      </CardDescription>
-      <CardTitle sx={styles.cardTitle2}>
-        1,234
-      </CardTitle>
+      <CardDescription>New Customers</CardDescription>
+      <CardTitle sx={styles.cardTitle2}>1,234</CardTitle>
       <CardAction>
         <Badge variant="outline">
-          <IconPlaceholder lucide="TrendingDownIcon" tabler="IconTrendingDown" hugeicons="ChartDownIcon" phosphor="TrendDownIcon" remixicon="RiArrowDownLine" />
+          <IconPlaceholder
+            lucide="TrendingDownIcon"
+            tabler="IconTrendingDown"
+            hugeicons="ChartDownIcon"
+            phosphor="TrendDownIcon"
+            remixicon="RiArrowDownLine"
+          />
           -20%
         </Badge>
       </CardAction>
@@ -259,24 +268,31 @@
     <CardFooter sx={styles.cardFooter2}>
       <div sx={styles.div4}>
         Down 20% this period
-        <IconPlaceholder lucide="TrendingDownIcon" tabler="IconTrendingDown" hugeicons="ChartDownIcon" phosphor="TrendDownIcon" remixicon="RiArrowDownLine" sx={styles.icon2} />
+        <IconPlaceholder
+          lucide="TrendingDownIcon"
+          tabler="IconTrendingDown"
+          hugeicons="ChartDownIcon"
+          phosphor="TrendDownIcon"
+          remixicon="RiArrowDownLine"
+          sx={styles.icon2}
+        />
       </div>
-      <div sx={styles.div5}>
-        Acquisition needs attention
-      </div>
+      <div sx={styles.div5}>Acquisition needs attention</div>
     </CardFooter>
   </Card>
   <Card sx={styles.card3}>
     <CardHeader>
-      <CardDescription>
-        Active Accounts
-      </CardDescription>
-      <CardTitle sx={styles.cardTitle3}>
-        45,678
-      </CardTitle>
+      <CardDescription>Active Accounts</CardDescription>
+      <CardTitle sx={styles.cardTitle3}>45,678</CardTitle>
       <CardAction>
         <Badge variant="outline">
-          <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" />
+          <IconPlaceholder
+            lucide="TrendingUpIcon"
+            tabler="IconTrendingUp"
+            hugeicons="ChartUpIcon"
+            phosphor="TrendUpIcon"
+            remixicon="RiArrowUpLine"
+          />
           +12.5%
         </Badge>
       </CardAction>
@@ -284,24 +300,31 @@
     <CardFooter sx={styles.cardFooter3}>
       <div sx={styles.div6}>
         Strong user retention
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon3} />
+        <IconPlaceholder
+          lucide="TrendingUpIcon"
+          tabler="IconTrendingUp"
+          hugeicons="ChartUpIcon"
+          phosphor="TrendUpIcon"
+          remixicon="RiArrowUpLine"
+          sx={styles.icon3}
+        />
       </div>
-      <div sx={styles.div7}>
-        Engagement exceed targets
-      </div>
+      <div sx={styles.div7}>Engagement exceed targets</div>
     </CardFooter>
   </Card>
   <Card sx={styles.card4}>
     <CardHeader>
-      <CardDescription>
-        Growth Rate
-      </CardDescription>
-      <CardTitle sx={styles.cardTitle4}>
-        4.5%
-      </CardTitle>
+      <CardDescription>Growth Rate</CardDescription>
+      <CardTitle sx={styles.cardTitle4}>4.5%</CardTitle>
       <CardAction>
         <Badge variant="outline">
-          <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" />
+          <IconPlaceholder
+            lucide="TrendingUpIcon"
+            tabler="IconTrendingUp"
+            hugeicons="ChartUpIcon"
+            phosphor="TrendUpIcon"
+            remixicon="RiArrowUpLine"
+          />
           +4.5%
         </Badge>
       </CardAction>
@@ -309,11 +332,16 @@
     <CardFooter sx={styles.cardFooter4}>
       <div sx={styles.div8}>
         Steady performance increase
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiArrowUpLine" sx={styles.icon4} />
+        <IconPlaceholder
+          lucide="TrendingUpIcon"
+          tabler="IconTrendingUp"
+          hugeicons="ChartUpIcon"
+          phosphor="TrendUpIcon"
+          remixicon="RiArrowUpLine"
+          sx={styles.icon4}
+        />
       </div>
-      <div sx={styles.div9}>
-        Meets growth projections
-      </div>
+      <div sx={styles.div9}>Meets growth projections</div>
     </CardFooter>
   </Card>
 </div>

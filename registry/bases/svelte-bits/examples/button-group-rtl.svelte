@@ -96,7 +96,14 @@
       <ButtonGroup>
         <ButtonGroup sx={styles.buttonGroup}>
           <Button variant="outline" size="icon" aria-label="Go Back">
-            <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="ArrowLeftIcon"
+              tabler="IconArrowLeft"
+              hugeicons="ArrowLeft01Icon"
+              phosphor="ArrowLeftIcon"
+              remixicon="RiArrowLeftLine"
+              sx={styles.icon}
+            />
           </Button>
         </ButtonGroup>
         <ButtonGroup>
@@ -114,43 +121,109 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline" size="icon" aria-label="More Options">
-                  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+                <Button
+                  {...props()}
+                  variant="outline"
+                  size="icon"
+                  aria-label="More Options"
+                >
+                  <IconPlaceholder
+                    lucide="MoreHorizontalIcon"
+                    tabler="IconDots"
+                    hugeicons="MoreHorizontalCircle01Icon"
+                    phosphor="DotsThreeOutlineIcon"
+                    remixicon="RiMoreLine"
+                  />
                 </Button>
               {/snippet}
             </DropdownMenuTrigger>
-            <DropdownMenuContent align={translation.dir === 'rtl' ? 'start' : 'end'} data-lang={translation.dir === 'rtl' ? translation.language : undefined} dir={translation.dir} sx={styles.dropdownMenuContent}>
+            <DropdownMenuContent
+              align={translation.dir === "rtl" ? "start" : "end"}
+              data-lang={
+                translation.dir === "rtl" ? translation.language : undefined
+              }
+              dir={translation.dir}
+              sx={styles.dropdownMenuContent}
+            >
               <DropdownMenuGroup>
                 <DropdownMenuItem>
-                  <IconPlaceholder lucide="MailCheckIcon" tabler="IconMailCheck" hugeicons="MailValidation01Icon" phosphor="EnvelopeIcon" remixicon="RiMailCheckLine" />
+                  <IconPlaceholder
+                    lucide="MailCheckIcon"
+                    tabler="IconMailCheck"
+                    hugeicons="MailValidation01Icon"
+                    phosphor="EnvelopeIcon"
+                    remixicon="RiMailCheckLine"
+                  />
                   {translation.t.markAsRead}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <IconPlaceholder lucide="ArchiveIcon" tabler="IconArchive" hugeicons="Archive02Icon" phosphor="ArchiveIcon" remixicon="RiArchiveLine" />
+                  <IconPlaceholder
+                    lucide="ArchiveIcon"
+                    tabler="IconArchive"
+                    hugeicons="Archive02Icon"
+                    phosphor="ArchiveIcon"
+                    remixicon="RiArchiveLine"
+                  />
                   {translation.t.archive}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem>
-                  <IconPlaceholder lucide="ClockIcon" tabler="IconClock" hugeicons="Clock01Icon" phosphor="ClockIcon" remixicon="RiTimeLine" />
+                  <IconPlaceholder
+                    lucide="ClockIcon"
+                    tabler="IconClock"
+                    hugeicons="Clock01Icon"
+                    phosphor="ClockIcon"
+                    remixicon="RiTimeLine"
+                  />
                   {translation.t.snooze}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <IconPlaceholder lucide="CalendarPlusIcon" tabler="IconCalendarPlus" hugeicons="CalendarAdd01Icon" phosphor="CalendarPlusIcon" remixicon="RiCalendarLine" />
+                  <IconPlaceholder
+                    lucide="CalendarPlusIcon"
+                    tabler="IconCalendarPlus"
+                    hugeicons="CalendarAdd01Icon"
+                    phosphor="CalendarPlusIcon"
+                    remixicon="RiCalendarLine"
+                  />
                   {translation.t.addToCalendar}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <IconPlaceholder lucide="ListFilterIcon" tabler="IconFilter" hugeicons="FilterHorizontalIcon" phosphor="FunnelIcon" remixicon="RiFilterLine" />
+                  <IconPlaceholder
+                    lucide="ListFilterIcon"
+                    tabler="IconFilter"
+                    hugeicons="FilterHorizontalIcon"
+                    phosphor="FunnelIcon"
+                    remixicon="RiFilterLine"
+                  />
                   {translation.t.addToList}
                 </DropdownMenuItem>
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
-                    <IconPlaceholder lucide="TagIcon" tabler="IconTag" hugeicons="Tag01Icon" phosphor="TagIcon" remixicon="RiPriceTag3Line" />
+                    <IconPlaceholder
+                      lucide="TagIcon"
+                      tabler="IconTag"
+                      hugeicons="Tag01Icon"
+                      phosphor="TagIcon"
+                      remixicon="RiPriceTag3Line"
+                    />
                     {translation.t.labelAs}
                   </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
-                    <DropdownMenuRadioGroup value={label} onValueChange={(details: { value: typeof label }) => (label = details.value)}>
+                  <DropdownMenuSubContent
+                    dir={translation.dir}
+                    data-lang={
+                      translation.dir === "rtl"
+                        ? translation.language
+                        : undefined
+                    }
+                  >
+                    <DropdownMenuRadioGroup
+                      value={label}
+                      onValueChange={(details: { value: typeof label }) =>
+                        (label = details.value)
+                      }
+                    >
                       <DropdownMenuRadioItem value="personal">
                         {translation.t.personal}
                       </DropdownMenuRadioItem>
@@ -167,7 +240,13 @@
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem variant="destructive">
-                  <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+                  <IconPlaceholder
+                    lucide="Trash2Icon"
+                    tabler="IconTrash"
+                    hugeicons="Delete02Icon"
+                    phosphor="TrashIcon"
+                    remixicon="RiDeleteBinLine"
+                  />
                   {translation.t.trash}
                 </DropdownMenuItem>
               </DropdownMenuGroup>

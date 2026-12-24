@@ -9,24 +9,14 @@
 
 <div sx={page.example}>
   <NativeSelect>
-    <NativeSelectOption value="">
-      Select department
-    </NativeSelectOption>
+    <NativeSelectOption value="">Select department</NativeSelectOption>
     <NativeSelectOptGroup label="Engineering">
-      <NativeSelectOption value="frontend">
-        Frontend
-      </NativeSelectOption>
-      <NativeSelectOption value="backend">
-        Backend
-      </NativeSelectOption>
-      <NativeSelectOption value="devops">
-        DevOps
-      </NativeSelectOption>
+      <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
+      <NativeSelectOption value="backend">Backend</NativeSelectOption>
+      <NativeSelectOption value="devops">DevOps</NativeSelectOption>
     </NativeSelectOptGroup>
     <NativeSelectOptGroup label="Sales">
-      <NativeSelectOption value="sales-rep">
-        Sales Rep
-      </NativeSelectOption>
+      <NativeSelectOption value="sales-rep">Sales Rep</NativeSelectOption>
       <NativeSelectOption value="account-manager">
         Account Manager
       </NativeSelectOption>
@@ -35,9 +25,7 @@
       </NativeSelectOption>
     </NativeSelectOptGroup>
     <NativeSelectOptGroup label="Operations">
-      <NativeSelectOption value="support">
-        Customer Support
-      </NativeSelectOption>
+      <NativeSelectOption value="support">Customer Support</NativeSelectOption>
       <NativeSelectOption value="product-manager">
         Product Manager
       </NativeSelectOption>

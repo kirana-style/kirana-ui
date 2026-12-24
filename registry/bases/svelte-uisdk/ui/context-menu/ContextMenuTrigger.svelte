@@ -19,6 +19,12 @@
 </script>
 
 <!-- A div, as Base UI's trigger: a region, not a button. -->
-<UisdkPart part={MenuContextTrigger} slotName="context-menu-trigger" tag="div" {...rest} sx={[contextMenu.trigger, className as Sx]}>
+<UisdkPart
+  part={MenuContextTrigger}
+  slotName="context-menu-trigger"
+  tag="div"
+  {...rest}
+  sx={[contextMenu.trigger, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

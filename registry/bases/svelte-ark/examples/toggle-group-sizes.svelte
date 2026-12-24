@@ -15,10 +15,8 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexColGap4}>
-    <ToggleGroup size="sm" defaultValue={['top']} variant="outline">
-      <ToggleGroupItem value="top" aria-label="Toggle top">
-        Top
-      </ToggleGroupItem>
+    <ToggleGroup size="sm" defaultValue={["top"]} variant="outline">
+      <ToggleGroupItem value="top" aria-label="Toggle top">Top</ToggleGroupItem>
       <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
         Bottom
       </ToggleGroupItem>
@@ -29,10 +27,8 @@
         Right
       </ToggleGroupItem>
     </ToggleGroup>
-    <ToggleGroup defaultValue={['top']} variant="outline">
-      <ToggleGroupItem value="top" aria-label="Toggle top">
-        Top
-      </ToggleGroupItem>
+    <ToggleGroup defaultValue={["top"]} variant="outline">
+      <ToggleGroupItem value="top" aria-label="Toggle top">Top</ToggleGroupItem>
       <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
         Bottom
       </ToggleGroupItem>

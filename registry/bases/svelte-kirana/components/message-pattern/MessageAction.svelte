@@ -4,7 +4,11 @@
   import { Button } from "../../ui/button"
   import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip"
 
-  let { label, children, ...rest }: {
+  let {
+    label,
+    children,
+    ...rest
+  }: {
     label: string
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -14,7 +18,13 @@
 <Tooltip>
   <TooltipTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} variant="ghost" size="icon-sm" aria-label={label} {...rest}>
+      <Button
+        {...props()}
+        variant="ghost"
+        size="icon-sm"
+        aria-label={label}
+        {...rest}
+      >
         {@render children?.()}
       </Button>
     {/snippet}

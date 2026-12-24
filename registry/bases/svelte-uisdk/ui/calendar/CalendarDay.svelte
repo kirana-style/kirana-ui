@@ -46,7 +46,10 @@
   })
   const range = $derived(mode === "range")
   // The day's text in a label, as the registry's Button labels its text (`button-label`).
-  const labels = textLabels("button-label", styleProps(buttonLabel).className ?? "")
+  const labels = textLabels(
+    "button-label",
+    styleProps(buttonLabel).className ?? ""
+  )
   const flag = (on: boolean) => (on ? "true" : undefined)
   // Focused as react-day-picker's `focused`: the day that has the focus.
   let focusedNow = $state(false)
@@ -59,7 +62,8 @@
     today: boolean
     outside: boolean
   }
-  const middle = (state: DayState) => state.inRange && !state.rangeStart && !state.rangeEnd
+  const middle = (state: DayState) =>
+    state.inRange && !state.rangeStart && !state.rangeEnd
 
   /**
    * The button's attributes: ui-sdk's (its focus, keys, labels and press) under day-picker's, which
@@ -100,10 +104,22 @@
 
 {#if hidden || beyond}
   <!-- Hidden, or past the dropdown's years: an empty cell, as day-picker's. -->
-  <td role="gridcell" data-day={value} data-hidden="true" class={className} sx={[calendar.day, calendar.hidden]}></td>
+  <td
+    role="gridcell"
+    data-day={value}
+    data-hidden="true"
+    class={className}
+    sx={[calendar.day, calendar.hidden]}
+  ></td>
 {:else}
   <CalendarDay {value}>
-    {#snippet render({ props, state }: { props: Record<PropertyKey, unknown>; state: DayState })}
+    {#snippet render({
+      props,
+      state,
+    }: {
+      props: Record<PropertyKey, unknown>
+      state: DayState
+    })}
       <td
         role="gridcell"
         data-day={value}

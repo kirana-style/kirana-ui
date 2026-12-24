@@ -77,7 +77,10 @@
   <MessageScrollerViewport>
     <MessageScrollerContent sx={styles.pCardSpacing}>
       {#each messages as message (message.id)}
-        <MessageScrollerItem messageId={message.id} scrollAnchor={message.role === "user"}>
+        <MessageScrollerItem
+          messageId={message.id}
+          scrollAnchor={message.role === "user"}
+        >
           <Message align={message.role === "user" ? "end" : "start"}>
             <MessageContent>
               <Bubble variant={message.role === "user" ? "muted" : "ghost"}>

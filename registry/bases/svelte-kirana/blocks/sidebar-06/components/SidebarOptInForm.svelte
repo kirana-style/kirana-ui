@@ -68,9 +68,7 @@
 
 <Card sx={[styles.sidebarOptInFormCard, className as Sx]} {...rest}>
   <CardHeader sx={styles.cardHeader}>
-    <CardTitle sx={styles.cardTitle}>
-      Subscribe to our newsletter
-    </CardTitle>
+    <CardTitle sx={styles.cardTitle}>Subscribe to our newsletter</CardTitle>
     <CardDescription>
       Opt-in to receive updates and news about the sidebar.
     </CardDescription>
@@ -79,9 +77,7 @@
     <form>
       <div sx={styles.sidebarOptInFormDiv}>
         <SidebarInput type="email" placeholder="Email" />
-        <Button sx={styles.sidebarOptInFormButton}>
-          Subscribe
-        </Button>
+        <Button sx={styles.sidebarOptInFormButton}>Subscribe</Button>
       </div>
     </form>
   </CardContent>

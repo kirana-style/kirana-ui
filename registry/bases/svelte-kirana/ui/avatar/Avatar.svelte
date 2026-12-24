@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<Avatar.Root data-slot="avatar" data-size={size} {...rest} sx={[avatar.root, className as Sx]}>
+<Avatar.Root
+  data-slot="avatar"
+  data-size={size}
+  {...rest}
+  sx={[avatar.root, className as Sx]}
+>
   {@render children?.()}
 </Avatar.Root>

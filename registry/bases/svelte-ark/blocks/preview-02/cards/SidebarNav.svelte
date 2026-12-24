@@ -80,38 +80,66 @@
       <Sidebar collapsible="none" sx={styles.sidebar}>
         <SidebarContent sx={styles.sidebarContent}>
           <SidebarGroup sx={styles.sidebarGroup}>
-            <SidebarGroupLabel>
-              Overview
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>Overview</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive>
-                    <IconPlaceholder lucide="LayoutDashboardIcon" tabler="IconLayoutDashboard" hugeicons="DashboardSquare01Icon" phosphor="SquaresFourIcon" remixicon="RiDashboardLine" />
+                    <IconPlaceholder
+                      lucide="LayoutDashboardIcon"
+                      tabler="IconLayoutDashboard"
+                      hugeicons="DashboardSquare01Icon"
+                      phosphor="SquaresFourIcon"
+                      remixicon="RiDashboardLine"
+                    />
                     Dashboard
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="ArrowLeftRightIcon" tabler="IconArrowsLeftRight" hugeicons="ArrowDataTransferHorizontalIcon" phosphor="ArrowsLeftRightIcon" remixicon="RiArrowLeftRightLine" />
+                    <IconPlaceholder
+                      lucide="ArrowLeftRightIcon"
+                      tabler="IconArrowsLeftRight"
+                      hugeicons="ArrowDataTransferHorizontalIcon"
+                      phosphor="ArrowsLeftRightIcon"
+                      remixicon="RiArrowLeftRightLine"
+                    />
                     Transactions
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="AnalyticsUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" />
+                    <IconPlaceholder
+                      lucide="TrendingUpIcon"
+                      tabler="IconTrendingUp"
+                      hugeicons="AnalyticsUpIcon"
+                      phosphor="TrendUpIcon"
+                      remixicon="RiLineChartLine"
+                    />
                     Investments
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="Building2Icon" tabler="IconBuildingBank" hugeicons="BankIcon" phosphor="BankIcon" remixicon="RiBankLine" />
+                    <IconPlaceholder
+                      lucide="Building2Icon"
+                      tabler="IconBuildingBank"
+                      hugeicons="BankIcon"
+                      phosphor="BankIcon"
+                      remixicon="RiBankLine"
+                    />
                     Accounts
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                    <IconPlaceholder
+                      lucide="PieChartIcon"
+                      tabler="IconChartPie"
+                      hugeicons="PieChartIcon"
+                      phosphor="ChartPieIcon"
+                      remixicon="RiPieChartLine"
+                    />
                     Spending
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -120,32 +148,54 @@
           </SidebarGroup>
           <SidebarSeparator sx={styles.sidebarSeparator} />
           <SidebarGroup sx={styles.sidebarGroup2}>
-            <SidebarGroupLabel>
-              Planning
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>Planning</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="TargetIcon" tabler="IconTarget" hugeicons="Target02Icon" phosphor="TargetIcon" remixicon="RiFocus3Line" />
+                    <IconPlaceholder
+                      lucide="TargetIcon"
+                      tabler="IconTarget"
+                      hugeicons="Target02Icon"
+                      phosphor="TargetIcon"
+                      remixicon="RiFocus3Line"
+                    />
                     Goals
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="WalletIcon" tabler="IconWallet" hugeicons="Wallet01Icon" phosphor="WalletIcon" remixicon="RiWalletLine" />
+                    <IconPlaceholder
+                      lucide="WalletIcon"
+                      tabler="IconWallet"
+                      hugeicons="Wallet01Icon"
+                      phosphor="WalletIcon"
+                      remixicon="RiWalletLine"
+                    />
                     Budget
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="FileBarChartIcon" tabler="IconReportAnalytics" hugeicons="ChartBarLineIcon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                    <IconPlaceholder
+                      lucide="FileBarChartIcon"
+                      tabler="IconReportAnalytics"
+                      hugeicons="ChartBarLineIcon"
+                      phosphor="ChartBarIcon"
+                      remixicon="RiBarChartLine"
+                    />
                     Reports
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="File02Icon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                    <IconPlaceholder
+                      lucide="FileTextIcon"
+                      tabler="IconFileText"
+                      hugeicons="File02Icon"
+                      phosphor="FileTextIcon"
+                      remixicon="RiFileTextLine"
+                    />
                     Documents
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -161,38 +211,66 @@
       <Sidebar collapsible="none" sx={styles.sidebar2}>
         <SidebarContent sx={styles.sidebarContent2}>
           <SidebarGroup sx={styles.sidebarGroup3}>
-            <SidebarGroupLabel>
-              Account
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>Account</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+                    <IconPlaceholder
+                      lucide="UserIcon"
+                      tabler="IconUser"
+                      hugeicons="UserIcon"
+                      phosphor="UserIcon"
+                      remixicon="RiUserLine"
+                    />
                     Profile
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive>
-                    <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+                    <IconPlaceholder
+                      lucide="CreditCardIcon"
+                      tabler="IconCreditCard"
+                      hugeicons="CreditCardIcon"
+                      phosphor="CreditCardIcon"
+                      remixicon="RiBankCardLine"
+                    />
                     Billing
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="Notification03Icon" phosphor="BellIcon" remixicon="RiBellLine" />
+                    <IconPlaceholder
+                      lucide="BellIcon"
+                      tabler="IconBell"
+                      hugeicons="Notification03Icon"
+                      phosphor="BellIcon"
+                      remixicon="RiBellLine"
+                    />
                     Notifications
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="ShieldIcon" tabler="IconShield" hugeicons="ShieldIcon" phosphor="ShieldIcon" remixicon="RiShieldLine" />
+                    <IconPlaceholder
+                      lucide="ShieldIcon"
+                      tabler="IconShield"
+                      hugeicons="ShieldIcon"
+                      phosphor="ShieldIcon"
+                      remixicon="RiShieldLine"
+                    />
                     Security
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="PaintbrushIcon" tabler="IconPalette" hugeicons="PaintBoardIcon" phosphor="PaletteIcon" remixicon="RiPaletteLine" />
+                    <IconPlaceholder
+                      lucide="PaintbrushIcon"
+                      tabler="IconPalette"
+                      hugeicons="PaintBoardIcon"
+                      phosphor="PaletteIcon"
+                      remixicon="RiPaletteLine"
+                    />
                     Appearance
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -201,32 +279,54 @@
           </SidebarGroup>
           <SidebarSeparator sx={styles.sidebarSeparator2} />
           <SidebarGroup sx={styles.sidebarGroup4}>
-            <SidebarGroupLabel>
-              Support
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>Support</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="CircleHelpIcon" tabler="IconHelp" hugeicons="HelpCircleIcon" phosphor="QuestionIcon" remixicon="RiQuestionLine" />
+                    <IconPlaceholder
+                      lucide="CircleHelpIcon"
+                      tabler="IconHelp"
+                      hugeicons="HelpCircleIcon"
+                      phosphor="QuestionIcon"
+                      remixicon="RiQuestionLine"
+                    />
                     Help Center
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="MessageSquareIcon" tabler="IconMessage" hugeicons="Message01Icon" phosphor="ChatIcon" remixicon="RiChat1Line" />
+                    <IconPlaceholder
+                      lucide="MessageSquareIcon"
+                      tabler="IconMessage"
+                      hugeicons="Message01Icon"
+                      phosphor="ChatIcon"
+                      remixicon="RiChat1Line"
+                    />
                     Contact Us
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="BookOpenIcon" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                    <IconPlaceholder
+                      lucide="BookOpenIcon"
+                      tabler="IconBook"
+                      hugeicons="BookOpen02Icon"
+                      phosphor="BookOpenIcon"
+                      remixicon="RiBookOpenLine"
+                    />
                     Documentation
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
-                    <IconPlaceholder lucide="ActivityIcon" tabler="IconActivity" hugeicons="ActivityIcon" phosphor="ActivityIcon" remixicon="RiPulseLine" />
+                    <IconPlaceholder
+                      lucide="ActivityIcon"
+                      tabler="IconActivity"
+                      hugeicons="ActivityIcon"
+                      phosphor="ActivityIcon"
+                      remixicon="RiPulseLine"
+                    />
                     Status
                   </SidebarMenuButton>
                 </SidebarMenuItem>

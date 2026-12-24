@@ -64,7 +64,11 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each files as node (node.path)}
-      <FileTreeNode node={node} selected={selected} onselect={(path: string) => (selected = path)} />
+      <FileTreeNode
+        {node}
+        {selected}
+        onselect={(path: string) => (selected = path)}
+      />
     {/each}
   </div>
 </div>

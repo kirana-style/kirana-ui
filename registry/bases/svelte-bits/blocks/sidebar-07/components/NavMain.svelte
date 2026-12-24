@@ -32,20 +32,24 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon?: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    } | undefined
-    isActive?: boolean | undefined
-    items?: {
-    title: string
-    url: string
-    }[] | undefined
+      title: string
+      url: string
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
+      isActive?: boolean | undefined
+      items?:
+        | {
+            title: string
+            url: string
+          }[]
+        | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -66,9 +70,7 @@
 </script>
 
 <SidebarGroup {...rest} sx={className as Sx}>
-  <SidebarGroupLabel>
-    Platform
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Platform</SidebarGroupLabel>
   <SidebarMenu>
     {#each items as item (item.title)}
       <Collapsible defaultOpen={item.isActive} sx={styles.section}>
@@ -83,7 +85,14 @@
                   <span>
                     {item.title}
                   </span>
-                  <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.chevron} />
+                  <IconPlaceholder
+                    lucide="ChevronRightIcon"
+                    tabler="IconChevronRight"
+                    hugeicons="ArrowRight01Icon"
+                    phosphor="CaretRightIcon"
+                    remixicon="RiArrowRightSLine"
+                    sx={styles.chevron}
+                  />
                 </SidebarMenuButton>
               {/snippet}
             </CollapsibleTrigger>

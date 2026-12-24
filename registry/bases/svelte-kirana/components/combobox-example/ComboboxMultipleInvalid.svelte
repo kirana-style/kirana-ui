@@ -17,7 +17,12 @@
     ComboboxList,
     ComboboxValue,
   } from "../../ui/combobox"
-  import { Field, FieldDescription, FieldError, FieldLabel } from "../../ui/field"
+  import {
+    Field,
+    FieldDescription,
+    FieldError,
+    FieldLabel,
+  } from "../../ui/field"
   import { space } from "../../../../core/scales"
 
   let {
@@ -45,12 +50,17 @@
 
 <Example title="Combobox Multiple Invalid" {...rest} sx={className as Sx}>
   <div sx={[styles.flexCol4, example.row]}>
-    <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0], frameworks[1]]}>
+    <Combobox
+      multiple
+      autoHighlight
+      items={frameworks}
+      defaultValue={[frameworks[0], frameworks[1]]}
+    >
       <ComboboxChips>
         <ComboboxValue>
           {#snippet children(values)}
             {#each values as value (value)}
-              <ComboboxChip value={value}>
+              <ComboboxChip {value}>
                 {value}
               </ComboboxChip>
             {/each}
@@ -59,9 +69,7 @@
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -72,26 +80,30 @@
       </ComboboxContent>
     </Combobox>
     <Field data-invalid="true">
-      <FieldLabel for="combobox-multiple-invalid">
-        Frameworks
-      </FieldLabel>
-      <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0], frameworks[1], frameworks[2]]}>
+      <FieldLabel for="combobox-multiple-invalid">Frameworks</FieldLabel>
+      <Combobox
+        multiple
+        autoHighlight
+        items={frameworks}
+        defaultValue={[frameworks[0], frameworks[1], frameworks[2]]}
+      >
         <ComboboxChips>
           <ComboboxValue>
             {#snippet children(values)}
               {#each values as value (value)}
-                <ComboboxChip value={value}>
+                <ComboboxChip {value}>
                   {value}
                 </ComboboxChip>
               {/each}
-              <ComboboxChipsInput id="combobox-multiple-invalid" aria-invalid="true" />
+              <ComboboxChipsInput
+                id="combobox-multiple-invalid"
+                aria-invalid="true"
+              />
             {/snippet}
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent>
-          <ComboboxEmpty>
-            No items found.
-          </ComboboxEmpty>
+          <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
             {#snippet children({ item })}
               <ComboboxItem value={item}>
@@ -101,10 +113,8 @@
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription>
-        Please select at least one framework.
-      </FieldDescription>
-      <FieldError errors={[{ message: 'This field is required.' }]} />
+      <FieldDescription>Please select at least one framework.</FieldDescription>
+      <FieldError errors={[{ message: "This field is required." }]} />
     </Field>
   </div>
 </Example>

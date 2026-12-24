@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<span data-slot="command-shortcut" {...rest} class={className} sx={command.shortcut}>
+<span
+  data-slot="command-shortcut"
+  {...rest}
+  class={className}
+  sx={command.shortcut}
+>
   {@render children?.()}
 </span>

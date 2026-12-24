@@ -111,7 +111,9 @@
             x: "browser",
             y: "visitors",
             text: (row) =>
-              String(chartConfig[row.browser as keyof typeof chartConfig].label),
+              String(
+                chartConfig[row.browser as keyof typeof chartConfig].label
+              ),
             dy: -16,
             fill: theme.foreground,
             fontSize: 12,
@@ -147,15 +149,16 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Line Chart - Custom Label
-    </CardTitle>
-    <CardDescription>
-      January - June 2024
-    </CardDescription>
+    <CardTitle>Line Chart - Custom Label</CardTitle>
+    <CardDescription>January - June 2024</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Visitors by browser" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Visitors by browser"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="line" nameKey="visitors" hideLabel />
       {/snippet}
@@ -164,10 +167,15 @@
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      Showing total visitors for the last 6 months
-    </div>
+    <div sx={styles.note}>Showing total visitors for the last 6 months</div>
   </CardFooter>
 </Card>

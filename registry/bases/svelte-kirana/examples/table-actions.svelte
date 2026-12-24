@@ -35,116 +35,113 @@
   <Table>
     <TableHeader>
       <TableRow>
-        <TableHead>
-          Product
-        </TableHead>
-        <TableHead>
-          Price
-        </TableHead>
-        <TableHead sx={styles.end}>
-          Actions
-        </TableHead>
+        <TableHead>Product</TableHead>
+        <TableHead>Price</TableHead>
+        <TableHead sx={styles.end}>Actions</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
       <TableRow>
-        <TableCell sx={styles.medium}>
-          Wireless Mouse
-        </TableCell>
-        <TableCell>
-          $29.99
-        </TableCell>
+        <TableCell sx={styles.medium}>Wireless Mouse</TableCell>
+        <TableCell>$29.99</TableCell>
         <TableCell sx={styles.end}>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                  <span sx={visuallyHidden}>
-                    Open menu
-                  </span>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="ghost"
+                  size="icon"
+                  sx={styles.more}
+                >
+                  <IconPlaceholder
+                    lucide="MoreHorizontalIcon"
+                    tabler="IconDots"
+                    hugeicons="MoreHorizontalCircle01Icon"
+                    phosphor="DotsThreeOutlineIcon"
+                    remixicon="RiMoreLine"
+                  />
+                  <span sx={visuallyHidden}>Open menu</span>
                 </Button>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Duplicate
-              </DropdownMenuItem>
+              <DropdownMenuItem>Edit</DropdownMenuItem>
+              <DropdownMenuItem>Duplicate</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">
-                Delete
-              </DropdownMenuItem>
+              <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>
       </TableRow>
       <TableRow>
-        <TableCell sx={styles.medium}>
-          Mechanical Keyboard
-        </TableCell>
-        <TableCell>
-          $129.99
-        </TableCell>
+        <TableCell sx={styles.medium}>Mechanical Keyboard</TableCell>
+        <TableCell>$129.99</TableCell>
         <TableCell sx={styles.end}>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                  <span sx={visuallyHidden}>
-                    Open menu
-                  </span>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="ghost"
+                  size="icon"
+                  sx={styles.more}
+                >
+                  <IconPlaceholder
+                    lucide="MoreHorizontalIcon"
+                    tabler="IconDots"
+                    hugeicons="MoreHorizontalCircle01Icon"
+                    phosphor="DotsThreeOutlineIcon"
+                    remixicon="RiMoreLine"
+                  />
+                  <span sx={visuallyHidden}>Open menu</span>
                 </Button>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Duplicate
-              </DropdownMenuItem>
+              <DropdownMenuItem>Edit</DropdownMenuItem>
+              <DropdownMenuItem>Duplicate</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">
-                Delete
-              </DropdownMenuItem>
+              <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>
       </TableRow>
       <TableRow>
-        <TableCell sx={styles.medium}>
-          USB-C Hub
-        </TableCell>
-        <TableCell>
-          $49.99
-        </TableCell>
+        <TableCell sx={styles.medium}>USB-C Hub</TableCell>
+        <TableCell>$49.99</TableCell>
         <TableCell sx={styles.end}>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.more}>
-                  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-                  <span sx={visuallyHidden}>
-                    Open menu
-                  </span>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="ghost"
+                  size="icon"
+                  sx={styles.more}
+                >
+                  <IconPlaceholder
+                    lucide="MoreHorizontalIcon"
+                    tabler="IconDots"
+                    hugeicons="MoreHorizontalCircle01Icon"
+                    phosphor="DotsThreeOutlineIcon"
+                    remixicon="RiMoreLine"
+                  />
+                  <span sx={visuallyHidden}>Open menu</span>
                 </Button>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Duplicate
-              </DropdownMenuItem>
+              <DropdownMenuItem>Edit</DropdownMenuItem>
+              <DropdownMenuItem>Duplicate</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive">
-                Delete
-              </DropdownMenuItem>
+              <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>

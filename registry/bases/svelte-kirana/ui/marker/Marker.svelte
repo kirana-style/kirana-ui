@@ -10,7 +10,8 @@
   import { marker } from "../../../../styles/marker.styles"
 
   let {
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -30,6 +31,13 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="div" data-slot="marker" data-variant={variant} {...rest} sx={[marker.scope, marker.root({ variant }), className as Sx]} child={asChild && composed}>
+<Primitive
+  as="div"
+  data-slot="marker"
+  data-variant={variant}
+  {...rest}
+  sx={[marker.scope, marker.root({ variant }), className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

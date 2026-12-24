@@ -33,26 +33,50 @@
   <ButtonGroup sx={styles.radius9999Rem}>
     <ButtonGroup>
       <Button variant="outline" size="icon">
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </Button>
     </ButtonGroup>
     <ButtonGroup>
       <InputGroup>
-        <InputGroupInput placeholder={
-              voiceEnabled ? 'Record and send audio...' : 'Send a message...'
-            } disabled={voiceEnabled} />
+        <InputGroupInput
+          placeholder={
+            voiceEnabled ? "Record and send audio..." : "Send a message..."
+          }
+          disabled={voiceEnabled}
+        />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger>
               {#snippet asChild(props)}
-                <InputGroupButton {...props()} class={props().class} style={props().style} onclick={() => { voiceEnabled = !voiceEnabled }} size="icon-xs" data-active={voiceEnabled} sx={styles.dataActiveTrueBgOrange10} aria-pressed={voiceEnabled}>
-                  <IconPlaceholder lucide="AudioLinesIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                <InputGroupButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  onclick={() => {
+                    voiceEnabled = !voiceEnabled
+                  }}
+                  size="icon-xs"
+                  data-active={voiceEnabled}
+                  sx={styles.dataActiveTrueBgOrange10}
+                  aria-pressed={voiceEnabled}
+                >
+                  <IconPlaceholder
+                    lucide="AudioLinesIcon"
+                    tabler="IconWaveSine"
+                    hugeicons="AudioWave01Icon"
+                    phosphor="WaveformIcon"
+                    remixicon="RiPulseLine"
+                  />
                 </InputGroupButton>
               {/snippet}
             </TooltipTrigger>
-            <TooltipContent>
-              Voice Mode
-            </TooltipContent>
+            <TooltipContent>Voice Mode</TooltipContent>
           </Tooltip>
         </InputGroupAddon>
       </InputGroup>

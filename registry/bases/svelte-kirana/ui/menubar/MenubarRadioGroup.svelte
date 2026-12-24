@@ -21,6 +21,11 @@
   } = $props()
 </script>
 
-<DropdownMenuRadioGroup data-slot="menubar-radio-group" bind:value {...rest} sx={className as Sx}>
+<DropdownMenuRadioGroup
+  data-slot="menubar-radio-group"
+  bind:value
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DropdownMenuRadioGroup>

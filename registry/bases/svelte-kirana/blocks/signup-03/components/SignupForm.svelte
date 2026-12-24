@@ -67,9 +67,7 @@
 <div class={className} sx={styles.signupFormDiv} {...rest}>
   <Card>
     <CardHeader sx={styles.cardHeader}>
-      <CardTitle sx={styles.cardTitle}>
-        Create your account
-      </CardTitle>
+      <CardTitle sx={styles.cardTitle}>Create your account</CardTitle>
       <CardDescription>
         Enter your email below to create your account
       </CardDescription>
@@ -78,29 +76,26 @@
       <form>
         <FieldGroup>
           <Field>
-            <FieldLabel for="name">
-              Full Name
-            </FieldLabel>
+            <FieldLabel for="name">Full Name</FieldLabel>
             <Input id="name" type="text" placeholder="John Doe" required />
           </Field>
           <Field>
-            <FieldLabel for="email">
-              Email
-            </FieldLabel>
-            <Input id="email" type="email" placeholder="m@example.com" required />
+            <FieldLabel for="email">Email</FieldLabel>
+            <Input
+              id="email"
+              type="email"
+              placeholder="m@example.com"
+              required
+            />
           </Field>
           <Field>
             <Field sx={styles.signupFormField}>
               <Field>
-                <FieldLabel for="password">
-                  Password
-                </FieldLabel>
+                <FieldLabel for="password">Password</FieldLabel>
                 <Input id="password" type="password" required />
               </Field>
               <Field>
-                <FieldLabel for="confirm-password">
-                  Confirm Password
-                </FieldLabel>
+                <FieldLabel for="confirm-password">Confirm Password</FieldLabel>
                 <Input id="confirm-password" type="password" required />
               </Field>
             </Field>
@@ -109,14 +104,10 @@
             </FieldDescription>
           </Field>
           <Field>
-            <Button type="submit">
-              Create Account
-            </Button>
+            <Button type="submit">Create Account</Button>
             <FieldDescription sx={styles.fieldDescription}>
               Already have an account?
-              <a href="#">
-                Sign in
-              </a>
+              <a href="#">Sign in</a>
             </FieldDescription>
           </Field>
         </FieldGroup>
@@ -125,13 +116,9 @@
   </Card>
   <FieldDescription sx={styles.fieldDescription2}>
     By clicking continue, you agree to our
-    <a href="#">
-      Terms of Service
-    </a>
+    <a href="#">Terms of Service</a>
     and
-    <a href="#">
-      Privacy Policy
-    </a>
+    <a href="#">Privacy Policy</a>
     .
   </FieldDescription>
 </div>

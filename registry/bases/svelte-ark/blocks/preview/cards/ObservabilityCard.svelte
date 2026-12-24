@@ -47,22 +47,31 @@
 
 <Card sx={styles.card}>
   <div sx={styles.div}></div>
-  <img src={'/scenes/highlands-800.webp'} alt="The highlands at sunrise, from Kirana UI's scenery" title="The highlands at sunrise, from Kirana UI's scenery" sx={styles.img} />
+  <img
+    src={"/scenes/highlands-800.webp"}
+    alt="The highlands at sunrise, from Kirana UI's scenery"
+    title="The highlands at sunrise, from Kirana UI's scenery"
+    sx={styles.img}
+  />
   <CardHeader>
-    <CardTitle>
-      Observability Plus is replacing Monitoring
-    </CardTitle>
+    <CardTitle>Observability Plus is replacing Monitoring</CardTitle>
     <CardDescription>
-      Switch to the improved way to explore your data, with natural language. Monitoring will no longer be available on the Pro plan in November, 2025
+      Switch to the improved way to explore your data, with natural language.
+      Monitoring will no longer be available on the Pro plan in November, 2025
     </CardDescription>
   </CardHeader>
   <CardFooter>
     <Button>
       Create Query
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" data-icon="inline-end" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+        data-icon="inline-end"
+      />
     </Button>
-    <Badge variant="secondary" sx={styles.badge}>
-      Warning
-    </Badge>
+    <Badge variant="secondary" sx={styles.badge}>Warning</Badge>
   </CardFooter>
 </Card>

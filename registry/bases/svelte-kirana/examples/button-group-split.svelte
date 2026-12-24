@@ -7,12 +7,16 @@
 
 <div sx={page.example}>
   <ButtonGroup>
-    <Button variant="secondary">
-      Button
-    </Button>
+    <Button variant="secondary">Button</Button>
     <ButtonGroupSeparator />
     <Button size="icon" variant="secondary">
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+      />
     </Button>
   </ButtonGroup>
 </div>

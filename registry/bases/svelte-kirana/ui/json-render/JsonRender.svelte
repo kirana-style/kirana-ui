@@ -21,7 +21,11 @@
   } = $props()
 </script>
 
-<JsonUIProvider {registry} {...(spec?.state === undefined ? {} : { initialState: spec.state })} {...provider}>
+<JsonUIProvider
+  {registry}
+  {...spec?.state === undefined ? {} : { initialState: spec.state }}
+  {...provider}
+>
   <div data-slot="json-render" sx={jsonRender.surface}>
     <Renderer {spec} {registry} {loading} />
   </div>

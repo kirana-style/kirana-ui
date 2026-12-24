@@ -26,19 +26,21 @@
   <Empty sx={styles.borderBorderDashed}>
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <IconPlaceholder lucide="CloudIcon" tabler="IconCloud" hugeicons="CloudUploadIcon" phosphor="CloudIcon" remixicon="RiCloudLine" />
+        <IconPlaceholder
+          lucide="CloudIcon"
+          tabler="IconCloud"
+          hugeicons="CloudUploadIcon"
+          phosphor="CloudIcon"
+          remixicon="RiCloudLine"
+        />
       </EmptyMedia>
-      <EmptyTitle>
-        Cloud Storage Empty
-      </EmptyTitle>
+      <EmptyTitle>Cloud Storage Empty</EmptyTitle>
       <EmptyDescription>
         Upload files to your cloud storage to access them anywhere.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent>
-      <Button variant="outline" size="sm">
-        Upload Files
-      </Button>
+      <Button variant="outline" size="sm">Upload Files</Button>
     </EmptyContent>
   </Empty>
 </div>

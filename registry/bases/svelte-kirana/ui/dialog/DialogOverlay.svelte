@@ -17,4 +17,8 @@
   } = $props()
 </script>
 
-<Dialog.Backdrop data-slot="dialog-overlay" {...rest} sx={[backdropMotion, dialog.overlay, className as Sx]} />
+<Dialog.Backdrop
+  data-slot="dialog-overlay"
+  {...rest}
+  sx={[backdropMotion, dialog.overlay, className as Sx]}
+/>

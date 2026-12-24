@@ -50,56 +50,41 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Upcoming Payments
-    </CardTitle>
-    <CardDescription>
-      Select a date to view scheduled payments.
-    </CardDescription>
+    <CardTitle>Upcoming Payments</CardTitle>
+    <CardDescription>Select a date to view scheduled payments.</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <Item variant="outline" sx={styles.item}>
-      <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} sx={styles.calendar} />
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        sx={styles.calendar}
+      />
     </Item>
     <ItemGroup sx={styles.itemGroup}>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>
-            Netflix Subscription
-          </ItemTitle>
-          <ItemDescription>
-            Apr 15, 2024
-          </ItemDescription>
+          <ItemTitle>Netflix Subscription</ItemTitle>
+          <ItemDescription>Apr 15, 2024</ItemDescription>
         </ItemContent>
-        <Badge variant="secondary">
-          $19.99
-        </Badge>
+        <Badge variant="secondary">$19.99</Badge>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>
-            Rent Payment
-          </ItemTitle>
-          <ItemDescription>
-            Apr 1, 2024
-          </ItemDescription>
+          <ItemTitle>Rent Payment</ItemTitle>
+          <ItemDescription>Apr 1, 2024</ItemDescription>
         </ItemContent>
-        <Badge variant="secondary">
-          $2,400.00
-        </Badge>
+        <Badge variant="secondary">$2,400.00</Badge>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>
-            Auto Insurance
-          </ItemTitle>
-          <ItemDescription>
-            Apr 22, 2024
-          </ItemDescription>
+          <ItemTitle>Auto Insurance</ItemTitle>
+          <ItemDescription>Apr 22, 2024</ItemDescription>
         </ItemContent>
-        <Badge variant="secondary">
-          $186.00
-        </Badge>
+        <Badge variant="secondary">$186.00</Badge>
       </Item>
     </ItemGroup>
   </CardContent>

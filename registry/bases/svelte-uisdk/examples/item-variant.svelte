@@ -26,12 +26,16 @@
   <div sx={styles.flexWFullMaxWMdFlexColGa}>
     <Item>
       <ItemMedia variant="icon">
-        <IconPlaceholder lucide="InboxIcon" tabler="IconInbox" hugeicons="InboxIcon" phosphor="TrayIcon" remixicon="RiInboxLine" />
+        <IconPlaceholder
+          lucide="InboxIcon"
+          tabler="IconInbox"
+          hugeicons="InboxIcon"
+          phosphor="TrayIcon"
+          remixicon="RiInboxLine"
+        />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          Default Variant
-        </ItemTitle>
+        <ItemTitle>Default Variant</ItemTitle>
         <ItemDescription>
           Transparent background with no border.
         </ItemDescription>
@@ -39,25 +43,31 @@
     </Item>
     <Item variant="outline">
       <ItemMedia variant="icon">
-        <IconPlaceholder lucide="InboxIcon" tabler="IconInbox" hugeicons="InboxIcon" phosphor="TrayIcon" remixicon="RiInboxLine" />
+        <IconPlaceholder
+          lucide="InboxIcon"
+          tabler="IconInbox"
+          hugeicons="InboxIcon"
+          phosphor="TrayIcon"
+          remixicon="RiInboxLine"
+        />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          Outline Variant
-        </ItemTitle>
-        <ItemDescription>
-          Outlined style with a visible border.
-        </ItemDescription>
+        <ItemTitle>Outline Variant</ItemTitle>
+        <ItemDescription>Outlined style with a visible border.</ItemDescription>
       </ItemContent>
     </Item>
     <Item variant="muted">
       <ItemMedia variant="icon">
-        <IconPlaceholder lucide="InboxIcon" tabler="IconInbox" hugeicons="InboxIcon" phosphor="TrayIcon" remixicon="RiInboxLine" />
+        <IconPlaceholder
+          lucide="InboxIcon"
+          tabler="IconInbox"
+          hugeicons="InboxIcon"
+          phosphor="TrayIcon"
+          remixicon="RiInboxLine"
+        />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          Muted Variant
-        </ItemTitle>
+        <ItemTitle>Muted Variant</ItemTitle>
         <ItemDescription>
           Muted background for secondary content.
         </ItemDescription>

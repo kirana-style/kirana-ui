@@ -13,7 +13,11 @@
     BreadcrumbSeparator,
   } from "../../ui/breadcrumb"
   import { Separator } from "../../ui/separator"
-  import { SidebarInset, SidebarProvider, SidebarTrigger } from "../../ui/sidebar"
+  import {
+    SidebarInset,
+    SidebarProvider,
+    SidebarTrigger,
+  } from "../../ui/sidebar"
   import AppSidebar from "./components/AppSidebar.svelte"
 
   const styles = {
@@ -79,15 +83,11 @@
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem sx={styles.wide}>
-              <BreadcrumbLink href="#">
-                Build Your Application
-              </BreadcrumbLink>
+              <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator sx={styles.wide} />
             <BreadcrumbItem>
-              <BreadcrumbPage>
-                Data Fetching
-              </BreadcrumbPage>
+              <BreadcrumbPage>Data Fetching</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

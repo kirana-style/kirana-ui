@@ -216,8 +216,21 @@
               <Tooltip>
                 <TooltipTrigger>
                   {#snippet asChild(props)}
-                    <Button {...props()} variant="outline" size="icon" aria-label="Reset context example" disabled={isBusy} onclick={reset}>
-                      <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                    <Button
+                      {...props()}
+                      variant="outline"
+                      size="icon"
+                      aria-label="Reset context example"
+                      disabled={isBusy}
+                      onclick={reset}
+                    >
+                      <IconPlaceholder
+                        lucide="RotateCwIcon"
+                        tabler="IconRotateClockwise2"
+                        hugeicons="Rotate01Icon"
+                        phosphor="ArrowClockwiseIcon"
+                        remixicon="RiRefreshLine"
+                      />
                     </Button>
                   {/snippet}
                 </TooltipTrigger>
@@ -230,9 +243,15 @@
           <CardContent sx={styles.cardContent}>
             <MessageScroller>
               <MessageScrollerViewport>
-                <MessageScrollerContent aria-busy={isBusy} sx={styles.messageScrollerContent}>
+                <MessageScrollerContent
+                  aria-busy={isBusy}
+                  sx={styles.messageScrollerContent}
+                >
                   {#each conversation.messages as message (message.id)}
-                    <MessageAnimated {message} scrollAnchor={message.role === "user"} />
+                    <MessageAnimated
+                      {message}
+                      scrollAnchor={message.role === "user"}
+                    />
                   {/each}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -257,27 +276,69 @@
                   <DropdownMenu>
                     <DropdownMenuTrigger>
                       {#snippet asChild(props)}
-                        <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add files" type="button" size="icon-sm" variant="outline">
-                          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                        <InputGroupButton
+                          {...props()}
+                          class={props().class}
+                          style={props().style}
+                          aria-label="Add files"
+                          type="button"
+                          size="icon-sm"
+                          variant="outline"
+                        >
+                          <IconPlaceholder
+                            lucide="PlusIcon"
+                            tabler="IconPlus"
+                            hugeicons="PlusSignIcon"
+                            phosphor="PlusIcon"
+                            remixicon="RiAddLine"
+                          />
                         </InputGroupButton>
                       {/snippet}
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                    <DropdownMenuContent
+                      align="start"
+                      side="top"
+                      sx={styles.dropdownMenuContent}
+                    >
                       <DropdownMenuItem>
-                        <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                        <IconPlaceholder
+                          lucide="PaperclipIcon"
+                          tabler="IconPaperclip"
+                          hugeicons="AttachmentIcon"
+                          phosphor="PaperclipIcon"
+                          remixicon="RiAttachmentLine"
+                        />
                         Add Photos & Files
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
-                        <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="ImageIcon" phosphor="ImageIcon" remixicon="RiImageLine" />
+                        <IconPlaceholder
+                          lucide="ImageIcon"
+                          tabler="IconPhoto"
+                          hugeicons="ImageIcon"
+                          phosphor="ImageIcon"
+                          remixicon="RiImageLine"
+                        />
                         Create Image
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                        <IconPlaceholder
+                          lucide="TelescopeIcon"
+                          tabler="IconTelescope"
+                          hugeicons="Telescope01Icon"
+                          phosphor="BinocularsIcon"
+                          remixicon="RiSearchEyeLine"
+                        />
                         Deep Research
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                        <IconPlaceholder
+                          lucide="GlobeIcon"
+                          tabler="IconGlobe"
+                          hugeicons="Globe02Icon"
+                          phosphor="GlobeIcon"
+                          remixicon="RiGlobeLine"
+                        />
                         Web Search
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -291,7 +352,9 @@
                       max={128}
                       step={1}
                       disabled={isBusy}
-                      onValueChange={(details: { value: number | number[] }) => {
+                      onValueChange={(details: {
+                        value: number | number[]
+                      }) => {
                         const nextValue = Array.isArray(details.value)
                           ? details.value[0]
                           : details.value
@@ -299,8 +362,20 @@
                       }}
                     />
                   </div>
-                  <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || isBusy} sx={styles.inputGroupButton}>
-                    <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+                  <InputGroupButton
+                    type="submit"
+                    variant="default"
+                    size="icon-sm"
+                    disabled={!nextMessage || isBusy}
+                    sx={styles.inputGroupButton}
+                  >
+                    <IconPlaceholder
+                      lucide="ArrowUpIcon"
+                      tabler="IconArrowUp"
+                      hugeicons="ArrowUp02Icon"
+                      phosphor="ArrowUpIcon"
+                      remixicon="RiArrowUpLine"
+                    />
                     <span sx={styles.span4}>Send</span>
                   </InputGroupButton>
                 </InputGroupAddon>

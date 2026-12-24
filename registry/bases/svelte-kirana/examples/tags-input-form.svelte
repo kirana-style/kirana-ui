@@ -29,11 +29,21 @@
   <form sx={styles.form} onsubmit={submit}>
     <Field>
       <FieldLabel for="tags-input-recipients">Recipients</FieldLabel>
-      <TagsInput name="recipients" required defaultValue={["ada@example.com"]} validate={(text: string) => text.includes("@")}>
-        <TagsInputInput id="tags-input-recipients" placeholder="Add an email address" />
+      <TagsInput
+        name="recipients"
+        required
+        defaultValue={["ada@example.com"]}
+        validate={(text: string) => text.includes("@")}
+      >
+        <TagsInputInput
+          id="tags-input-recipients"
+          placeholder="Add an email address"
+        />
       </TagsInput>
       <FieldDescription>
-        {sent === null ? "Press Enter or type a comma after each address." : `Sent to ${sent.join(", ")}.`}
+        {sent === null
+          ? "Press Enter or type a comma after each address."
+          : `Sent to ${sent.join(", ")}.`}
       </FieldDescription>
     </Field>
     <Button type="submit">Send invitation</Button>

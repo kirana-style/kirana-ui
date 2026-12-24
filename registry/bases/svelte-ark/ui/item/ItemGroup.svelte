@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<div data-slot="item-group" role="list" {...rest} class={className} sx={item.group}>
+<div
+  data-slot="item-group"
+  role="list"
+  {...rest}
+  class={className}
+  sx={item.group}
+>
   {@render children?.()}
 </div>

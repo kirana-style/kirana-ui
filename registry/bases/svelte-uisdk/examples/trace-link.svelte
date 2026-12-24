@@ -16,29 +16,53 @@
     <a href="#link">
       <TraceLine>
         <TraceIcon>
-          <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+          <IconPlaceholder
+            lucide="FileTextIcon"
+            tabler="IconFileText"
+            hugeicons="FileIcon"
+            phosphor="FileTextIcon"
+            remixicon="RiFileTextLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Read apps/v4/lib/docs.ts
-        </TraceTitle>
+        <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
         <TraceIcon>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+          />
         </TraceIcon>
       </TraceLine>
     </a>
-    <a href="https://docs.astro.build/en/install-and-setup/" target="_blank" rel="noreferrer">
+    <a
+      href="https://docs.astro.build/en/install-and-setup/"
+      target="_blank"
+      rel="noreferrer"
+    >
       <TraceLine>
         <TraceIcon>
-          <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+          <IconPlaceholder
+            lucide="GlobeIcon"
+            tabler="IconGlobe"
+            hugeicons="Globe02Icon"
+            phosphor="GlobeIcon"
+            remixicon="RiGlobeLine"
+          />
         </TraceIcon>
         <TraceTitle>
           Install Astro | docs.astro.build
-          <span sx={visuallyHidden}>
-            (opens in a new tab)
-          </span>
+          <span sx={visuallyHidden}>(opens in a new tab)</span>
         </TraceTitle>
         <TraceIcon>
-          <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+          <IconPlaceholder
+            lucide="ArrowUpRightIcon"
+            tabler="IconArrowUpRight"
+            hugeicons="ArrowUpRightIcon"
+            phosphor="ArrowUpRightIcon"
+            remixicon="RiArrowRightUpLine"
+          />
         </TraceIcon>
       </TraceLine>
     </a>

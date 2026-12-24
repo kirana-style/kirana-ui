@@ -35,12 +35,28 @@
   })
 </script>
 
-<SelectTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, select.triggerArk, className as Sx]}>
+<SelectTrigger
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="select-trigger"
+  data-size={size}
+  {...rest}
+  sx={[select.trigger, select.triggerArk, className as Sx]}
+>
   {@render children?.()}
   <SelectIndicator>
     {#snippet asChild(props)}
       <!-- Ark's props as a record: an installed icon's own prop types (lucide's `color`) refuse Ark's nullable attributes, and its class as the string Ark writes: Tabler's, Hugeicons' and Phosphor's icons take no `ClassValue`. -->
-      <IconPlaceholder {...(props() as Record<string, unknown>)} class={props().class as string | undefined} style={props().style} lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={select.triggerIcon} />
+      <IconPlaceholder
+        {...props() as Record<string, unknown>}
+        class={props().class as string | undefined}
+        style={props().style}
+        lucide="ChevronDownIcon"
+        tabler="IconSelector"
+        hugeicons="UnfoldMoreIcon"
+        phosphor="CaretDownIcon"
+        remixicon="RiArrowDownSLine"
+        sx={select.triggerIcon}
+      />
     {/snippet}
   </SelectIndicator>
 </SelectTrigger>

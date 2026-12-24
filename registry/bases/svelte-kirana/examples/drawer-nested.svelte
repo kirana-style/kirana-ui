@@ -32,23 +32,21 @@
 
   const isMobile = useIsMobile()
 
-  const swipeDirection = $derived.by(() => (isMobile.current ? "down" : "right"))
+  const swipeDirection = $derived.by(() =>
+    isMobile.current ? "down" : "right"
+  )
 </script>
 
 <div sx={page.example}>
-  <Drawer showSwipeHandle={isMobile.current} swipeDirection={swipeDirection}>
+  <Drawer showSwipeHandle={isMobile.current} {swipeDirection}>
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="secondary">
-          Open Drawer
-        </Button>
+        <Button {...props()} variant="secondary">Open Drawer</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Drawer
-        </DrawerTitle>
+        <DrawerTitle>Drawer</DrawerTitle>
         <DrawerDescription>
           Open another drawer from the same direction.
         </DrawerDescription>
@@ -57,19 +55,15 @@
         <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
       </div>
       <DrawerFooter>
-        <Drawer showSwipeHandle={isMobile.current} swipeDirection={swipeDirection}>
+        <Drawer showSwipeHandle={isMobile.current} {swipeDirection}>
           <DrawerTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Open Nested Drawer
-              </Button>
+              <Button {...props()} variant="outline">Open Nested Drawer</Button>
             {/snippet}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>
-                Nested Drawer
-              </DrawerTitle>
+              <DrawerTitle>Nested Drawer</DrawerTitle>
               <DrawerDescription>
                 The parent drawer stays mounted behind this one.
               </DrawerDescription>
@@ -78,7 +72,7 @@
               <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
             </div>
             <DrawerFooter>
-              <Drawer showSwipeHandle={isMobile.current} swipeDirection={swipeDirection}>
+              <Drawer showSwipeHandle={isMobile.current} {swipeDirection}>
                 <DrawerTrigger>
                   {#snippet asChild(props)}
                     <Button {...props()} variant="outline">
@@ -88,9 +82,7 @@
                 </DrawerTrigger>
                 <DrawerContent>
                   <DrawerHeader>
-                    <DrawerTitle>
-                      Third Drawer
-                    </DrawerTitle>
+                    <DrawerTitle>Third Drawer</DrawerTitle>
                     <DrawerDescription>
                       Two drawers are stacked behind this one.
                     </DrawerDescription>
@@ -99,7 +91,7 @@
                     <div sx={styles.bgMutedGroupDataSwipeAxi}></div>
                   </div>
                   <DrawerFooter>
-                    <Drawer showSwipeHandle={isMobile.current} swipeDirection={swipeDirection}>
+                    <Drawer showSwipeHandle={isMobile.current} {swipeDirection}>
                       <DrawerTrigger>
                         {#snippet asChild(props)}
                           <Button {...props()} variant="outline">
@@ -109,9 +101,7 @@
                       </DrawerTrigger>
                       <DrawerContent>
                         <DrawerHeader>
-                          <DrawerTitle>
-                            Fourth Drawer
-                          </DrawerTitle>
+                          <DrawerTitle>Fourth Drawer</DrawerTitle>
                           <DrawerDescription>
                             This is the frontmost drawer in the stack.
                           </DrawerDescription>
@@ -132,9 +122,7 @@
                     </Drawer>
                     <DrawerClose>
                       {#snippet asChild(props)}
-                        <Button {...props()} variant="outline">
-                          Close
-                        </Button>
+                        <Button {...props()} variant="outline">Close</Button>
                       {/snippet}
                     </DrawerClose>
                   </DrawerFooter>
@@ -142,9 +130,7 @@
               </Drawer>
               <DrawerClose>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline">
-                    Close
-                  </Button>
+                  <Button {...props()} variant="outline">Close</Button>
                 {/snippet}
               </DrawerClose>
             </DrawerFooter>
@@ -152,9 +138,7 @@
         </Drawer>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Close
-            </Button>
+            <Button {...props()} variant="outline">Close</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

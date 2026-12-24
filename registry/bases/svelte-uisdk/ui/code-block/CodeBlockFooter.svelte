@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<div data-slot="code-block-footer" {...rest} class={className} sx={codeBlock.footer}>
+<div
+  data-slot="code-block-footer"
+  {...rest}
+  class={className}
+  sx={codeBlock.footer}
+>
   {@render children?.()}
 </div>

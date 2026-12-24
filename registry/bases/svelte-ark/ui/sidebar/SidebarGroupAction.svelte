@@ -14,7 +14,6 @@
     children,
     ...rest
   }: {
-  
     asChild?: Snippet<[PropsFn<"button">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -22,6 +21,13 @@
   } = $props()
 </script>
 
-<Ark as="button" data-slot="sidebar-group-action" data-sidebar="group-action" {...rest} sx={[sidebar.groupAction, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="button"
+  data-slot="sidebar-group-action"
+  data-sidebar="group-action"
+  {...rest}
+  sx={[sidebar.groupAction, className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

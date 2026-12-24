@@ -39,18 +39,15 @@
   <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open Snap Drawer
-        </Button>
+        <Button {...props()} variant="outline">Open Snap Drawer</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Snap points
-        </DrawerTitle>
+        <DrawerTitle>Snap points</DrawerTitle>
         <DrawerDescription>
-          Drag the drawer to snap between a compact peek and a near full-height view.
+          Drag the drawer to snap between a compact peek and a near full-height
+          view.
         </DrawerDescription>
       </DrawerHeader>
       <div sx={styles.flex1P4}>
@@ -59,9 +56,7 @@
       <DrawerFooter>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()}>
-              Close
-            </Button>
+            <Button {...props()}>Close</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

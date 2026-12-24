@@ -9,7 +9,8 @@
   import { CardFooter } from "../../ui/card"
 
   let {
-    note, row,
+    note,
+    row,
     class: className,
     ...rest
   }: {
@@ -44,7 +45,14 @@
 <CardFooter sx={[styles.polarFooter, className as Sx]} {...rest}>
   <div sx={styles.trendRow}>
     Trending up by 5.2% this month
-    <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+    <IconPlaceholder
+      lucide="TrendingUpIcon"
+      tabler="IconTrendingUp"
+      hugeicons="ChartUpIcon"
+      phosphor="TrendUpIcon"
+      remixicon="RiLineChartLine"
+      sx={styles.icon}
+    />
   </div>
   <div sx={row ? styles.noteRow : styles.note}>
     {note}

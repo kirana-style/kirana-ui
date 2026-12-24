@@ -12,21 +12,28 @@
   import StatusIcon from "./StatusIcon.svelte"
   import type { Status } from "./types"
 
-
   /** A step: a line, or a collapsible line when it has `content` to show. */
-  let { title, status, defaultOpen, content, children }: { title: string
+  let {
+    title,
+    status,
+    defaultOpen,
+    content,
+    children,
+  }: {
+    title: string
     status?: Status | undefined
     defaultOpen?: boolean | undefined
     content: boolean
-    children?: Snippet | undefined } = $props()
+    children?: Snippet | undefined
+  } = $props()
 </script>
 
 {#if content}
-  <TraceCollapsible defaultOpen={defaultOpen}>
+  <TraceCollapsible {defaultOpen}>
     <TraceCollapsibleTrigger>
-      <TraceLine status={status}>
+      <TraceLine {status}>
         <TraceIcon>
-          <StatusIcon status={status} />
+          <StatusIcon {status} />
         </TraceIcon>
         <TraceTitle>
           {title}
@@ -38,9 +45,9 @@
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
-  <TraceLine status={status}>
+  <TraceLine {status}>
     <TraceIcon>
-      <StatusIcon status={status} />
+      <StatusIcon {status} />
     </TraceIcon>
     <TraceTitle>
       {title}

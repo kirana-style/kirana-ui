@@ -1,7 +1,11 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
   import { Button } from "../ui/button"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../ui/hover-card"
   import { fontWeight, space } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
 
@@ -30,16 +34,20 @@
       <HoverCard openDelay={100} closeDelay={100}>
         <HoverCardTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="outline"
+              sx={styles.capitalize}
+            >
               {side}
             </Button>
           {/snippet}
         </HoverCardTrigger>
-        <HoverCardContent side={side}>
+        <HoverCardContent {side}>
           <div sx={styles.flexFlexColGap1}>
-            <h4 sx={styles.medium}>
-              Hover Card
-            </h4>
+            <h4 sx={styles.medium}>Hover Card</h4>
             <p>
               This hover card appears on the
               {side}

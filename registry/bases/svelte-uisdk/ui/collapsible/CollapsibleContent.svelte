@@ -17,6 +17,11 @@
   } = $props()
 </script>
 
-<UisdkPart part={CollapsiblePanel} slotName="collapsible-content" {...rest} sx={className as Sx}>
+<UisdkPart
+  part={CollapsiblePanel}
+  slotName="collapsible-content"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

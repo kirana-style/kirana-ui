@@ -39,7 +39,7 @@
       {description}
     </DialogDescription>
   </DialogHeader>
-  <DialogContent sx={[command.dialog, className as Sx]} showCloseButton={showCloseButton}>
+  <DialogContent sx={[command.dialog, className as Sx]} {showCloseButton}>
     {@render children?.()}
   </DialogContent>
 </Dialog>

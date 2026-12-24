@@ -25,21 +25,38 @@
 
   /** Bits' inline style without its `contain: layout style`, which Base UI's popup has not. */
   const withoutContain = (style: unknown) =>
-    typeof style === "string" ? style.replace(/(^|;)\s*contain:[^;]*/g, "$1") : undefined
+    typeof style === "string"
+      ? style.replace(/(^|;)\s*contain:[^;]*/g, "$1")
+      : undefined
 </script>
 
 <!-- The popup in the page's portal beside its backdrop, as Base UI's: no positioner around it. -->
 <Dialog.Portal>
   <DialogOverlay />
-  <Dialog.Content data-slot="dialog-content" {...rest} sx={[modalMotion, dialog.content, className as Sx]}>
+  <Dialog.Content
+    data-slot="dialog-content"
+    {...rest}
+    sx={[modalMotion, dialog.content, className as Sx]}
+  >
     {#snippet child({ props })}
       <div {...props} style={withoutContain(props.style)}>
         {@render children?.()}
         {#if showCloseButton}
           <Dialog.Close data-slot="dialog-close">
             {#snippet child({ props: close })}
-              <Button {...close} variant="ghost" size="icon-sm" sx={dialog.close}>
-                <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+              <Button
+                {...close}
+                variant="ghost"
+                size="icon-sm"
+                sx={dialog.close}
+              >
+                <IconPlaceholder
+                  lucide="XIcon"
+                  tabler="IconX"
+                  hugeicons="Cancel01Icon"
+                  phosphor="XIcon"
+                  remixicon="RiCloseLine"
+                />
                 <span sx={visuallyHidden}>Close</span>
               </Button>
             {/snippet}

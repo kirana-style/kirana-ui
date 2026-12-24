@@ -10,7 +10,13 @@
   <ButtonGroup>
     <Input placeholder="Search..." />
     <Button variant="outline" aria-label="Search">
-      <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+      <IconPlaceholder
+        lucide="SearchIcon"
+        tabler="IconSearch"
+        hugeicons="SearchIcon"
+        phosphor="MagnifyingGlassIcon"
+        remixicon="RiSearchLine"
+      />
     </Button>
   </ButtonGroup>
 </div>

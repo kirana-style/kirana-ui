@@ -51,19 +51,17 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Environment Variables
-    </CardTitle>
-    <CardDescription>
-      Production · 8 variables
-    </CardDescription>
+    <CardTitle>Environment Variables</CardTitle>
+    <CardDescription>Production · 8 variables</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    {#each [
-          { key: 'DATABASE_URL', masked: true },
-          { key: 'NEXT_PUBLIC_API', masked: false },
-          { key: 'STRIPE_SECRET', masked: true },
-        ] as env (env.key)}
+    {#each
+      [
+        { key: "DATABASE_URL", masked: true },
+        { key: "NEXT_PUBLIC_API", masked: false },
+        { key: "STRIPE_SECRET", masked: true },
+      ] as env (env.key)
+    }
       <div sx={styles.div}>
         <span sx={styles.span}>
           {env.key}
@@ -75,11 +73,7 @@
     {/each}
   </CardContent>
   <CardFooter>
-    <Button variant="outline">
-      Edit
-    </Button>
-    <Button sx={styles.button}>
-      Deploy
-    </Button>
+    <Button variant="outline">Edit</Button>
+    <Button sx={styles.button}>Deploy</Button>
   </CardFooter>
 </Card>

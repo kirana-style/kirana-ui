@@ -46,76 +46,62 @@
 
 <div sx={page.example}>
   {#if isDesktop}
-    <Dialog open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+    <Dialog
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Edit Profile
-          </Button>
+          <Button {...props()} variant="outline">Edit Profile</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent sx={styles.narrow}>
         <DialogHeader>
-          <DialogTitle>
-            Edit profile
-          </DialogTitle>
+          <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
             Make changes to your profile here. Click save when you're done.
           </DialogDescription>
         </DialogHeader>
         <form sx={[styles.form]}>
           <div sx={styles.field}>
-            <Label for="email">
-              Email
-            </Label>
+            <Label for="email">Email</Label>
             <Input type="email" id="email" value="shadcn@example.com" />
           </div>
           <div sx={styles.field}>
-            <Label for="username">
-              Username
-            </Label>
+            <Label for="username">Username</Label>
             <Input id="username" value="@shadcn" />
           </div>
-          <Button type="submit">
-            Save changes
-          </Button>
+          <Button type="submit">Save changes</Button>
         </form>
       </DialogContent>
     </Dialog>
   {:else}
-    <Drawer open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+    <Drawer
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
       <DrawerTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Edit Profile
-          </Button>
+          <Button {...props()} variant="outline">Edit Profile</Button>
         {/snippet}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader sx={styles.textLeft}>
-          <DrawerTitle>
-            Edit profile
-          </DrawerTitle>
+          <DrawerTitle>Edit profile</DrawerTitle>
           <DrawerDescription>
             Make changes to your profile here. Click save when you're done.
           </DrawerDescription>
         </DrawerHeader>
         <form sx={[styles.form, styles.p4]}>
           <div sx={styles.field}>
-            <Label for="email">
-              Email
-            </Label>
+            <Label for="email">Email</Label>
             <Input type="email" id="email" value="shadcn@example.com" />
           </div>
           <div sx={styles.field}>
-            <Label for="username">
-              Username
-            </Label>
+            <Label for="username">Username</Label>
             <Input id="username" value="@shadcn" />
           </div>
-          <Button type="submit">
-            Save changes
-          </Button>
+          <Button type="submit">Save changes</Button>
         </form>
       </DrawerContent>
     </Drawer>

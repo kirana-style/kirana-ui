@@ -31,9 +31,7 @@
     <TraceCollapsible defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status="running">
-          <TraceTitle>
-            Looking into the slow deploy
-          </TraceTitle>
+          <TraceTitle>Looking into the slow deploy</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -42,32 +40,42 @@
             <TraceCollapsibleTrigger>
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+                  <IconPlaceholder
+                    lucide="SearchIcon"
+                    tabler="IconSearch"
+                    hugeicons="SearchIcon"
+                    phosphor="MagnifyingGlassIcon"
+                    remixicon="RiSearchLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Searched for the checkout build log
-                </TraceTitle>
+                <TraceTitle>Searched for the checkout build log</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent sx={styles.flexFlexWrapGap15}>
-              <Badge variant="secondary">
-                vercel.com
-              </Badge>
-              <Badge variant="secondary">
-                github.com
-              </Badge>
+              <Badge variant="secondary">vercel.com</Badge>
+              <Badge variant="secondary">github.com</Badge>
             </TraceCollapsibleContent>
           </TraceCollapsible>
           <a href="#steps">
             <TraceLine>
               <TraceIcon>
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="FileIcon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </TraceIcon>
-              <TraceTitle>
-                Read the last twelve deploys
-              </TraceTitle>
+              <TraceTitle>Read the last twelve deploys</TraceTitle>
               <TraceIcon>
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>
@@ -75,16 +83,22 @@
             <TraceCollapsibleTrigger>
               <TraceLine status="running">
                 <TraceIcon>
-                  <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+                  <IconPlaceholder
+                    lucide="SearchIcon"
+                    tabler="IconSearch"
+                    hugeicons="SearchIcon"
+                    phosphor="MagnifyingGlassIcon"
+                    remixicon="RiSearchLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Searching for the cache key
-                </TraceTitle>
+                <TraceTitle>Searching for the cache key</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent>
               <CodeBlock size="sm">
-                <CodeBlockContent wrap sx={styles.maxH64}>cache key image optimization</CodeBlockContent>
+                <CodeBlockContent wrap sx={styles.maxH64}>
+                  cache key image optimization
+                </CodeBlockContent>
               </CodeBlock>
             </TraceCollapsibleContent>
           </TraceCollapsible>

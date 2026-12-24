@@ -26,7 +26,13 @@
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="ArrowLeftRightIcon" tabler="IconArrowsLeftRight" hugeicons="ArrowDataTransferHorizontalIcon" phosphor="ArrowsLeftRightIcon" remixicon="RiArrowLeftRightLine" />
+        <IconPlaceholder
+          lucide="ArrowLeftRightIcon"
+          tabler="IconArrowsLeftRight"
+          hugeicons="ArrowDataTransferHorizontalIcon"
+          phosphor="ArrowsLeftRightIcon"
+          remixicon="RiArrowLeftRightLine"
+        />
         <span sx={visuallyHidden}>Change the format</span>
       {/if}
     </Button>

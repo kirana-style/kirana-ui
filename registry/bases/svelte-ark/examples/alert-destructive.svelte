@@ -12,12 +12,17 @@
 
 <div sx={page.example}>
   <Alert variant="destructive" sx={styles.maxWMd}>
-    <IconPlaceholder lucide="AlertCircleIcon" tabler="IconAlertCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
-    <AlertTitle>
-      Payment failed
-    </AlertTitle>
+    <IconPlaceholder
+      lucide="AlertCircleIcon"
+      tabler="IconAlertCircle"
+      hugeicons="AlertCircleIcon"
+      phosphor="WarningCircleIcon"
+      remixicon="RiErrorWarningLine"
+    />
+    <AlertTitle>Payment failed</AlertTitle>
     <AlertDescription>
-      Your payment could not be processed. Please check your payment method and try again.
+      Your payment could not be processed. Please check your payment method and
+      try again.
     </AlertDescription>
   </Alert>
 </div>

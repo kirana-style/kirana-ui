@@ -69,9 +69,7 @@
       <Field orientation="horizontal">
         <Button type="submit">Save password</Button>
         {#if saved}
-          <span sx={styles.result} aria-live="polite">
-            Password saved.
-          </span>
+          <span sx={styles.result} aria-live="polite">Password saved.</span>
         {/if}
       </Field>
     </FieldGroup>

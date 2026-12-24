@@ -121,22 +121,27 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Sleep Report
-    </CardTitle>
-    <CardDescription>
-      Last night · 7h 24m
-    </CardDescription>
+    <CardTitle>Sleep Report</CardTitle>
+    <CardDescription>Last night · 7h 24m</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={sleepChartConfig} definition={chart} ariaLabel="Sleep stages by hour" initialWidth={340} height={128} sx={styles.chartContainer} />
+    <ChartContainer
+      config={sleepChartConfig}
+      definition={chart}
+      ariaLabel="Sleep stages by hour"
+      initialWidth={340}
+      height={128}
+      sx={styles.chartContainer}
+    />
     <div sx={styles.div}>
-      {#each [
-            { label: 'Deep', value: '2h 10m' },
-            { label: 'Light', value: '3h 48m' },
-            { label: 'REM', value: '1h 26m' },
-            { label: 'Score', value: '84' },
-          ] as s (s.label)}
+      {#each
+        [
+          { label: "Deep", value: "2h 10m" },
+          { label: "Light", value: "3h 48m" },
+          { label: "REM", value: "1h 26m" },
+          { label: "Score", value: "84" },
+        ] as s (s.label)
+      }
         <div sx={styles.div2}>
           <div sx={styles.div3}>
             {s.value}
@@ -149,11 +154,7 @@
     </div>
   </CardContent>
   <CardFooter>
-    <Badge variant="outline">
-      Good
-    </Badge>
-    <Button variant="outline" size="sm" sx={styles.button}>
-      Details
-    </Button>
+    <Badge variant="outline">Good</Badge>
+    <Button variant="outline" size="sm" sx={styles.button}>Details</Button>
   </CardFooter>
 </Card>

@@ -27,7 +27,9 @@
   } = $props()
 
   const group = getContext<PanelsContext | undefined>(PANELS)
-  const index = $derived(group?.panels().findIndex((panel) => panel.id === id) ?? -1)
+  const index = $derived(
+    group?.panels().findIndex((panel) => panel.id === id) ?? -1
+  )
   const entry = $derived(index === -1 ? undefined : group?.panels()[index])
 </script>
 

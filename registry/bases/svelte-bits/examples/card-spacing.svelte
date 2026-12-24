@@ -100,13 +100,22 @@
 
   let cardSpacing = $state("4")
 
-  const selectedSpacing = $derived.by(() => spacingOptions.find((option) => option.value === cardSpacing)
+  const selectedSpacing = $derived.by(() =>
+    spacingOptions.find((option) => option.value === cardSpacing)
   )
 </script>
 
 <div sx={page.example}>
   <div sx={styles.div}>
-    <ToggleGroup value={[cardSpacing]} onValueChange={(details: { value: string[] }) => { if (details.value[0]) cardSpacing = details.value[0] }} variant="outline" size="sm" sx={styles.toggleGroup}>
+    <ToggleGroup
+      value={[cardSpacing]}
+      onValueChange={(details: { value: string[] }) => {
+        if (details.value[0]) cardSpacing = details.value[0]
+      }}
+      variant="outline"
+      size="sm"
+      sx={styles.toggleGroup}
+    >
       {#each spacingOptions as option (option.value)}
         <ToggleGroupItem value={option.value}>
           {option.label}
@@ -115,35 +124,30 @@
     </ToggleGroup>
     <Card sx={selectedSpacing?.sx}>
       <CardHeader>
-        <CardTitle>
-          Login to your account
-        </CardTitle>
+        <CardTitle>Login to your account</CardTitle>
         <CardDescription>
           Enter your email below to login to your account
         </CardDescription>
         <CardAction>
-          <Button variant="link">
-            Sign Up
-          </Button>
+          <Button variant="link">Sign Up</Button>
         </CardAction>
       </CardHeader>
       <CardContent>
         <form>
           <div sx={styles.div2}>
             <div sx={styles.div3}>
-              <Label for="email-spacing">
-                Email
-              </Label>
-              <Input id="email-spacing" type="email" placeholder="m@example.com" required />
+              <Label for="email-spacing">Email</Label>
+              <Input
+                id="email-spacing"
+                type="email"
+                placeholder="m@example.com"
+                required
+              />
             </div>
             <div sx={styles.div4}>
               <div sx={styles.div5}>
-                <Label for="password-spacing">
-                  Password
-                </Label>
-                <a href="#" sx={styles.a}>
-                  Forgot your password?
-                </a>
+                <Label for="password-spacing">Password</Label>
+                <a href="#" sx={styles.a}>Forgot your password?</a>
               </div>
               <Input id="password-spacing" type="password" required />
             </div>
@@ -151,12 +155,8 @@
         </form>
       </CardContent>
       <CardFooter sx={styles.cardFooter}>
-        <Button type="submit" sx={styles.button}>
-          Login
-        </Button>
-        <Button variant="outline" sx={styles.button2}>
-          Login with Google
-        </Button>
+        <Button type="submit" sx={styles.button}>Login</Button>
+        <Button variant="outline" sx={styles.button2}>Login with Google</Button>
       </CardFooter>
     </Card>
   </div>

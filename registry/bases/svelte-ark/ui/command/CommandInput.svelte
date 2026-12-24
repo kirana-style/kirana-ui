@@ -24,11 +24,34 @@
   <InputGroup sx={command.inputGroup}>
     <ListboxInput>
       {#snippet asChild(props)}
-        <input {...props()} class={props().class} style={props().style} data-slot="command-input" {...{ "cmdk-input": "" }} autocomplete="off" autocorrect="off" spellcheck="false" type="text" value={ctx.query} {...rest} sx={[command.input, className as Sx]} oninput={(event) => { ctx.query = (event.target as HTMLInputElement).value }} />
+        <input
+          {...props()}
+          class={props().class}
+          style={props().style}
+          data-slot="command-input"
+          {...{ "cmdk-input": "" }}
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          type="text"
+          value={ctx.query}
+          {...rest}
+          sx={[command.input, className as Sx]}
+          oninput={(event) => {
+            ctx.query = (event.target as HTMLInputElement).value
+          }}
+        />
       {/snippet}
     </ListboxInput>
     <InputGroupAddon>
-      <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={command.inputIcon} />
+      <IconPlaceholder
+        lucide="SearchIcon"
+        tabler="IconSearch"
+        hugeicons="SearchIcon"
+        phosphor="MagnifyingGlassIcon"
+        remixicon="RiSearchLine"
+        sx={command.inputIcon}
+      />
     </InputGroupAddon>
   </InputGroup>
 </div>

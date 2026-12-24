@@ -35,6 +35,11 @@
   }
 </script>
 
-<ContextMenu.RadioGroup data-slot="context-menu-radio-group" bind:value={get, set} {...rest} sx={className as Sx}>
+<ContextMenu.RadioGroup
+  data-slot="context-menu-radio-group"
+  bind:value={get, set}
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </ContextMenu.RadioGroup>

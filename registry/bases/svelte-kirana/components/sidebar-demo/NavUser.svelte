@@ -35,9 +35,9 @@
     ...rest
   }: {
     user: {
-    name: string
-    email: string
-    avatar: string
+      name: string
+      email: string
+      avatar: string
     }
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -138,7 +138,13 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.navUserSidebarMenuButton}>
+          <SidebarMenuButton
+            {...props()}
+            class={props().class}
+            style={props().style}
+            size="lg"
+            sx={styles.navUserSidebarMenuButton}
+          >
             <Avatar sx={styles.navUserAvatar}>
               <AvatarImage src={user.avatar} alt={user.name} />
               <AvatarFallback sx={styles.navUserAvatarFallback}>
@@ -153,11 +159,23 @@
                 {user.email}
               </span>
             </div>
-            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.navUserIconPlaceholder} />
+            <IconPlaceholder
+              lucide="ChevronsUpDownIcon"
+              tabler="IconSelector"
+              hugeicons="UnfoldMoreIcon"
+              phosphor="CaretUpDownIcon"
+              remixicon="RiArrowUpDownLine"
+              sx={styles.navUserIconPlaceholder}
+            />
           </SidebarMenuButton>
         {/snippet}
       </DropdownMenuTrigger>
-      <DropdownMenuContent sx={styles.navUserDropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'right'} align="end" sideOffset={4}>
+      <DropdownMenuContent
+        sx={styles.navUserDropdownMenuContent}
+        side={ctx.isMobile ? "bottom" : "right"}
+        align="end"
+        sideOffset={4}
+      >
         <DropdownMenuGroup>
           <DropdownMenuLabel sx={styles.navUserDropdownMenuLabel}>
             <div sx={styles.navUserDiv2}>
@@ -181,29 +199,59 @@
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="SparklesIcon" tabler="IconSparkles" hugeicons="SparklesIcon" phosphor="SparkleIcon" remixicon="RiSparklingLine" />
+            <IconPlaceholder
+              lucide="SparklesIcon"
+              tabler="IconSparkles"
+              hugeicons="SparklesIcon"
+              phosphor="SparkleIcon"
+              remixicon="RiSparklingLine"
+            />
             Upgrade to Pro
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" />
+            <IconPlaceholder
+              lucide="BadgeCheck"
+              tabler="IconRosetteDiscountCheck"
+              hugeicons="CheckmarkBadge02Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleLine"
+            />
             Account
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+            <IconPlaceholder
+              lucide="CreditCardIcon"
+              tabler="IconCreditCard"
+              hugeicons="CreditCardIcon"
+              phosphor="CreditCardIcon"
+              remixicon="RiBankCardLine"
+            />
             Billing
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="NotificationIcon" phosphor="BellIcon" remixicon="RiNotificationLine" />
+            <IconPlaceholder
+              lucide="BellIcon"
+              tabler="IconBell"
+              hugeicons="NotificationIcon"
+              phosphor="BellIcon"
+              remixicon="RiNotificationLine"
+            />
             Notifications
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+            <IconPlaceholder
+              lucide="LogOutIcon"
+              tabler="IconLogout"
+              hugeicons="LogoutIcon"
+              phosphor="SignOutIcon"
+              remixicon="RiLogoutBoxLine"
+            />
             Log out
           </DropdownMenuItem>
         </DropdownMenuGroup>

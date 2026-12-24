@@ -14,7 +14,6 @@
     children,
     ...rest
   }: {
-
     asChild?: Snippet<[PropsFn<"a">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -22,6 +21,12 @@
   } = $props()
 </script>
 
-<Ark as="a" data-slot="breadcrumb-link" {...rest} sx={[breadcrumb.link, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="a"
+  data-slot="breadcrumb-link"
+  {...rest}
+  sx={[breadcrumb.link, className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

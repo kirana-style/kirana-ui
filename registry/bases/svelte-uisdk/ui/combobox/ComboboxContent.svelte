@@ -37,7 +37,9 @@
   const anchors = useAnchors()
   setInContent()
   const given = $derived(
-    anchor && "current" in anchor ? anchor.current : ((anchor as HTMLElement | null) ?? null)
+    anchor && "current" in anchor
+      ? anchor.current
+      : ((anchor as HTMLElement | null) ?? null)
   )
   const placedAgainst = $derived(
     given ?? anchors?.chips ?? anchors?.input ?? anchors?.trigger ?? undefined
@@ -52,14 +54,20 @@
   part={ComboboxContent}
   slotName="combobox-content"
   data-chips={String(!!(given ?? anchors?.chips))}
-  side={side}
+  {side}
   {sideOffset}
   {align}
   {alignOffset}
   anchor={placedAgainst}
   style={ROOM}
   {...rest}
-  sx={[menuPositioner, popupMotion, menuSurface, combobox.content, className as Sx]}
+  sx={[
+    menuPositioner,
+    popupMotion,
+    menuSurface,
+    combobox.content,
+    className as Sx,
+  ]}
 >
   {@render children?.()}
 </UisdkPart>

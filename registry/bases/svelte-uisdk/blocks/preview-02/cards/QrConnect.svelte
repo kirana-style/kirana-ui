@@ -43,16 +43,12 @@
     </div>
   </CardContent>
   <CardHeader sx={styles.cardHeader}>
-    <CardTitle>
-      Scan to connect your mobile device
-    </CardTitle>
+    <CardTitle>Scan to connect your mobile device</CardTitle>
     <CardDescription>
       Open the Ledger mobile app and scan this code to link your device.
     </CardDescription>
   </CardHeader>
   <CardFooter>
-    <Button variant="secondary" sx={styles.button}>
-      Got it
-    </Button>
+    <Button variant="secondary" sx={styles.button}>Got it</Button>
   </CardFooter>
 </Card>

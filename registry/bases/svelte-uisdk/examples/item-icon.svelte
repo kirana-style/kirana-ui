@@ -28,20 +28,22 @@
   <div sx={styles.flexWFullMaxWLgFlexColGa}>
     <Item variant="outline">
       <ItemMedia variant="icon">
-        <IconPlaceholder lucide="ShieldAlertIcon" tabler="IconShieldExclamation" hugeicons="ShieldIcon" phosphor="ShieldWarningIcon" remixicon="RiShieldLine" />
+        <IconPlaceholder
+          lucide="ShieldAlertIcon"
+          tabler="IconShieldExclamation"
+          hugeicons="ShieldIcon"
+          phosphor="ShieldWarningIcon"
+          remixicon="RiShieldLine"
+        />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>
-          Security Alert
-        </ItemTitle>
+        <ItemTitle>Security Alert</ItemTitle>
         <ItemDescription>
           New login detected from unknown device.
         </ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button size="sm" variant="outline">
-          Review
-        </Button>
+        <Button size="sm" variant="outline">Review</Button>
       </ItemActions>
     </Item>
   </div>

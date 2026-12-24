@@ -88,9 +88,21 @@
       {#each alerts as alert, index (index)}
         <Alert>
           {#if alert.icon.lucide === "CheckCircle2Icon"}
-            <IconPlaceholder lucide="CheckCircle2Icon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" />
+            <IconPlaceholder
+              lucide="CheckCircle2Icon"
+              tabler="IconCircleCheckFilled"
+              hugeicons="CheckmarkCircle02Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleLine"
+            />
           {:else if alert.icon.lucide === "InfoIcon"}
-            <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+            <IconPlaceholder
+              lucide="InfoIcon"
+              tabler="IconInfoCircle"
+              hugeicons="AlertCircleIcon"
+              phosphor="InfoIcon"
+              remixicon="RiInformationLine"
+            />
           {/if}
           <AlertTitle>
             {translation.t[alert.titleKey]}

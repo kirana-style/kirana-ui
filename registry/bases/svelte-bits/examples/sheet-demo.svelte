@@ -32,43 +32,31 @@
   <Sheet>
     <SheetTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </SheetTrigger>
     <SheetContent>
       <SheetHeader>
-        <SheetTitle>
-          Edit profile
-        </SheetTitle>
+        <SheetTitle>Edit profile</SheetTitle>
         <SheetDescription>
           Make changes to your profile here. Click save when you're done.
         </SheetDescription>
       </SheetHeader>
       <div sx={styles.fields}>
         <div sx={styles.field}>
-          <Label for="sheet-demo-name">
-            Name
-          </Label>
+          <Label for="sheet-demo-name">Name</Label>
           <Input id="sheet-demo-name" value="Pedro Duarte" />
         </div>
         <div sx={styles.field}>
-          <Label for="sheet-demo-username">
-            Username
-          </Label>
+          <Label for="sheet-demo-username">Username</Label>
           <Input id="sheet-demo-username" value="@peduarte" />
         </div>
       </div>
       <SheetFooter>
-        <Button type="submit">
-          Save changes
-        </Button>
+        <Button type="submit">Save changes</Button>
         <SheetClose>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Close
-            </Button>
+            <Button {...props()} variant="outline">Close</Button>
           {/snippet}
         </SheetClose>
       </SheetFooter>

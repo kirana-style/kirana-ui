@@ -29,6 +29,11 @@
   })
 </script>
 
-<div bind:this={element} data-slot="combobox-chips" {...rest} sx={[combobox.chips, className as Sx]}>
+<div
+  bind:this={element}
+  data-slot="combobox-chips"
+  {...rest}
+  sx={[combobox.chips, className as Sx]}
+>
   {@render children?.()}
 </div>

@@ -40,21 +40,29 @@
       <DialogTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+            <IconPlaceholder
+              lucide="GlobeIcon"
+              tabler="IconGlobe"
+              hugeicons="Globe02Icon"
+              phosphor="GlobeIcon"
+              remixicon="RiGlobeLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Searched the web for cache keys
-          </TraceTitle>
+          <TraceTitle>Searched the web for cache keys</TraceTitle>
           <TraceIcon>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+            />
           </TraceIcon>
         </TraceLine>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Searched the web for cache keys
-          </DialogTitle>
+          <DialogTitle>Searched the web for cache keys</DialogTitle>
           <DialogDescription>
             Three results were used in the response.
           </DialogDescription>
@@ -64,16 +72,26 @@
             <a href={result.url} target="_blank" rel="noreferrer">
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                  <IconPlaceholder
+                    lucide="GlobeIcon"
+                    tabler="IconGlobe"
+                    hugeicons="Globe02Icon"
+                    phosphor="GlobeIcon"
+                    remixicon="RiGlobeLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {result.title}
-                  <span sx={visuallyHidden}>
-                    (opens in a new tab)
-                  </span>
+                  <span sx={visuallyHidden}>(opens in a new tab)</span>
                 </TraceTitle>
                 <TraceIcon>
-                  <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+                  <IconPlaceholder
+                    lucide="ArrowUpRightIcon"
+                    tabler="IconArrowUpRight"
+                    hugeicons="ArrowUpRightIcon"
+                    phosphor="ArrowUpRightIcon"
+                    remixicon="RiArrowRightUpLine"
+                  />
                 </TraceIcon>
               </TraceLine>
             </a>

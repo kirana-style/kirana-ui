@@ -32,13 +32,19 @@
     [attribute: string]: unknown
   } = $props()
 
-  let own = $state<number | number[]>(untrack(() => value ?? defaultValue ?? [min, max]))
+  let own = $state<number | number[]>(
+    untrack(() => value ?? defaultValue ?? [min, max])
+  )
   const current = $derived(value ?? own)
   const change = (next: number | number[]) => {
     own = next
     value = next
     // Undeclared, as on Ark UI: a caller's handler may take the one shape its slider gives.
-    ;(onValueChange as ((details: { value: number | number[] }) => void) | undefined)?.({ value: next })
+    ;(
+      onValueChange as
+        | ((details: { value: number | number[] }) => void)
+        | undefined
+    )?.({ value: next })
   }
 </script>
 
@@ -85,8 +91,16 @@
 <!-- Base UI's control, which Bits does not have: it holds the track and the thumbs, each a `div`
      as Base UI's. -->
 {#snippet control(thumbs: number[])}
-  <div data-orientation={orientation} data-disabled={disabled ? "" : undefined} sx={slider.control}>
-    <div data-slot="slider-track" data-orientation={orientation} sx={slider.track}>
+  <div
+    data-orientation={orientation}
+    data-disabled={disabled ? "" : undefined}
+    sx={slider.control}
+  >
+    <div
+      data-slot="slider-track"
+      data-orientation={orientation}
+      sx={slider.track}
+    >
       <Slider.Range>
         {#snippet child({ props })}
           <div {...props} data-slot="slider-range" sx={slider.range}></div>

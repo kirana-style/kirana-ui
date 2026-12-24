@@ -42,16 +42,21 @@
     <InputGroup>
       <InputGroupInput placeholder="Saving changes..." />
       <InputGroupAddon align="inline-end">
-        <InputGroupText>
-          Saving...
-        </InputGroupText>
+        <InputGroupText>Saving...</InputGroupText>
         <Spinner />
       </InputGroupAddon>
     </InputGroup>
     <InputGroup>
       <InputGroupInput placeholder="Refreshing data..." />
       <InputGroupAddon>
-        <IconPlaceholder lucide="LoaderIcon" tabler="IconLoader" hugeicons="Loading03Icon" phosphor="SpinnerIcon" remixicon="RiLoader4Line" sx={styles.animateSpin} />
+        <IconPlaceholder
+          lucide="LoaderIcon"
+          tabler="IconLoader"
+          hugeicons="Loading03Icon"
+          phosphor="SpinnerIcon"
+          remixicon="RiLoader4Line"
+          sx={styles.animateSpin}
+        />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
         <InputGroupText sx={styles.textMutedForeground}>

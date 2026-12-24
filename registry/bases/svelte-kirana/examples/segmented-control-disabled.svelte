@@ -1,7 +1,10 @@
 <script lang="ts">
   import { css } from "@kirana-style/core"
 
-  import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control"
+  import {
+    SegmentedControl,
+    SegmentedControlItem,
+  } from "../ui/segmented-control"
   import { space } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
 
@@ -20,7 +23,9 @@
     <SegmentedControl aria-label="Plan" defaultValue="monthly">
       <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
       <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
-      <SegmentedControlItem value="lifetime" disabled>Lifetime</SegmentedControlItem>
+      <SegmentedControlItem value="lifetime" disabled>
+        Lifetime
+      </SegmentedControlItem>
     </SegmentedControl>
     <SegmentedControl aria-label="Status" defaultValue="open" disabled>
       <SegmentedControlItem value="open">Open</SegmentedControlItem>

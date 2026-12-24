@@ -18,6 +18,20 @@
   const ctx = useCombobox()
 </script>
 
-<InputGroupButton data-slot="combobox-clear" aria-label="Clear" variant="ghost" size="icon-xs" {...rest} onclick={() => ctx.clear()} sx={[className as Sx]}>
-  <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+<InputGroupButton
+  data-slot="combobox-clear"
+  aria-label="Clear"
+  variant="ghost"
+  size="icon-xs"
+  {...rest}
+  onclick={() => ctx.clear()}
+  sx={[className as Sx]}
+>
+  <IconPlaceholder
+    lucide="XIcon"
+    tabler="IconX"
+    hugeicons="Cancel01Icon"
+    phosphor="XIcon"
+    remixicon="RiCloseLine"
+  />
 </InputGroupButton>

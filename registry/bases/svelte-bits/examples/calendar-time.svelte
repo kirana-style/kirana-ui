@@ -3,7 +3,11 @@
   import { Calendar } from "../ui/calendar"
   import { Card, CardContent, CardFooter } from "../ui/card"
   import { Field, FieldGroup, FieldLabel } from "../ui/field"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+  } from "../ui/input-group"
   import { theme } from "../../../core/tokens"
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { cardCtx } from "../../../core/context"
@@ -37,29 +41,58 @@
 <div sx={page.example}>
   <Card size="sm" sx={styles.mxAutoWFit}>
     <CardContent>
-      <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} sx={styles.p0} />
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        sx={styles.p0}
+      />
     </CardContent>
     <CardFooter sx={styles.borderTBgCard}>
       <FieldGroup>
         <Field>
-          <FieldLabel for="time-from">
-            Start Time
-          </FieldLabel>
+          <FieldLabel for="time-from">Start Time</FieldLabel>
           <InputGroup>
-            <InputGroupInput id="time-from" type="time" step="1" defaultValue="10:30:00" sx={styles.appearanceNoneWebkitCale} />
+            <InputGroupInput
+              id="time-from"
+              type="time"
+              step="1"
+              defaultValue="10:30:00"
+              sx={styles.appearanceNoneWebkitCale}
+            />
             <InputGroupAddon>
-              <IconPlaceholder lucide="Clock2Icon" tabler="IconClockHour2" hugeicons="Clock03Icon" phosphor="ClockIcon" remixicon="RiTimeLine" sx={styles.textMutedForeground} />
+              <IconPlaceholder
+                lucide="Clock2Icon"
+                tabler="IconClockHour2"
+                hugeicons="Clock03Icon"
+                phosphor="ClockIcon"
+                remixicon="RiTimeLine"
+                sx={styles.textMutedForeground}
+              />
             </InputGroupAddon>
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel for="time-to">
-            End Time
-          </FieldLabel>
+          <FieldLabel for="time-to">End Time</FieldLabel>
           <InputGroup>
-            <InputGroupInput id="time-to" type="time" step="1" defaultValue="12:30:00" sx={styles.appearanceNoneWebkitCale} />
+            <InputGroupInput
+              id="time-to"
+              type="time"
+              step="1"
+              defaultValue="12:30:00"
+              sx={styles.appearanceNoneWebkitCale}
+            />
             <InputGroupAddon>
-              <IconPlaceholder lucide="Clock2Icon" tabler="IconClockHour2" hugeicons="Clock03Icon" phosphor="ClockIcon" remixicon="RiTimeLine" sx={styles.textMutedForeground} />
+              <IconPlaceholder
+                lucide="Clock2Icon"
+                tabler="IconClockHour2"
+                hugeicons="Clock03Icon"
+                phosphor="ClockIcon"
+                remixicon="RiTimeLine"
+                sx={styles.textMutedForeground}
+              />
             </InputGroupAddon>
           </InputGroup>
         </Field>

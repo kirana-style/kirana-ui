@@ -14,11 +14,15 @@
   <Trace sx={styles.narrow}>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+        <IconPlaceholder
+          lucide="GitBranchIcon"
+          tabler="IconGitBranch"
+          hugeicons="GitBranchIcon"
+          phosphor="GitBranchIcon"
+          remixicon="RiGitBranchLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Created branch fix/frozen-lockfile
-      </TraceTitle>
+      <TraceTitle>Created branch fix/frozen-lockfile</TraceTitle>
     </TraceLine>
   </Trace>
 </div>

@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<span data-slot="context-menu-shortcut" {...rest} sx={[menuShortcut, className as Sx]}>
+<span
+  data-slot="context-menu-shortcut"
+  {...rest}
+  sx={[menuShortcut, className as Sx]}
+>
   {@render children?.()}
 </span>

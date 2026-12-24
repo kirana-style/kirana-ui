@@ -36,7 +36,7 @@
 </script>
 
 <div sx={page.example}>
-  <Accordion multiple sx={styles.maxWLg} defaultValue={['notifications']}>
+  <Accordion multiple sx={styles.maxWLg} defaultValue={["notifications"]}>
     {#each items as item (item.value)}
       <AccordionItem value={item.value}>
         <AccordionTrigger>

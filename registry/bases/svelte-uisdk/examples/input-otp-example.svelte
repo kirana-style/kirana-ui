@@ -89,14 +89,10 @@
   <Example title="Form">
     <Card sx={styles.mxAutoMaxWMd}>
       <CardHeader>
-        <CardTitle>
-          Verify your login
-        </CardTitle>
+        <CardTitle>Verify your login</CardTitle>
         <CardDescription>
           Enter the verification code we sent to your email address:
-          <span sx={styles.medium}>
-            m@example.com
-          </span>
+          <span sx={styles.medium}>m@example.com</span>
           .
         </CardDescription>
       </CardHeader>
@@ -104,11 +100,16 @@
         <form>
           <Field>
             <div sx={styles.flexItemsCenterJustifyBe}>
-              <FieldLabel for="otp-verification">
-                Verification code
-              </FieldLabel>
+              <FieldLabel for="otp-verification">Verification code</FieldLabel>
               <Button variant="outline" size="xs">
-                <IconPlaceholder lucide="RefreshCwIcon" hugeicons="RefreshIcon" tabler="IconRefresh" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" data-icon="inline-start" />
+                <IconPlaceholder
+                  lucide="RefreshCwIcon"
+                  hugeicons="RefreshIcon"
+                  tabler="IconRefresh"
+                  phosphor="ArrowClockwiseIcon"
+                  remixicon="RiRefreshLine"
+                  data-icon="inline-start"
+                />
                 Resend Code
               </Button>
             </div>
@@ -126,22 +127,16 @@
               </InputOTPGroup>
             </InputOTP>
             <FieldDescription>
-              <a href="#">
-                I no longer have access to this email address.
-              </a>
+              <a href="#">I no longer have access to this email address.</a>
             </FieldDescription>
           </Field>
         </form>
       </CardContent>
       <CardFooter sx={styles.flexColGap2}>
-        <Button type="submit" sx={styles.full}>
-          Verify
-        </Button>
+        <Button type="submit" sx={styles.full}>Verify</Button>
         <div sx={styles.textSmTextMutedForegroun}>
           Having trouble signing in?
-          <a href="#" sx={styles.underlineUnderlineOffset}>
-            Contact support
-          </a>
+          <a href="#" sx={styles.underlineUnderlineOffset}>Contact support</a>
         </div>
       </CardFooter>
     </Card>
@@ -149,9 +144,7 @@
   <!-- InputOTPSimple -->
   <Example title="Simple">
     <Field>
-      <FieldLabel for="simple">
-        Simple
-      </FieldLabel>
+      <FieldLabel for="simple">Simple</FieldLabel>
       <InputOTP id="simple" maxLength={6}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -170,9 +163,7 @@
   <!-- InputOTPPattern -->
   <Example title="Digits Only">
     <Field>
-      <FieldLabel for="digits-only">
-        Digits Only
-      </FieldLabel>
+      <FieldLabel for="digits-only">Digits Only</FieldLabel>
       <InputOTP id="digits-only" maxLength={6} type="numeric">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -188,10 +179,15 @@
   <!-- InputOTPWithSeparator -->
   <Example title="With Separator">
     <Field>
-      <FieldLabel for="with-separator">
-        With Separator
-      </FieldLabel>
-      <InputOTP id="with-separator" maxLength={6} value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)}>
+      <FieldLabel for="with-separator">With Separator</FieldLabel>
+      <InputOTP
+        id="with-separator"
+        maxLength={6}
+        {value}
+        onValueChange={(details: { value: typeof value }) =>
+          (value = details.value)
+        }
+      >
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -212,12 +208,8 @@
   <!-- InputOTPAlphanumeric -->
   <Example title="Alphanumeric">
     <Field>
-      <FieldLabel for="alphanumeric">
-        Alphanumeric
-      </FieldLabel>
-      <FieldDescription>
-        Accepts both letters and numbers.
-      </FieldDescription>
+      <FieldLabel for="alphanumeric">Alphanumeric</FieldLabel>
+      <FieldDescription>Accepts both letters and numbers.</FieldDescription>
       <InputOTP id="alphanumeric" maxLength={6} type="alphanumeric">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -236,9 +228,7 @@
   <!-- InputOTPDisabled -->
   <Example title="Disabled">
     <Field>
-      <FieldLabel for="disabled">
-        Disabled
-      </FieldLabel>
+      <FieldLabel for="disabled">Disabled</FieldLabel>
       <InputOTP id="disabled" maxLength={6} disabled value="123456">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -257,12 +247,8 @@
   <!-- InputOTPFourDigits -->
   <Example title="4 Digits">
     <Field>
-      <FieldLabel for="four-digits">
-        4 Digits
-      </FieldLabel>
-      <FieldDescription>
-        Common pattern for PIN codes.
-      </FieldDescription>
+      <FieldLabel for="four-digits">4 Digits</FieldLabel>
+      <FieldDescription>Common pattern for PIN codes.</FieldDescription>
       <InputOTP id="four-digits" maxLength={4} type="numeric">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -276,13 +262,18 @@
   <!-- InputOTPInvalid -->
   <Example title="Invalid State">
     <Field>
-      <FieldLabel for="invalid">
-        Invalid State
-      </FieldLabel>
+      <FieldLabel for="invalid">Invalid State</FieldLabel>
       <FieldDescription>
         Example showing the invalid error state.
       </FieldDescription>
-      <InputOTP id="invalid" maxLength={6} value={invalidValue} onValueChange={(details: { value: typeof invalidValue }) => (invalidValue = details.value)}>
+      <InputOTP
+        id="invalid"
+        maxLength={6}
+        value={invalidValue}
+        onValueChange={(details: { value: typeof invalidValue }) =>
+          (invalidValue = details.value)
+        }
+      >
         <InputOTPGroup>
           <InputOTPSlot index={0} aria-invalid="true" />
           <InputOTPSlot index={1} aria-invalid="true" />
@@ -298,7 +289,7 @@
           <InputOTPSlot index={5} aria-invalid="true" />
         </InputOTPGroup>
       </InputOTP>
-      <FieldError errors={[{ message: 'Invalid code. Please try again.' }]} />
+      <FieldError errors={[{ message: "Invalid code. Please try again." }]} />
     </Field>
   </Example>
 </ExampleWrapper>

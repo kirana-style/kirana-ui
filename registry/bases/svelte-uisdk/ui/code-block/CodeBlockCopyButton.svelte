@@ -41,11 +41,32 @@
   }
 </script>
 
-<Button data-slot="code-block-copy-button" data-copied={copied || undefined} variant={variant} size={size} aria-label={copied ? 'Copied' : 'Copy'} sx={[codeBlock.copyButton, className as Sx]} {...rest} onclick={copy}>
+<Button
+  data-slot="code-block-copy-button"
+  data-copied={copied || undefined}
+  {variant}
+  {size}
+  aria-label={copied ? "Copied" : "Copy"}
+  sx={[codeBlock.copyButton, className as Sx]}
+  {...rest}
+  onclick={copy}
+>
   {#if copied}
-    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+    <IconPlaceholder
+      lucide="CheckIcon"
+      tabler="IconCheck"
+      hugeicons="Tick02Icon"
+      phosphor="CheckIcon"
+      remixicon="RiCheckLine"
+    />
   {:else}
-    <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+    <IconPlaceholder
+      lucide="CopyIcon"
+      tabler="IconCopy"
+      hugeicons="Copy01Icon"
+      phosphor="CopyIcon"
+      remixicon="RiFileCopyLine"
+    />
   {/if}
 </Button>
 <span aria-live="polite" sx={visuallyHidden}>

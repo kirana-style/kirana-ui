@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Trace,
     TraceCollapsible,
@@ -13,7 +12,10 @@
   import { isStep } from "./types"
   import type { AgentPart } from "./types"
 
-  let { part, streaming }: {
+  let {
+    part,
+    streaming,
+  }: {
     part: AgentPart
     streaming: boolean
   } = $props()
@@ -32,26 +34,32 @@
     () => !done && part.state !== "error" && streaming
   )
   const parts = $derived.by(() => (done && part.output?.parts) || [])
-  const report = $derived.by(() => parts
+  const report = $derived.by(() =>
+    parts
       .map((agentPart) => (agentPart.type === "text" ? agentPart.content : ""))
       .join("")
   )
 </script>
 
 {#if parts.length === 0}
-  <SubagentLine done={done} running={running} />
+  <SubagentLine {done} {running} />
 {:else}
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
-      <SubagentLine done={done} running={running} />
+      <SubagentLine {done} {running} />
     </TraceCollapsibleTrigger>
-    <TraceCollapsibleContent keepMounted sx={styles.subagentRowTraceCollapsibleContent}>
+    <TraceCollapsibleContent
+      keepMounted
+      sx={styles.subagentRowTraceCollapsibleContent}
+    >
       <Trace>
-        {#each parts as agentPart (
-            agentPart.type === 'tool-call' ? agentPart.id : undefined
-          )}
+        {#each
+          parts as agentPart (agentPart.type === "tool-call"
+            ? agentPart.id
+            : undefined)
+        }
           {#if isStep(agentPart)}
-            <StepRow part={agentPart} running={running} />
+            <StepRow part={agentPart} {running} />
           {/if}
         {/each}
       </Trace>

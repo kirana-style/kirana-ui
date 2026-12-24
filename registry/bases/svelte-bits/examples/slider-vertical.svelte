@@ -20,7 +20,19 @@
 
 <div sx={page.example}>
   <div sx={styles.mxAutoFlexWFullMaxWXsIte}>
-    <Slider defaultValue={[50]} max={100} step={1} orientation="vertical" sx={styles.h40} />
-    <Slider defaultValue={[25]} max={100} step={1} orientation="vertical" sx={styles.h40} />
+    <Slider
+      defaultValue={[50]}
+      max={100}
+      step={1}
+      orientation="vertical"
+      sx={styles.h40}
+    />
+    <Slider
+      defaultValue={[25]}
+      max={100}
+      step={1}
+      orientation="vertical"
+      sx={styles.h40}
+    />
   </div>
 </div>

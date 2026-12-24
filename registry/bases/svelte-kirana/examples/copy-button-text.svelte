@@ -4,7 +4,12 @@
 </script>
 
 <div sx={page.example}>
-  <CopyButton value="https://ui.kirana.style/docs/components/copy-button" variant="outline" size="sm" copiedLabel="Link copied">
+  <CopyButton
+    value="https://ui.kirana.style/docs/components/copy-button"
+    variant="outline"
+    size="sm"
+    copiedLabel="Link copied"
+  >
     Copy link
   </CopyButton>
 </div>

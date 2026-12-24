@@ -55,7 +55,8 @@
 
   const translation = useTranslation(translations, "ar")
   let date = $state<Date>()
-  const dateFnsLocale = $derived.by(() => translation.dir === "rtl"
+  const dateFnsLocale = $derived.by(() =>
+    translation.dir === "rtl"
       ? dateFnsLocales[translation.language as keyof typeof dateFnsLocales]
       : undefined
   )
@@ -66,21 +67,54 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" data-empty={!date} sx={styles.button} dir={translation.dir}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            data-empty={!date}
+            sx={styles.button}
+            dir={translation.dir}
+          >
             {#if date}
-              {format(date, "PPP", dateFnsLocale === undefined ? {} : { locale: dateFnsLocale })}
+              {format(
+                date,
+                "PPP",
+                dateFnsLocale === undefined ? {} : { locale: dateFnsLocale }
+              )}
             {:else}
               <span>
                 {translation.t.placeholder}
               </span>
             {/if}
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              data-icon="inline-end"
+            />
           </Button>
         {/snippet}
       </PopoverTrigger>
-      <PopoverContent sx={styles.popoverContent} align="start" dir={translation.dir}>
+      <PopoverContent
+        sx={styles.popoverContent}
+        align="start"
+        dir={translation.dir}
+      >
         <!-- Sunday first, as React's date-fns locales; Ark starts an Arabic week on Saturday. -->
-        <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} defaultMonth={date} dir={translation.dir} locale={translation.dir === 'rtl' ? translation.locale : undefined} weekStartsOn={0} />
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelectedChange={(details: { selected: typeof date }) =>
+            (date = details.selected)
+          }
+          defaultMonth={date}
+          dir={translation.dir}
+          locale={translation.dir === "rtl" ? translation.locale : undefined}
+          weekStartsOn={0}
+        />
       </PopoverContent>
     </Popover>
   </div>

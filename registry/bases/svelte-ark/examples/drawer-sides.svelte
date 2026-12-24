@@ -30,19 +30,13 @@
   <Drawer swipeDirection="left">
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="secondary">
-          Open Left Drawer
-        </Button>
+        <Button {...props()} variant="secondary">Open Left Drawer</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Move Goal
-        </DrawerTitle>
-        <DrawerDescription>
-          Set your daily activity goal.
-        </DrawerDescription>
+        <DrawerTitle>Move Goal</DrawerTitle>
+        <DrawerDescription>Set your daily activity goal.</DrawerDescription>
       </DrawerHeader>
       <div sx={styles.flex1P4}>
         <div sx={styles.sizeFullRounded2XlBgMute}></div>
@@ -50,9 +44,7 @@
       <DrawerFooter>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()}>
-              Close
-            </Button>
+            <Button {...props()}>Close</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

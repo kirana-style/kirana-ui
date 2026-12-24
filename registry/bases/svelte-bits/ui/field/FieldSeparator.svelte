@@ -16,7 +16,13 @@
   } = $props()
 </script>
 
-<div data-slot="field-separator" data-content={!!children} {...rest} class={className} sx={field.separator}>
+<div
+  data-slot="field-separator"
+  data-content={!!children}
+  {...rest}
+  class={className}
+  sx={field.separator}
+>
   <Separator sx={field.separatorLine} />
   {#if children}
     <span data-slot="field-separator-content" sx={field.separatorContent}>

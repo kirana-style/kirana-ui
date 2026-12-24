@@ -20,59 +20,37 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent>
       <DropdownMenuGroup>
-        <DropdownMenuItem>
-          Team
-        </DropdownMenuItem>
+        <DropdownMenuItem>Team</DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            Invite users
-          </DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuItem>
-                Email
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Message
-              </DropdownMenuItem>
+              <DropdownMenuItem>Email</DropdownMenuItem>
+              <DropdownMenuItem>Message</DropdownMenuItem>
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  More options
-                </DropdownMenuSubTrigger>
+                <DropdownMenuSubTrigger>More options</DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
                   <DropdownMenuSubContent>
-                    <DropdownMenuItem>
-                      Calendly
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      Slack
-                    </DropdownMenuItem>
+                    <DropdownMenuItem>Calendly</DropdownMenuItem>
+                    <DropdownMenuItem>Slack</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      Webhook
-                    </DropdownMenuItem>
+                    <DropdownMenuItem>Webhook</DropdownMenuItem>
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                Advanced...
-              </DropdownMenuItem>
+              <DropdownMenuItem>Advanced...</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
         <DropdownMenuItem>
           New Team
-          <DropdownMenuShortcut>
-            ⌘+T
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>

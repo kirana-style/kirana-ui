@@ -6,7 +6,6 @@
 </script>
 
 <script lang="ts">
-
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import type { UIMessage } from "ai"
   import {
@@ -19,7 +18,6 @@
     TraceTitle,
   } from "../../ui/trace"
   import { css } from "@kirana-style/core"
-
 
   const styles = {
     sourcesSpan: css({
@@ -35,7 +33,6 @@
     }),
   }
 
-
   let { sources }: { sources: SourcePart[] } = $props()
 
   const hostname = (url: string) => new URL(url).hostname
@@ -46,11 +43,15 @@
     <TraceCollapsibleTrigger>
       <TraceLine>
         <TraceIcon>
-          <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+          <IconPlaceholder
+            lucide="GlobeIcon"
+            tabler="IconGlobe"
+            hugeicons="Globe02Icon"
+            phosphor="GlobeIcon"
+            remixicon="RiGlobeLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Used {sources.length} sources
-        </TraceTitle>
+        <TraceTitle>Used {sources.length} sources</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
@@ -60,12 +61,16 @@
             <TraceLine>
               <TraceTitle>
                 {source.title ?? hostname(source.url)}
-                <span sx={styles.sourcesSpan}>
-                  (opens in a new tab)
-                </span>
+                <span sx={styles.sourcesSpan}>(opens in a new tab)</span>
               </TraceTitle>
               <TraceIcon>
-                <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+                <IconPlaceholder
+                  lucide="ArrowUpRightIcon"
+                  tabler="IconArrowUpRight"
+                  hugeicons="ArrowUpRightIcon"
+                  phosphor="ArrowUpRightIcon"
+                  remixicon="RiArrowRightUpLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>

@@ -19,9 +19,7 @@
 
 <div sx={page.example}>
   <Field sx={styles.narrow}>
-    <FieldTitle>
-      Price Range
-    </FieldTitle>
+    <FieldTitle>Price Range</FieldTitle>
     <FieldDescription>
       Set your budget range ($
       <span sx={styles.fontMediumTabularNums}>
@@ -33,6 +31,16 @@
       </span>
       ).
     </FieldDescription>
-    <Slider value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)} max={1000} min={0} step={10} sx={styles.mt2WFull} aria-label="Price Range" />
+    <Slider
+      {value}
+      onValueChange={(details: { value: typeof value }) =>
+        (value = details.value)
+      }
+      max={1000}
+      min={0}
+      step={10}
+      sx={styles.mt2WFull}
+      aria-label="Price Range"
+    />
   </Field>
 </div>

@@ -29,8 +29,24 @@
 </script>
 
 <Menu.Portal>
-  <Menu.Positioner {side} {sideOffset} {align} {alignOffset} sx={menuPositioner}>
-    <Menu.Popup data-slot="dropdown-menu-sub-content" {...rest} sx={[popupMotion, menuSurface, dropdownMenu.content, dropdownMenu.subContent, className as Sx]}>
+  <Menu.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    sx={menuPositioner}
+  >
+    <Menu.Popup
+      data-slot="dropdown-menu-sub-content"
+      {...rest}
+      sx={[
+        popupMotion,
+        menuSurface,
+        dropdownMenu.content,
+        dropdownMenu.subContent,
+        className as Sx,
+      ]}
+    >
       {@render children?.()}
     </Menu.Popup>
   </Menu.Positioner>

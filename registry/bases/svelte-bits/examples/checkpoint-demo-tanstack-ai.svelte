@@ -72,7 +72,8 @@
   })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const checkpointOf = (message: UIMessage) =>
     message.parts.find(
@@ -84,7 +85,9 @@
     conversation.messages.length - 1
 
   function restore(messageId: string) {
-    const index = conversation.messages.findIndex((message) => message.id === messageId)
+    const index = conversation.messages.findIndex(
+      (message) => message.id === messageId
+    )
 
     if (index === -1) {
       return
@@ -101,7 +104,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -125,7 +128,14 @@
           <MarkerContent sx={styles.markerContent}>
             {checkpointOf(message)!.label}
             {#if canRestore(message)}
-              <Button size="xs" variant="outline" aria-label={`Restore to ${checkpointOf(message)!.label}`} onclick={() => { restore(message.id) }}>
+              <Button
+                size="xs"
+                variant="outline"
+                aria-label={`Restore to ${checkpointOf(message)!.label}`}
+                onclick={() => {
+                  restore(message.id)
+                }}
+              >
                 Restore
               </Button>
             {/if}

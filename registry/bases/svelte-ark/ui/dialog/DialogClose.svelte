@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<DialogCloseTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="dialog-close" {...rest} sx={className as Sx}>
+<DialogCloseTrigger
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="dialog-close"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DialogCloseTrigger>

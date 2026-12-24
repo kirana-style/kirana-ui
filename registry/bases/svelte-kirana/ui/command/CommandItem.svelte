@@ -44,11 +44,26 @@
     )
 </script>
 
-<Command.Item data-slot="command-item" {...{ "cmdk-item": "" }} value={own} {keywords} {disabled} {...rest} sx={[command.item, className as Sx]}>
+<Command.Item
+  data-slot="command-item"
+  {...{ "cmdk-item": "" }}
+  value={own}
+  {keywords}
+  {disabled}
+  {...rest}
+  sx={[command.item, className as Sx]}
+>
   {#snippet child({ props })}
     <div {...props} bind:this={element}>
       {@render children?.()}
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={command.itemIndicator} />
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+        sx={command.itemIndicator}
+      />
     </div>
   {/snippet}
 </Command.Item>

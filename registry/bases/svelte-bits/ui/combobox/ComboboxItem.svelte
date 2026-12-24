@@ -40,7 +40,13 @@
     {@render text?.()}
     {#if selected}
       <span sx={[menuIndicator, combobox.indicator]}>
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       </span>
     {/if}
   {/snippet}

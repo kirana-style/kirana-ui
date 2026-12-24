@@ -25,7 +25,9 @@
 
   const context = readMessageScrollerContext()
   if (!context)
-    throw new Error("MessageScrollerViewport must be used within a MessageScrollerProvider.")
+    throw new Error(
+      "MessageScrollerViewport must be used within a MessageScrollerProvider."
+    )
 
   $effect.pre(() => {
     context.setKeepPlace(preserveScrollOnPrepend)

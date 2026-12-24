@@ -19,9 +19,19 @@
   } = $props()
 </script>
 
-<CollapsibleTrigger data-slot="trace-collapsible-trigger" {...rest} sx={[trace.trigger, className as Sx]}>
+<CollapsibleTrigger
+  data-slot="trace-collapsible-trigger"
+  {...rest}
+  sx={[trace.trigger, className as Sx]}
+>
   {@render children?.()}
   <TraceIcon sx={trace.chevron}>
-    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+    <IconPlaceholder
+      lucide="ChevronRightIcon"
+      tabler="IconChevronRight"
+      hugeicons="ArrowRight01Icon"
+      phosphor="CaretRightIcon"
+      remixicon="RiArrowRightSLine"
+    />
   </TraceIcon>
 </CollapsibleTrigger>

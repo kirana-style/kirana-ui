@@ -22,48 +22,100 @@
 
 <div sx={page.example}>
   <ButtonGroup>
-    <Button variant="outline">
-      Follow
-    </Button>
+    <Button variant="outline">Follow</Button>
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.pl2}>
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.pl2}
+          >
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+            />
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sx={styles.w44}>
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="VolumeOffIcon" tabler="IconVolume" hugeicons="VolumeOffIcon" phosphor="SpeakerSlashIcon" remixicon="RiVolumeMuteLine" />
+            <IconPlaceholder
+              lucide="VolumeOffIcon"
+              tabler="IconVolume"
+              hugeicons="VolumeOffIcon"
+              phosphor="SpeakerSlashIcon"
+              remixicon="RiVolumeMuteLine"
+            />
             Mute Conversation
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+            <IconPlaceholder
+              lucide="CheckIcon"
+              tabler="IconCheck"
+              hugeicons="Tick02Icon"
+              phosphor="CheckIcon"
+              remixicon="RiCheckLine"
+            />
             Mark as Read
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="AlertTriangleIcon" tabler="IconAlertTriangle" hugeicons="AlertCircleIcon" phosphor="WarningIcon" remixicon="RiErrorWarningLine" />
+            <IconPlaceholder
+              lucide="AlertTriangleIcon"
+              tabler="IconAlertTriangle"
+              hugeicons="AlertCircleIcon"
+              phosphor="WarningIcon"
+              remixicon="RiErrorWarningLine"
+            />
             Report Conversation
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="UserRoundXIcon" tabler="IconUserX" hugeicons="UserRemove01Icon" phosphor="UserMinusIcon" remixicon="RiUserUnfollowLine" />
+            <IconPlaceholder
+              lucide="UserRoundXIcon"
+              tabler="IconUserX"
+              hugeicons="UserRemove01Icon"
+              phosphor="UserMinusIcon"
+              remixicon="RiUserUnfollowLine"
+            />
             Block User
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="ShareIcon" tabler="IconShare2" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+            <IconPlaceholder
+              lucide="ShareIcon"
+              tabler="IconShare2"
+              hugeicons="Share03Icon"
+              phosphor="ShareIcon"
+              remixicon="RiShareLine"
+            />
             Share Conversation
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
             Copy Conversation
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive">
-            <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+            <IconPlaceholder
+              lucide="TrashIcon"
+              tabler="IconTrash"
+              hugeicons="DeleteIcon"
+              phosphor="TrashIcon"
+              remixicon="RiDeleteBinLine"
+            />
             Delete Conversation
           </DropdownMenuItem>
         </DropdownMenuGroup>

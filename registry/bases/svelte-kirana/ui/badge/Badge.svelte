@@ -10,7 +10,8 @@
   import { badge } from "../../../../styles/badge.styles"
 
   let {
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -30,6 +31,13 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="span" data-slot="badge" data-variant={variant} {...rest} sx={[badge({ variant }), className as Sx]} child={asChild && composed}>
+<Primitive
+  as="span"
+  data-slot="badge"
+  data-variant={variant}
+  {...rest}
+  sx={[badge({ variant }), className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

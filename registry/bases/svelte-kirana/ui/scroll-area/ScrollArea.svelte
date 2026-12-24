@@ -18,8 +18,15 @@
   } = $props()
 </script>
 
-<ScrollArea.Root data-slot="scroll-area" {...rest} sx={[scrollArea.root, className as Sx]}>
-  <ScrollArea.Viewport data-slot="scroll-area-viewport" sx={scrollArea.viewport}>
+<ScrollArea.Root
+  data-slot="scroll-area"
+  {...rest}
+  sx={[scrollArea.root, className as Sx]}
+>
+  <ScrollArea.Viewport
+    data-slot="scroll-area-viewport"
+    sx={scrollArea.viewport}
+  >
     {@render children?.()}
   </ScrollArea.Viewport>
   <ScrollBar />

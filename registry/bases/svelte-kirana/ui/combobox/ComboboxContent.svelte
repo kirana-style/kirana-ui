@@ -31,13 +31,26 @@
   } = $props()
 
   const element = $derived(
-    (anchor as { current?: HTMLElement | null | undefined } | undefined)?.current ?? undefined
+    (anchor as { current?: HTMLElement | null | undefined } | undefined)
+      ?.current ?? undefined
   )
 </script>
 
 <Combobox.Portal>
-  <Combobox.Positioner {side} {sideOffset} {align} {alignOffset} anchor={element} sx={menuPositioner}>
-    <Combobox.Popup data-slot="combobox-content" data-chips={String(!!anchor)} {...rest} sx={[popupMotion, menuSurface, combobox.content, className as Sx]}>
+  <Combobox.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    anchor={element}
+    sx={menuPositioner}
+  >
+    <Combobox.Popup
+      data-slot="combobox-content"
+      data-chips={String(!!anchor)}
+      {...rest}
+      sx={[popupMotion, menuSurface, combobox.content, className as Sx]}
+    >
       {@render children?.()}
     </Combobox.Popup>
   </Combobox.Positioner>

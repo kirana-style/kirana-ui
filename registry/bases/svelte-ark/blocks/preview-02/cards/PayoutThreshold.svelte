@@ -73,24 +73,26 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Payout Threshold
-    </CardTitle>
+    <CardTitle>Payout Threshold</CardTitle>
     <CardDescription>
       Set the minimum balance required before a payout is triggered.
     </CardDescription>
     <CardAction>
       <Button variant="ghost" size="icon-sm" sx={styles.button}>
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="preferred-currency">
-          Preferred Currency
-        </FieldLabel>
+        <FieldLabel for="preferred-currency">Preferred Currency</FieldLabel>
         <Select items={CURRENCIES} defaultValue="usd">
           <SelectTrigger id="preferred-currency" sx={styles.selectTrigger}>
             <SelectValue />
@@ -108,34 +110,35 @@
       </Field>
       <Field>
         <div sx={styles.div}>
-          <FieldLabel for="min-payout">
-            Minimum Payout Amount
-          </FieldLabel>
-          <span sx={styles.span}>
-            ${amount[0].toFixed(2)}
-          </span>
+          <FieldLabel for="min-payout">Minimum Payout Amount</FieldLabel>
+          <span sx={styles.span}>${amount[0].toFixed(2)}</span>
         </div>
-        <Slider id="min-payout" value={amount} onValueChange={(details: { value: typeof amount }) => (amount = details.value)} min={50} max={10000} step={50} />
+        <Slider
+          id="min-payout"
+          value={amount}
+          onValueChange={(details: { value: typeof amount }) =>
+            (amount = details.value)
+          }
+          min={50}
+          max={10000}
+          step={50}
+        />
         <div sx={styles.div2}>
-          <FieldDescription>
-            $50 (MIN)
-          </FieldDescription>
-          <FieldDescription>
-            $10,000 (MAX)
-          </FieldDescription>
+          <FieldDescription>$50 (MIN)</FieldDescription>
+          <FieldDescription>$10,000 (MAX)</FieldDescription>
         </div>
       </Field>
       <Field>
-        <FieldLabel for="payout-notes">
-          Notes
-        </FieldLabel>
-        <Textarea id="payout-notes" placeholder="Add any notes for this payout configuration..." sx={styles.textarea} />
+        <FieldLabel for="payout-notes">Notes</FieldLabel>
+        <Textarea
+          id="payout-notes"
+          placeholder="Add any notes for this payout configuration..."
+          sx={styles.textarea}
+        />
       </Field>
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button2}>
-      Save Threshold
-    </Button>
+    <Button sx={styles.button2}>Save Threshold</Button>
   </CardFooter>
 </Card>

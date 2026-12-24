@@ -26,12 +26,17 @@
 
 <div sx={page.example}>
   <Alert sx={styles.maxWMdBorderAmber200BgAm}>
-    <IconPlaceholder lucide="AlertTriangleIcon" tabler="IconAlertTriangle" hugeicons="AlertCircleIcon" phosphor="WarningIcon" remixicon="RiErrorWarningLine" />
-    <AlertTitle>
-      Your subscription will expire in 3 days.
-    </AlertTitle>
+    <IconPlaceholder
+      lucide="AlertTriangleIcon"
+      tabler="IconAlertTriangle"
+      hugeicons="AlertCircleIcon"
+      phosphor="WarningIcon"
+      remixicon="RiErrorWarningLine"
+    />
+    <AlertTitle>Your subscription will expire in 3 days.</AlertTitle>
     <AlertDescription>
-      Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.
+      Renew now to avoid service interruption or upgrade to a paid plan to
+      continue using the service.
     </AlertDescription>
   </Alert>
 </div>

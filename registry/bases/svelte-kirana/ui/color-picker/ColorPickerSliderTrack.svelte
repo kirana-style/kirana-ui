@@ -18,6 +18,10 @@
   } = $props()
 </script>
 
-<ColorPicker.ChannelSliderTrack data-slot="color-picker-slider-track" {...rest} sx={[slider.track, colorPicker.track, className as Sx]}>
+<ColorPicker.ChannelSliderTrack
+  data-slot="color-picker-slider-track"
+  {...rest}
+  sx={[slider.track, colorPicker.track, className as Sx]}
+>
   {@render children?.()}
 </ColorPicker.ChannelSliderTrack>

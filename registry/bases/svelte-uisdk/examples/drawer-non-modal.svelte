@@ -36,16 +36,12 @@
   <Drawer modal={false} disablePointerDismissal swipeDirection="right">
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Non Modal
-        </Button>
+        <Button {...props()} variant="outline">Non Modal</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Non Modal Drawer
-        </DrawerTitle>
+        <DrawerTitle>Non Modal Drawer</DrawerTitle>
       </DrawerHeader>
       <div sx={styles.flex1P4}>
         <div sx={styles.rounded2XlBgMutedGroupDa}></div>
@@ -53,9 +49,7 @@
       <DrawerFooter>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()}>
-              Close
-            </Button>
+            <Button {...props()}>Close</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

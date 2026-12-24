@@ -13,7 +13,10 @@
   import { page } from "../../../styles/page.styles"
 
   const styles = {
-    wFullMaxW48: css({ width: { "*": null, base: "100%" }, maxWidth: space[48] }),
+    wFullMaxW48: css({
+      width: { "*": null, base: "100%" },
+      maxWidth: space[48],
+    }),
   }
 
   const items = [
@@ -26,10 +29,8 @@
 
 <div sx={page.example}>
   <Field data-invalid="true" sx={styles.wFullMaxW48}>
-    <FieldLabel>
-      Fruit
-    </FieldLabel>
-    <Select items={items}>
+    <FieldLabel>Fruit</FieldLabel>
+    <Select {items}>
       <SelectTrigger aria-invalid="true">
         <SelectValue />
       </SelectTrigger>
@@ -43,8 +44,6 @@
         </SelectGroup>
       </SelectContent>
     </Select>
-    <FieldError>
-      Please select a fruit.
-    </FieldError>
+    <FieldError>Please select a fruit.</FieldError>
   </Field>
 </div>

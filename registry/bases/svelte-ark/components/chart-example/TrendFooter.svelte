@@ -20,7 +20,11 @@
 
   const styles = {
     // The area and line cards' footer: `flex w-full items-start gap-2` around a `grid gap-2`.
-    footerRow: css({ display: "flex", alignItems: "flex-start", gap: space[2] }),
+    footerRow: css({
+      display: "flex",
+      alignItems: "flex-start",
+      gap: space[2],
+    }),
     lines: css({ display: "grid", gap: space[2] }),
     trendRow: css({
       display: "flex",
@@ -45,7 +49,14 @@
     <div sx={styles.lines}>
       <div sx={styles.trendRow}>
         Trending up by 5.2% this month
-        <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+        <IconPlaceholder
+          lucide="TrendingUpIcon"
+          tabler="IconTrendingUp"
+          hugeicons="ChartUpIcon"
+          phosphor="TrendUpIcon"
+          remixicon="RiLineChartLine"
+          sx={styles.icon}
+        />
       </div>
       <div sx={styles.noteRow}>
         {note}

@@ -28,7 +28,14 @@
 
 <ComboboxControl>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="combobox-chips" {...rest} sx={[combobox.chips, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="combobox-chips"
+      {...rest}
+      sx={[combobox.chips, className as Sx]}
+    >
       {@render children?.()}
     </div>
   {/snippet}

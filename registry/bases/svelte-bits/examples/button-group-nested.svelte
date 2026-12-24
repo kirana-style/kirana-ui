@@ -2,7 +2,11 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { Button } from "../ui/button"
   import { ButtonGroup } from "../ui/button-group"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+  } from "../ui/input-group"
   import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
   import { page } from "../../../styles/page.styles"
 </script>
@@ -11,7 +15,13 @@
   <ButtonGroup>
     <ButtonGroup>
       <Button variant="outline" size="icon">
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </Button>
     </ButtonGroup>
     <ButtonGroup>
@@ -21,13 +31,17 @@
           <TooltipTrigger>
             {#snippet asChild(props)}
               <InputGroupAddon {...props()} align="inline-end">
-                <IconPlaceholder lucide="AudioLinesIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                <IconPlaceholder
+                  lucide="AudioLinesIcon"
+                  tabler="IconWaveSine"
+                  hugeicons="AudioWave01Icon"
+                  phosphor="WaveformIcon"
+                  remixicon="RiPulseLine"
+                />
               </InputGroupAddon>
             {/snippet}
           </TooltipTrigger>
-          <TooltipContent>
-            Voice Mode
-          </TooltipContent>
+          <TooltipContent>Voice Mode</TooltipContent>
         </Tooltip>
       </InputGroup>
     </ButtonGroup>

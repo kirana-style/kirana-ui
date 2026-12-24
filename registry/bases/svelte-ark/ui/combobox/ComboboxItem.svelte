@@ -15,7 +15,8 @@
   } from "../../../../styles/menu.styles"
 
   let {
-    value, asChild,
+    value,
+    asChild,
     class: className,
     children,
     ...rest
@@ -30,12 +31,29 @@
   // Base UI's `value`: the item itself, as the combobox's `items` hold it.
 </script>
 
-<ComboboxItem {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-item" item={value} {...rest} sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}>
+<ComboboxItem
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="combobox-item"
+  item={value}
+  {...rest}
+  sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}
+>
   {@render children?.()}
   <ComboboxItemIndicator>
     {#snippet asChild(props)}
-      <span {...props()} class={props().class} style={props().style} sx={[menuIndicator, combobox.indicator]}>
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+      <span
+        {...props()}
+        class={props().class}
+        style={props().style}
+        sx={[menuIndicator, combobox.indicator]}
+      >
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       </span>
     {/snippet}
   </ComboboxItemIndicator>

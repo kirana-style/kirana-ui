@@ -10,7 +10,11 @@
     DialogTitle,
     DialogTrigger,
   } from "../ui/dialog"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../ui/hover-card"
   import { fontWeight, space } from "../../../core/scales"
   import { axes } from "../../../core/axes"
 
@@ -59,18 +63,23 @@
         <HoverCard openDelay={100} closeDelay={100}>
           <HoverCardTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.capitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.capitalize}
+              >
                 {side.replace("-", " ")}
               </Button>
             {/snippet}
           </HoverCardTrigger>
-          <HoverCardContent side={side}>
+          <HoverCardContent {side}>
             <div sx={styles.flexFlexColStyleVegaGap2}>
-              <h4 sx={styles.medium}>
-                Hover Card
-              </h4>
+              <h4 sx={styles.medium}>Hover Card</h4>
               <p>
-                This hover card appears on the {side.replace("-", " ")} side of the trigger.
+                This hover card appears on the {side.replace("-", " ")} side of
+                the trigger.
               </p>
             </div>
           </HoverCardContent>
@@ -83,16 +92,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Hover Card Example
-          </DialogTitle>
+          <DialogTitle>Hover Card Example</DialogTitle>
           <DialogDescription>
             Hover over the button below to see the hover card.
           </DialogDescription>
@@ -100,18 +105,23 @@
         <HoverCard openDelay={100} closeDelay={100}>
           <HoverCardTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.fit}
+              >
                 Hover me
               </Button>
             {/snippet}
           </HoverCardTrigger>
           <HoverCardContent>
             <div sx={styles.flexFlexColStyleVegaGap2}>
-              <h4 sx={styles.medium}>
-                Hover Card
-              </h4>
+              <h4 sx={styles.medium}>Hover Card</h4>
               <p>
-                This hover card appears inside a dialog. Hover over the button to see it.
+                This hover card appears inside a dialog. Hover over the button
+                to see it.
               </p>
             </div>
           </HoverCardContent>

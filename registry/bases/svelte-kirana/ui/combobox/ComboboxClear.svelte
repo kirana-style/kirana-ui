@@ -18,8 +18,19 @@
 <!-- Empties the input and the value, as Base UI's. -->
 <Combobox.Clear data-slot="combobox-clear" {...rest}>
   {#snippet child({ props })}
-    <InputGroupButton {...props} variant="ghost" size="icon-xs" sx={className as Sx}>
-      <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+    <InputGroupButton
+      {...props}
+      variant="ghost"
+      size="icon-xs"
+      sx={className as Sx}
+    >
+      <IconPlaceholder
+        lucide="XIcon"
+        tabler="IconX"
+        hugeicons="Cancel01Icon"
+        phosphor="XIcon"
+        remixicon="RiCloseLine"
+      />
     </InputGroupButton>
   {/snippet}
 </Combobox.Clear>

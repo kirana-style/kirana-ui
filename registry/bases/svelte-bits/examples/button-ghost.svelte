@@ -4,7 +4,5 @@
 </script>
 
 <div sx={page.example}>
-  <Button variant="ghost">
-    Ghost
-  </Button>
+  <Button variant="ghost">Ghost</Button>
 </div>

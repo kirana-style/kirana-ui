@@ -11,12 +11,28 @@
 </script>
 
 <div sx={page.example}>
-  <ButtonGroup orientation="vertical" aria-label="Media controls" sx={styles.hFit}>
+  <ButtonGroup
+    orientation="vertical"
+    aria-label="Media controls"
+    sx={styles.hFit}
+  >
     <Button variant="outline" size="icon">
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+      />
     </Button>
     <Button variant="outline" size="icon">
-      <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+      <IconPlaceholder
+        lucide="MinusIcon"
+        tabler="IconMinus"
+        hugeicons="MinusSignIcon"
+        phosphor="MinusIcon"
+        remixicon="RiSubtractLine"
+      />
     </Button>
   </ButtonGroup>
 </div>

@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<option data-slot="native-select-option" {...rest} class={className} sx={nativeSelect.option}>
+<option
+  data-slot="native-select-option"
+  {...rest}
+  class={className}
+  sx={nativeSelect.option}
+>
   {@render children?.()}
 </option>

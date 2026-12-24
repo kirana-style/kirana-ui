@@ -1,4 +1,7 @@
-<script lang="ts" generics="Mode extends 'single' | 'multiple' | 'range' = 'single'">
+<script
+  lang="ts"
+  generics="Mode extends 'single' | 'multiple' | 'range' = 'single'"
+>
   /**
    * Calendar on Bits UI's calendars (`Calendar`, and `RangeCalendar` for a range), drawn as
    * react-day-picker draws React's: the same elements, each cell writing day-picker's attributes, so
@@ -8,8 +11,18 @@
    * classes, `showOutsideDays`, `showWeekNumber` and `fixedWeeks`. A `day` snippet draws a day's
    * button content.
    */
-  import { CalendarDate, DateFormatter, isSameDay, isToday, toCalendar } from "@internationalized/date"
-  import type { Calendar as CalendarSystem, CalendarIdentifier, DateValue } from "@internationalized/date"
+  import {
+    CalendarDate,
+    DateFormatter,
+    isSameDay,
+    isToday,
+    toCalendar,
+  } from "@internationalized/date"
+  import type {
+    Calendar as CalendarSystem,
+    CalendarIdentifier,
+    DateValue,
+  } from "@internationalized/date"
   import { Calendar as BitsCalendar, RangeCalendar } from "bits-ui"
   import { onMount, untrack } from "svelte"
   import type { Component, Snippet } from "svelte"
@@ -55,13 +68,20 @@
     mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
     selected?: Selected<Mode> | undefined
-    onSelectedChange?: ((details: { selected: Selected<Mode> }) => void) | undefined
+    onSelectedChange?:
+      | ((details: { selected: Selected<Mode> }) => void)
+      | undefined
     /** The month shown first, while `month` is not given. */
     defaultMonth?: Date | undefined
     month?: Date | undefined
     onMonthChange?: ((details: { month: Date }) => void) | undefined
     numberOfMonths?: number | undefined
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years" | undefined
+    captionLayout?:
+      | "label"
+      | "dropdown"
+      | "dropdown-months"
+      | "dropdown-years"
+      | undefined
     disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
     modifiers?: Record<string, Matcher | Matcher[]> | undefined
@@ -79,19 +99,25 @@
      * The calendar system for a locale's identifier, as `@internationalized/date`'s
      * `createCalendar` (Persian for `fa-IR`): React DayPicker's add-on calendars.
      */
-    createCalendar?: ((identifier: CalendarIdentifier) => CalendarSystem) | undefined
+    createCalendar?:
+      | ((identifier: CalendarIdentifier) => CalendarSystem)
+      | undefined
     dir?: "ltr" | "rtl" | undefined
     /**
      * React DayPicker's formatters: the month dropdown's names, and the weekdays' (two letters of
      * each by default, as date-fns' `cccccc` in English; a date-fns locale carries its own, which a
      * BCP 47 tag does not).
      */
-    formatters?: {
-      formatMonthDropdown?: ((date: Date) => string) | undefined
-      formatWeekdayName?: ((date: Date) => string) | undefined
-    } | undefined
+    formatters?:
+      | {
+          formatMonthDropdown?: ((date: Date) => string) | undefined
+          formatWeekdayName?: ((date: Date) => string) | undefined
+        }
+      | undefined
     /** A day's button content, given its date. */
-    day?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]> | undefined
+    day?:
+      | Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
+      | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
@@ -100,8 +126,16 @@
   const range = $derived(mode === "range")
   const parts = $derived(
     (range
-      ? { Root: RangeCalendar.Root, Prev: RangeCalendar.PrevButton, Next: RangeCalendar.NextButton }
-      : { Root: BitsCalendar.Root, Prev: BitsCalendar.PrevButton, Next: BitsCalendar.NextButton }) as unknown as {
+      ? {
+          Root: RangeCalendar.Root,
+          Prev: RangeCalendar.PrevButton,
+          Next: RangeCalendar.NextButton,
+        }
+      : {
+          Root: BitsCalendar.Root,
+          Prev: BitsCalendar.PrevButton,
+          Next: BitsCalendar.NextButton,
+        }) as unknown as {
       Root: Part
       Prev: Part
       Next: Part
@@ -111,11 +145,16 @@
   /** The locale's calendar system, from `createCalendar` (Persian for `fa-IR`), Gregorian without. */
   const system = $derived.by(() => {
     if (!createCalendar) return undefined
-    const identifier = new Intl.DateTimeFormat(locale).resolvedOptions().calendar as CalendarIdentifier
+    const identifier = new Intl.DateTimeFormat(locale).resolvedOptions()
+      .calendar as CalendarIdentifier
     return createCalendar(identifier)
   })
   const toValue = (date: Date): DateValue => {
-    const gregorian = new CalendarDate(date.getFullYear(), date.getMonth() + 1, date.getDate())
+    const gregorian = new CalendarDate(
+      date.getFullYear(),
+      date.getMonth() + 1,
+      date.getDate()
+    )
     return system ? toCalendar(gregorian, system) : gregorian
   }
   const toDate = (value: DateValue) => value.toDate(timeZone)
@@ -125,7 +164,10 @@
     const s = selected as Date | Date[] | DateRange | undefined
     if (mode === "range") {
       const r = (s ?? { from: undefined }) as DateRange
-      return { start: r.from ? toValue(r.from) : undefined, end: r.to ? toValue(r.to) : undefined }
+      return {
+        start: r.from ? toValue(r.from) : undefined,
+        end: r.to ? toValue(r.to) : undefined,
+      }
     }
     if (mode === "multiple") return ((s ?? []) as Date[]).map(toValue)
     return s ? toValue(s as Date) : undefined
@@ -134,8 +176,14 @@
     const chosen =
       mode === "range"
         ? (() => {
-            const r = (next ?? {}) as { start?: DateValue | undefined; end?: DateValue | undefined }
-            return { from: r.start ? toDate(r.start) : undefined, to: r.end ? toDate(r.end) : undefined }
+            const r = (next ?? {}) as {
+              start?: DateValue | undefined
+              end?: DateValue | undefined
+            }
+            return {
+              from: r.start ? toDate(r.start) : undefined,
+              to: r.end ? toDate(r.end) : undefined,
+            }
           })()
         : mode === "multiple"
           ? ((next ?? []) as DateValue[]).map(toDate)
@@ -158,16 +206,20 @@
   })
 
   /** The month shown first: `month` when given, the calendar's own otherwise. */
-  let own = $state.raw<DateValue>(untrack(() => toValue(defaultMonth ?? month ?? new Date())))
+  let own = $state.raw<DateValue>(
+    untrack(() => toValue(defaultMonth ?? month ?? new Date()))
+  )
   const shown = $derived(month ? toValue(month) : own)
   function move(next: DateValue) {
     own = next
     onMonthChange?.({ month: toDate(next) })
   }
   /** The dropdowns' month or year, set on the month shown. */
-  const goTo = (fields: { month: number } | { year: number }) => move(shown.set(fields))
+  const goTo = (fields: { month: number } | { year: number }) =>
+    move(shown.set(fields))
 
-  const isDisabled = (date: Date) => disabled !== undefined && matches(date, disabled)
+  const isDisabled = (date: Date) =>
+    disabled !== undefined && matches(date, disabled)
   const ownClasses = (date: Date) =>
     Object.entries(modifiers ?? {})
       .filter(([, matcher]) => matches(date, matcher))
@@ -182,13 +234,27 @@
     let inRange = false
     let firstInRange = false
     let lastInRange = false
-    if (mode === "range" && s && !Array.isArray(s) && typeof s === "object" && "start" in s) {
-      const { start, end } = s as { start?: DateValue | undefined; end?: DateValue | undefined }
+    if (
+      mode === "range" &&
+      s &&
+      !Array.isArray(s) &&
+      typeof s === "object" &&
+      "start" in s
+    ) {
+      const { start, end } = s as {
+        start?: DateValue | undefined
+        end?: DateValue | undefined
+      }
       firstInRange = !!start && isSameDay(date, start)
       lastInRange = end ? isSameDay(date, end) : firstInRange
-      inRange = !!start && (end ? date.compare(start) >= 0 && date.compare(end) <= 0 : isSameDay(date, start))
+      inRange =
+        !!start &&
+        (end
+          ? date.compare(start) >= 0 && date.compare(end) <= 0
+          : isSameDay(date, start))
       isSelected = inRange
-    } else if (Array.isArray(s)) isSelected = s.some((each) => isSameDay(date, each))
+    } else if (Array.isArray(s))
+      isSelected = s.some((each) => isSameDay(date, each))
     else if (s) isSelected = isSameDay(date, s as DateValue)
     return {
       selected: isSelected,
@@ -203,16 +269,21 @@
   /** Years in the dropdown: the hundred before this one, as react-day-picker's. */
   const thisYear = new Date().getFullYear()
   /** A day past the dropdown's last year, or before its first, which day-picker leaves empty. */
-  const beyond = (date: Date) => date.getFullYear() > thisYear || date.getFullYear() < thisYear - 100
+  const beyond = (date: Date) =>
+    date.getFullYear() > thisYear || date.getFullYear() < thisYear - 100
   const years = Array.from({ length: 101 }, (_, i) => thisYear - 100 + i)
 
   const format = (date: DateValue, options: Intl.DateTimeFormatOptions) =>
-    new DateFormatter(locale ?? "en-US", { ...options, calendar: date.calendar.identifier }).format(toDate(date))
+    new DateFormatter(locale ?? "en-US", {
+      ...options,
+      calendar: date.calendar.identifier,
+    }).format(toDate(date))
   /**
    * The month and its year, in that order, as day-picker's caption (date-fns' `LLLL y`): Intl
    * writes some locales' year first (`fa-IR`), so each is formatted alone in the calendar's system.
    */
-  const caption = (date: DateValue) => `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
+  const caption = (date: DateValue) =>
+    `${format(date, { month: "long" })} ${format(date, { year: "numeric" })}`
   /**
    * The weekdays' headings from Sunday's on: two letters, as date-fns' `cccccc` in English, unless
    * that names two weekdays alike (Arabic's article), where their narrow names.
@@ -221,16 +292,22 @@
     const names = (weekday: "long" | "narrow") => {
       const formatter = new DateFormatter(locale ?? "en-US", { weekday })
       // 1 January 2023 is a Sunday.
-      return Array.from({ length: 7 }, (_, index) => formatter.format(new Date(2023, 0, 1 + index)))
+      return Array.from({ length: 7 }, (_, index) =>
+        formatter.format(new Date(2023, 0, 1 + index))
+      )
     }
     const two = names("long").map((name) => name.slice(0, 2))
     return new Set(two).size === two.length ? two : names("narrow")
   })
-  const weekdayName = (date: Date) => formatters?.formatWeekdayName?.(date) ?? weekdays[date.getDay()]
+  const weekdayName = (date: Date) =>
+    formatters?.formatWeekdayName?.(date) ?? weekdays[date.getDay()]
   const weekdayLong = (date: DateValue) => format(date, { weekday: "long" })
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
-    return formatters?.formatMonthDropdown?.(date) ?? date.toLocaleString(locale, { month: "short" })
+    return (
+      formatters?.formatMonthDropdown?.(date) ??
+      date.toLocaleString(locale, { month: "short" })
+    )
   }
 
   /** A week's number, as date-fns' `getWeek` with the week's first day: week 1 holds January 1st. */
@@ -244,12 +321,20 @@
       return new Date(y, 0, 1 - back)
     }
     const weekYear = last >= startOfYearWeek(year) ? year : year - 1
-    const days = Math.round((first.getTime() - startOfYearWeek(weekYear).getTime()) / 86400000)
+    const days = Math.round(
+      (first.getTime() - startOfYearWeek(weekYear).getTime()) / 86400000
+    )
     return Math.floor(days / 7) + 1
   }
 </script>
 
-{#snippet frame({ props, months }: { props: Record<string, unknown>; months: Month[] })}
+{#snippet frame({
+  props,
+  months,
+}: {
+  props: Record<string, unknown>
+  months: Month[]
+})}
   <div
     {...props}
     data-slot="calendar"
@@ -270,7 +355,14 @@
               aria-label="Go to the Previous Month"
               sx={[button({ variant: buttonVariant }), calendar.navButton]}
             >
-              <IconPlaceholder lucide="ChevronLeftIcon" tabler="IconChevronLeft" hugeicons="ArrowLeftIcon" phosphor="CaretLeftIcon" remixicon="RiArrowLeftSLine" sx={calendar.chevron} />
+              <IconPlaceholder
+                lucide="ChevronLeftIcon"
+                tabler="IconChevronLeft"
+                hugeicons="ArrowLeftIcon"
+                phosphor="CaretLeftIcon"
+                remixicon="RiArrowLeftSLine"
+                sx={calendar.chevron}
+              />
             </button>
           {/snippet}
         </parts.Prev>
@@ -282,7 +374,14 @@
               aria-label="Go to the Next Month"
               sx={[button({ variant: buttonVariant }), calendar.navButton]}
             >
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRightIcon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={calendar.chevron} />
+              <IconPlaceholder
+                lucide="ChevronRightIcon"
+                tabler="IconChevronRight"
+                hugeicons="ArrowRightIcon"
+                phosphor="CaretRightIcon"
+                remixicon="RiArrowRightSLine"
+                sx={calendar.chevron}
+              />
             </button>
           {/snippet}
         </parts.Next>
@@ -297,7 +396,12 @@
                     aria-label="Choose the Month"
                     value={shown.month - 1}
                     sx={calendar.dropdown}
-                    onchange={(event) => goTo({ month: Number((event.target as HTMLSelectElement).value) + 1 })}
+                    onchange={(event) =>
+                      goTo({
+                        month:
+                          Number((event.target as HTMLSelectElement).value) + 1,
+                      })
+                    }
                   >
                     {#each Array.from({ length: 12 }, (_, i) => i) as m (m)}
                       <option value={m}>{monthName(m)}</option>
@@ -305,7 +409,14 @@
                   </select>
                   <span aria-hidden="true" sx={calendar.captionLabel}>
                     {monthName(shown.month - 1)}
-                    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={calendar.chevronDown} />
+                    <IconPlaceholder
+                      lucide="ChevronDownIcon"
+                      tabler="IconChevronDown"
+                      hugeicons="ArrowDownIcon"
+                      phosphor="CaretDownIcon"
+                      remixicon="RiArrowDownSLine"
+                      sx={calendar.chevronDown}
+                    />
                   </span>
                 </span>
                 <span data-disabled="false" sx={calendar.dropdownRoot}>
@@ -313,7 +424,11 @@
                     aria-label="Choose the Year"
                     value={shown.year}
                     sx={calendar.dropdown}
-                    onchange={(event) => goTo({ year: Number((event.target as HTMLSelectElement).value) })}
+                    onchange={(event) =>
+                      goTo({
+                        year: Number((event.target as HTMLSelectElement).value),
+                      })
+                    }
                   >
                     {#each years as y (y)}
                       <option value={y}>{y}</option>
@@ -321,12 +436,21 @@
                   </select>
                   <span aria-hidden="true" sx={calendar.captionLabel}>
                     {shown.year}
-                    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={calendar.chevronDown} />
+                    <IconPlaceholder
+                      lucide="ChevronDownIcon"
+                      tabler="IconChevronDown"
+                      hugeicons="ArrowDownIcon"
+                      phosphor="CaretDownIcon"
+                      remixicon="RiArrowDownSLine"
+                      sx={calendar.chevronDown}
+                    />
                   </span>
                 </span>
               </div>
             {:else}
-              <span role="status" aria-live="polite" sx={calendar.caption}>{caption(view.value)}</span>
+              <span role="status" aria-live="polite" sx={calendar.caption}>
+                {caption(view.value)}
+              </span>
             {/if}
           </div>
           <table
@@ -338,10 +462,17 @@
             <thead aria-hidden="true">
               <tr sx={calendar.weekdays}>
                 {#if showWeekNumber}
-                  <th aria-label="Week Number" sx={calendar.weekNumberHeader}></th>
+                  <th
+                    aria-label="Week Number"
+                    sx={calendar.weekNumberHeader}
+                  ></th>
                 {/if}
                 {#each view.weeks[0] ?? [] as weekday, i (i)}
-                  <th aria-label={weekdayLong(weekday)} scope="col" sx={calendar.weekday}>
+                  <th
+                    aria-label={weekdayLong(weekday)}
+                    scope="col"
+                    sx={calendar.weekday}
+                  >
                     {weekdayName(toDate(weekday))}
                   </th>
                 {/each}
@@ -371,7 +502,11 @@
                     >
                       <!-- The day in the calendar's own system, which a Persian one counts its own way. -->
                       {#snippet children(cell)}
-                        {#if day}{@render day(cell)}{:else}{new Intl.NumberFormat(locale).format(cell.value.day)}{/if}
+                        {#if day}
+                          {@render day(cell)}
+                        {:else}
+                          {new Intl.NumberFormat(locale).format(cell.value.day)}
+                        {/if}
                       {/snippet}
                     </CalendarDay>
                   {/each}

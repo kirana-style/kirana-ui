@@ -6,12 +6,8 @@
 
 <div sx={page.example}>
   <Field sx={page.narrow}>
-    <FieldLabel for="textarea-message">
-      Message
-    </FieldLabel>
-    <FieldDescription>
-      Enter your message below.
-    </FieldDescription>
+    <FieldLabel for="textarea-message">Message</FieldLabel>
+    <FieldDescription>Enter your message below.</FieldDescription>
     <Textarea id="textarea-message" placeholder="Type your message here." />
   </Field>
 </div>

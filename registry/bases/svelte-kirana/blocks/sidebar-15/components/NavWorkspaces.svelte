@@ -30,12 +30,12 @@
     ...rest
   }: {
     workspaces: {
-    name: string
-    emoji: unknown
-    pages: {
-    name: string
-    emoji: unknown
-    }[]
+      name: string
+      emoji: unknown
+      pages: {
+        name: string
+        emoji: unknown
+      }[]
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -55,9 +55,7 @@
 </script>
 
 <SidebarGroup {...rest} sx={className as Sx}>
-  <SidebarGroupLabel>
-    Workspaces
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Workspaces</SidebarGroupLabel>
   <SidebarGroupContent>
     <SidebarMenu>
       {#each workspaces as workspace (workspace.name)}
@@ -78,12 +76,24 @@
             <SidebarMenuAction sx={styles.sidebarMenuAction} showOnHover>
               {#snippet asChild(props)}
                 <CollapsibleTrigger {...props()}>
-                  <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                  <IconPlaceholder
+                    lucide="ChevronRightIcon"
+                    tabler="IconChevronRight"
+                    hugeicons="ArrowRight01Icon"
+                    phosphor="CaretRightIcon"
+                    remixicon="RiArrowRightSLine"
+                  />
                 </CollapsibleTrigger>
               {/snippet}
             </SidebarMenuAction>
             <SidebarMenuAction showOnHover>
-              <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+              <IconPlaceholder
+                lucide="PlusIcon"
+                tabler="IconPlus"
+                hugeicons="PlusSignIcon"
+                phosphor="PlusIcon"
+                remixicon="RiAddLine"
+              />
             </SidebarMenuAction>
             <CollapsibleContent>
               <SidebarMenuSub>
@@ -110,10 +120,14 @@
       {/each}
       <SidebarMenuItem>
         <SidebarMenuButton sx={styles.sidebarMenuButton}>
-          <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
-          <span>
-            More
-          </span>
+          <IconPlaceholder
+            lucide="MoreHorizontalIcon"
+            tabler="IconDots"
+            hugeicons="MoreHorizontalCircle01Icon"
+            phosphor="DotsThreeOutlineIcon"
+            remixicon="RiMoreLine"
+          />
+          <span>More</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

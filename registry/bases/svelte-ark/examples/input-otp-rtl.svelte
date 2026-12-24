@@ -45,7 +45,12 @@
       <FieldLabel for="input-otp-rtl">
         {translation.t.verificationCode}
       </FieldLabel>
-      <InputOTP maxLength={6} defaultValue="123456" dir={translation.dir} id="input-otp-rtl">
+      <InputOTP
+        maxLength={6}
+        defaultValue="123456"
+        dir={translation.dir}
+        id="input-otp-rtl"
+      >
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />

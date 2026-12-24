@@ -48,28 +48,42 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
         <ContextMenuItem>
-          <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+          <IconPlaceholder
+            lucide="PencilIcon"
+            tabler="IconPencil"
+            hugeicons="EditIcon"
+            phosphor="PencilIcon"
+            remixicon="RiPencilLine"
+          />
           Edit
         </ContextMenuItem>
         <ContextMenuItem>
-          <IconPlaceholder lucide="ShareIcon" tabler="IconShare2" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+          <IconPlaceholder
+            lucide="ShareIcon"
+            tabler="IconShare2"
+            hugeicons="Share03Icon"
+            phosphor="ShareIcon"
+            remixicon="RiShareLine"
+          />
           Share
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
         <ContextMenuItem variant="destructive">
-          <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+          <IconPlaceholder
+            lucide="TrashIcon"
+            tabler="IconTrash"
+            hugeicons="DeleteIcon"
+            phosphor="TrashIcon"
+            remixicon="RiDeleteBinLine"
+          />
           Delete
         </ContextMenuItem>
       </ContextMenuGroup>

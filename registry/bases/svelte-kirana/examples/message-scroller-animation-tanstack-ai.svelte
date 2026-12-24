@@ -2,11 +2,12 @@
   import { createChat } from "@tanstack/ai-svelte"
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
 
-  import { MESSAGE_ANIMATIONS, MessageAnimated } from "../components/message-animated"
-  import type { MessageAnimationId } from "../components/message-animated"
   import {
-    createChat as createScriptedChat,
-  } from "../../../lib/tanstack-ai"
+    MESSAGE_ANIMATIONS,
+    MessageAnimated,
+  } from "../components/message-animated"
+  import type { MessageAnimationId } from "../components/message-animated"
+  import { createChat as createScriptedChat } from "../../../lib/tanstack-ai"
   import { Button } from "../ui/button"
   import {
     Card,
@@ -171,8 +172,21 @@
           conversation.
         </CardDescription>
         <CardAction sx={styles.cardAction}>
-          <Button type="button" variant="outline" size="icon" aria-label="Reset animated messages" disabled={conversation.messages.length === 0 || isBusy} onclick={() => (conversation.setMessages(initialMessages))}>
-            <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Reset animated messages"
+            disabled={conversation.messages.length === 0 || isBusy}
+            onclick={() => conversation.setMessages(initialMessages)}
+          >
+            <IconPlaceholder
+              lucide="RotateCwIcon"
+              tabler="IconRotateClockwise2"
+              hugeicons="Rotate01Icon"
+              phosphor="ArrowClockwiseIcon"
+              remixicon="RiRefreshLine"
+            />
           </Button>
         </CardAction>
       </CardHeader>
@@ -181,7 +195,13 @@
           <Empty sx={styles.empty}>
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                <IconPlaceholder
+                  lucide="MessageCircleDashedIcon"
+                  tabler="IconMessageCircle"
+                  hugeicons="BubbleChatIcon"
+                  phosphor="ChatCircleDotsIcon"
+                  remixicon="RiChat3Line"
+                />
               </EmptyMedia>
               <EmptyTitle>No Messages Yet</EmptyTitle>
               <EmptyDescription>
@@ -193,9 +213,17 @@
           <MessageScrollerProvider>
             <MessageScroller>
               <MessageScrollerViewport>
-                <MessageScrollerContent aria-busy={isBusy} sx={styles.messageScrollerContent}>
+                <MessageScrollerContent
+                  aria-busy={isBusy}
+                  sx={styles.messageScrollerContent}
+                >
                   {#each conversation.messages as message (message.id)}
-                    <MessageAnimated {message} animationPreset={preset} userVariant="muted" assistantVariant="ghost" />
+                    <MessageAnimated
+                      {message}
+                      animationPreset={preset}
+                      userVariant="muted"
+                      assistantVariant="ghost"
+                    />
                   {/each}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -205,7 +233,13 @@
         {/if}
       </CardContent>
       <CardFooter sx={styles.cardFooter}>
-        <Select {items} value={presetId} onValueChange={(details: { value: MessageAnimationId }) => (presetId = details.value)}>
+        <Select
+          {items}
+          value={presetId}
+          onValueChange={(details: { value: MessageAnimationId }) =>
+            (presetId = details.value)
+          }
+        >
           <SelectTrigger aria-label="Animation preset">
             <SelectValue>
               {#snippet children()}{preset.name}{/snippet}
@@ -233,7 +267,13 @@
             void conversation.append(nextMessage)
           }}
         >
-          <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+          <IconPlaceholder
+            lucide="ArrowUpIcon"
+            tabler="IconArrowUp"
+            hugeicons="ArrowUp02Icon"
+            phosphor="ArrowUpIcon"
+            remixicon="RiArrowUpLine"
+          />
           <span sx={styles.span}>Send Message</span>
         </Button>
       </CardFooter>

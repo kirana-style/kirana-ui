@@ -50,9 +50,7 @@
 <div sx={page.example}>
   <Card sx={styles.card}>
     <CardHeader>
-      <CardTitle>
-        Terms of Service
-      </CardTitle>
+      <CardTitle>Terms of Service</CardTitle>
       <CardDescription>
         Review the terms before accepting the agreement.
       </CardDescription>
@@ -60,26 +58,27 @@
     <CardContent sx={styles.cardContent}>
       <div sx={styles.div}>
         <p>
-          These terms govern your use of the workspace, including access to shared documents, project files, and collaboration tools.
+          These terms govern your use of the workspace, including access to
+          shared documents, project files, and collaboration tools.
         </p>
         <p>
-          You are responsible for the content you upload and for ensuring that your team has the appropriate permissions to view or edit it.
+          You are responsible for the content you upload and for ensuring that
+          your team has the appropriate permissions to view or edit it.
         </p>
         <p>
-          We may update features or limits as the service evolves. When those changes materially affect your workflow, we will notify your workspace administrators.
+          We may update features or limits as the service evolves. When those
+          changes materially affect your workflow, we will notify your workspace
+          administrators.
         </p>
         <p>
-          By continuing, you agree to keep your account credentials secure and to follow your organization's acceptable use policies.
+          By continuing, you agree to keep your account credentials secure and
+          to follow your organization's acceptable use policies.
         </p>
       </div>
     </CardContent>
     <CardFooter sx={styles.cardFooter}>
-      <Button variant="outline">
-        Decline
-      </Button>
-      <Button>
-        Accept
-      </Button>
+      <Button variant="outline">Decline</Button>
+      <Button>Accept</Button>
     </CardFooter>
   </Card>
 </div>

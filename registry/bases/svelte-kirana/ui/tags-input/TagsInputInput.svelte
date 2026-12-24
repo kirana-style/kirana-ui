@@ -15,4 +15,8 @@
   } = $props()
 </script>
 
-<TagsInput.Input data-slot="tags-input-input" {...rest} sx={[combobox.chipInput, tagsInput.input, className as Sx]} />
+<TagsInput.Input
+  data-slot="tags-input-input"
+  {...rest}
+  sx={[combobox.chipInput, tagsInput.input, className as Sx]}
+/>

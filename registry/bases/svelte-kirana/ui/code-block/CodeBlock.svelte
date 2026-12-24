@@ -5,7 +5,8 @@
   import { codeBlock } from "../../../../styles/code-block.styles"
 
   let {
-    variant = "default", size = "default",
+    variant = "default",
+    size = "default",
     class: className,
     children,
     ...rest
@@ -18,6 +19,13 @@
   } = $props()
 </script>
 
-<div data-slot="code-block" data-variant={variant} data-size={size} {...rest} class={className} sx={codeBlock.root}>
+<div
+  data-slot="code-block"
+  data-variant={variant}
+  data-size={size}
+  {...rest}
+  class={className}
+  sx={codeBlock.root}
+>
   {@render children?.()}
 </div>

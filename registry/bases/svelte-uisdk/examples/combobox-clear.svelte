@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Combobox,
     ComboboxContent,
@@ -9,7 +8,6 @@
     ComboboxList,
   } from "../ui/combobox"
   import { page } from "../../../styles/page.styles"
-
 
   const frameworks = [
     "Next.js",
@@ -24,9 +22,7 @@
   <Combobox items={frameworks} defaultValue={frameworks[0]}>
     <ComboboxInput placeholder="Select a framework" showClear />
     <ComboboxContent>
-      <ComboboxEmpty>
-        No items found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item })}
           <ComboboxItem value={item}>

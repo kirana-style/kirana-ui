@@ -26,26 +26,21 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent sx={styles.demoDropdownMenuContent}>
       <DropdownMenuGroup>
-        <DropdownMenuLabel>
-          Panel Position
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={position} onValueChange={(details: { value: typeof position }) => (position = details.value)}>
-          <DropdownMenuRadioItem value="top">
-            Top
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="bottom">
-            Bottom
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="right">
-            Right
-          </DropdownMenuRadioItem>
+        <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          value={position}
+          onValueChange={(details: { value: typeof position }) =>
+            (position = details.value)
+          }
+        >
+          <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="right">Right</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuGroup>
     </DropdownMenuContent>

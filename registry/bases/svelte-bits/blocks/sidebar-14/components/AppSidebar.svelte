@@ -177,16 +177,20 @@
 <Sidebar {...rest} sx={className as Sx}>
   <SidebarContent>
     <SidebarGroup>
-      <SidebarGroupLabel>
-        Table of Contents
-      </SidebarGroupLabel>
+      <SidebarGroupLabel>Table of Contents</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {#each data.navMain as item (item.title)}
             <SidebarMenuItem>
               <SidebarMenuButton>
                 {#snippet asChild(props)}
-                  <a {...props()} class={props().class} style={props().style} href={item.url} sx={styles.appSidebarA}>
+                  <a
+                    {...props()}
+                    class={props().class}
+                    style={props().style}
+                    href={item.url}
+                    sx={styles.appSidebarA}
+                  >
                     {item.title}
                   </a>
                 {/snippet}

@@ -154,9 +154,7 @@
       <Card sx={styles.card}>
         <CardHeader sx={styles.cardHeader}>
           <CardTitle>Load History</CardTitle>
-          <CardDescription>
-            Prepended messages keep your place.
-          </CardDescription>
+          <CardDescription>Prepended messages keep your place.</CardDescription>
           <CardAction>
             <Tooltip>
               <TooltipTrigger>
@@ -173,7 +171,13 @@
                       demoKey += 1
                     }}
                   >
-                    <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                    <IconPlaceholder
+                      lucide="RotateCwIcon"
+                      tabler="IconRotateClockwise2"
+                      hugeicons="Rotate01Icon"
+                      phosphor="ArrowClockwiseIcon"
+                      remixicon="RiRefreshLine"
+                    />
                   </Button>
                 {/snippet}
               </TooltipTrigger>
@@ -190,11 +194,21 @@
                 <MessageScrollerContent sx={styles.messageScrollerContent}>
                   {#each visibleMessages as message (message.id)}
                     <MessageScrollerItem messageId={message.id}>
-                      <Message align={message.role === "user" ? "end" : "start"}>
+                      <Message
+                        align={message.role === "user" ? "end" : "start"}
+                      >
                         <MessageContent>
-                          <Bubble variant={message.role === "user" ? "muted" : "ghost"}>
+                          <Bubble
+                            variant={
+                              message.role === "user" ? "muted" : "ghost"
+                            }
+                          >
                             <BubbleContent sx={styles.bubbleContent}>
-                              {#each paragraphsOf(getMessageText(message)) as paragraph, index (index)}
+                              {#each
+                                paragraphsOf(
+                                  getMessageText(message)
+                                ) as paragraph, index (index)
+                              }
                                 <p sx={styles.p}>{paragraph}</p>
                               {/each}
                             </BubbleContent>

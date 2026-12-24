@@ -17,15 +17,11 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.gridMaxWSmGridCols2}>
     <Field>
-      <FieldLabel for="first-name">
-        First Name
-      </FieldLabel>
+      <FieldLabel for="first-name">First Name</FieldLabel>
       <Input id="first-name" placeholder="Jordan" />
     </Field>
     <Field>
-      <FieldLabel for="last-name">
-        Last Name
-      </FieldLabel>
+      <FieldLabel for="last-name">Last Name</FieldLabel>
       <Input id="last-name" placeholder="Lee" />
     </Field>
   </FieldGroup>

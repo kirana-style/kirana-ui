@@ -23,9 +23,7 @@
   <Example title="Basic">
     <Field orientation="horizontal">
       <Switch id="switch-basic" />
-      <FieldLabel for="switch-basic">
-        Airplane Mode
-      </FieldLabel>
+      <FieldLabel for="switch-basic">Airplane Mode</FieldLabel>
     </Field>
   </Example>
   <!-- SwitchWithDescription -->
@@ -33,11 +31,10 @@
     <FieldLabel for="switch-focus-mode">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldTitle>
-            Share across devices
-          </FieldTitle>
+          <FieldTitle>Share across devices</FieldTitle>
           <FieldDescription>
-            Focus is shared across devices, and turns off when you leave the app.
+            Focus is shared across devices, and turns off when you leave the
+            app.
           </FieldDescription>
         </FieldContent>
         <Switch id="switch-focus-mode" />
@@ -48,9 +45,7 @@
   <Example title="With Label">
     <div sx={styles.pair}>
       <Switch id="switch-bluetooth" defaultChecked />
-      <Label for="switch-bluetooth">
-        Bluetooth
-      </Label>
+      <Label for="switch-bluetooth">Bluetooth</Label>
     </div>
   </Example>
   <!-- SwitchDisabled -->
@@ -58,15 +53,11 @@
     <div sx={styles.column}>
       <div sx={styles.pair}>
         <Switch id="switch-disabled-unchecked" disabled />
-        <Label for="switch-disabled-unchecked">
-          Disabled (Unchecked)
-        </Label>
+        <Label for="switch-disabled-unchecked">Disabled (Unchecked)</Label>
       </div>
       <div sx={styles.pair}>
         <Switch id="switch-disabled-checked" defaultChecked disabled />
-        <Label for="switch-disabled-checked">
-          Disabled (Checked)
-        </Label>
+        <Label for="switch-disabled-checked">Disabled (Checked)</Label>
       </div>
     </div>
   </Example>
@@ -75,15 +66,11 @@
     <div sx={styles.column}>
       <div sx={styles.pair}>
         <Switch id="switch-size-sm" size="sm" />
-        <Label for="switch-size-sm">
-          Small
-        </Label>
+        <Label for="switch-size-sm">Small</Label>
       </div>
       <div sx={styles.pair}>
         <Switch id="switch-size-default" size="default" />
-        <Label for="switch-size-default">
-          Default
-        </Label>
+        <Label for="switch-size-default">Default</Label>
       </div>
     </div>
   </Example>

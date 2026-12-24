@@ -22,7 +22,8 @@
 <Drawer
   {open}
   onOpenChange={(details: { open: boolean | undefined }) =>
-    store.set(props.openPath, details.open ?? false)}
+    store.set(props.openPath, details.open ?? false)
+  }
 >
   <DrawerContent>
     <DrawerHeader>

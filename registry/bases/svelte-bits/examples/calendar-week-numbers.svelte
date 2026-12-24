@@ -19,7 +19,15 @@
 <div sx={page.example}>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="single" defaultMonth={date} selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} showWeekNumber />
+      <Calendar
+        mode="single"
+        defaultMonth={date}
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        showWeekNumber
+      />
     </CardContent>
   </Card>
 </div>

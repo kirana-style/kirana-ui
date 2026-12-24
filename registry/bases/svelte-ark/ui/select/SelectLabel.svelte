@@ -22,6 +22,11 @@
   } = $props()
 </script>
 
-<SelectItemGroupLabel {...(asChild === undefined ? {} : { asChild })} data-slot="select-label" {...rest} sx={[menuLabel, select.label, className as Sx]}>
+<SelectItemGroupLabel
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="select-label"
+  {...rest}
+  sx={[menuLabel, select.label, className as Sx]}
+>
   {@render children?.()}
 </SelectItemGroupLabel>

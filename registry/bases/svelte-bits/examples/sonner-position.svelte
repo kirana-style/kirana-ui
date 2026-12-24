@@ -17,32 +17,48 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapJustifyCente}>
-    <Button variant="outline" onclick={() => toast('Event has been created', { position: 'top-left' })}>
+    <Button
+      variant="outline"
+      onclick={() => toast("Event has been created", { position: "top-left" })}
+    >
       Top Left
     </Button>
-    <Button variant="outline" onclick={
-          () => toast('Event has been created', { position: 'top-center' })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast("Event has been created", { position: "top-center" })
+      }
+    >
       Top Center
     </Button>
-    <Button variant="outline" onclick={
-          () => toast('Event has been created', { position: 'top-right' })
-        }>
+    <Button
+      variant="outline"
+      onclick={() => toast("Event has been created", { position: "top-right" })}
+    >
       Top Right
     </Button>
-    <Button variant="outline" onclick={
-          () => toast('Event has been created', { position: 'bottom-left' })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast("Event has been created", { position: "bottom-left" })
+      }
+    >
       Bottom Left
     </Button>
-    <Button variant="outline" onclick={
-          () => toast('Event has been created', { position: 'bottom-center' })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast("Event has been created", { position: "bottom-center" })
+      }
+    >
       Bottom Center
     </Button>
-    <Button variant="outline" onclick={
-          () => toast('Event has been created', { position: 'bottom-right' })
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast("Event has been created", { position: "bottom-right" })
+      }
+    >
       Bottom Right
     </Button>
   </div>

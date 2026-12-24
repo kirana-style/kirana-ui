@@ -10,7 +10,12 @@
   import type { Component } from "svelte"
   import type { ClassValue } from "svelte/elements"
 
-  import { fontSize, fontWeight, lineHeight, space } from "../../../../core/scales"
+  import {
+    fontSize,
+    fontWeight,
+    lineHeight,
+    space,
+  } from "../../../../core/scales"
   import { theme } from "../../../../core/tokens"
   import MarkdownPrimitive from "../../../../lib/svelte/Markdown.svelte"
   import FenceOpen from "./FenceOpen.svelte"
@@ -67,13 +72,22 @@
         fontSize: fontSize["2xl"],
         lineHeight: lineHeight["2xl"],
       },
-      [select.child("h3")]: { fontSize: fontSize.xl, lineHeight: lineHeight.xl },
-      [select.child("h4")]: { fontSize: fontSize.lg, lineHeight: lineHeight.lg },
+      [select.child("h3")]: {
+        fontSize: fontSize.xl,
+        lineHeight: lineHeight.xl,
+      },
+      [select.child("h4")]: {
+        fontSize: fontSize.lg,
+        lineHeight: lineHeight.lg,
+      },
       [select.child("h5")]: {
         fontSize: fontSize.base,
         lineHeight: lineHeight.base,
       },
-      [select.child("h6")]: { fontSize: fontSize.sm, lineHeight: lineHeight.sm },
+      [select.child("h6")]: {
+        fontSize: fontSize.sm,
+        lineHeight: lineHeight.sm,
+      },
       // `my-4 border-muted-foreground/30 border-l-4 pl-4 text-muted-foreground italic`.
       [select.child("blockquote")]: {
         borderLeftWidth: "4px",
@@ -86,12 +100,14 @@
       [select.child("blockquote:not(:first-child)")]: { marginTop: space[4] },
       [select.child("blockquote:not(:last-child)")]: { marginBottom: space[4] },
       // `my-6 border-border`.
-      [select.child("hr")]: { borderTopWidth: "1px", borderColor: theme.border },
+      [select.child("hr")]: {
+        borderTopWidth: "1px",
+        borderColor: theme.border,
+      },
       [select.child("hr:not(:first-child)")]: { marginTop: space[6] },
       [select.child("hr:not(:last-child)")]: { marginBottom: space[6] },
     }),
   }
-
 
   const extensions = [streamingMarkdownExtension()]
 

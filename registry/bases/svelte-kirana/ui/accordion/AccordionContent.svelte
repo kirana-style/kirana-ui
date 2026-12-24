@@ -18,8 +18,14 @@
 </script>
 
 <!-- Base UI's panel variables, which Kirana Primitives' panel writes, as React's part reads them. -->
-<Accordion.Panel data-slot="accordion-content" {...rest} sx={[accordion.content, accordion.contentBase]}>
-  <div sx={[accordion.contentInner, accordion.contentInnerBase, className as Sx]}>
+<Accordion.Panel
+  data-slot="accordion-content"
+  {...rest}
+  sx={[accordion.content, accordion.contentBase]}
+>
+  <div
+    sx={[accordion.contentInner, accordion.contentInnerBase, className as Sx]}
+  >
     {@render children?.()}
   </div>
 </Accordion.Panel>

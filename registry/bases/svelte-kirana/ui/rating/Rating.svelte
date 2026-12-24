@@ -28,7 +28,9 @@
     size?: RatingVariants["size"] | undefined
     value?: number | undefined
     defaultValue?: number | undefined
-    onValueChange?: ((value: number, details: ChangeDetails) => void) | undefined
+    onValueChange?:
+      | ((value: number, details: ChangeDetails) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -42,7 +44,14 @@
   }
 </script>
 
-<Rating.Root data-slot="rating" data-size={size} bind:value={get, set} {onValueChange} {...rest} sx={[rating({ size }), className as Sx]}>
+<Rating.Root
+  data-slot="rating"
+  data-size={size}
+  bind:value={get, set}
+  {onValueChange}
+  {...rest}
+  sx={[rating({ size }), className as Sx]}
+>
   {#if children}
     {@render children()}
   {:else}

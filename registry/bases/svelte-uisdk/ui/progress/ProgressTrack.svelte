@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={ProgressTrack} slotName="progress-track" tag="div" {...rest} sx={[progress.track, className as Sx]}>
+<UisdkPart
+  part={ProgressTrack}
+  slotName="progress-track"
+  tag="div"
+  {...rest}
+  sx={[progress.track, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>
