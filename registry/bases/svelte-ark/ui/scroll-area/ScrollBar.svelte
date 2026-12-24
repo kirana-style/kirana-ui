@@ -29,7 +29,7 @@
 {#if
       orientation === 'vertical' ? context().hasOverflowY : context().hasOverflowX
     }
-  <ScrollAreaScrollbar {asChild} data-slot="scroll-area-scrollbar" orientation={orientation} {...rest} sx={[scrollArea.scrollbar, className as Sx]}>
+  <ScrollAreaScrollbar {...(asChild === undefined ? {} : { asChild })} data-slot="scroll-area-scrollbar" orientation={orientation} {...rest} sx={[scrollArea.scrollbar, className as Sx]}>
     <ScrollAreaThumb data-slot="scroll-area-thumb" sx={scrollArea.thumb} />
   </ScrollAreaScrollbar>
 {/if}

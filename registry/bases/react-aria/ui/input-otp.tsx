@@ -27,13 +27,15 @@ function InputOTP({
   /** The container around the slots (upstream's `containerClassName`). */
   containerSx?: Sx | undefined
 }) {
+  const container = styleProps(inputOtp.container, containerSx).className
+  const input = styleProps(inputOtp.input, sx).className
   return (
     <OTPInput
       data-slot="input-otp"
       spellCheck={false}
       {...props}
-      containerClassName={styleProps(inputOtp.container, containerSx).className}
-      className={styleProps(inputOtp.input, sx).className}
+      {...(container === undefined ? {} : { containerClassName: container })}
+      {...(input === undefined ? {} : { className: input })}
     />
   )
 }

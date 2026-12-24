@@ -281,7 +281,7 @@ function SelectGroup(props: {
   ])
   return (
     <SelectItemGroup
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="select-group"
       {...rest}
       {...styleProps(local.class, select.group, local.sx)}
@@ -369,7 +369,7 @@ function SelectLabel(props: {
   ])
   return (
     <SelectItemGroupLabel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="select-label"
       {...rest}
       {...styleProps(local.class, menuLabel, select.label, local.sx)}
@@ -485,7 +485,7 @@ function SelectTrigger(props: {
   createEffect(() => setTriggerId?.(local.id))
   return (
     <ArkSelectTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="select-trigger"
       data-size={local.size}
       {...rest}
@@ -545,10 +545,14 @@ function SelectValue(props: {
       : unnamed()
         ? context().value.join(", ")
         : undefined
+  const placeholder = () => {
+    const text = local.placeholder ?? fallback?.()
+    return text === undefined ? {} : { placeholder: text }
+  }
   return (
     <SelectValueText
       data-slot="select-value"
-      placeholder={local.placeholder ?? fallback?.()}
+      {...placeholder()}
       {...rest}
       {...styleProps(local.class, select.value, local.sx)}
     >

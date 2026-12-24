@@ -34,7 +34,7 @@
   )
 </script>
 
-<CheckboxRoot {asChild} defaultChecked={defaultChecked} invalid={invalid || undefined} {...rest} ids={id ? { hiddenInput: id } : undefined} sx={checkbox.wrapper}>
+<CheckboxRoot {...(asChild === undefined ? {} : { asChild })} defaultChecked={defaultChecked} invalid={invalid || undefined} {...rest} ids={id ? { hiddenInput: id } : undefined} sx={checkbox.wrapper}>
   <!-- Spans, as Base UI's box and indicator, the indicator there only while checked or
          indeterminate, as Base UI mounts it. -->
   <CheckboxControl>

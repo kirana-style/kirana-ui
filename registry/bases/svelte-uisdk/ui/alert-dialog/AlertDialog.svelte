@@ -10,6 +10,7 @@
    */
   let {
     open = $bindable(),
+    defaultOpen,
     onOpenChange,
     children,
     ...rest
@@ -24,7 +25,8 @@
 
 <AlertDialog
   container={popupContainer()}
-  {open}
+  {...(open === undefined ? {} : { open })}
+  {...(defaultOpen === undefined ? {} : { defaultOpen })}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

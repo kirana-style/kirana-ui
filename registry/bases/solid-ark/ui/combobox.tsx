@@ -364,7 +364,7 @@ function ComboboxChipsInput(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <ArkComboboxInput
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="combobox-chip-input"
       {...rest}
       {...styleProps(local.class, combobox.chipInput, local.sx)}
@@ -529,7 +529,7 @@ function ComboboxGroup(props: {
   return (
     <ComboboxGroupContext.Provider value={() => ctx.filter(local.items ?? [])}>
       <ComboboxItemGroup
-        asChild={local.asChild}
+        {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
         data-slot="combobox-group"
         {...rest}
         {...styleProps(local.class, local.sx)}
@@ -649,7 +649,7 @@ function ComboboxItem(props: {
   // Base UI's `value`: the item itself, as the combobox's `items` hold it.
   return (
     <ArkComboboxItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="combobox-item"
       item={local.value}
       {...rest}
@@ -701,7 +701,7 @@ function ComboboxLabel(props: {
   ])
   return (
     <ComboboxItemGroupLabel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="combobox-label"
       {...rest}
       {...styleProps(local.class, menuLabel, combobox.label, local.sx)}
@@ -729,7 +729,7 @@ function ComboboxList(props: {
   const ctx = useCombobox()
   return (
     <ArkComboboxList
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="combobox-list"
       {...rest}
       {...styleProps(local.class, combobox.list, local.sx)}

@@ -51,7 +51,7 @@
     {min}
     {max}
     {orientation}
-    {disabled}
+    disabled={disabled ?? false}
     {...rest}
     sx={[slider.root, className as Sx]}
   >
@@ -70,7 +70,7 @@
     {min}
     {max}
     {orientation}
-    {disabled}
+    disabled={disabled ?? false}
     {...rest}
     sx={[slider.root, className as Sx]}
   >

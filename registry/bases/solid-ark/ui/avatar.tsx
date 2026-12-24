@@ -143,7 +143,7 @@ function AvatarImage(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <ArkAvatarImage
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="avatar-image"
       {...rest}
       {...styleProps(local.class, avatar.image, local.sx)}

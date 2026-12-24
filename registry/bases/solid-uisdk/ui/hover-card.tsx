@@ -31,6 +31,8 @@ function HoverCard(props: {
 }) {
   const rest = omit(
     props,
+    "open",
+    "defaultOpen",
     "openDelay",
     "closeDelay",
     "onOpenChange",
@@ -41,8 +43,14 @@ function HoverCard(props: {
   return (
     <HoverCardPrimitive
       container={popupContainer()}
-      delay={props.openDelay}
-      closeDelay={props.closeDelay}
+      {...(props.openDelay === undefined ? {} : { delay: props.openDelay })}
+      {...(props.closeDelay === undefined
+        ? {}
+        : { closeDelay: props.closeDelay })}
+      {...(props.open === undefined ? {} : { open: props.open })}
+      {...(props.defaultOpen === undefined
+        ? {}
+        : { defaultOpen: props.defaultOpen })}
       {...rest}
       onOpenChange={(open: boolean) => props.onOpenChange?.({ open })}
     >

@@ -26,7 +26,7 @@
   // `value`, as Base UI's: Ark's `model-value`, for a progress its caller moves.
 </script>
 
-<ProgressRoot {asChild} data-slot="progress" value={value} {...rest} sx={[progress.root, className as Sx]}>
+<ProgressRoot {...(asChild === undefined ? {} : { asChild })} data-slot="progress" value={value} {...rest} sx={[progress.root, className as Sx]}>
   {@render children?.()}
   <ProgressTrack>
     <ProgressIndicator />

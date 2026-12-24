@@ -158,7 +158,7 @@ function ContextMenuItem({
 }) {
   return (
     <MenuPrimitive.MenuItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
       data-variant={variant}
       {...props}
@@ -254,6 +254,7 @@ function ContextMenuCheckboxItem({
   children,
   inset,
   closeOnClick,
+  value,
   ...props
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuCheckboxItem>,
@@ -269,9 +270,9 @@ function ContextMenuCheckboxItem({
   const id = React.useId()
   return (
     <MenuPrimitive.MenuCheckboxItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
-      value={id}
+      value={value ?? id}
       {...props}
       render={slotRender(
         slotOf(props, "context-menu-checkbox-item"),
@@ -334,7 +335,7 @@ function ContextMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
       {...props}
       render={slotRender(

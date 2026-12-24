@@ -197,6 +197,10 @@ function Calendar<
     if (s instanceof Date) return toISO(s)
     return (s as Date[]).map(toISO)
   })
+  const valueProp = () => {
+    const current = value()
+    return current === undefined ? {} : { value: current }
+  }
   function select(next: unknown) {
     const chosen =
       local.mode === "range"
@@ -451,11 +455,13 @@ function Calendar<
   return (
     <UisdkCalendar
       mode={local.mode}
-      value={value()}
+      {...valueProp()}
       month={shown()}
       months={local.numberOfMonths}
-      locale={local.locale}
-      weekStartsOn={local.weekStartsOn}
+      {...(local.locale === undefined ? {} : { locale: local.locale })}
+      {...(local.weekStartsOn === undefined
+        ? {}
+        : { weekStartsOn: local.weekStartsOn })}
       fixedWeeks={local.fixedWeeks}
       showOutsideDays={local.showOutsideDays}
       unavailable={(iso: string) => isDisabled(toDate(iso))}

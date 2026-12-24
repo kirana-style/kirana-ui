@@ -30,8 +30,14 @@ const items = computed(
 <template>
   <SelectValue
     data-slot="select-value"
-    :placeholder="placeholder ?? context?.placeholder.value"
-    v-bind="attrs"
+    v-bind="{
+      ...(placeholder !== undefined
+        ? { placeholder }
+        : context?.placeholder.value !== undefined
+          ? { placeholder: context.placeholder.value }
+          : {}),
+      ...attrs,
+    }"
     :sx="[select.value, sx]"
   >
     <!-- What the trigger shows, as Base UI's render function: the value and its entries. Passed to

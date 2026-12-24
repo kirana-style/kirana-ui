@@ -22,6 +22,6 @@
   } = $props()
 </script>
 
-<Ark as="div" data-slot="button-group-text" {...rest} sx={[buttonGroup.text, className as Sx]} {asChild}>
+<Ark as="div" data-slot="button-group-text" {...rest} sx={[buttonGroup.text, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

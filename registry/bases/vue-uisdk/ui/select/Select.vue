@@ -31,7 +31,7 @@ const list = computed(() =>
     .map((item) => ({
       value: item.value as string,
       label: item.label,
-      disabled: item.disabled,
+      ...(item.disabled === undefined ? {} : { disabled: item.disabled }),
     }))
 )
 const placeholder = computed(
@@ -51,9 +51,12 @@ const selection = computed<Record<string, unknown>>(() => ({
   <Select
     data-slot="select"
     :container="popupContainer()"
-    :items="list"
-    :placeholder="placeholder"
-    v-bind="{ ...$attrs, ...selection }"
+    v-bind="{
+      ...(list === undefined ? {} : { items: list }),
+      ...(placeholder === undefined ? {} : { placeholder }),
+      ...$attrs,
+      ...selection,
+    }"
     @update:model-value="(next: string | string[] | null) => (value = next)"
   >
     <slot />

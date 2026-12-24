@@ -28,7 +28,7 @@ const {
 const emit = defineEmits<{ "update:modelValue": [value: number | number[]] }>()
 const { sx, attrs } = useSx()
 
-const list = (value: number | number[] | undefined) =>
+const list = <T extends number[] | undefined>(value: number | T) =>
   typeof value === "number" ? [value] : value
 const single = computed(
   () => typeof modelValue === "number" || typeof defaultValue === "number"
@@ -44,12 +44,14 @@ const thumbs = computed(
     data-slot="slider"
     as="div"
     :default-value="list(defaultValue) ?? [min, max]"
-    :model-value="list(modelValue)"
     :min="min"
     :max="max"
     :orientation="orientation"
     :disabled="disabled"
-    v-bind="attrs"
+    v-bind="{
+      ...(modelValue === undefined ? {} : { modelValue: list(modelValue) }),
+      ...attrs,
+    }"
     :sx="[slider.root, sx]"
     @update:model-value="
       (value) =>

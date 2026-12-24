@@ -124,7 +124,7 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      textValue={typeof children === "string" ? children : props.textValue}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       className={({ selectionMode }) =>
         styleProps(
@@ -186,7 +186,7 @@ function DropdownMenuSubTrigger({
     <MenuItemPrimitive
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      textValue={typeof children === "string" ? children : props.textValue}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       {...styleProps(menuRowBase, menuRowPadding, dropdownMenu.subTrigger, sx)}
     >

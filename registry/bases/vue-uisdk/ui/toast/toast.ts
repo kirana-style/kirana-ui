@@ -35,23 +35,40 @@ type Options = Exclude<Parameters<typeof toaster>[0], string>
 
 /** Base UI's options as ui-sdk's: its timeout, priority, action and close by ui-sdk's names. */
 function optionsOf(options: ToastOptions): Options {
-  const { timeout, priority, actionProps, onClose, ...rest } = options
+  const {
+    id,
+    title,
+    description,
+    type,
+    timeout,
+    priority,
+    actionProps,
+    onClose,
+    ...rest
+  } = options
   return {
     ...rest,
-    duration: timeout === 0 ? Infinity : timeout,
-    priority:
-      priority === undefined
-        ? undefined
-        : priority === "high"
-          ? "assertive"
-          : "polite",
+    ...(id === undefined ? {} : { id }),
+    ...(title === undefined ? {} : { title }),
+    ...(description === undefined ? {} : { description }),
+    ...(type === undefined ? {} : { type }),
+    ...(timeout === undefined
+      ? {}
+      : { duration: timeout === 0 ? Infinity : timeout }),
+    ...(priority === undefined
+      ? {}
+      : { priority: priority === "high" ? "assertive" : "polite" }),
     // Base UI's action leaves the toast open: its handler closes it when it should.
-    action: actionProps && {
-      label: actionProps.children,
-      dismiss: false,
-      onAction: () => actionProps.onClick?.(),
-    },
-    onDismiss: onClose && (() => onClose()),
+    ...(actionProps
+      ? {
+          action: {
+            label: actionProps.children,
+            dismiss: false,
+            onAction: () => actionProps.onClick?.(),
+          },
+        }
+      : {}),
+    ...(onClose ? { onDismiss: () => onClose() } : {}),
   }
 }
 

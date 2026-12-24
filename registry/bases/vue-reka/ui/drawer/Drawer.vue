@@ -35,7 +35,7 @@ provide(
   <DrawerRoot
     data-slot="drawer"
     :modal="modal"
-    :snap-points="snapPoints"
+    v-bind="snapPoints === undefined ? {} : { snapPoints }"
     :swipe-direction="swipeDirection"
   >
     <slot />

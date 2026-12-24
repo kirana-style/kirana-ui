@@ -5,6 +5,7 @@
  * for each, and `useRoundedBars` says which the design draws.
  */
 import { barY, defineChart } from "@tanstack/charts"
+import type { ChartMargin } from "@tanstack/charts"
 import { scaleBand } from "@tanstack/charts/scales/band"
 import { scaleLinear } from "@tanstack/charts/scales/linear"
 
@@ -12,13 +13,6 @@ import { computed } from "vue"
 
 import { useDesign } from "../../../../../lib/vue/use-design"
 import { chartTheme, chartTooltip } from "../../../ui/chart"
-
-type Margin = {
-  top?: number | undefined
-  right?: number | undefined
-  bottom?: number | undefined
-  left?: number | undefined
-}
 
 export function barCharts(
   data: readonly Record<string, string | number>[],
@@ -40,7 +34,7 @@ export function barCharts(
       | undefined
     /** Recharts' `maxBarSize`. */
     maxThickness?: number | undefined
-    margin?: Margin | undefined
+    margin?: Partial<ChartMargin> | undefined
   }
 ) {
   const define = (radius: number) =>

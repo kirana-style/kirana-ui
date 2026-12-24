@@ -113,12 +113,14 @@ const report = (value: string[]) =>
     lazy-mount
     unmount-on-exit
     :collection="collection"
-    :default-value="defaultValue"
-    :model-value="modelValue"
     :positioning="positioning"
-    :ids="triggerId ? { trigger: triggerId } : undefined"
     :sx="select.rootArk"
-    v-bind="$attrs"
+    v-bind="{
+      ...(defaultValue === undefined ? {} : { defaultValue }),
+      ...(modelValue === undefined ? {} : { modelValue }),
+      ...(triggerId ? { ids: { trigger: triggerId } } : {}),
+      ...$attrs,
+    }"
     @update:model-value="emit('update:modelValue', report($event))"
   >
     <slot />

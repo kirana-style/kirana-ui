@@ -80,7 +80,7 @@ provide(COMMAND, {
   <ListboxRoot
     :collection="collection"
     :model-value="[]"
-    :highlighted-value="highlighted ?? undefined"
+    v-bind="highlighted === null ? {} : { highlightedValue: highlighted }"
     loop-focus
     as-child
     @highlight-change="

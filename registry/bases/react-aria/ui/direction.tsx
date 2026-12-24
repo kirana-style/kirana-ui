@@ -18,7 +18,9 @@ function DirectionProvider(
     }).toString()
   }
 
-  return <I18nProvider {...props} locale={locale} />
+  return (
+    <I18nProvider {...props} {...(locale === undefined ? {} : { locale })} />
+  )
 }
 
 function useDirection() {

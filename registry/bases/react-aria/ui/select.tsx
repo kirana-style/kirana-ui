@@ -206,7 +206,7 @@ function SelectItem({
   return (
     <ListBoxItemPrimitive
       data-slot="select-item"
-      textValue={typeof children === "string" ? children : undefined}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       {...styleProps(menuRowBase, menuCheckableRowPadding, select.item, sx)}
     >

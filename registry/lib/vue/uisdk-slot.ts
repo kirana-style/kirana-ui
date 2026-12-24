@@ -145,7 +145,7 @@ export const UisdkPart = defineComponent({
   setup(props, { attrs, slots }) {
     // `element` told through a ref of the wrapper's own, which ui-sdk's is merged with.
     const tell: Ref = (target) => props.element?.(elementOf(target))
-    const telling = () => (props.element ? tell : undefined)
+    const telling = () => (props.element ? { ref: tell } : {})
     return () => {
       const slot =
         typeof attrs["data-slot"] === "string"
@@ -168,7 +168,7 @@ export const UisdkPart = defineComponent({
               const merged = mergeProps(
                 component ? { ...own, ...toElementHooks(own as Hooks) } : own,
                 {
-                  ref: telling(),
+                  ...telling(),
                   "data-slot": child.props?.["data-slot"] ?? slot,
                 }
               )
@@ -184,7 +184,7 @@ export const UisdkPart = defineComponent({
           }
           return h(
             props.tag,
-            { ...own, ref: telling(), "data-slot": slot },
+            { ...own, ...telling(), "data-slot": slot },
             h(children)
           )
         },
@@ -230,8 +230,8 @@ export const Element = defineComponent({
  * `Teleport`) puts it, so it inherits the page's text styles rather than its trigger's
  * surroundings'. Nothing on the server, where no popup is open.
  */
-export function popupContainer(): HTMLElement | undefined {
-  return typeof document === "undefined" ? undefined : document.body
+export function popupContainer(): HTMLElement | null {
+  return typeof document === "undefined" ? null : document.body
 }
 
 /** Base UI's sides: the physical four and the logical two, which ui-sdk takes as written. */

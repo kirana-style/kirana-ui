@@ -19,6 +19,6 @@
   } = $props()
 </script>
 
-<PopoverTrigger {asChild} data-slot="popover-trigger" {...rest} sx={className as Sx}>
+<PopoverTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="popover-trigger" {...rest} sx={className as Sx}>
   {@render children?.()}
 </PopoverTrigger>

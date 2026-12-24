@@ -215,7 +215,7 @@ function AlertDialogOverlay(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <DialogBackdrop
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="alert-dialog-overlay"
       {...rest}
       {...styleProps(
@@ -261,7 +261,7 @@ function AlertDialogTrigger(props: {
   ])
   return (
     <DialogTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="alert-dialog-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

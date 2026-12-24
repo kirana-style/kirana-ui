@@ -10,6 +10,7 @@
    */
   let {
     open = $bindable(),
+    defaultOpen,
     openDelay = 0,
     onOpenChange,
     children,
@@ -27,7 +28,8 @@
 <Tooltip
   container={popupContainer()}
   delay={openDelay}
-  {open}
+  {...(open === undefined ? {} : { open })}
+  {...(defaultOpen === undefined ? {} : { defaultOpen })}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

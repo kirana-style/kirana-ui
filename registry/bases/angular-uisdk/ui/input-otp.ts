@@ -98,19 +98,24 @@ class InputOTP {
   readonly valueChange = output<string>()
   readonly complete = output<string>()
 
-  readonly handle = usePrimitive(otpInput, () => ({
-    value: this.value(),
-    defaultValue: this.defaultValue(),
-    onValueChange: (value, details) => {
-      if (!details.canceled) this.valueChange.emit(value)
-    },
-    onValueCommit: (value) => this.complete.emit(value),
-    maxLength: this.maxLength(),
-    pattern: PATTERN[this.type()],
-    disabled: this.disabled(),
-    required: this.required(),
-    name: this.name(),
-  }))
+  readonly handle = usePrimitive(otpInput, () => {
+    const current = this.value()
+    const initial = this.defaultValue()
+    const name = this.name()
+    return {
+      ...(current === undefined ? {} : { value: current }),
+      ...(initial === undefined ? {} : { defaultValue: initial }),
+      onValueChange: (value, details) => {
+        if (!details.canceled) this.valueChange.emit(value)
+      },
+      onValueCommit: (value) => this.complete.emit(value),
+      maxLength: this.maxLength(),
+      pattern: PATTERN[this.type()],
+      disabled: this.disabled(),
+      required: this.required(),
+      ...(name === undefined ? {} : { name }),
+    }
+  })
 
   protected readonly part = computed(() =>
     partSx([inputOtp.container, inputOtp.containerUisdk], this.containerSx())

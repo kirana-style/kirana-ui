@@ -32,7 +32,7 @@ function ScrollArea(props: {
   ])
   return (
     <ScrollAreaRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="scroll-area"
       {...rest}
       {...styleProps(local.class, scrollArea.root, local.sx)}
@@ -70,7 +70,7 @@ function ScrollBar(props: {
       }
     >
       <ScrollAreaScrollbar
-        asChild={local.asChild}
+        {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
         data-slot="scroll-area-scrollbar"
         orientation={local.orientation}
         {...rest}

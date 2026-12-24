@@ -14,6 +14,7 @@
    */
   let {
     open = $bindable(),
+    defaultOpen,
     onOpenChange,
     modal = true,
     showSwipeHandle = false,
@@ -64,10 +65,11 @@
   {modal}
   snapPoints={snapPoints as never}
   side={SIDES[swipeDirection]}
-  closeOnOutsidePress={disablePointerDismissal === undefined
-    ? undefined
-    : !disablePointerDismissal}
-  {open}
+  {...(disablePointerDismissal === undefined
+    ? {}
+    : { closeOnOutsidePress: !disablePointerDismissal })}
+  {...(open === undefined ? {} : { open })}
+  {...(defaultOpen === undefined ? {} : { defaultOpen })}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

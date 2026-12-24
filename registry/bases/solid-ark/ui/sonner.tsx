@@ -18,10 +18,14 @@ function Toaster(
   }
 ) {
   const [local, rest] = splitProps(props, ["theme", "sx"])
+  const toasterClass = () => {
+    const name = styleProps(sonner.toaster, local.sx).class
+    return name === undefined ? {} : { class: name }
+  }
   return (
     <Sonner
       theme={local.theme ?? "system"}
-      class={styleProps(sonner.toaster, local.sx).class}
+      {...toasterClass()}
       style={{
         "--normal-bg": theme.popover,
         "--normal-text": theme.popoverForeground,

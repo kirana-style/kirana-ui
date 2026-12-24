@@ -15,9 +15,8 @@ const open = defineModel<boolean | undefined>("open", { default: undefined })
   <Tooltip
     :container="popupContainer()"
     :delay="openDelay"
-    :open="open"
+    v-bind="{ ...(open === undefined ? {} : { open }), ...$attrs }"
     @update:open="(value: boolean) => (open = value)"
-    v-bind="$attrs"
   >
     <slot />
   </Tooltip>

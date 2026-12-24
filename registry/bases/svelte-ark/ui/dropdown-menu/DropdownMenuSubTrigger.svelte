@@ -24,7 +24,7 @@
   } = $props()
 </script>
 
-<MenuTriggerItem {asChild} data-slot="dropdown-menu-sub-trigger" data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuRowPadding, dropdownMenu.subTrigger, className as Sx]}>
+<MenuTriggerItem {...(asChild === undefined ? {} : { asChild })} data-slot="dropdown-menu-sub-trigger" data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuRowPadding, dropdownMenu.subTrigger, className as Sx]}>
   {@render children?.()}
   <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={dropdownMenu.subTriggerIcon} />
 </MenuTriggerItem>

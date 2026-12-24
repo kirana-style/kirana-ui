@@ -68,7 +68,7 @@
         {#snippet asChild(props)}
           <Button {...props()} class={props().class} style={props().style} variant="outline" data-empty={!date} sx={styles.button} dir={translation.dir}>
             {#if date}
-              {format(date, "PPP", { locale: dateFnsLocale })}
+              {format(date, "PPP", dateFnsLocale === undefined ? {} : { locale: dateFnsLocale })}
             {:else}
               <span>
                 {translation.t.placeholder}

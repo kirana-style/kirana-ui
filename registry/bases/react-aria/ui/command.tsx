@@ -74,8 +74,8 @@ function CommandDialog({
 }) {
   return (
     <Dialog
-      isOpen={open}
-      onOpenChange={onOpenChange}
+      {...(open === undefined ? {} : { isOpen: open })}
+      {...(onOpenChange === undefined ? {} : { onOpenChange })}
       sx={[command.dialog, sx]}
       showCloseButton={showCloseButton}
       isDismissable
@@ -159,7 +159,9 @@ function CommandGroup<T extends object>({
       {...styleProps(command.group, sx)}
     >
       {heading && <Header cmdk-group-heading="">{heading}</Header>}
-      <Collection items={items}>{children}</Collection>
+      <Collection {...(items === undefined ? {} : { items })}>
+        {children}
+      </Collection>
     </MenuSection>
   )
 }
@@ -183,14 +185,14 @@ function CommandItem<T extends object>({
   textValue,
   ...props
 }: Omit<MenuItemProps<T>, "className" | "style"> & { sx?: Sx | undefined }) {
+  const text =
+    textValue || (typeof children === "string" ? children : undefined)
   return (
     <MenuItem
       {...props}
       data-slot="command-item"
       {...styleProps(command.item, sx)}
-      textValue={
-        textValue || (typeof children === "string" ? children : undefined)
-      }
+      {...(text === undefined ? {} : { textValue: text })}
     >
       {composeRenderProps(children, (content) => (
         <>

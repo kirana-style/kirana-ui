@@ -75,7 +75,7 @@
     entries.map((entry) => ({
       value: entry.value ?? "",
       label: entry.label,
-      disabled: entry.disabled,
+      ...(entry.disabled === undefined ? {} : { disabled: entry.disabled }),
     }))
   )
   // Bits' root is typed by its `type`; the getter and setter take either shape.

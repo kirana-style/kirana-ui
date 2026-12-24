@@ -18,7 +18,7 @@ const Toaster = ({ theme: mode = "system", ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={mode}
-      className={own.className}
+      {...(own.className === undefined ? {} : { className: own.className })}
       icons={{
         success: (
           <IconPlaceholder

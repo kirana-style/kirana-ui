@@ -61,7 +61,7 @@ provide(COMMAND, {
     ref="root"
     highlight-on-hover
     loop
-    :dir="dir"
+    v-bind="dir === undefined ? {} : { dir }"
     as-child
     @highlight="
       (payload?: { value: unknown }) =>

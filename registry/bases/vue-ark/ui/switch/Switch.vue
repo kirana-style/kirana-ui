@@ -33,9 +33,11 @@ const invalid = computed(() =>
 <template>
   <SwitchRoot
     :default-checked="defaultChecked"
-    :invalid="invalid || undefined"
-    v-bind="attrs"
-    :ids="id ? { hiddenInput: id } : undefined"
+    v-bind="{
+      ...(invalid ? { invalid: true } : {}),
+      ...attrs,
+      ...(id ? { ids: { hiddenInput: id } } : {}),
+    }"
     :sx="switchStyles.wrapper"
   >
     <SwitchControl

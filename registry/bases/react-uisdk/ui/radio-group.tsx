@@ -36,12 +36,14 @@ function RadioGroup<Value extends string = string>({
 }) {
   return (
     <RadioPrimitive.RadioGroup
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={
-        onValueChange &&
-        ((next, details) => onValueChange(next as Value, details))
-      }
+      {...(value === undefined ? {} : { value })}
+      {...(defaultValue === undefined ? {} : { defaultValue })}
+      {...(onValueChange === undefined
+        ? {}
+        : {
+            onValueChange: (next, details) =>
+              onValueChange(next as Value, details),
+          })}
       {...props}
       render={slotRender(slotOf(props, "radio-group"), "div", props.render)}
       {...styleProps(radioGroup.root, sx)}

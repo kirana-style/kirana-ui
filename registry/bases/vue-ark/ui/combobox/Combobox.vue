@@ -125,19 +125,21 @@ provide(COMBOBOX, {
     unmount-on-exit
     :collection="collection"
     :model-value="selected.map(value)"
-    :default-input-value="
-      !multiple && selected[0] !== undefined ? label(selected[0]) : undefined
-    "
     :multiple="multiple"
     :disabled="disabled"
     :input-behavior="autoHighlight ? 'autohighlight' : 'none'"
     :selection-behavior="multiple ? 'clear' : 'replace'"
     :positioning="positioning"
-    :ids="inputId ? { input: inputId } : undefined"
     open-on-click
-    :highlighted-value="highlighted ?? undefined"
     :sx="combobox.rootArk"
-    v-bind="$attrs"
+    v-bind="{
+      ...(!multiple && selected[0] !== undefined
+        ? { defaultInputValue: label(selected[0]) }
+        : {}),
+      ...(inputId ? { ids: { input: inputId } } : {}),
+      ...(highlighted === null ? {} : { highlightedValue: highlighted }),
+      ...$attrs,
+    }"
     @update:model-value="report"
     @open-change="(d: { open: boolean }) => opened(d.open)"
     @highlight-change="
@@ -145,7 +147,7 @@ provide(COMBOBOX, {
         (highlighted = d.highlightedValue)
     "
     @input-value-change="
-      (d: { inputValue: string; reason?: string }) =>
+      (d: { inputValue: string; reason?: string | undefined }) =>
         (query = d.reason === 'input-change' ? d.inputValue : '')
     "
   >

@@ -56,10 +56,13 @@ export default function DatePickerRtl() {
 
   const translation = useTranslation(translations, "ar")
   const [date, setDate] = createSignal<Date>()
-  const dateFnsLocale = createMemo(() =>
+  const dateFnsOptions = createMemo(() =>
     translation.dir === "rtl"
-      ? dateFnsLocales[translation.language as keyof typeof dateFnsLocales]
-      : undefined
+      ? {
+          locale:
+            dateFnsLocales[translation.language as keyof typeof dateFnsLocales],
+        }
+      : {}
   )
 
   return (
@@ -76,7 +79,7 @@ export default function DatePickerRtl() {
                 dir={translation.dir}
               >
                 {date() ? (
-                  format(date()!, "PPP", { locale: dateFnsLocale() })
+                  format(date()!, "PPP", dateFnsOptions())
                 ) : (
                   <span>{translation.t.placeholder}</span>
                 )}

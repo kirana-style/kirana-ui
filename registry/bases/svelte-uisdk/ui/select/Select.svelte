@@ -15,6 +15,8 @@
   let {
     items,
     value = $bindable(),
+    defaultValue,
+    multiple,
     onValueChange,
     children,
     ...rest
@@ -37,7 +39,7 @@
       .map((item) => ({
         value: item.value as string,
         label: item.label,
-        disabled: item.disabled,
+        ...(item.disabled === undefined ? {} : { disabled: item.disabled }),
       }))
   )
   const placeholder = $derived(items?.find((item) => item.value === null)?.label)
@@ -45,9 +47,11 @@
 
 <Select
   container={popupContainer()}
-  items={list}
-  {placeholder}
-  {value}
+  {...(list === undefined ? {} : { items: list })}
+  {...(placeholder === undefined ? {} : { placeholder })}
+  {...(value === undefined ? {} : { value })}
+  {...(defaultValue === undefined ? {} : { defaultValue })}
+  {...(multiple === undefined ? {} : { multiple })}
   {...rest}
   onValueChange={(next: string | string[] | null) => {
     value = next

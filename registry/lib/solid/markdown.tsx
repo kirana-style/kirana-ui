@@ -85,8 +85,12 @@ export function Markdown(props: {
 }) {
   const tree = createMemo(() =>
     markdownTree(props.source, {
-      extensions: props.extensions,
-      highlighter: props.highlighter,
+      ...(props.extensions === undefined
+        ? {}
+        : { extensions: props.extensions }),
+      ...(props.highlighter === undefined
+        ? {}
+        : { highlighter: props.highlighter }),
       allowHtml: props.allowHtml ?? false,
     })
   )

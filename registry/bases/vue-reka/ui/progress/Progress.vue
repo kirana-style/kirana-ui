@@ -16,8 +16,7 @@ const { sx, attrs } = useSx()
 <template>
   <ProgressRoot
     data-slot="progress"
-    :model-value="value"
-    v-bind="attrs"
+    v-bind="{ ...(value === undefined ? {} : { modelValue: value }), ...attrs }"
     :sx="[progress.root, sx]"
   >
     <slot />

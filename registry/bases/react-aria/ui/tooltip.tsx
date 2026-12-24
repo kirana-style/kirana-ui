@@ -61,7 +61,9 @@ function Tooltip({
     >
       {children}
       <OverlayArrow
-        className={arrow.className}
+        {...(arrow.className === undefined
+          ? {}
+          : { className: arrow.className })}
         // Upstream's: React Aria places the arrow, turned on its corner and set out from the side.
         style={({ placement: side, defaultStyle }) => ({
           ...arrow.style,

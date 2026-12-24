@@ -106,6 +106,10 @@ function ChartContainer(props: {
   })
   const own = () => styleProps(local.class, styles.container, local.sx)
   const plot = () => styleProps(styles.plot, fill() && styles.plotWithLegend)
+  const initialWidth = () => {
+    const value = width() ?? local.initialWidth
+    return value === undefined ? {} : { initialWidth: value }
+  }
   // Keyed by the width, as React's: the chart is drawn again at the box's.
   const chart = () => (
     <For each={[width()]}>
@@ -113,23 +117,21 @@ function ChartContainer(props: {
         <Chart
           definition={local.definition}
           ariaLabel={local.ariaLabel}
-          height={local.height}
-          initialWidth={width() ?? local.initialWidth}
-          aspectRatio={
-            local.height === undefined && !fill()
-              ? local.aspectRatio
-              : undefined
-          }
-          class={plot().class}
+          {...(local.height === undefined ? {} : { height: local.height })}
+          {...initialWidth()}
+          {...(local.height === undefined && !fill()
+            ? { aspectRatio: local.aspectRatio }
+            : {})}
+          {...plot()}
           style={{
             ...plot().style,
             ...(fill() ? { height: "auto" } : {}),
           }}
-          renderTooltipBody={
-            local.tooltip
-              ? // The context read live: the adapter renders the body once a tooltip and
+          {...(local.tooltip
+            ? {
+                // The context read live: the adapter renders the body once a tooltip and
                 // changes its points under it as the pointer moves.
-                (tip) => (
+                renderTooltipBody: (tip) => (
                   <PointsContext.Provider
                     value={{
                       get points() {
@@ -139,9 +141,9 @@ function ChartContainer(props: {
                   >
                     {local.tooltip}
                   </PointsContext.Provider>
-                )
-              : undefined
-          }
+                ),
+              }
+            : {})}
         />
       )}
     </For>

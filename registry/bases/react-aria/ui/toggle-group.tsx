@@ -50,7 +50,7 @@ function ToggleGroup({
       data-spacing={spacing}
       orientation={orientation}
       {...props}
-      className={own.className}
+      {...(own.className === undefined ? {} : { className: own.className })}
       // The gap, in steps of 0.25rem, as upstream hands it down.
       style={{ "--gap": spacing, ...own.style } as React.CSSProperties}
     >

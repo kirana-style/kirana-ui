@@ -13,10 +13,15 @@ type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 function Collapsible({
   sx,
+  defaultOpen,
   ...props
-}: Props<ComponentProps<typeof CollapsiblePrimitive.Collapsible>>) {
+}: Omit<
+  Props<ComponentProps<typeof CollapsiblePrimitive.Collapsible>>,
+  "defaultOpen"
+> & { defaultOpen?: boolean | undefined }) {
   return (
     <CollapsiblePrimitive.Collapsible
+      {...(defaultOpen === undefined ? {} : { defaultOpen })}
       {...props}
       render={slotRender(slotOf(props, "collapsible"), "div", props.render)}
       {...styleProps(sx)}

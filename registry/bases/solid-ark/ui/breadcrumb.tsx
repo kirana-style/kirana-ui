@@ -89,7 +89,7 @@ function BreadcrumbLink(props: {
       data-slot="breadcrumb-link"
       {...rest}
       {...styleProps(local.class, breadcrumb.link, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.a>

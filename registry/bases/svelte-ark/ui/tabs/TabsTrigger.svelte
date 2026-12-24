@@ -24,6 +24,6 @@
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
 </script>
 
-<TabTrigger {asChild} data-slot="tabs-trigger" value={value} {...rest} sx={[tabs.trigger, className as Sx]}>
+<TabTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="tabs-trigger" value={value} {...rest} sx={[tabs.trigger, className as Sx]}>
   {@render children?.()}
 </TabTrigger>

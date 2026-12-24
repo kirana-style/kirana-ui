@@ -129,7 +129,7 @@ function ContextMenuCheckboxItem(props: {
   const id = createUniqueId()
   return (
     <MenuCheckboxItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-checkbox-item"
       closeOnSelect={false}
       value={local.value ?? id}
@@ -237,7 +237,7 @@ function ContextMenuGroup(props: {
   ])
   return (
     <MenuItemGroup
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-group"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -266,7 +266,7 @@ function ContextMenuItem(props: {
   const id = createUniqueId()
   return (
     <MenuItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-item"
       value={local.value ?? id}
       data-inset={local.inset || undefined}
@@ -299,7 +299,7 @@ function ContextMenuLabel(props: {
   )
   return (
     <MenuItemGroupLabel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-label"
       data-inset={local.inset || undefined}
       {...rest}
@@ -336,7 +336,7 @@ function ContextMenuRadioGroup(props: {
   ])
   return (
     <MenuRadioItemGroup
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-radio-group"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -362,7 +362,7 @@ function ContextMenuRadioItem(props: {
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
   return (
     <MenuRadioItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-radio-item"
       closeOnSelect={false}
       value={local.value}
@@ -547,7 +547,7 @@ function ContextMenuSubTrigger(props: {
   )
   return (
     <MenuTriggerItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="context-menu-sub-trigger"
       data-inset={local.inset || undefined}
       {...rest}

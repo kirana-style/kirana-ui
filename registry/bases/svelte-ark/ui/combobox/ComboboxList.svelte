@@ -25,7 +25,7 @@
 </script>
 
 <!-- Each matching item through the snippet, as Base UI's list calls its children with each. -->
-<ComboboxList {asChild} data-slot="combobox-list" {...rest} sx={[combobox.list, className as Sx]}>
+<ComboboxList {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-list" {...rest} sx={[combobox.list, className as Sx]}>
   {#each ctx.filtered as item, index (index)}
     {@render children?.({ item, index })}
   {/each}

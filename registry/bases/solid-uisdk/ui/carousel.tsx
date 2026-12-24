@@ -200,18 +200,28 @@ function Carousel(props: {
         controller={controller}
         orientation={local.orientation}
         align={local.opts?.align ?? "center"}
-        loop={local.opts?.loop}
-        dragFree={local.opts?.dragFree}
-        skipSnaps={local.opts?.skipSnaps}
-        slidesPerPage={local.opts?.slidesToScroll}
-        defaultPage={
-          local.opts?.startIndex === undefined
-            ? undefined
-            : local.opts.startIndex + 1
-        }
-        drag={local.opts?.watchDrag}
-        defaultPlaying={autoplay?.playing}
-        interval={autoplay?.interval}
+        {...(local.opts?.loop === undefined ? {} : { loop: local.opts.loop })}
+        {...(local.opts?.dragFree === undefined
+          ? {}
+          : { dragFree: local.opts.dragFree })}
+        {...(local.opts?.skipSnaps === undefined
+          ? {}
+          : { skipSnaps: local.opts.skipSnaps })}
+        {...(local.opts?.slidesToScroll === undefined
+          ? {}
+          : { slidesPerPage: local.opts.slidesToScroll })}
+        {...(local.opts?.startIndex === undefined
+          ? {}
+          : { defaultPage: local.opts.startIndex + 1 })}
+        {...(local.opts?.watchDrag === undefined
+          ? {}
+          : { drag: local.opts.watchDrag })}
+        {...(autoplay?.playing === undefined
+          ? {}
+          : { defaultPlaying: autoplay.playing })}
+        {...(autoplay?.interval === undefined
+          ? {}
+          : { interval: autoplay.interval })}
         dir={local.opts?.direction}
         onPageChange={() => queueMicrotask(() => emit("select"))}
         onPageChangeComplete={() => emit("settle")}

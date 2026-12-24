@@ -35,9 +35,23 @@ export const toaster = createToastManager()
 // Base UI's options as Reka's: the type is Reka's `status` (which the toaster's icon reads), a
 // high priority its `foreground` type, the action's label its alternative text too.
 function reka(options: ToastOptions): ToastAddOptions {
-  const { timeout, actionProps, priority, type, ...rest } = options
+  const {
+    id,
+    title,
+    description,
+    onClose,
+    timeout,
+    actionProps,
+    priority,
+    type,
+    ...rest
+  } = options
   return {
     ...rest,
+    ...(id === undefined ? {} : { id }),
+    ...(title === undefined ? {} : { title }),
+    ...(description === undefined ? {} : { description }),
+    ...(onClose === undefined ? {} : { onClose }),
     ...(type ? { status: type } : {}),
     ...(priority
       ? { type: priority === "high" ? "foreground" : "background" }
@@ -50,7 +64,9 @@ function reka(options: ToastOptions): ToastAddOptions {
           actionProps: {
             label: actionProps.children,
             altText: actionProps.children,
-            onClick: actionProps.onClick,
+            ...(actionProps.onClick === undefined
+              ? {}
+              : { onClick: actionProps.onClick }),
           },
         }
       : {}),

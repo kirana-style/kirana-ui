@@ -27,7 +27,13 @@
     allowHtml?: boolean | undefined
   } = $props()
 
-  const tree = $derived(markdownTree(source, { extensions, highlighter, allowHtml }))
+  const tree = $derived(
+    markdownTree(source, {
+      ...(extensions === undefined ? {} : { extensions }),
+      ...(highlighter === undefined ? {} : { highlighter }),
+      allowHtml,
+    })
+  )
 </script>
 
 {#each tree as node, index (index)}<MarkdownNode {node} {components} />{/each}

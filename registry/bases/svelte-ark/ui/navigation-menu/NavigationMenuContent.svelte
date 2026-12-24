@@ -26,7 +26,7 @@
 
 <!-- Shown in the menu's viewport, as Base UI's content moves into its own. -->
 <!-- Not rendered until the viewport is there (Ark's `disabled`). -->
-<Portal container={viewport?.element} disabled={!viewport?.element}>
+<Portal {...(viewport?.element ? { container: viewport.element } : {})} disabled={!viewport?.element}>
   <NavigationMenuContent data-slot="navigation-menu-content" {...rest} sx={[navigationMenu.content, className as Sx]}>
     {@render children?.()}
   </NavigationMenuContent>

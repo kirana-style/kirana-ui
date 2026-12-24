@@ -35,27 +35,43 @@ type ToastOptions = {
 
 /** Base UI's options as ui-sdk's: its timeout, priority, action and close by ui-sdk's names. */
 function optionsOf(options: ToastOptions): Options {
-  const { timeout, priority, actionProps, onClose, type, ...rest } = options
+  const {
+    id,
+    title,
+    description,
+    type,
+    timeout,
+    priority,
+    actionProps,
+    onClose,
+    ...rest
+  } = options
   return {
     ...rest,
-    type: type as Options["type"],
-    duration: timeout,
-    priority:
-      priority === undefined
-        ? undefined
-        : priority === "high"
-          ? "assertive"
-          : "polite",
+    ...(id === undefined ? {} : { id }),
+    ...(title === undefined ? {} : { title }),
+    ...(description === undefined ? {} : { description }),
+    ...(type === undefined
+      ? {}
+      : { type: type as NonNullable<Options["type"]> }),
+    ...(timeout === undefined ? {} : { duration: timeout }),
+    ...(priority === undefined
+      ? {}
+      : { priority: priority === "high" ? "assertive" : "polite" }),
     // Base UI's action leaves the toast open: its handler closes it when it should.
-    action: actionProps && {
-      label: actionProps.children,
-      dismiss: false,
-      onAction: (event) =>
-        actionProps.onClick?.(
-          event as unknown as React.MouseEvent<HTMLButtonElement>
-        ),
-    },
-    onDismiss: onClose && (() => onClose()),
+    ...(actionProps
+      ? {
+          action: {
+            label: actionProps.children,
+            dismiss: false,
+            onAction: (event: Event | undefined) =>
+              actionProps.onClick?.(
+                event as unknown as React.MouseEvent<HTMLButtonElement>
+              ),
+          },
+        }
+      : {}),
+    ...(onClose ? { onDismiss: () => onClose() } : {}),
   }
 }
 
@@ -153,9 +169,8 @@ function ToastViewport({
         props.render
       )}
       {...styleProps(styles.viewport, sx)}
-    >
-      {children}
-    </ToastPrimitive.ToastRegion>
+      {...(children === undefined ? {} : { children })}
+    />
   )
 }
 
@@ -189,7 +204,7 @@ function Toast({
     <ToastPrimitive.Toast
       {...props}
       render={slotRender(slotOf(props, "toast"), "li", props.render)}
-      className={own.className}
+      {...(own.className === undefined ? {} : { className: own.className })}
       style={{ ...STACK, ...own.style }}
     >
       {(state) =>

@@ -165,7 +165,7 @@
     onMonthChange?.({ month: toDate(next) })
   }
   /** The dropdowns' month or year, set on the month shown. */
-  const goTo = (fields: { month?: number | undefined; year?: number | undefined }) => move(shown.set(fields))
+  const goTo = (fields: { month: number } | { year: number }) => move(shown.set(fields))
 
   const isDisabled = (date: Date) => disabled !== undefined && matches(date, disabled)
   const ownClasses = (date: Date) =>

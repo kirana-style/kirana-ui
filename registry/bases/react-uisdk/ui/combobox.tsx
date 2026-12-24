@@ -77,6 +77,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   defaultValue,
   onValueChange,
   children,
+  multiple,
   ...props
 }: Omit<
   RootProps,
@@ -112,13 +113,28 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
         <ComboboxRoot
           data-slot="combobox"
           container={popupContainer()}
-          itemToValue={itemToStringValue as RootProps["itemToValue"]}
+          {...(itemToStringValue === undefined
+            ? {}
+            : {
+                itemToValue: itemToStringValue as NonNullable<
+                  RootProps["itemToValue"]
+                >,
+              })}
           itemToLabel={
-            (itemToStringLabel ?? labelOf) as RootProps["itemToLabel"]
+            (itemToStringLabel ?? labelOf) as NonNullable<
+              RootProps["itemToLabel"]
+            >
           }
-          value={value}
-          defaultValue={defaultValue}
-          onValueChange={onValueChange as RootProps["onValueChange"]}
+          {...(value === undefined ? {} : { value })}
+          {...(defaultValue === undefined ? {} : { defaultValue })}
+          {...(onValueChange === undefined
+            ? {}
+            : {
+                onValueChange: onValueChange as NonNullable<
+                  RootProps["onValueChange"]
+                >,
+              })}
+          {...(multiple === undefined ? {} : { multiple })}
           {...props}
         >
           {children}
@@ -323,6 +339,11 @@ function ComboboxContent({
     combobox.content,
     sx
   )
+  const at =
+    anchor?.current ??
+    anchors.input.current ??
+    anchors.trigger.current ??
+    undefined
   return (
     <InContent value={true}>
       <ComboboxPrimitive.ComboboxContent
@@ -330,12 +351,7 @@ function ComboboxContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        anchor={
-          anchor?.current ??
-          anchors.input.current ??
-          anchors.trigger.current ??
-          undefined
-        }
+        {...(at === undefined ? {} : { anchor: at })}
         {...props}
         side={side}
         render={slotRender(

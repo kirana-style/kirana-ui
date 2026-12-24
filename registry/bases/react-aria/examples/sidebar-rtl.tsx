@@ -356,7 +356,7 @@ function AppSidebarWithProvider() {
   const { locale, dir } = useTranslation(translations, "ar")
 
   return (
-    <DirectionProvider locale={locale}>
+    <DirectionProvider {...(locale === undefined ? {} : { locale })}>
       <div sx={styles.appSidebarWithProviderDiv} dir={dir}>
         <AppSidebar />
       </div>

@@ -22,6 +22,6 @@
   } = $props()
 </script>
 
-<Ark as="a" data-slot="breadcrumb-link" {...rest} sx={[breadcrumb.link, className as Sx]} {asChild}>
+<Ark as="a" data-slot="breadcrumb-link" {...rest} sx={[breadcrumb.link, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

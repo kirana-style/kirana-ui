@@ -23,6 +23,6 @@
   } = $props()
 </script>
 
-<Ark as="button" data-slot="sidebar-menu-action" data-sidebar="menu-action" {...rest} sx={[sidebar.menuAction, showOnHover && sidebar.menuActionOnHover, className as Sx]} {asChild}>
+<Ark as="button" data-slot="sidebar-menu-action" data-sidebar="menu-action" {...rest} sx={[sidebar.menuAction, showOnHover && sidebar.menuActionOnHover, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

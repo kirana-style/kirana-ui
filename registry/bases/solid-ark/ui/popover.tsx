@@ -184,7 +184,7 @@ function PopoverTitle(props: {
   ])
   return (
     <ArkPopoverTitle
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="popover-title"
       {...rest}
       {...styleProps(local.class, popover.title, local.sx)}
@@ -209,7 +209,7 @@ function PopoverTrigger(props: {
   ])
   return (
     <ArkPopoverTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="popover-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

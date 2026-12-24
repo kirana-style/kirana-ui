@@ -27,7 +27,7 @@ function RadioGroup(props: {
   ])
   return (
     <RadioGroupRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="radio-group"
       {...rest}
       {...styleProps(local.class, radioGroup.root, local.sx)}
@@ -62,7 +62,7 @@ function RadioGroupItem(props: {
   )
   return (
     <ArkRadioGroupItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       value={local.value}
       {...rest}
       {...styleProps(radioGroup.itemWrapper)}

@@ -32,7 +32,7 @@
   )
 </script>
 
-<RadioGroupItem {asChild} value={value} {...rest} sx={radioGroup.itemWrapper}>
+<RadioGroupItem {...(asChild === undefined ? {} : { asChild })} value={value} {...rest} sx={radioGroup.itemWrapper}>
   <!-- A span, as Base UI's radio. -->
   <RadioGroupItemControl>
     {#snippet asChild(props)}

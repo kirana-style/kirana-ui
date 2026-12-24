@@ -746,7 +746,12 @@ export function boundValue<T>(
  */
 export function fieldChecks(
   binding: () => string | undefined,
-  checks: () => ValidationCheck[] | null | undefined,
+  checks: () =>
+    | (Omit<ValidationCheck, "args"> & {
+        args?: ValidationCheck["args"] | undefined
+      })[]
+    | null
+    | undefined,
   validateOn: () => "change" | "blur" | "submit" | null | undefined,
   fallback: "change" | "blur"
 ) {
@@ -754,7 +759,12 @@ export function fieldChecks(
   const config = computed<ValidationConfig | undefined>(() => {
     const list = checks()
     return binding() && list?.length
-      ? { checks: list, validateOn: when() }
+      ? {
+          checks: list.map(({ args, ...check }) =>
+            args === undefined ? check : { ...check, args }
+          ),
+          validateOn: when(),
+        }
       : undefined
   })
   const field = fieldValidation(() => binding() ?? "", config)

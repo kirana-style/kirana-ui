@@ -51,10 +51,14 @@ provide(
     :disabled="disabled"
     :auto-highlight="autoHighlight"
     :item-to-label="itemToStringLabel ?? labelOf"
-    :item-to-value="itemToStringValue"
     :default-value="defaultValue"
     :value="modelValue"
-    v-bind="$attrs"
+    v-bind="{
+      ...(itemToStringValue === undefined
+        ? {}
+        : { itemToValue: itemToStringValue }),
+      ...$attrs,
+    }"
     @update:value="(value: unknown) => emit('update:modelValue', value)"
   >
     <slot />

@@ -61,7 +61,7 @@
     {align}
     {alignOffset}
     {dir}
-    customAnchor={ctx.anchor ?? undefined}
+    customAnchor={ctx.anchor}
     {...rest}
     {@attach focusOwnInput}
     sx={[popupMotion, menuSurface, combobox.content, combobox.contentBits, className as Sx]}

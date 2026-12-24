@@ -439,7 +439,11 @@ function SidebarMenuButton({
       ),
       props
     ),
-    !tooltip ? render : <TooltipTrigger render={render} />
+    !tooltip ? (
+      render
+    ) : (
+      <TooltipTrigger {...(render === undefined ? {} : { render })} />
+    )
   )
 
   if (!tooltip) {

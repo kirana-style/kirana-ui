@@ -30,8 +30,10 @@ const { sx, attrs } = useSx()
   <CheckboxRoot
     data-slot="checkbox"
     :default-value="defaultChecked"
-    v-bind="attrs"
-    :model-value="checked"
+    v-bind="{
+      ...attrs,
+      ...(checked === undefined ? {} : { modelValue: checked }),
+    }"
     :sx="[checkbox.root, sx]"
     @update:model-value="
       (value) => ((checked = value), emit('checkedChange', { checked: value }))

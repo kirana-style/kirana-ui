@@ -190,9 +190,10 @@ function NavigationMenuLink({
 > & {
   active?: boolean | undefined
 }) {
+  const isCurrent = current ?? active
   return (
     <NavigationMenuPrimitive.NavigationMenuLink
-      current={current ?? active}
+      {...(isCurrent === undefined ? {} : { current: isCurrent })}
       {...props}
       render={slotRender(
         slotOf(props, "navigation-menu-link"),

@@ -36,7 +36,7 @@ function Progress(props: {
   // `value`, as Base UI's: Ark's `model-value`, for a progress its caller moves.
   return (
     <ProgressRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="progress"
       value={local.value}
       {...rest}
@@ -65,7 +65,7 @@ function ProgressIndicator(props: {
   ])
   return (
     <ProgressRange
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="progress-indicator"
       {...rest}
       {...styleProps(local.class, progress.indicator, local.sx)}
@@ -90,7 +90,7 @@ function ProgressLabel(props: {
   ])
   return (
     <ArkProgressLabel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="progress-label"
       {...rest}
       {...styleProps(local.class, progress.label, local.sx)}
@@ -115,7 +115,7 @@ function ProgressTrack(props: {
   ])
   return (
     <ArkProgressTrack
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="progress-track"
       {...rest}
       {...styleProps(local.class, progress.track, local.sx)}
@@ -140,7 +140,7 @@ function ProgressValue(props: {
   ])
   return (
     <ProgressValueText
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       children={local.children}
       data-slot="progress-value"
       {...rest}

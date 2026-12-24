@@ -22,6 +22,6 @@
   } = $props()
 </script>
 
-<TabList {asChild} data-slot="tabs-list" data-variant={variant} {...rest} sx={[tabs.list, variant === 'line' ? tabs.listLine : tabs.listDefault, className as Sx]}>
+<TabList {...(asChild === undefined ? {} : { asChild })} data-slot="tabs-list" data-variant={variant} {...rest} sx={[tabs.list, variant === 'line' ? tabs.listLine : tabs.listDefault, className as Sx]}>
   {@render children?.()}
 </TabList>

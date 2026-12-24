@@ -21,6 +21,6 @@
   } = $props()
 </script>
 
-<SelectItemGroup {asChild} data-slot="select-group" {...rest} sx={[select.group, className as Sx]}>
+<SelectItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="select-group" {...rest} sx={[select.group, className as Sx]}>
   {@render children?.()}
 </SelectItemGroup>

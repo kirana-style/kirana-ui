@@ -153,9 +153,9 @@ function ChartContainer<
     ...rest,
     ...(width === undefined ? {} : { initialWidth: width }),
     ...(rest.height === undefined && !fill ? { aspectRatio } : {}),
-    className: plotProps.className,
-    style: fill ? { ...plotProps.style, height: "auto" } : plotProps.style,
-    renderTooltipBody,
+    ...plotProps,
+    ...(fill ? { style: { ...plotProps.style, height: "auto" } } : {}),
+    ...(renderTooltipBody === undefined ? {} : { renderTooltipBody }),
   }
   const plot = renderer ? (
     <RendererChart key={width ?? "server"} renderer={renderer} {...shared} />

@@ -109,6 +109,10 @@ function ChartContainer(props: {
   )
   const own = () => styleProps(local.class, styles.container, local.sx)
   const plot = () => styleProps(styles.plot, fill() && styles.plotWithLegend)
+  const initialWidth = () => {
+    const value = width() ?? local.initialWidth
+    return value === undefined ? {} : { initialWidth: value }
+  }
   // Keyed by the width, as React's: the chart is drawn again at the box's.
   const chart = () => (
     <For each={[width()]}>
@@ -116,13 +120,11 @@ function ChartContainer(props: {
         <Chart
           definition={local.definition}
           ariaLabel={local.ariaLabel}
-          height={local.height}
-          initialWidth={width() ?? local.initialWidth}
-          aspectRatio={
-            local.height === undefined && !fill()
-              ? local.aspectRatio
-              : undefined
-          }
+          {...(local.height === undefined ? {} : { height: local.height })}
+          {...initialWidth()}
+          {...(local.height === undefined && !fill()
+            ? { aspectRatio: local.aspectRatio }
+            : {})}
           class={plot().class}
           style={{
             ...plot().style,

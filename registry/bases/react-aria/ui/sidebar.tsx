@@ -161,6 +161,7 @@ function Sidebar({
   }
 
   if (isMobile) {
+    const { slot, ...sheetProps } = props
     return (
       <Sheet
         isOpen={openMobile}
@@ -173,7 +174,8 @@ function Sidebar({
         side={side}
         // upstream's `[&>button]:hidden`: the sheet's close button would sit on the header's menu.
         showCloseButton={false}
-        {...props}
+        {...(slot === undefined ? {} : { slot })}
+        {...sheetProps}
       >
         <SheetHeader sx={visuallyHidden}>
           <SheetTitle>Sidebar</SheetTitle>

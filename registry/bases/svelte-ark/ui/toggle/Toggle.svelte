@@ -25,6 +25,6 @@
   type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 </script>
 
-<ToggleRoot {asChild} data-slot="toggle" {...rest} sx={[toggleScope.anchor, toggle({ variant, size }), className as Sx]}>
+<ToggleRoot {...(asChild === undefined ? {} : { asChild })} data-slot="toggle" {...rest} sx={[toggleScope.anchor, toggle({ variant, size }), className as Sx]}>
   {@render children?.()}
 </ToggleRoot>

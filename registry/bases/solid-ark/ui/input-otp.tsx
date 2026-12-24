@@ -118,7 +118,7 @@ function InputOTPSlot(props: {
   const [active, setActive] = createSignal(false)
   return (
     <PinInputInput
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="input-otp-slot"
       index={local.index}
       data-active={active()}

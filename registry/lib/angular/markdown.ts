@@ -103,9 +103,11 @@ export class Markdown {
     }
 
     effect(() => {
+      const extensions = this.extensions()
+      const highlighter = this.highlighter()
       const tree = markdownTree(this.source(), {
-        extensions: this.extensions(),
-        highlighter: this.highlighter(),
+        ...(extensions === undefined ? {} : { extensions }),
+        ...(highlighter === undefined ? {} : { highlighter }),
         allowHtml: this.allowHtml(),
       })
       const components = this.components()

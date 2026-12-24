@@ -53,7 +53,7 @@ function DialogClose(props: {
   ])
   return (
     <DialogCloseTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dialog-close"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -202,7 +202,7 @@ function DialogOverlay(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <DialogBackdrop
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dialog-overlay"
       {...rest}
       {...styleProps(local.class, backdropMotion, dialog.overlay, local.sx)}
@@ -243,7 +243,7 @@ function DialogTrigger(props: {
   ])
   return (
     <ArkDialogTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dialog-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

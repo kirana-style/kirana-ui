@@ -57,7 +57,7 @@ function BubbleContent(props: {
       data-slot="bubble-content"
       {...rest}
       {...styleProps(local.class, bubble.content, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.div>

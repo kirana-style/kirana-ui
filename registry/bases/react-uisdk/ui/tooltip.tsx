@@ -39,8 +39,10 @@ function Tooltip(props: ComponentProps<typeof TooltipPrimitive.Tooltip>) {
     <TooltipPrimitive.Tooltip
       data-slot="tooltip"
       container={popupContainer()}
-      delay={delays.delay}
-      closeDelay={delays.closeDelay}
+      {...(delays.delay === undefined ? {} : { delay: delays.delay })}
+      {...(delays.closeDelay === undefined
+        ? {}
+        : { closeDelay: delays.closeDelay })}
       {...props}
     />
   )

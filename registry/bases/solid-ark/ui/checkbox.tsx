@@ -36,7 +36,7 @@ function Checkbox(props: {
   )
   return (
     <CheckboxRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       defaultChecked={local.defaultChecked}
       invalid={invalid() || undefined}
       {...rest}

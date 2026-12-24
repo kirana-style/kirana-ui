@@ -19,6 +19,9 @@
     items,
     value = $bindable(),
     onValueChange,
+    multiple,
+    autoHighlight,
+    disabled,
     itemToStringLabel,
     itemToStringValue,
     children,
@@ -52,8 +55,11 @@
 <Combobox
   container={popupContainer()}
   itemToLabel={itemToStringLabel ?? labelOf}
-  itemToValue={itemToStringValue}
+  {...(itemToStringValue === undefined ? {} : { itemToValue: itemToStringValue })}
   {value}
+  {...(multiple === undefined ? {} : { multiple })}
+  {...(autoHighlight === undefined ? {} : { autoHighlight })}
+  {...(disabled === undefined ? {} : { disabled })}
   {...rest}
   onValueChange={(next: unknown) => {
     value = next

@@ -32,6 +32,6 @@
   })
 </script>
 
-<MenuRadioItemGroup {asChild} data-slot="dropdown-menu-radio-group" {...rest} sx={className as Sx}>
+<MenuRadioItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="dropdown-menu-radio-group" {...rest} sx={className as Sx}>
   {@render children?.()}
 </MenuRadioItemGroup>

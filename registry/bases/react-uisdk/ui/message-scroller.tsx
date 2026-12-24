@@ -69,7 +69,9 @@ function MessageScrollerItem({
   sx,
   scrollAnchor = false,
   ...props
-}: Own<typeof MessageScrollerPrimitive.Item>) {
+}: Omit<Own<typeof MessageScrollerPrimitive.Item>, "scrollAnchor"> & {
+  scrollAnchor?: boolean | undefined
+}) {
   return (
     <MessageScrollerPrimitive.Item
       data-slot="message-scroller-item"

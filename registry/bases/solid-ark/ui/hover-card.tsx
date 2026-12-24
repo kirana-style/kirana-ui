@@ -132,7 +132,7 @@ function HoverCardTrigger(props: {
   ])
   return (
     <ArkHoverCardTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="hover-card-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

@@ -455,7 +455,7 @@ function createActions(
       action: resolved,
       handler,
       setState: state.set,
-      navigate: props.navigate,
+      ...(props.navigate === undefined ? {} : { navigate: props.navigate }),
       executeAction: execute,
     })
   }
@@ -695,7 +695,9 @@ function ElementRenderer(props: ElementProps) {
   /** What the element's expressions read: `stateModel`, and the item it repeats for. */
   const scope = (stateModel: StateModel): PropResolutionContext => ({
     stateModel,
-    functions: runtime.functions,
+    ...(runtime.functions === undefined
+      ? {}
+      : { functions: runtime.functions }),
     ...(repeat && {
       repeatItem: repeat.item,
       repeatIndex: repeat.index,

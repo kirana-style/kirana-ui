@@ -135,7 +135,7 @@ function ContextMenuItem({
       data-slot="context-menu-item"
       data-inset={inset}
       data-variant={variant}
-      textValue={typeof children === "string" ? children : props.textValue}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       className={({ selectionMode }) =>
         styleProps(
@@ -191,7 +191,7 @@ function ContextMenuSubTrigger({
     <MenuItemPrimitive
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      textValue={typeof children === "string" ? children : props.textValue}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       {...styleProps(menuRowBase, menuRowPadding, contextMenu.subTrigger, sx)}
     >

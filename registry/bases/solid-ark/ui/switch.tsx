@@ -32,7 +32,7 @@ function Switch(props: {
   )
   return (
     <SwitchRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       defaultChecked={local.defaultChecked}
       invalid={invalid() || undefined}
       {...rest}

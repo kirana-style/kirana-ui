@@ -70,7 +70,7 @@ export class DraggableRow {
               id,
               index,
               element,
-              handle,
+              ...(handle === undefined ? {} : { handle }),
               modifiers: [RestrictToVerticalAxis],
               register: false,
             },

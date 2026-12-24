@@ -202,12 +202,14 @@ const monthName = (month: number) => {
     inline
     :selection-mode="mode ?? 'single'"
     :num-of-months="numberOfMonths"
-    :model-value="value"
-    :focused-value="focused"
     :default-focused-value="defaultFocused"
-    :locale="locale"
-    :start-of-week="weekStartsOn"
-    :create-calendar="createCalendar"
+    v-bind="{
+      ...(value === undefined ? {} : { modelValue: value }),
+      ...(focused === undefined ? {} : { focusedValue: focused }),
+      ...(locale === undefined ? {} : { locale }),
+      ...(weekStartsOn === undefined ? {} : { startOfWeek: weekStartsOn }),
+      ...(createCalendar === undefined ? {} : { createCalendar }),
+    }"
     :is-date-unavailable="(v: DateValue) => isDisabled(toDate(v))"
     outside-day-selectable
     :fixed-weeks="fixedWeeks"

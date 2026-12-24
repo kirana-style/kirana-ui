@@ -62,6 +62,7 @@ function Drawer(props: {
   const rest = omit(
     local,
     "open",
+    "defaultOpen",
     "onOpenChange",
     "modal",
     "showSwipeHandle",
@@ -87,16 +88,17 @@ function Drawer(props: {
   return (
     <DrawerContext value={context}>
       <UisdkDrawer
-        container={typeof document === "undefined" ? undefined : document.body}
+        container={typeof document === "undefined" ? null : document.body}
         modal={local.modal}
         snapPoints={local.snapPoints as never}
         side={SIDES[local.swipeDirection]}
-        closeOnOutsidePress={
-          local.disablePointerDismissal === undefined
-            ? undefined
-            : !local.disablePointerDismissal
-        }
-        open={local.open}
+        {...(local.disablePointerDismissal === undefined
+          ? {}
+          : { closeOnOutsidePress: !local.disablePointerDismissal })}
+        {...(local.open === undefined ? {} : { open: local.open })}
+        {...(local.defaultOpen === undefined
+          ? {}
+          : { defaultOpen: local.defaultOpen })}
         {...rest}
         onOpenChange={(open: boolean) => {
           local.onOpenChange?.({ open })

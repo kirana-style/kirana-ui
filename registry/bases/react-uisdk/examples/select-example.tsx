@@ -425,7 +425,9 @@ function SelectItemAligned() {
               <SelectItem
                 key={item.value}
                 value={item.value}
-                disabled={item.disabled}
+                {...(item.disabled === undefined
+                  ? {}
+                  : { disabled: item.disabled })}
               >
                 {item.label}
               </SelectItem>
@@ -542,7 +544,9 @@ function SelectDisabled() {
               <SelectItem
                 key={item.value}
                 value={item.value}
-                disabled={item.disabled}
+                {...(item.disabled === undefined
+                  ? {}
+                  : { disabled: item.disabled })}
               >
                 {item.label}
               </SelectItem>

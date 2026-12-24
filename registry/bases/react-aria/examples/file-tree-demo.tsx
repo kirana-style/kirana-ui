@@ -160,7 +160,7 @@ function FileTreeNode({
             styles.fileTreeNodeButton,
             selected === node.path && styles.selected,
           ]}
-          aria-current={selected === node.path ? "true" : undefined}
+          {...(selected === node.path ? { "aria-current": "true" } : {})}
           onPress={() => onSelect(node.path)}
         >
           <IconPlaceholder

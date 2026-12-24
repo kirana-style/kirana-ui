@@ -22,4 +22,4 @@
   let active = $state(false)
 </script>
 
-<PinInputInput {asChild} data-slot="input-otp-slot" index={index} data-active={active} {...rest} sx={[inputOtp.slot, inputOtp.slotArk, className as Sx]} onfocus={() => { active = true }} onblur={() => { active = false }} />
+<PinInputInput {...(asChild === undefined ? {} : { asChild })} data-slot="input-otp-slot" index={index} data-active={active} {...rest} sx={[inputOtp.slot, inputOtp.slotArk, className as Sx]} onfocus={() => { active = true }} onblur={() => { active = false }} />

@@ -146,7 +146,14 @@ function useChecks(
   const active = Boolean(binding && checks?.length)
   const { errors, validate } = useFieldValidation(
     binding ?? "",
-    active ? { checks: checks ?? [], validateOn: when } : undefined
+    active
+      ? {
+          checks: (checks ?? []).map(({ args, ...check }) =>
+            args === undefined ? check : { ...check, args }
+          ),
+          validateOn: when,
+        }
+      : undefined
   )
   return {
     errors,
@@ -522,7 +529,9 @@ export const { registry } = defineRegistry(catalog, {
             id={id}
             name={props.name}
             type={props.type ?? "text"}
-            placeholder={props.placeholder ?? undefined}
+            {...(props.placeholder == null
+              ? {}
+              : { placeholder: props.placeholder })}
             value={value}
             aria-invalid={field.invalid || undefined}
             onChange={(event) => {
@@ -732,7 +741,7 @@ export const { registry } = defineRegistry(catalog, {
             </div>
           )}
           <Slider
-            aria-labelledby={props.label ? id : undefined}
+            {...(props.label ? { "aria-labelledby": id } : {})}
             value={value}
             minValue={min}
             maxValue={props.max ?? 100}
@@ -928,11 +937,15 @@ function JsonRender({
   return (
     <JSONUIProvider
       registry={registry}
-      initialState={spec?.state ?? undefined}
+      {...(spec?.state === undefined ? {} : { initialState: spec.state })}
       {...provider}
     >
       <div data-slot="json-render" sx={jsonRender.surface}>
-        <Renderer spec={spec} registry={registry} loading={loading} />
+        <Renderer
+          spec={spec}
+          registry={registry}
+          {...(loading === undefined ? {} : { loading })}
+        />
       </div>
     </JSONUIProvider>
   )

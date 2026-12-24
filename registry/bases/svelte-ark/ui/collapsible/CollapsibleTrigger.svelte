@@ -19,6 +19,6 @@
   } = $props()
 </script>
 
-<CollapsibleTrigger {asChild} data-slot="collapsible-trigger" {...rest} sx={className as Sx}>
+<CollapsibleTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="collapsible-trigger" {...rest} sx={className as Sx}>
   {@render children?.()}
 </CollapsibleTrigger>

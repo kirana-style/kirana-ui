@@ -69,6 +69,7 @@ function Select<Value, Multiple extends boolean | undefined = false>({
   onValueChange,
   itemToStringValue,
   itemToStringLabel,
+  multiple,
   ...props
 }: Omit<
   RootProps,
@@ -104,29 +105,50 @@ function Select<Value, Multiple extends boolean | undefined = false>({
           placeholder: empty?.label,
         }
       : null
+  const options = list
+    ?.filter((item) => item.value !== null)
+    .map((item) =>
+      objects
+        ? {
+            value: item,
+            label: itemToStringLabel
+              ? itemToStringLabel(item as Value)
+              : textOf(item.label),
+          }
+        : { value: item.value, label: textOf(item.label) }
+    )
+  const shown = placeholder ?? (empty ? textOf(empty.label) : undefined)
   return (
     <Labels value={labels}>
       <SelectRoot
         data-slot="select"
         container={popupContainer()}
-        items={list
-          ?.filter((item) => item.value !== null)
-          .map((item) =>
-            objects
-              ? {
-                  value: item,
-                  label: itemToStringLabel
-                    ? itemToStringLabel(item as Value)
-                    : textOf(item.label),
-                }
-              : { value: item.value, label: textOf(item.label) }
-          )}
-        itemToValue={itemToStringValue as RootProps["itemToValue"]}
-        itemToLabel={itemToStringLabel as RootProps["itemToLabel"]}
-        placeholder={placeholder ?? (empty ? textOf(empty.label) : undefined)}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={onValueChange as RootProps["onValueChange"]}
+        {...(options === undefined ? {} : { items: options })}
+        {...(itemToStringValue === undefined
+          ? {}
+          : {
+              itemToValue: itemToStringValue as NonNullable<
+                RootProps["itemToValue"]
+              >,
+            })}
+        {...(itemToStringLabel === undefined
+          ? {}
+          : {
+              itemToLabel: itemToStringLabel as NonNullable<
+                RootProps["itemToLabel"]
+              >,
+            })}
+        {...(shown === undefined ? {} : { placeholder: shown })}
+        {...(value === undefined ? {} : { value })}
+        {...(defaultValue === undefined ? {} : { defaultValue })}
+        {...(onValueChange === undefined
+          ? {}
+          : {
+              onValueChange: onValueChange as NonNullable<
+                RootProps["onValueChange"]
+              >,
+            })}
+        {...(multiple === undefined ? {} : { multiple })}
         {...props}
       />
     </Labels>
@@ -175,7 +197,9 @@ function SelectValue({
       : children
   return (
     <SelectPrimitive.SelectValue
-      placeholder={placeholder === undefined ? undefined : String(placeholder)}
+      {...(placeholder === undefined
+        ? {}
+        : { placeholder: String(placeholder) })}
       {...props}
       render={slotRender(slotOf(props, "select-value"), "span", props.render)}
       {...styleProps(select.value, sx)}

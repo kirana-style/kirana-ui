@@ -212,7 +212,7 @@ function SidebarGroupAction(props: {
       data-sidebar="group-action"
       {...rest}
       {...styleProps(local.class, sidebar.groupAction, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.button>
@@ -257,7 +257,7 @@ function SidebarGroupLabel(props: {
       data-sidebar="group-label"
       {...rest}
       {...styleProps(local.class, sidebar.groupLabel, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.div>
@@ -360,7 +360,7 @@ function SidebarMenuAction(props: {
         local.showOnHover && sidebar.menuActionOnHover,
         local.sx
       )}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.button>
@@ -457,7 +457,9 @@ function SidebarMenuButton(props: {
                   SIZES[local.size],
                   local.sx
                 )}
-                asChild={local.asChild}
+                {...(local.asChild === undefined
+                  ? {}
+                  : { asChild: local.asChild })}
               >
                 {local.children}
               </ark.button>
@@ -481,7 +483,7 @@ function SidebarMenuButton(props: {
             SIZES[local.size],
             local.sx
           )}
-          asChild={local.asChild}
+          {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
         >
           {local.children}
         </ark.button>
@@ -583,7 +585,7 @@ function SidebarMenuSubButton(props: {
       data-active={local.isActive ? "" : undefined}
       {...rest}
       {...styleProps(local.class, sidebar.menuSubButton, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.a>

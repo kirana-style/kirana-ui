@@ -19,6 +19,6 @@
   } = $props()
 </script>
 
-<HoverCardTrigger {asChild} data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
+<HoverCardTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
   {@render children?.()}
 </HoverCardTrigger>
