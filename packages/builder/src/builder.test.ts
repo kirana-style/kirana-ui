@@ -508,6 +508,55 @@ describe("writing a module", () => {
     )
   })
 
+  it("keeps a plain object's state keys of the target base alone", () => {
+    const names = { tokens: new Map(), axes: new Map(), relations: new Map() }
+    const exports = {
+      checkControl: {
+        borderColor: {
+          base: "gray",
+          [state("base", "[data-checked]")]: "blue",
+          [state("aria", "[data-selected]")]: "blue",
+        },
+        // One attribute two bases share, each holding its own state: the target's is kept.
+        boxShadow: {
+          [state("aria", "[data-focus-visible]")]: {
+            base: "ring",
+            [state("aria", "[data-invalid]")]: "red",
+          },
+          [state("ark", "[data-focus-visible]")]: {
+            base: "ring",
+            [state("ark", "[data-invalid]")]: "red",
+          },
+        },
+      },
+    }
+    const ark = classifier({ style: "nova", base: "ark" })
+    const arkCode = generate(exports, names, {
+      flatten: (h) => h,
+      flattenRecipe: (h) => h,
+      keepKey: (name) => ark(name) !== "drop",
+      imports: (module) => `./${module}`,
+      header: "// test",
+      relationsFrom: (module) => ({ specifier: `./${module}`, own: false }),
+    }).code
+    expect(arkCode).toMatch(
+      /"\[data-focus-visible\]": \{\s*base: "ring",\s*"\[data-invalid\]": "red"/
+    )
+    expect(arkCode).not.toContain("[data-selected]")
+    const classify = classifier({ style: "nova", base: "base" })
+    const { code } = generate(exports, names, {
+      flatten: (h) => h,
+      flattenRecipe: (h) => h,
+      keepKey: (name) => classify(name) !== "drop",
+      imports: (module) => `./${module}`,
+      header: "// test",
+      relationsFrom: (module) => ({ specifier: `./${module}`, own: false }),
+    })
+    expect(code).toContain('"[data-checked]": "blue"')
+    expect(code).not.toContain("[data-selected]")
+    expect(code).not.toContain("[data-focus-visible]")
+  })
+
   it("writes tokens, reads and targets back as code, with each css() line", () => {
     const handle: StyleHandle = {
       kind: "style",
