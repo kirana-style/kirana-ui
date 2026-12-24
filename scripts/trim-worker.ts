@@ -1,5 +1,6 @@
 /**
- * The `ui` Worker without what only its build uses, run by the `build:site` task after `vp build`.
+ * The `ui` Worker without what only its build uses, run after `vp build` by `scripts/site-build.ts`
+ * (the `build:site` task).
  *
  * The build prerenders every page with the Worker's own code, so its bundle holds every docs page's
  * document (`apps/site/src/lib/documents.ts`: a chunk per page, or per component for the pages of
@@ -11,8 +12,7 @@
  * that throws, and the files no module names (the fonts and stylesheets the build emits beside the
  * code; a page loads its own from the static files) are emptied. A Worker may be 64 MiB.
  *
- * Every file is rewritten, none removed: the task's cache replays the files the build wrote, and
- * a removed one would come back.
+ * Every file is rewritten, none removed, so the Worker holds the files the build listed.
  *
  * Fails when the documents' module is not found, or when a document chunk is named anywhere but
  * there: the build has changed, and what this leaves out must be looked at again.
