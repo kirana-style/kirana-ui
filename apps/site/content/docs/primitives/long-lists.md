@@ -1,6 +1,6 @@
 ---
 title: Long lists
-description: Draw only the rows in view of a listbox, select, combobox or autocomplete with thousands of items, and keep the keys, typeahead and the chosen row working across all of them.
+description: Draw only the rows in view of a listbox, select, combobox, autocomplete or command menu with thousands of items, and keep the keys, typeahead and the chosen row working across all of them.
 section: primitives
 order: 5.7
 keywords:
@@ -25,8 +25,8 @@ keywords:
 # Long lists
 
 A list of ten thousand rows is slow to draw and slower to keep. A virtualizer draws the few rows in
-view and moves them as the list scrolls. Listbox, Select, Combobox and Autocomplete take one: you
-tell them about every row, drawn or not, and they move the keys through all of them.
+view and moves them as the list scrolls. Listbox, Select, Combobox, Autocomplete and Command take
+one: you tell them about every row, drawn or not, and they move the keys through all of them.
 
 ## What the component needs
 
@@ -141,8 +141,7 @@ function Rows({
       >
         {rows.map((row) => (
           <Combobox.Item
-            // By place: a row keeps the place it had when it was first drawn.
-            key={row.key}
+            key={shown[row.index]}
             ref={virtualizer.measureElement}
             data-index={row.index}
             index={row.index}
@@ -167,32 +166,34 @@ function Rows({
 The components built on it, each with a live demo, are the
 [combobox](/docs/components/react/kirana/combobox), the
 [select](/docs/components/react/kirana/select), the
-[command menu](/docs/components/react/kirana/command) (a combobox whose list is always in the page)
-and, without a primitive's collection, the [data table](/docs/components/react/kirana/data-table)
-and the [message scroller](/docs/components/react/kirana/message-scroller).
+[command menu](/docs/components/react/kirana/command) and, without a primitive's collection, the
+[data table](/docs/components/react/kirana/data-table) and the
+[message scroller](/docs/components/react/kirana/message-scroller), on every framework.
 
 ## What to get right
 
-| What                                  | Why                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The virtualizer lives inside the list | It mounts with the popup, so each opening starts at the top of a fresh list and asks for the chosen row. One kept from the last opening draws the rows it last showed, in a list that is not there                                                                                                                                                                                                                                              |
-| The list's height has an end          | The positioner writes `--available-height` once the popup is placed. A `max-height` that reads only it has no limit for the first layout, and the virtualizer draws every row; give it a fallback                                                                                                                                                                                                                                               |
-| Key the rows by place                 | A row keeps the `index` it had when it was first drawn. Keyed by its value, a row the filter keeps but moves answers to its old place, and the arrows lose the highlight: key it by its place (TanStack Virtual's `key`). On Vue, Svelte, Solid and Angular an item also keeps the `value` it was first given, so a place the filter gives to another value still answers for the old one: there, key a row by its place and its value together |
-| Draw the rows yourself                | With `virtualized`, `items` only names the values (the input's text for a chosen one whose row is not drawn). A `Collection` draws every item `items` leaves, not the rows in view: draw them as the virtualizer gives them                                                                                                                                                                                                                     |
-| You filter                            | With `virtualized`, the combobox shows every row it is given: filter from `onInputValueChange`, and start a new search at the top of the list                                                                                                                                                                                                                                                                                                   |
-| A select opens below its trigger      | `alignItemWithTrigger` lays the chosen item over the trigger, and a chosen row far down is not drawn when the list opens: pass `alignItemWithTrigger={false}`                                                                                                                                                                                                                                                                                   |
-| The list's padding                    | The rows start below it. Tell the virtualizer (TanStack Virtual's `scrollMargin`) or a row brought to the bottom stops a padding short                                                                                                                                                                                                                                                                                                          |
-| A command palette is a combobox       | Command draws every item it has. A combobox with `inline` keeps its list in the page under the input, and takes `virtualized`; its `Popup` then sits in the root, with no portal or positioner                                                                                                                                                                                                                                                  |
+| What                                  | Why                                                                                                                                                                                                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The virtualizer lives inside the list | It mounts with the popup, so each opening starts at the top of a fresh list and asks for the chosen row. One kept from the last opening draws the rows it last showed, in a list that is not there                                                           |
+| The list's height has an end          | The positioner writes `--available-height` once the popup is placed. A `max-height` that reads only it has no limit for the first layout, and the virtualizer draws every row; give it a fallback                                                            |
+| Key the rows as you like              | Each item follows the `index` and the `value` it is given, so a row may be keyed by its value, as any list is, or by its place (TanStack Virtual's `key`). By its value, a row the filter keeps but moves keeps its element, and the pointer's hover with it |
+| Draw the rows yourself                | With `virtualized`, `items` only names the values (the input's text for a chosen one whose row is not drawn). A `Collection` draws every item `items` leaves, not the rows in view: draw them as the virtualizer gives them                                  |
+| You filter                            | With `virtualized`, a combobox, an autocomplete or a command menu shows every row it is given: filter from `onInputValueChange`, and start a new search at the top of the list                                                                               |
+| A select opens below its trigger      | `alignItemWithTrigger` lays the chosen item over the trigger, and a chosen row far down is not drawn when the list opens: pass `alignItemWithTrigger={false}`                                                                                                |
+| The list's padding                    | The rows start below it. Tell the virtualizer (TanStack Virtual's `scrollMargin`) or a row brought to the bottom stops a padding short                                                                                                                       |
+| A command menu highlights at once     | Its first item is highlighted as the input takes focus (`autoHighlight`), so Enter runs it with no arrow first; the arrows then move from there                                                                                                              |
 
 ## Each framework
 
-The contract is the same on every framework: `virtualized` on the root and `index` on each item.
-TanStack Virtual has an adapter for each.
+The contract is the same on every framework: `virtualized` on the root and `index` on each item
+(`kui-index` on a custom element's). TanStack Virtual has an adapter for each framework, and its
+core serves the custom elements.
 
-| Framework | Package                                  | What to know                                                                                                                                                                     |
-| --------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React     | `@tanstack/react-virtual`                |                                                                                                                                                                                  |
-| Vue       | `@tanstack/vue-virtual`                  | A ref on a part is its component: hand the virtualizer the element (`$el`)                                                                                                       |
-| Svelte    | `@tanstack/svelte-virtual`               | A store: read it untracked (`untrack`) where you set its options, since it says it changed with the same object each time                                                        |
-| Solid     | `@tanstack/virtual-core`'s `Virtualizer` | The Solid adapter is for Solid 1, and Kirana Primitives for Solid 2: call `_didMount` and `_willUpdate` after each draw, as the adapters do                                      |
-| Angular   | `@tanstack/angular-virtual`              | What is written inside a popup's content is made once: put the rows in a part made each time the popup opens (Kirana UI's `*kuiComboboxEachOpening` and `*kuiSelectEachOpening`) |
+| Framework       | Package                                  | What to know                                                                                                                                                                              |
+| --------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React           | `@tanstack/react-virtual`                |                                                                                                                                                                                           |
+| Vue             | `@tanstack/vue-virtual`                  | A ref on a part is its component: hand the virtualizer the element (`$el`)                                                                                                                |
+| Svelte          | `@tanstack/svelte-virtual`               | A store: read it untracked (`untrack`) where you set its options, since it says it changed with the same object each time                                                                 |
+| Solid           | `@tanstack/virtual-core`'s `Virtualizer` | The Solid adapter is for Solid 1, and Kirana Primitives for Solid 2: call `_didMount` and `_willUpdate` after each draw, as the adapters do                                               |
+| Angular         | `@tanstack/angular-virtual`              | What a design system's content component is given is made once: put the rows inside `*kpPopupContent`, which is drawn each time the popup opens                                           |
+| Custom elements | `@tanstack/virtual-core`'s `Virtualizer` | `virtualized` is a property of the element, never an attribute; each item drawn takes its `kui-value` and its `kui-index`, and the page filters by the text `input-value-change` tells it |

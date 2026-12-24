@@ -11,6 +11,7 @@ import {
   viewChildren,
 } from "@angular/core"
 import type { OnInit } from "@angular/core"
+import { KpPopupContent } from "@kirana-ui/angular"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { injectVirtualizer } from "@tanstack/angular-virtual"
@@ -19,7 +20,6 @@ import { page } from "../../../styles/page.styles"
 import {
   Combobox,
   ComboboxContent,
-  ComboboxEachOpening,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
@@ -61,7 +61,7 @@ function drawnIn(element: HTMLElement): ElementRef<HTMLElement> {
 
 /**
  * The rows in view, in the list around them. It is in the page while the list is
- * (`*kuiComboboxEachOpening`), so each opening starts a virtualizer of its own.
+ * (`*kpPopupContent`), so each opening starts a virtualizer of its own.
  */
 @Component({
   selector: "combobox-virtual-rows",
@@ -70,10 +70,7 @@ function drawnIn(element: HTMLElement): ElementRef<HTMLElement> {
   template: `
     <div [sx]="styles.sizer" [style.height.px]="virtualizer.getTotalSize()">
       <div [sx]="styles.window" [style.transform]="offset()">
-        <!-- Keyed by place and value: the list keeps the place a row first had, and the value it
-             was made with, so a row kept while the filter moves it, or a place the filter gives
-             another row, would answer to its old one. -->
-        @for (each of drawn(); track each.key) {
+        @for (each of drawn(); track each.row.value) {
           <div
             kuiComboboxItem
             #row
@@ -108,7 +105,7 @@ class VirtualRows implements OnInit {
   protected readonly drawn = computed(() =>
     this.virtualizer.getVirtualItems().map((each) => {
       const row = this.shown()[each.index]!
-      return { index: each.index, row, key: `${each.key} ${row.value}` }
+      return { index: each.index, row }
     })
   )
   protected readonly offset = computed(() => {
@@ -162,10 +159,10 @@ class VirtualRows implements OnInit {
   imports: [
     Combobox,
     ComboboxContent,
-    ComboboxEachOpening,
     ComboboxEmpty,
     ComboboxInput,
     ComboboxList,
+    KpPopupContent,
     SxDirective,
     VirtualRows,
   ],
@@ -181,7 +178,7 @@ class VirtualRows implements OnInit {
           <div kuiComboboxEmpty>No items found.</div>
           <div kuiComboboxList>
             <combobox-virtual-rows
-              *kuiComboboxEachOpening
+              *kpPopupContent
               [shown]="shown()"
               [scrollTo]="scrollTo"
             />

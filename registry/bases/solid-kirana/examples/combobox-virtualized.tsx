@@ -145,12 +145,7 @@ function VirtualRows(props: { shown: Row[]; scrollTo: ScrollTo }) {
         sx={styles.window}
         style={{ transform: `translateY(${first() - padding()}px)` }}
       >
-        <For
-          each={drawn()}
-          // Keyed by place and value: the list keeps the place a row first had, and an item the
-          // value it was first given, so a row the filter moves is drawn anew.
-          keyed={(each) => `${each.index} ${each.row.value}`}
-        >
+        <For each={drawn()} keyed={(each) => each.row.value}>
           {(each) => (
             <ComboboxItem
               ref={virtualizer.measureElement}

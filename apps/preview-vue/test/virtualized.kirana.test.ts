@@ -108,6 +108,30 @@ describe("kirana", () => {
     expect(errors).toEqual([])
   })
 
+  it("a command palette of five thousand runs a command the arrows reached", async () => {
+    const { errors } = await mountItem("kirana", "command-virtualized")
+    await userEvent.click(page.getByRole("combobox"))
+    // The first command is highlighted as the input takes focus, as a command menu's is.
+    await expect.poll(place).toBe("File: Open 1 1/5000")
+    await press("ArrowDown", 19)
+    await expect.poll(place).toBe("Edit: Duplicate 20 20/5000")
+    await press("Enter")
+    await expect
+      .element(page.getByText('Ran "Edit: Duplicate 20".'))
+      .toBeVisible()
+    expect(options()).toBeLessThan(60)
+    expect(errors).toEqual([])
+  })
+
+  it("a command palette's search moves the commands it keeps, and the arrows follow", async () => {
+    const { errors } = await mountItem("kirana", "command-virtualized")
+    await userEvent.fill(page.getByRole("combobox"), "1")
+    await expect.poll(place).toBe("File: Open 1 1/2084")
+    await press("ArrowDown")
+    await expect.poll(place).toBe("Go: Close 10 2/2084")
+    expect(errors).toEqual([])
+  })
+
   it("a table of ten thousand draws its last rows under a header that stays", async () => {
     const { container, errors } = await mountItem(
       "kirana",

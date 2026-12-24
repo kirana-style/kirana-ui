@@ -1,4 +1,3 @@
-import type { OnInit } from "@angular/core"
 import {
   Component,
   Directive,
@@ -30,7 +29,6 @@ import {
   KpSelectSeparator,
   KpSelectTrigger,
   KpSelectValue,
-  presentWhile,
 } from "@kirana-ui/angular"
 import type { Align, SelectShown, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -330,25 +328,6 @@ class SelectContent {
   )
 }
 
-/**
- * What the list draws anew each time it opens: `<div *kuiSelectEachOpening>`, in the page while the
- * list is (open, or still closing). What the content holds is made once, where it is written, and
- * only moved into the popup as it opens: a long list's rows, whose virtualizer measures the list
- * they are drawn in, go inside it, so each opening starts a virtualizer of its own.
- */
-@Directive({ selector: "[kuiSelectEachOpening]" })
-class SelectEachOpening implements OnInit {
-  readonly #root = inject(KpSelect)
-  readonly #present = presentWhile()
-
-  ngOnInit() {
-    // Kirana Primitives' docs name no part made per opening: this follows its controller's
-    // `mounted`, as its own portal does. The root's controller is made in the root's `ngOnInit`,
-    // which runs before this one.
-    this.#present(this.#root.controller.mounted)
-  }
-}
-
 /** A group of items, named by its label. */
 @Directive({
   selector: "[kuiSelectGroup]",
@@ -449,7 +428,6 @@ class SelectSeparator {
 export {
   Select,
   SelectContent,
-  SelectEachOpening,
   SelectGroup,
   SelectItem,
   SelectLabel,
