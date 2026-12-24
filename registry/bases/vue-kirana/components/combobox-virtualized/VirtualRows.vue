@@ -79,11 +79,9 @@ const measure = (instance: unknown) =>
 <template>
   <div ref="sizer" :sx="styles.sizer" :style="{ height }">
     <div :sx="styles.window" :style="{ transform: offset }">
-      <!-- Keyed by place and value: the list keeps the place a row first had, and Vue's item the
-           value it was first given, so a row the filter moves or replaces is drawn anew. -->
       <ComboboxItem
         v-for="each in drawn"
-        :key="`${each.index}:${shown[each.index]?.value}`"
+        :key="shown[each.index]?.value"
         :ref="measure"
         :data-index="each.index"
         :index="each.index"

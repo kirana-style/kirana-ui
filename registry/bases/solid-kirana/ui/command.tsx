@@ -39,12 +39,22 @@ const CommandContext = createContext<CommandContextValue>()
 function Command(props: {
   shouldFilter?: boolean
   dir?: "ltr" | "rtl"
+  /** Heard when an item is chosen, after the item's own `onSelect`. */
+  onSelect?: (value: string) => void
   class?: string
   sx?: Sx
   children?: JSX.Element
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "shouldFilter", "dir", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "shouldFilter",
+    "dir",
+    "onSelect",
+    "class",
+    "sx",
+    "children"
+  )
   const selects = new Set<{ value: () => string; select: () => void }>()
   const context: CommandContextValue = {
     register(value, select) {
@@ -63,7 +73,10 @@ function Command(props: {
         {...{ "cmdk-root": "" }}
         dir={props.dir}
         filter={props.shouldFilter === false ? null : undefined}
-        onSelect={(value) => chosen(value)}
+        onSelect={(value) => {
+          chosen(value)
+          props.onSelect?.(value)
+        }}
         {...rest}
         {...styleProps(props.class, command.root, props.sx)}
       >
@@ -194,6 +207,8 @@ function CommandItem(props: {
   keywords?: string[]
   disabled?: boolean
   onSelect?: (value: string) => void
+  /** Given the item's element, as the item itself is. */
+  ref?: (element: HTMLDivElement) => void
   class?: string
   sx?: Sx
   children?: JSX.Element
@@ -205,6 +220,7 @@ function CommandItem(props: {
     "keywords",
     "disabled",
     "onSelect",
+    "ref",
     "class",
     "sx",
     "children"
@@ -220,7 +236,10 @@ function CommandItem(props: {
   })
   return (
     <CommandPrimitive.Item
-      ref={setElement}
+      ref={(node: HTMLDivElement) => {
+        setElement(node)
+        props.ref?.(node)
+      }}
       data-slot="command-item"
       {...{ "cmdk-item": "" }}
       value={own()}

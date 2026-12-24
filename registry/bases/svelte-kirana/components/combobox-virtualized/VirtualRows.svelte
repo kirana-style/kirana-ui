@@ -72,10 +72,7 @@
 
 <div bind:this={sizer} sx={styles.sizer} style:height={`${$virtualizer.getTotalSize()}px`}>
   <div sx={styles.window} style:transform={`translateY(${(drawn[0]?.start ?? padding) - padding}px)`}>
-    <!-- Keyed by place and value: the list keeps the place a row first had, so a row kept while
-      the filter moves it would answer to its old one; and an item keeps the value it was first
-      given, so a place the filter gives to another value is a new item. -->
-    {#each drawn as each (`${each.index}:${shown[each.index]?.value}`)}
+    {#each drawn as each (shown[each.index]?.value)}
       {const row = $derived(shown[each.index]!)}
       <ComboboxItem {@attach measure} data-index={each.index} index={each.index} value={row}>
         {row.label}

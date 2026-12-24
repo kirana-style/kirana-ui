@@ -1,17 +1,15 @@
 import * as React from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { Combobox as ComboboxPrimitive } from "@kirana-ui/react/combobox"
-import { css, props as styleProps } from "@kirana-style/core"
+import { css } from "@kirana-style/core"
 
-import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import {
-  Combobox,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from "../ui/combobox"
-import { InputGroupAddon } from "../ui/input-group"
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "../ui/command"
 import {
   containerSize,
   fontSize,
@@ -22,12 +20,12 @@ import { axes } from "../../../core/axes"
 import { radius, theme } from "../../../core/tokens"
 import { page } from "../../../styles/page.styles"
 
-type Command = { value: string; label: string; group: string }
+type Row = { value: string; label: string; group: string }
 
 const groups = ["File", "Edit", "View", "Go", "Run", "Terminal"]
 const verbs = ["Open", "Close", "Rename", "Duplicate", "Move", "Share"]
 
-const commands: Command[] = Array.from({ length: 5_000 }, (_, index) => {
+const commands: Row[] = Array.from({ length: 5_000 }, (_, index) => {
   const group = groups[index % groups.length]!
   const verb = verbs[Math.floor(index / groups.length) % verbs.length]!
   return {
@@ -38,13 +36,10 @@ const commands: Command[] = Array.from({ length: 5_000 }, (_, index) => {
 })
 
 const styles = {
-  // The palette's frame, as the command menu's demo draws it.
+  // The command menu's frame, as its demo draws it.
   framed: css({
-    display: "flex",
-    flexDirection: "column",
-    width: "100%",
     maxWidth: containerSize.sm,
-    overflow: "hidden",
+    // Nova's and Vega's corners are `rounded-xl!`: a caller's corners do not reach them.
     borderRadius: {
       "*": null,
       base: radius.lg,
@@ -54,8 +49,6 @@ const styles = {
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: theme.border,
-    padding: space[1],
-    gap: space[1],
   }),
   column: css({
     display: "flex",
@@ -64,14 +57,14 @@ const styles = {
     gap: space[3],
     width: "100%",
   }),
-  popup: css({ display: "flex", flexDirection: "column" }),
-  list: css({ height: space[72] }),
   ran: css({
     fontSize: fontSize.sm,
     lineHeight: lineHeight.sm,
     color: theme.mutedForeground,
   }),
+  // As tall as every command together: what the list scrolls through.
   sizer: css({ position: "relative", width: "100%" }),
+  // The commands drawn, moved down to their place among all of them.
   window: css({
     position: "absolute",
     insetBlockStart: 0,
@@ -81,9 +74,10 @@ const styles = {
 }
 
 export default function CommandVirtualized() {
+  // What was typed: the commands are filtered here, not by the menu.
   const [query, setQuery] = React.useState("")
-  const [ran, setRan] = React.useState<Command | null>(null)
-  // How the list brings a row into view.
+  const [ran, setRan] = React.useState<Row | null>(null)
+  // How the list brings a command into view.
   const scrollTo = React.useRef<(index: number) => void>(() => {})
 
   const shown = React.useMemo(() => {
@@ -98,7 +92,8 @@ export default function CommandVirtualized() {
     () => ({
       count: shown.length,
       label: (index: number) => shown[index]?.label ?? "",
-      indexOf: (value: unknown) => shown.indexOf(value as Command),
+      indexOf: (value: unknown) =>
+        shown.findIndex((command) => command.value === value),
       scrollToIndex: (index: number) => scrollTo.current(index),
     }),
     [shown]
@@ -107,41 +102,26 @@ export default function CommandVirtualized() {
   return (
     <div sx={page.example}>
       <div sx={styles.column}>
-        {/* `inline`: the list is always in the page, under the input, as a command menu's is. */}
-        <Combobox
-          inline
+        <Command
           virtualized={collection}
-          value={ran}
-          onValueChange={setRan}
-          onInputValueChange={(value, details) =>
-            setQuery(details.reason === "input-change" ? value : "")
+          label="Commands"
+          onSelect={(value) =>
+            setRan(commands.find((command) => command.value === value) ?? null)
           }
+          sx={styles.framed}
         >
-          <div sx={styles.framed}>
-            <ComboboxInput
-              placeholder="Search 5,000 commands..."
-              showTrigger={false}
-            >
-              <InputGroupAddon>
-                <IconPlaceholder
-                  lucide="SearchIcon"
-                  tabler="IconSearch"
-                  hugeicons="SearchIcon"
-                  phosphor="MagnifyingGlassIcon"
-                  remixicon="RiSearchLine"
-                />
-              </InputGroupAddon>
-            </ComboboxInput>
-            {/* The list's own box, in the page: a popup with no portal or placement. The
-                registry's ComboboxContent always places one against the input. */}
-            <ComboboxPrimitive.Popup {...styleProps(styles.popup)}>
-              <ComboboxEmpty>No results found.</ComboboxEmpty>
-              <ComboboxList sx={styles.list}>
-                <VirtualRows shown={shown} scrollTo={scrollTo} />
-              </ComboboxList>
-            </ComboboxPrimitive.Popup>
-          </div>
-        </Combobox>
+          <CommandInput
+            placeholder="Search 5,000 commands..."
+            value={query}
+            onValueChange={setQuery}
+          />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandGroup>
+              <VirtualRows shown={shown} scrollTo={scrollTo} />
+            </CommandGroup>
+          </CommandList>
+        </Command>
         <p sx={styles.ran} aria-live="polite">
           {ran ? `Ran "${ran.label}".` : "Choose a command to run it."}
         </p>
@@ -150,30 +130,39 @@ export default function CommandVirtualized() {
   )
 }
 
+/** The command list a row is in: what scrolls. */
+const listOf = (element: Element | null) =>
+  element?.closest<HTMLElement>('[data-slot="command-list"]') ?? null
+
 /** The commands in view, in the list around them. */
 function VirtualRows({
   shown,
   scrollTo,
 }: {
-  shown: Command[]
+  shown: Row[]
   scrollTo: React.RefObject<(index: number) => void>
 }) {
   const sizer = React.useRef<HTMLDivElement>(null)
-  // The rows start below the list's padding, which each style sets.
-  const [padding, setPadding] = React.useState(0)
+  // The commands start below the list's padding and the group's, which each style sets.
+  const [offset, setOffset] = React.useState(0)
 
   // oxlint-disable-next-line react/incompatible-library -- the virtualizer measures the page itself: the compiler leaves this component as written.
   const virtualizer = useVirtualizer({
     count: shown.length,
-    getScrollElement: () => sizer.current?.parentElement ?? null,
+    getScrollElement: () => listOf(sizer.current),
     estimateSize: () => 32,
     overscan: 8,
-    scrollMargin: padding,
+    scrollMargin: offset,
   })
 
   React.useLayoutEffect(() => {
-    const list = sizer.current?.parentElement
-    if (list) setPadding(parseFloat(getComputedStyle(list).paddingTop))
+    const scroller = listOf(sizer.current)
+    if (scroller && sizer.current)
+      setOffset(
+        sizer.current.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top +
+          scroller.scrollTop
+      )
     scrollTo.current = (index) => virtualizer.scrollToIndex(index)
     return () => {
       scrollTo.current = () => {}
@@ -182,7 +171,7 @@ function VirtualRows({
 
   // Each search starts at its first command.
   React.useLayoutEffect(() => {
-    sizer.current?.parentElement?.scrollTo({ top: 0 })
+    listOf(sizer.current)?.scrollTo({ top: 0 })
   }, [shown])
 
   const drawn = virtualizer.getVirtualItems()
@@ -195,23 +184,21 @@ function VirtualRows({
       <div
         sx={styles.window}
         style={{
-          transform: `translateY(${(drawn[0]?.start ?? padding) - padding}px)`,
+          transform: `translateY(${(drawn[0]?.start ?? offset) - offset}px)`,
         }}
       >
         {drawn.map((each) => {
           const command = shown[each.index]!
           return (
-            <ComboboxItem
-              // Keyed by place: the list keeps the place a row first had, so a row kept
-              // while the filter moves it would answer to its old one.
-              key={each.key}
+            <CommandItem
+              key={command.value}
               ref={virtualizer.measureElement}
               data-index={each.index}
               index={each.index}
-              value={command}
+              value={command.value}
             >
               {command.label}
-            </ComboboxItem>
+            </CommandItem>
           )
         })}
       </div>

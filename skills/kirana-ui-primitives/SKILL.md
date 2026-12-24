@@ -53,7 +53,9 @@ from one core. The package for a framework is all a project installs.
    - an entrance starts from `[data-starting-style]`, an exit ends at
      `[data-ending-style]`: write the hidden style under both and add a `transition`;
    - a placed popup's measures are on its positioner: `--anchor-width`, `--available-height`,
-     `--transform-origin`.
+     `--transform-origin`, written once it is placed, a moment after it opens. Give a
+     `max-height` that reads `--available-height` a fallback (`var(--available-height, 100dvh)`),
+     or a virtualizer that measures the list as it is drawn draws every row;
    - a part `llms.txt` says is hidden at times (an editable's preview while editing, a step's
      content, a filtered item) has the `hidden` attribute then: a `display` set on it shows it
      all the time, so set it under `:not([hidden])`;
@@ -132,6 +134,18 @@ from one core. The package for a framework is all a project installs.
    time; a control a cell holds is reached with Enter or F2 and left with Escape, and Tab
    leaves the grid past such controls, whatever their `tabindex`. Rows are chosen with
    `selectionMode`; `SelectAll` and `SelectRow` are the checkboxes for it.
+9. A long list draws only the rows in view, with a virtualizer of the page's own: a Listbox,
+   a Select, a Combobox, an Autocomplete or a Command takes `virtualized` on its root (a
+   property of the custom element, never an attribute), a `ListCollection` of every row
+   (`count`, `label(index)`, `disabled(index)`, `indexOf(value)`, `scrollToIndex(index)`),
+   and each item drawn takes its `index` (a custom element's item its `kui-index`, the rows
+   keyed by `kui-value`), in an element of the page's own as tall as every row, where the
+   anatomy puts the items. The keys move by place and ask for a row that is not drawn. A
+   combobox, an autocomplete and a command then filter nothing: a long command menu is a
+   `Command` whose collection the page filters by the text `onInputValueChange` tells it
+   (the custom element's `input-value-change`). The virtualizer is made with the list each
+   time its popup opens: on Angular, rows given to a design system's content component go
+   inside `*kpPopupContent`.
 
 Per framework: React takes `render` for another element; Vue takes `as` / `as-child`, binds
 with `v-model:value` and names props in kebab case; Svelte takes a `child` snippet and
@@ -180,7 +194,10 @@ its callers set; gives the primitive the rest with `hostInputs(KpTooltip, { dela
 in its constructor (each value a function read like a signal, so `computed` values follow;
 an input the element binds wins), never a subclass of the primitive; draws a structural part
 (`kpDialogPortal`) in a component's template around `<ng-content />` (a part given to it finds
-its root where it is written); and names its own directives as it likes, `kui…` included:
+its root where it is written, and is made once, with the page: what must be new each time the
+popup opens, a long list's virtualizer or a form that opens empty, goes inside
+`*kpPopupContent`, which is drawn with each opening and destroyed once the popup has closed);
+and names its own directives as it likes, `kui…` included:
 the primitives are `kp…` so that no design system's selector is theirs (two directives with
 one selector both match, silently, and a component whose selector is its host's recurses).
 Tooltips need no provider on any

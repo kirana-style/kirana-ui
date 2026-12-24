@@ -394,16 +394,19 @@ Scrollable command menu with multiple items.
 
 <!-- ::preview item="command-scrollable" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ## Virtualized
 
-The command menu draws every item it has. For thousands of commands, use a combobox whose list is
-always in the page (`inline`), which takes a virtualizer such as
-[TanStack Virtual](https://tanstack.com/virtual) through `virtualized`: the arrows move through
-every command and ask for the next one to be drawn, and Enter or a press tells `onValueChange`.
+For thousands of commands, draw only the ones in view with a virtualizer such as
+[TanStack Virtual](https://tanstack.com/virtual). Give the root `virtualized`: how many commands
+there are, each one's label, the place of a value, and how to bring a command into view. Each
+`CommandItem` takes its `index` among them all, so the arrows move through every command and ask for
+the next one to be drawn. The menu then filters nothing: you filter the commands yourself from
+`onInputValueChange` and draw only the ones in view inside `CommandList`, as the demo does, and
+`onSelect` on the root tells which one was chosen.
 
-<!-- ::preview item="command-virtualized" height="420" combinations="react/kirana" -->
+<!-- ::preview item="command-virtualized" height="420" combinations="react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana" -->
 
 <!-- ::end:only -->
 
