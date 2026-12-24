@@ -70,11 +70,13 @@ so a code saved today keeps its meaning.
 
 A style module is a component's parts as `css()` handles, written once for every style and every
 base: Nova, the default style, is each property's base value, and the other styles override it
-under `axes.style.*`. A state is written with `when()`, which gives every base's key for it. The
-component, written per framework and base, composes the parts with `sx`.
+under `axes.style.*`. A state is written with `when()`, which gives every base's key for it; a
+state inside another whose keys include the platform's (`:focus-visible`) with `whenNested` and
+`whenAt`, which pair each base's keys with its own. The component, written per framework and base,
+composes the parts with `sx`.
 
 `vp run styles` compiles every module with this package's `kirana.config.ts` and fails on any
-diagnostic, warnings included.
+warning or error; there an entry nothing can reach (`unreachable-entry`) is a warning.
 
 ## Markup
 

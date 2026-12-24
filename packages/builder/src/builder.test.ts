@@ -35,7 +35,7 @@ const style = (name: string) =>
     how: "within",
     condition: `[data-style="${name}"]`,
   })
-const state = (base: "base" | "aria" | "ark", key: string) =>
+const state = (base: "base" | "aria" | "ark" | "reka", key: string) =>
   marker({ kind: "state", base, key })
 
 describe("entries", () => {
@@ -470,6 +470,42 @@ describe("writing a module", () => {
     expect(() =>
       generate({ invalid: handle("red", "blue") }, names, options)
     ).toThrow(/written twice/)
+  })
+
+  it("writes a shared state key once, holding each base's state nested in it", () => {
+    const names = { tokens: new Map(), axes: new Map(), relations: new Map() }
+    const checked = '[data-state="checked"]'
+    const handle: StyleHandle = {
+      kind: "style",
+      anchors: [],
+      styles: [
+        {
+          borderColor: {
+            base: "gray",
+            [state("ark", checked)]: {
+              base: "blue",
+              [state("ark", "[data-invalid]")]: "red",
+            },
+            [state("reka", checked)]: {
+              base: "blue",
+              [state("reka", '[aria-invalid="true"]')]: "red",
+            },
+          },
+        },
+      ],
+      site: { file: "", line: 0 },
+    }
+    const { code } = generate({ check: handle }, names, {
+      flatten: (h) => h,
+      flattenRecipe: (h) => h,
+      imports: (module) => `./${module}`,
+      header: "// test",
+      relationsFrom: (module) => ({ specifier: `./${module}`, own: false }),
+    })
+    expect(code.match(/\[data-state=/g)).toHaveLength(1)
+    expect(code).toMatch(
+      /base: "blue",\s*"\[data-invalid\]": "red",\s*'\[aria-invalid="true"\]': "red"/
+    )
   })
 
   it("writes tokens, reads and targets back as code, with each css() line", () => {

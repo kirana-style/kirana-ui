@@ -335,9 +335,14 @@ on one base, so only that base's attributes ever appear on it, and
 `conditions.exclusiveAcross` (Base UI's `[data-starting-style]` and React Aria's
 `[data-entering]` never meet), and a pair in `conditions.exclusive` for a key no
 vocabulary names. An app that compiles the registry spreads both keys. A condition that needs two states, such as a side
-during the first frame, is written per base: one `when()` inside another would
-compile every base's first frame with every other base's side, rules that never
-match, into the site's stylesheet (+40 % for the popup's slide). It replaces shadcn/ui's `cn-*` class per part and its copy of each rule in
+during the first frame, nests one `when()` inside another, which pairs every
+base's key with every other base's; Kirana leaves the pairs of two vocabularies
+out of the stylesheet (`exclusiveAcross`), so only each base's own are written.
+A platform key (`:focus-visible`, `[aria-invalid="true"]`), which several bases
+share and no vocabulary names, is not told apart so: a state whose keys include
+one is nested with `whenNested(outer, (at) => ({ …, ...whenAt(at, inner, value) }))`
+(`check.styles.ts`), which pairs each base's keys with its own, as a build
+flattened for one base does. It replaces shadcn/ui's `cn-*` class per part and its copy of each rule in
 every style's stylesheet. Popups move with transitions, which reverse mid-flight;
 Ark UI keeps a popup mounted only for an animation, so on Ark the same fade and
 zoom are keyframes on its `data-state`.
