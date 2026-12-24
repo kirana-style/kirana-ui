@@ -428,6 +428,10 @@ export const select = {
   }),
   scrollUp: css({ top: 0 }),
   scrollDown: css({ bottom: 0 }),
+  // Where an arrow that comes and goes sits on Solid on Kirana Primitives: always in the popup, so
+  // the list keeps its place among the popup's children while an arrow appears beside it, and no
+  // box of its own, so the arrow is placed over the list as without it.
+  scrollButtonPlace: css({ display: "contents" }),
 
   // React Aria's search field at the popup's top (the component's own `p-1 pb-0`), its input drawing
   // no clear button of its own (`[&::-webkit-search-cancel-button]:hidden`), and its icon, which

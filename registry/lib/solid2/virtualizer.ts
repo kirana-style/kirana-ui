@@ -165,12 +165,13 @@ export function createVirtualizer<
     inputs++
   }
 
-  // The element taken, and its parent watched for the element being moved. A browser without
-  // `moveBefore` (Safari) moves an element by taking it out of the page and putting it back,
-  // which loses its scroll: Solid moves a popup's list so when it puts the popup's scroll
-  // arrows in around it. The core reads the lost scroll as the reader's, and ends a request in
-  // flight. Once the element is back, the request is written again, or, with none, the element
-  // is put back where the virtualizer had it.
+  // The element taken, and its parent watched for the element being moved. Where the browser has
+  // no `moveBefore` (Safari), Solid puts siblings in around an element by taking the element out
+  // of the page and putting it back, which loses its scroll: a list beside parts that come and go
+  // (a popup's scroll arrows) is moved so, unless each part sits in an element that is always
+  // there, as the registry's select's arrows do. The core reads the lost scroll as the reader's,
+  // and ends a request in flight. Once the element is back, the request is written again, or,
+  // with none, the element is put back where the virtualizer had it.
   let taken: TScrollElement | null = null
   let watching: MutationObserver | undefined
   const listen = (element: TScrollElement | null, on: boolean) => {
