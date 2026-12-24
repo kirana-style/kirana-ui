@@ -207,10 +207,10 @@ their headless libraries' Solid packages need. Solid on Ark UI and Solid's other
 are on Solid 1. So those two bases install into `vite-solid2`, Kirana's Vite + Solid 2
 example, and Get Code offers that template with them alone.
 
-Analog's build links only packages in the Angular Package Format, and UI SDK's Angular
-package ships plain modules, so the `analog-angular` template links them in its own
-`vite.config.ts` (`linkPartialDeclarations()`); without it, a built page using a UI SDK
-component would ask for Angular's runtime compiler. The Angular CLI links every package itself.
+UI SDK's Angular package ships plain modules, not the Angular Package Format, which Analog's
+build links from `@analogjs/vite-plugin-angular` 3.2.1 on, the release the `analog-angular`
+template installs; on an older one, a built page using a UI SDK component would ask for
+Angular's runtime compiler. The Angular CLI links every package itself.
 
 Where a template has no file that renders `<html>`, `init` sets the document up the
 framework's way. On Nuxt it puts the attributes and `:sx="htmlStyles"` on the `<Html>` in

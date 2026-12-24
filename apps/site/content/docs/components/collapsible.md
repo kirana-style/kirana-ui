@@ -272,7 +272,10 @@ Use the `open` and `onOpenChange` props to control the state. `onOpenChange` is 
   let open = $state(false)
 </script>
 
-<Collapsible {open} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<Collapsible
+  {open}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <CollapsibleTrigger>Toggle</CollapsibleTrigger>
   <CollapsibleContent>Content</CollapsibleContent>
 </Collapsible>

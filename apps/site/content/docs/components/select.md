@@ -145,7 +145,7 @@ const items = [
   ]
 </script>
 
-<Select items={items}>
+<Select {items}>
   <SelectTrigger sx={styles.trigger}>
     <SelectValue placeholder="Theme" />
   </SelectTrigger>

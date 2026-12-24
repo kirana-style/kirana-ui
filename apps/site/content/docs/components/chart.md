@@ -179,7 +179,11 @@ entrance React's charts play.
   )
 </script>
 
-<ChartContainer config={chartConfig} definition={chart} ariaLabel="Visitors by month">
+<ChartContainer
+  config={chartConfig}
+  definition={chart}
+  ariaLabel="Visitors by month"
+>
   {#snippet tooltip()}
     <ChartTooltipContent />
   {/snippet}
