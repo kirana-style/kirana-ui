@@ -10,8 +10,8 @@ export type ToolPart = Omit<
   "name" | "input" | "output"
 > & {
   name: "runCommand"
-  input?: { command: string }
-  output?: { exitCode: number; output: string }
+  input?: { command: string } | undefined
+  output?: { exitCode: number; output: string } | undefined
 }
 
 export const isRunCommand = (part: Part): part is ToolPart =>

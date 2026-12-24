@@ -7,8 +7,8 @@ import { example } from "../../../../styles/example.styles"
 defineOptions({ inheritAttrs: false })
 
 const { title, containerSx } = defineProps<{
-  title?: string
-  containerSx?: Sx
+  title?: string | undefined
+  containerSx?: Sx | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

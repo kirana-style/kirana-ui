@@ -16,7 +16,10 @@ import type { Sx } from "@kirana-style/core"
  * are: `value`, `defaultValue` and `onValueChange(value, details)`.
  */
 function TagsInput(
-  props: Omit<RootProps, "class" | "render"> & { class?: string; sx?: Sx }
+  props: Omit<RootProps, "class" | "render"> & {
+    class?: string | undefined
+    sx?: Sx | undefined
+  }
 ) {
   const rest = omit(props, "class", "sx", "children")
   return (
@@ -43,10 +46,10 @@ function TagsInput(
  */
 function TagsInputItem(props: {
   entry: TagsInputEntry
-  showRemove?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showRemove?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "showRemove", "class", "sx", "children")
@@ -89,8 +92,8 @@ function TagsInputItem(props: {
 }
 
 function TagsInputInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -110,9 +113,9 @@ function TagsInputInput(props: {
 
 /** Takes every tag away: a ghost `icon-xs` Button, hidden by the primitive while there is none. */
 function TagsInputClear(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "sx", "children")

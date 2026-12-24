@@ -1259,6 +1259,17 @@ To lint every item of a base as a project does, keep an audited install and run 
 `KEEP=1 bun scripts/install-smoke.ts --audit --all <combination>@<skeleton>--none--eslint`, then
 `bun run format` and `bun run lint` in the folder it names.
 
+### The project's TypeScript
+
+A project may turn on `exactOptionalPropertyTypes`, under which `name?: T` refuses an explicit
+`undefined`, and a part that passes its own optional prop on (`class={props.class}`, `string |
+undefined`) does not compile. So an optional property in the registry's types is written
+`name?: T | undefined`, a function or conditional type wrapped (`(() => void) | undefined`), and
+one side of an either-or `?: undefined` rather than `?: never`. Without the option the two are the
+same type. Vue reads a `defineProps` type for its runtime props: `undefined` beside `Boolean`
+leaves a boolean prop's default `false`, and elsewhere only the development-time type check is
+skipped.
+
 ### The design system files
 
 The design system item, `kirana`, is written for the project, not copied from `registry/core/`

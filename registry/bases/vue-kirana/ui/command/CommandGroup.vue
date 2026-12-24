@@ -6,7 +6,7 @@ import { command } from "../../../../styles/command.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { heading } = defineProps<{ heading?: string }>()
+const { heading } = defineProps<{ heading?: string | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

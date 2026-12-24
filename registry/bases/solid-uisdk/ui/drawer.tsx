@@ -43,16 +43,16 @@ const SIDES = {
 } as const
 
 function Drawer(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  modal?: boolean
-  showSwipeHandle?: boolean
-  snapPoints?: (number | string)[]
-  swipeDirection?: SwipeDirection
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  modal?: boolean | undefined
+  showSwipeHandle?: boolean | undefined
+  snapPoints?: (number | string)[] | undefined
+  swipeDirection?: SwipeDirection | undefined
   /** Base UI's name for staying open on a click outside. */
-  disablePointerDismissal?: boolean
-  children?: JSX.Element
+  disablePointerDismissal?: boolean | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -115,9 +115,9 @@ function Drawer(props: {
  * takes focus as it opens, as Base UI's popup; ui-sdk's goes to the first field.
  */
 function DrawerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -157,10 +157,10 @@ function DrawerContent(props: {
 }
 
 function DrawerClose(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -178,10 +178,10 @@ function DrawerClose(props: {
 }
 
 function DrawerDescription(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -199,9 +199,9 @@ function DrawerDescription(props: {
 }
 
 function DrawerFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -217,9 +217,9 @@ function DrawerFooter(props: {
 }
 
 function DrawerHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -235,9 +235,9 @@ function DrawerHeader(props: {
 }
 
 function DrawerOverlay(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -253,8 +253,8 @@ function DrawerOverlay(props: {
 }
 
 function DrawerSwipeHandle(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -269,10 +269,10 @@ function DrawerSwipeHandle(props: {
 }
 
 function DrawerTitle(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -290,10 +290,10 @@ function DrawerTitle(props: {
 }
 
 function DrawerTrigger(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

@@ -14,7 +14,9 @@ type RatingVariants = NonNullable<Parameters<typeof rating>[0]>
  * A score from a row of stars, drawn from `count`; a slot replaces the stars. Its other props are
  * the primitive root's (`v-model:value`, `default-value`, `allow-half`, `read-only` …).
  */
-const { size = "default" } = defineProps<{ size?: RatingVariants["size"] }>()
+const { size = "default" } = defineProps<{
+  size?: RatingVariants["size"] | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

@@ -10,7 +10,7 @@ import type { Sx } from "../../../lib/sx"
 import { menuRowBase, menuRowPadding } from "../../../styles/menu.styles"
 import { tree } from "../../../styles/tree.styles"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 /** Whether the item a row belongs to is a branch: its row draws a chevron, a leaf's the room for one. */
 const TreeBranchContext = React.createContext(false)

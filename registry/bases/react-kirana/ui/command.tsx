@@ -18,7 +18,7 @@ import {
 } from "./dialog"
 import { InputGroup, InputGroupAddon } from "./input-group"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 /** What a Command hands its input: the input's own text and change, which the root holds. */
 type CommandContextValue = {
@@ -43,11 +43,13 @@ function Command({
   ...props
 }: Props<Omit<React.ComponentProps<typeof CommandPrimitive.Root>, "filter">> & {
   /** Whether what is typed filters the items; with `false`, the caller draws the ones it wants. */
-  shouldFilter?: boolean
+  shouldFilter?: boolean | undefined
   /** Ranks an item for what was typed: it is shown when the rank is above 0. */
-  filter?: (value: string, search: string, keywords?: string[]) => number
+  filter?:
+    | ((value: string, search: string, keywords?: string[]) => number)
+    | undefined
   /** The menu's accessible name. */
-  label?: string
+  label?: string | undefined
 }) {
   const inputChange = React.useRef<((search: string) => void) | undefined>(
     undefined
@@ -96,10 +98,10 @@ function CommandDialog({
   showCloseButton = false,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
-  title?: string
-  description?: string
-  sx?: Sx
-  showCloseButton?: boolean
+  title?: string | undefined
+  description?: string | undefined
+  sx?: Sx | undefined
+  showCloseButton?: boolean | undefined
   children: React.ReactNode
 }) {
   return (
@@ -130,8 +132,8 @@ function CommandInput({
     "value" | "onChange" | "type"
   >
 > & {
-  value?: string
-  onValueChange?: (search: string) => void
+  value?: string | undefined
+  onValueChange?: ((search: string) => void) | undefined
 }) {
   const context = React.useContext(CommandContext)
   React.useLayoutEffect(() => {
@@ -174,7 +176,7 @@ function CommandList({
   ...props
 }: Props<React.ComponentProps<typeof CommandPrimitive.List>> & {
   /** The list's accessible name. */
-  label?: string
+  label?: string | undefined
 }) {
   return (
     <CommandPrimitive.List
@@ -210,7 +212,7 @@ function CommandGroup({
   children,
   ...props
 }: Props<React.ComponentProps<typeof CommandPrimitive.Group>> & {
-  heading?: React.ReactNode
+  heading?: React.ReactNode | undefined
 }) {
   return (
     <CommandPrimitive.Group
@@ -257,9 +259,9 @@ function CommandItem({
   >
 > & {
   /** What it is filtered by and what `onSelect` is told; its text when left out. */
-  value?: string
+  value?: string | undefined
   /** Heard when it is chosen: pressed, or Enter while it is highlighted. */
-  onSelect?: (value: string) => void
+  onSelect?: ((value: string) => void) | undefined
 }) {
   return (
     <CommandPrimitive.Item
@@ -287,7 +289,7 @@ function CommandItem({
 function CommandShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span data-slot="command-shortcut" {...props} sx={[command.shortcut, sx]} />
   )

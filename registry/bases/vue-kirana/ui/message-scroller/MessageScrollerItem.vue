@@ -11,8 +11,8 @@ defineOptions({ inheritAttrs: false })
  * upstream's `data-message-id` and `data-scroll-anchor` beside the primitive's own.
  */
 const { messageId, scrollAnchor = false } = defineProps<{
-  messageId?: string
-  scrollAnchor?: boolean
+  messageId?: string | undefined
+  scrollAnchor?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

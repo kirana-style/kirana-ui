@@ -20,12 +20,12 @@
     children,
     ...rest
   }: {
-    value?: string
-    inset?: boolean
-    variant?: "default" | "destructive"
-    asChild?: MenuItemProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    inset?: boolean | undefined
+    variant?: "default" | "destructive" | undefined
+    asChild?: MenuItemProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

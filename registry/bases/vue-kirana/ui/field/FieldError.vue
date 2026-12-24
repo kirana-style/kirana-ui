@@ -7,7 +7,7 @@ import { field } from "../../../../styles/field.styles"
 defineOptions({ inheritAttrs: false })
 
 const { errors } = defineProps<{
-  errors?: Array<{ message?: string } | undefined>
+  errors?: Array<{ message?: string | undefined } | undefined> | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

@@ -14,7 +14,7 @@ function Textarea({
   React.ComponentProps<typeof TextareaPrimitive>,
   "className" | "style"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <TextareaPrimitive

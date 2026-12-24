@@ -7,7 +7,9 @@ import { select } from "../../../../styles/select.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { size = "default" } = defineProps<{ size?: "sm" | "default" }>()
+const { size = "default" } = defineProps<{
+  size?: "sm" | "default" | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

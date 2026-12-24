@@ -86,15 +86,25 @@ type Modifiers = Record<string, boolean> & {
  */
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
 type MonthIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
-type LocalizeOptions = { width?: "short" | "wide"; context?: "standalone" }
+type LocalizeOptions = {
+  width?: "short" | "wide" | undefined
+  context?: "standalone" | undefined
+}
 
 type CalendarLocale = {
-  code?: string
-  options?: { weekStartsOn?: number; firstWeekContainsDate?: number }
-  localize?: {
-    day: (day: Weekday, options?: LocalizeOptions) => string
-    month: (month: MonthIndex, options?: LocalizeOptions) => string
-  }
+  code?: string | undefined
+  options?:
+    | {
+        weekStartsOn?: number | undefined
+        firstWeekContainsDate?: number | undefined
+      }
+    | undefined
+  localize?:
+    | {
+        day: (day: Weekday, options?: LocalizeOptions) => string
+        month: (month: MonthIndex, options?: LocalizeOptions) => string
+      }
+    | undefined
 }
 
 type CalendarSystem = NonNullable<
@@ -107,56 +117,65 @@ type CalendarDayButtonProps = Omit<
 > & {
   day: CalendarDay
   modifiers: Modifiers
-  locale?: CalendarLocale
+  locale?: CalendarLocale | undefined
   /** The row's first day: its first cell, or its second beside week numbers. */
-  firstCell?: "first" | "second"
-  sx?: Sx
+  firstCell?: "first" | "second" | undefined
+  sx?: Sx | undefined
 }
 
 type CalendarProps<Mode extends CalendarMode> = Omit<
   React.ComponentProps<"div">,
   "className" | "onSelect" | "defaultValue" | "dir" | "children"
 > & {
-  mode?: Mode
+  mode?: Mode | undefined
   /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
-  selected?: Selected<Mode>
-  onSelect?: (selected: Selected<Mode>) => void
+  selected?: Selected<Mode> | undefined
+  onSelect?: ((selected: Selected<Mode>) => void) | undefined
   /** With `mode: "single"`: a chosen day pressed again stays chosen. */
-  required?: boolean
+  required?: boolean | undefined
   /** The month shown first, while `month` is not given. */
-  defaultMonth?: Date
-  month?: Date
-  onMonthChange?: (month: Date) => void
-  numberOfMonths?: number
+  defaultMonth?: Date | undefined
+  month?: Date | undefined
+  onMonthChange?: ((month: Date) => void) | undefined
+  numberOfMonths?: number | undefined
   /** With several months: Previous and Next turn them all. */
-  pagedNavigation?: boolean
-  captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years"
+  pagedNavigation?: boolean | undefined
+  captionLayout?:
+    | "label"
+    | "dropdown"
+    | "dropdown-months"
+    | "dropdown-years"
+    | undefined
   /** The first and the last month the calendar reaches (the dropdowns' years). */
-  startMonth?: Date
-  endMonth?: Date
-  disabled?: Matcher | Matcher[]
+  startMonth?: Date | undefined
+  endMonth?: Date | undefined
+  disabled?: Matcher | Matcher[] | undefined
   /** Named days, and the classes their cells take (`modifiersClassNames`). */
-  modifiers?: Record<string, Matcher | Matcher[]>
-  modifiersClassNames?: Record<string, string>
-  showOutsideDays?: boolean
-  showWeekNumber?: boolean
+  modifiers?: Record<string, Matcher | Matcher[]> | undefined
+  modifiersClassNames?: Record<string, string> | undefined
+  showOutsideDays?: boolean | undefined
+  showWeekNumber?: boolean | undefined
   /** Always six weeks, so the height holds from month to month. */
-  fixedWeeks?: boolean
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-  locale?: CalendarLocale
-  calendarSystem?: CalendarSystem
-  dir?: "ltr" | "rtl"
-  formatters?: {
-    formatMonthDropdown?: (date: Date) => string
-    formatYearDropdown?: (date: Date) => string
-    formatWeekdayName?: (date: Date) => string
-    formatCaption?: (date: Date) => string
-    formatDay?: (date: Date) => string
-  }
-  components?: {
-    DayButton?: React.ComponentType<CalendarDayButtonProps>
-  }
-  sx?: Sx
+  fixedWeeks?: boolean | undefined
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
+  locale?: CalendarLocale | undefined
+  calendarSystem?: CalendarSystem | undefined
+  dir?: "ltr" | "rtl" | undefined
+  formatters?:
+    | {
+        formatMonthDropdown?: ((date: Date) => string) | undefined
+        formatYearDropdown?: ((date: Date) => string) | undefined
+        formatWeekdayName?: ((date: Date) => string) | undefined
+        formatCaption?: ((date: Date) => string) | undefined
+        formatDay?: ((date: Date) => string) | undefined
+      }
+    | undefined
+  components?:
+    | {
+        DayButton?: React.ComponentType<CalendarDayButtonProps> | undefined
+      }
+    | undefined
+  sx?: Sx | undefined
 }
 
 function cls(...values: Sx[]) {
@@ -367,7 +386,7 @@ function Calendar<Mode extends CalendarMode = "single">({
   const renderDropdown = (
     label: string,
     value: number,
-    options: { value: number; label: string; disabled?: boolean }[],
+    options: { value: number; label: string; disabled?: boolean | undefined }[],
     onChange: (value: number) => void
   ) => (
     <span data-disabled="false" sx={calendar.dropdownRoot}>

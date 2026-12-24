@@ -12,8 +12,8 @@ import type { Status, StepPart } from "./types"
 export function StepRow(props: {
   part: StepPart
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["part", "streaming", "sx", "class"])
   const styles = {

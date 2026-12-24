@@ -31,13 +31,13 @@
     /** Outside days hidden (`showOutsideDays={false}`). */
     hidden: boolean
     /** Past the dropdown's years, which react-day-picker leaves empty. */
-    beyond?: boolean
+    beyond?: boolean | undefined
     /** The row's first day is its second cell, beside week numbers. */
     second: boolean
-    locale?: string
+    locale?: string | undefined
     /** A caller's classes (a modifier's, `modifiersClassNames`), on the cell as day-picker's. */
-    class?: ClassValue | null
-    children?: Snippet<[{ date: Date; outside: boolean }]>
+    class?: ClassValue | null | undefined
+    children?: Snippet<[{ date: Date; outside: boolean }]> | undefined
   } = $props()
 
   const date = $derived.by(() => {

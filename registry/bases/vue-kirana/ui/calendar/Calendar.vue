@@ -43,49 +43,58 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 const props = withDefaults(
   defineProps<{
-    mode?: Mode
+    mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
-    selected?: Selected<Mode>
+    selected?: Selected<Mode> | undefined
     /** A chosen day pressed again stays chosen (with `mode: "multiple"`, the last one). */
-    required?: boolean
+    required?: boolean | undefined
     /** The month shown first, while `month` is not given. */
-    defaultMonth?: Date
-    month?: Date
-    numberOfMonths?: number
+    defaultMonth?: Date | undefined
+    month?: Date | undefined
+    numberOfMonths?: number | undefined
     /** With several months: Previous and Next turn them all. */
-    pagedNavigation?: boolean
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years"
-    disabled?: Matcher | Matcher[]
+    pagedNavigation?: boolean | undefined
+    captionLayout?:
+      | "label"
+      | "dropdown"
+      | "dropdown-months"
+      | "dropdown-years"
+      | undefined
+    disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
-    modifiers?: Record<string, Matcher | Matcher[]>
-    modifiersClassNames?: Record<string, string>
-    showOutsideDays?: boolean
-    showWeekNumber?: boolean
+    modifiers?: Record<string, Matcher | Matcher[]> | undefined
+    modifiersClassNames?: Record<string, string> | undefined
+    showOutsideDays?: boolean | undefined
+    showWeekNumber?: boolean | undefined
     /** Always six weeks, so the height holds from month to month. */
-    fixedWeeks?: boolean
-    buttonVariant?: ButtonVariants["variant"]
+    fixedWeeks?: boolean | undefined
+    buttonVariant?: ButtonVariants["variant"] | undefined
     /** A BCP 47 tag; `en-US` by default. */
-    locale?: string
+    locale?: string | undefined
     /**
      * The week's first day, 0 for Sunday: day-picker reads it from its locale, which is a tag here,
      * so it is given to the calendar as the tag's `fw` extension.
      */
-    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined
     /**
      * The calendar system for a locale's identifier, as `@internationalized/date`'s
      * `createCalendar` (Persian for `fa-IR`): React DayPicker's add-on calendars.
      */
-    createCalendar?: (identifier: CalendarIdentifier) => CalendarSystem
-    dir?: "ltr" | "rtl"
+    createCalendar?:
+      | ((identifier: CalendarIdentifier) => CalendarSystem)
+      | undefined
+    dir?: "ltr" | "rtl" | undefined
     /**
      * React DayPicker's formatters: the month dropdown's names, and the weekdays' (two letters of
      * each by default, as date-fns' `cccccc` in English; a date-fns locale carries its own, which a
      * BCP 47 tag does not).
      */
-    formatters?: {
-      formatMonthDropdown?: (date: Date) => string
-      formatWeekdayName?: (date: Date) => string
-    }
+    formatters?:
+      | {
+          formatMonthDropdown?: ((date: Date) => string) | undefined
+          formatWeekdayName?: ((date: Date) => string) | undefined
+        }
+      | undefined
   }>(),
   {
     mode: "single" as never,

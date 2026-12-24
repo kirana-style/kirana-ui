@@ -7,7 +7,7 @@ import { scrollArea } from "../../../../styles/scroll-area.styles"
 defineOptions({ inheritAttrs: false })
 
 const { orientation = "vertical" } = defineProps<{
-  orientation?: "vertical" | "horizontal"
+  orientation?: "vertical" | "horizontal" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

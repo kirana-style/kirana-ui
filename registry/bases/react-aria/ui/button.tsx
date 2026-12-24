@@ -57,7 +57,7 @@ function Button({
   ...props
 }: Omit<ButtonPrimitiveProps, "className" | "style"> &
   React.RefAttributes<HTMLButtonElement> &
-  ButtonVariants & { sx?: Sx }) {
+  ButtonVariants & { sx?: Sx | undefined }) {
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -78,7 +78,7 @@ function LinkButton({
   children,
   ...props
 }: Omit<LinkPrimitiveProps, "className" | "style"> &
-  ButtonVariants & { sx?: Sx }) {
+  ButtonVariants & { sx?: Sx | undefined }) {
   return (
     <LinkPrimitive
       data-slot="button"

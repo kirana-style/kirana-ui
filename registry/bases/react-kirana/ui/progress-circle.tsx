@@ -17,7 +17,9 @@ type ProgressCircleVariants = NonNullable<Parameters<typeof progressCircle>[0]>
 function ProgressCircleTrack({
   sx,
   ...props
-}: Omit<React.ComponentProps<"circle">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"circle">, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <circle
       data-slot="progress-circle-track"
@@ -32,7 +34,9 @@ function ProgressCircleTrack({
 function ProgressCircleIndicator({
   sx,
   ...props
-}: Omit<React.ComponentProps<"circle">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"circle">, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <circle
       data-slot="progress-circle-indicator"
@@ -48,7 +52,7 @@ function ProgressCircleLabel({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ProgressPrimitive.Value>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ProgressPrimitive.Value
@@ -69,7 +73,7 @@ function ProgressCircle({
   React.ComponentProps<typeof ProgressPrimitive.Root>,
   "className" | "style"
 > &
-  ProgressCircleVariants & { sx?: Sx }) {
+  ProgressCircleVariants & { sx?: Sx | undefined }) {
   return (
     <ProgressPrimitive.Root
       data-slot="progress-circle"

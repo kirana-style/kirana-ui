@@ -19,8 +19,8 @@
     children,
     ...rest
   }: {
-    "aria-label"?: string
-    children?: Snippet
+    "aria-label"?: string | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

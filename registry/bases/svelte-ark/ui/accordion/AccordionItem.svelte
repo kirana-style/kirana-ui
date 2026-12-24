@@ -15,9 +15,9 @@
     ...rest
   }: {
     value: string
-    asChild?: AccordionItemProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: AccordionItemProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

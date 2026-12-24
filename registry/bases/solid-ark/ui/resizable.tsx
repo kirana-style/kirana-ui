@@ -12,9 +12,9 @@ import type { SplitterPanelProps, SplitterRootProps } from "@ark-ui/solid"
 
 function ResizableHandle(props: {
   id: `${string}:${string}`
-  withHandle?: boolean
-  class?: string
-  sx?: Sx
+  withHandle?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -48,10 +48,10 @@ function ResizableHandle(props: {
 
 function ResizablePanel(props: {
   id: string
-  asChild?: SplitterPanelProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: SplitterPanelProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -77,10 +77,10 @@ function ResizablePanel(props: {
 
 function ResizablePanelGroup(props: {
   panels: SplitterRootProps["panels"]
-  asChild?: SplitterRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: SplitterRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

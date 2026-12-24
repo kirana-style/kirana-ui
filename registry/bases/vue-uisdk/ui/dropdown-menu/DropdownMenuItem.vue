@@ -16,9 +16,9 @@ const {
   inset,
   variant = "default",
 } = defineProps<{
-  value?: string
-  inset?: boolean
-  variant?: "default" | "destructive"
+  value?: string | undefined
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
 }>()
 // Ark UI's item names itself when given no value; ui-sdk's needs one.
 const id = useId()

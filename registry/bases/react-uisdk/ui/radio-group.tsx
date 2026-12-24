@@ -24,13 +24,15 @@ function RadioGroup<Value extends string = string>({
   GroupProps,
   "className" | "value" | "defaultValue" | "onValueChange"
 > & {
-  sx?: Sx
-  value?: Value
-  defaultValue?: Value
-  onValueChange?: (
-    value: Value,
-    details: Parameters<NonNullable<GroupProps["onValueChange"]>>[1]
-  ) => void
+  sx?: Sx | undefined
+  value?: Value | undefined
+  defaultValue?: Value | undefined
+  onValueChange?:
+    | ((
+        value: Value,
+        details: Parameters<NonNullable<GroupProps["onValueChange"]>>[1]
+      ) => void)
+    | undefined
 }) {
   return (
     <RadioPrimitive.RadioGroup
@@ -51,7 +53,7 @@ function RadioGroupItem({
   sx,
   ...props
 }: Omit<ComponentProps<typeof RadioPrimitive.Radio>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <RadioPrimitive.Radio

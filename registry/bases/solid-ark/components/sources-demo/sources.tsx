@@ -20,8 +20,8 @@ export type SourcePart = Extract<
 
 export function Sources(props: {
   sources: SourcePart[]
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["sources", "sx", "class"])
   const styles = {

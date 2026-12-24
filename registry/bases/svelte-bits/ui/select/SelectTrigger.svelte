@@ -17,11 +17,11 @@
     children,
     ...rest
   }: {
-    size?: "sm" | "default"
-    id?: string
-    asChild?: AsChild<"button">
-    class?: ClassValue | null
-    children?: Snippet
+    size?: "sm" | "default" | undefined
+    id?: string | undefined
+    asChild?: AsChild<"button"> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

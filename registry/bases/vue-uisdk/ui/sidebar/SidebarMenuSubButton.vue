@@ -11,9 +11,9 @@ const {
   size = "md",
   isActive = false,
 } = defineProps<{
-  asChild?: boolean
-  size?: "sm" | "md"
-  isActive?: boolean
+  asChild?: boolean | undefined
+  size?: "sm" | "md" | undefined
+  isActive?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

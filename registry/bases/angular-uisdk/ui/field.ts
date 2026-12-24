@@ -94,9 +94,9 @@ class FieldDescription {
   `,
 })
 class FieldError {
-  readonly errors = input<Array<{ message?: string } | undefined> | undefined>(
-    undefined
-  )
+  readonly errors = input<
+    Array<{ message?: string | undefined } | undefined> | undefined
+  >(undefined)
   readonly sx = input<SxInput>()
   protected readonly errorList = field.errorList
   protected readonly part = computed(() => partSx(field.error, this.sx()))

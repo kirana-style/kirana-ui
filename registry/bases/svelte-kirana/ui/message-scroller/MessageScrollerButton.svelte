@@ -27,12 +27,12 @@
     children,
     ...rest
   }: {
-    direction?: MessageScrollerButtonDirection
-    variant?: ButtonVariants["variant"]
-    size?: ButtonVariants["size"]
-    behavior?: ScrollBehavior
-    class?: ClassValue | null
-    children?: Snippet
+    direction?: MessageScrollerButtonDirection | undefined
+    variant?: ButtonVariants["variant"] | undefined
+    size?: ButtonVariants["size"] | undefined
+    behavior?: ScrollBehavior | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

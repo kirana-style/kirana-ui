@@ -12,11 +12,11 @@
     children,
     ...rest
   }: {
-    state?: "idle" | "uploading" | "processing" | "error" | "done"
-    size?: "default" | "sm" | "xs"
-    orientation?: "horizontal" | "vertical"
-    class?: ClassValue | null
-    children?: Snippet
+    state?: "idle" | "uploading" | "processing" | "error" | "done" | undefined
+    size?: "default" | "sm" | "xs" | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

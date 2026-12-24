@@ -17,9 +17,9 @@ defineOptions({ inheritAttrs: false })
  */
 const props = withDefaults(
   defineProps<{
-    size?: SegmentedControlSize
-    value?: string
-    defaultValue?: string
+    size?: SegmentedControlSize | undefined
+    value?: string | undefined
+    defaultValue?: string | undefined
   }>(),
   { size: "default", value: undefined, defaultValue: undefined }
 )

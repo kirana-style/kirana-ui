@@ -40,11 +40,11 @@
     second: boolean
     /** Focused as react-day-picker's `focused`: the day that has the focus. */
     focused: boolean
-    locale?: string
-    modifierClass?: string
+    locale?: string | undefined
+    modifierClass?: string | undefined
     onfocused: (on: boolean) => void
     /** The day's button content, given its date: the calendar's own, or the caller's `day`. */
-    children?: Snippet<[{ date: Date; value: string; outside: boolean }]>
+    children?: Snippet<[{ date: Date; value: string; outside: boolean }]> | undefined
   } = $props()
 
   const date = $derived(fromIso(day.date))

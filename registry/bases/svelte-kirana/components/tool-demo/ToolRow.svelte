@@ -16,7 +16,7 @@
   let { part, streaming, defaultOpen }: {
     part: ToolPart
     streaming: boolean
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
   } = $props()
 
   const styles = {

@@ -6,10 +6,10 @@ import type { Sx } from "@kirana-style/core"
 
 function Card(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    size?: "default" | "sm"
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    size?: "default" | "sm" | undefined
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(
@@ -30,9 +30,9 @@ function Card(
 
 function CardAction(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -49,9 +49,9 @@ function CardAction(
 
 function CardContent(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -68,9 +68,9 @@ function CardContent(
 
 function CardDescription(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -87,9 +87,9 @@ function CardDescription(
 
 function CardFooter(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -106,9 +106,9 @@ function CardFooter(
 
 function CardHeader(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -125,9 +125,9 @@ function CardHeader(
 
 function CardTitle(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

@@ -10,9 +10,9 @@
     children,
     ...rest
   }: {
-    variant?: AlertVariants["variant"]
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: AlertVariants["variant"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

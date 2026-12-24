@@ -48,7 +48,7 @@ function SheetClose({
 }
 
 /** Base UI's portal, which ui-sdk's content does itself: its children as they are. */
-function SheetPortal({ children }: { children?: React.ReactNode }) {
+function SheetPortal({ children }: { children?: React.ReactNode | undefined }) {
   return <>{children}</>
 }
 
@@ -58,7 +58,7 @@ function SheetOverlay({
 }: Omit<
   React.ComponentProps<typeof SheetPrimitive.DialogBackdrop>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SheetPrimitive.DialogBackdrop
       {...props}
@@ -78,10 +78,10 @@ function SheetContent({
   React.ComponentProps<typeof SheetPrimitive.DialogContent>,
   "className" | "children"
 > & {
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-  sx?: Sx
-} & { children?: React.ReactNode }) {
+  side?: "top" | "right" | "bottom" | "left" | undefined
+  showCloseButton?: boolean | undefined
+  sx?: Sx | undefined
+} & { children?: React.ReactNode | undefined }) {
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -115,7 +115,9 @@ function SheetContent({
   )
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function SheetHeader({ sx, ...props }: El) {
   return <div data-slot="sheet-header" {...props} sx={[sheet.header, sx]} />
@@ -131,7 +133,7 @@ function SheetTitle({
 }: Omit<
   React.ComponentProps<typeof SheetPrimitive.DialogTitle>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SheetPrimitive.DialogTitle
       {...props}
@@ -147,7 +149,7 @@ function SheetDescription({
 }: Omit<
   React.ComponentProps<typeof SheetPrimitive.DialogDescription>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SheetPrimitive.DialogDescription
       {...props}

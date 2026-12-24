@@ -27,7 +27,7 @@ const styles = {
 }
 
 /** A source, as the `searchWeb` call's output lists them: `{ results: Source[] }`. */
-export type Source = { url: string; title?: string }
+export type Source = { url: string; title?: string | undefined }
 
 const hostname = (url: string) => new URL(url).hostname
 

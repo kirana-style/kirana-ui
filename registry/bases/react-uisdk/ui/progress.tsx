@@ -9,7 +9,7 @@ import type { Sx } from "../../../lib/sx"
 import { slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { progress } from "../../../styles/progress.styles"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 function Progress({
   sx,
@@ -19,7 +19,7 @@ function Progress({
 }: Props<
   Omit<ComponentProps<typeof ProgressPrimitive.Progress>, "children"> & {
     // Plain content, as Base UI's root takes it: the track follows it.
-    children?: ReactNode
+    children?: ReactNode | undefined
   }
 >) {
   return (
@@ -92,6 +92,7 @@ function ProgressValue({
   children?:
     | ReactNode
     | ((formattedValue: string | null, value: number | null) => ReactNode)
+    | undefined
 }) {
   return (
     <ProgressPrimitive.ProgressValue

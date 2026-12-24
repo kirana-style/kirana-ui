@@ -14,10 +14,10 @@
     children,
     ...rest
   }: {
-    variant?: "default" | "line"
-    asChild?: TabListProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: "default" | "line" | undefined
+    asChild?: TabListProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -12,10 +12,10 @@
     children,
     ...rest
   }: {
-    title?: string
-    containerSx?: Sx
-    class?: ClassValue | null
-    children?: Snippet
+    title?: string | undefined
+    containerSx?: Sx | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

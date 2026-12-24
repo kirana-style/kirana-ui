@@ -16,9 +16,9 @@ function Input({
   defaultValue,
   ...props
 }: Omit<InputProps, "className" | "value" | "defaultValue"> & {
-  sx?: Sx
-  value?: string | number
-  defaultValue?: string | number
+  sx?: Sx | undefined
+  value?: string | number | undefined
+  defaultValue?: string | number | undefined
 }) {
   return (
     <InputPrimitive

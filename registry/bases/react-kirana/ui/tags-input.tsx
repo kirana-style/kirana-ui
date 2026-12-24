@@ -11,7 +11,7 @@ import { combobox } from "../../../styles/combobox.styles"
 import { tagsInput } from "../../../styles/tags-input.styles"
 import { Button } from "./button"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 /**
  * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
@@ -50,7 +50,7 @@ function TagsInputItem({
   showRemove = true,
   ...props
 }: Props<React.ComponentProps<typeof TagsInputPrimitive.Item>> & {
-  showRemove?: boolean
+  showRemove?: boolean | undefined
 }) {
   return (
     <TagsInputPrimitive.Item

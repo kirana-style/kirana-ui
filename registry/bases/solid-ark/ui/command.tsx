@@ -38,7 +38,7 @@ type CommandEntry = {
   id: symbol
   readonly value: string
   keywords: string[]
-  group?: symbol
+  group?: symbol | undefined
   readonly disabled: boolean
   onSelect: () => void
 }
@@ -70,13 +70,13 @@ function useCommand() {
  * and choosing an item calls its `onSelect`; nothing stays selected.
  */
 function Command(props: {
-  shouldFilter?: boolean
+  shouldFilter?: boolean | undefined
   // Ark's listbox takes its direction from the locale provider alone (a `dir` prop is ignored), so
   // a right-to-left command sits in a `DirectionProvider`, as its demo does.
-  dir?: "ltr" | "rtl"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  dir?: "ltr" | "rtl" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -174,12 +174,12 @@ function Command(props: {
 }
 
 function CommandDialog(props: {
-  title?: string
-  description?: string
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  title?: string | undefined
+  description?: string | undefined
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -211,9 +211,9 @@ function CommandDialog(props: {
 }
 
 function CommandEmpty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -234,10 +234,10 @@ function CommandEmpty(props: {
 }
 
 function CommandGroup(props: {
-  heading?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  heading?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -281,8 +281,8 @@ function CommandGroup(props: {
 }
 
 function CommandInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -331,13 +331,13 @@ function CommandInput(props: {
 
 function CommandItem(props: {
   /** What it is matched by and known as; its text, as cmdk's, when not given. */
-  value?: string
-  keywords?: string[]
-  disabled?: boolean
-  onSelect?: (value: string) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  keywords?: string[] | undefined
+  disabled?: boolean | undefined
+  onSelect?: ((value: string) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -409,9 +409,9 @@ function CommandItem(props: {
 }
 
 function CommandList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -439,8 +439,8 @@ function CommandList(props: {
 }
 
 function CommandSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -459,9 +459,9 @@ function CommandSeparator(props: {
 }
 
 function CommandShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

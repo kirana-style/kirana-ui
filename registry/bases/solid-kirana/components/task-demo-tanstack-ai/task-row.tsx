@@ -15,8 +15,8 @@ import type { Status, Task } from "./types"
 export function TaskRow(props: {
   task: Task
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   function getStepStatus(

@@ -15,10 +15,14 @@ import type { Sx } from "@kirana-style/core"
 export type Test = {
   name: string
   status: "passed" | "failed" | "skipped"
-  error?: string
+  error?: string | undefined
 }
 
-export function TestRow(props: { test: Test; sx?: Sx; class?: string }) {
+export function TestRow(props: {
+  test: Test
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const local = props
   const styles = {
     testRowCodeBlockContent: css({

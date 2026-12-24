@@ -18,7 +18,7 @@
     part,
     result,
     streaming,
-  }: { part: ToolPart; result?: ToolResultPart; streaming: boolean } = $props()
+  }: { part: ToolPart; result?: ToolResultPart | undefined; streaming: boolean } = $props()
 
   const styles = {
     toolRowCodeBlockContent: css({
@@ -27,7 +27,7 @@
   }
 
   const command = $derived(
-    (part.input as { command?: string } | undefined)?.command
+    (part.input as { command?: string | undefined } | undefined)?.command
   )
 </script>
 

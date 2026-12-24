@@ -28,8 +28,8 @@ function ResizablePanelGroup({
   React.ComponentProps<typeof Resizable.Group>,
   "className" | "onLayoutChange"
 > & {
-  onLayoutChange?: (layout: Layout) => void
-  sx?: Sx
+  onLayoutChange?: ((layout: Layout) => void) | undefined
+  sx?: Sx | undefined
 }) {
   const nested = React.useContext(NestedContext)
   return (
@@ -62,7 +62,7 @@ function ResizablePanel({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof Resizable.Panel>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   const generated = React.useId()
   return (
@@ -84,8 +84,8 @@ function ResizableHandle({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof Resizable.Handle>, "className"> & {
-  withHandle?: boolean
-  sx?: Sx
+  withHandle?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <Resizable.Handle

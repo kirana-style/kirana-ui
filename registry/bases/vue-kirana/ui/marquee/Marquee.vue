@@ -21,14 +21,14 @@ const {
   reverse = false,
   fade = false,
 } = defineProps<{
-  direction?: "left" | "right" | "up" | "down"
+  direction?: "left" | "right" | "up" | "down" | undefined
   /** One loop, as a CSS time. */
-  speed?: string
+  speed?: string | undefined
   /** The space between items, as a CSS length. */
-  gap?: string
-  pauseOnHover?: boolean
-  reverse?: boolean
-  fade?: boolean
+  gap?: string | undefined
+  pauseOnHover?: boolean | undefined
+  reverse?: boolean | undefined
+  fade?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 

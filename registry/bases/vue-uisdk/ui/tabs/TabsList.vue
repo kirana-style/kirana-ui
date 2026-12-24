@@ -7,7 +7,9 @@ import { tabs } from "../../../../styles/tabs.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { variant = "default" } = defineProps<{ variant?: "default" | "line" }>()
+const { variant = "default" } = defineProps<{
+  variant?: "default" | "line" | undefined
+}>()
 
 const { sx, attrs } = useSx()
 </script>

@@ -9,7 +9,7 @@ import ProgressTrack from "./ProgressTrack.vue"
 defineOptions({ inheritAttrs: false })
 
 // `value`, as Base UI's: Reka's `model-value`, for a progress its caller moves.
-const { value } = defineProps<{ value?: number | null }>()
+const { value } = defineProps<{ value?: number | null | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

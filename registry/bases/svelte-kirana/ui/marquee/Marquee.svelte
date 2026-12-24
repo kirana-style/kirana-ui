@@ -22,16 +22,16 @@
     children,
     ...rest
   }: Omit<HTMLAttributes<HTMLDivElement>, "class"> & {
-    direction?: "left" | "right" | "up" | "down"
+    direction?: "left" | "right" | "up" | "down" | undefined
     /** One loop, as a CSS time. */
-    speed?: string
+    speed?: string | undefined
     /** The space between items, as a CSS length. */
-    gap?: string
-    pauseOnHover?: boolean
-    reverse?: boolean
-    fade?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    gap?: string | undefined
+    pauseOnHover?: boolean | undefined
+    reverse?: boolean | undefined
+    fade?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
   } = $props()
 
   const vertical = $derived(direction === "up" || direction === "down")

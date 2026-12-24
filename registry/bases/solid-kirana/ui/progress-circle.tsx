@@ -11,12 +11,15 @@ import {
 
 type ProgressCircleVariants = NonNullable<Parameters<typeof progressCircle>[0]>
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 /** The whole range: a ring in the progress track's colour. */
 function ProgressCircleTrack(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -32,8 +35,8 @@ function ProgressCircleTrack(props: {
 
 /** The filled part: an arc as long as the value's share of the range. */
 function ProgressCircleIndicator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")

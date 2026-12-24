@@ -33,7 +33,7 @@ function attributes(props: Record<string, unknown>) {
 
 function MarkdownNode(props: {
   node: MarkdownTree
-  components?: MarkdownComponents
+  components?: MarkdownComponents | undefined
 }): JSX.Element {
   return (
     <Switch>
@@ -78,10 +78,10 @@ function MarkdownNode(props: {
 
 export function Markdown(props: {
   source: MarkdownInput
-  components?: MarkdownComponents
-  extensions?: RenderOptions["extensions"]
-  highlighter?: RenderOptions["highlighter"]
-  allowHtml?: boolean
+  components?: MarkdownComponents | undefined
+  extensions?: RenderOptions["extensions"] | undefined
+  highlighter?: RenderOptions["highlighter"] | undefined
+  allowHtml?: boolean | undefined
 }) {
   const tree = createMemo(() =>
     markdownTree(props.source, {

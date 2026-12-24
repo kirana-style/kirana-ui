@@ -21,4 +21,4 @@ export const isLanguage = (value: unknown): value is Language =>
 /** A demo's strings in each language, with the direction and locale it is read in. */
 export type Translations<
   T extends Record<string, string> = Record<string, string>,
-> = Record<Language, { dir: Direction; locale?: string; values: T }>
+> = Record<Language, { dir: Direction; locale?: string | undefined; values: T }>

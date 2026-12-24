@@ -21,17 +21,17 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  */
 function CopyButton(props: {
   value: string
-  timeout?: number
-  copyLabel?: string
-  copiedLabel?: string
-  onCopy?: (value: string) => void
-  onError?: () => void
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  onClick?: (event: MouseEvent) => void
-  children?: JSX.Element
+  timeout?: number | undefined
+  copyLabel?: string | undefined
+  copiedLabel?: string | undefined
+  onCopy?: ((value: string) => void) | undefined
+  onError?: (() => void) | undefined
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  onClick?: ((event: MouseEvent) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(

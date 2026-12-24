@@ -26,11 +26,11 @@ const {
   size = "icon-sm",
   behavior,
 } = defineProps<{
-  direction?: MessageScrollerButtonDirection
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  direction?: MessageScrollerButtonDirection | undefined
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
   /** How it gets there, the primitive's own: `auto` (the default), `instant` or `smooth`. */
-  behavior?: ScrollBehavior
+  behavior?: ScrollBehavior | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

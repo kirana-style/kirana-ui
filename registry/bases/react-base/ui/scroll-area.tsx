@@ -10,7 +10,9 @@ function ScrollArea({
   sx,
   children,
   ...props
-}: Omit<ScrollAreaPrimitive.Root.Props, "className"> & { sx?: Sx }) {
+}: Omit<ScrollAreaPrimitive.Root.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -33,7 +35,9 @@ function ScrollBar({
   sx,
   orientation = "vertical",
   ...props
-}: Omit<ScrollAreaPrimitive.Scrollbar.Props, "className"> & { sx?: Sx }) {
+}: Omit<ScrollAreaPrimitive.Scrollbar.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"

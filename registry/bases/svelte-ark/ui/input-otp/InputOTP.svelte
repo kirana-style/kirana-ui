@@ -21,10 +21,10 @@
   }: {
     maxLength: number
     /** Upstream's, one string: Ark's is a character per slot. */
-    defaultValue?: string
-    value?: string
-    class?: ClassValue | null
-    children?: Snippet
+    defaultValue?: string | undefined
+    value?: string | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

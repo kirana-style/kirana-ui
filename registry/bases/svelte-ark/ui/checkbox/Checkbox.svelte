@@ -19,11 +19,11 @@
     class: className,
     ...rest
   }: {
-    id?: string
+    id?: string | undefined
     /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-    defaultChecked?: boolean
-    asChild?: CheckboxRootProps["asChild"]
-    class?: ClassValue | null
+    defaultChecked?: boolean | undefined
+    asChild?: CheckboxRootProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

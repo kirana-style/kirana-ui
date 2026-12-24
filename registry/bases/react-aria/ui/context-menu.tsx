@@ -64,9 +64,9 @@ function ContextMenu({
     React.ComponentProps<typeof PopoverPrimitive>,
     "placement" | "offset" | "crossOffset"
   > & {
-    "data-slot"?: string
-    sx?: Sx
-    children?: React.ReactNode
+    "data-slot"?: string | undefined
+    sx?: Sx | undefined
+    children?: React.ReactNode | undefined
   }) {
   return (
     <PopoverPrimitive
@@ -92,7 +92,7 @@ function ContextMenu({
 function ContextMenuGroup({
   ...props
 }: Omit<MenuSectionPrimitiveProps<object>, "children"> & {
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
 }) {
   return <MenuSectionPrimitive data-slot="context-menu-group" {...props} />
 }
@@ -102,8 +102,8 @@ function ContextMenuLabel({
   inset,
   ...props
 }: Omit<React.ComponentProps<typeof HeaderPrimitive>, "className" | "style"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <HeaderPrimitive
@@ -126,9 +126,9 @@ function ContextMenuItem({
   children,
   ...props
 }: Omit<MenuItemPrimitiveProps<object>, "className" | "style"> & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-  sx?: Sx
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuItemPrimitive
@@ -184,8 +184,8 @@ function ContextMenuSubTrigger({
   children,
   ...props
 }: Omit<MenuItemPrimitiveProps<object>, "className" | "style"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuItemPrimitive
@@ -237,7 +237,7 @@ function ContextMenuSeparator({
 }: Omit<
   React.ComponentProps<typeof SeparatorPrimitive>,
   "className" | "style"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SeparatorPrimitive
       data-slot="context-menu-separator"
@@ -250,7 +250,7 @@ function ContextMenuSeparator({
 function ContextMenuShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span
       data-slot="context-menu-shortcut"

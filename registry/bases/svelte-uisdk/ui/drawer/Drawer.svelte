@@ -23,15 +23,15 @@
     children,
     ...rest
   }: {
-    open?: boolean
-    defaultOpen?: boolean
-    onOpenChange?: (details: { open: boolean }) => void
-    modal?: boolean
-    showSwipeHandle?: boolean
-    snapPoints?: SnapPoint[]
-    swipeDirection?: SwipeDirection
-    disablePointerDismissal?: boolean
-    children?: Snippet
+    open?: boolean | undefined
+    defaultOpen?: boolean | undefined
+    onOpenChange?: ((details: { open: boolean }) => void) | undefined
+    modal?: boolean | undefined
+    showSwipeHandle?: boolean | undefined
+    snapPoints?: SnapPoint[] | undefined
+    swipeDirection?: SwipeDirection | undefined
+    disablePointerDismissal?: boolean | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

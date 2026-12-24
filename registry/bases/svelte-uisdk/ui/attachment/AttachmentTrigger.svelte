@@ -15,10 +15,10 @@
     ...rest
   }: {
   
-    type?: "button" | "submit" | "reset"
-    asChild?: Snippet<[PropsFn<"button">]>
-    class?: ClassValue | null
-    children?: Snippet
+    type?: "button" | "submit" | "reset" | undefined
+    asChild?: Snippet<[PropsFn<"button">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

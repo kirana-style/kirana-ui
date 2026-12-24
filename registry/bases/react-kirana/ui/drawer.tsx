@@ -7,7 +7,9 @@ import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "../../../lib/sx"
 import { drawer } from "../../../styles/drawer.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 type RootProps = React.ComponentProps<typeof DrawerPrimitive.Root>
 
@@ -41,7 +43,7 @@ function Drawer({
   swipeDirection = "down",
   ...props
 }: RootProps & {
-  showSwipeHandle?: boolean
+  showSwipeHandle?: boolean | undefined
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   const contextValue = React.useMemo(
@@ -86,7 +88,7 @@ function DrawerOverlay({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof DrawerPrimitive.Backdrop>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.Backdrop
@@ -113,7 +115,7 @@ function DrawerContent({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof DrawerPrimitive.Popup>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeDirection } = useDrawer()
   const swipeAxis =
@@ -160,7 +162,7 @@ function DrawerTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof DrawerPrimitive.Title>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.Title
@@ -178,7 +180,7 @@ function DrawerDescription({
   React.ComponentProps<typeof DrawerPrimitive.Description>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.Description

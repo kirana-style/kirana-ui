@@ -17,7 +17,7 @@ import type { Component, PropType, VNodeChild } from "vue"
 export type MarkdownComponents = Partial<Record<string, string | Component>>
 
 export interface MarkdownVueOptions extends RenderOptions {
-  components?: MarkdownComponents
+  components?: MarkdownComponents | undefined
 }
 
 type Node = BlockNode | InlineNode

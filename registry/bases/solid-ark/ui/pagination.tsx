@@ -9,9 +9,9 @@ import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
 
 function Pagination(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -29,9 +29,9 @@ function Pagination(props: {
 }
 
 function PaginationContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -47,8 +47,8 @@ function PaginationContent(props: {
 }
 
 function PaginationEllipsis(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -72,9 +72,9 @@ function PaginationEllipsis(props: {
 }
 
 function PaginationItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -92,11 +92,11 @@ function PaginationItem(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function PaginationLink(props: {
-  isActive?: boolean
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  isActive?: boolean | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -126,9 +126,9 @@ function PaginationLink(props: {
 }
 
 function PaginationNext(props: {
-  text?: string
-  class?: string
-  sx?: Sx
+  text?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -158,9 +158,9 @@ function PaginationNext(props: {
 }
 
 function PaginationPrevious(props: {
-  text?: string
-  class?: string
-  sx?: Sx
+  text?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

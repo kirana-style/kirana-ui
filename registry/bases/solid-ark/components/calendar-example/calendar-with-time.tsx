@@ -15,8 +15,8 @@ import { cardCtx } from "../../../../core/context"
 import type { Sx } from "@kirana-style/core"
 
 export function CalendarWithTime(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])

@@ -10,7 +10,7 @@ import { kbd } from "../../../styles/kbd.styles"
 type KbdProps = Omit<
   React.ComponentProps<typeof KbdPrimitive>,
   "className" | "style"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Kbd({ sx, ...props }: KbdProps) {
   return (

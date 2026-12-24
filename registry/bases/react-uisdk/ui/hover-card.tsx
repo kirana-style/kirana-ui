@@ -11,7 +11,7 @@ import type { BaseSide } from "../../../lib/uisdk-slot"
 import { hoverCard } from "../../../styles/hover-card.styles"
 import { popupMotion } from "../../../styles/overlay.styles"
 
-type Delays = { delay?: number; closeDelay?: number }
+type Delays = { delay?: number | undefined; closeDelay?: number | undefined }
 
 /**
  * Base UI's delays, which its trigger takes and ui-sdk's root: the trigger hands them up to the
@@ -66,8 +66,8 @@ function HoverCardContent({
   ComponentProps<typeof HoverCardPrimitive.HoverCardContent>,
   "className" | "side"
 > & {
-  sx?: Sx
-  side?: BaseSide
+  sx?: Sx | undefined
+  side?: BaseSide | undefined
 }) {
   // ui-sdk's content places itself (no positioner): the positioner's styles join the content's.
   return (

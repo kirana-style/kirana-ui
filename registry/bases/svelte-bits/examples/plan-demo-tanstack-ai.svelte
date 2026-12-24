@@ -45,7 +45,7 @@
   type PlanPart = Omit<
     Extract<UIMessage["parts"][number], { type: "tool-call" }>,
     "name" | "input"
-  > & { name: "updatePlan"; input?: Plan }
+  > & { name: "updatePlan"; input?: Plan | undefined }
 
   const STEPS = [
     "Install @base-ui/react",

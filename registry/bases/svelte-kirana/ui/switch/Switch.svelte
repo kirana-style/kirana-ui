@@ -15,11 +15,11 @@
     class: className,
     ...rest
   }: {
-    defaultChecked?: boolean
-    checked?: boolean
-    onCheckedChange?: (details: { checked: boolean }) => void
-    size?: "sm" | "default"
-    class?: ClassValue | null
+    defaultChecked?: boolean | undefined
+    checked?: boolean | undefined
+    onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+    size?: "sm" | "default" | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

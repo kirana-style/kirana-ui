@@ -10,7 +10,7 @@ import { progress } from "../../../../styles/progress.styles"
 defineOptions({ inheritAttrs: false })
 
 // `value`, as Base UI's and Ark UI's parts take it.
-const { value } = defineProps<{ value?: number | null }>()
+const { value } = defineProps<{ value?: number | null | undefined }>()
 
 const { sx, attrs } = useSx()
 </script>

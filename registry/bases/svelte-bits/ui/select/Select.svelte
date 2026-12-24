@@ -22,12 +22,12 @@
     children,
     ...rest
   }: {
-    items?: readonly Entry[]
+    items?: readonly Entry[] | undefined
     /** Base UI's: one value, or several in a `multiple` select. */
-    defaultValue?: string | string[]
-    value?: string | string[] | null
-    multiple?: boolean
-    children?: Snippet
+    defaultValue?: string | string[] | undefined
+    value?: string | string[] | null | undefined
+    multiple?: boolean | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

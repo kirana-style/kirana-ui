@@ -14,16 +14,19 @@ import { tooltip } from "../../../styles/tooltip.styles"
  * trigger taking its own `delay` and `closeDelay`, so the registry's carries them to each
  * trigger inside it. `0`, as upstream's site opens a tooltip at once.
  */
-const Delays = React.createContext<{ delay?: number; closeDelay?: number }>({})
+const Delays = React.createContext<{
+  delay?: number | undefined
+  closeDelay?: number | undefined
+}>({})
 
 function TooltipProvider({
   delay = 0,
   closeDelay,
   children,
 }: {
-  delay?: number
-  closeDelay?: number
-  children?: React.ReactNode
+  delay?: number | undefined
+  closeDelay?: number | undefined
+  children?: React.ReactNode | undefined
 }) {
   return <Delays value={{ delay, closeDelay }}>{children}</Delays>
 }
@@ -60,7 +63,7 @@ function TooltipContent({
   Pick<
     React.ComponentProps<typeof TooltipPrimitive.Positioner>,
     "align" | "alignOffset" | "side" | "sideOffset"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner

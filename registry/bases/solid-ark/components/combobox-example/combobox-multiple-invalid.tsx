@@ -19,9 +19,9 @@ import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 
 export function ComboboxMultipleInvalid(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

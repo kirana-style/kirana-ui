@@ -13,13 +13,13 @@ import type { AsChild } from "../../../lib/solid2/element"
  * (given `{ open }`). It renders no element; the content places the popup.
  */
 function Popover(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
   return (
@@ -33,13 +33,20 @@ function Popover(props: {
 }
 
 function PopoverContent(props: {
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -74,9 +81,9 @@ function PopoverContent(props: {
 }
 
 function PopoverDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -92,9 +99,9 @@ function PopoverDescription(props: {
 }
 
 function PopoverHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -110,10 +117,10 @@ function PopoverHeader(props: {
 }
 
 function PopoverTitle(props: {
-  asChild?: AsChild<"h2">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"h2"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -130,10 +137,10 @@ function PopoverTitle(props: {
 }
 
 function PopoverTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

@@ -16,8 +16,10 @@ const {
   handlers,
 } = defineProps<{
   spec: Spec | null
-  loading?: boolean
-  handlers?: Record<string, (params: Record<string, unknown>) => unknown>
+  loading?: boolean | undefined
+  handlers?:
+    | Record<string, (params: Record<string, unknown>) => unknown>
+    | undefined
 }>()
 </script>
 

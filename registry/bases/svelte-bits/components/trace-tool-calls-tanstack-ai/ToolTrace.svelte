@@ -18,7 +18,7 @@
 
   let { part, result, live }: {
     part: Extract<Part, { type: "tool-call" }>
-    result?: Extract<Part, { type: "tool-result" }>
+    result?: Extract<Part, { type: "tool-result" }> | undefined
     live: boolean
   } = $props()
 
@@ -29,7 +29,7 @@
   }
 
   const command = $derived.by(
-    () => (part.input as { command?: string } | undefined)?.command
+    () => (part.input as { command?: string | undefined } | undefined)?.command
   )
   const done = $derived.by(
     () => part.state === "complete" || part.state === "error"

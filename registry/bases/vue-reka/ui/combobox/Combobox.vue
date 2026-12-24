@@ -13,16 +13,16 @@ import { combobox } from "../../../../styles/combobox.styles"
 import { COMBOBOX } from "./context"
 
 const props = defineProps<{
-  items?: readonly unknown[]
+  items?: readonly unknown[] | undefined
   defaultValue?: unknown
   /** `v-model`: one item (`null` for none), or a list in a `multiple` combobox. */
   modelValue?: unknown
-  multiple?: boolean
-  autoHighlight?: boolean
-  disabled?: boolean
+  multiple?: boolean | undefined
+  autoHighlight?: boolean | undefined
+  disabled?: boolean | undefined
   // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
-  itemToStringLabel?: (item: any) => string
-  itemToStringValue?: (item: any) => string
+  itemToStringLabel?: ((item: any) => string) | undefined
+  itemToStringValue?: ((item: any) => string) | undefined
 }>()
 const emit = defineEmits<{ "update:modelValue": [value: unknown] }>()
 
@@ -88,7 +88,7 @@ const remove = (item: unknown) =>
   report(selected.value.filter((s) => s !== item).map(value))
 
 // Base UI's `autoHighlight`: the first match is highlighted as the person types.
-const root = ref<{ highlightFirstItem?: () => void }>()
+const root = ref<{ highlightFirstItem?: (() => void) | undefined }>()
 watch(query, (typed) => {
   if (props.autoHighlight && typed)
     void nextTick(() => root.value?.highlightFirstItem?.())

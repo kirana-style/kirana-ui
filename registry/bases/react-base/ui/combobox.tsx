@@ -35,7 +35,9 @@ function ComboboxTrigger({
   sx,
   children,
   ...props
-}: Omit<ComboboxPrimitive.Trigger.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Trigger.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
@@ -59,7 +61,7 @@ function ComboboxClear({
   sx,
   ...props
 }: Omit<ComboboxPrimitive.Clear.Props, "className" | "render"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Clear
@@ -86,9 +88,9 @@ function ComboboxInput({
   showClear = false,
   ...props
 }: Omit<ComboboxPrimitive.Input.Props, "className"> & {
-  showTrigger?: boolean
-  showClear?: boolean
-  sx?: Sx
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <InputGroup sx={[combobox.input, sx]}>
@@ -139,7 +141,7 @@ function ComboboxContent({
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -164,7 +166,7 @@ function ComboboxContent({
 function ComboboxList({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.List.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.List.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
@@ -178,7 +180,7 @@ function ComboboxItem({
   sx,
   children,
   ...props
-}: Omit<ComboboxPrimitive.Item.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Item.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
@@ -204,7 +206,7 @@ function ComboboxItem({
 function ComboboxGroup({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.Group.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Group.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Group
       data-slot="combobox-group"
@@ -217,7 +219,9 @@ function ComboboxGroup({
 function ComboboxLabel({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.GroupLabel.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.GroupLabel.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
@@ -236,7 +240,7 @@ function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
 function ComboboxEmpty({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.Empty.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Empty.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
@@ -249,7 +253,9 @@ function ComboboxEmpty({
 function ComboboxSeparator({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.Separator.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Separator.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
@@ -266,7 +272,7 @@ function ComboboxChips({
   React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips>,
   "className"
 > &
-  Omit<ComboboxPrimitive.Chips.Props, "className"> & { sx?: Sx }) {
+  Omit<ComboboxPrimitive.Chips.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
@@ -282,8 +288,8 @@ function ComboboxChip({
   showRemove = true,
   ...props
 }: Omit<ComboboxPrimitive.Chip.Props, "className"> & {
-  showRemove?: boolean
-  sx?: Sx
+  showRemove?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -315,7 +321,7 @@ function ComboboxChip({
 function ComboboxChipsInput({
   sx,
   ...props
-}: Omit<ComboboxPrimitive.Input.Props, "className"> & { sx?: Sx }) {
+}: Omit<ComboboxPrimitive.Input.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"

@@ -11,15 +11,15 @@ import type { Sx } from "@kirana-style/core"
 import type { AgentState } from "./use-bar-visualizer"
 
 export function BarVisualizer(props: {
-  state?: AgentState
-  barCount?: number
-  mediaStream?: MediaStream | null
-  minHeight?: number
-  maxHeight?: number
-  demo?: boolean
-  centerAlign?: boolean
-  class?: string
-  sx?: Sx
+  state?: AgentState | undefined
+  barCount?: number | undefined
+  mediaStream?: MediaStream | null | undefined
+  minHeight?: number | undefined
+  maxHeight?: number | undefined
+  demo?: boolean | undefined
+  centerAlign?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

@@ -13,7 +13,7 @@ const {
   variant = "ghost",
   size = "xs",
 } = defineProps<{
-  type?: "button" | "submit" | "reset"
+  type?: "button" | "submit" | "reset" | undefined
   variant?:
     | "default"
     | "outline"
@@ -21,7 +21,8 @@ const {
     | "ghost"
     | "destructive"
     | "link"
-  size?: ButtonOptions["size"]
+    | undefined
+  size?: ButtonOptions["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

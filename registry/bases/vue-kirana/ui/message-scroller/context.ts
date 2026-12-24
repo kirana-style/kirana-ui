@@ -25,9 +25,9 @@ export type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
 /** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 export type MessageScrollerScrollOptions = {
-  align?: MessageScrollerScrollAlign
-  behavior?: ScrollBehavior
-  scrollMargin?: number
+  align?: MessageScrollerScrollAlign | undefined
+  behavior?: ScrollBehavior | undefined
+  scrollMargin?: number | undefined
 }
 
 export type MessageScrollerScrollable = { start: boolean; end: boolean }
@@ -38,11 +38,11 @@ export type MessageScrollerVisibilityState = {
 }
 
 export type MessageScrollerProviderProps = {
-  autoScroll?: boolean
-  defaultScrollPosition?: MessageScrollerDefaultScrollPosition
-  scrollEdgeThreshold?: number
-  scrollPreviousItemPeek?: number
-  scrollMargin?: number
+  autoScroll?: boolean | undefined
+  defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined
+  scrollEdgeThreshold?: number | undefined
+  scrollPreviousItemPeek?: number | undefined
+  scrollMargin?: number | undefined
 }
 
 type Options = Required<MessageScrollerProviderProps>

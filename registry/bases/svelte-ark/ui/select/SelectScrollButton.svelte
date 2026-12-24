@@ -19,7 +19,7 @@
     direction: "up" | "down"
     /** The list it scrolls. */
     list: HTMLElement | null
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

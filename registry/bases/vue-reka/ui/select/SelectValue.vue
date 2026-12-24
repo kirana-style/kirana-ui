@@ -8,7 +8,7 @@ import { SELECT } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { placeholder } = defineProps<{ placeholder?: string }>()
+const { placeholder } = defineProps<{ placeholder?: string | undefined }>()
 const { sx, attrs } = useSx()
 const context = inject(SELECT, undefined)
 const root = injectSelectRootContext()

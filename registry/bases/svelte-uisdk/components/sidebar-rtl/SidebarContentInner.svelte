@@ -63,9 +63,9 @@
     hugeicons: string
     phosphor: string
     remixicon: string
-    }
-    isActive?: boolean
-    items?: Array<{ title: string; url: string }>
+    } | undefined
+    isActive?: boolean | undefined
+    items?: Array<{ title: string; url: string }> | undefined
     }>
     projects: Array<{
     name: string

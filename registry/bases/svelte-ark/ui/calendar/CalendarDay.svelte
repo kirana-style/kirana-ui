@@ -38,13 +38,13 @@
     /** Outside days hidden (`showOutsideDays={false}`). */
     hidden: boolean
     /** Past the dropdown's years, which react-day-picker leaves empty. */
-    beyond?: boolean
+    beyond?: boolean | undefined
     /** The row's first day is its second cell, beside week numbers. */
     second: boolean
-    locale?: string
-    class?: ClassValue | null
+    locale?: string | undefined
+    class?: ClassValue | null | undefined
     /** The day's button content, given its date: the calendar's own, or the caller's `day`. */
-    children?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
+    children?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]> | undefined
     [attribute: string]: unknown
   } = $props()
 

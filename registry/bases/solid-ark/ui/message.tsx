@@ -5,10 +5,10 @@ import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 
 function Message(props: {
-  align?: "start" | "end"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  align?: "start" | "end" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -28,9 +28,9 @@ function Message(props: {
 }
 
 function MessageAvatar(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -46,9 +46,9 @@ function MessageAvatar(props: {
 }
 
 function MessageContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -64,9 +64,9 @@ function MessageContent(props: {
 }
 
 function MessageFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -82,9 +82,9 @@ function MessageFooter(props: {
 }
 
 function MessageGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -100,9 +100,9 @@ function MessageGroup(props: {
 }
 
 function MessageHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

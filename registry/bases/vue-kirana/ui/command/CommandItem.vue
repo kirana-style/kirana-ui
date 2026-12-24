@@ -16,9 +16,9 @@ const {
   disabled = false,
 } = defineProps<{
   /** What it is matched by and known as; its text, as cmdk's, when not given. */
-  value?: string
-  keywords?: string[]
-  disabled?: boolean
+  value?: string | undefined
+  keywords?: string[] | undefined
+  disabled?: boolean | undefined
 }>()
 const emit = defineEmits<{ select: [value: string] }>()
 const { sx, attrs } = useSx()

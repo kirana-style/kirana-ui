@@ -9,8 +9,8 @@
     class: className,
     ...rest
   }: Omit<HTMLTextareaAttributes, "class" | "value"> & {
-    value?: string | number
-    class?: ClassValue | null
+    value?: string | number | undefined
+    class?: ClassValue | null | undefined
   } = $props()
 </script>
 

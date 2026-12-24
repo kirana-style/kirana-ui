@@ -15,7 +15,7 @@ function Checkbox({
   sx,
   children,
   ...props
-}: Omit<CheckboxProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<CheckboxProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <CheckboxPrimitive
       data-slot="checkbox"

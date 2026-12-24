@@ -16,8 +16,8 @@ function DirectionProvider({
   direction = "ltr",
   children,
 }: {
-  direction?: TextDirection
-  children?: ReactNode
+  direction?: TextDirection | undefined
+  children?: ReactNode | undefined
 }) {
   return <Direction value={direction}>{children}</Direction>
 }

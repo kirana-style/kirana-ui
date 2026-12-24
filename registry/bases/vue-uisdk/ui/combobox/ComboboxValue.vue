@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ComboboxValue } from "@ui-sdk/vue/combobox"
 
-defineSlots<{ default?: (values: any[]) => unknown }>()
+defineSlots<{ default?: ((values: any[]) => unknown) | undefined }>()
 
 /** The value as a list: none, one, or a `multiple` combobox's. */
 const list = (value: unknown): unknown[] =>

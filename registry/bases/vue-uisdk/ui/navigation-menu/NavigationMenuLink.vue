@@ -9,8 +9,8 @@ defineOptions({ inheritAttrs: false })
 
 /** A link: Base UI's `active` is ui-sdk's `current` (`aria-current="page"`). */
 const { asChild = false, active = false } = defineProps<{
-  asChild?: boolean
-  active?: boolean
+  asChild?: boolean | undefined
+  active?: boolean | undefined
 }>()
 
 const { sx, attrs } = useSx()

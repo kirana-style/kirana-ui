@@ -9,22 +9,26 @@ import type { AsChild } from "../../../lib/solid2/element"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 /** A panel as the group names it, Ark UI's `panels` entry: its id and its limits, in percent. */
-type PanelEntry = { id: string; minSize?: number; maxSize?: number }
+type PanelEntry = {
+  id: string
+  minSize?: number | undefined
+  maxSize?: number | undefined
+}
 
 /** A panel's share and limits, by its id: what the group is given for its panels. */
 type PanelSizes = (id: string) => {
-  defaultSize?: number
-  minSize?: number
-  maxSize?: number
+  defaultSize?: number | undefined
+  minSize?: number | undefined
+  maxSize?: number | undefined
 }
 
 const PanelSizesContext = createContext<PanelSizes | null>(null)
 
 function ResizableHandle(props: {
   id: `${string}:${string}`
-  withHandle?: boolean
-  class?: string
-  sx?: Sx
+  withHandle?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ withHandle: false } as const, props)
@@ -51,10 +55,10 @@ function ResizableHandle(props: {
 
 function ResizablePanel(props: {
   id: string
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -86,13 +90,13 @@ function ResizablePanel(props: {
  */
 function ResizablePanelGroup(props: {
   panels: readonly PanelEntry[]
-  defaultSize?: readonly number[]
-  orientation?: "horizontal" | "vertical"
-  onResize?: (details: { size: number[] }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultSize?: readonly number[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  onResize?: ((details: { size: number[] }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ orientation: "horizontal" } as const, props)

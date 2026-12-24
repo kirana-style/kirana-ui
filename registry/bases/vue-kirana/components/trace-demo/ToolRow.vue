@@ -18,7 +18,7 @@ import type { Part } from "./types"
 const props = defineProps<{
   part: Extract<Part, { type: "tool-runCommand" }>
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }>()
 
 // Tailwind's `spin`.

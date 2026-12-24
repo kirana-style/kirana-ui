@@ -6,8 +6,8 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /** What a ToggleGroup hands its items, as React's context does. */
 export type ToggleGroupContext = {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
   spacing: number
 }
 

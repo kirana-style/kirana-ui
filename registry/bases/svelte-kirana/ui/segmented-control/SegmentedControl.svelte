@@ -26,12 +26,12 @@
     children,
     ...rest
   }: {
-    size?: SegmentedControlSize
-    value?: string | null
-    defaultValue?: string | null
-    onValueChange?: (value: string, details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    size?: SegmentedControlSize | undefined
+    value?: string | null | undefined
+    defaultValue?: string | null | undefined
+    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

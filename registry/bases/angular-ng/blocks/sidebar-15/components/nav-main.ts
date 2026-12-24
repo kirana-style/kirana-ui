@@ -41,7 +41,7 @@ export class NavMain {
         phosphor: string
         remixicon: string
       }
-      isActive?: boolean
+      isActive?: boolean | undefined
     }[]
   >()
 }

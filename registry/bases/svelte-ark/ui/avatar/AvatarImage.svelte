@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    asChild?: AvatarImageProps["asChild"]
-    class?: ClassValue | null
+    asChild?: AvatarImageProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

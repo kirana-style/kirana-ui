@@ -134,7 +134,11 @@ export function plainButton(element: HTMLElement) {
 /** The trigger's attributes, and its press toggling the popup (`toggle: false` leaves it to the part). */
 export function popupTrigger(
   popup: Popup,
-  options: { haspopup?: string; toggle?: boolean; aria?: boolean } = {}
+  options: {
+    haspopup?: string | undefined
+    toggle?: boolean | undefined
+    aria?: boolean | undefined
+  } = {}
 ) {
   const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
   popup.trigger.set(element)
@@ -226,32 +230,34 @@ export type SurfaceOptions = {
   sideOffset: () => number
   alignOffset: () => number
   /** The positioner's own styles (`popover.positioner`). */
-  positioner?: StyleHandle
+  positioner?: StyleHandle | undefined
   /** The popup's role (`dialog`, `menu`, `tooltip`); none when the part sets its own. */
-  role?: string
+  role?: string | undefined
   /**
    * What takes focus when it opens: its first tabbable element, or the popup when it has none
    * (`first`, Base UI's popover), or the popup itself (`popup`, a menu, whose keys move the
    * highlight).
    */
-  focus?: "first" | "popup"
+  focus?: "first" | "popup" | undefined
   /**
    * Places it itself instead of against a side (Select's item aligned with its trigger): returns
    * false to fall back to the side.
    */
-  placeSelf?: (positioner: HTMLElement, anchor: HTMLElement) => boolean
+  placeSelf?:
+    | ((positioner: HTMLElement, anchor: HTMLElement) => boolean)
+    | undefined
   /** Placed against the viewport (`fixed`, a context menu at the pointer) or the page (`absolute`). */
-  strategy?: "absolute" | "fixed"
+  strategy?: "absolute" | "fixed" | undefined
   /** Escape, where it does more than close this popup (a menu closes its whole tree). */
-  onEscape?: () => void
+  onEscape?: (() => void) | undefined
   /** Close on a press outside the trigger and the popup. */
-  dismissOutside?: boolean
+  dismissOutside?: boolean | undefined
   /** Called once placed, with the side and alignment it took. */
-  onPlaced?: (side: Side, align: Align) => void
+  onPlaced?: ((side: Side, align: Align) => void) | undefined
   /** The portal's own `data-slot` (Hover Card's `hover-card-portal`). */
-  portalSlot?: string
+  portalSlot?: string | undefined
   /** Its arrow, placed along the side it opened on (Tooltip's). */
-  arrow?: () => HTMLElement | null
+  arrow?: (() => HTMLElement | null) | undefined
 }
 
 const physical = (side: Side, rtl: boolean) =>

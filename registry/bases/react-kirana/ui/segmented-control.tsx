@@ -35,12 +35,14 @@ function SegmentedControl<Value = string>({
   "className" | "style" | "onValueChange" | "orientation"
 > & {
   /** Heard when another item is chosen, with its value. */
-  onValueChange?: (
-    value: Value,
-    details: Parameters<NonNullable<RootProps<Value>["onValueChange"]>>[1]
-  ) => void
-  size?: SegmentedControlSize
-  sx?: Sx
+  onValueChange?:
+    | ((
+        value: Value,
+        details: Parameters<NonNullable<RootProps<Value>["onValueChange"]>>[1]
+      ) => void)
+    | undefined
+  size?: SegmentedControlSize | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <SegmentedControlPrimitive.Root<Value>
@@ -70,7 +72,7 @@ function SegmentedControlItem({
 }: Omit<
   React.ComponentProps<typeof SegmentedControlPrimitive.Item>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   const size = React.useContext(SegmentedControlContext)
   return (
     <SegmentedControlPrimitive.Item

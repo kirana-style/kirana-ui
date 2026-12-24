@@ -18,7 +18,7 @@ import type { RunCommandCall } from "./tools"
 const props = defineProps<{
   part: RunCommandCall
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }>()
 
 // Tailwind's `spin`.

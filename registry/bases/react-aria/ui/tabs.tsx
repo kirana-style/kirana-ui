@@ -15,7 +15,7 @@ import { tabs } from "../../../styles/tabs.styles"
 type Own<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "className" | "style"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Tabs({ sx, ...props }: Own<typeof TabsPrimitive>) {
   return (
@@ -30,7 +30,7 @@ function TabsList<T extends object>({
 }: Omit<
   React.ComponentProps<typeof TabListPrimitive<T>>,
   "className" | "style"
-> & { sx?: Sx; variant?: "default" | "line" }) {
+> & { sx?: Sx | undefined; variant?: "default" | "line" | undefined }) {
   return (
     <TabListPrimitive
       data-slot="tabs-list"

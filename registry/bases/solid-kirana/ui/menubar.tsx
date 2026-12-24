@@ -29,13 +29,13 @@ type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
 
 /** Kirana Primitives' menubar: a row of menus, each `MenubarMenu` one of its items. */
 function Menubar(props: {
-  loopFocus?: boolean
-  disabled?: boolean
-  orientation?: "horizontal" | "vertical"
-  modal?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  loopFocus?: boolean | undefined
+  disabled?: boolean | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  modal?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -52,27 +52,27 @@ function Menubar(props: {
 
 /** One of the bar's menus, DropdownMenu's and taking its props. It renders no element. */
 function MenubarMenu(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "children")
   return <DropdownMenu {...rest}>{props.children}</DropdownMenu>
 }
 
-function MenubarPortal(props: { children?: JSX.Element }) {
+function MenubarPortal(props: { children?: JSX.Element | undefined }) {
   // Upstream's portal around the content. The content here draws its own portal, so this only
   // passes its children through, for markup written for both.
   return <>{props.children}</>
 }
 
 function MenubarGroup(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "children")
@@ -84,10 +84,10 @@ function MenubarGroup(props: {
 }
 
 function MenubarTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -104,13 +104,13 @@ function MenubarTrigger(props: {
 }
 
 function MenubarContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -138,14 +138,14 @@ function MenubarContent(props: {
 }
 
 function MenubarItem(props: {
-  inset?: boolean
-  variant?: "default" | "destructive"
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
   /** Whether choosing it closes the menu, as DropdownMenu's item. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -163,18 +163,18 @@ function MenubarItem(props: {
 
 /** A row of its own, not DropdownMenu's: its check sits at the start. */
 function MenubarCheckboxItem(props: {
-  defaultChecked?: boolean
-  inset?: boolean
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Controlled with `onCheckedChange`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-  checked?: boolean | null
+  checked?: boolean | null | undefined
   /** As DropdownMenu's, a details object: `{ checked }`. */
-  onCheckedChange?: (details: { checked: boolean }) => void
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -231,14 +231,14 @@ function MenubarCheckboxItem(props: {
 }
 
 function MenubarRadioGroup<V extends string = string>(props: {
-  value?: V
-  defaultValue?: V
+  value?: V | undefined
+  defaultValue?: V | undefined
   /** As DropdownMenu's, a details object: `{ value }`. */
-  onValueChange?: (details: { value: V }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "children")
@@ -252,13 +252,13 @@ function MenubarRadioGroup<V extends string = string>(props: {
 /** A row of its own, not DropdownMenu's: its check sits at the start. */
 function MenubarRadioItem(props: {
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -298,11 +298,11 @@ function MenubarRadioItem(props: {
 }
 
 function MenubarLabel(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -320,8 +320,8 @@ function MenubarLabel(props: {
 }
 
 function MenubarSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -336,9 +336,9 @@ function MenubarSeparator(props: {
 }
 
 function MenubarShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "children")
@@ -351,10 +351,10 @@ function MenubarShortcut(props: {
 
 /** A submenu, DropdownMenu's and taking its props. It renders no element. */
 function MenubarSub(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "children")
@@ -362,11 +362,11 @@ function MenubarSub(props: {
 }
 
 function MenubarSubTrigger(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -384,13 +384,13 @@ function MenubarSubTrigger(props: {
 
 /** DropdownMenu's submenu, whose placement (`side`, `align` and their offsets) is the bar's too. */
 function MenubarSubContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

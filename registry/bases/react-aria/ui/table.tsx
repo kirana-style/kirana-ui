@@ -24,7 +24,7 @@ import type {
 import type { Sx } from "../../../lib/sx"
 import { table } from "../../../styles/table.styles"
 
-type Styled<P> = Omit<P, "className" | "style"> & { sx?: Sx }
+type Styled<P> = Omit<P, "className" | "style"> & { sx?: Sx | undefined }
 
 function Table({ sx, ...props }: Styled<TableProps>) {
   return (
@@ -101,7 +101,9 @@ function TableCell({ sx, ...props }: Styled<CellProps>) {
 function TableCaption({
   sx,
   ...props
-}: Omit<React.ComponentProps<"figcaption">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"figcaption">, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <figcaption
       data-slot="table-caption"

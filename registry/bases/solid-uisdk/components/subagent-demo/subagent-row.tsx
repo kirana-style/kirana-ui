@@ -15,8 +15,8 @@ import type { Part } from "./types"
 export function SubagentRow(props: {
   part: Extract<Part, { type: "tool-researchAgent" }>
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

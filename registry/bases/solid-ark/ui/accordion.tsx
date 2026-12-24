@@ -17,10 +17,10 @@ import type {
 } from "@ark-ui/solid"
 
 function Accordion(props: {
-  asChild?: AccordionRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AccordionRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -44,10 +44,10 @@ function Accordion(props: {
 }
 
 function AccordionContent(props: {
-  asChild?: AccordionItemContentProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AccordionItemContentProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -72,10 +72,10 @@ function AccordionContent(props: {
 
 function AccordionItem(props: {
   value: string
-  asChild?: AccordionItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AccordionItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -100,9 +100,9 @@ function AccordionItem(props: {
 }
 
 function AccordionTrigger(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

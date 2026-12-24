@@ -5,8 +5,8 @@ import { Button } from "../button"
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 const { variant = "ghost", size = "icon-xs" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 </script>
 

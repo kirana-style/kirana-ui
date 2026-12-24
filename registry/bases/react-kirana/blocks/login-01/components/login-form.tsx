@@ -36,7 +36,7 @@ const styles = {
 export function LoginForm({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return (
     <div {...props} sx={[styles.root, sx]}>
       <Card>

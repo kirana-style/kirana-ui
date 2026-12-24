@@ -38,8 +38,8 @@ type IconProps = {
 type Item = {
   name: string
   meta: string
-  icon?: IconProps
-  src?: string
+  icon?: IconProps | undefined
+  src?: string | undefined
 }
 
 const items: Item[] = [

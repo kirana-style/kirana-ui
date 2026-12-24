@@ -11,10 +11,10 @@
     children,
     ...rest
   }: {
-    value?: string
-    defaultValue?: string
-    onValueChange?: (details: { value: string }) => void
-    children?: Snippet
+    value?: string | undefined
+    defaultValue?: string | undefined
+    onValueChange?: ((details: { value: string }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

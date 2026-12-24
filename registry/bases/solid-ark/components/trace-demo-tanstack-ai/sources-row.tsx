@@ -16,8 +16,8 @@ import type { Source } from "./types"
 export function SourcesRow(props: {
   sources: Source[]
   running: boolean
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["sources", "running", "class", "sx"])

@@ -34,14 +34,14 @@ function ContextMenu(props: {
    * Ark UI's own placement. Not read: the content's `side`, `align` and offsets place the popup,
    * as Base UI's do.
    */
-  positioning?: Record<string, unknown>
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  positioning?: Record<string, unknown> | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -62,19 +62,19 @@ function ContextMenu(props: {
 }
 
 function ContextMenuCheckboxItem(props: {
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Controlled with `onCheckedChange`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-  checked?: boolean | null
+  checked?: boolean | null | undefined
   /** Ark's change, as a details object: `{ checked }`. */
-  onCheckedChange?: (details: { checked: boolean }) => void
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   // Ark names every item with `value`; Kirana Primitives' items need none.
@@ -133,13 +133,13 @@ function ContextMenuCheckboxItem(props: {
 }
 
 function ContextMenuContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -180,10 +180,10 @@ function ContextMenuContent(props: {
 }
 
 function ContextMenuGroup(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -201,15 +201,15 @@ function ContextMenuGroup(props: {
 }
 
 function ContextMenuItem(props: {
-  value?: string
-  inset?: boolean
-  variant?: "default" | "destructive"
+  value?: string | undefined
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
   /** Whether choosing it closes the menu, as Ark's `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   // Ark names every item with `value`; Kirana Primitives' items need none.
@@ -246,11 +246,11 @@ function ContextMenuItem(props: {
 }
 
 function ContextMenuLabel(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -269,9 +269,9 @@ function ContextMenuLabel(props: {
 }
 
 function ContextMenuPortal(props: {
-  children?: JSX.Element
-  sx?: Sx
-  class?: string
+  children?: JSX.Element | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   // Upstream's portal around the content. The content here draws its own portal, so this only
   // passes its children through, for markup written for both.
@@ -279,14 +279,14 @@ function ContextMenuPortal(props: {
 }
 
 function ContextMenuRadioGroup<V extends string = string>(props: {
-  value?: V
-  defaultValue?: V
+  value?: V | undefined
+  defaultValue?: V | undefined
   /** Ark's change, as a details object: `{ value }`. */
-  onValueChange?: (details: { value: V }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -321,13 +321,13 @@ function ContextMenuRadioGroup<V extends string = string>(props: {
 
 function ContextMenuRadioItem(props: {
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -373,8 +373,8 @@ function ContextMenuRadioItem(props: {
 }
 
 function ContextMenuSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -388,9 +388,9 @@ function ContextMenuSeparator(props: {
 }
 
 function ContextMenuShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -414,14 +414,14 @@ function ContextMenuSub(props: {
    * Ark UI's own placement. Not read: the content's `side`, `align` and offsets place the popup,
    * as Base UI's do.
    */
-  positioning?: Record<string, unknown>
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  positioning?: Record<string, unknown> | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -442,13 +442,13 @@ function ContextMenuSub(props: {
 }
 
 function ContextMenuSubContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -490,11 +490,11 @@ function ContextMenuSubContent(props: {
 }
 
 function ContextMenuSubTrigger(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -526,9 +526,9 @@ function ContextMenuSubTrigger(props: {
 }
 
 function ContextMenuTrigger(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

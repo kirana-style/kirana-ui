@@ -12,15 +12,15 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /** ui-sdk's toggle, taking Solid's Ark UI parts' props: `pressed`, `defaultPressed`, `onPressedChange`. */
 function Toggle(props: {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  pressed?: boolean
-  defaultPressed?: boolean
-  onPressedChange?: (pressed: boolean) => void
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  pressed?: boolean | undefined
+  defaultPressed?: boolean | undefined
+  onPressedChange?: ((pressed: boolean) => void) | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(

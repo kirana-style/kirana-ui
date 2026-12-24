@@ -6,28 +6,28 @@ import type { Sx } from "@kirana-style/core"
 import { withDefaults } from "../../../../../lib/solid2/with-defaults"
 
 export function LiveWaveform(props: {
-  active?: boolean
-  processing?: boolean
-  deviceId?: string
-  barWidth?: number
-  barHeight?: number
-  barGap?: number
-  barRadius?: number
-  barColor?: string
-  fadeEdges?: boolean
-  fadeWidth?: number
-  height?: string | number
-  sensitivity?: number
-  smoothingTimeConstant?: number
-  fftSize?: number
-  historySize?: number
-  updateRate?: number
-  mode?: "scrolling" | "static"
-  onError?: (error: Error) => void
-  onStreamReady?: (stream: MediaStream) => void
-  onStreamEnd?: () => void
-  class?: string
-  sx?: Sx
+  active?: boolean | undefined
+  processing?: boolean | undefined
+  deviceId?: string | undefined
+  barWidth?: number | undefined
+  barHeight?: number | undefined
+  barGap?: number | undefined
+  barRadius?: number | undefined
+  barColor?: string | undefined
+  fadeEdges?: boolean | undefined
+  fadeWidth?: number | undefined
+  height?: string | number | undefined
+  sensitivity?: number | undefined
+  smoothingTimeConstant?: number | undefined
+  fftSize?: number | undefined
+  historySize?: number | undefined
+  updateRate?: number | undefined
+  mode?: "scrolling" | "static" | undefined
+  onError?: ((error: Error) => void) | undefined
+  onStreamReady?: ((stream: MediaStream) => void) | undefined
+  onStreamEnd?: (() => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(

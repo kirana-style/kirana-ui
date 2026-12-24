@@ -8,7 +8,9 @@ import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import { inputOtp } from "../../../styles/input-otp.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 /** `Omit` over each member of a union, as `OTPInput`'s props are. */
 type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
@@ -21,9 +23,9 @@ function InputOTP({
   React.ComponentProps<typeof OTPInput>,
   "className" | "containerClassName"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
   /** The container around the slots (upstream's `containerClassName`). */
-  containerSx?: Sx
+  containerSx?: Sx | undefined
 }) {
   return (
     <OTPInput

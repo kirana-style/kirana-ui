@@ -10,7 +10,7 @@ import { checkbox } from "../../../styles/checkbox.styles"
 function Checkbox({
   sx,
   ...props
-}: Omit<CheckboxPrimitive.Root.Props, "className"> & { sx?: Sx }) {
+}: Omit<CheckboxPrimitive.Root.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"

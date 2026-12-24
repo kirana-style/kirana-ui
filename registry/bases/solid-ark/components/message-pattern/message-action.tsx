@@ -6,10 +6,10 @@ import type { Sx } from "@kirana-style/core"
 
 export function MessageAction(props: {
   label: string
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, ["label", "children", "sx", "class"])
   return (

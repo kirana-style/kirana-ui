@@ -142,7 +142,7 @@
         id: string
         type: "event"
         text: string
-        scrollAnchor?: boolean
+        scrollAnchor?: boolean | undefined
       }
     | {
         id: string
@@ -150,7 +150,7 @@
         sender: string
         role: "assistant" | "participant"
         text: string
-        scrollAnchor?: boolean
+        scrollAnchor?: boolean | undefined
       }
 
   let demoKey = $state(0)

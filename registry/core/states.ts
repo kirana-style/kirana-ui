@@ -33,19 +33,19 @@ import * as Kirana from "@kirana-style/states/kirana-ui"
  * (`aria-current`, `:disabled`), which no vocabulary names.
  */
 export type StateKeys = {
-  base?: string
-  aria?: string
-  ark?: string
-  ng?: string
-  reka?: string
-  bits?: string
-  uisdk?: string
+  base?: string | undefined
+  aria?: string | undefined
+  ark?: string | undefined
+  ng?: string | undefined
+  reka?: string | undefined
+  bits?: string | undefined
+  uisdk?: string | undefined
   /**
    * Kirana Primitives (`@kirana-ui/*`), which write Base UI's vocabulary: Base UI's key holds
    * for them (a flattened install for `kirana` keeps it), so a state gets a `kirana` key only where
    * they differ.
    */
-  kirana?: string
+  kirana?: string | undefined
 }
 
 /** `value` under every base's key for `state`. */

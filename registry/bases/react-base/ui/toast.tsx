@@ -22,7 +22,7 @@ function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
 function ToastViewport({
   sx,
   ...props
-}: Omit<ToastPrimitive.Viewport.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Viewport.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
@@ -35,7 +35,7 @@ function ToastViewport({
 function Toast({
   sx,
   ...props
-}: Omit<ToastPrimitive.Root.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Root.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ToastPrimitive.Root
       data-slot="toast"
@@ -48,7 +48,7 @@ function Toast({
 function ToastContent({
   sx,
   ...props
-}: Omit<ToastPrimitive.Content.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Content.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ToastPrimitive.Content
       data-slot="toast-content"
@@ -61,7 +61,7 @@ function ToastContent({
 function ToastTitle({
   sx,
   ...props
-}: Omit<ToastPrimitive.Title.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Title.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
@@ -74,7 +74,9 @@ function ToastTitle({
 function ToastDescription({
   sx,
   ...props
-}: Omit<ToastPrimitive.Description.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Description.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
@@ -88,7 +90,7 @@ function ToastAction({
   sx,
   render,
   ...props
-}: Omit<ToastPrimitive.Action.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Action.Props, "className"> & { sx?: Sx | undefined }) {
   // The part draws as a Button, which takes the part's style in its own `sx`.
   return (
     <ToastPrimitive.Action
@@ -108,7 +110,7 @@ function ToastClose({
   children,
   render,
   ...props
-}: Omit<ToastPrimitive.Close.Props, "className"> & { sx?: Sx }) {
+}: Omit<ToastPrimitive.Close.Props, "className"> & { sx?: Sx | undefined }) {
   // The part draws as a Button, which takes the part's style in its own `sx`.
   return (
     <ToastPrimitive.Close

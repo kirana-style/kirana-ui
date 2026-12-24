@@ -51,7 +51,7 @@ function useSidebar() {
 type El<T extends "div" | "main" | "ul" | "li" | "button" = "div"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function SidebarProvider({
   defaultOpen = true,
@@ -61,9 +61,9 @@ function SidebarProvider({
   children,
   ...props
 }: El & {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
+  defaultOpen?: boolean | undefined
+  open?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
 }) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = React.useState(false)
@@ -142,9 +142,9 @@ function Sidebar({
   dir,
   ...props
 }: El & {
-  side?: "left" | "right"
-  variant?: "sidebar" | "floating" | "inset"
-  collapsible?: "offcanvas" | "icon" | "none"
+  side?: "left" | "right" | undefined
+  variant?: "sidebar" | "floating" | "inset" | undefined
+  collapsible?: "offcanvas" | "icon" | "none" | undefined
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   const padded = variant === "floating" || variant === "inset"
@@ -335,7 +335,7 @@ function SidebarGroupLabel({
   sx,
   render,
   ...props
-}: Omit<PartComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<PartComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return useRender({
     defaultTagName: "div",
     props: mergeProps(styleProps(sidebar.groupLabel, sx), props),
@@ -348,7 +348,7 @@ function SidebarGroupAction({
   sx,
   render,
   ...props
-}: Omit<PartComponentProps<"button">, "className"> & { sx?: Sx }) {
+}: Omit<PartComponentProps<"button">, "className"> & { sx?: Sx | undefined }) {
   return useRender({
     defaultTagName: "button",
     props: mergeProps(styleProps(sidebar.groupAction, sx), props),
@@ -415,11 +415,11 @@ function SidebarMenuButton({
   >,
   "className"
 > & {
-  isActive?: boolean
-  tooltip?: string | React.ComponentProps<typeof TooltipContent>
-  variant?: keyof typeof MENU_BUTTON_VARIANTS
-  size?: keyof typeof MENU_BUTTON_SIZES
-  sx?: Sx
+  isActive?: boolean | undefined
+  tooltip?: string | React.ComponentProps<typeof TooltipContent> | undefined
+  variant?: keyof typeof MENU_BUTTON_VARIANTS | undefined
+  size?: keyof typeof MENU_BUTTON_SIZES | undefined
+  sx?: Sx | undefined
 }) {
   const { isMobile, state } = useSidebar()
   const comp = useRender({
@@ -474,8 +474,8 @@ function SidebarMenuAction({
   showOnHover = false,
   ...props
 }: Omit<PartComponentProps<"button">, "className"> & {
-  showOnHover?: boolean
-  sx?: Sx
+  showOnHover?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return useRender({
     defaultTagName: "button",
@@ -507,7 +507,7 @@ function SidebarMenuSkeleton({
   sx,
   showIcon = false,
   ...props
-}: El & { showIcon?: boolean }) {
+}: El & { showIcon?: boolean | undefined }) {
   // A width between 50 and 90%, so a list of them reads as text.
   const [width] = React.useState(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`
@@ -570,9 +570,9 @@ function SidebarMenuSubButton({
   >,
   "className"
 > & {
-  size?: "sm" | "md"
-  isActive?: boolean
-  sx?: Sx
+  size?: "sm" | "md" | undefined
+  isActive?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return useRender({
     defaultTagName: "a",

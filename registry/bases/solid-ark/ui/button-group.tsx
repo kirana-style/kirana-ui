@@ -10,10 +10,10 @@ import type { PolymorphicProps } from "@ark-ui/solid"
 type ButtonGroupVariants = NonNullable<Parameters<typeof buttonGroup.root>[0]>
 
 function ButtonGroup(props: {
-  orientation?: ButtonGroupVariants["orientation"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  orientation?: ButtonGroupVariants["orientation"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -41,9 +41,9 @@ function ButtonGroup(props: {
 }
 
 function ButtonGroupSeparator(props: {
-  orientation?: "horizontal" | "vertical"
-  class?: string
-  sx?: Sx
+  orientation?: "horizontal" | "vertical" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -62,10 +62,10 @@ function ButtonGroupSeparator(props: {
 }
 
 function ButtonGroupText(props: {
-  asChild?: PolymorphicProps<"div">["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: PolymorphicProps<"div">["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

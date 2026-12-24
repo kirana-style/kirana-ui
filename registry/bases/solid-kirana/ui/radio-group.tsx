@@ -12,13 +12,13 @@ import type { AsChild } from "../../../lib/solid2/element"
  * `onValueChange({ value })`: `""` when a form's reset takes the group back to none.
  */
 function RadioGroup(props: {
-  defaultValue?: string | null
-  value?: string | null
-  onValueChange?: (details: { value: string }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultValue?: string | null | undefined
+  value?: string | null | undefined
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -50,10 +50,10 @@ function RadioGroup(props: {
  */
 function RadioGroupItem(props: {
   value: string
-  id?: string
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
+  id?: string | undefined
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "asChild", "class", "sx")

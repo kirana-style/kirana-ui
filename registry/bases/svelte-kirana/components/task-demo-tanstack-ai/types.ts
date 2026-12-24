@@ -10,7 +10,7 @@ export type Task = {
 export type TaskPart = Omit<
   Extract<UIMessage["parts"][number], { type: "tool-call" }>,
   "name" | "input"
-> & { name: "updateTask"; input?: Task }
+> & { name: "updateTask"; input?: Task | undefined }
 
 export type Status = "running" | "error" | undefined
 

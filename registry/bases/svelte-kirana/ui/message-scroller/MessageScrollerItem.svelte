@@ -17,10 +17,10 @@
     children,
     ...rest
   }: {
-    messageId?: string
-    scrollAnchor?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    messageId?: string | undefined
+    scrollAnchor?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

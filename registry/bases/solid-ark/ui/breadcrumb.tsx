@@ -9,9 +9,9 @@ import type { Sx } from "@kirana-style/core"
 import type { PolymorphicProps } from "@ark-ui/solid"
 
 function Breadcrumb(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -28,8 +28,8 @@ function Breadcrumb(props: {
 }
 
 function BreadcrumbEllipsis(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -54,9 +54,9 @@ function BreadcrumbEllipsis(props: {
 }
 
 function BreadcrumbItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -72,10 +72,10 @@ function BreadcrumbItem(props: {
 }
 
 function BreadcrumbLink(props: {
-  asChild?: PolymorphicProps<"a">["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: PolymorphicProps<"a">["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -97,9 +97,9 @@ function BreadcrumbLink(props: {
 }
 
 function BreadcrumbList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -115,9 +115,9 @@ function BreadcrumbList(props: {
 }
 
 function BreadcrumbPage(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -136,9 +136,9 @@ function BreadcrumbPage(props: {
 }
 
 function BreadcrumbSeparator(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

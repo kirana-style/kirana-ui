@@ -12,10 +12,10 @@
     children,
     ...rest
   }: {
-    isActive?: boolean
-    size?: ButtonVariants["size"]
-    class?: ClassValue | null
-    children?: Snippet
+    isActive?: boolean | undefined
+    size?: ButtonVariants["size"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -7,7 +7,7 @@ import { computed } from "vue"
  * (`<DirectionProvider locale="ar">`, Base UI's `<DirectionProvider direction="rtl">`): Kirana
  * UI's provider takes the direction.
  */
-const { locale = "en-US" } = defineProps<{ locale?: string }>()
+const { locale = "en-US" } = defineProps<{ locale?: string | undefined }>()
 
 const RTL = new Set(["ar", "fa", "he", "ur", "ps", "dv", "yi", "ckb"])
 const direction = computed(() =>

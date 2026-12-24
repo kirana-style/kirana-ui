@@ -12,9 +12,9 @@
     children,
     ...rest
   }: {
-    asChild?: DrawerCloseTriggerProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: DrawerCloseTriggerProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -14,10 +14,10 @@
     children,
     ...rest
   }: {
-    variant?: BadgeVariants["variant"]
-    asChild?: Snippet<[PropsFn<"span">]>
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: BadgeVariants["variant"] | undefined
+    asChild?: Snippet<[PropsFn<"span">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

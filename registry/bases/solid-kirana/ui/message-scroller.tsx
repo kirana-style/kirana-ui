@@ -44,9 +44,9 @@ type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
 /** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 type MessageScrollerScrollOptions = {
-  align?: MessageScrollerScrollAlign
-  behavior?: ScrollBehavior
-  scrollMargin?: number
+  align?: MessageScrollerScrollAlign | undefined
+  behavior?: ScrollBehavior | undefined
+  scrollMargin?: number | undefined
 }
 
 type MessageScrollerScrollable = { start: boolean; end: boolean }
@@ -115,12 +115,12 @@ const sameVisibility = (
  * brought to the top.
  */
 function MessageScrollerProvider(props: {
-  autoScroll?: boolean
-  defaultScrollPosition?: MessageScrollerDefaultScrollPosition
-  scrollEdgeThreshold?: number
-  scrollPreviousItemPeek?: number
-  scrollMargin?: number
-  children?: JSX.Element
+  autoScroll?: boolean | undefined
+  defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined
+  scrollEdgeThreshold?: number | undefined
+  scrollPreviousItemPeek?: number | undefined
+  scrollMargin?: number | undefined
+  children?: JSX.Element | undefined
 }) {
   const local = withDefaults(
     {
@@ -244,15 +244,16 @@ function useMessageScrollerVisibility(): Readonly<MessageScrollerVisibilityState
 }
 
 type RootProps = {
-  onCurrentItemChange?: (value: string | null, details: ChangeDetails) => void
-  onItemsInViewChange?: (
-    values: readonly string[],
-    details: ChangeDetails
-  ) => void
-  class?: string
-  sx?: Sx
-  ref?: JSX.Ref<HTMLDivElement>
-  children?: JSX.Element
+  onCurrentItemChange?:
+    | ((value: string | null, details: ChangeDetails) => void)
+    | undefined
+  onItemsInViewChange?:
+    | ((values: readonly string[], details: ChangeDetails) => void)
+    | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  ref?: JSX.Ref<HTMLDivElement> | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }
 
@@ -337,11 +338,11 @@ function MessageScroller(props: RootProps) {
  * are put above (the root's `keepPlace`).
  */
 function MessageScrollerViewport(props: {
-  preserveScrollOnPrepend?: boolean
-  class?: string
-  sx?: Sx
-  ref?: JSX.Ref<HTMLDivElement>
-  children?: JSX.Element
+  preserveScrollOnPrepend?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  ref?: JSX.Ref<HTMLDivElement> | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ preserveScrollOnPrepend: true } as const, props)
@@ -379,9 +380,9 @@ function MessageScrollerViewport(props: {
 }
 
 function MessageScrollerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -401,11 +402,11 @@ function MessageScrollerContent(props: {
  * upstream's `data-message-id` and `data-scroll-anchor` beside the primitive's own.
  */
 function MessageScrollerItem(props: {
-  messageId?: string
-  scrollAnchor?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  messageId?: string | undefined
+  scrollAnchor?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -438,15 +439,15 @@ function MessageScrollerItem(props: {
  * content is an arrow and a label for assistive technology. `asChild` draws the caller's element.
  */
 function MessageScrollerButton(props: {
-  direction?: MessageScrollerButtonDirection
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  direction?: MessageScrollerButtonDirection | undefined
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
   // How it gets there, passed on to the primitive's button.
-  behavior?: ScrollBehavior
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  behavior?: ScrollBehavior | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(

@@ -10,8 +10,8 @@ defineOptions({ inheritAttrs: false })
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 const { variant = "default", size = "default" } = defineProps<{
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
 }>()
 
 const { sx, attrs } = useSx()

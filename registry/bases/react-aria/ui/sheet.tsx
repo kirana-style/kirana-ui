@@ -46,7 +46,7 @@ function SheetOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> & {
-  sx?: Sx
+  sx?: Sx | undefined
   children: React.ReactNode
 }) {
   return (
@@ -70,10 +70,10 @@ function Sheet({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    sx?: Sx
+    sx?: Sx | undefined
     children: React.ReactNode
-    side?: "top" | "right" | "bottom" | "left"
-    showCloseButton?: boolean
+    side?: "top" | "right" | "bottom" | "left" | undefined
+    showCloseButton?: boolean | undefined
   }) {
   return (
     <SheetOverlay {...props}>
@@ -106,7 +106,9 @@ function SheetContent({ ...props }: React.ComponentProps<typeof Sheet>) {
   return <Sheet {...props} />
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function SheetHeader({ sx, ...props }: El) {
   return <div data-slot="sheet-header" {...props} sx={[sheet.header, sx]} />
@@ -120,7 +122,7 @@ function SheetTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof Heading>, "slot" | "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Heading

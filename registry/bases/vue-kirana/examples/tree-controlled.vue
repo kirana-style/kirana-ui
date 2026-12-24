@@ -26,7 +26,7 @@ const styles = {
   actions: css({ display: "flex", gap: space[2] }),
 }
 
-type Node = { name: string; children?: Node[] }
+type Node = { name: string; children?: Node[] | undefined }
 
 const DOCS: Node[] = [
   {
@@ -67,7 +67,10 @@ const Nodes = defineComponent({
     nodes: { type: Array as PropType<Node[]>, required: true },
     parent: { type: String, default: "" },
   },
-  slots: Object as SlotsType<{ folder?: () => VNode[]; file?: () => VNode[] }>,
+  slots: Object as SlotsType<{
+    folder?: (() => VNode[]) | undefined
+    file?: (() => VNode[]) | undefined
+  }>,
   setup(props, { slots }): () => VNode[] {
     return () =>
       props.nodes.map((node) => {

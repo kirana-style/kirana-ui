@@ -9,11 +9,11 @@ import { computed } from "vue"
 const props = withDefaults(
   defineProps<{
     value: string
-    size?: number
-    level?: "L" | "M" | "Q" | "H"
-    bgColor?: string
-    fgColor?: string
-    title?: string
+    size?: number | undefined
+    level?: "L" | "M" | "Q" | "H" | undefined
+    bgColor?: string | undefined
+    fgColor?: string | undefined
+    title?: string | undefined
   }>(),
   { size: 256, level: "L", bgColor: "#FFFFFF", fgColor: "#000000" }
 )

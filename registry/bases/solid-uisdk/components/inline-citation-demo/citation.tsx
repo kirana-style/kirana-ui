@@ -21,7 +21,11 @@ type Source = {
   description: string
 }
 
-export function Citation(props: { source: Source; sx?: Sx; class?: string }) {
+export function Citation(props: {
+  source: Source
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const local = props
   const styles = {
     citationHoverCardContent: css({

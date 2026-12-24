@@ -9,7 +9,10 @@ import { IconPlaceholder } from "./icon-placeholder"
 
 type RatingVariants = NonNullable<Parameters<typeof rating>[0]>
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 function Star() {
   return (

@@ -8,7 +8,7 @@ import StepsSeparator from "./StepsSeparator.vue"
 defineOptions({ inheritAttrs: false })
 
 /** A step: its trigger, then the line to the next step, which the last step hides. */
-const { separator = true } = defineProps<{ separator?: boolean }>()
+const { separator = true } = defineProps<{ separator?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

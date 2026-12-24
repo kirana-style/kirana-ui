@@ -33,18 +33,22 @@ const { items } = defineProps<{
   items: {
     title: string
     url: string
-    icon?: {
-      lucide: string
-      tabler: string
-      hugeicons: string
-      phosphor: string
-      remixicon: string
-    }
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    icon?:
+      | {
+          lucide: string
+          tabler: string
+          hugeicons: string
+          phosphor: string
+          remixicon: string
+        }
+      | undefined
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
 }>()
 </script>

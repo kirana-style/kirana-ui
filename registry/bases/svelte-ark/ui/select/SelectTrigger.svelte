@@ -20,12 +20,12 @@
     children,
     ...rest
   }: {
-    size?: "sm" | "default"
+    size?: "sm" | "default" | undefined
     /** A label's `for`: handed to the root, which writes it here as Zag's own. */
-    id?: string
-    asChild?: SelectTriggerProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    id?: string | undefined
+    asChild?: SelectTriggerProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -30,7 +30,9 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
 function DialogOverlay({
   sx,
   ...props
-}: Omit<DialogPrimitive.Backdrop.Props, "className"> & { sx?: Sx }) {
+}: Omit<DialogPrimitive.Backdrop.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
@@ -46,8 +48,8 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: Omit<DialogPrimitive.Popup.Props, "className"> & {
-  showCloseButton?: boolean
-  sx?: Sx
+  showCloseButton?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <DialogPortal>
@@ -78,7 +80,9 @@ function DialogContent({
   )
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function DialogHeader({ sx, ...props }: El) {
   return <div data-slot="dialog-header" {...props} sx={[dialog.header, sx]} />
@@ -89,7 +93,7 @@ function DialogFooter({
   showCloseButton = false,
   children,
   ...props
-}: El & { showCloseButton?: boolean }) {
+}: El & { showCloseButton?: boolean | undefined }) {
   return (
     <div data-slot="dialog-footer" {...props} sx={[dialog.footer, sx]}>
       {children}
@@ -105,7 +109,7 @@ function DialogFooter({
 function DialogTitle({
   sx,
   ...props
-}: Omit<DialogPrimitive.Title.Props, "className"> & { sx?: Sx }) {
+}: Omit<DialogPrimitive.Title.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
@@ -118,7 +122,9 @@ function DialogTitle({
 function DialogDescription({
   sx,
   ...props
-}: Omit<DialogPrimitive.Description.Props, "className"> & { sx?: Sx }) {
+}: Omit<DialogPrimitive.Description.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"

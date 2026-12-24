@@ -10,9 +10,9 @@ const {
   size = "default",
   orientation = "horizontal",
 } = defineProps<{
-  state?: "idle" | "uploading" | "processing" | "error" | "done"
-  size?: "default" | "sm" | "xs"
-  orientation?: "horizontal" | "vertical"
+  state?: "idle" | "uploading" | "processing" | "error" | "done" | undefined
+  size?: "default" | "sm" | "xs" | undefined
+  orientation?: "horizontal" | "vertical" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

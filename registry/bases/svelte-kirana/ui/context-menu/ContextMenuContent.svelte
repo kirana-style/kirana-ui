@@ -18,12 +18,12 @@
     children,
     ...rest
   }: {
-    side?: Side
-    sideOffset?: number
-    align?: "start" | "center" | "end"
-    alignOffset?: number
-    class?: ClassValue | null
-    children?: Snippet
+    side?: Side | undefined
+    sideOffset?: number | undefined
+    align?: "start" | "center" | "end" | undefined
+    alignOffset?: number | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

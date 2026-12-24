@@ -13,10 +13,10 @@ import type { Sx } from "@kirana-style/core"
 import type { RadioGroupItemProps, RadioGroupRootProps } from "@ark-ui/solid"
 
 function RadioGroup(props: {
-  asChild?: RadioGroupRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: RadioGroupRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -39,10 +39,10 @@ function RadioGroup(props: {
 
 function RadioGroupItem(props: {
   value: string
-  id?: string
-  asChild?: RadioGroupItemProps["asChild"]
-  class?: string
-  sx?: Sx
+  id?: string | undefined
+  asChild?: RadioGroupItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

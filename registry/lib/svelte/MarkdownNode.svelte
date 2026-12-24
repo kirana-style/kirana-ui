@@ -12,7 +12,7 @@
     node: MarkdownTree
     // `any`: each component takes its own element's attributes.
     // oxlint-disable-next-line no-explicit-any
-    components?: Partial<Record<string, Component<any>>>
+    components?: Partial<Record<string, Component<any>>> | undefined
   } = $props()
 
   const VOID = new Set(["br", "hr", "img", "input"])

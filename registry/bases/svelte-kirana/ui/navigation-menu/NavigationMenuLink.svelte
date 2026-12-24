@@ -16,10 +16,10 @@
     ...rest
   }: {
     /** Base UI's: the current page's link. */
-    active?: boolean
-    asChild?: AsChild<"a">
-    class?: ClassValue | null
-    children?: Snippet
+    active?: boolean | undefined
+    asChild?: AsChild<"a"> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

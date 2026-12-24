@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCombobox } from "./context"
 
-defineSlots<{ default?: (values: any[]) => unknown }>()
+defineSlots<{ default?: ((values: any[]) => unknown) | undefined }>()
 const { selected, label } = useCombobox()
 </script>
 

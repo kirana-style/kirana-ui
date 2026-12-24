@@ -24,21 +24,25 @@ export function NavMain(props: {
   items: {
     title: string
     url: string
-    icon?: {
-      lucide: string
-      tabler: string
-      hugeicons: string
-      phosphor: string
-      remixicon: string
-    }
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    icon?:
+      | {
+          lucide: string
+          tabler: string
+          hugeicons: string
+          phosphor: string
+          remixicon: string
+        }
+      | undefined
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["items", "class", "sx"])

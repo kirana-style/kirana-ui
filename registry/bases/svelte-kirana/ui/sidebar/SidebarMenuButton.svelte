@@ -22,15 +22,15 @@
     ...rest
   }: {
   
-    isActive?: boolean
+    isActive?: boolean | undefined
     /** A label shown beside the button while the sidebar is collapsed to its icons. */
-    tooltip?: string | { children: string; hidden?: boolean }
-    variant?: "default" | "outline"
-    size?: "default" | "sm" | "lg"
+    tooltip?: string | { children: string; hidden?: boolean | undefined } | undefined
+    variant?: "default" | "outline" | undefined
+    size?: "default" | "sm" | "lg" | undefined
     /** `asChild`, as Ark UI's Svelte parts take it: the element given takes the button's props. */
-    asChild?: Snippet<[PropsFn<"button">]>
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: Snippet<[PropsFn<"button">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

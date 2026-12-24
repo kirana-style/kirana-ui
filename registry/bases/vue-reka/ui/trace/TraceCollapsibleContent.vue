@@ -10,7 +10,7 @@ defineOptions({ inheritAttrs: false })
 
 const { keepMounted = false } = defineProps<{
   /** In the page while closed, `hidden`, as Base UI's panel with its `keepMounted`. */
-  keepMounted?: boolean
+  keepMounted?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 const keep = inject(KEEP_MOUNTED, undefined)

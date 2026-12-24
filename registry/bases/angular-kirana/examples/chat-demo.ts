@@ -149,7 +149,12 @@ type ToolPart = Extract<ChatPart, { type: "tool-runCommand" }>
 
 type Step =
   | { kind: "reasoning"; text: string; running: boolean }
-  | { kind: "tool"; command?: string; result?: string; failed: boolean }
+  | {
+      kind: "tool"
+      command?: string | undefined
+      result?: string | undefined
+      failed: boolean
+    }
 
 const chat = createChat<ChatMessage>()
   .user("Add a dark mode toggle to the settings page.")

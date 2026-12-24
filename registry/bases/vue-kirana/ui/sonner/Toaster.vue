@@ -14,7 +14,7 @@ defineOptions({ inheritAttrs: false })
  * upstream reads it from `next-themes`.
  */
 const { theme: mode = "system" } = defineProps<{
-  theme?: "light" | "dark" | "system"
+  theme?: "light" | "dark" | "system" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

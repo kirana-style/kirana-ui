@@ -18,7 +18,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 type Own<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>

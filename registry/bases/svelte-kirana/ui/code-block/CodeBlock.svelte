@@ -10,10 +10,10 @@
     children,
     ...rest
   }: {
-    variant?: "default" | "destructive"
-    size?: "default" | "sm"
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: "default" | "destructive" | undefined
+    size?: "default" | "sm" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -17,12 +17,12 @@
     children,
     ...rest
   }: {
-    opts?: EmblaOptionsType
-    plugins?: EmblaPluginType[]
-    orientation?: "horizontal" | "vertical"
-    setApi?: (api: CarouselApi) => void
-    class?: ClassValue | null
-    children?: Snippet
+    opts?: EmblaOptionsType | undefined
+    plugins?: EmblaPluginType[] | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    setApi?: ((api: CarouselApi) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

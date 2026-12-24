@@ -24,17 +24,17 @@
     children,
     ...rest
   }: {
-    items?: readonly unknown[]
+    items?: readonly unknown[] | undefined
     defaultValue?: unknown
     value?: unknown
-    onValueChange?: (details: { value: unknown }) => void
-    multiple?: boolean
-    autoHighlight?: boolean
-    disabled?: boolean
+    onValueChange?: ((details: { value: unknown }) => void) | undefined
+    multiple?: boolean | undefined
+    autoHighlight?: boolean | undefined
+    disabled?: boolean | undefined
     // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
-    itemToStringLabel?: (item: any) => string
-    itemToStringValue?: (item: any) => string
-    children?: Snippet
+    itemToStringLabel?: ((item: any) => string) | undefined
+    itemToStringValue?: ((item: any) => string) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

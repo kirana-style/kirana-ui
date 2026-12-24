@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false })
 const { maxLength, defaultValue } = defineProps<{
   maxLength: number
   /** Upstream's, one string: Ark's is a character per slot. */
-  defaultValue?: string
+  defaultValue?: string | undefined
 }>()
 const model = defineModel<string>()
 const { sx, attrs } = useSx()

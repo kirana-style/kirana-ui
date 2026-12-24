@@ -13,7 +13,7 @@ defineOptions({ inheritAttrs: false })
  * ui-sdk's chosen label or placeholder; a slot draws the value itself, given it as a list and the
  * chosen entries of the root's `items`, as Vue's Ark UI part gives them.
  */
-const { placeholder } = defineProps<{ placeholder?: string }>()
+const { placeholder } = defineProps<{ placeholder?: string | undefined }>()
 const items = inject(ITEMS, () => undefined)
 const list = (value: unknown): string[] =>
   value === null || value === undefined

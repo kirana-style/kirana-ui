@@ -28,11 +28,11 @@ const {
   size = "icon-sm",
 } = defineProps<{
   value: string
-  timeout?: number
-  copyLabel?: string
-  copiedLabel?: string
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  timeout?: number | undefined
+  copyLabel?: string | undefined
+  copiedLabel?: string | undefined
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const emit = defineEmits<{ copy: [value: string]; error: [] }>()
 const { sx, attrs } = useSx()

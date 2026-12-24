@@ -23,12 +23,12 @@
     children,
     ...rest
   }: {
-    value?: number | null
-    min?: number
-    max?: number
-    size?: ProgressCircleVariants["size"]
-    class?: ClassValue | null
-    children?: Snippet
+    value?: number | null | undefined
+    min?: number | undefined
+    max?: number | undefined
+    size?: ProgressCircleVariants["size"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

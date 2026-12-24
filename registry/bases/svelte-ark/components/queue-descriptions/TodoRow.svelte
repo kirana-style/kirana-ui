@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type Todo = { title: string; description?: string; done: boolean }
+  export type Todo = { title: string; description?: string | undefined; done: boolean }
 </script>
 
 <script lang="ts">

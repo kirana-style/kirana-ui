@@ -6,11 +6,11 @@ import type { Sx } from "@kirana-style/core"
 export function SelectCell(props: {
   checked: boolean | "indeterminate"
   label: string
-  header?: boolean
+  header?: boolean | undefined
   onToggle: (checked: boolean) => void
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(mergeProps({ header: false } as const, props), [
     "checked",

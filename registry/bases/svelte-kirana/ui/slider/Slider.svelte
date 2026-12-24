@@ -22,13 +22,13 @@
     class: className,
     ...rest
   }: {
-    defaultValue?: number | number[]
-    value?: number | number[]
-    min?: number
-    max?: number
-    orientation?: "horizontal" | "vertical"
-    disabled?: boolean
-    class?: ClassValue | null
+    defaultValue?: number | number[] | undefined
+    value?: number | number[] | undefined
+    min?: number | undefined
+    max?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    disabled?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -7,7 +7,9 @@ import { Button } from "../button"
 
 defineOptions({ inheritAttrs: false })
 
-const { showCloseButton = false } = defineProps<{ showCloseButton?: boolean }>()
+const { showCloseButton = false } = defineProps<{
+  showCloseButton?: boolean | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

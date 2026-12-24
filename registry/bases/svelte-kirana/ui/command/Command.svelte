@@ -20,12 +20,12 @@
     children,
     ...rest
   }: {
-    shouldFilter?: boolean
-    dir?: "ltr" | "rtl"
+    shouldFilter?: boolean | undefined
+    dir?: "ltr" | "rtl" | undefined
     /** Heard when an item is chosen, after the item's own `onSelect`. */
-    onSelect?: (value: string) => void
-    class?: ClassValue | null
-    children?: Snippet
+    onSelect?: ((value: string) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

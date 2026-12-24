@@ -7,12 +7,12 @@ import type { SwipeDirection } from "./context"
 
 const props = withDefaults(
   defineProps<{
-    modal?: boolean
-    showSwipeHandle?: boolean
-    snapPoints?: (number | string)[]
-    swipeDirection?: SwipeDirection
+    modal?: boolean | undefined
+    showSwipeHandle?: boolean | undefined
+    snapPoints?: (number | string)[] | undefined
+    swipeDirection?: SwipeDirection | undefined
     /** Base UI's name for staying open on a click outside. */
-    disablePointerDismissal?: boolean
+    disablePointerDismissal?: boolean | undefined
   }>(),
   { modal: true, showSwipeHandle: false, swipeDirection: "down" }
 )

@@ -59,9 +59,9 @@ function DropdownMenu({
     React.ComponentProps<typeof PopoverPrimitive>,
     "placement" | "offset" | "crossOffset"
   > & {
-    "data-slot"?: string
-    sx?: Sx
-    children?: React.ReactNode
+    "data-slot"?: string | undefined
+    sx?: Sx | undefined
+    children?: React.ReactNode | undefined
   }) {
   return (
     <PopoverPrimitive
@@ -81,7 +81,7 @@ function DropdownMenu({
 function DropdownMenuGroup({
   ...props
 }: Omit<MenuSectionPrimitiveProps<object>, "children"> & {
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
 }) {
   return <MenuSectionPrimitive data-slot="dropdown-menu-group" {...props} />
 }
@@ -91,8 +91,8 @@ function DropdownMenuLabel({
   inset,
   ...props
 }: Omit<React.ComponentProps<typeof HeaderPrimitive>, "className" | "style"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <HeaderPrimitive
@@ -115,9 +115,9 @@ function DropdownMenuItem({
   children,
   ...props
 }: Omit<MenuItemPrimitiveProps<object>, "className" | "style"> & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-  sx?: Sx
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuItemPrimitive
@@ -179,8 +179,8 @@ function DropdownMenuSubTrigger({
   children,
   ...props
 }: Omit<MenuItemPrimitiveProps<object>, "className" | "style"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuItemPrimitive
@@ -232,7 +232,7 @@ function DropdownMenuSeparator({
 }: Omit<
   React.ComponentProps<typeof SeparatorPrimitive>,
   "className" | "style"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SeparatorPrimitive
       data-slot="dropdown-menu-separator"
@@ -245,7 +245,7 @@ function DropdownMenuSeparator({
 function DropdownMenuShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"

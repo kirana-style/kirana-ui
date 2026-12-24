@@ -47,8 +47,8 @@ export function TeamSwitcher(props: {
     }
     plan: string
   }[]
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["teams", "sx", "class"])
   const styles = {

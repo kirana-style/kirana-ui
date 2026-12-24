@@ -5,8 +5,8 @@ import type { Sx } from "@kirana-style/core"
 
 export function CircularGauge(props: {
   percentage: number
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["percentage", "sx", "class"])
   const styles = {

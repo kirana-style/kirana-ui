@@ -8,7 +8,9 @@ import type { Sx } from "../../../lib/sx"
 import { codeBlock } from "../../../styles/code-block.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
-type Div = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type Div = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function CodeBlock({
   sx,
@@ -16,8 +18,8 @@ function CodeBlock({
   size = "default",
   ...props
 }: Div & {
-  variant?: "default" | "destructive"
-  size?: "default" | "sm"
+  variant?: "default" | "destructive" | undefined
+  size?: "default" | "sm" | undefined
 }) {
   return (
     <div
@@ -123,10 +125,10 @@ function CodeBlockContent({
   startLine = 1,
   ...props
 }: Omit<React.ComponentProps<"pre">, "className"> & {
-  sx?: Sx
-  wrap?: boolean
-  lineNumbers?: boolean
-  startLine?: number
+  sx?: Sx | undefined
+  wrap?: boolean | undefined
+  lineNumbers?: boolean | undefined
+  startLine?: number | undefined
 }) {
   return (
     <pre
@@ -159,8 +161,8 @@ function CodeBlockLine({
   children,
   ...props
 }: Omit<React.ComponentProps<"span">, "className"> & {
-  sx?: Sx
-  variant?: "default" | "added" | "removed" | "highlighted"
+  sx?: Sx | undefined
+  variant?: "default" | "added" | "removed" | "highlighted" | undefined
 }) {
   // An empty line holds a newline so copying a selection keeps blank lines.
   const empty =

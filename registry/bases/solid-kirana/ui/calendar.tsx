@@ -157,57 +157,70 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * content.
  */
 function Calendar<Mode extends CalendarMode = "single">(props: {
-  mode?: Mode
+  mode?: Mode | undefined
   /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
-  selected?: Selected<Mode>
-  onSelectedChange?: (details: { selected: Selected<Mode> }) => void
+  selected?: Selected<Mode> | undefined
+  onSelectedChange?:
+    | ((details: { selected: Selected<Mode> }) => void)
+    | undefined
   /** A chosen day pressed again stays chosen; without it, as react-day-picker, it is taken away. */
-  required?: boolean
+  required?: boolean | undefined
   /** The month shown first, while `month` is not given. */
-  defaultMonth?: Date
-  month?: Date
-  onMonthChange?: (details: { month: Date }) => void
-  numberOfMonths?: number
+  defaultMonth?: Date | undefined
+  month?: Date | undefined
+  onMonthChange?: ((details: { month: Date }) => void) | undefined
+  numberOfMonths?: number | undefined
   /** With several months: Previous and Next turn them all. */
-  pagedNavigation?: boolean
-  captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years"
-  disabled?: Matcher | Matcher[]
+  pagedNavigation?: boolean | undefined
+  captionLayout?:
+    | "label"
+    | "dropdown"
+    | "dropdown-months"
+    | "dropdown-years"
+    | undefined
+  disabled?: Matcher | Matcher[] | undefined
   /** Named days, and the classes they take (`modifiersClassNames`). */
-  modifiers?: Record<string, Matcher | Matcher[]>
-  modifiersClassNames?: Record<string, string>
-  showOutsideDays?: boolean
-  showWeekNumber?: boolean
+  modifiers?: Record<string, Matcher | Matcher[]> | undefined
+  modifiersClassNames?: Record<string, string> | undefined
+  showOutsideDays?: boolean | undefined
+  showWeekNumber?: boolean | undefined
   /** Always six weeks, so the height holds from month to month. */
-  fixedWeeks?: boolean
-  buttonVariant?: ButtonVariants["variant"]
+  fixedWeeks?: boolean | undefined
+  buttonVariant?: ButtonVariants["variant"] | undefined
   /** A BCP 47 tag; `en-US` by default. */
-  locale?: string
+  locale?: string | undefined
   /**
    * The week's first day, 0 for Sunday: day-picker reads it from its locale, which is a tag here,
    * so it is given to the calendar as the tag's `fw` extension.
    */
-  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined
   /**
    * The calendar system for a locale's identifier, as `@internationalized/date`'s
    * `createCalendar` (Persian for `fa-IR`): React DayPicker's add-on calendars.
    */
-  createCalendar?: (identifier: CalendarIdentifier) => CalendarSystem
-  dir?: "ltr" | "rtl"
+  createCalendar?:
+    | ((identifier: CalendarIdentifier) => CalendarSystem)
+    | undefined
+  dir?: "ltr" | "rtl" | undefined
   /**
    * React DayPicker's formatters: the month dropdown's names, and the weekdays' (two letters of
    * each by default, as date-fns' `cccccc` in English; a date-fns locale carries its own, which a
    * BCP 47 tag does not).
    */
-  formatters?: {
-    formatMonthDropdown?: (date: Date) => string
-    formatWeekdayName?: (date: Date) => string
-  }
+  formatters?:
+    | {
+        formatMonthDropdown?: ((date: Date) => string) | undefined
+        formatWeekdayName?: ((date: Date) => string) | undefined
+      }
+    | undefined
   /** A day's button content, given its date. */
-  day?: (
-    ...args: [{ date: Date; value: IsoDate; outside: boolean }]
-  ) => JSX.Element
-  class?: string
-  sx?: Sx
+  day?:
+    | ((
+        ...args: [{ date: Date; value: IsoDate; outside: boolean }]
+      ) => JSX.Element)
+    | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -660,13 +673,15 @@ function CalendarDay(props: {
   second: boolean
   /** Focused as react-day-picker's `focused`: the day that has the focus. */
   focused: boolean
-  locale?: string
-  modifierClass?: string
+  locale?: string | undefined
+  modifierClass?: string | undefined
   onFocused: (on: boolean) => void
   /** The day's button content, given its date: the calendar's own, or the caller's `day`. */
-  children?: (
-    ...args: [{ date: Date; value: IsoDate; outside: boolean }]
-  ) => JSX.Element
+  children?:
+    | ((
+        ...args: [{ date: Date; value: IsoDate; outside: boolean }]
+      ) => JSX.Element)
+    | undefined
 }) {
   const date = () => fromIso(props.day.date)
   const range = () => props.mode === "range"

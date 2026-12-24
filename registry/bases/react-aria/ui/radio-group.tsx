@@ -14,7 +14,7 @@ import { radioGroup } from "../../../styles/radio-group.styles"
 function RadioGroup({
   sx,
   ...props
-}: Omit<RadioGroupProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<RadioGroupProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <RadioGroupPrimitive
       data-slot="radio-group"
@@ -28,7 +28,7 @@ function RadioGroupItem({
   sx,
   children,
   ...props
-}: Omit<RadioProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<RadioProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <RadioPrimitive
       data-slot="radio-group-item"

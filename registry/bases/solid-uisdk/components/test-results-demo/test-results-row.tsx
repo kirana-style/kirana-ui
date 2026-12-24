@@ -16,8 +16,8 @@ import type { Test, ToolPart } from "./types"
 export function TestResultsRow(props: {
   part: ToolPart
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   function countTests(tests: Test[]) {

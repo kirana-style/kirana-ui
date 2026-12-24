@@ -142,7 +142,7 @@ type GroupChatItem =
       id: string
       type: "event"
       text: string
-      scrollAnchor?: boolean
+      scrollAnchor?: boolean | undefined
     }
   | {
       id: string
@@ -150,7 +150,7 @@ type GroupChatItem =
       sender: string
       role: "assistant" | "participant"
       text: string
-      scrollAnchor?: boolean
+      scrollAnchor?: boolean | undefined
     }
 
 export default function MessageScrollerGroupChat() {
@@ -294,7 +294,7 @@ function GroupChatMarker({
   scrollAnchor = false,
 }: {
   item: Extract<GroupChatItem, { type: "event" }>
-  scrollAnchor?: boolean
+  scrollAnchor?: boolean | undefined
 }) {
   return (
     <MessageScrollerItem scrollAnchor={scrollAnchor}>

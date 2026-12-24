@@ -30,7 +30,7 @@ function Menubar({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <MenubarPrimitive
@@ -61,7 +61,7 @@ function MenubarTrigger({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof DropdownMenuTrigger>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DropdownMenuTrigger
@@ -118,8 +118,8 @@ function MenubarCheckboxItem({
   React.ComponentProps<typeof MenuPrimitive.CheckboxItem>,
   "className"
 > & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.CheckboxItem
@@ -164,8 +164,8 @@ function MenubarRadioItem({
   inset,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.RadioItem>, "className"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.RadioItem

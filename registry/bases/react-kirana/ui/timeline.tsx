@@ -6,7 +6,7 @@ import { timeline } from "../../../styles/timeline.styles"
 type El<T extends keyof React.JSX.IntrinsicElements = "div"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type TimelineMarkerVariants = NonNullable<Parameters<typeof timeline.marker>[0]>
 
 function Timeline({
@@ -15,8 +15,8 @@ function Timeline({
   align = "start",
   ...props
 }: El<"ol"> & {
-  orientation?: "vertical" | "horizontal"
-  align?: "start" | "alternate"
+  orientation?: "vertical" | "horizontal" | undefined
+  align?: "start" | "alternate" | undefined
 }) {
   return (
     <ol
@@ -34,7 +34,7 @@ function TimelineItem({
   connector = true,
   children,
   ...props
-}: El<"li"> & { connector?: boolean }) {
+}: El<"li"> & { connector?: boolean | undefined }) {
   return (
     <li data-slot="timeline-item" {...props} sx={[timeline.item, sx]}>
       {children}

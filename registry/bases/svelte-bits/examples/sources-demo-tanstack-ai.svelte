@@ -91,8 +91,8 @@
     "name" | "input" | "output"
   > & {
     name: "searchWeb"
-    input?: { query: string }
-    output?: { sources: Source[] }
+    input?: { query: string } | undefined
+    output?: { sources: Source[] } | undefined
   }
 
   const sourcesOf = (message: UIMessage) =>

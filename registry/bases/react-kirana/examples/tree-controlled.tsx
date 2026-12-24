@@ -27,7 +27,7 @@ const styles = {
   actions: css({ display: "flex", gap: space[2] }),
 }
 
-type Node = { name: string; children?: Node[] }
+type Node = { name: string; children?: Node[] | undefined }
 
 const DOCS: Node[] = [
   {
@@ -59,7 +59,13 @@ function branches(nodes: Node[], parent = ""): string[] {
   )
 }
 
-function Nodes({ nodes, parent = "" }: { nodes: Node[]; parent?: string }) {
+function Nodes({
+  nodes,
+  parent = "",
+}: {
+  nodes: Node[]
+  parent?: string | undefined
+}) {
   return nodes.map((node) => {
     const value = `${parent}${node.name}`
     return (

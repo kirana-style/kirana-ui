@@ -8,7 +8,7 @@
   }: {
     /** Each of its group's items, as Base UI's collection calls its children with each. */
     // oxlint-disable-next-line no-explicit-any
-    children?: Snippet<[{ item: any; index: number }]>
+    children?: Snippet<[{ item: any; index: number }]> | undefined
   } = $props()
 
   const items = useComboboxGroup()

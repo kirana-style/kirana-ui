@@ -37,8 +37,8 @@ import type { Sx } from "@kirana-style/core"
 import type { ChartConfig } from "../../../ui/chart"
 
 export function ChartAreaInteractive(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

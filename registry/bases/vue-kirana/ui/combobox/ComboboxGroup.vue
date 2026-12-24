@@ -8,7 +8,7 @@ import { COMBOBOX_GROUP } from "./context"
 defineOptions({ inheritAttrs: false })
 
 /** Base UI's Group, whose `items` its collection renders. */
-const { items } = defineProps<{ items?: readonly unknown[] }>()
+const { items } = defineProps<{ items?: readonly unknown[] | undefined }>()
 const { sx, attrs } = useSx()
 provide(
   COMBOBOX_GROUP,

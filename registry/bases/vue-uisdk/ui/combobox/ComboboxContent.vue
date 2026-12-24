@@ -21,12 +21,12 @@ const {
   alignOffset = 0,
   anchor,
 } = defineProps<{
-  side?: BaseSide
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?: BaseSide | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   /** Base UI's anchor; without it, the chips, the input's group or the trigger. */
-  anchor?: { value: HTMLElement | null } | HTMLElement | null
+  anchor?: { value: HTMLElement | null } | HTMLElement | null | undefined
 }>()
 const { sx, attrs } = useSx()
 

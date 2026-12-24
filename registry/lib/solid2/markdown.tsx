@@ -34,7 +34,7 @@ function attributes(props: Record<string, unknown>) {
 
 function MarkdownNode(props: {
   node: MarkdownTree
-  components?: MarkdownComponents
+  components?: MarkdownComponents | undefined
 }): JSX.Element {
   // Keyed: a node is one string or one element for as long as it is drawn (the tree is built
   // afresh as the source changes), so each branch is handed the value itself, and every read of
@@ -58,7 +58,7 @@ function MarkdownNode(props: {
 
 function MarkdownElementNode(props: {
   node: MarkdownElement
-  components?: MarkdownComponents
+  components?: MarkdownComponents | undefined
 }): JSX.Element {
   const children = () => (
     <For each={props.node.children}>
@@ -93,10 +93,10 @@ function MarkdownElementNode(props: {
 
 export function Markdown(props: {
   source: MarkdownInput
-  components?: MarkdownComponents
-  extensions?: RenderOptions["extensions"]
-  highlighter?: RenderOptions["highlighter"]
-  allowHtml?: boolean
+  components?: MarkdownComponents | undefined
+  extensions?: RenderOptions["extensions"] | undefined
+  highlighter?: RenderOptions["highlighter"] | undefined
+  allowHtml?: boolean | undefined
 }) {
   const tree = createMemo(() =>
     markdownTree(props.source, {

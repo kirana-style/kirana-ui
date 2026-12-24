@@ -20,7 +20,7 @@ import {
 import { popupMotion } from "../../../styles/overlay.styles"
 import { select } from "../../../styles/select.styles"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 type RootProps = SelectPrimitive.SelectProps<unknown, boolean | undefined>
 
@@ -35,7 +35,7 @@ function textOf(node: React.ReactNode): string {
     return ""
   if (typeof node === "string" || typeof node === "number") return String(node)
   if (Array.isArray(node)) return node.map(textOf).join("")
-  if (React.isValidElement<{ children?: React.ReactNode }>(node))
+  if (React.isValidElement<{ children?: React.ReactNode | undefined }>(node))
     return textOf(node.props.children)
   return ""
 }
@@ -74,16 +74,18 @@ function Select<Value, Multiple extends boolean | undefined = false>({
   RootProps,
   "items" | "value" | "defaultValue" | "onValueChange" | "multiple"
 > & {
-  items?: BaseItems
-  multiple?: Multiple
-  value?: Multiple extends true ? Value[] : Value
-  defaultValue?: Multiple extends true ? Value[] : Value
-  onValueChange?: (
-    value: Multiple extends true ? Value[] : Value,
-    details: Parameters<NonNullable<RootProps["onValueChange"]>>[1]
-  ) => void
-  itemToStringValue?: (item: Value) => string
-  itemToStringLabel?: (item: Value) => string
+  items?: BaseItems | undefined
+  multiple?: Multiple | undefined
+  value?: (Multiple extends true ? Value[] : Value) | undefined
+  defaultValue?: (Multiple extends true ? Value[] : Value) | undefined
+  onValueChange?:
+    | ((
+        value: Multiple extends true ? Value[] : Value,
+        details: Parameters<NonNullable<RootProps["onValueChange"]>>[1]
+      ) => void)
+    | undefined
+  itemToStringValue?: ((item: Value) => string) | undefined
+  itemToStringLabel?: ((item: Value) => string) | undefined
 }) {
   const list = items
     ? Array.isArray(items)
@@ -159,9 +161,9 @@ function SelectValue({
   "className" | "children" | "placeholder"
 > & {
   /** Base UI's may be a number (a page size); ui-sdk's is text. */
-  placeholder?: string | number
-  sx?: Sx
-  children?: React.ReactNode | ((value: never) => React.ReactNode)
+  placeholder?: string | number | undefined
+  sx?: Sx | undefined
+  children?: React.ReactNode | ((value: never) => React.ReactNode) | undefined
 }) {
   const labels = React.use(Labels)
   const own =
@@ -194,9 +196,9 @@ function SelectTrigger({
 }: Props<
   Omit<React.ComponentProps<typeof SelectPrimitive.SelectTrigger>, "children">
 > & {
-  size?: "sm" | "default"
+  size?: "sm" | "default" | undefined
   // Plain content, as Base UI's trigger takes it: the part adds its icon after it.
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
 }) {
   return (
     <SelectPrimitive.SelectTrigger
@@ -239,8 +241,8 @@ function SelectContent({
 }: Props<
   Omit<React.ComponentProps<typeof SelectPrimitive.SelectContent>, "side">
 > & {
-  alignItemWithTrigger?: boolean
-  side?: BaseSide
+  alignItemWithTrigger?: boolean | undefined
+  side?: BaseSide | undefined
 }) {
   // Base UI's item over the trigger: taken, and not passed on to ui-sdk's option of the same name.
   void alignItemWithTrigger
@@ -275,7 +277,7 @@ function SelectContent({
  * ui-sdk's list part: the list box inside the popup, as Base UI's `List` is. It scrolls, not the
  * popup, so the scroll arrows and the popup's edges stay where they are.
  */
-function SelectList({ children }: { children?: React.ReactNode }) {
+function SelectList({ children }: { children?: React.ReactNode | undefined }) {
   return (
     <>
       <SelectScrollUpButton />
@@ -310,7 +312,7 @@ function SelectItem({
 }: Omit<
   React.ComponentProps<typeof SelectPrimitive.SelectItem>,
   "className" | "children"
-> & { sx?: Sx; children?: React.ReactNode }) {
+> & { sx?: Sx | undefined; children?: React.ReactNode | undefined }) {
   return (
     <SelectPrimitive.SelectItem
       {...props}

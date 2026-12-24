@@ -23,11 +23,11 @@
     ...rest
   }: {
     value: string
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    asChild?: ToggleGroupItemProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    asChild?: ToggleGroupItemProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

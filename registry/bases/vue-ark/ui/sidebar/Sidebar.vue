@@ -20,10 +20,10 @@ const {
   collapsible = "offcanvas",
   dir,
 } = defineProps<{
-  side?: "left" | "right"
-  variant?: "sidebar" | "floating" | "inset"
-  collapsible?: "offcanvas" | "icon" | "none"
-  dir?: "ltr" | "rtl"
+  side?: "left" | "right" | undefined
+  variant?: "sidebar" | "floating" | "inset" | undefined
+  collapsible?: "offcanvas" | "icon" | "none" | undefined
+  dir?: "ltr" | "rtl" | undefined
 }>()
 const { sx, attrs } = useSx()
 const { isMobile, state, openMobile, setOpenMobile } = useSidebar()

@@ -13,9 +13,9 @@ import {
 defineOptions({ inheritAttrs: false })
 
 const { value, defaultChecked, inset } = defineProps<{
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
 }>()
 // `null` while the caller keeps none, as Ark UI's part types it.
 const checked = defineModel<boolean | null>("checked", { default: null })

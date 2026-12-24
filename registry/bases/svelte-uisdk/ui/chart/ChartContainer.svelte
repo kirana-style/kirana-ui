@@ -33,15 +33,15 @@
     // `any`: a caller's definition is of its own data, which `unknown` would refuse.
     // oxlint-disable-next-line no-explicit-any
     definition: DomChartDefinition<any, any, any>
-    aspectRatio?: number
-    height?: number
-    initialWidth?: number
+    aspectRatio?: number | undefined
+    height?: number | undefined
+    initialWidth?: number | undefined
     ariaLabel: string
     /** The tooltip's body: a `ChartTooltipContent`. */
-    tooltip?: Snippet
+    tooltip?: Snippet | undefined
     /** The legend under the chart: a `ChartLegendContent`. */
-    legend?: Snippet
-    class?: ClassValue | null
+    legend?: Snippet | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -20,13 +20,13 @@
     children,
     ...rest
   }: {
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    defaultPressed?: boolean
-    pressed?: boolean
-    onPressedChange?: (pressed: boolean) => void
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    defaultPressed?: boolean | undefined
+    pressed?: boolean | undefined
+    onPressedChange?: ((pressed: boolean) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -17,10 +17,10 @@
     | "tinted"
     | "outline"
     | "ghost"
-    | "destructive"
-    align?: "start" | "end"
-    class?: ClassValue | null
-    children?: Snippet
+    | "destructive" | undefined
+    align?: "start" | "end" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

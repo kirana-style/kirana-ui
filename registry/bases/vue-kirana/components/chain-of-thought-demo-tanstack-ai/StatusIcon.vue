@@ -14,7 +14,7 @@ const styles = {
   }),
 }
 
-defineProps<{ status?: Status }>()
+defineProps<{ status?: Status | undefined }>()
 </script>
 
 <template>

@@ -15,7 +15,7 @@ type Tag = keyof JSX.IntrinsicElements
  * `class` (Solid 2's elements take any class value). `lib/solid2/uisdk-part.tsx` has the same.
  */
 export type AsChildProps = Omit<JSX.HTMLAttributes<any>, "class"> & {
-  class?: string
+  class?: string | undefined
 }
 
 /**
@@ -35,7 +35,7 @@ export function asRender<T extends Tag>(asChild: AsChild<T> | undefined) {
 
 /** `as` with the props it is given, or the caller's own element through `asChild`. */
 export function Element<T extends Tag>(
-  props: { as: T; asChild?: AsChild<T> } & Record<string, unknown>
+  props: { as: T; asChild?: AsChild<T> | undefined } & Record<string, unknown>
 ) {
   const rest = omit(props, "as", "asChild")
   return (

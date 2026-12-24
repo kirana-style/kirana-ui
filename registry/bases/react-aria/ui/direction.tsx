@@ -5,7 +5,7 @@ import { I18nProvider, useLocale } from "react-aria-components"
 
 function DirectionProvider(
   props: React.ComponentProps<typeof I18nProvider> & {
-    direction?: "ltr" | "rtl"
+    direction?: "ltr" | "rtl" | undefined
   }
 ) {
   // For compatibility with Radix / Base UI, if only a `direction` is provided and not a `locale`,

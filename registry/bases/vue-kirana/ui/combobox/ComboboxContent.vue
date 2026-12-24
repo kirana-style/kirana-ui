@@ -17,10 +17,10 @@ const {
   alignOffset = 0,
   anchor,
 } = defineProps<{
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   anchor?: any
 }>()
 const { sx, attrs } = useSx()

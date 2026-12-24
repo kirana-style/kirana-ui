@@ -37,7 +37,7 @@ import { popupMotion } from "../../../styles/overlay.styles"
 import { select } from "../../../styles/select.styles"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 
-type WithSx<P> = Omit<P, "className" | "style"> & { sx?: Sx }
+type WithSx<P> = Omit<P, "className" | "style"> & { sx?: Sx | undefined }
 
 function Select<T extends object, M extends "single" | "multiple" = "single">({
   sx,
@@ -93,9 +93,9 @@ function SelectTrigger({
   React.ComponentProps<typeof ButtonPrimitive>,
   "children" | "className" | "style"
 > & {
-  children?: React.ReactNode
-  size?: "sm" | "default"
-  sx?: Sx
+  children?: React.ReactNode | undefined
+  size?: "sm" | "default" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ButtonPrimitive
@@ -127,7 +127,7 @@ function SelectContent({
 }: Omit<
   React.ComponentProps<typeof PopoverPrimitive>,
   "className" | "style" | "children"
-> & { sx?: Sx; children?: React.ReactNode }) {
+> & { sx?: Sx | undefined; children?: React.ReactNode | undefined }) {
   return (
     <SelectPopover
       sx={sx}
@@ -151,7 +151,7 @@ function SelectPopover({
 }: Omit<
   React.ComponentProps<typeof PopoverPrimitive>,
   "className" | "style" | "children"
-> & { sx?: Sx; children?: React.ReactNode }) {
+> & { sx?: Sx | undefined; children?: React.ReactNode | undefined }) {
   return (
     <PopoverPrimitive
       data-slot="select-content"
@@ -272,7 +272,7 @@ function SelectInput({ sx, ...props }: WithSx<SearchFieldProps>) {
 function SelectEmpty({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="select-empty" {...props} sx={[select.empty, sx]} />
 }
 

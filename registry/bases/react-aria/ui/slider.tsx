@@ -16,7 +16,7 @@ type SliderValue = number | number[]
 type SliderProps<T extends SliderValue = SliderValue> = Omit<
   SliderPrimitiveProps<T>,
   "className" | "style"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Slider<T extends SliderValue = SliderValue>({
   sx,

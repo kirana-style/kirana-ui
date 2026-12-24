@@ -17,10 +17,10 @@
     children,
     ...rest
   }: {
-    side?: "top" | "right" | "bottom" | "left"
-    showCloseButton?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    side?: "top" | "right" | "bottom" | "left" | undefined
+    showCloseButton?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

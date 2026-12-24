@@ -14,7 +14,8 @@ const { variant = "default", align = "start" } = defineProps<{
     | "outline"
     | "ghost"
     | "destructive"
-  align?: "start" | "end"
+    | undefined
+  align?: "start" | "end" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

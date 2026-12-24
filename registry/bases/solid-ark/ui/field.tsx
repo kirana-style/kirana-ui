@@ -7,10 +7,10 @@ import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 
 function Field(props: {
-  orientation?: "vertical" | "horizontal" | "responsive"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  orientation?: "vertical" | "horizontal" | "responsive" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -31,9 +31,9 @@ function Field(props: {
 }
 
 function FieldContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -49,9 +49,9 @@ function FieldContent(props: {
 }
 
 function FieldDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -67,10 +67,10 @@ function FieldDescription(props: {
 }
 
 function FieldError(props: {
-  errors?: Array<{ message?: string } | undefined>
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  errors?: Array<{ message?: string | undefined } | undefined> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["errors", "class", "sx", "children"])
@@ -109,9 +109,9 @@ function FieldError(props: {
 }
 
 function FieldGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -127,9 +127,9 @@ function FieldGroup(props: {
 }
 
 function FieldLabel(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -146,10 +146,10 @@ function FieldLabel(props: {
 }
 
 function FieldLegend(props: {
-  variant?: "legend" | "label"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "legend" | "label" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -169,9 +169,9 @@ function FieldLegend(props: {
 }
 
 function FieldSeparator(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -193,9 +193,9 @@ function FieldSeparator(props: {
 }
 
 function FieldSet(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -211,9 +211,9 @@ function FieldSet(props: {
 }
 
 function FieldTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

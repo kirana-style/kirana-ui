@@ -21,17 +21,19 @@ function RadioGroup<Value = unknown>({
   React.ComponentProps<typeof RadioGroupPrimitive.Root<Value>>,
   "className" | "onValueChange"
 > & {
-  onValueChange?: (
-    value: Value,
-    details: Parameters<
-      NonNullable<
-        React.ComponentProps<
-          typeof RadioGroupPrimitive.Root<Value>
-        >["onValueChange"]
-      >
-    >[1]
-  ) => void
-  sx?: Sx
+  onValueChange?:
+    | ((
+        value: Value,
+        details: Parameters<
+          NonNullable<
+            React.ComponentProps<
+              typeof RadioGroupPrimitive.Root<Value>
+            >["onValueChange"]
+          >
+        >[1]
+      ) => void)
+    | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <RadioGroupPrimitive.Root<Value>
@@ -50,7 +52,7 @@ function RadioGroupItem({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof RadioGroupPrimitive.Item>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <RadioGroupPrimitive.Item

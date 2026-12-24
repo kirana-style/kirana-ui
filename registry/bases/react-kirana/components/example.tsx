@@ -3,7 +3,9 @@ import * as React from "react"
 import type { Sx } from "../../../lib/sx"
 import { example } from "../../../styles/example.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function ExampleWrapper({ sx, ...props }: El) {
   return (
@@ -20,8 +22,8 @@ function Example({
   containerSx,
   ...props
 }: El & {
-  title?: string
-  containerSx?: Sx
+  title?: string | undefined
+  containerSx?: Sx | undefined
 }) {
   return (
     <div data-slot="example" {...props} sx={[example.root, containerSx]}>

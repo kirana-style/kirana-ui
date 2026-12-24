@@ -272,7 +272,12 @@ function onKeydown(event: KeyboardEvent) {
 
 type Step =
   | { kind: "reasoning"; text: string; running: boolean }
-  | { kind: "tool"; command?: string; result?: string; failed: boolean }
+  | {
+      kind: "tool"
+      command?: string | undefined
+      result?: string | undefined
+      failed: boolean
+    }
 
 /** An assistant message's steps, each a reasoning or a command, as its rows draw them. */
 function stepsOf(message: ChatMessage): Step[] {

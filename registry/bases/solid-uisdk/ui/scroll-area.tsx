@@ -16,10 +16,10 @@ import { scrollArea } from "../../../styles/scroll-area.styles"
 
 /** ui-sdk's scroll area: the content in its viewport, with a vertical scrollbar over its edge. */
 function ScrollArea(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -46,10 +46,10 @@ function ScrollArea(props: {
 
 /** A scrollbar, its thumb there while its axis overflows. */
 function ScrollBar(props: {
-  orientation?: "vertical" | "horizontal"
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  orientation?: "vertical" | "horizontal" | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "orientation", "asChild", "class", "sx")

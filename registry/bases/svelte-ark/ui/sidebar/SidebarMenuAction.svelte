@@ -15,10 +15,10 @@
     ...rest
   }: {
   
-    showOnHover?: boolean
-    asChild?: Snippet<[PropsFn<"button">]>
-    class?: ClassValue | null
-    children?: Snippet
+    showOnHover?: boolean | undefined
+    asChild?: Snippet<[PropsFn<"button">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -15,9 +15,9 @@
 
   let { part, result, streaming, defaultOpen }: {
     part: ToolPart
-    result?: ToolResultPart
+    result?: ToolResultPart | undefined
     streaming: boolean
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
   } = $props()
 
   // Tailwind's `spin`.

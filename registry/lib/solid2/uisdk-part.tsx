@@ -18,7 +18,7 @@ type Tag = keyof JSX.IntrinsicElements
 
 /** What `asChild`'s function returns, to spread: its class one string, as a part's `class` takes. */
 export type AsChildProps = Omit<JSX.HTMLAttributes<any>, "class"> & {
-  class?: string
+  class?: string | undefined
 }
 
 /**
@@ -84,9 +84,9 @@ export function UisdkPart(props: {
   /** The registry's slot, shadcn/ui's name, which the styles read. Not `name`, a form field's. */
   slotName: string
   /** The element it renders, as Base UI's part renders it. */
-  tag?: string
+  tag?: string | undefined
   // `any`: an `asChild` typed for any element.
-  asChild?: AsChild<any>
+  asChild?: AsChild<any> | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "part", "slotName", "tag", "asChild")

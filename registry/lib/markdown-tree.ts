@@ -28,7 +28,7 @@ export type MarkdownElement = {
   props: Record<string, unknown>
   children: MarkdownTree[]
   /** Set by `innerHTML` (highlighted code, raw HTML when allowed). */
-  html?: string
+  html?: string | undefined
 }
 export type MarkdownTree = MarkdownElement | string | null
 

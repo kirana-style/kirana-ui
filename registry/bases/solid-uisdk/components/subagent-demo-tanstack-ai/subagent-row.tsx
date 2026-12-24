@@ -15,8 +15,8 @@ import type { AgentPart } from "./types"
 export function SubagentRow(props: {
   part: AgentPart
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

@@ -34,11 +34,11 @@ import { InputGroup, InputGroupAddon } from "./input-group"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Command(props: {
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ shouldFilter: true } as const, props)
@@ -61,12 +61,12 @@ function Command(props: {
 }
 
 function CommandDialog(props: {
-  title?: string
-  description?: string
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  title?: string | undefined
+  description?: string | undefined
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -108,9 +108,9 @@ function CommandDialog(props: {
  * announced when it appears: until then it carries no slot and no style.
  */
 function CommandEmpty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -138,10 +138,10 @@ function CommandEmpty(props: {
 
 /** A group with no match leaves the list, as cmdk's. Its heading is cmdk's, with no slot. */
 function CommandGroup(props: {
-  heading?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  heading?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "heading", "class", "sx", "children")
@@ -173,8 +173,8 @@ function CommandGroup(props: {
 }
 
 function CommandInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -209,13 +209,13 @@ function CommandInput(props: {
 
 function CommandItem(props: {
   /** What it is matched by and known as; its text, as cmdk's, when not given. */
-  value?: string
-  keywords?: string[]
-  disabled?: boolean
-  onSelect?: (value: string) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  keywords?: string[] | undefined
+  disabled?: boolean | undefined
+  onSelect?: ((value: string) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -268,9 +268,9 @@ function CommandItem(props: {
 }
 
 function CommandList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -291,8 +291,8 @@ function CommandList(props: {
 
 /** Hidden while something is typed, as cmdk's: ui-sdk's composed separators hide while it filters. */
 function CommandSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -309,9 +309,9 @@ function CommandSeparator(props: {
 }
 
 function CommandShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

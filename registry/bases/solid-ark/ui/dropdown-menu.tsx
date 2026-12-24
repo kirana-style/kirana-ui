@@ -63,11 +63,11 @@ const PlacementContext = createContext<(placement: PlacementProps) => void>()
 
 function DropdownMenu(props: {
   /** Ark's own placement, over what the content asks for. */
-  positioning?: MenuRootProps["positioning"]
-  children?: JSX.Element
+  positioning?: MenuRootProps["positioning"] | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, [
     "positioning",
@@ -94,17 +94,17 @@ function DropdownMenu(props: {
 }
 
 function DropdownMenuCheckboxItem(props: {
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Controlled with `onCheckedChange`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-  checked?: boolean | null
+  checked?: boolean | null | undefined
   /** Ark's change, as a details object: `{ checked }`. */
-  onCheckedChange?: (details: { checked: boolean }) => void
-  asChild?: MenuCheckboxItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+  asChild?: MenuCheckboxItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -171,13 +171,20 @@ function DropdownMenuCheckboxItem(props: {
 function DropdownMenuContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -235,10 +242,10 @@ const RadioGroup = createContext<{
 }>()
 
 function DropdownMenuGroup(props: {
-  asChild?: MenuItemGroupProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: MenuItemGroupProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -275,13 +282,13 @@ function DropdownMenuGroup(props: {
 }
 
 function DropdownMenuItem(props: {
-  value?: string
-  inset?: boolean
-  variant?: "default" | "destructive"
-  asChild?: MenuItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  asChild?: MenuItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -313,11 +320,11 @@ function DropdownMenuItem(props: {
 }
 
 function DropdownMenuLabel(props: {
-  inset?: boolean
-  asChild?: MenuItemGroupLabelProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: MenuItemGroupLabelProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -338,9 +345,9 @@ function DropdownMenuLabel(props: {
 }
 
 function DropdownMenuPortal(props: {
-  children?: JSX.Element
-  sx?: Sx
-  class?: string
+  children?: JSX.Element | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["children", "sx", "class"])
   // Upstream's portal around the content. The content here teleports itself to `<body>`, so this only
@@ -349,10 +356,10 @@ function DropdownMenuPortal(props: {
 }
 
 function DropdownMenuRadioGroup(props: {
-  asChild?: MenuRadioItemGroupProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: MenuRadioItemGroupProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -385,11 +392,11 @@ function DropdownMenuRadioGroup(props: {
 
 function DropdownMenuRadioItem(props: {
   value: string
-  inset?: boolean
-  asChild?: MenuRadioItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: MenuRadioItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -429,8 +436,8 @@ function DropdownMenuRadioItem(props: {
 }
 
 function DropdownMenuSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -454,9 +461,9 @@ function DropdownMenuSeparator(props: {
 }
 
 function DropdownMenuShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -473,11 +480,11 @@ function DropdownMenuShortcut(props: {
 
 function DropdownMenuSub(props: {
   /** Ark's own placement, over what the content asks for. */
-  positioning?: MenuRootProps["positioning"]
-  children?: JSX.Element
+  positioning?: MenuRootProps["positioning"] | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, [
     "positioning",
@@ -508,13 +515,20 @@ function DropdownMenuSub(props: {
 function DropdownMenuSubContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -562,11 +576,11 @@ function DropdownMenuSubContent(props: {
 }
 
 function DropdownMenuSubTrigger(props: {
-  inset?: boolean
-  asChild?: MenuTriggerItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: MenuTriggerItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -601,10 +615,10 @@ function DropdownMenuSubTrigger(props: {
 }
 
 function DropdownMenuTrigger(props: {
-  asChild?: MenuTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: MenuTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

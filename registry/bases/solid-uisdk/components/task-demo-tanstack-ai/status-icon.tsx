@@ -3,7 +3,11 @@ import { IconPlaceholder } from "../../ui/icon-placeholder"
 import type { Sx } from "@kirana-style/core"
 import type { Status } from "./types"
 
-export function StatusIcon(props: { status: Status; sx?: Sx; class?: string }) {
+export function StatusIcon(props: {
+  status: Status
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const local = props
   const spin = keyframes({ to: { transform: "rotate(360deg)" } })
 

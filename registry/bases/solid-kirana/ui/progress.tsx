@@ -8,11 +8,11 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 function Progress(props: {
-  value?: number | null
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: number | null | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -35,10 +35,10 @@ function Progress(props: {
 }
 
 function ProgressIndicator(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -56,10 +56,10 @@ function ProgressIndicator(props: {
 }
 
 function ProgressLabel(props: {
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -77,10 +77,10 @@ function ProgressLabel(props: {
 }
 
 function ProgressTrack(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -102,10 +102,10 @@ function ProgressTrack(props: {
  * UI's value part takes a function for other content, which is handed the children.
  */
 function ProgressValue(props: {
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

@@ -35,16 +35,16 @@ const DrawerContext = createContext<DrawerContext>()
  * the primitives' own, which write Base UI's variables for the styles.
  */
 function Drawer(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  modal?: boolean
-  showSwipeHandle?: boolean
-  snapPoints?: (number | string)[]
-  swipeDirection?: SwipeDirection
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  modal?: boolean | undefined
+  showSwipeHandle?: boolean | undefined
+  snapPoints?: (number | string)[] | undefined
+  swipeDirection?: SwipeDirection | undefined
   /** Base UI's name for staying open on a click outside. */
-  disablePointerDismissal?: boolean
-  children?: JSX.Element
+  disablePointerDismissal?: boolean | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   // The first value only, as Base UI's `defaultOpen`.
@@ -85,9 +85,9 @@ function Drawer(props: {
 }
 
 function DrawerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -131,10 +131,10 @@ function DrawerContent(props: {
 }
 
 function DrawerClose(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -151,9 +151,9 @@ function DrawerClose(props: {
 }
 
 function DrawerDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -169,9 +169,9 @@ function DrawerDescription(props: {
 }
 
 function DrawerFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -187,9 +187,9 @@ function DrawerFooter(props: {
 }
 
 function DrawerHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -205,9 +205,9 @@ function DrawerHeader(props: {
 }
 
 function DrawerOverlay(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -222,8 +222,8 @@ function DrawerOverlay(props: {
 }
 
 function DrawerSwipeHandle(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -238,10 +238,10 @@ function DrawerSwipeHandle(props: {
 }
 
 function DrawerTitle(props: {
-  asChild?: AsChild<"h2">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"h2"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -258,10 +258,10 @@ function DrawerTitle(props: {
 }
 
 function DrawerTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

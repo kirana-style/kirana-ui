@@ -30,7 +30,7 @@ function Menubar({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <MenubarPrimitive
@@ -61,7 +61,7 @@ function MenubarTrigger({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof DropdownMenuTrigger>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DropdownMenuTrigger
@@ -119,12 +119,12 @@ function MenubarCheckboxItem({
   React.ComponentProps<typeof MenuPrimitive.MenuCheckboxItem>,
   "className" | "children" | "value"
 > & {
-  value?: string
-  inset?: boolean
-  sx?: Sx
-} & { children?: React.ReactNode } & {
+  value?: string | undefined
+  inset?: boolean | undefined
+  sx?: Sx | undefined
+} & { children?: React.ReactNode | undefined } & {
   /** Base UI's name for ui-sdk's `closeOnSelect`. */
-  closeOnClick?: boolean
+  closeOnClick?: boolean | undefined
 }) {
   // Base UI's item needs no value; ui-sdk's names it within the menu.
   const id = React.useId()
@@ -179,11 +179,11 @@ function MenubarRadioItem({
   React.ComponentProps<typeof MenuPrimitive.MenuRadioItem>,
   "className" | "children"
 > & {
-  inset?: boolean
-  sx?: Sx
-} & { children?: React.ReactNode } & {
+  inset?: boolean | undefined
+  sx?: Sx | undefined
+} & { children?: React.ReactNode | undefined } & {
   /** Base UI's name for ui-sdk's `closeOnSelect`. */
-  closeOnClick?: boolean
+  closeOnClick?: boolean | undefined
 }) {
   return (
     <MenuPrimitive.MenuRadioItem

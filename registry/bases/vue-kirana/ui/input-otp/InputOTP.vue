@@ -18,15 +18,15 @@ const {
   type = "alphanumeric",
 } = defineProps<{
   maxLength: number
-  defaultValue?: string
-  type?: "numeric" | "alphabetic" | "alphanumeric"
+  defaultValue?: string | undefined
+  type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
 }>()
 const model = defineModel<string | undefined>({ default: undefined })
 const { sx, attrs } = useSx()
 
 // The container's height, which the input's font follows (`--root-height`), as `input-otp`
 // measures it.
-const root = ref<{ $el?: HTMLElement } | HTMLElement>()
+const root = ref<{ $el?: HTMLElement | undefined } | HTMLElement>()
 const height = ref(0)
 let observer: ResizeObserver | undefined
 onMounted(() => {

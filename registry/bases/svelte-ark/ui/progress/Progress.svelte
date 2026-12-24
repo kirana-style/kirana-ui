@@ -16,10 +16,10 @@
     children,
     ...rest
   }: {
-    value?: number | null
-    asChild?: ProgressRootProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    value?: number | null | undefined
+    asChild?: ProgressRootProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

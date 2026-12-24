@@ -9,8 +9,8 @@ defineOptions({ inheritAttrs: false })
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 const { isActive = false, size = "icon" } = defineProps<{
-  isActive?: boolean
-  size?: ButtonVariants["size"]
+  isActive?: boolean | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -11,15 +11,15 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 type ButtonProps = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "class"> &
   ButtonVariants & {
-    class?: string
-    sx?: Sx
+    class?: string | undefined
+    sx?: Sx | undefined
     /**
      * `false` where a part renders the button as an element whose content its own caller writes
      * (Pagination's link): React's renders that content outside the Button, so it has no label.
      */
-    labelText?: boolean
+    labelText?: boolean | undefined
     /** Ark's: the one child element takes the button's props. */
-    asChild?: PolymorphicProps<"button">["asChild"]
+    asChild?: PolymorphicProps<"button">["asChild"] | undefined
   }
 
 /**

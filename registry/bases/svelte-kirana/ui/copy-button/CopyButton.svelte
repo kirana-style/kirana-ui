@@ -34,16 +34,16 @@
     ...rest
   }: {
     value: string
-    timeout?: number
-    copyLabel?: string
-    copiedLabel?: string
-    onCopy?: (value: string) => void
-    onError?: () => void
-    variant?: ButtonVariants["variant"]
-    size?: ButtonVariants["size"]
-    class?: ClassValue | null
-    onclick?: (event: MouseEvent) => void
-    children?: Snippet
+    timeout?: number | undefined
+    copyLabel?: string | undefined
+    copiedLabel?: string | undefined
+    onCopy?: ((value: string) => void) | undefined
+    onError?: (() => void) | undefined
+    variant?: ButtonVariants["variant"] | undefined
+    size?: ButtonVariants["size"] | undefined
+    class?: ClassValue | null | undefined
+    onclick?: ((event: MouseEvent) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

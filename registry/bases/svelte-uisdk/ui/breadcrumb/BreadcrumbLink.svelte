@@ -15,9 +15,9 @@
     ...rest
   }: {
 
-    asChild?: Snippet<[PropsFn<"a">]>
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: Snippet<[PropsFn<"a">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

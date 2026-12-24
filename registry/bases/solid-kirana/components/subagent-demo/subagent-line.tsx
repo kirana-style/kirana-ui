@@ -6,8 +6,8 @@ import type { Sx } from "@kirana-style/core"
 export function SubagentLine(props: {
   done: boolean
   running: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const spin = keyframes({ to: { transform: "rotate(360deg)" } })

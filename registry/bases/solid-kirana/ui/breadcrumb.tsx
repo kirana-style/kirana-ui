@@ -10,9 +10,9 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 function Breadcrumb(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -30,8 +30,8 @@ function Breadcrumb(props: {
 }
 
 function BreadcrumbEllipsis(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -57,9 +57,9 @@ function BreadcrumbEllipsis(props: {
 }
 
 function BreadcrumbItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -76,10 +76,10 @@ function BreadcrumbItem(props: {
 }
 
 function BreadcrumbLink(props: {
-  asChild?: AsChild<"a">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"a"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -98,9 +98,9 @@ function BreadcrumbLink(props: {
 }
 
 function BreadcrumbList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -117,9 +117,9 @@ function BreadcrumbList(props: {
 }
 
 function BreadcrumbPage(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -139,9 +139,9 @@ function BreadcrumbPage(props: {
 }
 
 function BreadcrumbSeparator(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

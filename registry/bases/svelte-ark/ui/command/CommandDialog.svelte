@@ -21,11 +21,11 @@
     children,
     ...rest
   }: {
-    title?: string
-    description?: string
-    showCloseButton?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    title?: string | undefined
+    description?: string | undefined
+    showCloseButton?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

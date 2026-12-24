@@ -19,12 +19,12 @@
     ...rest
   }: {
     /** What it is matched by and known as; its text, as cmdk's, when not given. */
-    value?: string
-    keywords?: string[]
-    disabled?: boolean
-    onSelect?: (value: string) => void
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    keywords?: string[] | undefined
+    disabled?: boolean | undefined
+    onSelect?: ((value: string) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

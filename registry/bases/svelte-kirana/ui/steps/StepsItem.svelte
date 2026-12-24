@@ -14,10 +14,10 @@
     children,
     ...rest
   }: {
-    index?: number
-    separator?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    index?: number | undefined
+    separator?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

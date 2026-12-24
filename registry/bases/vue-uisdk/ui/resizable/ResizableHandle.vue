@@ -12,8 +12,8 @@ defineOptions({ inheritAttrs: false })
  * needed. It writes react-resizable-panels' `data-separator`, which the state keys read.
  */
 const { withHandle = false } = defineProps<{
-  id?: string
-  withHandle?: boolean
+  id?: string | undefined
+  withHandle?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -45,7 +45,7 @@
   type CheckpointPart = Omit<
     Extract<UIMessage["parts"][number], { type: "tool-call" }>,
     "name" | "input"
-  > & { name: "saveCheckpoint"; input?: { label: string } }
+  > & { name: "saveCheckpoint"; input?: { label: string } | undefined }
 
   // TanStack AI has no data part: a checkpoint is a call to the agent's checkpoint tool.
   const chat = createScriptedChat()

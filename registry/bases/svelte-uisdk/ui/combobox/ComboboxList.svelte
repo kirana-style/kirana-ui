@@ -13,8 +13,8 @@
     children: row,
     ...rest
   }: {
-    class?: ClassValue | null
-    children?: Snippet<[{ item: any; index: number }]>
+    class?: ClassValue | null | undefined
+    children?: Snippet<[{ item: any; index: number }]> | undefined
     [attribute: string]: unknown
   } = $props()
 

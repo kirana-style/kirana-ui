@@ -11,8 +11,8 @@ defineOptions({ inheritAttrs: false })
 // `v-model:open` and `default-open`, as Reka's, kept here so the panel can enter the page a frame
 // before Reka opens it (`panel.ts`). `unmount-on-hide` false keeps it in the page, `hidden`.
 const { defaultOpen = false, unmountOnHide = true } = defineProps<{
-  defaultOpen?: boolean
-  unmountOnHide?: boolean
+  defaultOpen?: boolean | undefined
+  unmountOnHide?: boolean | undefined
 }>()
 const model = defineModel<boolean | undefined>("open", { default: undefined })
 // `open-change`, as Ark UI's: the new state, for a caller that keeps its own.

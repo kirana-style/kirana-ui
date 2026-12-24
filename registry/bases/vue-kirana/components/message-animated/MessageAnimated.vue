@@ -72,11 +72,11 @@ const {
   sx,
 } = defineProps<{
   message: MessageAnimatedMessage
-  animationPreset?: MessageAnimationPreset
-  assistantVariant?: BubbleVariant
-  scrollAnchor?: boolean
-  userVariant?: BubbleVariant
-  sx?: Sx
+  animationPreset?: MessageAnimationPreset | undefined
+  assistantVariant?: BubbleVariant | undefined
+  scrollAnchor?: boolean | undefined
+  userVariant?: BubbleVariant | undefined
+  sx?: Sx | undefined
 }>()
 
 const user = computed(() => message.role === "user")

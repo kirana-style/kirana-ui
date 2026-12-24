@@ -9,8 +9,8 @@ defineOptions({ inheritAttrs: false })
 // `id`, the two panels it sits between (`"a:b"`), as Vue's Ark UI parts name a handle: Reka finds
 // them by the handle's place, so it is only declared.
 const { withHandle = false } = defineProps<{
-  id?: `${string}:${string}`
-  withHandle?: boolean
+  id?: `${string}:${string}` | undefined
+  withHandle?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

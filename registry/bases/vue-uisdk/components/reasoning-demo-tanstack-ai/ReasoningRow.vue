@@ -19,7 +19,7 @@ const styles = {
 const { defaultOpen } = defineProps<{
   text: string
   running: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }>()
 // Open while it runs, until the reader opens or closes it.
 const open = ref(defaultOpen)

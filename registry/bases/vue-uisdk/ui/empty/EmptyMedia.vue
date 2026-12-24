@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 type MediaVariants = NonNullable<Parameters<typeof empty.media>[0]>
 
 const { variant = "default" } = defineProps<{
-  variant?: MediaVariants["variant"]
+  variant?: MediaVariants["variant"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

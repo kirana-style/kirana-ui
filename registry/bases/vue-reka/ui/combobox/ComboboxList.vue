@@ -6,7 +6,9 @@ import { useCombobox } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-defineSlots<{ default?: (props: { item: any; index: number }) => unknown }>()
+defineSlots<{
+  default?: ((props: { item: any; index: number }) => unknown) | undefined
+}>()
 const { sx, attrs } = useSx()
 const { filtered } = useCombobox()
 </script>

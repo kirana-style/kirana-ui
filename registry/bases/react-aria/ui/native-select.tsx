@@ -9,8 +9,8 @@ type NativeSelectProps = Omit<
   React.ComponentProps<"select">,
   "size" | "className"
 > & {
-  size?: "sm" | "default"
-  sx?: Sx
+  size?: "sm" | "default" | undefined
+  sx?: Sx | undefined
 }
 
 function NativeSelect({ sx, size = "default", ...props }: NativeSelectProps) {
@@ -43,7 +43,9 @@ function NativeSelect({ sx, size = "default", ...props }: NativeSelectProps) {
 function NativeSelectOption({
   sx,
   ...props
-}: Omit<React.ComponentProps<"option">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"option">, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <option
       data-slot="native-select-option"
@@ -56,7 +58,9 @@ function NativeSelectOption({
 function NativeSelectOptGroup({
   sx,
   ...props
-}: Omit<React.ComponentProps<"optgroup">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"optgroup">, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <optgroup
       data-slot="native-select-optgroup"

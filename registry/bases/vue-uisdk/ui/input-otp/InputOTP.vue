@@ -10,7 +10,7 @@ defineOptions({ inheritAttrs: false })
 /** ui-sdk's code input: `max-length`, `v-model` and `default-value` as one string, as Ark UI's part takes them. */
 const { maxLength, defaultValue } = defineProps<{
   maxLength: number
-  defaultValue?: string
+  defaultValue?: string | undefined
 }>()
 const value = defineModel<string | undefined>({ default: undefined })
 const { sx, attrs } = useSx()

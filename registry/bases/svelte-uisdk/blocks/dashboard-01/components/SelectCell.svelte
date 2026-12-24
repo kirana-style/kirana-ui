@@ -11,7 +11,7 @@
   }: {
     checked: boolean | "indeterminate"
     label: string
-    header?: boolean
+    header?: boolean | undefined
     onToggle: (checked: boolean) => void
   } = $props()
 </script>

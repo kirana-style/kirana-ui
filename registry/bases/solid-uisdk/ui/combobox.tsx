@@ -121,20 +121,20 @@ function useAnchor(anchor: Anchor | undefined) {
 }
 
 function Combobox(props: {
-  items?: readonly unknown[]
+  items?: readonly unknown[] | undefined
   defaultValue?: unknown
   /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
   value?: unknown
-  onValueChange?: (details: { value: unknown }) => void
-  multiple?: boolean
-  autoHighlight?: boolean
-  disabled?: boolean
+  onValueChange?: ((details: { value: unknown }) => void) | undefined
+  multiple?: boolean | undefined
+  autoHighlight?: boolean | undefined
+  disabled?: boolean | undefined
   // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
   // oxlint-disable-next-line no-explicit-any
-  itemToStringLabel?: (item: any) => string
+  itemToStringLabel?: ((item: any) => string) | undefined
   // oxlint-disable-next-line no-explicit-any
-  itemToStringValue?: (item: any) => string
-  children?: JSX.Element
+  itemToStringValue?: ((item: any) => string) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -181,12 +181,12 @@ function Combobox(props: {
 }
 
 function ComboboxChip(props: {
-  showRemove?: boolean
+  showRemove?: boolean | undefined
   /** The chip's item, which its remove button takes out of the selection. */
   value?: unknown
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ showRemove: true } as const, props)
@@ -228,9 +228,9 @@ function ComboboxChip(props: {
 }
 
 function ComboboxChips(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -252,9 +252,9 @@ function ComboboxChips(props: {
 }
 
 function ComboboxChipsInput(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -271,8 +271,8 @@ function ComboboxChipsInput(props: {
 
 /** ui-sdk's clear, drawn as the InputGroup's button. */
 function ComboboxClear(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -307,7 +307,7 @@ function ComboboxClear(props: {
 function ComboboxCollection(props: {
   /** Each of its group's matching items. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (entry: { item: any; index: number }) => JSX.Element
+  children?: ((entry: { item: any; index: number }) => JSX.Element) | undefined
 }) {
   const items = useContext(ComboboxGroupContext)
   // Each entry's index is a getter, read where the caller uses it: it follows the
@@ -338,15 +338,15 @@ const ROOM: JSX.CSSProperties = {
  * join the content's.
  */
 function ComboboxContent(props: {
-  side?: BaseSide
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?: BaseSide | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   /** Base UI's anchor (`useComboboxAnchor`'s); without it, the chips, the input's group or the trigger. */
-  anchor?: { current: HTMLElement | null } | HTMLElement | null
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  anchor?: { current: HTMLElement | null } | HTMLElement | null | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -413,9 +413,9 @@ function ComboboxContent(props: {
 }
 
 function ComboboxEmpty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -434,11 +434,11 @@ function ComboboxEmpty(props: {
 
 /** Base UI's group `items`, which its collection draws. */
 function ComboboxGroup(props: {
-  items?: readonly unknown[]
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  items?: readonly unknown[] | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "items", "class", "sx", "children")
@@ -458,12 +458,12 @@ function ComboboxGroup(props: {
 }
 
 function ComboboxInput(props: {
-  disabled?: boolean
-  showTrigger?: boolean
-  showClear?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  disabled?: boolean | undefined
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -540,10 +540,10 @@ function ComboboxInput(props: {
 /** Base UI's `value`: the item itself, as the combobox's `items` hold it. */
 function ComboboxItem(props: {
   value: unknown
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -587,10 +587,10 @@ function ComboboxItem(props: {
 }
 
 function ComboboxLabel(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -612,12 +612,12 @@ function ComboboxLabel(props: {
  * ui-sdk hides those that do not match what is typed.
  */
 function ComboboxList(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** Each item, as Base UI's list calls its children with each. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (entry: { item: any; index: number }) => JSX.Element
+  children?: ((entry: { item: any; index: number }) => JSX.Element) | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -645,8 +645,8 @@ function ComboboxList(props: {
 }
 
 function ComboboxSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -667,13 +667,15 @@ function ComboboxSeparator(props: {
  * trigger places it.
  */
 function ComboboxTrigger(props: {
-  asChild?: (
-    props: (userProps?: Record<string, unknown>) => Record<string, unknown>,
-    chevron: () => JSX.Element
-  ) => JSX.Element
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?:
+    | ((
+        props: (userProps?: Record<string, unknown>) => Record<string, unknown>,
+        chevron: () => JSX.Element
+      ) => JSX.Element)
+    | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -737,7 +739,7 @@ const list = (value: unknown): unknown[] =>
 function ComboboxValue(props: {
   /** Given the selected items, as Base UI's value calls its children. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (values: any[]) => JSX.Element
+  children?: ((values: any[]) => JSX.Element) | undefined
 }) {
   return (
     <UisdkComboboxValue>

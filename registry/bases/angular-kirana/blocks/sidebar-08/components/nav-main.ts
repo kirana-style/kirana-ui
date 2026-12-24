@@ -119,11 +119,13 @@ export class NavMain {
         phosphor: string
         remixicon: string
       }
-      isActive?: boolean
-      items?: {
-        title: string
-        url: string
-      }[]
+      isActive?: boolean | undefined
+      items?:
+        | {
+            title: string
+            url: string
+          }[]
+        | undefined
     }[]
   >()
   protected readonly styles = styles

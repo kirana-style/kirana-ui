@@ -8,11 +8,11 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type TimelineMarkerVariants = NonNullable<Parameters<typeof timeline.marker>[0]>
 
 function Timeline(props: {
-  orientation?: "vertical" | "horizontal"
-  align?: "start" | "alternate"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  orientation?: "vertical" | "horizontal" | undefined
+  align?: "start" | "alternate" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -35,10 +35,10 @@ function Timeline(props: {
 
 /** An event: its marker and content, then the line to the next event, which the last one hides. */
 function TimelineItem(props: {
-  connector?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  connector?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "connector", "class", "sx", "children")
@@ -57,10 +57,10 @@ function TimelineItem(props: {
 }
 
 function TimelineMarker(props: {
-  variant?: TimelineMarkerVariants["variant"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: TimelineMarkerVariants["variant"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "default" } as const, props)
@@ -83,9 +83,9 @@ function TimelineMarker(props: {
 }
 
 function TimelineConnector(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -102,9 +102,9 @@ function TimelineConnector(props: {
 }
 
 function TimelineContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -120,9 +120,9 @@ function TimelineContent(props: {
 }
 
 function TimelineTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -138,9 +138,9 @@ function TimelineTitle(props: {
 }
 
 function TimelineDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -156,9 +156,9 @@ function TimelineDescription(props: {
 }
 
 function TimelineTime(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

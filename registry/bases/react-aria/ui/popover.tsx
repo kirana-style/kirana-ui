@@ -16,7 +16,9 @@ import type { Sx } from "../../../lib/sx"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { popover } from "../../../styles/popover.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function PopoverTrigger({ children, ...props }: DialogTriggerProps) {
   return (
@@ -32,7 +34,9 @@ function Popover({
   offset = 4,
   crossOffset = 0,
   ...props
-}: Omit<PopoverPrimitiveProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<PopoverPrimitiveProps, "className" | "style"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <PopoverPrimitive
       data-slot="popover-content"
@@ -53,7 +57,7 @@ function PopoverTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof Heading>, "className" | "style"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Heading

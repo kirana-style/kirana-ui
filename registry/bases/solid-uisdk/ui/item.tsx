@@ -11,12 +11,12 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type ItemVariants = NonNullable<Parameters<typeof item.root>[0]>
 
 function Item(props: {
-  variant?: ItemVariants["variant"]
-  size?: ItemVariants["size"]
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ItemVariants["variant"] | undefined
+  size?: ItemVariants["size"] | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -53,9 +53,9 @@ function Item(props: {
 }
 
 function ItemActions(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -72,9 +72,9 @@ function ItemActions(props: {
 }
 
 function ItemContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -91,9 +91,9 @@ function ItemContent(props: {
 }
 
 function ItemDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -110,9 +110,9 @@ function ItemDescription(props: {
 }
 
 function ItemFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -129,9 +129,9 @@ function ItemFooter(props: {
 }
 
 function ItemGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -149,9 +149,9 @@ function ItemGroup(props: {
 }
 
 function ItemHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -170,10 +170,10 @@ function ItemHeader(props: {
 type ItemMediaVariants = NonNullable<Parameters<typeof item.media>[0]>
 
 function ItemMedia(props: {
-  variant?: ItemMediaVariants["variant"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ItemMediaVariants["variant"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "default" } as const, props)
@@ -195,8 +195,8 @@ function ItemMedia(props: {
 }
 
 function ItemSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -213,9 +213,9 @@ function ItemSeparator(props: {
 }
 
 function ItemTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

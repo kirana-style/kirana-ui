@@ -18,10 +18,10 @@ export function NavMain(props: {
       phosphor: string
       remixicon: string
     }
-    isActive?: boolean
+    isActive?: boolean | undefined
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

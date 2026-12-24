@@ -23,13 +23,13 @@
     ...rest
   }: {
     maxLength: number
-    defaultValue?: string
-    value?: string
-    type?: "numeric" | "alphabetic" | "alphanumeric"
-    disabled?: boolean
-    onValueChange?: (details: { value: string; valueAsString: string }) => void
-    class?: ClassValue | null
-    children?: Snippet
+    defaultValue?: string | undefined
+    value?: string | undefined
+    type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
+    disabled?: boolean | undefined
+    onValueChange?: ((details: { value: string; valueAsString: string }) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

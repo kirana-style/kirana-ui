@@ -10,10 +10,10 @@
     children,
     ...rest
   }: {
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     /** Each matching item, as Base UI's list calls its children with each. */
     // oxlint-disable-next-line no-explicit-any
-    children?: Snippet<[{ item: any; index: number }]>
+    children?: Snippet<[{ item: any; index: number }]> | undefined
     [attribute: string]: unknown
   } = $props()
   const ctx = useCombobox()

@@ -38,14 +38,14 @@ export const LANGUAGE_MESSAGE = "kirana-language"
 export type PreviewOptions = {
   rtl: boolean
   pointer: boolean
-  language?: Language
+  language?: Language | undefined
   /** The surface under a demo, as upstream's previews of chat parts set it (`bg-surface`). */
-  surface?: boolean
+  surface?: boolean | undefined
   /**
    * The chart colours a page draws while the design keeps the default ones: upstream's charts
    * pages draw theirs in `theme-default`'s blue, whatever the site's colours (`?charts=blue`).
    */
-  charts?: ChartColor
+  charts?: ChartColor | undefined
 }
 
 export type PreviewDesign = { system: DesignSystem; options: PreviewOptions }

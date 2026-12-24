@@ -14,9 +14,9 @@
     children,
     ...rest
   }: {
-    asChild?: MenuItemGroupProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: MenuItemGroupProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

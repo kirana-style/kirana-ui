@@ -29,7 +29,7 @@ function textOf(node: React.ReactNode): string {
     return ""
   if (typeof node === "string" || typeof node === "number") return String(node)
   if (Array.isArray(node)) return node.map(textOf).join("")
-  if (React.isValidElement<{ children?: React.ReactNode }>(node))
+  if (React.isValidElement<{ children?: React.ReactNode | undefined }>(node))
     return textOf(node.props.children)
   return ""
 }
@@ -83,16 +83,18 @@ function Select<Value, Multiple extends boolean | undefined = false>({
   | "itemToStringValue"
   | "itemToStringLabel"
 > & {
-  items?: BaseItems
-  multiple?: Multiple
-  value?: Multiple extends true ? Value[] : Value | null
-  defaultValue?: Multiple extends true ? Value[] : Value | null
-  onValueChange?: (
-    value: Multiple extends true ? Value[] : Value,
-    details: ChangeDetails
-  ) => void
-  itemToStringValue?: (item: Value) => string
-  itemToStringLabel?: (item: Value) => string
+  items?: BaseItems | undefined
+  multiple?: Multiple | undefined
+  value?: (Multiple extends true ? Value[] : Value | null) | undefined
+  defaultValue?: (Multiple extends true ? Value[] : Value | null) | undefined
+  onValueChange?:
+    | ((
+        value: Multiple extends true ? Value[] : Value,
+        details: ChangeDetails
+      ) => void)
+    | undefined
+  itemToStringValue?: ((item: Value) => string) | undefined
+  itemToStringLabel?: ((item: Value) => string) | undefined
 }) {
   const list = items
     ? Array.isArray(items)
@@ -141,7 +143,7 @@ function SelectGroup({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Group>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.Group
@@ -167,9 +169,9 @@ function SelectValue({
   "className" | "children" | "placeholder"
 > & {
   /** Base UI's may be a number (a page size). */
-  placeholder?: React.ReactNode
-  sx?: Sx
-  children?: React.ReactNode | ((value: never) => React.ReactNode)
+  placeholder?: React.ReactNode | undefined
+  sx?: Sx | undefined
+  children?: React.ReactNode | ((value: never) => React.ReactNode) | undefined
 }) {
   const labels = React.use(Labels)
   const empty = placeholder ?? labels.placeholder
@@ -202,8 +204,8 @@ function SelectTrigger({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Trigger>, "className"> & {
-  size?: "sm" | "default"
-  sx?: Sx
+  size?: "sm" | "default" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -242,7 +244,7 @@ function SelectContent({
     "align" | "alignOffset" | "sideOffset" | "alignItemWithTrigger"
   > &
   Pick<React.ComponentProps<typeof SelectPrimitive.Positioner>, "side"> & {
-    sx?: Sx
+    sx?: Sx | undefined
   }) {
   return (
     <SelectPrimitive.Portal>
@@ -285,7 +287,7 @@ function SelectLabel({
   React.ComponentProps<typeof SelectPrimitive.GroupLabel>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.GroupLabel
@@ -301,7 +303,7 @@ function SelectItem({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Item>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.Item
@@ -331,7 +333,7 @@ function SelectSeparator({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof SelectPrimitive.Separator>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.Separator
@@ -349,7 +351,7 @@ function SelectScrollUpButton({
   React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.ScrollUpArrow
@@ -375,7 +377,7 @@ function SelectScrollDownButton({
   React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.ScrollDownArrow

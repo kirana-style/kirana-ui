@@ -25,7 +25,7 @@
   }
 
   const command = $derived.by(
-    () => (part.input as { command?: string } | undefined)?.command
+    () => (part.input as { command?: string | undefined } | undefined)?.command
   )
   const done = $derived.by(
     () =>

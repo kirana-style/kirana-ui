@@ -27,16 +27,16 @@ const PATTERNS = {
 function InputOTP(props: {
   maxLength: number
   /** Upstream's, one string: Ark's is a character per slot. */
-  defaultValue?: string
-  value?: string
+  defaultValue?: string | undefined
+  value?: string | undefined
   /** Ark's change, as a details object: the code as one string. */
-  onValueChange?: (details: { value: string }) => void
-  type?: keyof typeof PATTERNS
-  disabled?: boolean
-  required?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  type?: keyof typeof PATTERNS | undefined
+  disabled?: boolean | undefined
+  required?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "onValueChange", "type", "class", "sx")
@@ -58,9 +58,9 @@ function InputOTP(props: {
 }
 
 function InputOTPGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -76,8 +76,8 @@ function InputOTPGroup(props: {
 }
 
 function InputOTPSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -106,9 +106,9 @@ function InputOTPSeparator(props: {
  */
 function InputOTPSlot(props: {
   index: number
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")

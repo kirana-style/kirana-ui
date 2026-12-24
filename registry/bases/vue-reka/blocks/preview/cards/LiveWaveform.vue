@@ -15,23 +15,23 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    active?: boolean
-    processing?: boolean
-    deviceId?: string
-    barWidth?: number
-    barHeight?: number
-    barGap?: number
-    barRadius?: number
-    barColor?: string
-    fadeEdges?: boolean
-    fadeWidth?: number
-    height?: string | number
-    sensitivity?: number
-    smoothingTimeConstant?: number
-    fftSize?: number
-    historySize?: number
-    updateRate?: number
-    mode?: "scrolling" | "static"
+    active?: boolean | undefined
+    processing?: boolean | undefined
+    deviceId?: string | undefined
+    barWidth?: number | undefined
+    barHeight?: number | undefined
+    barGap?: number | undefined
+    barRadius?: number | undefined
+    barColor?: string | undefined
+    fadeEdges?: boolean | undefined
+    fadeWidth?: number | undefined
+    height?: string | number | undefined
+    sensitivity?: number | undefined
+    smoothingTimeConstant?: number | undefined
+    fftSize?: number | undefined
+    historySize?: number | undefined
+    updateRate?: number | undefined
+    mode?: "scrolling" | "static" | undefined
   }>(),
   {
     active: false,

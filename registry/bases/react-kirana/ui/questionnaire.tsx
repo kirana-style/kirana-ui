@@ -14,7 +14,7 @@ import { questionnaire } from "../../../styles/questionnaire.styles"
 type Own<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Questionnaire({
   sx,

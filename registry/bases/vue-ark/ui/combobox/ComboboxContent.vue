@@ -17,10 +17,17 @@ const {
   align = "start",
   alignOffset = 0,
 } = defineProps<{
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   /** Base UI's anchor; Ark's popup is anchored to the chips themselves (`ComboboxChips`). */
   anchor?: unknown
 }>()

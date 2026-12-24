@@ -16,7 +16,7 @@
   let { part, streaming, defaultOpen }: {
     part: Extract<Part, { type: "tool-runCommand" }>
     streaming: boolean
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
   } = $props()
 
   // Tailwind's `spin`.

@@ -31,14 +31,14 @@
     children,
     ...rest
   }: {
-    items?: readonly Entry[]
+    items?: readonly Entry[] | undefined
     // `any`: a caller's collection is of its own items, which `unknown` would refuse.
     // oxlint-disable-next-line no-explicit-any
-    collection?: ListCollection<any>
+    collection?: ListCollection<any> | undefined
     /** Base UI's: one value, or several in a `multiple` select. */
-    defaultValue?: string | string[]
-    value?: string | string[] | null
-    children?: Snippet
+    defaultValue?: string | string[] | undefined
+    value?: string | string[] | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

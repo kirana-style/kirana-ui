@@ -3,7 +3,9 @@ import * as React from "react"
 import type { Sx } from "../../../lib/sx"
 import { empty } from "../../../styles/empty.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 type MediaVariants = NonNullable<Parameters<typeof empty.media>[0]>
 
 function Empty({ sx, ...props }: El) {

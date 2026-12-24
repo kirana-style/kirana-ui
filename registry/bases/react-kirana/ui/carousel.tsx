@@ -23,10 +23,10 @@ type CarouselOptions = {
    * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default. A
    * slide as wide as the view rests the same whichever it is.
    */
-  align?: "start" | "center" | "end"
-  loop?: boolean
+  align?: "start" | "center" | "end" | undefined
+  loop?: boolean | undefined
   /** The page's direction for the carousel, written as its root's `dir`. */
-  direction?: "ltr" | "rtl"
+  direction?: "ltr" | "rtl" | undefined
 }
 
 type CarouselEvent = "select" | "reInit"
@@ -48,11 +48,11 @@ type CarouselApi = {
 }
 
 type CarouselProps = {
-  opts?: CarouselOptions
+  opts?: CarouselOptions | undefined
   /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
-  autoplay?: boolean | number | CarouselAutoplay
-  orientation?: "horizontal" | "vertical"
-  setApi?: (api: CarouselApi) => void
+  autoplay?: boolean | number | CarouselAutoplay | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  setApi?: ((api: CarouselApi) => void) | undefined
 }
 
 type CarouselContextProps = {
@@ -105,7 +105,7 @@ function Carousel({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
-  CarouselProps & { sx?: Sx }) {
+  CarouselProps & { sx?: Sx | undefined }) {
   const actions = React.useRef<CarouselActions | null>(null)
   const loop = opts?.loop ?? false
   // The root's state as last drawn, read by the api's methods when they are called.
@@ -238,7 +238,7 @@ function Carousel({
 function CarouselContent({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   const { orientation } = useCarousel()
 
   return (
@@ -259,7 +259,7 @@ function CarouselContent({
 function CarouselItem({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   const { orientation, opts } = useCarousel()
   const align = opts?.align ?? "center"
 

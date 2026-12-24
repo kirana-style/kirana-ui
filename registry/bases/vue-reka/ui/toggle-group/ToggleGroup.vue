@@ -15,13 +15,13 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 // group takes one value, so the list's first goes in and comes back out as a list.
 const props = withDefaults(
   defineProps<{
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    spacing?: number
-    orientation?: "horizontal" | "vertical"
-    multiple?: boolean
-    defaultValue?: string[]
-    modelValue?: string[]
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    spacing?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    multiple?: boolean | undefined
+    defaultValue?: string[] | undefined
+    modelValue?: string[] | undefined
   }>(),
   {
     spacing: 2,

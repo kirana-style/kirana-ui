@@ -131,7 +131,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 /** The catalog a model composes from: `catalog.prompt()` is its system prompt. */
 export const catalog = defineCatalog(schema, { components, actions: {} })
 
-type Check = { type: string; message: string; args?: Record<string, unknown> }
+type Check = {
+  type: string
+  message: string
+  args?: Record<string, unknown> | undefined
+}
 
 /**
  * A value bound to json-render's state when the spec binds it (`binding`), else the component's
@@ -165,7 +169,7 @@ function useChecks(
       checks: Check[] | null
       validateOn: "change" | "blur" | "submit" | null
     }
-    bindings?: Record<string, string>
+    bindings?: Record<string, string> | undefined
   },
   prop: string,
   fallback: "change" | "blur"
@@ -376,7 +380,7 @@ export const { registry } = defineRegistry(catalog, {
       return (
         <Dialog
           open={open() ?? false}
-          onOpenChange={(details: { open?: boolean }) =>
+          onOpenChange={(details: { open?: boolean | undefined }) =>
             setOpen(details.open ?? false)
           }
         >
@@ -399,7 +403,7 @@ export const { registry } = defineRegistry(catalog, {
       return (
         <Drawer
           open={open() ?? false}
-          onOpenChange={(details: { open?: boolean }) =>
+          onOpenChange={(details: { open?: boolean | undefined }) =>
             setOpen(details.open ?? false)
           }
         >
@@ -699,7 +703,7 @@ export const { registry } = defineRegistry(catalog, {
               value: option,
             }))}
             value={value() || null}
-            onValueChange={(details: { value?: string | null }) => {
+            onValueChange={(details: { value?: string | null | undefined }) => {
               setValue(details.value ?? "")
               field.on("change")
               ctx.emit("change")
@@ -774,7 +778,7 @@ export const { registry } = defineRegistry(catalog, {
             name={ctx.props.name}
             aria-labelledby={id}
             value={value()}
-            onValueChange={(details: { value?: string | null }) => {
+            onValueChange={(details: { value?: string | null | undefined }) => {
               setValue(details.value ?? "")
               field.on("change")
               ctx.emit("change")
@@ -1062,7 +1066,7 @@ export const { registry } = defineRegistry(catalog, {
 function JsonRender(
   props: Omit<JSONUIProviderProps, "registry" | "children"> & {
     spec: Spec | null
-    loading?: boolean
+    loading?: boolean | undefined
   }
 ) {
   const provider = omit(props, "spec", "loading")

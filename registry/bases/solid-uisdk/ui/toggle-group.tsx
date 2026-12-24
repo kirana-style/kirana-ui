@@ -16,8 +16,8 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /** What a ToggleGroup hands its items, as React's context does: getters, so they follow it. */
 type ToggleGroupContext = {
-  readonly variant?: ToggleVariants["variant"]
-  readonly size?: ToggleVariants["size"]
+  readonly variant?: ToggleVariants["variant"] | undefined
+  readonly size?: ToggleVariants["size"] | undefined
   readonly spacing: number
 }
 
@@ -29,19 +29,19 @@ const ToggleGroupContext = createContext<ToggleGroupContext | null>(null)
  * gap from it.
  */
 function ToggleGroup(props: {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  spacing?: number
-  orientation?: "horizontal" | "vertical"
-  multiple?: boolean
-  defaultValue?: string[]
-  value?: string[]
-  onValueChange?: (details: { value: string[] }) => void
-  disabled?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  spacing?: number | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  multiple?: boolean | undefined
+  defaultValue?: string[] | undefined
+  value?: string[] | undefined
+  onValueChange?: ((details: { value: string[] }) => void) | undefined
+  disabled?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -93,13 +93,13 @@ function ToggleGroup(props: {
 
 function ToggleGroupItem(props: {
   value: string
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  disabled?: boolean
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  disabled?: boolean | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "variant", "size", "asChild", "class", "sx")

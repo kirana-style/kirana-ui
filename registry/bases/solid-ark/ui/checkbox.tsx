@@ -13,12 +13,12 @@ import type { Sx } from "@kirana-style/core"
 import type { CheckboxRootProps } from "@ark-ui/solid"
 
 function Checkbox(props: {
-  id?: string
+  id?: string | undefined
   /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-  defaultChecked?: boolean
-  asChild?: CheckboxRootProps["asChild"]
-  class?: string
-  sx?: Sx
+  defaultChecked?: boolean | undefined
+  asChild?: CheckboxRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

@@ -14,7 +14,7 @@ defineOptions({ inheritAttrs: false })
  */
 const { defaultChecked } = defineProps<{
   /** Base UI's boolean. */
-  defaultChecked?: boolean
+  defaultChecked?: boolean | undefined
 }>()
 const checked = defineModel<boolean | "indeterminate" | undefined>("checked", {
   default: undefined,

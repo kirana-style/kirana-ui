@@ -8,12 +8,12 @@ import type { SwipeDirection } from "./context"
 const props = withDefaults(
   defineProps<{
     /** Base UI's: `true`, `"trap-focus"` (focus kept inside, the page still usable) or `false`. */
-    modal?: boolean | "trap-focus"
-    showSwipeHandle?: boolean
-    snapPoints?: (number | string)[]
-    swipeDirection?: SwipeDirection
+    modal?: boolean | "trap-focus" | undefined
+    showSwipeHandle?: boolean | undefined
+    snapPoints?: (number | string)[] | undefined
+    swipeDirection?: SwipeDirection | undefined
     /** Base UI's name for staying open on a click outside. */
-    disablePointerDismissal?: boolean
+    disablePointerDismissal?: boolean | undefined
   }>(),
   { modal: true, showSwipeHandle: false, swipeDirection: "down" }
 )

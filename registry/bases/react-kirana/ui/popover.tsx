@@ -9,7 +9,7 @@ import type { Sx } from "../../../lib/sx"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { popover } from "../../../styles/popover.styles"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 function Popover({
   ...props
@@ -22,7 +22,7 @@ function PopoverTrigger({
   nativeButton,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger> & {
-  nativeButton?: boolean
+  nativeButton?: boolean | undefined
 }) {
   void nativeButton
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
@@ -62,7 +62,7 @@ function PopoverContent({
 function PopoverHeader({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="popover-header" {...props} sx={[popover.header, sx]} />
 }
 

@@ -16,10 +16,10 @@
     children,
     ...rest
   }: {
-    asChild?: AsChild
-    active?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: AsChild | undefined
+    active?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

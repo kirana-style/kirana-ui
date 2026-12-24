@@ -26,13 +26,15 @@ function Accordion({
   onValueChange,
   ...props
 }: Omit<RootProps, "className" | "value" | "defaultValue" | "onValueChange"> & {
-  sx?: Sx
-  value?: readonly unknown[]
-  defaultValue?: readonly unknown[]
-  onValueChange?: (
-    value: string[],
-    details: Parameters<NonNullable<RootProps["onValueChange"]>>[1]
-  ) => void
+  sx?: Sx | undefined
+  value?: readonly unknown[] | undefined
+  defaultValue?: readonly unknown[] | undefined
+  onValueChange?:
+    | ((
+        value: string[],
+        details: Parameters<NonNullable<RootProps["onValueChange"]>>[1]
+      ) => void)
+    | undefined
 }) {
   return (
     <AccordionPrimitive.Accordion
@@ -53,7 +55,7 @@ function AccordionItem({
 }: Omit<
   ComponentProps<typeof AccordionPrimitive.AccordionItem>,
   "className" | "value"
-> & { sx?: Sx; value?: unknown }) {
+> & { sx?: Sx | undefined; value?: unknown }) {
   return (
     <AccordionPrimitive.AccordionItem
       value={value === undefined ? undefined : String(value)}
@@ -72,9 +74,9 @@ function AccordionTrigger({
   ComponentProps<typeof AccordionPrimitive.AccordionTrigger>,
   "className" | "children"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
   // Plain content, as Base UI's part takes it: the part adds its own around it.
-  children?: ReactNode
+  children?: ReactNode | undefined
 }) {
   return (
     <AccordionPrimitive.AccordionHeader {...styleProps(accordion.header)}>
@@ -119,9 +121,9 @@ function AccordionContent({
   ComponentProps<typeof AccordionPrimitive.AccordionPanel>,
   "className" | "children"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
   // Plain content, as Base UI's part takes it: the part adds its own around it.
-  children?: ReactNode
+  children?: ReactNode | undefined
 }) {
   return (
     <AccordionPrimitive.AccordionPanel

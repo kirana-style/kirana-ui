@@ -170,15 +170,17 @@ export function SidebarContentInner(props: {
   navMain: Array<{
     title: string
     url: string
-    icon?: {
-      lucide: string
-      tabler: string
-      hugeicons: string
-      phosphor: string
-      remixicon: string
-    }
-    isActive?: boolean
-    items?: Array<{ title: string; url: string }>
+    icon?:
+      | {
+          lucide: string
+          tabler: string
+          hugeicons: string
+          phosphor: string
+          remixicon: string
+        }
+      | undefined
+    isActive?: boolean | undefined
+    items?: Array<{ title: string; url: string }> | undefined
   }>
   projects: Array<{
     name: string
@@ -196,8 +198,8 @@ export function SidebarContentInner(props: {
     email: string
     avatar: string
   }
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

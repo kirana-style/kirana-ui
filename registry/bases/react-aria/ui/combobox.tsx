@@ -55,7 +55,7 @@ import {
   InputGroupInput,
 } from "./input-group"
 
-type WithSx<P> = Omit<P, "className" | "style"> & { sx?: Sx }
+type WithSx<P> = Omit<P, "className" | "style"> & { sx?: Sx | undefined }
 
 function ComboboxValue<T>({ ...props }: ComboBoxValueProps<T>) {
   return <ComboBoxValuePrimitive data-slot="combobox-value" {...props} />
@@ -66,7 +66,7 @@ function ComboboxTrigger({
   children,
   ...props
 }: WithSx<Omit<ButtonProps, "children">> & {
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
 }) {
   return (
     <ButtonPrimitive
@@ -126,9 +126,9 @@ function ComboboxInput({
   showClear = false,
   ...props
 }: Omit<React.ComponentProps<"input">, "className"> & {
-  showTrigger?: boolean
-  showClear?: boolean
-  sx?: Sx
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <InputGroup sx={[combobox.input, sx]}>
@@ -170,9 +170,9 @@ function ComboboxContent({
   React.ComponentProps<typeof PopoverPrimitive>,
   "className" | "style" | "children"
 > & {
-  sx?: Sx
-  children?: React.ReactNode
-  anchor?: React.RefObject<HTMLDivElement | null>
+  sx?: Sx | undefined
+  children?: React.ReactNode | undefined
+  anchor?: React.RefObject<HTMLDivElement | null> | undefined
 }) {
   return (
     <PopoverPrimitive
@@ -258,7 +258,7 @@ function ComboboxLabel({ sx, ...props }: WithSx<HeaderProps>) {
 function ComboboxEmpty({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="combobox-empty" {...props} sx={[combobox.empty, sx]} />
 }
 
@@ -317,8 +317,8 @@ function ComboboxChip({
   showRemove = true,
   ...props
 }: WithSx<Omit<TagProps, "children">> & {
-  showRemove?: boolean
-  children?: React.ReactNode
+  showRemove?: boolean | undefined
+  children?: React.ReactNode | undefined
 }) {
   return (
     <TagPrimitive

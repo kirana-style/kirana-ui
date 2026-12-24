@@ -62,8 +62,10 @@ const styles = {
 type MessageAnimatedMessage = {
   id: string
   role: string
-  text?: string
-  parts?: ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+  text?: string | undefined
+  parts?:
+    | ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+    | undefined
 }
 
 /** What a message shows: its text parts, and its reasoning (the AI SDK) or thinking (TanStack AI). */
@@ -111,11 +113,11 @@ function Paragraphs(props: { text: string }) {
 
 function MessageAnimated(props: {
   message: MessageAnimatedMessage
-  animationPreset?: MessageAnimationPreset
-  assistantVariant?: BubbleVariant
-  scrollAnchor?: boolean
-  userVariant?: BubbleVariant
-  sx?: Sx
+  animationPreset?: MessageAnimationPreset | undefined
+  assistantVariant?: BubbleVariant | undefined
+  scrollAnchor?: boolean | undefined
+  userVariant?: BubbleVariant | undefined
+  sx?: Sx | undefined
 }) {
   const isUserMessage = () => props.message.role === "user"
   // The preset the message entered with: Motion plays `initial` once, at mount, where a changed

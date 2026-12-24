@@ -23,7 +23,7 @@
   type Test = {
     name: string
     status: "passed" | "failed" | "skipped"
-    error?: string
+    error?: string | undefined
   }
 
   const suites: { name: string; tests: Test[] }[] = [

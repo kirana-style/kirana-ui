@@ -18,9 +18,9 @@ export function CommandRow(props: {
   part: ToolPart
   output: string
   streaming: boolean
-  defaultOpen?: boolean
-  sx?: Sx
-  class?: string
+  defaultOpen?: boolean | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

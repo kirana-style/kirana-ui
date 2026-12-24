@@ -14,7 +14,7 @@ import { Textarea } from "./textarea"
 type El<T extends keyof React.JSX.IntrinsicElements> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 type AddonOptions = NonNullable<Parameters<typeof inputGroup.addon>[0]>
 type ButtonOptions = NonNullable<Parameters<typeof inputGroup.button>[0]>
@@ -22,7 +22,7 @@ type ButtonOptions = NonNullable<Parameters<typeof inputGroup.button>[0]>
 function InputGroup({
   sx,
   ...props
-}: Omit<GroupProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<GroupProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <Group
       data-slot="input-group"
@@ -60,7 +60,7 @@ function InputGroupButton({
   ...props
 }: Omit<React.ComponentProps<typeof Button>, "size" | "type"> &
   ButtonOptions & {
-    type?: "button" | "submit" | "reset"
+    type?: "button" | "submit" | "reset" | undefined
   }) {
   return (
     <Button

@@ -13,11 +13,11 @@
     children,
     ...rest
   }: {
-    showRemove?: boolean
+    showRemove?: boolean | undefined
     /** The chip's item, which its ctx.remove button takes out of the selection. */
     value?: unknown
-    class?: ClassValue | null
-    children?: Snippet
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

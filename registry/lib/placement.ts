@@ -14,10 +14,10 @@ export type Side =
 export type Align = "start" | "center" | "end"
 
 export type PlacementProps = {
-  side?: Side
-  align?: Align
-  sideOffset?: number
-  alignOffset?: number
+  side?: Side | undefined
+  align?: Align | undefined
+  sideOffset?: number | undefined
+  alignOffset?: number | undefined
 }
 
 type Physical = "top" | "right" | "bottom" | "left"
@@ -40,7 +40,10 @@ export function positioning(
     sideOffset = 0,
     alignOffset = 0,
   }: PlacementProps,
-  { arrow = 0, rtl = false }: { arrow?: number; rtl?: boolean } = {}
+  {
+    arrow = 0,
+    rtl = false,
+  }: { arrow?: number | undefined; rtl?: boolean | undefined } = {}
 ) {
   const physical = physicalSide(side, rtl)
   return {

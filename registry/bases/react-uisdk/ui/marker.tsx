@@ -6,7 +6,9 @@ import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "../../../lib/sx"
 import { marker } from "../../../styles/marker.styles"
 
-type El = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 
 function Marker({
@@ -14,7 +16,8 @@ function Marker({
   variant = "default",
   render,
   ...props
-}: Omit<PartProps<"div">, "className"> & MarkerVariants & { sx?: Sx }) {
+}: Omit<PartProps<"div">, "className"> &
+  MarkerVariants & { sx?: Sx | undefined }) {
   return renderElement(
     "div",
     mergeProps(

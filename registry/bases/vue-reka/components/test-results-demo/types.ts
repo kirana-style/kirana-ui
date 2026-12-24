@@ -3,7 +3,7 @@ import type { UIDataTypes, UIMessage } from "ai"
 export type Test = {
   name: string
   status: "passed" | "failed" | "skipped"
-  error?: string
+  error?: string | undefined
 }
 
 export type ChatMessage = UIMessage<

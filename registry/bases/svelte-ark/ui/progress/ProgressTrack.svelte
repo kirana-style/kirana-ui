@@ -14,9 +14,9 @@
     children,
     ...rest
   }: {
-    asChild?: ProgressTrackProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: ProgressTrackProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

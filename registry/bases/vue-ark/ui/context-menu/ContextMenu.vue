@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false })
 
 const { positioning } = defineProps<{
   /** Ark's own placement, over what the content asks for. */
-  positioning?: MenuRootProps["positioning"]
+  positioning?: MenuRootProps["positioning"] | undefined
 }>()
 
 // The content's `side`, `align` and offsets (Base UI's), placed from here as Ark places a popup.

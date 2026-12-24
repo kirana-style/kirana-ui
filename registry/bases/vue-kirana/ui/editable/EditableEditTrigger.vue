@@ -13,8 +13,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /** Starts an edit: a ghost icon button with a pencil unless given a slot. */
 const { variant = "ghost", size = "icon-sm" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

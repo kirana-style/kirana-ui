@@ -17,10 +17,10 @@ type CarouselOptions = UseCarouselParameters[0]
 type CarouselPlugin = UseCarouselParameters[1]
 
 type CarouselProps = {
-  opts?: CarouselOptions
-  plugins?: CarouselPlugin
-  orientation?: "horizontal" | "vertical"
-  setApi?: (api: CarouselApi) => void
+  opts?: CarouselOptions | undefined
+  plugins?: CarouselPlugin | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  setApi?: ((api: CarouselApi) => void) | undefined
 }
 
 type CarouselContextProps = {
@@ -53,7 +53,7 @@ function Carousel({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
-  CarouselProps & { sx?: Sx }) {
+  CarouselProps & { sx?: Sx | undefined }) {
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
@@ -142,7 +142,7 @@ function Carousel({
 function CarouselContent({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   const { carouselRef, orientation } = useCarousel()
 
   return (
@@ -163,7 +163,7 @@ function CarouselContent({
 function CarouselItem({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   const { orientation } = useCarousel()
 
   return (

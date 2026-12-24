@@ -11,8 +11,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /** Goes to the step after, and from the last to every step done: a Button. */
 const { variant = "default", size = "default" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

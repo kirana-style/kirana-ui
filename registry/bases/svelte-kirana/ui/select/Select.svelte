@@ -20,14 +20,14 @@
     children,
     ...rest
   }: {
-    items?: readonly Entry[]
-    defaultValue?: string | string[]
-    value?: string | string[] | null
-    multiple?: boolean
+    items?: readonly Entry[] | undefined
+    defaultValue?: string | string[] | undefined
+    value?: string | string[] | null | undefined
+    multiple?: boolean | undefined
     /** Given `{ value }`, typed by the caller: one value, or a list with `multiple`. */
     // oxlint-disable-next-line no-explicit-any
-    onValueChange?: (details: { value: any }) => void
-    children?: Snippet
+    onValueChange?: ((details: { value: any }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -14,10 +14,10 @@
     children,
     ...rest
   }: {
-    openDelay?: number
+    openDelay?: number | undefined
     /** Ark's own placement, over what the content asks for. */
-    positioning?: TooltipRootProps["positioning"]
-    children?: Snippet
+    positioning?: TooltipRootProps["positioning"] | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

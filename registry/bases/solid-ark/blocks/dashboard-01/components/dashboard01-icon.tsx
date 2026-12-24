@@ -11,8 +11,8 @@ export function Dashboard01Icon(props: {
     remixicon: string
   }
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["icon", "sx", "class"])
   /**

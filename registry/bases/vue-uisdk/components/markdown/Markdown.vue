@@ -111,7 +111,7 @@ defineOptions({ inheritAttrs: false })
 
 const { source, components } = defineProps<{
   source: string
-  components?: MarkdownComponents
+  components?: MarkdownComponents | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

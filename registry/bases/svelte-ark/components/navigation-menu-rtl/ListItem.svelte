@@ -20,8 +20,8 @@
   }: {
     title: string
     href: string
-    class?: ClassValue | null
-    children?: Snippet
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

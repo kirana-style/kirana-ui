@@ -29,8 +29,8 @@ const styles = {
 type Item = {
   name: string
   meta: string
-  icon?: React.ReactNode
-  src?: string
+  icon?: React.ReactNode | undefined
+  src?: string | undefined
 }
 
 const items: Item[] = [

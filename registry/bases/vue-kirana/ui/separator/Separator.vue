@@ -7,7 +7,7 @@ import { separator } from "../../../../styles/separator.styles"
 defineOptions({ inheritAttrs: false })
 
 const { orientation = "horizontal" } = defineProps<{
-  orientation?: "horizontal" | "vertical"
+  orientation?: "horizontal" | "vertical" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -13,8 +13,8 @@ import type { Status } from "./tools"
 /** A step: a line, or a collapsible line when it has `content` to show. */
 defineProps<{
   title: string
-  status?: Status
-  defaultOpen?: boolean
+  status?: Status | undefined
+  defaultOpen?: boolean | undefined
   content: boolean
 }>()
 </script>

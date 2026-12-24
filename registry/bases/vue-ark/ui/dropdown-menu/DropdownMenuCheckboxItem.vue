@@ -18,7 +18,11 @@ const {
   value,
   defaultChecked = false,
   inset = false,
-} = defineProps<{ value?: string; defaultChecked?: boolean; inset?: boolean }>()
+} = defineProps<{
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
+}>()
 // `null` while the caller keeps none: a boolean model would read an absent one as `false`.
 const checked = defineModel<boolean | null>("checked", { default: null })
 const own = ref(defaultChecked)

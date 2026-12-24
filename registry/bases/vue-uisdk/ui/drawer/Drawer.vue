@@ -13,11 +13,11 @@ import { DRAWER } from "./context"
  */
 const props = withDefaults(
   defineProps<{
-    modal?: boolean
-    showSwipeHandle?: boolean
-    snapPoints?: (number | string)[]
-    swipeDirection?: SwipeDirection
-    disablePointerDismissal?: boolean
+    modal?: boolean | undefined
+    showSwipeHandle?: boolean | undefined
+    snapPoints?: (number | string)[] | undefined
+    swipeDirection?: SwipeDirection | undefined
+    disablePointerDismissal?: boolean | undefined
   }>(),
   { modal: true, showSwipeHandle: false, swipeDirection: "down" }
 )

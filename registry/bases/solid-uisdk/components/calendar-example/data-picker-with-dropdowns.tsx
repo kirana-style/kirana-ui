@@ -12,8 +12,8 @@ import { theme } from "../../../../core/tokens"
 import type { Sx } from "@kirana-style/core"
 
 export function DataPickerWithDropdowns(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

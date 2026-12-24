@@ -6,7 +6,9 @@ import type { Sx } from "../../../lib/sx"
 import { marqueeCtx } from "../../../core/context"
 import { marquee } from "../../../styles/marquee.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 type MarqueeDirection = "left" | "right" | "up" | "down"
 
@@ -37,14 +39,14 @@ function Marquee({
   children,
   ...props
 }: El & {
-  direction?: MarqueeDirection
+  direction?: MarqueeDirection | undefined
   /** One loop, as a CSS time. */
-  speed?: string
+  speed?: string | undefined
   /** The space between items, as a CSS length. */
-  gap?: string
-  pauseOnHover?: boolean
-  reverse?: boolean
-  fade?: boolean
+  gap?: string | undefined
+  pauseOnHover?: boolean | undefined
+  reverse?: boolean | undefined
+  fade?: boolean | undefined
 }) {
   const vertical = direction === "up" || direction === "down"
   const reversed = (direction === "right" || direction === "down") !== reverse

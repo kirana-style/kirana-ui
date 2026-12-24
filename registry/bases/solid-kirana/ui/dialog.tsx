@@ -17,15 +17,15 @@ import type { AsChild } from "../../../lib/solid2/element"
  * `disablePointerDismissal`). It renders no element.
  */
 function Dialog(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  modal?: boolean
-  closeOnInteractOutside?: boolean
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  modal?: boolean | undefined
+  closeOnInteractOutside?: boolean | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -47,10 +47,10 @@ function Dialog(props: {
 }
 
 function DialogClose(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -68,10 +68,10 @@ function DialogClose(props: {
 
 /** The popup in the page's portal beside its backdrop: the design places it, no positioner. */
 function DialogContent(props: {
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "showCloseButton", "class", "sx", "children")
@@ -112,9 +112,9 @@ function DialogContent(props: {
 }
 
 function DialogDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -130,10 +130,10 @@ function DialogDescription(props: {
 }
 
 function DialogFooter(props: {
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "showCloseButton", "class", "sx", "children")
@@ -158,9 +158,9 @@ function DialogFooter(props: {
 }
 
 function DialogHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -176,9 +176,9 @@ function DialogHeader(props: {
 }
 
 function DialogOverlay(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -193,9 +193,9 @@ function DialogOverlay(props: {
 }
 
 function DialogTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -211,10 +211,10 @@ function DialogTitle(props: {
 }
 
 function DialogTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

@@ -8,10 +8,10 @@ import type { Sx } from "@kirana-style/core"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Field(props: {
-  orientation?: "vertical" | "horizontal" | "responsive"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  orientation?: "vertical" | "horizontal" | "responsive" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ orientation: "vertical" } as const, props)
@@ -30,9 +30,9 @@ function Field(props: {
 }
 
 function FieldContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -49,9 +49,9 @@ function FieldContent(props: {
 }
 
 function FieldDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -68,10 +68,10 @@ function FieldDescription(props: {
 }
 
 function FieldError(props: {
-  errors?: Array<{ message?: string } | undefined>
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  errors?: Array<{ message?: string | undefined } | undefined> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -111,9 +111,9 @@ function FieldError(props: {
 }
 
 function FieldGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -130,9 +130,9 @@ function FieldGroup(props: {
 }
 
 function FieldLabel(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -150,10 +150,10 @@ function FieldLabel(props: {
 }
 
 function FieldLegend(props: {
-  variant?: "legend" | "label"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "legend" | "label" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "legend" } as const, props)
@@ -171,9 +171,9 @@ function FieldLegend(props: {
 }
 
 function FieldSeparator(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -196,9 +196,9 @@ function FieldSeparator(props: {
 }
 
 function FieldSet(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -215,9 +215,9 @@ function FieldSet(props: {
 }
 
 function FieldTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

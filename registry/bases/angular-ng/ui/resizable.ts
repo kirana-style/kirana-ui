@@ -23,7 +23,7 @@ let next = 0
 type Panel = {
   element: HTMLElement
   id: string
-  defaultSize?: number
+  defaultSize?: number | undefined
   minSize: number
   maxSize: number
   size: ReturnType<typeof signal<number>>

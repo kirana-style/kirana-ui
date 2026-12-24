@@ -15,8 +15,8 @@ import { command } from "../../../../styles/command.styles"
 defineOptions({ inheritAttrs: false })
 
 const { shouldFilter = true, dir } = defineProps<{
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

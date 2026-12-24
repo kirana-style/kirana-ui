@@ -8,7 +8,7 @@ import { SELECT } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { placeholder } = defineProps<{ placeholder?: string }>()
+const { placeholder } = defineProps<{ placeholder?: string | undefined }>()
 const { sx, attrs } = useSx()
 const context = inject(SELECT, undefined)
 /** The chosen values as a list, and their items, as Vue's Ark UI parts hand their slot. */

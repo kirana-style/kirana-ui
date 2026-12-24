@@ -10,10 +10,10 @@
     children,
     ...rest
   }: {
-    side?: "top" | "bottom"
-    align?: "start" | "end"
-    class?: ClassValue | null
-    children?: Snippet
+    side?: "top" | "bottom" | undefined
+    align?: "start" | "end" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

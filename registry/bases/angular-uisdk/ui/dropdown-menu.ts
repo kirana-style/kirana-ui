@@ -60,7 +60,7 @@ const DROPDOWN_MENU_SLOT = new InjectionToken<string>("DROPDOWN_MENU_SLOT", {
 })
 
 /** `keepSlot` for one of the parts: `keepMenuSlot("item")` keeps `dropdown-menu-item`. */
-function keepMenuSlot(part: string, options?: { wins?: boolean }) {
+function keepMenuSlot(part: string, options?: { wins?: boolean | undefined }) {
   keepSlot(`${inject(DROPDOWN_MENU_SLOT)}-${part}`, options)
 }
 

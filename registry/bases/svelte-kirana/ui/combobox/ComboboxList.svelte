@@ -12,13 +12,13 @@
     children,
     ...rest
   }: {
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     /**
      * Each of the root's items and its place, as Base UI's list calls its children with each;
      * nothing when the root has no items.
      */
     // oxlint-disable-next-line no-explicit-any
-    children?: Snippet<[{ item: any; index: number } | Record<string, never>]>
+    children?: Snippet<[{ item: any; index: number } | Record<string, never>]> | undefined
     [attribute: string]: unknown
   } = $props()
 

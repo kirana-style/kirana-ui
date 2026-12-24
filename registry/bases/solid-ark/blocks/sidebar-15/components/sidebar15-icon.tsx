@@ -10,8 +10,8 @@ export function Sidebar15Icon(props: {
     phosphor: string
     remixicon: string
   }
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["icon", "sx", "class"])
   /**

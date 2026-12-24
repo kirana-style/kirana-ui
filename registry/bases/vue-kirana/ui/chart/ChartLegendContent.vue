@@ -12,10 +12,10 @@ const {
   verticalAlign = "bottom",
   keys,
 } = defineProps<{
-  hideIcon?: boolean
-  verticalAlign?: "top" | "bottom"
+  hideIcon?: boolean | undefined
+  verticalAlign?: "top" | "bottom" | undefined
   /** The series to list, in order; by default every config entry with a colour. */
-  keys?: readonly string[]
+  keys?: readonly string[] | undefined
 }>()
 const { sx, attrs } = useSx()
 const chart = inject(CHART)

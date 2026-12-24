@@ -15,10 +15,10 @@
     children: render,
     ...rest
   }: {
-    placeholder?: string
-    class?: ClassValue | null
+    placeholder?: string | undefined
+    class?: ClassValue | null | undefined
     /** What the trigger shows, as Base UI's render function: the value and its entries. */
-    children?: Snippet<[{ value: string[]; items: unknown[] }]>
+    children?: Snippet<[{ value: string[]; items: unknown[] }]> | undefined
     [attribute: string]: unknown
   } = $props()
 

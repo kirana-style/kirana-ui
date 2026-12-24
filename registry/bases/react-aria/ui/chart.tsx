@@ -34,11 +34,11 @@ type Theme = "light" | "dark"
 export type ChartConfig = Record<
   string,
   {
-    label?: React.ReactNode
-    icon?: React.ComponentType
+    label?: React.ReactNode | undefined
+    icon?: React.ComponentType | undefined
   } & (
-    | { color?: string; theme?: never }
-    | { color?: never; theme: Record<Theme, string> }
+    | { color?: string | undefined; theme?: undefined }
+    | { color?: undefined; theme: Record<Theme, string> }
   )
 >
 
@@ -75,16 +75,16 @@ type ChartContainerProps<
 > & {
   config: ChartConfig
   /** The tooltip body, usually a `<ChartTooltipContent />`; the definition needs `chartTooltip`. */
-  tooltip?: React.ReactNode
+  tooltip?: React.ReactNode | undefined
   /**
    * How the marks move. Left out, Recharts' entrance, as upstream's charts. `true` for TanStack
    * Charts' springs, which also carry a change of data; options for a motion of your own; `false`
    * for none. All of them are still where the reader asks for less motion.
    */
-  motion?: boolean | ChartMotionOptions
+  motion?: boolean | ChartMotionOptions | undefined
   /** Under the chart, inside the container: a `<ChartLegendContent />`. */
-  legend?: React.ReactNode
-  sx?: Sx
+  legend?: React.ReactNode | undefined
+  sx?: Sx | undefined
 }
 
 /**
@@ -194,7 +194,7 @@ function ChartContainer<
 export type ChartTooltipRow = {
   name: string
   value: React.ReactNode
-  active?: boolean
+  active?: boolean | undefined
 }
 
 function ChartTooltipContent({
@@ -211,37 +211,43 @@ function ChartTooltipContent({
   nameKey,
   labelKey,
 }: {
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  indicator?: "line" | "dot" | "dashed"
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
+  indicator?: "line" | "dot" | "dashed" | undefined
   /** The heading; by default the focused category, or its config label. */
-  label?: React.ReactNode
-  labelFormatter?: (
-    label: React.ReactNode,
-    points: readonly ChartPoint[]
-  ) => React.ReactNode
+  label?: React.ReactNode | undefined
+  labelFormatter?:
+    | ((
+        label: React.ReactNode,
+        points: readonly ChartPoint[]
+      ) => React.ReactNode)
+    | undefined
   /**
    * A row's content, in place of its indicator, name and value, as upstream's: given the value, the
    * series' key, the point, its index and its datum.
    */
-  formatter?: (
-    value: ChartValue,
-    name: string,
-    point: ChartPoint,
-    index: number,
-    datum: unknown
-  ) => React.ReactNode
+  formatter?:
+    | ((
+        value: ChartValue,
+        name: string,
+        point: ChartPoint,
+        index: number,
+        datum: unknown
+      ) => React.ReactNode)
+    | undefined
   /** One indicator colour for every row, instead of each series' own. */
-  color?: string
-  nameKey?: string
-  labelKey?: string
+  color?: string | undefined
+  nameKey?: string | undefined
+  labelKey?: string | undefined
   /**
    * The rows to show instead of the focused points: every series at the focused category, say,
    * for a chart that focuses one bar, the focused one marked `active`.
    */
-  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
-  sx?: Sx
-  labelSx?: Sx
+  rows?:
+    | ((points: readonly ChartPoint[]) => readonly ChartTooltipRow[])
+    | undefined
+  sx?: Sx | undefined
+  labelSx?: Sx | undefined
 }) {
   const { config } = useChart()
   const points = React.useContext(PointsContext)
@@ -391,11 +397,11 @@ function ChartLegendContent({
   verticalAlign = "bottom",
   keys,
 }: {
-  hideIcon?: boolean
-  verticalAlign?: "top" | "bottom"
+  hideIcon?: boolean | undefined
+  verticalAlign?: "top" | "bottom" | undefined
   /** The series to list, in order; by default every config entry with a colour. */
-  keys?: readonly string[]
-  sx?: Sx
+  keys?: readonly string[] | undefined
+  sx?: Sx | undefined
 }) {
   const { config } = useChart()
   const entries = (keys ?? Object.keys(config)).filter(

@@ -19,8 +19,8 @@ import type { UIMessage } from "@tanstack/ai-client"
  */
 export function MessageRow(props: {
   message: UIMessage
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["message", "sx", "class"])
   const styles = {

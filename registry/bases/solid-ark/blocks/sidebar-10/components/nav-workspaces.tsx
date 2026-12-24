@@ -32,8 +32,8 @@ export function NavWorkspaces(props: {
       emoji: JSX.Element
     }[]
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["workspaces", "class", "sx"])

@@ -13,7 +13,7 @@ function ScrollArea({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof ScrollAreaPrimitive.Root>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ScrollAreaPrimitive.Root
@@ -41,7 +41,7 @@ function ScrollBar({
   React.ComponentProps<typeof ScrollAreaPrimitive.Scrollbar>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ScrollAreaPrimitive.Scrollbar

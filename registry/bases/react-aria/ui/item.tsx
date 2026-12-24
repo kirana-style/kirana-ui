@@ -12,7 +12,7 @@ import { Separator } from "./separator"
 type El<T extends keyof React.JSX.IntrinsicElements = "div"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type ItemVariants = NonNullable<Parameters<typeof item.root>[0]>
 type ItemMediaVariants = NonNullable<Parameters<typeof item.media>[0]>
 
@@ -43,7 +43,7 @@ function Item({
   ...props
 }: Omit<LinkProps, "children" | "className" | "style"> &
   Omit<React.HTMLAttributes<HTMLElement>, "className"> &
-  ItemVariants & { sx?: Sx }) {
+  ItemVariants & { sx?: Sx | undefined }) {
   const Element: React.ElementType = "href" in props ? LinkPrimitive : "div"
   return (
     <Element

@@ -146,9 +146,9 @@ function CommandRow({
   defaultExpanded,
 }: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
-  defaultExpanded?: boolean
+  defaultExpanded?: boolean | undefined
 }) {
   const [open, setOpen] = React.useState(defaultExpanded)
   const output = part.output?.output ?? ""

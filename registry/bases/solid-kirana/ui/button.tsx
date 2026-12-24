@@ -18,17 +18,17 @@ type ButtonProps = Omit<
   "class" | "disabled"
 > &
   ButtonVariants & {
-    class?: string
+    class?: string | undefined
     /** Kirana Primitives' button's: a boolean, where Solid's element also takes `""`. */
-    disabled?: boolean
-    sx?: Sx
+    disabled?: boolean | undefined
+    sx?: Sx | undefined
     /**
      * `false` where a part renders the button as an element whose content its own caller writes
      * (Pagination's link): React's renders that content outside the Button, so it has no label.
      */
-    labelText?: boolean
+    labelText?: boolean | undefined
     /** Ark UI's, as every Solid base takes it: the one child element takes the button's props. */
-    asChild?: AsChild<"button">
+    asChild?: AsChild<"button"> | undefined
   }
 
 /**

@@ -7,7 +7,7 @@ import { radioGroup } from "../../../../styles/radio-group.styles"
 defineOptions({ inheritAttrs: false })
 
 /** Kirana Primitives' radio group, with Vue's Ark UI parts' `v-model` and `default-value`. */
-const { defaultValue } = defineProps<{ defaultValue?: string }>()
+const { defaultValue } = defineProps<{ defaultValue?: string | undefined }>()
 const model = defineModel<string | undefined>({ default: undefined })
 const { sx, attrs } = useSx()
 </script>

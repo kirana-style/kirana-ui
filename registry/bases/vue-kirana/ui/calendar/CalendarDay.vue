@@ -30,8 +30,8 @@ const props = defineProps<{
   second: boolean
   /** Focused as react-day-picker's `focused`: the day that has the focus. */
   focused: boolean
-  locale?: string
-  modifierClass?: string
+  locale?: string | undefined
+  modifierClass?: string | undefined
 }>()
 const emit = defineEmits<{ focused: [on: boolean] }>()
 const attrs = useAttrs()

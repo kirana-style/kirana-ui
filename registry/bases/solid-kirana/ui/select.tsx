@@ -29,7 +29,11 @@ import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 /** An entry of the select: its value and text (`null`, the placeholder). */
-type Entry = { label: string; value: string | null; disabled?: boolean }
+type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 
 /**
  * A list of a caller's own items, with how each is named, as Ark UI's `createListCollection` makes
@@ -45,9 +49,9 @@ type ListCollection<T> = {
 /** Ark UI's `createListCollection`: the items, and how each is named, valued and disabled. */
 function createListCollection<T>(options: {
   items: readonly T[]
-  itemToString?: (item: T) => string
-  itemToValue?: (item: T) => string
-  isItemDisabled?: (item: T) => boolean
+  itemToString?: ((item: T) => string) | undefined
+  itemToValue?: ((item: T) => string) | undefined
+  isItemDisabled?: ((item: T) => boolean) | undefined
 }): ListCollection<T> {
   const field = (item: T, key: string) =>
     item !== null && typeof item === "object" && key in item
@@ -86,18 +90,18 @@ const SelectContext = createContext<{
 function Select<
   V extends string | string[] | null = string | string[] | null,
 >(props: {
-  items?: readonly Entry[]
+  items?: readonly Entry[] | undefined
   // `any`: a caller's collection is of its own items, which `unknown` would refuse.
   // oxlint-disable-next-line no-explicit-any
-  collection?: ListCollection<any>
+  collection?: ListCollection<any> | undefined
   /** Base UI's: one value, or several in a `multiple` select. */
-  defaultValue?: string | string[]
-  value?: V
+  defaultValue?: string | string[] | undefined
+  value?: V | undefined
   /** Several values, chosen and taken away, the list staying open. */
-  multiple?: boolean
+  multiple?: boolean | undefined
   /** Ark's details, the value in the shape the caller gave it: one (`null` for none), or the list. */
-  onValueChange?: (details: { value: V }) => void
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -128,7 +132,8 @@ function Select<
   )
   const toValue = (item: unknown) => {
     if (props.collection) return props.collection.itemToValue(item)
-    const value = (item as { value?: string | null } | undefined)?.value
+    const value = (item as { value?: string | null | undefined } | undefined)
+      ?.value
     return value ?? null
   }
 
@@ -189,15 +194,22 @@ function Select<
 }
 
 function SelectContent(props: {
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   /** Base UI's: the list opens over its trigger, the chosen item level with it. */
-  alignItemWithTrigger?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  alignItemWithTrigger?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -273,10 +285,10 @@ function SelectContent(props: {
 }
 
 function SelectGroup(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -294,11 +306,11 @@ function SelectGroup(props: {
 
 function SelectItem(props: {
   item?: unknown
-  value?: string | null
-  disabled?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | null | undefined
+  disabled?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -356,10 +368,10 @@ function SelectItem(props: {
 }
 
 function SelectLabel(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -379,8 +391,8 @@ function SelectLabel(props: {
 /** Base UI's `ScrollUpArrow` and `ScrollDownArrow`: `SelectContent` mounts one per direction. */
 function SelectScrollButton(props: {
   direction: "up" | "down"
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "direction", "class", "sx")
@@ -431,8 +443,8 @@ function SelectScrollButton(props: {
 }
 
 function SelectSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -446,13 +458,13 @@ function SelectSeparator(props: {
 }
 
 function SelectTrigger(props: {
-  size?: "sm" | "default"
+  size?: "sm" | "default" | undefined
   /** A label's `for`: the trigger's own. */
-  id?: string
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  id?: string | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -487,11 +499,13 @@ function SelectTrigger(props: {
 }
 
 function SelectValue(props: {
-  placeholder?: string
-  class?: string
-  sx?: Sx
+  placeholder?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** What the trigger shows, as Base UI's render function: the value and its entries. */
-  children?: (state: { value: string[]; items: unknown[] }) => JSX.Element
+  children?:
+    | ((state: { value: string[]; items: unknown[] }) => JSX.Element)
+    | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "placeholder", "class", "sx", "children")

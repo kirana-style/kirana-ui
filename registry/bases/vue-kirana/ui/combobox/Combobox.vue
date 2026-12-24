@@ -22,21 +22,23 @@ type HighlightDetails = Parameters<RootEmits["highlightedValueChange"]>[1]
  */
 const props = defineProps<{
   /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
-  items?: readonly (Value | { value: unknown; items: readonly Value[] })[]
-  defaultValue?: Multiple extends true ? Value[] : Value | null
+  items?:
+    | readonly (Value | { value: unknown; items: readonly Value[] })[]
+    | undefined
+  defaultValue?: (Multiple extends true ? Value[] : Value | null) | undefined
   /** `v-model`: one item (`null` for none), or a list in a `multiple` combobox. */
-  modelValue?: Multiple extends true ? Value[] : Value | null
+  modelValue?: (Multiple extends true ? Value[] : Value | null) | undefined
   // `& boolean`: a bare `multiple` is then `true`, as Vue casts a boolean prop.
-  multiple?: Multiple & boolean
-  autoHighlight?: boolean
-  disabled?: boolean
-  itemToStringLabel?: (item: Value) => string
+  multiple?: (Multiple & boolean) | undefined
+  autoHighlight?: boolean | undefined
+  disabled?: boolean | undefined
+  itemToStringLabel?: ((item: Value) => string) | undefined
   /** Base UI's object values' keys: Kirana Primitives compares values itself, so taken only. */
-  itemToStringValue?: (item: Value) => string
+  itemToStringValue?: ((item: Value) => string) | undefined
   /** `v-model:highlighted-value`: the item Enter chooses, `null` for none. */
-  highlightedValue?: Value | null
+  highlightedValue?: Value | null | undefined
   /** The item the list is on when it first opens with nothing typed, in place of the chosen one. */
-  defaultHighlightedValue?: Value | null
+  defaultHighlightedValue?: Value | null | undefined
 }>()
 const emit = defineEmits<{
   "update:modelValue": [value: Multiple extends true ? Value[] : Value | null]

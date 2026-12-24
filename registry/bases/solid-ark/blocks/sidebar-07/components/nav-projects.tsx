@@ -35,8 +35,8 @@ export function NavProjects(props: {
       remixicon: string
     }
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["projects", "class", "sx"])

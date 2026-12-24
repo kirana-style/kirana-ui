@@ -23,10 +23,10 @@ const {
   max,
   size = "default",
 } = defineProps<{
-  value?: number | null
-  min?: number
-  max?: number
-  size?: ProgressCircleVariants["size"]
+  value?: number | null | undefined
+  min?: number | undefined
+  max?: number | undefined
+  size?: ProgressCircleVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

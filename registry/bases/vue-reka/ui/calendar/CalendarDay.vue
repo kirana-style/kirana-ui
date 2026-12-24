@@ -24,10 +24,10 @@ const props = defineProps<{
   /** Outside days hidden (`showOutsideDays={false}`). */
   hidden: boolean
   /** Past the dropdown's years, which react-day-picker leaves empty. */
-  beyond?: boolean
+  beyond?: boolean | undefined
   /** The row's first day is its second cell, beside week numbers. */
   second: boolean
-  locale?: string
+  locale?: string | undefined
 }>()
 
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone

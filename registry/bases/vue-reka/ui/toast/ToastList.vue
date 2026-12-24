@@ -5,7 +5,7 @@ import type { Sx } from "@kirana-style/core"
 import { toast as styles } from "../../../../styles/toast.styles"
 import ToastItem from "./ToastItem.vue"
 
-const { sx } = defineProps<{ sx?: Sx }>()
+const { sx } = defineProps<{ sx?: Sx | undefined }>()
 // The provider's toasts, newest first: the front one is the first.
 const { toasts } = useToastManager()
 </script>

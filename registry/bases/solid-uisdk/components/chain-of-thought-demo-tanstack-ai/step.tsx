@@ -14,12 +14,12 @@ import type { Status } from "./types"
 /** A step: a line, or a collapsible line when it has `content` to show. */
 export function Step(props: {
   title: string
-  status?: Status
-  defaultOpen?: boolean
+  status?: Status | undefined
+  defaultOpen?: boolean | undefined
   content: boolean
-  children?: JSX.Element
-  sx?: Sx
-  class?: string
+  children?: JSX.Element | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
 

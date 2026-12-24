@@ -9,7 +9,7 @@
    * (`<DirectionProvider locale="ar">`, Base UI's `<DirectionProvider direction="rtl">`): Kirana
    * UI's provider for its parts, and the registry's own context for the parts that read it.
    */
-  let { locale = "en-US", children }: { locale?: string; children?: Snippet } =
+  let { locale = "en-US", children }: { locale?: string | undefined; children?: Snippet | undefined } =
     $props()
 
   const direction = $derived(directionOf(locale))

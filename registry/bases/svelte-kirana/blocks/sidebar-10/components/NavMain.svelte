@@ -24,9 +24,9 @@
     phosphor: string
     remixicon: string
     }
-    isActive?: boolean
+    isActive?: boolean | undefined
     }[]
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

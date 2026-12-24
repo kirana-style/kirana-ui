@@ -14,8 +14,8 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 const props = withDefaults(
   defineProps<{
     value: string
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
   }>(),
   { variant: "default", size: "default" }
 )

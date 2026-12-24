@@ -14,7 +14,7 @@ function ButtonGroup({
   orientation,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
-  ButtonGroupVariants & { sx?: Sx }) {
+  ButtonGroupVariants & { sx?: Sx | undefined }) {
   return (
     <div
       role="group"
@@ -30,7 +30,7 @@ function ButtonGroupText({
   sx,
   render,
   ...props
-}: Omit<PartProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<PartProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return renderElement(
     "div",
     mergeProps(

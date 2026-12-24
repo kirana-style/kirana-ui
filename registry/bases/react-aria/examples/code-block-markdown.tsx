@@ -135,7 +135,7 @@ function MarkdownCode(props: React.ComponentProps<"code">) {
 function MarkdownPre({
   children,
   ...props
-}: React.ComponentProps<"pre"> & { "data-lang"?: string }) {
+}: React.ComponentProps<"pre"> & { "data-lang"?: string | undefined }) {
   const code = React.isValidElement<{ children?: unknown }>(children)
     ? children.props.children
     : undefined

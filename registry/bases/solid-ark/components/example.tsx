@@ -7,8 +7,8 @@ import type { Sx } from "@kirana-style/core"
 import { example } from "../../../styles/example.styles"
 
 type Div = Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }
 
 function ExampleWrapper(props: Div) {
@@ -26,7 +26,9 @@ function ExampleWrapper(props: Div) {
   )
 }
 
-function Example(props: Div & { title?: string; containerSx?: Sx }) {
+function Example(
+  props: Div & { title?: string | undefined; containerSx?: Sx | undefined }
+) {
   const [local, rest] = splitProps(props, [
     "sx",
     "class",

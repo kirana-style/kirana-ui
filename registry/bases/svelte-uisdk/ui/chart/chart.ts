@@ -12,11 +12,11 @@ type Theme = "light" | "dark"
 export type ChartConfig = Record<
   string,
   {
-    label?: string
-    icon?: Component
+    label?: string | undefined
+    icon?: Component | undefined
   } & (
-    | { color?: string; theme?: never }
-    | { color?: never; theme: Record<Theme, string> }
+    | { color?: string | undefined; theme?: undefined }
+    | { color?: undefined; theme: Record<Theme, string> }
   )
 >
 

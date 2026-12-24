@@ -13,7 +13,7 @@ function Badge({
   render,
   ...props
 }: Omit<useRender.ComponentProps<"span">, "className"> &
-  BadgeVariants & { sx?: Sx }) {
+  BadgeVariants & { sx?: Sx | undefined }) {
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(styleProps(badge({ variant }), sx), props),

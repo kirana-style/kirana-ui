@@ -23,18 +23,18 @@ export type AgentState =
 type AnimationState = AgentState | undefined
 
 interface AudioAnalyserOptions {
-  fftSize?: number
-  smoothingTimeConstant?: number
-  minDecibels?: number
-  maxDecibels?: number
+  fftSize?: number | undefined
+  smoothingTimeConstant?: number | undefined
+  minDecibels?: number | undefined
+  maxDecibels?: number | undefined
 }
 
 interface MultiBandVolumeOptions {
-  bands?: number
-  loPass?: number
-  hiPass?: number
-  updateInterval?: number
-  analyserOptions?: AudioAnalyserOptions
+  bands?: number | undefined
+  loPass?: number | undefined
+  hiPass?: number | undefined
+  updateInterval?: number | undefined
+  analyserOptions?: AudioAnalyserOptions | undefined
 }
 
 const multibandDefaults: MultiBandVolumeOptions = {
@@ -84,7 +84,7 @@ export function useMultibandVolume(
   mediaStream: () => MediaStream | null | undefined,
   options: Omit<MultiBandVolumeOptions, "bands"> & {
     /** Read when the stream changes: a component's input is not set yet when it calls this. */
-    bands?: () => number
+    bands?: (() => number) | undefined
   } = {}
 ): Signal<number[]> {
   const loPass = options.loPass ?? multibandDefaults.loPass ?? 100

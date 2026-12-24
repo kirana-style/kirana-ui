@@ -23,14 +23,16 @@ export function NavMain(props: {
     title: string
     url: string
     icon?: unknown
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

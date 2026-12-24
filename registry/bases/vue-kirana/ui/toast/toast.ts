@@ -5,14 +5,16 @@ type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
 /** Base UI's toast options, as every Vue base's `toast.add` takes them. */
 export type ToastOptions = {
-  id?: string
-  title?: string
-  description?: string
-  type?: ToastType
-  timeout?: number
-  priority?: "low" | "high"
-  actionProps?: { children: string; onClick?: () => void }
-  onClose?: () => void
+  id?: string | undefined
+  title?: string | undefined
+  description?: string | undefined
+  type?: ToastType | undefined
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
+  actionProps?:
+    | { children: string; onClick?: (() => void) | undefined }
+    | undefined
+  onClose?: (() => void) | undefined
 }
 
 type PromiseStep<T> =
@@ -29,7 +31,7 @@ export const toaster = createToaster({ limit: 3 })
  * toast open: pressing it keeps the toast unless its handler closes it.
  */
 function optionsOf(options: ToastOptions): KiranaOptions & {
-  id?: string
+  id?: string | undefined
 } {
   const { priority, actionProps, onClose, ...rest } = options
   return {

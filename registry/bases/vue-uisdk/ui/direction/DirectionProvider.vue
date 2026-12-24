@@ -9,7 +9,7 @@ import { DIRECTION } from "./direction"
  * parts read the direction the element is laid out in (`dir`), so the provider only answers
  * `useDirection()` for the parts and examples that ask.
  */
-const { locale = "en-US" } = defineProps<{ locale?: string }>()
+const { locale = "en-US" } = defineProps<{ locale?: string | undefined }>()
 
 const RTL = new Set(["ar", "fa", "he", "ur", "ps", "dv", "yi", "ckb"])
 provide(

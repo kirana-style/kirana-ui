@@ -12,10 +12,10 @@ import type {
 } from "@ark-ui/solid"
 
 function Tabs(props: {
-  asChild?: TabsRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: TabsRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -40,10 +40,10 @@ function Tabs(props: {
 
 function TabsContent(props: {
   value: string
-  asChild?: TabContentProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: TabContentProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -68,11 +68,11 @@ function TabsContent(props: {
 }
 
 function TabsList(props: {
-  variant?: "default" | "line"
-  asChild?: TabListProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "default" | "line" | undefined
+  asChild?: TabListProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -99,10 +99,10 @@ function TabsList(props: {
 
 function TabsTrigger(props: {
   value: string
-  asChild?: TabTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: TabTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

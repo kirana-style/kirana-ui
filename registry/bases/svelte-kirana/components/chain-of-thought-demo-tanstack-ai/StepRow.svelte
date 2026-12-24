@@ -10,7 +10,7 @@
 
   let { part, result, streaming }: {
     part: StepPart
-    result?: ToolResultPart
+    result?: ToolResultPart | undefined
     streaming: boolean
   } = $props()
 

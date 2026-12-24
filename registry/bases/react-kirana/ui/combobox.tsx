@@ -100,16 +100,18 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
 > &
   Highlight<Value> & {
     /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
-    items?: readonly (Value | ComboboxGroupItems<Value>)[]
-    multiple?: Multiple
-    value?: Multiple extends true ? Value[] : Value | null
-    defaultValue?: Multiple extends true ? Value[] : Value | null
-    onValueChange?: (
-      value: Multiple extends true ? Value[] : Value | null,
-      details: ChangeDetails
-    ) => void
-    itemToStringValue?: (item: Value) => string
-    itemToStringLabel?: (item: Value) => string
+    items?: readonly (Value | ComboboxGroupItems<Value>)[] | undefined
+    multiple?: Multiple | undefined
+    value?: (Multiple extends true ? Value[] : Value | null) | undefined
+    defaultValue?: (Multiple extends true ? Value[] : Value | null) | undefined
+    onValueChange?:
+      | ((
+          value: Multiple extends true ? Value[] : Value | null,
+          details: ChangeDetails
+        ) => void)
+      | undefined
+    itemToStringValue?: ((item: Value) => string) | undefined
+    itemToStringLabel?: ((item: Value) => string) | undefined
   }) {
   const label = (itemToStringLabel ?? labelOf) as (item: unknown) => string
   // The value a function child reads: the caller's when controlled, else the last chosen.
@@ -160,9 +162,10 @@ function withChipValues(node: React.ReactNode, values: readonly unknown[]) {
   const walk = (child: React.ReactNode): React.ReactNode => {
     if (Array.isArray(child)) return child.map(walk)
     if (
-      !React.isValidElement<{ children?: React.ReactNode; value?: unknown }>(
-        child
-      )
+      !React.isValidElement<{
+        children?: React.ReactNode | undefined
+        value?: unknown
+      }>(child)
     )
       return child
     if (child.type === ComboboxChip && child.props.value === undefined)
@@ -182,8 +185,8 @@ function ComboboxValue({
   children,
   placeholder,
 }: {
-  children?: React.ReactNode | ((value: any) => React.ReactNode)
-  placeholder?: React.ReactNode
+  children?: React.ReactNode | ((value: any) => React.ReactNode) | undefined
+  placeholder?: React.ReactNode | undefined
 }) {
   const chosen = React.use(Chosen)
   if (typeof children === "function")
@@ -202,7 +205,7 @@ function ComboboxTrigger({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Trigger>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Trigger
@@ -230,7 +233,7 @@ function ComboboxClear({
   React.ComponentProps<typeof ComboboxPrimitive.Clear>,
   "className" | "render"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Clear
@@ -257,9 +260,9 @@ function ComboboxInput({
   showClear = false,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Input>, "className"> & {
-  showTrigger?: boolean
-  showClear?: boolean
-  sx?: Sx
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <InputGroup sx={[combobox.input, sx]}>
@@ -311,7 +314,7 @@ function ComboboxContent({
   Pick<
     React.ComponentProps<typeof ComboboxPrimitive.Positioner>,
     "align" | "alignOffset" | "side" | "sideOffset" | "anchor"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -342,8 +345,11 @@ function ComboboxList({
   React.ComponentProps<typeof ComboboxPrimitive.List>,
   "className" | "children"
 > & {
-  children?: React.ReactNode | ((item: any, index: number) => React.ReactNode)
-  sx?: Sx
+  children?:
+    | React.ReactNode
+    | ((item: any, index: number) => React.ReactNode)
+    | undefined
+  sx?: Sx | undefined
 }) {
   const items = React.use(Items)
   return (
@@ -364,7 +370,7 @@ function ComboboxItem({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Item>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Item
@@ -394,8 +400,8 @@ function ComboboxGroup({
   items,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Group>, "className"> & {
-  items?: readonly unknown[]
-  sx?: Sx
+  items?: readonly unknown[] | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <GroupItems value={items ?? []}>
@@ -415,7 +421,7 @@ function ComboboxLabel({
   React.ComponentProps<typeof ComboboxPrimitive.GroupLabel>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.GroupLabel
@@ -440,7 +446,7 @@ function ComboboxEmpty({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Empty>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Empty
@@ -458,7 +464,7 @@ function ComboboxSeparator({
   React.ComponentProps<typeof ComboboxPrimitive.Separator>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Separator
@@ -473,7 +479,7 @@ function ComboboxChips({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Chips>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Chips
@@ -496,8 +502,8 @@ function ComboboxChip({
   "className" | "value"
 > & {
   value?: unknown
-  showRemove?: boolean
-  sx?: Sx
+  showRemove?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Chip
@@ -533,7 +539,7 @@ function ComboboxChipsInput({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ComboboxPrimitive.Input>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ComboboxPrimitive.Input

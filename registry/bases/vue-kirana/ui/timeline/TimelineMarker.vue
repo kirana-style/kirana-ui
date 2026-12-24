@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 type TimelineMarkerVariants = NonNullable<Parameters<typeof timeline.marker>[0]>
 
 const { variant = "default" } = defineProps<{
-  variant?: TimelineMarkerVariants["variant"]
+  variant?: TimelineMarkerVariants["variant"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

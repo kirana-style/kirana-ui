@@ -19,9 +19,9 @@
     children,
     ...rest
   }: {
-    showCloseButton?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    showCloseButton?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

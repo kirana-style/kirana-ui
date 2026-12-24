@@ -16,11 +16,11 @@
     children,
     ...rest
   }: {
-    variant?: ItemVariants["variant"]
-    size?: ItemVariants["size"]
-    asChild?: Snippet<[PropsFn<"div">]>
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: ItemVariants["variant"] | undefined
+    size?: ItemVariants["size"] | undefined
+    asChild?: Snippet<[PropsFn<"div">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

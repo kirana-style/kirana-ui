@@ -21,9 +21,9 @@ const {
   defaultSize,
   orientation = "horizontal",
 } = defineProps<{
-  panels?: PanelEntry[]
-  defaultSize?: number[]
-  orientation?: "horizontal" | "vertical"
+  panels?: PanelEntry[] | undefined
+  defaultSize?: number[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
 }>()
 provide(PANELS, () => panels)
 const { sx, attrs } = useSx()

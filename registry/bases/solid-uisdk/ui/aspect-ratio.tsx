@@ -6,9 +6,9 @@ import type { Sx } from "@kirana-style/core"
 
 function AspectRatio(props: {
   ratio: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

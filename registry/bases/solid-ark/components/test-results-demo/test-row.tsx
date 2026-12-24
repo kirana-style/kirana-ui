@@ -14,7 +14,11 @@ import { space } from "../../../../core/scales"
 import type { Sx } from "@kirana-style/core"
 import type { Test } from "./types"
 
-export function TestRow(props: { test: Test; sx?: Sx; class?: string }) {
+export function TestRow(props: {
+  test: Test
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const [local] = splitProps(props, ["test", "sx", "class"])
   const styles = {
     testRowCodeBlockContent: css({

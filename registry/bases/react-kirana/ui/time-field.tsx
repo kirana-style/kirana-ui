@@ -12,7 +12,7 @@ import { timeField } from "../../../styles/time-field.styles"
 type El<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 /** The field, drawn as an Input; it draws its segments and hidden input unless given children. */
 function TimeField({

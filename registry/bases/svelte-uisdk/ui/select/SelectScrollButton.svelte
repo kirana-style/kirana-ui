@@ -19,7 +19,7 @@
     ...rest
   }: {
     direction: "up" | "down"
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

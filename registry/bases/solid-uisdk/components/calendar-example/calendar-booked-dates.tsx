@@ -6,8 +6,8 @@ import { Card, CardContent } from "../../ui/card"
 import type { Sx } from "@kirana-style/core"
 
 export function CalendarBookedDates(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

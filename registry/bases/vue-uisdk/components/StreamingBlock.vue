@@ -18,12 +18,12 @@ import {
 } from "../ui/code-block"
 
 export type StreamingBlockData = {
-  title?: string
+  title?: string | undefined
   language: string
   code: string
-  lineNumbers?: boolean
-  highlight?: number[]
-  diff?: boolean
+  lineNumbers?: boolean | undefined
+  highlight?: number[] | undefined
+  diff?: boolean | undefined
 }
 
 const { block, code } = defineProps<{

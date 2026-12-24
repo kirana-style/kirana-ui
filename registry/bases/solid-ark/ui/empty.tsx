@@ -5,9 +5,9 @@ import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 
 function Empty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -23,9 +23,9 @@ function Empty(props: {
 }
 
 function EmptyContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -41,9 +41,9 @@ function EmptyContent(props: {
 }
 
 function EmptyDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -59,9 +59,9 @@ function EmptyDescription(props: {
 }
 
 function EmptyHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -79,10 +79,10 @@ function EmptyHeader(props: {
 type MediaVariants = NonNullable<Parameters<typeof empty.media>[0]>
 
 function EmptyMedia(props: {
-  variant?: MediaVariants["variant"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: MediaVariants["variant"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -106,9 +106,9 @@ function EmptyMedia(props: {
 }
 
 function EmptyTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

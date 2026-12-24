@@ -5,8 +5,12 @@ import { Button } from "./button"
 import type { Sx } from "../../../lib/sx"
 import { attachment } from "../../../styles/attachment.styles"
 
-type Div = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
-type Span = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type Div = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
+type Span = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function Attachment({
   sx,
@@ -15,9 +19,9 @@ function Attachment({
   orientation = "horizontal",
   ...props
 }: Div & {
-  state?: "idle" | "uploading" | "processing" | "error" | "done"
-  size?: "default" | "sm" | "xs"
-  orientation?: "horizontal" | "vertical"
+  state?: "idle" | "uploading" | "processing" | "error" | "done" | undefined
+  size?: "default" | "sm" | "xs" | undefined
+  orientation?: "horizontal" | "vertical" | undefined
 }) {
   return (
     <div
@@ -35,7 +39,7 @@ function AttachmentMedia({
   sx,
   variant = "icon",
   ...props
-}: Div & { variant?: "icon" | "image" }) {
+}: Div & { variant?: "icon" | "image" | undefined }) {
   return (
     <div
       data-slot="attachment-media"
@@ -108,8 +112,10 @@ function AttachmentTrigger({
   children,
   ...props
 }: Omit<React.ComponentProps<"button">, "className"> & {
-  sx?: Sx
-  render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
+  sx?: Sx | undefined
+  render?:
+    | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactNode)
+    | undefined
 }) {
   if (render) {
     return render({

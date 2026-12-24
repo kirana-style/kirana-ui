@@ -37,7 +37,7 @@ function SheetOverlay({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof SheetPrimitive.Backdrop>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SheetPrimitive.Backdrop
@@ -55,9 +55,9 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: Omit<React.ComponentProps<typeof SheetPrimitive.Popup>, "className"> & {
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-  sx?: Sx
+  side?: "top" | "right" | "bottom" | "left" | undefined
+  showCloseButton?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <SheetPortal>
@@ -89,7 +89,9 @@ function SheetContent({
   )
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function SheetHeader({ sx, ...props }: El) {
   return <div data-slot="sheet-header" {...props} sx={[sheet.header, sx]} />
@@ -103,7 +105,7 @@ function SheetTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof SheetPrimitive.Title>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SheetPrimitive.Title
@@ -121,7 +123,7 @@ function SheetDescription({
   React.ComponentProps<typeof SheetPrimitive.Description>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <SheetPrimitive.Description

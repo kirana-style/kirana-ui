@@ -10,12 +10,12 @@ import type { button } from "../../../styles/button.styles"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Attachment(props: {
-  state?: "idle" | "uploading" | "processing" | "error" | "done"
-  size?: "default" | "sm" | "xs"
-  orientation?: "horizontal" | "vertical"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  state?: "idle" | "uploading" | "processing" | "error" | "done" | undefined
+  size?: "default" | "sm" | "xs" | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -48,11 +48,11 @@ function Attachment(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function AttachmentAction(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -75,9 +75,9 @@ function AttachmentAction(props: {
 }
 
 function AttachmentActions(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -94,9 +94,9 @@ function AttachmentActions(props: {
 }
 
 function AttachmentContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -113,9 +113,9 @@ function AttachmentContent(props: {
 }
 
 function AttachmentDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -132,9 +132,9 @@ function AttachmentDescription(props: {
 }
 
 function AttachmentGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -151,10 +151,10 @@ function AttachmentGroup(props: {
 }
 
 function AttachmentMedia(props: {
-  variant?: "icon" | "image"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "icon" | "image" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "icon" } as const, props)
@@ -177,9 +177,9 @@ function AttachmentMedia(props: {
 }
 
 function AttachmentTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -201,11 +201,11 @@ function AttachmentTitle(props: {
 }
 
 function AttachmentTrigger(props: {
-  type?: "button" | "submit" | "reset"
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  type?: "button" | "submit" | "reset" | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

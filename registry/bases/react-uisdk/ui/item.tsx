@@ -10,7 +10,7 @@ import { Separator } from "./separator"
 type El<T extends keyof React.JSX.IntrinsicElements = "div"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type ItemVariants = NonNullable<Parameters<typeof item.root>[0]>
 type ItemMediaVariants = NonNullable<Parameters<typeof item.media>[0]>
 
@@ -40,7 +40,8 @@ function Item({
   size = "default",
   render,
   ...props
-}: Omit<PartProps<"div">, "className"> & ItemVariants & { sx?: Sx }) {
+}: Omit<PartProps<"div">, "className"> &
+  ItemVariants & { sx?: Sx | undefined }) {
   return renderElement(
     "div",
     mergeProps(

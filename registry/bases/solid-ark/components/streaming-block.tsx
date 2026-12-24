@@ -17,19 +17,19 @@ import type { Sx } from "@kirana-style/core"
 // `code-block-streaming`'s block, a component of its own as React's file declares it beside the
 // example: a code that grows, highlighted again as it does.
 type StreamingBlockData = {
-  title?: string
+  title?: string | undefined
   language: string
   code: string
-  lineNumbers?: boolean
-  highlight?: number[]
-  diff?: boolean
+  lineNumbers?: boolean | undefined
+  highlight?: number[] | undefined
+  diff?: boolean | undefined
 }
 
 export function StreamingBlock(props: {
   block: StreamingBlockData
   code: string
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["block", "code", "class", "sx"])

@@ -861,15 +861,17 @@ export class SidebarContentInner {
     Array<{
       title: string
       url: string
-      icon?: {
-        lucide: string
-        tabler: string
-        hugeicons: string
-        phosphor: string
-        remixicon: string
-      }
-      isActive?: boolean
-      items?: Array<{ title: string; url: string }>
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
+      isActive?: boolean | undefined
+      items?: Array<{ title: string; url: string }> | undefined
     }>
   >()
   readonly projects = input.required<

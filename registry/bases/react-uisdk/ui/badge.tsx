@@ -12,7 +12,8 @@ function Badge({
   variant = "default",
   render,
   ...props
-}: Omit<PartProps<"span">, "className"> & BadgeVariants & { sx?: Sx }) {
+}: Omit<PartProps<"span">, "className"> &
+  BadgeVariants & { sx?: Sx | undefined }) {
   return renderElement(
     "span",
     mergeProps(

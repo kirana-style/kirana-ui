@@ -15,7 +15,7 @@ defineOptions({ inheritAttrs: false })
  */
 const { entry, showRemove = true } = defineProps<{
   entry: TagsInputEntry
-  showRemove?: boolean
+  showRemove?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

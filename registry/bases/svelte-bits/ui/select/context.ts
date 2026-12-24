@@ -1,7 +1,11 @@
 import { getContext, setContext } from "svelte"
 
 /** An entry of the select, as Base UI's `items` hold them: `null` is the placeholder's value. */
-export type Entry = { label: string; value: string | null; disabled?: boolean }
+export type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 
 /** What the parts read from the select: its entries, its placeholder and what is chosen. */
 export type SelectContext = {

@@ -7,8 +7,8 @@ import type { Todo } from "./types"
 export function TodoLine(props: {
   todo: Todo
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["todo", "streaming", "sx", "class"])
   return (

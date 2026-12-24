@@ -64,7 +64,7 @@ export function NavMain({
   items: {
     title: string
     url: string
-    icon?: React.ReactNode
+    icon?: React.ReactNode | undefined
   }[]
 }) {
   return (

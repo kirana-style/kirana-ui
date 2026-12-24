@@ -9,8 +9,8 @@ import type { Sx } from "@kirana-style/core"
 
 export function QuestionList(props: {
   questions: { q: string; a: string }[]
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   return (

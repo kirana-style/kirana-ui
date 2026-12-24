@@ -14,7 +14,7 @@
     }),
   }
 
-  let { status }: { status?: Status } = $props()
+  let { status }: { status?: Status | undefined } = $props()
 </script>
 
 {#if status === 'running'}

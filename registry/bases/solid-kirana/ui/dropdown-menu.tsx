@@ -35,14 +35,14 @@ function DropdownMenu(props: {
    * Ark UI's own placement. Not read: the content's `side`, `align` and offsets place the popup,
    * as Base UI's do.
    */
-  positioning?: Record<string, unknown>
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  positioning?: Record<string, unknown> | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -63,19 +63,19 @@ function DropdownMenu(props: {
 }
 
 function DropdownMenuCheckboxItem(props: {
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Controlled with `onCheckedChange`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-  checked?: boolean | null
+  checked?: boolean | null | undefined
   /** Ark's change, as a details object: `{ checked }`. */
-  onCheckedChange?: (details: { checked: boolean }) => void
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   // Ark names every item with `value`; Kirana Primitives' items need none.
@@ -136,13 +136,13 @@ function DropdownMenuCheckboxItem(props: {
 }
 
 function DropdownMenuContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -183,10 +183,10 @@ function DropdownMenuContent(props: {
 }
 
 function DropdownMenuGroup(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -204,15 +204,15 @@ function DropdownMenuGroup(props: {
 }
 
 function DropdownMenuItem(props: {
-  value?: string
-  inset?: boolean
-  variant?: "default" | "destructive"
+  value?: string | undefined
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
   /** Whether choosing it closes the menu, as Ark's `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   // Ark names every item with `value`; Kirana Primitives' items need none.
@@ -249,11 +249,11 @@ function DropdownMenuItem(props: {
 }
 
 function DropdownMenuLabel(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -272,9 +272,9 @@ function DropdownMenuLabel(props: {
 }
 
 function DropdownMenuPortal(props: {
-  children?: JSX.Element
-  sx?: Sx
-  class?: string
+  children?: JSX.Element | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   // Upstream's portal around the content. The content here draws its own portal, so this only
   // passes its children through, for markup written for both.
@@ -282,14 +282,14 @@ function DropdownMenuPortal(props: {
 }
 
 function DropdownMenuRadioGroup<V extends string = string>(props: {
-  value?: V
-  defaultValue?: V
+  value?: V | undefined
+  defaultValue?: V | undefined
   /** Ark's change, as a details object: `{ value }`. */
-  onValueChange?: (details: { value: V }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -324,13 +324,13 @@ function DropdownMenuRadioGroup<V extends string = string>(props: {
 
 function DropdownMenuRadioItem(props: {
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
   /** It stays open when chosen, as Base UI's does, unless `closeOnSelect`. */
-  closeOnSelect?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  closeOnSelect?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -375,8 +375,8 @@ function DropdownMenuRadioItem(props: {
 }
 
 function DropdownMenuSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -390,9 +390,9 @@ function DropdownMenuSeparator(props: {
 }
 
 function DropdownMenuShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -416,14 +416,14 @@ function DropdownMenuSub(props: {
    * Ark UI's own placement. Not read: the content's `side`, `align` and offsets place the popup,
    * as Base UI's do.
    */
-  positioning?: Record<string, unknown>
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  positioning?: Record<string, unknown> | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -444,13 +444,13 @@ function DropdownMenuSub(props: {
 }
 
 function DropdownMenuSubContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -493,11 +493,11 @@ function DropdownMenuSubContent(props: {
 }
 
 function DropdownMenuSubTrigger(props: {
-  inset?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -529,10 +529,10 @@ function DropdownMenuSubTrigger(props: {
 }
 
 function DropdownMenuTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

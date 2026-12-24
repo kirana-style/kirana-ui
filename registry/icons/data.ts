@@ -250,7 +250,7 @@ export type IconNames = Readonly<Record<IconLibrary, string>>
 type Library = {
   svg: Readonly<Record<string, string | number>>
   /** Attributes every shape takes, over its own. */
-  shape?: Readonly<Record<string, string | number>>
+  shape?: Readonly<Record<string, string | number>> | undefined
   icons: Readonly<Record<string, IconNode>>
 }
 

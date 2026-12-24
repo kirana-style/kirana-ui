@@ -6,11 +6,11 @@ import { withDefaults } from "../../../../../lib/solid2/with-defaults"
 export function SelectCell(props: {
   checked: boolean | "indeterminate"
   label: string
-  header?: boolean
+  header?: boolean | undefined
   onToggle: (checked: boolean) => void
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = withDefaults({ header: false } as const, props)
   // The selection column: the header's box selects the page's rows, a row's box selects its row.

@@ -11,7 +11,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 type El<T extends "nav" | "ol" | "li" | "span"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Breadcrumb({ sx, ...props }: El<"nav">) {
   return (
@@ -35,7 +35,7 @@ function BreadcrumbLink({
   sx,
   render,
   ...props
-}: Omit<useRender.ComponentProps<"a">, "className"> & { sx?: Sx }) {
+}: Omit<useRender.ComponentProps<"a">, "className"> & { sx?: Sx | undefined }) {
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(styleProps(breadcrumb.link, sx), props),

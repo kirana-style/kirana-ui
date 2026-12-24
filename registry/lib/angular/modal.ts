@@ -50,29 +50,31 @@ export type ModalOptions = {
   /** The backdrop's `data-slot` and look. */
   overlaySlot: string
   overlay: StyleHandle[]
-  role?: "dialog" | "alertdialog"
+  role?: "dialog" | "alertdialog" | undefined
   /** Whether a press on the backdrop closes it (an alert dialog's does not). */
-  dismissible?: boolean
+  dismissible?: boolean | undefined
   /**
    * A viewport the content sits in, after the backdrop (a drawer's, `drawer-viewport`), with its
    * own look and attributes.
    */
-  viewport?: {
-    slot: string
-    look: StyleHandle[]
-    attributes?: () => Record<string, string>
-  }
+  viewport?:
+    | {
+        slot: string
+        look: StyleHandle[]
+        attributes?: (() => Record<string, string>) | undefined
+      }
+    | undefined
   /**
    * Whether it is modal (`true`): a non-modal one has no backdrop, keeps no focus inside and leaves
    * the page scrolling, as a non-modal drawer.
    */
-  modal?: () => boolean
+  modal?: (() => boolean) | undefined
   /**
    * What takes the focus when it opens: its first tabbable element (`tabbable`, a dialog's, the
    * default), or the content itself (`content`, as Base UI's drawer, so a chart or a field inside
    * does not open focused).
    */
-  initialFocus?: "tabbable" | "content"
+  initialFocus?: "tabbable" | "content" | undefined
 }
 
 export function modalSurface(popup: Popup, options: ModalOptions) {

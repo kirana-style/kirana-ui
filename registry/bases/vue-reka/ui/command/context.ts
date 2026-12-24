@@ -6,7 +6,7 @@ export type CommandEntry = {
   id: symbol
   value: Ref<string>
   keywords: string[]
-  group?: symbol
+  group?: symbol | undefined
   disabled: Ref<boolean>
   onSelect: () => void
 }

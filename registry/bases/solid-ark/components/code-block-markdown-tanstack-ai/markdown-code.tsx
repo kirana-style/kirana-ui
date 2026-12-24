@@ -17,7 +17,7 @@ const styles = {
 }
 
 export function MarkdownCode(props: {
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   return <code sx={styles.code}>{props.children}</code>

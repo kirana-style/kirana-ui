@@ -35,13 +35,13 @@
     children: content,
     ...rest
   }: {
-    side?: Side
-    align?: Align
-    sideOffset?: number
-    alignOffset?: number
-    showCloseButton?: boolean
-    class?: ClassValue | null
-    children?: Snippet<[TourShownStep<Step>]>
+    side?: Side | undefined
+    align?: Align | undefined
+    sideOffset?: number | undefined
+    alignOffset?: number | undefined
+    showCloseButton?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet<[TourShownStep<Step>]> | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

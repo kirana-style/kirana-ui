@@ -28,14 +28,14 @@
     children: rowChildren,
     ...rest
   }: {
-    value?: string
-    defaultChecked?: boolean
-    inset?: boolean
-    checked?: boolean | null
-    closeOnSelect?: boolean
-    onCheckedChange?: (details: { checked: boolean }) => void
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    defaultChecked?: boolean | undefined
+    inset?: boolean | undefined
+    checked?: boolean | null | undefined
+    closeOnSelect?: boolean | undefined
+    onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

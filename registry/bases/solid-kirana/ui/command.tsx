@@ -37,13 +37,13 @@ const CommandContext = createContext<CommandContextValue>()
  * styles read.
  */
 function Command(props: {
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
   /** Heard when an item is chosen, after the item's own `onSelect`. */
-  onSelect?: (value: string) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onSelect?: ((value: string) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -87,12 +87,12 @@ function Command(props: {
 }
 
 function CommandDialog(props: {
-  title?: string
-  description?: string
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  title?: string | undefined
+  description?: string | undefined
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -124,9 +124,9 @@ function CommandDialog(props: {
 }
 
 function CommandEmpty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -144,10 +144,10 @@ function CommandEmpty(props: {
 
 /** Hidden while none of its items is shown, as cmdk's. */
 function CommandGroup(props: {
-  heading?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  heading?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "heading", "class", "sx", "children")
@@ -169,8 +169,8 @@ function CommandGroup(props: {
 }
 
 function CommandInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -203,15 +203,15 @@ function CommandInput(props: {
 
 function CommandItem(props: {
   /** What it is matched by and known as; its text, as cmdk's, when not given. */
-  value?: string
-  keywords?: string[]
-  disabled?: boolean
-  onSelect?: (value: string) => void
+  value?: string | undefined
+  keywords?: string[] | undefined
+  disabled?: boolean | undefined
+  onSelect?: ((value: string) => void) | undefined
   /** Given the item's element, as the item itself is. */
-  ref?: (element: HTMLDivElement) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  ref?: ((element: HTMLDivElement) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -262,9 +262,9 @@ function CommandItem(props: {
 }
 
 function CommandList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -283,8 +283,8 @@ function CommandList(props: {
 
 /** Hidden while something is typed, as cmdk's. */
 function CommandSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -299,9 +299,9 @@ function CommandSeparator(props: {
 }
 
 function CommandShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

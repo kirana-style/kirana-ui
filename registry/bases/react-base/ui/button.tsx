@@ -10,7 +10,7 @@ import { button, buttonLabel } from "../../../styles/button.styles"
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
-  ButtonVariants & { sx?: Sx }
+  ButtonVariants & { sx?: Sx | undefined }
 
 /**
  * Wraps each run of text so it is trimmed to its capitals; icons and elements pass through.

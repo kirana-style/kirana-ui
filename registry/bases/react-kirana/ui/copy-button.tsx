@@ -13,18 +13,18 @@ type CopyButtonProps = Omit<
   "value" | "onCopy" | "onError" | "children"
 > & {
   /** Drawn beside the icon, naming the button. */
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
   /** The text written to the clipboard. */
   value: string
   /** How long it shows that it copied, in milliseconds; `0` keeps it shown. */
-  timeout?: number
+  timeout?: number | undefined
   /** Its name at rest, and what a screen reader hears once it has copied. */
-  copyLabel?: string
-  copiedLabel?: string
+  copyLabel?: string | undefined
+  copiedLabel?: string | undefined
   /** Called with the value once it is on the clipboard. */
-  onCopy?: (value: string) => void
+  onCopy?: ((value: string) => void) | undefined
   /** Called when the clipboard refuses the value; it then shows nothing. */
-  onError?: () => void
+  onError?: (() => void) | undefined
 }
 
 /**

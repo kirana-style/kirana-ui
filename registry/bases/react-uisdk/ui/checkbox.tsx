@@ -24,13 +24,15 @@ function Checkbox({
   onCheckedChange,
   ...props
 }: Omit<CheckboxProps, "className" | "checked" | "onCheckedChange"> & {
-  sx?: Sx
-  checked?: boolean
-  indeterminate?: boolean
-  onCheckedChange?: (
-    checked: boolean,
-    details: Parameters<NonNullable<CheckboxProps["onCheckedChange"]>>[1]
-  ) => void
+  sx?: Sx | undefined
+  checked?: boolean | undefined
+  indeterminate?: boolean | undefined
+  onCheckedChange?:
+    | ((
+        checked: boolean,
+        details: Parameters<NonNullable<CheckboxProps["onCheckedChange"]>>[1]
+      ) => void)
+    | undefined
 }) {
   return (
     <CheckboxPrimitive.Checkbox

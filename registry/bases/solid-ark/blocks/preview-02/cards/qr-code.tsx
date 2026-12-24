@@ -4,13 +4,13 @@ import type { Sx } from "@kirana-style/core"
 
 export function QRCode(props: {
   value: string
-  size?: number
-  level?: "L" | "M" | "Q" | "H"
-  bgColor?: string
-  fgColor?: string
-  title?: string
-  sx?: Sx
-  class?: string
+  size?: number | undefined
+  level?: "L" | "M" | "Q" | "H" | undefined
+  bgColor?: string | undefined
+  fgColor?: string | undefined
+  title?: string | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(
     mergeProps(

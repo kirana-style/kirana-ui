@@ -8,8 +8,8 @@ import { popupContainer } from "../../../../lib/vue/uisdk-slot"
  * `closeDelay`. Its popup renders in the body, as Base UI's portal puts it.
  */
 const { openDelay, closeDelay } = defineProps<{
-  openDelay?: number
-  closeDelay?: number
+  openDelay?: number | undefined
+  closeDelay?: number | undefined
 }>()
 const open = defineModel<boolean | undefined>("open", { default: undefined })
 </script>

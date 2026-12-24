@@ -17,7 +17,10 @@ import { Button } from "./button"
 import type { ButtonProps } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 type ButtonVariants = Pick<ButtonProps, "variant" | "size">
 

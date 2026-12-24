@@ -13,9 +13,9 @@ const {
   lineNumbers = false,
   startLine = 1,
 } = defineProps<{
-  wrap?: boolean
-  lineNumbers?: boolean
-  startLine?: number
+  wrap?: boolean | undefined
+  lineNumbers?: boolean | undefined
+  startLine?: number | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

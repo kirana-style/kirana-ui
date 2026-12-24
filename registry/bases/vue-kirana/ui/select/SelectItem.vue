@@ -15,8 +15,8 @@ defineOptions({ inheritAttrs: false })
 
 // Its entry: Base UI's `value` (`null` for the placeholder's), or an `item` with a `value`.
 const { item, value } = defineProps<{
-  item?: { value: string | null }
-  value?: string | null
+  item?: { value: string | null } | undefined
+  value?: string | null | undefined
 }>()
 const { sx, attrs } = useSx()
 const own = computed(() => item?.value ?? value ?? null)

@@ -13,7 +13,7 @@ function Checkbox({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CheckboxPrimitive.Root>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CheckboxPrimitive.Root

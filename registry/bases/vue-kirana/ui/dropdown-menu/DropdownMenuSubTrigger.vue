@@ -8,7 +8,7 @@ import { menuRowBase, menuRowPadding } from "../../../../styles/menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { inset = false } = defineProps<{ inset?: boolean }>()
+const { inset = false } = defineProps<{ inset?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

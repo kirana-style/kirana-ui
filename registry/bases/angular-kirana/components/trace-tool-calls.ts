@@ -105,7 +105,9 @@ export class ToolTrace {
   readonly live = input(false)
   protected readonly styles = styles
   protected readonly command = computed(
-    () => (this.part().input as { command?: string } | undefined)?.command
+    () =>
+      (this.part().input as { command?: string | undefined } | undefined)
+        ?.command
   )
   protected readonly done = computed(
     () =>

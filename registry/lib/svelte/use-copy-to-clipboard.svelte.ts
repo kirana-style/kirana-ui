@@ -8,8 +8,8 @@ export function useCopyToClipboard({
   timeout = 2000,
   onCopy,
 }: {
-  timeout?: number
-  onCopy?: () => void
+  timeout?: number | undefined
+  onCopy?: (() => void) | undefined
 } = {}) {
   let isCopied = $state(false)
 

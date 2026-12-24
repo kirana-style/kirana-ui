@@ -10,4 +10,4 @@ export type PlacementState = PlacementProps
  * leaves the popup with no anchor.
  */
 export const TRIGGER_ID = Symbol("select-trigger-id")
-export type TriggerIdState = { id?: string }
+export type TriggerIdState = { id?: string | undefined }

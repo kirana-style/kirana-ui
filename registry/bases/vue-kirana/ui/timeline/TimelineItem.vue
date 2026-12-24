@@ -7,7 +7,7 @@ import TimelineConnector from "./TimelineConnector.vue"
 defineOptions({ inheritAttrs: false })
 
 /** An event: its marker and content, then the line to the next event, which the last one hides. */
-const { connector = true } = defineProps<{ connector?: boolean }>()
+const { connector = true } = defineProps<{ connector?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

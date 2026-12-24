@@ -16,16 +16,19 @@ import { tooltip } from "../../../styles/tooltip.styles"
  * on their own): the delays the tooltips inside it start with, `0` by default as upstream's site has
  * it.
  */
-const Delays = createContext<{ delay?: number; closeDelay?: number }>({})
+const Delays = createContext<{
+  delay?: number | undefined
+  closeDelay?: number | undefined
+}>({})
 
 function TooltipProvider({
   delay = 0,
   closeDelay,
   children,
 }: {
-  delay?: number
-  closeDelay?: number
-  children?: ReactNode
+  delay?: number | undefined
+  closeDelay?: number | undefined
+  children?: ReactNode | undefined
 }) {
   return <Delays value={{ delay, closeDelay }}>{children}</Delays>
 }
@@ -69,7 +72,11 @@ function TooltipContent({
 }: Omit<
   ComponentProps<typeof TooltipPrimitive.TooltipContent>,
   "className" | "children" | "side"
-> & { sx?: Sx; children?: ReactNode; side?: BaseSide }) {
+> & {
+  sx?: Sx | undefined
+  children?: ReactNode | undefined
+  side?: BaseSide | undefined
+}) {
   // ui-sdk's content places itself (no positioner): the positioner's styles join the content's.
   return (
     <TooltipPrimitive.TooltipContent

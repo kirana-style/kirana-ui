@@ -158,7 +158,7 @@ function MarkdownCode(props: React.ComponentProps<"code">) {
 function MarkdownPre({
   children,
   ...props
-}: React.ComponentProps<"pre"> & { "data-lang"?: string }) {
+}: React.ComponentProps<"pre"> & { "data-lang"?: string | undefined }) {
   const code = React.isValidElement<{ children?: unknown }>(children)
     ? children.props.children
     : undefined
@@ -182,8 +182,8 @@ function Markdown({
   sx,
 }: {
   children: string
-  components?: MarkdownComponents
-  sx?: Sx
+  components?: MarkdownComponents | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <div data-slot="markdown" sx={[styles.root, sx]}>

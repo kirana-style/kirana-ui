@@ -28,16 +28,16 @@
     children,
     ...rest
   }: {
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    spacing?: number
-    orientation?: "horizontal" | "vertical"
-    multiple?: boolean
-    defaultValue?: string[]
-    value?: string[]
-    onValueChange?: (details: { value: string[] }) => void
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    spacing?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    multiple?: boolean | undefined
+    defaultValue?: string[] | undefined
+    value?: string[] | undefined
+    onValueChange?: ((details: { value: string[] }) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

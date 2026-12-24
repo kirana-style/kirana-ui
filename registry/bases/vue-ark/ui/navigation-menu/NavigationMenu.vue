@@ -22,9 +22,9 @@ import { VIEWPORT } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const { align = "start", popupSx } = defineProps<{
-  align?: "start" | "center" | "end"
+  align?: "start" | "center" | "end" | undefined
   /** Merged over the popup's own style, on the popup the open content is shown in. */
-  popupSx?: Sx
+  popupSx?: Sx | undefined
 }>()
 const { sx, attrs } = useSx()
 const viewport = ref<HTMLElement>()

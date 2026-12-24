@@ -19,7 +19,7 @@ export function NavSecondary({
     title: string
     url: string
     icon: React.ReactNode
-    badge?: React.ReactNode
+    badge?: React.ReactNode | undefined
   }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   return (

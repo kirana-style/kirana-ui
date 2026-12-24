@@ -7,7 +7,7 @@ import { spinner } from "../../../styles/spinner.styles"
 function Spinner({
   sx,
   ...props
-}: Omit<React.ComponentProps<"svg">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"svg">, "className"> & { sx?: Sx | undefined }) {
   return (
     <IconPlaceholder
       lucide="Loader2Icon"

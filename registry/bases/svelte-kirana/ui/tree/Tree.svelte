@@ -18,12 +18,12 @@
     children,
     ...rest
   }: {
-    expandedValue?: Value[]
-    selectedValue?: Value[]
-    onExpandedChange?: (value: Value[], details: ChangeDetails) => void
-    onSelectedChange?: (value: Value[], details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    expandedValue?: Value[] | undefined
+    selectedValue?: Value[] | undefined
+    onExpandedChange?: ((value: Value[], details: ChangeDetails) => void) | undefined
+    onSelectedChange?: ((value: Value[], details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

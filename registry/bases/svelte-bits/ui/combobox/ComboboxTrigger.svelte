@@ -21,9 +21,9 @@
      * snippet's second argument, to render after its own children (Base UI puts the trigger's
      * children inside the element it renders).
      */
-    asChild?: Snippet<[PropsFn<"button">, Snippet]>
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: Snippet<[PropsFn<"button">, Snippet]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

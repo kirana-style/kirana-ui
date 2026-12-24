@@ -10,12 +10,14 @@ import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import { trace } from "../../../styles/trace.styles"
 
-type Span = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type Span = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function Trace({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="trace" {...props} sx={[trace.root, sx]} />
 }
 
@@ -23,7 +25,7 @@ function TraceLine({
   sx,
   status,
   ...props
-}: Span & { status?: "running" | "error" | "pending" }) {
+}: Span & { status?: "running" | "error" | "pending" | undefined }) {
   return (
     <span
       data-slot="trace-line"
@@ -63,7 +65,7 @@ function TraceCollapsible({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof Collapsible>, "open" | "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 } & (
     | { open?: undefined }
     | {
@@ -87,7 +89,7 @@ function TraceCollapsibleTrigger({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof CollapsibleTrigger>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CollapsibleTrigger
@@ -114,7 +116,7 @@ function TraceCollapsibleContent({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof CollapsibleContent>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CollapsibleContent

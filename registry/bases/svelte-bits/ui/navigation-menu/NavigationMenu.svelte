@@ -22,12 +22,12 @@
     children,
     ...rest
   }: {
-    align?: "start" | "center" | "end"
-    value?: string
-    class?: ClassValue | null
+    align?: "start" | "center" | "end" | undefined
+    value?: string | undefined
+    class?: ClassValue | null | undefined
     /** Merged over the popup's own style, on the popup the open content is shown in. */
-    popupSx?: Sx
-    children?: Snippet
+    popupSx?: Sx | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

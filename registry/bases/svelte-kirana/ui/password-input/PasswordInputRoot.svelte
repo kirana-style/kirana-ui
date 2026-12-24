@@ -23,14 +23,14 @@
     children,
     ...rest
   }: {
-    visible?: boolean
-    defaultVisible?: boolean
-    onVisibleChange?: (visible: boolean, details: ChangeDetails) => void
-    onValueChange?: (value: string, details: ChangeDetails) => void
-    disabled?: boolean
-    toggleLabels?: { show?: string; hide?: string }
-    class?: ClassValue | null
-    children?: Snippet
+    visible?: boolean | undefined
+    defaultVisible?: boolean | undefined
+    onVisibleChange?: ((visible: boolean, details: ChangeDetails) => void) | undefined
+    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    disabled?: boolean | undefined
+    toggleLabels?: { show?: string | undefined; hide?: string | undefined } | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -24,11 +24,11 @@
     children,
     ...rest
   }: {
-    disabled?: boolean
-    showTrigger?: boolean
-    showClear?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    disabled?: boolean | undefined
+    showTrigger?: boolean | undefined
+    showClear?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

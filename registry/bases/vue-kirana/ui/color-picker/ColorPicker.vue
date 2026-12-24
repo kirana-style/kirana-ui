@@ -18,9 +18,9 @@ defineOptions({ inheritAttrs: false })
  */
 const props = withDefaults(
   defineProps<{
-    alpha?: boolean
-    thumbAlignment?: "center" | "edge"
-    defaultOpen?: boolean
+    alpha?: boolean | undefined
+    thumbAlignment?: "center" | "edge" | undefined
+    defaultOpen?: boolean | undefined
   }>(),
   { alpha: false, thumbAlignment: "edge", defaultOpen: undefined }
 )

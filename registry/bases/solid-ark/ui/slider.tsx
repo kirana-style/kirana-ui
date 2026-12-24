@@ -23,14 +23,14 @@ import { slider } from "../../../styles/slider.styles"
 type Value = number | number[]
 
 function Slider<V extends Value = Value>(props: {
-  defaultValue?: V
-  value?: V
+  defaultValue?: V | undefined
+  value?: V | undefined
   /** Ark's details, the value one number where the caller gave one. */
-  onValueChange?: (details: { value: V }) => void
-  min?: number
-  max?: number
-  class?: string
-  sx?: Sx
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  min?: number | undefined
+  max?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(mergeProps({ min: 0, max: 100 }, props), [

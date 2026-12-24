@@ -28,7 +28,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 type Own<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 type MessageScrollerDefaultScrollPosition = "start" | "end" | "last-anchor"
 type MessageScrollerButtonDirection = "start" | "end"
@@ -36,9 +36,9 @@ type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
 /** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 type MessageScrollerScrollOptions = {
-  align?: MessageScrollerScrollAlign
-  behavior?: ScrollBehavior
-  scrollMargin?: number
+  align?: MessageScrollerScrollAlign | undefined
+  behavior?: ScrollBehavior | undefined
+  scrollMargin?: number | undefined
 }
 
 type MessageScrollerScrollable = { start: boolean; end: boolean }
@@ -49,12 +49,12 @@ type MessageScrollerVisibilityState = {
 }
 
 type MessageScrollerProviderProps = {
-  children?: React.ReactNode
-  autoScroll?: boolean
-  defaultScrollPosition?: MessageScrollerDefaultScrollPosition
-  scrollEdgeThreshold?: number
-  scrollPreviousItemPeek?: number
-  scrollMargin?: number
+  children?: React.ReactNode | undefined
+  autoScroll?: boolean | undefined
+  defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined
+  scrollEdgeThreshold?: number | undefined
+  scrollPreviousItemPeek?: number | undefined
+  scrollMargin?: number | undefined
 }
 
 /** A value a component outside the scroller subscribes to. */
@@ -301,7 +301,7 @@ function MessageScrollerViewport({
   preserveScrollOnPrepend = true,
   ...props
 }: Own<typeof MessageScrollerPrimitive.Viewport> & {
-  preserveScrollOnPrepend?: boolean
+  preserveScrollOnPrepend?: boolean | undefined
 }) {
   const { setKeepPlace } = useMessageScrollerContext("MessageScrollerViewport")
   React.useLayoutEffect(() => {
@@ -340,8 +340,8 @@ function MessageScrollerItem({
   scrollAnchor = false,
   ...props
 }: Omit<Own<typeof MessageScrollerPrimitive.Item>, "value" | "anchor"> & {
-  messageId?: string
-  scrollAnchor?: boolean
+  messageId?: string | undefined
+  scrollAnchor?: boolean | undefined
 }) {
   return (
     <MessageScrollerPrimitive.Item
@@ -377,13 +377,14 @@ function MessageScrollerButton({
   ...props
 }: Omit<Own<typeof MessageScrollerPrimitive.Button>, "direction" | "render"> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
-    direction?: MessageScrollerButtonDirection
+    direction?: MessageScrollerButtonDirection | undefined
     render?:
       | React.ReactElement<Record<string, unknown>>
       | ((
           props: Record<string, unknown>,
           state: ButtonRenderState
         ) => React.ReactElement)
+      | undefined
   }) {
   return (
     <MessageScrollerPrimitive.Button

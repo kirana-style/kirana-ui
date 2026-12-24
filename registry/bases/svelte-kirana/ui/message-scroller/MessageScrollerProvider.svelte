@@ -22,12 +22,12 @@
     scrollMargin = 0,
     children,
   }: {
-    autoScroll?: boolean
-    defaultScrollPosition?: MessageScrollerDefaultScrollPosition
-    scrollEdgeThreshold?: number
-    scrollPreviousItemPeek?: number
-    scrollMargin?: number
-    children?: Snippet
+    autoScroll?: boolean | undefined
+    defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined
+    scrollEdgeThreshold?: number | undefined
+    scrollPreviousItemPeek?: number | undefined
+    scrollMargin?: number | undefined
+    children?: Snippet | undefined
   } = $props()
 
   provideMessageScrollerContext(

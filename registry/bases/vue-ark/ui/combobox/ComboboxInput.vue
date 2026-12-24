@@ -21,9 +21,9 @@ const {
   showTrigger = true,
   showClear = false,
 } = defineProps<{
-  disabled?: boolean
-  showTrigger?: boolean
-  showClear?: boolean
+  disabled?: boolean | undefined
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 // A caller's id goes to the root, which writes it on the input as Zag's own.

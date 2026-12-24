@@ -19,8 +19,8 @@ import type { UIMessage } from "ai"
  */
 export function MessageRow(props: {
   message: UIMessage
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

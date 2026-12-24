@@ -31,9 +31,9 @@ export function LanguageSelector({
 }: {
   value: Language
   onValueChange: (value: Language) => void
-  languages?: readonly Language[]
+  languages?: readonly Language[] | undefined
   /** On the trigger, as upstream's `className`. */
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Select

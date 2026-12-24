@@ -9,7 +9,7 @@ import { TREE_BRANCH } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
-  defineProps<{ value: unknown; branch?: boolean }>(),
+  defineProps<{ value: unknown; branch?: boolean | undefined }>(),
   { branch: false }
 )
 const { sx, attrs } = useSx()

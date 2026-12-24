@@ -13,10 +13,10 @@
     children,
     ...rest
   }: Omit<HTMLSelectAttributes, "class" | "value" | "size"> & {
-    value?: string
-    size?: "sm" | "default"
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    size?: "sm" | "default" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
   } = $props()
 </script>
 

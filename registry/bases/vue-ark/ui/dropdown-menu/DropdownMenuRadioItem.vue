@@ -14,7 +14,7 @@ defineOptions({ inheritAttrs: false })
 // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
 const { value, inset = false } = defineProps<{
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

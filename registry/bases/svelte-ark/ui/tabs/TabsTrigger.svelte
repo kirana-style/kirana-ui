@@ -15,9 +15,9 @@
     ...rest
   }: {
     value: string
-    asChild?: TabTriggerProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: TabTriggerProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

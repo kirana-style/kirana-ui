@@ -18,7 +18,7 @@
     actions: css({ display: "flex", gap: space[2] }),
   }
 
-  type Node = { name: string; children?: Node[] }
+  type Node = { name: string; children?: Node[] | undefined }
 
   const DOCS: Node[] = [
     {

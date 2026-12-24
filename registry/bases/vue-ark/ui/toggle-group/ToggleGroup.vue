@@ -13,10 +13,10 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 const props = withDefaults(
   defineProps<{
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    spacing?: number
-    orientation?: "horizontal" | "vertical"
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    spacing?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
   }>(),
   { spacing: 2, orientation: "horizontal" }
 )

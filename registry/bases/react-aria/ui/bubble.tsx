@@ -4,7 +4,9 @@ import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "../../../lib/sx"
 import { bubble } from "../../../styles/bubble.styles"
 
-type Div = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type Div = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 type BubbleVariant =
   | "default"
@@ -24,7 +26,10 @@ function Bubble({
   align = "start",
   sx,
   ...props
-}: Div & { variant?: BubbleVariant; align?: "start" | "end" }) {
+}: Div & {
+  variant?: BubbleVariant | undefined
+  align?: "start" | "end" | undefined
+}) {
   return (
     <div
       data-slot="bubble"
@@ -42,7 +47,9 @@ function BubbleContent({
   children,
   ...props
 }: Div & {
-  render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
+  render?:
+    | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactNode)
+    | undefined
 }) {
   if (render) {
     return render({
@@ -66,8 +73,8 @@ function BubbleReactions({
   sx,
   ...props
 }: Div & {
-  align?: "start" | "end"
-  side?: "top" | "bottom"
+  align?: "start" | "end" | undefined
+  side?: "top" | "bottom" | undefined
 }) {
   return (
     <div

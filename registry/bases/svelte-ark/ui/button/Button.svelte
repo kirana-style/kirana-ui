@@ -25,16 +25,16 @@
     labelText = true,
     ...rest
   }: {
-    variant?: ButtonVariants["variant"]
-    size?: ButtonVariants["size"]
-    class?: ClassValue | null
-    children?: Snippet
-    asChild?: Snippet<[PropsFn<"button">]>
+    variant?: ButtonVariants["variant"] | undefined
+    size?: ButtonVariants["size"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
+    asChild?: Snippet<[PropsFn<"button">]> | undefined
     /**
      * `false` where a part renders the button as an element whose content its own caller writes
      * (Pagination's link): React's renders that content outside the Button, so it has no label.
      */
-    labelText?: boolean
+    labelText?: boolean | undefined
     [attribute: string]: unknown
   } = $props()
 

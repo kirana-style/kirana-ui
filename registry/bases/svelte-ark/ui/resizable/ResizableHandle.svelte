@@ -12,8 +12,8 @@
     ...rest
   }: {
     id: `${string}:${string}`
-    withHandle?: boolean
-    class?: ClassValue | null
+    withHandle?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

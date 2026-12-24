@@ -551,7 +551,7 @@ function AssistantMessage(props: { message: ChatMessage; streaming: boolean }) {
 
 function StepRow(props: {
   part: ChatPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
   last: boolean
 }) {
@@ -628,7 +628,7 @@ function ReasoningRow(props: { text: string; running: boolean }) {
 
 function ToolRow(props: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
 }) {
   const command = () => props.part.input?.command

@@ -24,8 +24,8 @@ import type { Sx } from "@kirana-style/core"
 import { Sidebar10Icon } from "./sidebar10-icon"
 
 export function NavActions(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])

@@ -6,7 +6,7 @@
     children,
     ...rest
   }: {
-    children?: Snippet
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

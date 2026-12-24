@@ -5,8 +5,8 @@ import type { TourShownStep } from "@kirana-ui/svelte/tour"
 
 /** A step: the primitive's (`id`, `target`, `side`, `align`), with what `TourContent` draws by itself. */
 export type TourStep = TourStepPrimitive & {
-  title?: string | Snippet
-  description?: string | Snippet
+  title?: string | Snippet | undefined
+  description?: string | Snippet | undefined
 }
 
 /** The step shown, for the parts inside the popup: its progress and its next button's label. */

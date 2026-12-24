@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte"
   import { ComboboxValue } from "@ui-sdk/svelte/combobox"
 
-  let { children: render }: { children?: Snippet<[any[]]> } = $props()
+  let { children: render }: { children?: Snippet<[any[]]> | undefined } = $props()
 
   /** The value as a list: none, one, or a `multiple` combobox's. */
   const list = (value: unknown): unknown[] =>

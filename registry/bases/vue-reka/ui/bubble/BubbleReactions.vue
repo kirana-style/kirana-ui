@@ -6,8 +6,8 @@ import { bubble } from "../../../../styles/bubble.styles"
 defineOptions({ inheritAttrs: false })
 
 const { side = "bottom", align = "end" } = defineProps<{
-  side?: "top" | "bottom"
-  align?: "start" | "end"
+  side?: "top" | "bottom" | undefined
+  align?: "start" | "end" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

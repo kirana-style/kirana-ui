@@ -15,13 +15,13 @@ import type { PinInputInputProps } from "@ark-ui/solid"
 function InputOTP(props: {
   maxLength: number
   /** Upstream's, one string: Ark's is a character per slot. */
-  defaultValue?: string
-  value?: string
+  defaultValue?: string | undefined
+  value?: string | undefined
   /** Ark's change, as a details object: the code as one string. */
-  onValueChange?: (details: { value: string }) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -65,9 +65,9 @@ function InputOTP(props: {
 }
 
 function InputOTPGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -83,8 +83,8 @@ function InputOTPGroup(props: {
 }
 
 function InputOTPSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -108,9 +108,9 @@ function InputOTPSeparator(props: {
 
 function InputOTPSlot(props: {
   index: number
-  asChild?: PinInputInputProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: PinInputInputProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["index", "asChild", "class", "sx"])

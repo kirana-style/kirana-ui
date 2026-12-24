@@ -23,7 +23,7 @@ const Select = SelectPrimitive.Root
 function SelectGroup({
   sx,
   ...props
-}: Omit<SelectPrimitive.Group.Props, "className"> & { sx?: Sx }) {
+}: Omit<SelectPrimitive.Group.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
@@ -36,7 +36,7 @@ function SelectGroup({
 function SelectValue({
   sx,
   ...props
-}: Omit<SelectPrimitive.Value.Props, "className"> & { sx?: Sx }) {
+}: Omit<SelectPrimitive.Value.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
@@ -52,8 +52,8 @@ function SelectTrigger({
   children,
   ...props
 }: Omit<SelectPrimitive.Trigger.Props, "className"> & {
-  size?: "sm" | "default"
-  sx?: Sx
+  size?: "sm" | "default" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -92,7 +92,7 @@ function SelectContent({
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -130,7 +130,9 @@ function SelectContent({
 function SelectLabel({
   sx,
   ...props
-}: Omit<SelectPrimitive.GroupLabel.Props, "className"> & { sx?: Sx }) {
+}: Omit<SelectPrimitive.GroupLabel.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
@@ -144,7 +146,7 @@ function SelectItem({
   sx,
   children,
   ...props
-}: Omit<SelectPrimitive.Item.Props, "className"> & { sx?: Sx }) {
+}: Omit<SelectPrimitive.Item.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -172,7 +174,9 @@ function SelectItem({
 function SelectSeparator({
   sx,
   ...props
-}: Omit<SelectPrimitive.Separator.Props, "className"> & { sx?: Sx }) {
+}: Omit<SelectPrimitive.Separator.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
@@ -188,7 +192,7 @@ function SelectScrollUpButton({
 }: Omit<
   React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
@@ -212,7 +216,7 @@ function SelectScrollDownButton({
 }: Omit<
   React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"

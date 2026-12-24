@@ -17,9 +17,9 @@
     ...rest
   }: SvelteHTMLElements[T] & {
     as: T
-    asChild?: AsChild<T>
-    children?: Snippet
-    ref?: Element | null
+    asChild?: AsChild<T> | undefined
+    children?: Snippet | undefined
+    ref?: Element | null | undefined
   } = $props()
 
   const VOID = new Set(["area", "br", "col", "hr", "img", "input", "wbr"])

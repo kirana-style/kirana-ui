@@ -37,9 +37,9 @@ function Command({
   style,
   ...props
 }: Omit<AutocompleteProps, "className" | "style"> & {
-  sx?: Sx
-  dir?: React.HTMLAttributes<HTMLDivElement>["dir"]
-  style?: React.CSSProperties
+  sx?: Sx | undefined
+  dir?: React.HTMLAttributes<HTMLDivElement>["dir"] | undefined
+  style?: React.CSSProperties | undefined
 }) {
   const { contains } = useFilter({ sensitivity: "base" })
   return (
@@ -64,12 +64,12 @@ function CommandDialog({
   React.ComponentProps<typeof Dialog>,
   "children" | "sx" | "isOpen" | "onOpenChange"
 > & {
-  title?: string
-  description?: string
-  open?: boolean
-  onOpenChange?: (isOpen: boolean) => void
-  sx?: Sx
-  showCloseButton?: boolean
+  title?: string | undefined
+  description?: string | undefined
+  open?: boolean | undefined
+  onOpenChange?: ((isOpen: boolean) => void) | undefined
+  sx?: Sx | undefined
+  showCloseButton?: boolean | undefined
   children: React.ReactNode
 }) {
   return (
@@ -93,7 +93,7 @@ function CommandDialog({
 function CommandInput({
   sx,
   ...props
-}: Omit<InputProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<InputProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <SearchField
       autoFocus
@@ -125,7 +125,7 @@ function CommandInput({
 function CommandList<T extends object>({
   sx,
   ...props
-}: Omit<MenuProps<T>, "className" | "style"> & { sx?: Sx }) {
+}: Omit<MenuProps<T>, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <Menu
       {...props}
@@ -138,7 +138,7 @@ function CommandList<T extends object>({
 function CommandEmpty({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="command-empty" {...props} sx={[command.empty, sx]} />
 }
 
@@ -149,8 +149,8 @@ function CommandGroup<T extends object>({
   heading,
   ...props
 }: Omit<MenuSectionProps<T>, "className" | "style"> & {
-  heading?: string
-  sx?: Sx
+  heading?: string | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuSection
@@ -167,7 +167,7 @@ function CommandGroup<T extends object>({
 function CommandSeparator({
   sx,
   ...props
-}: Omit<SeparatorProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<SeparatorProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <Separator
       data-slot="command-separator"
@@ -182,7 +182,7 @@ function CommandItem<T extends object>({
   children,
   textValue,
   ...props
-}: Omit<MenuItemProps<T>, "className" | "style"> & { sx?: Sx }) {
+}: Omit<MenuItemProps<T>, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <MenuItem
       {...props}
@@ -212,7 +212,7 @@ function CommandItem<T extends object>({
 function CommandShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span data-slot="command-shortcut" {...props} sx={[command.shortcut, sx]} />
   )

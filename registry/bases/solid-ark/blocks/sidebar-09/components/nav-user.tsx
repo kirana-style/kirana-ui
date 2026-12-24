@@ -35,8 +35,8 @@ export function NavUser(props: {
     email: string
     avatar: string
   }
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["user", "class", "sx"])

@@ -17,8 +17,8 @@ export function ChainOfThought(props: {
   steps: StepPart[]
   streaming: boolean
   answering: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const [open, setOpen] = createSignal<boolean>()

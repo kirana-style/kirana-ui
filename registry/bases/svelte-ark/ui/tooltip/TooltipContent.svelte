@@ -25,12 +25,12 @@
   }: {
     // Declared here, not imported: Vue resolves an imported props type through TypeScript's
     // JavaScript API, which TypeScript 7 does not have.
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-    sideOffset?: number
-    align?: "start" | "center" | "end"
-    alignOffset?: number
-    class?: ClassValue | null
-    children?: Snippet
+    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    sideOffset?: number | undefined
+    align?: "start" | "center" | "end" | undefined
+    alignOffset?: number | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

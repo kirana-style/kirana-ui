@@ -13,9 +13,9 @@ defineOptions({ inheritAttrs: false })
 const { defaultValue, value, type } = defineProps<{
   maxLength: number
   /** Upstream's, one string: Reka's is a character per slot. */
-  defaultValue?: string
-  value?: string
-  type?: "numeric" | "alphabetic" | "alphanumeric"
+  defaultValue?: string | undefined
+  value?: string | undefined
+  type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
 }>()
 const model = defineModel<string>()
 const { sx, attrs } = useSx()

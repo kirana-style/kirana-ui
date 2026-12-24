@@ -13,7 +13,9 @@ function Tabs({
   sx,
   orientation = "horizontal",
   ...props
-}: Omit<ComponentProps<typeof TabsPrimitive.Tabs>, "className"> & { sx?: Sx }) {
+}: Omit<ComponentProps<typeof TabsPrimitive.Tabs>, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <TabsPrimitive.Tabs
       data-orientation={orientation}
@@ -30,8 +32,8 @@ function TabsList({
   variant = "default",
   ...props
 }: Omit<ComponentProps<typeof TabsPrimitive.TabsList>, "className"> & {
-  sx?: Sx
-  variant?: "default" | "line"
+  sx?: Sx | undefined
+  variant?: "default" | "line" | undefined
 }) {
   return (
     <TabsPrimitive.TabsList
@@ -51,7 +53,7 @@ function TabsTrigger({
   sx,
   ...props
 }: Omit<ComponentProps<typeof TabsPrimitive.TabsTab>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <TabsPrimitive.TabsTab
@@ -66,7 +68,7 @@ function TabsContent({
   sx,
   ...props
 }: Omit<ComponentProps<typeof TabsPrimitive.TabsPanel>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <TabsPrimitive.TabsPanel

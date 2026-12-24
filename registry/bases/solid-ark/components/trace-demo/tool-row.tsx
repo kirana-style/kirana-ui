@@ -17,10 +17,10 @@ import type { Part } from "./types"
 export function ToolRow(props: {
   part: Extract<Part, { type: "tool-runCommand" }>
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, [
     "part",

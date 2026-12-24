@@ -34,7 +34,7 @@ function HoverCardContent({
   Pick<
     React.ComponentProps<typeof PreviewCardPrimitive.Positioner>,
     "align" | "alignOffset" | "side" | "sideOffset"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <PreviewCardPrimitive.Portal data-slot="hover-card-portal">
       <PreviewCardPrimitive.Positioner

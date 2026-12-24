@@ -35,17 +35,19 @@ type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
 /** What `toast.add` takes: Base UI's options. */
 export type ToastOptions = {
-  id?: string
-  title?: string
-  description?: string
-  type?: ToastType
+  id?: string | undefined
+  title?: string | undefined
+  description?: string | undefined
+  type?: ToastType | undefined
   /** Milliseconds before it closes; 0 keeps it open. */
-  timeout?: number
-  priority?: "low" | "high"
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
   /** Its action button: the label, and what a press does. */
-  actionProps?: { children: string; onClick?: () => void }
-  onClose?: () => void
-  onRemove?: () => void
+  actionProps?:
+    | { children: string; onClick?: (() => void) | undefined }
+    | undefined
+  onClose?: (() => void) | undefined
+  onRemove?: (() => void) | undefined
 }
 
 /** A promise's toast at each step: options, a description, or one read from the result. */

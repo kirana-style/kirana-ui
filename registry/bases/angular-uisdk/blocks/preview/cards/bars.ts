@@ -13,7 +13,12 @@ import { computed } from "@angular/core"
 import { useDesign } from "../../../../../lib/angular/use-design"
 import { chartTheme, chartTooltip } from "../../../ui/chart"
 
-type Margin = { top?: number; right?: number; bottom?: number; left?: number }
+type Margin = {
+  top?: number | undefined
+  right?: number | undefined
+  bottom?: number | undefined
+  left?: number | undefined
+}
 
 export function barCharts(
   data: readonly Record<string, string | number>[],
@@ -28,13 +33,14 @@ export function barCharts(
     axis?:
       | {
           tickMargin: number
-          fontSize?: number
-          format?: (value: string) => string
+          fontSize?: number | undefined
+          format?: ((value: string) => string) | undefined
         }
       | false
+      | undefined
     /** Recharts' `maxBarSize`. */
-    maxThickness?: number
-    margin?: Margin
+    maxThickness?: number | undefined
+    margin?: Margin | undefined
   }
 ) {
   const define = (radius: number) =>

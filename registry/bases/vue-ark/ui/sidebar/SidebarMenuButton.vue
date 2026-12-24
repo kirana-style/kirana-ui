@@ -16,12 +16,15 @@ const {
   size = "default",
   tooltip,
 } = defineProps<{
-  asChild?: boolean
-  isActive?: boolean
+  asChild?: boolean | undefined
+  isActive?: boolean | undefined
   /** A label shown beside the button while the sidebar is collapsed to its icons. */
-  tooltip?: string | { children: string; hidden?: boolean }
-  variant?: "default" | "outline"
-  size?: "default" | "sm" | "lg"
+  tooltip?:
+    | string
+    | { children: string; hidden?: boolean | undefined }
+    | undefined
+  variant?: "default" | "outline" | undefined
+  size?: "default" | "sm" | "lg" | undefined
 }>()
 const { sx, attrs } = useSx()
 const { isMobile, state } = useSidebar()

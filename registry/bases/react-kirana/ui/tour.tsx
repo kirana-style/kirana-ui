@@ -21,12 +21,12 @@ import { tour } from "../../../styles/tour.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 /** A step: the primitive's (`id`, `target`, `side`, `align`), with what `TourContent` draws by itself. */
 type TourStep = TourStepPrimitive & {
-  title?: React.ReactNode
-  description?: React.ReactNode
+  title?: React.ReactNode | undefined
+  description?: React.ReactNode | undefined
 }
 
 /** The step shown, for the parts inside the popup: its progress and its next button's label. */
@@ -55,7 +55,7 @@ function TourContent<Step extends TourStep = TourStep>({
   ...props
 }: Props<PopupProps<Step>> &
   Pick<PositionerProps, "side" | "align" | "sideOffset" | "alignOffset"> & {
-    showCloseButton?: boolean
+    showCloseButton?: boolean | undefined
   }) {
   return (
     <TourPrimitive.Portal>

@@ -11,10 +11,10 @@ import type { Status, StepPart, ToolResultPart } from "./types"
 
 export function StepRow(props: {
   part: StepPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

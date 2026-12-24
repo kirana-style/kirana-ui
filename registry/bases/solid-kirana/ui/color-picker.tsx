@@ -21,9 +21,9 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 type El = {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }
 
@@ -41,8 +41,8 @@ const ColorPickerContext = createContext<{ alpha: Accessor<boolean> }>({
 function ColorPicker(
   props: Omit<RootProps, "class" | "render"> &
     Pick<PopoverRootProps, "open" | "defaultOpen" | "onOpenChange"> & {
-      class?: string
-      sx?: Sx
+      class?: string | undefined
+      sx?: Sx | undefined
     }
 ) {
   const rest = omit(
@@ -118,10 +118,17 @@ function ColorPickerTrigger(props: El) {
  */
 function ColorPickerContent(
   props: El & {
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-    sideOffset?: number
-    align?: "start" | "center" | "end"
-    alignOffset?: number
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
+    sideOffset?: number | undefined
+    align?: "start" | "center" | "end" | undefined
+    alignOffset?: number | undefined
   }
 ) {
   const context = useContext(ColorPickerContext)
@@ -181,7 +188,7 @@ function ColorPickerAreaThumb(props: El) {
 function ColorPickerSlider(
   props: El & {
     channel: ColorPickerSliderChannel
-    orientation?: "horizontal" | "vertical"
+    orientation?: "horizontal" | "vertical" | undefined
   }
 ) {
   const rest = omit(props, "class", "sx", "children")
@@ -264,7 +271,9 @@ function ColorPickerSwatch(props: El) {
 }
 
 /** The presets: a trigger for each of `values`, unless given children. */
-function ColorPickerSwatches(props: El & { values?: readonly string[] }) {
+function ColorPickerSwatches(
+  props: El & { values?: readonly string[] | undefined }
+) {
   const rest = omit(props, "values", "class", "sx", "children")
   return (
     <div

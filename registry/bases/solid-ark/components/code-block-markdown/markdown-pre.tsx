@@ -5,7 +5,7 @@ import { MarkdownCodeBlock } from "./markdown-code-block"
 
 export function MarkdownPre(props: {
   node: MarkdownElement
-  "data-lang"?: string
+  "data-lang"?: string | undefined
   [attribute: string]: unknown
 }) {
   // The fence's text, its `code` element's, as React's reads `children.props.children`.

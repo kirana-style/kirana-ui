@@ -17,7 +17,11 @@
 export type ValueSchema =
   | { type: "string" }
   | { type: "boolean" }
-  | { type: "number"; minimum?: number; maximum?: number }
+  | {
+      type: "number"
+      minimum?: number | undefined
+      maximum?: number | undefined
+    }
   | { type: "array"; items: ValueSchema }
   | {
       type: "object"
@@ -28,19 +32,23 @@ export type ValueSchema =
 type Common = {
   description: string
   /** The part that takes it, where it is not the component's own part. */
-  part?: string
-  required?: true
+  part?: string | undefined
+  required?: true | undefined
 }
 
 export type Prop =
   /** A real prop of the part, under the same name. `bindable` lets A2UI bind it to the data model. */
-  | (Common & { kind: "prop"; schema: ValueSchema; bindable?: true })
+  | (Common & {
+      kind: "prop"
+      schema: ValueSchema
+      bindable?: true | undefined
+    })
   /** Text rendered as the part's children; a list of texts renders one part per text. */
-  | (Common & { kind: "text"; list?: true })
+  | (Common & { kind: "text"; list?: true | undefined })
   /** The part's click handler (`onClick`), which A2UI calls an action. */
   | (Common & { kind: "action" })
   /** Other components rendered as the part's children, by id; `allowed` narrows them. */
-  | (Common & { kind: "children"; allowed?: readonly string[] })
+  | (Common & { kind: "children"; allowed?: readonly string[] | undefined })
   /** Tabs' panels: each a trigger's value and title, and the component its panel holds. */
   | (Common & { kind: "panels" })
 
@@ -69,7 +77,7 @@ export type ManifestComponent = {
   props: Readonly<Record<string, Prop>>
   variants: Readonly<Record<string, Variant>>
   /** The components it may sit in; any, when absent. */
-  parents?: readonly string[]
+  parents?: readonly string[] | undefined
 }
 
 const disabled: Prop = {

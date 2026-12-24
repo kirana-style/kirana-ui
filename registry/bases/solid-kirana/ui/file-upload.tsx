@@ -25,7 +25,10 @@ const FileUploadEntryContext = createContext<Accessor<
  * `onFilesChange(files, details)` and `onFilesReject(rejections)`.
  */
 function FileUpload(
-  props: Omit<RootProps, "class" | "render"> & { class?: string; sx?: Sx }
+  props: Omit<RootProps, "class" | "render"> & {
+    class?: string | undefined
+    sx?: Sx | undefined
+  }
 ) {
   const rest = omit(props, "class", "sx")
   return (
@@ -38,9 +41,9 @@ function FileUpload(
 }
 
 function FileUploadDropzone(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -56,9 +59,9 @@ function FileUploadDropzone(props: {
 /** A Button that opens the file picker: outline unless told otherwise. */
 function FileUploadTrigger(
   props: ButtonVariants & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
     [attribute: string]: unknown
   }
 ) {
@@ -81,9 +84,9 @@ function FileUploadTrigger(
 
 /** The list of files. Without children it draws a `FileUploadItem` for each file. */
 function FileUploadList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -113,9 +116,9 @@ function FileUploadItems(props: ItemsProps) {
  */
 function FileUploadItem(props: {
   entry: FileUploadEntry
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -155,9 +158,9 @@ function FileUploadItem(props: {
 
 /** The file's name, unless given children. */
 function FileUploadItemName(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -172,10 +175,10 @@ function FileUploadItemName(props: {
 
 /** The file's size as people read one, unless given children. */
 function FileUploadItemSize(props: {
-  locale?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  locale?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -194,9 +197,9 @@ function FileUploadItemSize(props: {
  */
 function FileUploadItemRemove(
   props: ButtonVariants & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
     [attribute: string]: unknown
   }
 ) {
@@ -236,9 +239,9 @@ function FileUploadItemRemove(
 /** A Button that removes every file: hidden while there is none. */
 function FileUploadClear(
   props: ButtonVariants & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
     [attribute: string]: unknown
   }
 ) {

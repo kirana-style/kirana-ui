@@ -46,8 +46,8 @@ function Tooltip({
   React.ComponentProps<typeof TooltipPrimitive>,
   "children" | "className" | "style"
 > & {
-  sx?: Sx
-  children?: React.ReactNode
+  sx?: Sx | undefined
+  children?: React.ReactNode | undefined
 }) {
   const arrow = styleProps(tooltip.arrow)
   return (

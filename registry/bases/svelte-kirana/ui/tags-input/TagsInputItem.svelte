@@ -19,9 +19,9 @@
     ...rest
   }: {
     entry: TagsInputEntry
-    showRemove?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    showRemove?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

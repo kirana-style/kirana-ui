@@ -6,7 +6,7 @@ defineOptions({ inheritAttrs: false })
 
 // Opens at once, as shadcn/ui's `TooltipProvider` (`delay = 0`) does. Reka's root needs a provider,
 // which Base UI's does not, so each tooltip brings its own.
-const { openDelay = 0 } = defineProps<{ openDelay?: number }>()
+const { openDelay = 0 } = defineProps<{ openDelay?: number | undefined }>()
 </script>
 
 <template>

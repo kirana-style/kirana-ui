@@ -20,10 +20,10 @@ import type { button } from "../../../styles/button.styles"
 import type { DialogBackdropProps, DialogTriggerProps } from "@ark-ui/solid"
 
 function AlertDialog(props: {
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, ["children", "sx", "class"])
   return (
@@ -40,9 +40,9 @@ function AlertDialog(props: {
 }
 
 function AlertDialogAction(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -61,11 +61,11 @@ function AlertDialogAction(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function AlertDialogCancel(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -92,10 +92,10 @@ function AlertDialogCancel(props: {
 }
 
 function AlertDialogContent(props: {
-  size?: "default" | "sm"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: "default" | "sm" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -125,9 +125,9 @@ function AlertDialogContent(props: {
 }
 
 function AlertDialogDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -153,9 +153,9 @@ function AlertDialogDescription(props: {
 }
 
 function AlertDialogFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -171,9 +171,9 @@ function AlertDialogFooter(props: {
 }
 
 function AlertDialogHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -189,9 +189,9 @@ function AlertDialogHeader(props: {
 }
 
 function AlertDialogMedia(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -207,9 +207,9 @@ function AlertDialogMedia(props: {
 }
 
 function AlertDialogOverlay(props: {
-  asChild?: DialogBackdropProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: DialogBackdropProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -229,9 +229,9 @@ function AlertDialogOverlay(props: {
 }
 
 function AlertDialogTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -247,10 +247,10 @@ function AlertDialogTitle(props: {
 }
 
 function AlertDialogTrigger(props: {
-  asChild?: DialogTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DialogTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

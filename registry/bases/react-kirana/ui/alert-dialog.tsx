@@ -10,7 +10,9 @@ import { alertDialog } from "../../../styles/alert-dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { Button } from "./button"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function AlertDialog({
   ...props
@@ -41,7 +43,7 @@ function AlertDialogOverlay({
   React.ComponentProps<typeof AlertDialogPrimitive.Backdrop>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPrimitive.Backdrop
@@ -60,8 +62,8 @@ function AlertDialogContent({
   React.ComponentProps<typeof AlertDialogPrimitive.Popup>,
   "className"
 > & {
-  size?: "default" | "sm"
-  sx?: Sx
+  size?: "default" | "sm" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPortal>
@@ -113,7 +115,7 @@ function AlertDialogTitle({
   React.ComponentProps<typeof AlertDialogPrimitive.Title>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPrimitive.Title
@@ -131,7 +133,7 @@ function AlertDialogDescription({
   React.ComponentProps<typeof AlertDialogPrimitive.Description>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPrimitive.Description

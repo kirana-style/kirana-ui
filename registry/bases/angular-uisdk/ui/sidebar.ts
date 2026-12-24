@@ -675,7 +675,9 @@ class SidebarMenuButton {
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly variant = input<keyof typeof MENU_BUTTON_VARIANTS>("default")
   readonly size = input<keyof typeof MENU_BUTTON_SIZES>("default")
-  readonly tooltip = input<string | { children: string; hidden?: boolean }>()
+  readonly tooltip = input<
+    string | { children: string; hidden?: boolean | undefined }
+  >()
   readonly sx = input<SxInput>()
   protected readonly context = useSidebar()
   protected readonly label = computed(() => {

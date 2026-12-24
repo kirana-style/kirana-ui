@@ -32,13 +32,15 @@ const {
   alignOffset = 0,
   showCloseButton = true,
 } = defineProps<{
-  side?: Side
-  align?: Align
-  sideOffset?: number
-  alignOffset?: number
-  showCloseButton?: boolean
+  side?: Side | undefined
+  align?: Align | undefined
+  sideOffset?: number | undefined
+  alignOffset?: number | undefined
+  showCloseButton?: boolean | undefined
 }>()
-defineSlots<{ default?: (props: TourShownStep<TourStep>) => unknown }>()
+defineSlots<{
+  default?: ((props: TourShownStep<TourStep>) => unknown) | undefined
+}>()
 const { sx, attrs } = useSx()
 
 /** The step the popup shows, as the page wrote it. */

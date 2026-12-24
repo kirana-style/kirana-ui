@@ -5,7 +5,7 @@ export type CommandEntry = {
   id: symbol
   readonly value: string
   keywords: string[]
-  group?: symbol
+  group?: symbol | undefined
   readonly disabled: boolean
   onSelect: () => void
 }
