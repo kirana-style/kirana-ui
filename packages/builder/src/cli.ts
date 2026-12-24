@@ -259,6 +259,7 @@ try {
         flatten: (handle) => flattenHandle(handle, classify),
         flattenRecipe: (handle) => flattenRecipe(handle, classify),
         keep: (value) => keepsConstant(value, classify),
+        keepKey: (name) => classify(name) !== "drop",
         keepHandle: (path) => keepsHandle(path, read),
         unread: unread.get(key),
         imports: (core) => `@/registry/${combination.id}/lib/kirana/${core}`,

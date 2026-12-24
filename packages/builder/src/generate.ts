@@ -112,6 +112,12 @@ export function generate(
      */
     keep?: (value: string) => boolean
     /**
+     * Whether an entry of an exported plain object is written, by its key: an object of conditions
+     * spread into handles (`checkControl`) keeps the target base's and style's state keys alone, as
+     * a handle's styles do. Every entry is written when it is not given.
+     */
+    keepKey?: (key: string) => boolean
+    /**
      * Whether a `css()` handle is written, by its path (`combobox.contentArk`): one written for
      * another base's markup is left out (`handles.ts`). Every handle is written when it is not given.
      */
@@ -324,7 +330,13 @@ export function generate(
       const inner = `${indent}  `
       const members = [
         ...once(
-          byAttribute(Object.entries(entry)).flatMap(([name, part]) => {
+          // Another base's keys are dropped before keys of one attribute are merged, so a merged
+          // entry is never written, or dropped, under the other base's key.
+          byAttribute(
+            Object.entries(entry).filter(
+              ([name]) => !options.keepKey || options.keepKey(name)
+            )
+          ).flatMap(([name, part]) => {
             if (typeof part === "string" && options.keep && !options.keep(part))
               return []
             const code = member(part, `${path}.${name}`, inner)
