@@ -391,7 +391,7 @@ You can pass options to the carousel using the `opts` prop. See the
 <!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
 
 ```svelte
-<Carousel opts={{ align: 'start', loop: true }}>
+<Carousel opts={{ align: "start", loop: true }}>
   <CarouselContent>
     <CarouselItem>...</CarouselItem>
     <CarouselItem>...</CarouselItem>
@@ -510,7 +510,7 @@ function setApi(api: CarouselApi) {
   }
 </script>
 
-<Carousel setApi={setApi}>
+<Carousel {setApi}>
   <CarouselContent>
     <CarouselItem>...</CarouselItem>
     <CarouselItem>...</CarouselItem>
@@ -628,7 +628,7 @@ function setApi(api: CarouselApi) {
   }
 </script>
 
-<Carousel setApi={setApi}>
+<Carousel {setApi}>
   <CarouselContent>
     <CarouselItem>...</CarouselItem>
     <CarouselItem>...</CarouselItem>

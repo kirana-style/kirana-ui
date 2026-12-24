@@ -105,7 +105,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 ```svelte
 <script lang="ts">
-  import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+  import {
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+  } from "@/components/ui/tabs"
 </script>
 
 <Tabs defaultValue="account">

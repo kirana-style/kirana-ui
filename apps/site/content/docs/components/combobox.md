@@ -548,7 +548,10 @@ Use `itemToStringValue` when your items are objects.
   ]
 </script>
 
-<Combobox items={frameworks} itemToStringValue={(framework: Framework) => framework.label}>
+<Combobox
+  items={frameworks}
+  itemToStringValue={(framework: Framework) => framework.label}
+>
   <ComboboxInput placeholder="Select a framework" />
   <ComboboxContent>
     <ComboboxEmpty>No items found.</ComboboxEmpty>

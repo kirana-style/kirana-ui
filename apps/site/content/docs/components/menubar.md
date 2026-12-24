@@ -138,9 +138,7 @@ import {
     <MenubarTrigger>File</MenubarTrigger>
     <MenubarContent>
       <MenubarGroup>
-        <MenubarItem>
-          New Tab <MenubarShortcut>⌘T</MenubarShortcut>
-        </MenubarItem>
+        <MenubarItem>New Tab <MenubarShortcut>⌘T</MenubarShortcut></MenubarItem>
         <MenubarItem>New Window</MenubarItem>
       </MenubarGroup>
       <MenubarSeparator />

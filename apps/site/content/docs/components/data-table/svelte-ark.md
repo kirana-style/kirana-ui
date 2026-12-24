@@ -146,7 +146,7 @@ const columns = columnHelper.columns([
 
 Svelte's adapter, `createTable`, makes the table's state reactive: the markup reads it directly. It keeps its own sorting, filters, visibility, selection and pages, where React's guide holds each in a state of its own.
 
-```svelte showLineNumbers
+```ts showLineNumbers
 const table = createTable({ features, data, columns })
 ```
 
@@ -302,10 +302,20 @@ The registered `rowPaginationFeature` pages the rows, ten to a page by default. 
 
 ```svelte showLineNumbers
 <div sx={styles.div6}>
-  <Button variant="outline" size="sm" onclick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+  <Button
+    variant="outline"
+    size="sm"
+    onclick={() => table.previousPage()}
+    disabled={!table.getCanPreviousPage()}
+  >
     Previous
   </Button>
-  <Button variant="outline" size="sm" onclick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+  <Button
+    variant="outline"
+    size="sm"
+    onclick={() => table.nextPage()}
+    disabled={!table.getCanNextPage()}
+  >
     Next
   </Button>
 </div>
@@ -347,16 +357,38 @@ A menu lists every column that can be hidden, each with its state:
 <DropdownMenu>
   <DropdownMenuTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
+      <Button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        variant="outline"
+        sx={styles.button}
+      >
         Columns{" "}
-        <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+        <IconPlaceholder
+          lucide="ChevronDownIcon"
+          tabler="IconChevronDown"
+          hugeicons="ArrowDown01Icon"
+          phosphor="CaretDownIcon"
+          remixicon="RiArrowDownSLine"
+        />
       </Button>
     {/snippet}
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end" sx={styles.dataTableDemoDropdownMenuContent}>
     <DropdownMenuGroup>
-      {#each table.getAllColumns().filter((column) => column.getCanHide()) as column (column.id)}
-        <DropdownMenuCheckboxItem sx={styles.dropdownMenuCheckboxItem} bind:checked={() => column.getIsVisible(), (value) => column.toggleVisibility(!!value)}>
+      {#each
+        table
+          .getAllColumns()
+          .filter((column) => column.getCanHide()) as column (column.id)
+      }
+        <DropdownMenuCheckboxItem
+          sx={styles.dropdownMenuCheckboxItem}
+          bind:checked={
+            () => column.getIsVisible(),
+            (value) => column.toggleVisibility(!!value)
+          }
+        >
           {column.id}
         </DropdownMenuCheckboxItem>
       {/each}
@@ -395,7 +427,10 @@ And the selection's count:
 
 ```svelte showLineNumbers
 <div sx={styles.div5}>
-  {table.getFilteredSelectedRowModel().rows.length} of{" "}{table.getFilteredRowModel().rows.length} row(s) selected.
+  {table.getFilteredSelectedRowModel().rows.length} of{" "}{
+    table.getFilteredRowModel().rows.length
+  }
+  row(s) selected.
 </div>
 ```
 

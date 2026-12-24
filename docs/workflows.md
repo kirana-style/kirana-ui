@@ -992,11 +992,11 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   A hosted part's input the caller did not bind (a default, or a value made
   from Base UI's API) is given through `registry/lib/angular/host-input.ts`.
   Popups render into the body (`popupContainer()`), as on the other ui-sdk
-  bases. Analog's production build links only Angular Package Format files,
-  and ui-sdk ships plain modules, so the Angular preview links them itself
-  (`linkPackages()` in its Vite config), and so does every Analog project Get
-  Code starts (`linkPartialDeclarations()` in its `vite.config.ts`, from
-  `packages/create/src/apps/analog-angular.ts`). The installs check an Angular
+  bases. ui-sdk ships plain modules, not the Angular Package Format, which
+  Analog's production build links from `@analogjs/vite-plugin-angular` 3.2.1
+  on, the release the preview and every Analog project Get Code starts are on;
+  under Vitest the preview links the dependencies Vite optimizes itself
+  (`linkTestedPackages()` in its Vite config). The installs check an Angular
   build left none unlinked.
 - **Solid on ui-sdk** runs on Solid 2, in the app it shares with Solid on
   Kirana Primitives (`apps/preview-solid2`,

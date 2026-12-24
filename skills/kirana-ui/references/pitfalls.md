@@ -114,11 +114,10 @@ and `check` says so (`sx-on-external-component`): spread `{...styleProps(handle)
 ## A built Analog page asks for Angular's runtime compiler (UI SDK)
 
 On Analog, a page using an Angular on UI SDK component works in `dev` and, built, draws nothing:
-the console says "JIT compiler unavailable". Analog's build links only packages in the Angular
-Package Format, and `@ui-sdk/angular` ships plain modules. Get Code's Analog template links them
-in `vite.config.ts` (`linkPartialDeclarations()`, with `@babel/core` and
-`@angular/compiler-cli/linker/babel`): keep it. A project started otherwise copies it from a new
-`analog-angular` project. The Angular CLI links every package itself.
+the console says "JIT compiler unavailable". `@ui-sdk/angular` ships plain modules, not the
+Angular Package Format, and Analog's build links those from `@analogjs/vite-plugin-angular` 3.2.1
+on: Get Code's Analog template installs it; a project on an older release moves to it. The
+Angular CLI links every package itself.
 
 ## A style compiles and does not apply
 

@@ -260,7 +260,14 @@ const date = ref<Date>()
 <Popover>
   <PopoverTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} class={props().class} style={props().style} variant="outline" data-empty={!date} sx={styles.button}>
+      <Button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        variant="outline"
+        data-empty={!date}
+        sx={styles.button}
+      >
         {#if date}
           {format(date, "PPP")}
         {:else}
@@ -271,7 +278,13 @@ const date = ref<Date>()
     {/snippet}
   </PopoverTrigger>
   <PopoverContent sx={styles.content} align="start">
-    <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} />
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelectedChange={(details: { selected: typeof date }) =>
+        (date = details.selected)
+      }
+    />
   </PopoverContent>
 </Popover>
 ```

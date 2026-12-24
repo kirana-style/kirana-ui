@@ -566,7 +566,9 @@ const actions: { current: CarouselActions | null } = { current: null }
     </div>
   {/snippet}
 </Carousel.Root>
-<button type="button" onclick={() => actions.current?.goTo(0)}>Back to the first</button>
+<button type="button" onclick={() => actions.current?.goTo(0)}>
+  Back to the first
+</button>
 ```
 
 ### Solid

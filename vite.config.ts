@@ -436,6 +436,8 @@ export default defineConfig({
       "apps/shadcn-export/public/r/**",
       // The primitives' skill, copied from their package byte for byte (`scripts/skills.ts`).
       "skills/kirana-ui-primitives/**",
+      // Oxfmt formats Svelte files; this repository's are formatted in a change of their own.
+      "**/*.svelte",
     ],
   },
   lint: {

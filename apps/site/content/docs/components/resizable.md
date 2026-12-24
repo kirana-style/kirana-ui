@@ -162,7 +162,11 @@ import {
 
 ```svelte
 <!-- The group names its panels. -->
-<ResizablePanelGroup panels={[{ id: "one" }, { id: "two" }]} defaultSize={[50, 50]} orientation="horizontal">
+<ResizablePanelGroup
+  panels={[{ id: "one" }, { id: "two" }]}
+  defaultSize={[50, 50]}
+  orientation="horizontal"
+>
   <ResizablePanel id="one">One</ResizablePanel>
   <ResizableHandle id="one:two" />
   <ResizablePanel id="two">Two</ResizablePanel>

@@ -54,25 +54,6 @@ async function link(code: string, id: string) {
 }
 
 /**
- * The linker, in a build, on an installed package that ships partial declarations outside the
- * Angular Package Format's `fesm2022` folder, such as `@ui-sdk/angular`'s `dist/*.js`. Analog's
- * build links only files under a `fesm20…` path, and its development server links every
- * dependency it optimizes, so such a package works in development and, built, asks for Angular's
- * runtime compiler, which a production bundle lacks ("JIT compiler unavailable"); its declarations
- * also hold Angular's whole core as a namespace, which the first load then carries.
- */
-function linkPackages(): Plugin {
-  return {
-    name: "link-partial-declarations",
-    apply: "build",
-    transform: {
-      filter: { id: /[\\/]node_modules[\\/].*\.m?js(?:\?|$)/ },
-      handler: (code, id) => (/fesm20/.test(id) ? undefined : link(code, id)),
-    },
-  }
-}
-
-/**
  * The linker, under Vitest, on every dependency Vite optimizes: Analog links them in development
  * and leaves them in a test to Angular's runtime compiler, which the app does without.
  */
@@ -162,7 +143,6 @@ export default defineConfig({
       // components ahead of time, as the app does.
       jit: false,
     }),
-    linkPackages(),
     kiranaAngular(),
     // The fonts from the site's own assets, not a copy per app.
     previewFonts(),

@@ -159,7 +159,12 @@ Use `defaultChecked` for uncontrolled checkboxes, or `checked` and
   let checked = $state(false)
 </script>
 
-<Checkbox {checked} onCheckedChange={(details: { checked: boolean | "indeterminate" }) => (checked = details.checked === true)} />
+<Checkbox
+  {checked}
+  onCheckedChange={(details: { checked: boolean | "indeterminate" }) =>
+    (checked = details.checked === true)
+  }
+/>
 ```
 
 <!-- ::end:only -->

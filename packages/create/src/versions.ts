@@ -29,42 +29,42 @@ export function fillVersions(content: string, versions: Versions): string {
 }
 
 /**
- * The packages a skeleton names and their ranges, looked up on 2026-12-15 (`npm view <name>
+ * The packages a skeleton names and their ranges, looked up on 2026-12-24 (`npm view <name>
  * version`); what this repository has too comes from it as the skeletons are packed (`own`).
  * One table, so a bump is one line and every skeleton moves together.
  */
 export const VERSIONS = {
   // Frameworks and their build.
-  vite: "^8.4.4",
+  vite: "^8.4.6",
   react: "^19.3.1",
   "react-dom": "^19.3.1",
   "@types/react": "^19.3.4",
   "@types/react-dom": "^19.3.0",
-  "@vitejs/plugin-react": "^6.3.1",
-  "@tanstack/react-router": "^1.171.0",
-  "@tanstack/react-start": "^1.170.1",
-  "@tanstack/solid-router": "^1.170.44",
-  "@tanstack/solid-start": "^1.170.1",
+  "@vitejs/plugin-react": "^6.4.0",
+  "@tanstack/react-router": "^1.172.1",
+  "@tanstack/react-start": "^1.170.3",
+  "@tanstack/solid-router": "^1.171.1",
+  "@tanstack/solid-start": "^1.170.3",
   "react-router": "^8.5.5",
   "@react-router/dev": "^8.5.5",
   "@react-router/node": "^8.5.5",
   "@react-router/serve": "^8.5.5",
   isbot: "^5.2.6",
-  astro: "^7.5.2",
-  "@astrojs/react": "^7.1.10",
+  astro: "^7.5.3",
+  "@astrojs/react": "^7.1.11",
   "@inertiajs/react": "^3.12.0",
-  "laravel-vite-plugin": "^3.2.1",
+  "laravel-vite-plugin": "^3.2.2",
   next: "^16.5.3",
   postcss: "^8.5.35",
   vue: "^3.5.48",
   nuxt: "^4.7.1",
   "@vitejs/plugin-vue": "^6.1.2",
-  "vue-tsc": "^3.4.3",
-  svelte: "^5.62.0",
-  "@sveltejs/kit": "^3.5.3",
-  "@sveltejs/adapter-static": "^4.0.1",
-  "@sveltejs/vite-plugin-svelte": "^7.3.3",
-  "svelte-check": "^4.8.1",
+  "vue-tsc": "^3.4.4",
+  svelte: "^5.63.0",
+  "@sveltejs/kit": "^3.7.0",
+  "@sveltejs/adapter-static": "^4.0.2",
+  "@sveltejs/vite-plugin-svelte": "^7.4.0",
+  "svelte-check": "^4.8.2",
   "solid-js": "^1.9.21",
   "vite-plugin-solid": "^2.11.17",
   "@solidjs/meta": "^0.29.8",
@@ -80,10 +80,9 @@ export const VERSIONS = {
   "@angular/build": "^22.3.2",
   "@angular/cli": "^22.3.2",
   "@angular/compiler-cli": "^22.3.4",
-  "@babel/core": "^8.1.9",
-  "@analogjs/router": "^3.2.0",
-  "@analogjs/platform": "^3.2.0",
-  "@analogjs/vite-plugin-angular": "^3.2.0",
+  "@analogjs/router": "^3.2.1",
+  "@analogjs/platform": "^3.2.1",
+  "@analogjs/vite-plugin-angular": "^3.2.1",
   rxjs: "~7.8.0",
   tslib: "^2.9.1",
   // TypeScript 6: typescript-eslint and Angular's compiler do not take 7 yet.
@@ -92,15 +91,15 @@ export const VERSIONS = {
   // Tooling.
   eslint: "^10.17.0",
   "@eslint/js": "^10.0.1",
-  globals: "^17.15.0",
-  "typescript-eslint": "^8.76.0",
+  globals: "^17.15.1",
+  "typescript-eslint": "^8.77.0",
   "eslint-plugin-react-hooks": "^7.1.1",
   "eslint-plugin-react-refresh": "^0.5.8",
-  "eslint-plugin-vue": "^10.13.0",
+  "eslint-plugin-vue": "^10.14.0",
   "vue-eslint-parser": "^10.5.1",
   "eslint-plugin-svelte": "^3.24.1",
   "eslint-plugin-solid": "^0.20.1",
-  "angular-eslint": "^22.8.0",
+  "angular-eslint": "^22.9.0",
   prettier: "^3.10.3",
   "prettier-plugin-svelte": "^4.2.0",
   oxlint: `~${own("oxlint")}`,
@@ -117,11 +116,11 @@ export const VITE_PLUS_VITE = own("vite")
 /**
  * Solid 2's packages, for the Solid 2 template (`vite-solid2`, which Solid on ui-sdk needs): its
  * `solid-js` cannot share Solid 1's entry above, so a skeleton names each as `{ name, version }`
- * (`solid2("solid-js")`). Looked up on 2026-11-20.
+ * (`solid2("solid-js")`). Looked up on 2026-12-24.
  */
 export const SOLID_2 = {
-  "solid-js": "^2.0.5",
-  "@solidjs/web": "^2.0.5",
+  "solid-js": "^2.0.6",
+  "@solidjs/web": "^2.0.6",
   "@solidjs/vite-plugin": "^3.0.1",
 } as const
 
