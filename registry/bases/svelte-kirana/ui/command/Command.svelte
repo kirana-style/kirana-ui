@@ -15,12 +15,15 @@
   let {
     shouldFilter = true,
     dir,
+    onSelect,
     class: className,
     children,
     ...rest
   }: {
     shouldFilter?: boolean
     dir?: "ltr" | "rtl"
+    /** Heard when an item is chosen, after the item's own `onSelect`. */
+    onSelect?: (value: string) => void
     class?: ClassValue | null
     children?: Snippet
     [attribute: string]: unknown
@@ -45,7 +48,10 @@
   {...{ "cmdk-root": "" }}
   {dir}
   filter={shouldFilter ? undefined : null}
-  onSelect={(value: string) => chosen(value)}
+  onSelect={(value: string) => {
+    chosen(value)
+    onSelect?.(value)
+  }}
   {...rest}
   sx={[command.root, className as Sx]}
 >

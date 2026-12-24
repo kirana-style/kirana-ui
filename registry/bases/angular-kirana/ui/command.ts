@@ -77,11 +77,20 @@ const provideCommand = () => ({
 /**
  * The menu: `<div kuiCommand>`, holding its input and list, on Kirana Primitives' root. `shouldFilter`
  * false leaves the filtering to the caller: Kirana Primitives' `filter` is then `null`, every item shown.
+ * `virtualized`, `(inputValueChanged)` and `(itemSelected)` are Kirana Primitives' own: a long menu
+ * (`[virtualized]`, every command drawn or not) shows every item its caller draws, each given its
+ * `[index]`, and the caller filters, from `(inputValueChanged)`.
  */
 @Directive({
   selector: "[kuiCommand]",
   providers: [provideSxPart(), provideCommand()],
-  hostDirectives: [KpCommand],
+  hostDirectives: [
+    {
+      directive: KpCommand,
+      inputs: ["virtualized"],
+      outputs: ["inputValueChanged", "itemSelected"],
+    },
+  ],
   host: {
     "data-slot": "command",
     "cmdk-root": "",
@@ -307,7 +316,9 @@ class CommandSeparator {
  * An item: `<div kuiCommandItem (select)="…">`. Its `value` is what it is matched by and known as,
  * its text when not given; `keywords` match too. Kirana Primitives' item needs a value (a required input,
  * which a host directive must expose), which a cmdk item may leave out, so it is drawn here,
- * inside an element that draws nothing, and given the caller's value or one of its own.
+ * inside an element that draws nothing, and given the caller's value or one of its own. In a
+ * virtualized menu, `[index]` is its place among all the commands, which its row also says
+ * (`data-index`, what a virtualizer measuring `element` reads).
  */
 @Component({
   selector: "[kuiCommandItem]",
@@ -324,6 +335,8 @@ class CommandSeparator {
       [label]="value()"
       [keywords]="keywords()"
       [disabled]="disabled()"
+      [index]="index()"
+      [attr.data-index]="index()"
       [class]="part().class"
       [style]="part().style"
     >
@@ -344,6 +357,7 @@ class CommandItem {
   readonly value = input<string>()
   readonly keywords = input<string[]>([])
   readonly disabled = input(false, { transform: booleanAttribute })
+  readonly index = input<number>()
   readonly select = output<string>()
   readonly sx = input<SxInput>()
   protected readonly indicator = command.itemIndicator
@@ -353,6 +367,11 @@ class CommandItem {
   /** What Kirana Primitives' item is known by: the caller's value, or its own. */
   protected readonly key = computed(() => this.value() ?? this.#id)
   protected readonly part = computed(() => partSx(command.item, this.sx()))
+
+  /** The row it draws: its own element draws nothing. */
+  get element(): HTMLElement {
+    return this.row().nativeElement
+  }
 
   constructor() {
     const unregister = this.#state.register(this.key, () =>

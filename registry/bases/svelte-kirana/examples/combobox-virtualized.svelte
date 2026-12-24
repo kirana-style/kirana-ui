@@ -34,10 +34,7 @@
   const collection = $derived({
     count: shown.length,
     label: (index: number) => shown[index]?.label ?? "",
-    // The combobox hands back the chosen row as Svelte's proxy of it, not the row itself, so the
-    // row is found by its value.
-    indexOf: (value: unknown) =>
-      shown.findIndex((row) => row.value === (value as Row | null)?.value),
+    indexOf: (value: unknown) => shown.indexOf(value as Row),
     scrollToIndex: (index: number) => scrollTo.current(index),
   })
 </script>

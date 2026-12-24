@@ -11,6 +11,7 @@ import {
   viewChildren,
 } from "@angular/core"
 import type { OnInit } from "@angular/core"
+import { KpPopupContent } from "@kirana-ui/angular"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { injectVirtualizer } from "@tanstack/angular-virtual"
@@ -20,7 +21,6 @@ import { page } from "../../../styles/page.styles"
 import {
   Select,
   SelectContent,
-  SelectEachOpening,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -62,7 +62,7 @@ function drawnIn(element: HTMLElement): ElementRef<HTMLElement> {
 
 /**
  * The rows in view, in the list around them. It is in the page while the list is
- * (`*kuiSelectEachOpening`), so each opening starts a virtualizer of its own.
+ * (`*kpPopupContent`), so each opening starts a virtualizer of its own.
  */
 @Component({
   selector: "select-virtual-rows",
@@ -147,9 +147,9 @@ class VirtualRows implements OnInit {
 @Component({
   selector: "select-virtualized",
   imports: [
+    KpPopupContent,
     Select,
     SelectContent,
-    SelectEachOpening,
     SelectTrigger,
     SelectValue,
     SxDirective,
@@ -168,7 +168,7 @@ class VirtualRows implements OnInit {
         </button>
         <!-- The chosen row may not be drawn, so the list opens below the trigger, not over it. -->
         <div kuiSelectContent [alignItemWithTrigger]="false">
-          <select-virtual-rows *kuiSelectEachOpening [scrollTo]="scrollTo" />
+          <select-virtual-rows *kpPopupContent [scrollTo]="scrollTo" />
         </div>
       </ng-container>
     </div>
