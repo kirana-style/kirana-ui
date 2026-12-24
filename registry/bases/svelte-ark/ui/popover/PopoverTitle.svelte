@@ -20,6 +20,6 @@
   } = $props()
 </script>
 
-<PopoverTitle {asChild} data-slot="popover-title" {...rest} sx={[popover.title, className as Sx]}>
+<PopoverTitle {...(asChild === undefined ? {} : { asChild })} data-slot="popover-title" {...rest} sx={[popover.title, className as Sx]}>
   {@render children?.()}
 </PopoverTitle>

@@ -987,14 +987,14 @@ export function DataTable({
                 )
               }
             }}
-            sortDescriptor={
-              sorting.length
-                ? {
+            {...(sorting.length
+              ? {
+                  sortDescriptor: {
                     column: sorting[0].id,
                     direction: sorting[0].desc ? "descending" : "ascending",
-                  }
-                : undefined
-            }
+                  },
+                }
+              : {})}
             onSortChange={(sortDescriptor) => {
               table.setSorting([
                 {

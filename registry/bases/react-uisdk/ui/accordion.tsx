@@ -58,7 +58,7 @@ function AccordionItem({
 > & { sx?: Sx | undefined; value?: unknown }) {
   return (
     <AccordionPrimitive.AccordionItem
-      value={value === undefined ? undefined : String(value)}
+      {...(value === undefined ? {} : { value: String(value) })}
       {...props}
       render={slotRender(slotOf(props, "accordion-item"), "div", props.render)}
       {...styleProps(accordion.item, sx)}

@@ -210,7 +210,7 @@ function AttachmentTrigger(props: {
       type={local.asChild ? local.type : (local.type ?? "button")}
       {...rest}
       {...styleProps(local.class, attachment.trigger, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.button>

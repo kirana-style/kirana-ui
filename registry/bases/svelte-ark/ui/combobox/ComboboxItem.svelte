@@ -30,7 +30,7 @@
   // Base UI's `value`: the item itself, as the combobox's `items` hold it.
 </script>
 
-<ComboboxItem {asChild} data-slot="combobox-item" item={value} {...rest} sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}>
+<ComboboxItem {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-item" item={value} {...rest} sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}>
   {@render children?.()}
   <ComboboxItemIndicator>
     {#snippet asChild(props)}

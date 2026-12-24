@@ -48,14 +48,14 @@ const change = (value: boolean) => {
     :modal="modal"
     :snap-points="snapPoints as never"
     :side="SIDES[swipeDirection]"
-    :close-on-outside-press="
-      disablePointerDismissal === undefined
-        ? undefined
-        : !disablePointerDismissal
-    "
-    :open="open"
+    v-bind="{
+      ...(disablePointerDismissal === undefined
+        ? {}
+        : { closeOnOutsidePress: !disablePointerDismissal }),
+      ...(open === undefined ? {} : { open }),
+      ...$attrs,
+    }"
     @update:open="change"
-    v-bind="$attrs"
   >
     <slot />
   </Drawer>

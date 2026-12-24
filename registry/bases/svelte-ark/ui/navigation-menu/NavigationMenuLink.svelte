@@ -24,6 +24,6 @@
   } = $props()
 </script>
 
-<NavigationMenuLink data-slot="navigation-menu-link" current={active} {asChild} {...rest} sx={[navigationMenu.link, className as Sx]}>
+<NavigationMenuLink data-slot="navigation-menu-link" current={active} {...(asChild === undefined ? {} : { asChild })} {...rest} sx={[navigationMenu.link, className as Sx]}>
   {@render children?.()}
 </NavigationMenuLink>

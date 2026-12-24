@@ -131,8 +131,8 @@ export default function FormTanstackComplex() {
         ),
         position: "bottom-right",
         classNames: {
-          toast: styleProps(styles.toast).className,
-          content: styleProps(styles.toastContent).className,
+          toast: styleProps(styles.toast).className ?? "",
+          content: styleProps(styles.toastContent).className ?? "",
         },
       })
     },

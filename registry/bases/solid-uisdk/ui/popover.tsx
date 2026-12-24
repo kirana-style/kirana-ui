@@ -29,10 +29,22 @@ function Popover(props: {
   sx?: Sx | undefined
   class?: string | undefined
 }) {
-  const rest = omit(props, "onOpenChange", "children", "sx", "class")
+  const rest = omit(
+    props,
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "children",
+    "sx",
+    "class"
+  )
   return (
     <PopoverPrimitive
       container={popupContainer()}
+      {...(props.open === undefined ? {} : { open: props.open })}
+      {...(props.defaultOpen === undefined
+        ? {}
+        : { defaultOpen: props.defaultOpen })}
       {...rest}
       onOpenChange={(open: boolean) => props.onOpenChange?.({ open })}
     >

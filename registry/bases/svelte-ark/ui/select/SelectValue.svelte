@@ -27,6 +27,7 @@
   // A value with no entry to name it (items read from the markup arrive after it): shown as the
   // value itself, as Base UI's select shows it without items.
   const unnamed = $derived(!context().valueAsString && context().value.length > 0)
+  const shownPlaceholder = $derived(placeholder ?? fallback?.())
 </script>
 
 {#snippet custom()}
@@ -39,8 +40,8 @@
 <!-- Ark prints its value's text unless given children, which pass on only when needed. -->
 <SelectValueText
   data-slot="select-value"
-  placeholder={placeholder ?? fallback?.()}
-  children={render ? custom : unnamed ? bare : undefined}
+  {...(shownPlaceholder === undefined ? {} : { placeholder: shownPlaceholder })}
+  {...(render ? { children: custom } : unnamed ? { children: bare } : {})}
   {...rest}
   sx={[select.value, className as Sx]}
 />

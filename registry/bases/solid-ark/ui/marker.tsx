@@ -31,7 +31,7 @@ function Marker(props: {
         marker.root({ variant: local.variant }),
         local.sx
       )}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.div>

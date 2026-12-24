@@ -23,7 +23,7 @@ function Toggle(props: {
   )
   return (
     <ToggleRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="toggle"
       {...rest}
       {...styleProps(

@@ -76,12 +76,17 @@ function Calendar<
   M extends "single" | "multiple" = "single",
 >({
   sx,
+  value,
   ...props
-}: Omit<CalendarProps<T, M>, "visibleDuration" | "className" | "style"> &
-  Shared) {
+}: Omit<
+  CalendarProps<T, M>,
+  "visibleDuration" | "className" | "style" | "value"
+> &
+  Shared & { value?: CalendarProps<T, M>["value"] | undefined }) {
   return (
     <AriaCalendar
       {...props}
+      {...(value === undefined ? {} : { value })}
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
       {...styleProps(calendar.root, sx)}
@@ -93,12 +98,17 @@ function Calendar<
 
 function RangeCalendar<T extends DateValue>({
   sx,
+  value,
   ...props
-}: Omit<RangeCalendarProps<T>, "visibleDuration" | "className" | "style"> &
-  Shared) {
+}: Omit<
+  RangeCalendarProps<T>,
+  "visibleDuration" | "className" | "style" | "value"
+> &
+  Shared & { value?: RangeCalendarProps<T>["value"] | undefined }) {
   return (
     <AriaRangeCalendar
       {...props}
+      {...(value === undefined ? {} : { value })}
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
       {...styleProps(calendar.root, sx)}
@@ -216,7 +226,9 @@ function MonthDropdown({
   format?: Intl.DateTimeFormatOptions | undefined
 }) {
   return (
-    <CalendarMonthPicker format={format?.month}>
+    <CalendarMonthPicker
+      {...(format?.month === undefined ? {} : { format: format.month })}
+    >
       {(props) => (
         <Select {...props} sx={styles.picker}>
           <SelectTrigger>

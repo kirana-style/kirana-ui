@@ -35,7 +35,7 @@
   )
 </script>
 
-<SwitchRoot {asChild} defaultChecked={defaultChecked} invalid={invalid || undefined} {...rest} ids={id ? { hiddenInput: id } : undefined} sx={switchStyles.wrapper}>
+<SwitchRoot {...(asChild === undefined ? {} : { asChild })} defaultChecked={defaultChecked} invalid={invalid || undefined} {...rest} ids={id ? { hiddenInput: id } : undefined} sx={switchStyles.wrapper}>
   <SwitchControl data-slot="switch" data-size={size} sx={[switchStyles.root, className as Sx]}>
     <SwitchThumb data-slot="switch-thumb" sx={switchStyles.thumb} />
   </SwitchControl>

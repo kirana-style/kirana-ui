@@ -141,7 +141,7 @@ function TooltipTrigger(props: {
   // sits in.
   return (
     <ArkTooltipTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       type="button"
       data-slot="tooltip-trigger"
       {...rest}

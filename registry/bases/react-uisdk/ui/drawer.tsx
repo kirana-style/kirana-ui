@@ -70,13 +70,15 @@ function Drawer({
         data-slot="drawer"
         container={popupContainer()}
         modal={modal}
-        snapPoints={snapPoints as RootProps["snapPoints"]}
+        {...(snapPoints === undefined
+          ? {}
+          : {
+              snapPoints: snapPoints as NonNullable<RootProps["snapPoints"]>,
+            })}
         side={SIDES[swipeDirection]}
-        closeOnOutsidePress={
-          disablePointerDismissal === undefined
-            ? undefined
-            : !disablePointerDismissal
-        }
+        {...(disablePointerDismissal === undefined
+          ? {}
+          : { closeOnOutsidePress: !disablePointerDismissal })}
         {...props}
       />
     </DrawerContext.Provider>

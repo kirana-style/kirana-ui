@@ -128,8 +128,8 @@ export function UisdkPart(props: {
  * `Portal`) puts it, so it inherits the page's text styles rather than its trigger's surroundings'.
  * Nothing on the server, where no popup is open.
  */
-export function popupContainer(): HTMLElement | undefined {
-  return typeof document === "undefined" ? undefined : document.body
+export function popupContainer(): HTMLElement | null {
+  return typeof document === "undefined" ? null : document.body
 }
 
 /** Base UI's sides: the physical four and the logical two, which ui-sdk takes as written. */

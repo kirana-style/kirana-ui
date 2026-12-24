@@ -486,9 +486,15 @@ export const Markdown = defineComponent({
   setup(props) {
     return () =>
       renderMarkdownVue(props.source, {
-        components: props.components,
-        extensions: props.extensions,
-        highlighter: props.highlighter,
+        ...(props.components === undefined
+          ? {}
+          : { components: props.components }),
+        ...(props.extensions === undefined
+          ? {}
+          : { extensions: props.extensions }),
+        ...(props.highlighter === undefined
+          ? {}
+          : { highlighter: props.highlighter }),
         allowHtml: props.allowHtml,
       })
   },

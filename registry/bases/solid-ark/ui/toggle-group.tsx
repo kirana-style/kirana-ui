@@ -41,7 +41,16 @@ function ToggleGroup(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ spacing: 2, orientation: "horizontal" } as const, props),
-    ["variant", "size", "spacing", "orientation", "class", "sx", "children"]
+    [
+      "variant",
+      "size",
+      "spacing",
+      "orientation",
+      "asChild",
+      "class",
+      "sx",
+      "children",
+    ]
   )
   const own = () => styleProps(local.class, toggleGroup.root, local.sx)
   return (
@@ -66,6 +75,7 @@ function ToggleGroup(props: {
         data-spacing={local.spacing}
         data-orientation={local.orientation}
         orientation={local.orientation}
+        {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
         {...rest}
         class={own().class}
         style={{ ...own().style, "--gap": String(local.spacing) }}
@@ -88,7 +98,7 @@ function ToggleGroupItem(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ variant: "default", size: "default" } as const, props),
-    ["value", "variant", "size", "class", "sx", "children"]
+    ["value", "variant", "size", "asChild", "class", "sx", "children"]
   )
   const context = useContext(ToggleGroupContext)
   const chosen = createMemo(() => ({
@@ -102,6 +112,7 @@ function ToggleGroupItem(props: {
       data-variant={chosen().variant}
       data-size={chosen().size}
       data-spacing={context?.spacing ?? 2}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       {...rest}
       {...styleProps(
         local.class,

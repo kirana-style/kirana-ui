@@ -49,7 +49,7 @@
 <Collapsible.Root
   data-slot="collapsible"
   {...rest}
-  child={asChild ? bridge : undefined}
+  {...(asChild ? { child: bridge } : {})}
   open={open ?? own}
   onOpenChange={(next) => {
     own = next

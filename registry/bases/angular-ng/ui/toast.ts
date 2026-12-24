@@ -165,7 +165,11 @@ class ToastStore {
     this.updateInternal(id, updates)
   }
 
-  updateInternal(id: string, updates: Partial<ToastItem>, resetTimer = false) {
+  updateInternal(
+    id: string,
+    updates: Omit<Partial<ToastItem>, "id">,
+    resetTimer = false
+  ) {
     const previous = this.get(id)
     if (!previous || previous.transitionStatus === "ending") return
     const next = { ...previous, ...updates }

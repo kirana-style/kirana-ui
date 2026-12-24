@@ -84,6 +84,9 @@ toaster.subscribe(() => {
 function optionsOf(options: ToastOptions): UiToastOptions<string> {
   const {
     id,
+    title,
+    description,
+    type,
     timeout,
     priority,
     actionProps,
@@ -94,20 +97,25 @@ function optionsOf(options: ToastOptions): UiToastOptions<string> {
   return {
     ...rest,
     ...(id === undefined ? {} : { id }),
-    duration:
-      timeout === undefined ? undefined : timeout === 0 ? Infinity : timeout,
-    priority:
-      priority === undefined
-        ? undefined
-        : priority === "high"
-          ? "assertive"
-          : "polite",
-    action: actionProps && {
-      label: actionProps.children,
-      dismiss: false,
-      onAction: () => actionProps.onClick?.(),
-    },
-    onDismiss: onClose && (() => onClose()),
+    ...(title === undefined ? {} : { title }),
+    ...(description === undefined ? {} : { description }),
+    ...(type === undefined ? {} : { type }),
+    ...(timeout === undefined
+      ? {}
+      : { duration: timeout === 0 ? Infinity : timeout }),
+    ...(priority === undefined
+      ? {}
+      : { priority: priority === "high" ? "assertive" : "polite" }),
+    ...(actionProps
+      ? {
+          action: {
+            label: actionProps.children,
+            dismiss: false,
+            onAction: () => actionProps.onClick?.(),
+          },
+        }
+      : {}),
+    ...(onClose ? { onDismiss: () => onClose() } : {}),
   }
 }
 

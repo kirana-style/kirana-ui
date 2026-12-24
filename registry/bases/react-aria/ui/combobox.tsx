@@ -124,6 +124,7 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  placeholder,
   ...props
 }: Omit<React.ComponentProps<"input">, "className"> & {
   showTrigger?: boolean | undefined
@@ -132,7 +133,11 @@ function ComboboxInput({
 }) {
   return (
     <InputGroup sx={[combobox.input, sx]}>
-      <InputGroupInput disabled={disabled} {...props} />
+      <InputGroupInput
+        disabled={disabled}
+        {...(placeholder === undefined ? {} : { placeholder })}
+        {...props}
+      />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
           <InputGroupButton
@@ -180,7 +185,7 @@ function ComboboxContent({
       placement={placement}
       offset={offset}
       crossOffset={crossOffset}
-      triggerRef={anchor}
+      {...(anchor === undefined ? {} : { triggerRef: anchor })}
       {...props}
       {...styleProps(popupMotion, menuSurface, combobox.contentAria, sx)}
     />
@@ -208,7 +213,7 @@ function ComboboxItem<T extends object>({
   return (
     <ListBoxItemPrimitive
       data-slot="combobox-item"
-      textValue={typeof children === "string" ? children : undefined}
+      {...(typeof children === "string" ? { textValue: children } : {})}
       {...props}
       {...styleProps(menuRowBase, menuCheckableRowPadding, combobox.item, sx)}
     >

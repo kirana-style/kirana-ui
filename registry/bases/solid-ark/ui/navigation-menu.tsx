@@ -119,8 +119,12 @@ function NavigationMenuContent(props: {
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
   const viewport = useContext(ViewportContext)
+  const mount = () => {
+    const element = viewport?.()
+    return element === undefined ? {} : { mount: element }
+  }
   return (
-    <Portal mount={viewport?.()}>
+    <Portal {...mount()}>
       <ArkNavigationMenuContent
         data-slot="navigation-menu-content"
         {...rest}
@@ -141,7 +145,7 @@ function NavigationMenuIndicator(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <ArkNavigationMenuIndicator
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="navigation-menu-indicator"
       {...rest}
       {...styleProps(local.class, navigationMenu.indicator, local.sx)}
@@ -205,7 +209,7 @@ function NavigationMenuLink(props: {
     <ArkNavigationMenuLink
       data-slot="navigation-menu-link"
       current={local.active}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       {...rest}
       {...styleProps(local.class, navigationMenu.link, local.sx)}
     >
@@ -259,7 +263,7 @@ function NavigationMenuTrigger(props: {
   ])
   return (
     <ArkNavigationMenuTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="navigation-menu-trigger"
       {...rest}
       {...styleProps(local.class, navigationMenu.trigger, local.sx)}

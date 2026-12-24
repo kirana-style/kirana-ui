@@ -131,7 +131,7 @@ function DropdownMenuCheckboxItem(props: {
   const id = createUniqueId()
   return (
     <MenuCheckboxItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-checkbox-item"
       closeOnSelect={false}
       value={local.value ?? id}
@@ -256,22 +256,30 @@ function DropdownMenuGroup(props: {
   ])
   // Inside a radio group, its items still answer to that group's value.
   const radio = useContext(RadioGroup)
-  if (radio)
+  if (radio) {
+    const group = () => {
+      const value = radio.value()
+      const onValueChange = radio.onValueChange()
+      return {
+        ...(value === undefined ? {} : { value }),
+        ...(onValueChange === undefined ? {} : { onValueChange }),
+      }
+    }
     return (
       <MenuRadioItemGroup
-        asChild={local.asChild}
+        {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
         data-slot="dropdown-menu-group"
-        value={radio.value()}
-        onValueChange={radio.onValueChange()}
+        {...group()}
         {...rest}
         {...styleProps(local.class, local.sx)}
       >
         {local.children}
       </MenuRadioItemGroup>
     )
+  }
   return (
     <MenuItemGroup
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-group"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -300,7 +308,7 @@ function DropdownMenuItem(props: {
   const id = createUniqueId()
   return (
     <MenuItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-item"
       value={local.value ?? id}
       data-inset={local.inset || undefined}
@@ -333,7 +341,7 @@ function DropdownMenuLabel(props: {
   )
   return (
     <MenuItemGroupLabel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-label"
       data-inset={local.inset || undefined}
       {...rest}
@@ -370,7 +378,7 @@ function DropdownMenuRadioGroup(props: {
   ])
   return (
     <MenuRadioItemGroup
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-radio-group"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -406,7 +414,7 @@ function DropdownMenuRadioItem(props: {
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
   return (
     <MenuRadioItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-radio-item"
       closeOnSelect={false}
       value={local.value}
@@ -589,7 +597,7 @@ function DropdownMenuSubTrigger(props: {
   )
   return (
     <MenuTriggerItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-sub-trigger"
       data-inset={local.inset || undefined}
       {...rest}
@@ -629,7 +637,7 @@ function DropdownMenuTrigger(props: {
   ])
   return (
     <MenuTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="dropdown-menu-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

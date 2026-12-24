@@ -22,6 +22,6 @@
   } = $props()
 </script>
 
-<ComboboxItemGroupLabel {asChild} data-slot="combobox-label" {...rest} sx={[menuLabel, combobox.label, className as Sx]}>
+<ComboboxItemGroupLabel {...(asChild === undefined ? {} : { asChild })} data-slot="combobox-label" {...rest} sx={[menuLabel, combobox.label, className as Sx]}>
   {@render children?.()}
 </ComboboxItemGroupLabel>

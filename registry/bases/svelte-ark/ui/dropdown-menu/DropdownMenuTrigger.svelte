@@ -19,6 +19,6 @@
   } = $props()
 </script>
 
-<MenuTrigger {asChild} data-slot="dropdown-menu-trigger" {...rest} sx={className as Sx}>
+<MenuTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="dropdown-menu-trigger" {...rest} sx={className as Sx}>
   {@render children?.()}
 </MenuTrigger>

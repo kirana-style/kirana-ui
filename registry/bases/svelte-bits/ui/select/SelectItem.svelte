@@ -50,13 +50,14 @@
     context?.register(entry)
   })
   const named = $derived(context?.entries.find((entry) => entry.value === own)?.label)
+  const itemLabel = $derived(named ?? label?.textContent?.trim())
 </script>
 
 <Select.Item
   data-slot="select-item"
   value={own ?? ""}
-  label={named ?? label?.textContent?.trim()}
-  {disabled}
+  {...(itemLabel === undefined ? {} : { label: itemLabel })}
+  disabled={disabled ?? false}
   {...rest}
   sx={[menuRowBase, menuCheckableRowPadding, select.item, className as Sx]}
 >

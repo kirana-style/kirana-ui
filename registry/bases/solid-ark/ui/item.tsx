@@ -34,7 +34,7 @@ function Item(props: {
         item.root({ variant: local.variant, size: local.size }),
         local.sx
       )}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.div>

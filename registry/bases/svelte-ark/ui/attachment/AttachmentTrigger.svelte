@@ -23,6 +23,6 @@
   } = $props()
 </script>
 
-<Ark as="button" data-slot="attachment-trigger" type={asChild ? type : (type ?? 'button')} {...rest} sx={[attachment.trigger, className as Sx]} {asChild}>
+<Ark as="button" data-slot="attachment-trigger" type={asChild ? type : (type ?? 'button')} {...rest} sx={[attachment.trigger, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

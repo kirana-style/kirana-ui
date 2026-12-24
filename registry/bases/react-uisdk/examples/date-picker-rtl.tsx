@@ -89,7 +89,11 @@ export default function DatePickerRtl() {
           }
         >
           {date ? (
-            format(date, "PPP", { locale: dateFnsLocale })
+            format(
+              date,
+              "PPP",
+              dateFnsLocale === undefined ? {} : { locale: dateFnsLocale }
+            )
           ) : (
             <span>{t.placeholder}</span>
           )}

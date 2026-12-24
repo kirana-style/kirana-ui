@@ -35,7 +35,7 @@
   })
 </script>
 
-<SelectTrigger {asChild} data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, select.triggerArk, className as Sx]}>
+<SelectTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, select.triggerArk, className as Sx]}>
   {@render children?.()}
   <SelectIndicator>
     {#snippet asChild(props)}

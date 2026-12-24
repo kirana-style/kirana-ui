@@ -77,8 +77,8 @@ export default function FormRhfTextarea() {
       ),
       position: "bottom-right",
       classNames: {
-        toast: styleProps(styles.toast).className,
-        content: styleProps(styles.toastContent).className,
+        toast: styleProps(styles.toast).className ?? "",
+        content: styleProps(styles.toastContent).className ?? "",
       },
     })
   }

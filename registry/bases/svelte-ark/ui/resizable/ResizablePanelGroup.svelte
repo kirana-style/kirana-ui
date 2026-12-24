@@ -25,6 +25,6 @@
   // react-resizable-panels sizes each panel: its required `panels` is declared here and passed on.
 </script>
 
-<SplitterRoot {asChild} data-slot="resizable-panel-group" panels={panels} {...rest} sx={[resizable.group, className as Sx]}>
+<SplitterRoot {...(asChild === undefined ? {} : { asChild })} data-slot="resizable-panel-group" panels={panels} {...rest} sx={[resizable.group, className as Sx]}>
   {@render children?.()}
 </SplitterRoot>

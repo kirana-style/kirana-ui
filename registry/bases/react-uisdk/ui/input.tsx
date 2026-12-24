@@ -23,10 +23,10 @@ function Input({
   return (
     <InputPrimitive
       type={type}
-      value={value === undefined ? undefined : String(value)}
-      defaultValue={
-        defaultValue === undefined ? undefined : String(defaultValue)
-      }
+      {...(value === undefined ? {} : { value: String(value) })}
+      {...(defaultValue === undefined
+        ? {}
+        : { defaultValue: String(defaultValue) })}
       {...props}
       render={slotRender(slotOf(props, "input"), "input", props.render)}
       {...styleProps(input, sx)}

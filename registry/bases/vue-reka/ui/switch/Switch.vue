@@ -27,8 +27,10 @@ const { sx, attrs } = useSx()
     data-slot="switch"
     :data-size="size"
     :default-value="defaultChecked"
-    v-bind="attrs"
-    :model-value="checked"
+    v-bind="{
+      ...attrs,
+      ...(checked === undefined ? {} : { modelValue: checked }),
+    }"
     :sx="[switchStyles.root, sx]"
     @update:model-value="(value) => (checked = value)"
   >

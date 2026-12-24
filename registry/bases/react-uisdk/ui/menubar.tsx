@@ -114,6 +114,7 @@ function MenubarCheckboxItem({
   checked,
   inset,
   closeOnClick,
+  value,
   ...props
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuCheckboxItem>,
@@ -130,10 +131,10 @@ function MenubarCheckboxItem({
   const id = React.useId()
   return (
     <MenuPrimitive.MenuCheckboxItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
-      checked={checked}
-      value={id}
+      {...(checked === undefined ? {} : { checked })}
+      value={value ?? id}
       {...props}
       render={slotRender(
         slotOf(props, "menubar-checkbox-item"),
@@ -187,7 +188,7 @@ function MenubarRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
       {...props}
       render={slotRender(

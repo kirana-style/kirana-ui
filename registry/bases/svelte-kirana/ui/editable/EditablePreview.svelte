@@ -19,4 +19,4 @@
 </script>
 
 <!-- Says the text, or the placeholder while there is none, unless given children. -->
-<Editable.Preview data-slot="editable-preview" {children} {...rest} sx={[input, editable.preview, className as Sx]} />
+<Editable.Preview data-slot="editable-preview" {...(children === undefined ? {} : { children })} {...rest} sx={[input, editable.preview, className as Sx]} />

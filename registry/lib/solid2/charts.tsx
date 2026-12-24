@@ -25,6 +25,7 @@ import type { JSX } from "@solidjs/web"
 import type {
   ChartHostCommonOptions,
   ChartHostOptions,
+  ChartPoint,
   ChartRendererHostOptions,
   ChartTooltipBodyContext,
   ChartTooltipBodyTarget,
@@ -49,7 +50,11 @@ export interface ChartTooltipBodyRenderContext<
   TDatum = unknown,
   TXValue extends ChartValue = ChartValue,
   TYValue extends ChartValue = ChartValue,
-> extends ChartTooltipBodyContext<TDatum, TXValue, TYValue> {
+> extends Omit<
+  ChartTooltipBodyContext<TDatum, TXValue, TYValue>,
+  "primaryPoint"
+> {
+  primaryPoint?: ChartPoint<TDatum, TXValue, TYValue> | undefined
   defaultBody: JSX.Element
 }
 
@@ -118,24 +123,26 @@ export function Chart<
       ...host,
       idPrefix: props.idPrefix ?? id,
       renderer: renderer(),
-      onRender: onRender
-        ? (context) => {
-            const svg =
-              context.surface.defaultElement ?? context.surface.element
-            const SVGSVG =
-              context.container.ownerDocument.defaultView?.SVGSVGElement
-            if (!SVGSVG || !(svg instanceof SVGSVG))
-              throw new TypeError("Expected the SVG chart surface.")
-            onRender({
-              container: context.container,
-              scene: context.scene,
-              surface: context.surface,
-              svg,
-              interaction: context.interaction,
-            })
+      ...(onRender
+        ? {
+            onRender: (context) => {
+              const svg =
+                context.surface.defaultElement ?? context.surface.element
+              const SVGSVG =
+                context.container.ownerDocument.defaultView?.SVGSVGElement
+              if (!SVGSVG || !(svg instanceof SVGSVG))
+                throw new TypeError("Expected the SVG chart surface.")
+              onRender({
+                container: context.container,
+                scene: context.scene,
+                surface: context.surface,
+                svg,
+                interaction: context.interaction,
+              })
+            },
           }
-        : undefined,
-      onTooltipBodyChange: props.renderTooltipBody ? setTarget : undefined,
+        : {}),
+      ...(props.renderTooltipBody ? { onTooltipBodyChange: setTarget } : {}),
     }
   }
   const adapter = createChartRendererAdapter(untrack(options))

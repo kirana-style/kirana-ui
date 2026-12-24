@@ -13,9 +13,8 @@ const open = defineModel<boolean | undefined>("open", { default: undefined })
 <template>
   <Popover
     :container="popupContainer()"
-    :open="open"
+    v-bind="{ ...(open === undefined ? {} : { open }), ...$attrs }"
     @update:open="(value: boolean) => (open = value)"
-    v-bind="$attrs"
   >
     <slot />
   </Popover>

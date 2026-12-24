@@ -78,7 +78,14 @@ export function useChecks(
   const active = Boolean(binding && checks?.length)
   const field = useFieldValidation(
     binding ?? "",
-    active ? { checks: checks ?? [], validateOn: when } : undefined
+    active
+      ? {
+          checks: (checks ?? []).map(({ args, ...check }) =>
+            args === undefined ? check : { ...check, args }
+          ),
+          validateOn: when,
+        }
+      : undefined
   )
   return {
     error: computed(() => field.errors.value[0]),

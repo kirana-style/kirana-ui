@@ -52,7 +52,7 @@ function SheetClose(props: {
   ])
   return (
     <DialogCloseTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="sheet-close"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -193,7 +193,7 @@ function SheetOverlay(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <DialogBackdrop
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="sheet-overlay"
       {...rest}
       {...styleProps(local.class, sheet.overlay, local.sx)}
@@ -234,7 +234,7 @@ function SheetTrigger(props: {
   ])
   return (
     <DialogTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="sheet-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

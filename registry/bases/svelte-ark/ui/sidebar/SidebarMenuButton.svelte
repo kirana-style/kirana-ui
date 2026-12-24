@@ -50,7 +50,7 @@
   <Tooltip disabled={ctx.state !== 'collapsed' || ctx.isMobile || label.hidden}>
     <TooltipTrigger>
       {#snippet asChild(props)}
-        <Ark {...props()} class={props().class} style={props().style} as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} asChild={child}>
+        <Ark {...props()} class={props().class} style={props().style} as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} {...(child === undefined ? {} : { asChild: child })}>
           {@render children?.()}
         </Ark>
       {/snippet}
@@ -60,7 +60,7 @@
     </TooltipContent>
   </Tooltip>
 {:else}
-  <Ark as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} asChild={child}>
+  <Ark as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} {...(child === undefined ? {} : { asChild: child })}>
     {@render children?.()}
   </Ark>
 {/if}

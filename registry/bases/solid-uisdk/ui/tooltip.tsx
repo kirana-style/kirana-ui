@@ -32,6 +32,8 @@ function Tooltip(props: {
 }) {
   const rest = omit(
     props,
+    "open",
+    "defaultOpen",
     "openDelay",
     "onOpenChange",
     "children",
@@ -42,6 +44,10 @@ function Tooltip(props: {
     <TooltipPrimitive
       container={popupContainer()}
       delay={props.openDelay ?? 0}
+      {...(props.open === undefined ? {} : { open: props.open })}
+      {...(props.defaultOpen === undefined
+        ? {}
+        : { defaultOpen: props.defaultOpen })}
       {...rest}
       onOpenChange={(open: boolean) => props.onOpenChange?.({ open })}
     >

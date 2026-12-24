@@ -64,7 +64,7 @@ function ResizablePanel(props: {
   // Ark's required `id`, one of the group's `panels`, declared here and passed on.
   return (
     <SplitterPanel
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="resizable-panel"
       id={local.id}
       {...rest}
@@ -94,7 +94,7 @@ function ResizablePanelGroup(props: {
   // react-resizable-panels sizes each panel: its required `panels` is declared here and passed on.
   return (
     <SplitterRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="resizable-panel-group"
       panels={local.panels}
       {...rest}

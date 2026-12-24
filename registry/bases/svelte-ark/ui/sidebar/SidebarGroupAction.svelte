@@ -22,6 +22,6 @@
   } = $props()
 </script>
 
-<Ark as="button" data-slot="sidebar-group-action" data-sidebar="group-action" {...rest} sx={[sidebar.groupAction, className as Sx]} {asChild}>
+<Ark as="button" data-slot="sidebar-group-action" data-sidebar="group-action" {...rest} sx={[sidebar.groupAction, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

@@ -165,9 +165,11 @@ function Combobox(props: {
   return (
     <ComboboxContext value={context}>
       <UisdkCombobox
-        container={typeof document === "undefined" ? undefined : document.body}
+        container={typeof document === "undefined" ? null : document.body}
         itemToLabel={props.itemToStringLabel ?? labelOf}
-        itemToValue={props.itemToStringValue}
+        {...(props.itemToStringValue === undefined
+          ? {}
+          : { itemToValue: props.itemToStringValue })}
         value={props.value}
         {...(rest as Record<string, unknown>)}
         onValueChange={(next: unknown) =>

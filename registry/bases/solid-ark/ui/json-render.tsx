@@ -180,7 +180,14 @@ function useChecks(
   const active = Boolean(binding && checks?.length)
   const { errors, validate } = useFieldValidation(
     binding ?? "",
-    active ? { checks: checks ?? [], validateOn: when } : undefined
+    active
+      ? {
+          checks: (checks ?? []).map(({ args, ...check }) =>
+            args === undefined ? check : { ...check, args }
+          ),
+          validateOn: when,
+        }
+      : undefined
   )
   return {
     error: () => errors()[0],
@@ -1071,14 +1078,14 @@ function JsonRender(
   return (
     <JSONUIProvider
       registry={registry}
-      initialState={local.spec?.state ?? undefined}
+      {...(local.spec?.state == null ? {} : { initialState: local.spec.state })}
       {...provider}
     >
       <div data-slot="json-render" sx={jsonRender.surface}>
         <Renderer
           spec={local.spec}
           registry={registry}
-          loading={local.loading}
+          {...(local.loading === undefined ? {} : { loading: local.loading })}
         />
       </div>
     </JSONUIProvider>

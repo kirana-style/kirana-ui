@@ -54,7 +54,7 @@ function PaginationLink({
       variant={isActive ? "outline" : "ghost"}
       size={size}
       sx={sx}
-      aria-current={isActive ? "page" : undefined}
+      {...(isActive ? { "aria-current": "page" } : {})}
       data-slot="pagination-link"
       data-active={isActive}
       {...props}

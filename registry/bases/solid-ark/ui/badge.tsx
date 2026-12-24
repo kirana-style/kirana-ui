@@ -26,7 +26,7 @@ function Badge(props: {
       data-variant={local.variant}
       {...rest}
       {...styleProps(local.class, badge({ variant: local.variant }), local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.span>

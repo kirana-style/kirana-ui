@@ -19,9 +19,6 @@ const { defaultValue, value, type } = defineProps<{
 }>()
 const model = defineModel<string>()
 const { sx, attrs } = useSx()
-
-const chars = (code: string | undefined) =>
-  code === undefined ? undefined : [...code]
 </script>
 
 <template>
@@ -29,10 +26,18 @@ const chars = (code: string | undefined) =>
   <PinInputRoot
     data-slot="input-otp"
     :type="type === 'numeric' ? 'number' : 'text'"
-    :default-value="chars(defaultValue)"
-    :model-value="chars(model ?? value)"
     otp
-    v-bind="attrs"
+    v-bind="{
+      ...(defaultValue === undefined
+        ? {}
+        : { defaultValue: [...defaultValue] }),
+      ...(model !== undefined
+        ? { modelValue: [...model] }
+        : value !== undefined
+          ? { modelValue: [...value] }
+          : {}),
+      ...attrs,
+    }"
     :sx="[inputOtp.container, sx]"
     @update:model-value="(next: string[]) => (model = next.join(''))"
   >

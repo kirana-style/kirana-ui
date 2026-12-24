@@ -154,7 +154,7 @@ function DropdownMenuItem({
 }) {
   return (
     <MenuPrimitive.MenuItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
       data-variant={variant}
       {...props}
@@ -256,6 +256,7 @@ function DropdownMenuCheckboxItem({
   children,
   inset,
   closeOnClick,
+  value,
   ...props
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuCheckboxItem>,
@@ -271,9 +272,9 @@ function DropdownMenuCheckboxItem({
   const id = React.useId()
   return (
     <MenuPrimitive.MenuCheckboxItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
-      value={id}
+      value={value ?? id}
       {...props}
       render={slotRender(
         slotOf(props, "dropdown-menu-checkbox-item"),
@@ -334,7 +335,7 @@ function DropdownMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      closeOnSelect={closeOnClick}
+      {...(closeOnClick === undefined ? {} : { closeOnSelect: closeOnClick })}
       data-inset={inset}
       {...props}
       render={slotRender(

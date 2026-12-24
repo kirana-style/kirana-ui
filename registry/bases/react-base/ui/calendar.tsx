@@ -35,10 +35,17 @@ function Calendar({
   locale,
   formatters,
   components,
+  defaultMonth,
+  month,
   ...props
-}: OmitEach<React.ComponentProps<typeof DayPicker>, "className"> & {
+}: OmitEach<
+  React.ComponentProps<typeof DayPicker>,
+  "className" | "defaultMonth" | "month"
+> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
   sx?: Sx | undefined
+  defaultMonth?: Date | undefined
+  month?: Date | undefined
 }) {
   const defaultClassNames = getDefaultClassNames()
   const weekNumbers = props.showWeekNumber
@@ -179,6 +186,8 @@ function Calendar({
         },
         ...components,
       }}
+      {...(defaultMonth === undefined ? {} : { defaultMonth })}
+      {...(month === undefined ? {} : { month })}
       {...props}
     />
   )

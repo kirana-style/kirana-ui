@@ -30,9 +30,11 @@ const invalid = computed(() =>
 <template>
   <CheckboxRoot
     :default-checked="defaultChecked"
-    :invalid="invalid || undefined"
-    v-bind="attrs"
-    :ids="id ? { hiddenInput: id } : undefined"
+    v-bind="{
+      ...(invalid ? { invalid: true } : {}),
+      ...attrs,
+      ...(id ? { ids: { hiddenInput: id } } : {}),
+    }"
     :sx="checkbox.wrapper"
   >
     <!-- Spans, as Base UI's box and indicator, the indicator there only while checked or

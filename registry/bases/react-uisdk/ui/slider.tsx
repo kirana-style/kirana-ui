@@ -27,8 +27,8 @@ function Slider({
 
   return (
     <SliderPrimitive.Slider
-      defaultValue={defaultValue}
-      value={value}
+      {...(defaultValue === undefined ? {} : { defaultValue })}
+      {...(value === undefined ? {} : { value })}
       min={min}
       max={max}
       thumbAlignment="edge"

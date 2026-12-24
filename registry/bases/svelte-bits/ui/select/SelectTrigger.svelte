@@ -12,6 +12,7 @@
   // `id`, a label's `for`, is the trigger's own.
   let {
     size = "default",
+    id,
     asChild,
     class: className,
     children,
@@ -27,13 +28,13 @@
 </script>
 
 {#if asChild}
-  <Select.Trigger data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, className as Sx]}>
+  <Select.Trigger data-slot="select-trigger" data-size={size} {...(id === undefined ? {} : { id })} {...rest} sx={[select.trigger, className as Sx]}>
     {#snippet child({ props })}
       {@render asChild(propsFn({ type: "button", ...props }))}
     {/snippet}
   </Select.Trigger>
 {:else}
-  <Select.Trigger data-slot="select-trigger" data-size={size} {...rest} sx={[select.trigger, className as Sx]}>
+  <Select.Trigger data-slot="select-trigger" data-size={size} {...(id === undefined ? {} : { id })} {...rest} sx={[select.trigger, className as Sx]}>
     {@render children?.()}
     <IconPlaceholder lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={select.triggerIcon} />
   </Select.Trigger>

@@ -24,7 +24,7 @@ function Progress({
 >) {
   return (
     <ProgressPrimitive.Progress
-      value={value}
+      {...(value === undefined ? {} : { value })}
       {...props}
       render={slotRender(slotOf(props, "progress"), "div", props.render)}
       {...styleProps(progress.root, sx)}

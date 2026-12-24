@@ -81,7 +81,7 @@ export default function QuestionnaireShortcuts() {
         <Questionnaire
           sx={styles.mtAuto}
           items={items}
-          shortcuts={shortcuts}
+          {...(shortcuts === undefined ? {} : { shortcuts })}
           onSubmit={handleSubmit}
         >
           <QuestionnaireItem name="action" required>

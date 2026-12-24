@@ -44,7 +44,7 @@
 <Ark
   as="button"
   data-slot="button"
-  {asChild}
+  {...(asChild === undefined ? {} : { asChild })}
   {...rest}
   sx={[button({ variant, size }), className as Sx]}
   {@attach labelText ? labels : undefined}

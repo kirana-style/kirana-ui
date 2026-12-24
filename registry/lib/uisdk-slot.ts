@@ -38,8 +38,8 @@ export function slotRender<State>(
  * `text-align` and `white-space`, a breadcrumb's font size). ui-sdk renders a popup in place by
  * default, in the top layer. Nothing on the server, where no popup is open.
  */
-export function popupContainer(): HTMLElement | undefined {
-  return typeof document === "undefined" ? undefined : document.body
+export function popupContainer(): HTMLElement | null {
+  return typeof document === "undefined" ? null : document.body
 }
 
 /** Base UI's sides: the physical four and the logical two, which ui-sdk takes as written. */

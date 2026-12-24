@@ -18,6 +18,6 @@
   } = $props()
 </script>
 
-<NavigationMenuIndicator {asChild} data-slot="navigation-menu-indicator" {...rest} sx={[navigationMenu.indicator, className as Sx]}>
+<NavigationMenuIndicator {...(asChild === undefined ? {} : { asChild })} data-slot="navigation-menu-indicator" {...rest} sx={[navigationMenu.indicator, className as Sx]}>
   <div sx={navigationMenu.arrow}></div>
 </NavigationMenuIndicator>

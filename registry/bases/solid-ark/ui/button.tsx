@@ -72,18 +72,20 @@ function Button(props: ButtonProps) {
   // child takes the label's `ref` with the button's other props.
   const asChild = () => {
     const render = local.asChild
-    if (!render) return undefined
-    return ((childProps: () => Record<string, unknown>) =>
-      render(() => ({
-        ...childProps(),
-        ref: (element: HTMLElement) =>
-          local.labelText !== false && labelRuns(element),
-      }))) as PolymorphicProps<"button">["asChild"]
+    if (!render) return {}
+    return {
+      asChild: ((childProps: () => Record<string, unknown>) =>
+        render(() => ({
+          ...childProps(),
+          ref: (element: HTMLElement) =>
+            local.labelText !== false && labelRuns(element),
+        }))) as NonNullable<PolymorphicProps<"button">["asChild"]>,
+    }
   }
   return (
     <ark.button
       data-slot="button"
-      asChild={asChild()}
+      {...asChild()}
       {...rest}
       {...styleProps(
         local.class,

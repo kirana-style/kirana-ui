@@ -17,8 +17,14 @@ const context = useSelectContext()
 <template>
   <SelectValueText
     data-slot="select-value"
-    :placeholder="placeholder ?? fallback"
-    v-bind="attrs"
+    v-bind="{
+      ...(placeholder !== undefined
+        ? { placeholder }
+        : fallback !== undefined
+          ? { placeholder: fallback }
+          : {}),
+      ...attrs,
+    }"
     :sx="[select.value, sx]"
   >
     <!-- What the trigger shows, as Base UI's render function: the value and its entries. Passed to

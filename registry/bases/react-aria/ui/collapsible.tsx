@@ -17,10 +17,17 @@ import type { Sx } from "../../../lib/sx"
 // Unstyled, as upstream's: a caller's `sx` is all they draw.
 type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
-function Collapsible({ sx, ...props }: Props<DisclosureProps>) {
+function Collapsible({
+  sx,
+  defaultExpanded,
+  ...props
+}: Omit<Props<DisclosureProps>, "defaultExpanded"> & {
+  defaultExpanded?: boolean | undefined
+}) {
   return (
     <CollapsiblePrimitive
       data-slot="collapsible"
+      {...(defaultExpanded === undefined ? {} : { defaultExpanded })}
       {...props}
       {...styleProps(sx)}
     />

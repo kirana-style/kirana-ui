@@ -21,6 +21,6 @@
   } = $props()
 </script>
 
-<ProgressTrack {asChild} data-slot="progress-track" {...rest} sx={[progress.track, className as Sx]}>
+<ProgressTrack {...(asChild === undefined ? {} : { asChild })} data-slot="progress-track" {...rest} sx={[progress.track, className as Sx]}>
   {@render children?.()}
 </ProgressTrack>

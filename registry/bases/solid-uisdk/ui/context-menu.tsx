@@ -44,7 +44,7 @@ type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
  * Nothing on the server, where no popup is open.
  */
 const popupContainer = () =>
-  typeof document === "undefined" ? undefined : document.body
+  typeof document === "undefined" ? null : document.body
 
 /**
  * ui-sdk's menu, as the context menu's root (its trigger opens it on a right click). It renders no
@@ -60,10 +60,22 @@ function ContextMenu(props: {
   sx?: Sx | undefined
   class?: string | undefined
 }) {
-  const rest = omit(props, "onOpenChange", "children", "sx", "class")
+  const rest = omit(
+    props,
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "children",
+    "sx",
+    "class"
+  )
   return (
     <Menu
       container={popupContainer()}
+      {...(props.open === undefined ? {} : { open: props.open })}
+      {...(props.defaultOpen === undefined
+        ? {}
+        : { defaultOpen: props.defaultOpen })}
       {...rest}
       onOpenChange={(open: boolean) => props.onOpenChange?.({ open })}
     >
@@ -425,9 +437,21 @@ function ContextMenuSub(props: {
   sx?: Sx | undefined
   class?: string | undefined
 }) {
-  const rest = omit(props, "onOpenChange", "children", "sx", "class")
+  const rest = omit(
+    props,
+    "open",
+    "defaultOpen",
+    "onOpenChange",
+    "children",
+    "sx",
+    "class"
+  )
   return (
     <MenuSub
+      {...(props.open === undefined ? {} : { open: props.open })}
+      {...(props.defaultOpen === undefined
+        ? {}
+        : { defaultOpen: props.defaultOpen })}
       {...rest}
       onOpenChange={(open: boolean) => props.onOpenChange?.({ open })}
     >

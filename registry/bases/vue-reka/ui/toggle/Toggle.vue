@@ -28,8 +28,10 @@ const { sx, attrs } = useSx()
   <Toggle
     data-slot="toggle"
     :default-value="defaultPressed"
-    v-bind="attrs"
-    :model-value="pressed"
+    v-bind="{
+      ...attrs,
+      ...(pressed === undefined ? {} : { modelValue: pressed }),
+    }"
     :sx="[toggleScope.anchor, toggle({ variant, size }), sx]"
     @update:model-value="(value: boolean) => (pressed = value)"
   >

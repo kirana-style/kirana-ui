@@ -224,11 +224,11 @@
 
 <Calendar
   {mode}
-  {value}
+  {...(value === undefined ? {} : { value })}
   month={shown}
   months={numberOfMonths}
-  {locale}
-  {weekStartsOn}
+  {...(locale === undefined ? {} : { locale })}
+  {...(weekStartsOn === undefined ? {} : { weekStartsOn })}
   {fixedWeeks}
   {showOutsideDays}
   unavailable={(iso: string) => isDisabled(toDate(iso))}

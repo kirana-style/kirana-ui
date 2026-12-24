@@ -45,7 +45,12 @@ export type MessageScrollerProviderProps = {
   scrollMargin?: number | undefined
 }
 
-type Options = Required<MessageScrollerProviderProps>
+type Options = {
+  [K in keyof MessageScrollerProviderProps]-?: Exclude<
+    MessageScrollerProviderProps[K],
+    undefined
+  >
+}
 
 export type MessageScrollerContext = {
   options: Readonly<Ref<Options>>

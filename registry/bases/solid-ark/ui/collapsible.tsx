@@ -29,7 +29,7 @@ function Collapsible(props: {
   // Unstyled, as upstream's: a caller's `sx` is all it draws.
   return (
     <CollapsibleRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="collapsible"
       lazyMount
       unmountOnExit
@@ -56,7 +56,7 @@ function CollapsibleContent(props: {
   ])
   return (
     <ArkCollapsibleContent
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="collapsible-content"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -81,7 +81,7 @@ function CollapsibleTrigger(props: {
   ])
   return (
     <ArkCollapsibleTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="collapsible-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

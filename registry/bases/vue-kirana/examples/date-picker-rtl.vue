@@ -75,7 +75,11 @@ const dateFnsLocale = computed(() =>
             :dir="dir"
           >
             <template v-if="date">{{
-              format(date, "PPP", { locale: dateFnsLocale })
+              format(
+                date,
+                "PPP",
+                dateFnsLocale === undefined ? {} : { locale: dateFnsLocale }
+              )
             }}</template>
             <span v-else>
               {{ t.placeholder }}

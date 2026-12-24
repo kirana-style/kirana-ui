@@ -240,12 +240,14 @@ function weekNumber(week: { date: string }[]) {
 
 <template>
   <Calendar
-    :mode="mode"
-    :value="value"
+    v-bind="{
+      ...(mode === undefined ? {} : { mode }),
+      ...(value === undefined ? {} : { value }),
+      ...(locale === undefined ? {} : { locale }),
+      ...(weekStartsOn === undefined ? {} : { weekStartsOn }),
+    }"
     :month="shown"
     :months="numberOfMonths"
-    :locale="locale"
-    :week-starts-on="weekStartsOn"
     :fixed-weeks="fixedWeeks"
     :show-outside-days="showOutsideDays"
     :unavailable="(iso: string) => isDisabled(toDate(iso))"

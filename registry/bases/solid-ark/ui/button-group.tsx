@@ -79,7 +79,7 @@ function ButtonGroupText(props: {
       data-slot="button-group-text"
       {...rest}
       {...styleProps(local.class, buttonGroup.text, local.sx)}
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
     >
       {local.children}
     </ark.div>

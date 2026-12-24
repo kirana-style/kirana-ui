@@ -63,7 +63,9 @@ export function useChecks(
 ) {
   const validation = getValidationContext()
   const config = () => ({
-    checks: checks() ?? [],
+    checks: (checks() ?? []).map(({ args, ...check }) =>
+      args === undefined ? check : { ...check, args }
+    ),
     validateOn: validateOn() ?? fallback,
   })
   const active = () => Boolean(binding() && checks()?.length)

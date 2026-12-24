@@ -74,15 +74,16 @@ function Button({
   // `nativeButton={false}` is a button drawn on a link (`render={<a href>}`): it keeps the link's
   // role, as Base UI's part does.
   const link = nativeButton === false ? { role: props.role ?? "link" } : null
+  const handler = onClick as React.ComponentProps<
+    typeof ButtonPrimitive
+  >["onClick"]
   // Under the slot it is given: a trigger that renders it (`render={<Button />}`) passes its own,
   // which ui-sdk would replace with `button` (`slotRender`).
   return (
     <ButtonPrimitive
       {...props}
       {...link}
-      onClick={
-        onClick as React.ComponentProps<typeof ButtonPrimitive>["onClick"]
-      }
+      {...(handler === undefined ? {} : { onClick: handler })}
       render={slotRender(slot, "button", render)}
       {...styleProps(button({ variant, size }), sx)}
     >

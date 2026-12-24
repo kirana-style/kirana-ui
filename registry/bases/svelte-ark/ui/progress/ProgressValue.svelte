@@ -22,8 +22,8 @@
 
 <!-- Ark prints its value unless given children, which pass on only when given. -->
 <ProgressValueText
-  {asChild}
-  {children}
+  {...(asChild === undefined ? {} : { asChild })}
+  {...(children === undefined ? {} : { children })}
   data-slot="progress-value"
   {...rest}
   sx={[progress.value, className as Sx]}

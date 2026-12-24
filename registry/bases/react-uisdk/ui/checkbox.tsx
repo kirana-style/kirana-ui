@@ -38,11 +38,17 @@ function Checkbox({
     <CheckboxPrimitive.Checkbox
       {...props}
       render={slotRender(slotOf(props, "checkbox"), "button", props.render)}
-      checked={indeterminate ? "indeterminate" : checked}
-      onCheckedChange={
-        onCheckedChange &&
-        ((state, details) => onCheckedChange(state === true, details))
-      }
+      {...(indeterminate
+        ? { checked: "indeterminate" }
+        : checked === undefined
+          ? {}
+          : { checked })}
+      {...(onCheckedChange === undefined
+        ? {}
+        : {
+            onCheckedChange: (state, details) =>
+              onCheckedChange(state === true, details),
+          })}
       {...styleProps(checkbox.root, sx)}
     >
       <CheckboxPrimitive.CheckboxIndicator

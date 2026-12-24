@@ -86,10 +86,7 @@ type Modifiers = Record<string, boolean> & {
  */
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
 type MonthIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
-type LocalizeOptions = {
-  width?: "short" | "wide" | undefined
-  context?: "standalone" | undefined
-}
+type LocalizeOptions = { width?: "short" | "wide"; context?: "standalone" }
 
 type CalendarLocale = {
   code?: string | undefined

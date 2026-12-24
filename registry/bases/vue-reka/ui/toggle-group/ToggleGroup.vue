@@ -36,6 +36,7 @@ const { sx, attrs } = useSx()
 const one = (value: string[] | undefined) =>
   props.multiple ? value : value && value[0]
 const told = computed(() => one(props.modelValue))
+const toldDefault = computed(() => one(props.defaultValue))
 
 provide(
   TOGGLE_GROUP,
@@ -52,15 +53,17 @@ provide(
   <ToggleGroupRoot
     data-slot="toggle-group"
     :type="multiple ? 'multiple' : 'single'"
-    :default-value="one(defaultValue)"
-    :model-value="told"
     :data-variant="variant"
     :data-size="size"
     :data-spacing="spacing"
     :data-orientation="orientation"
     :orientation="orientation"
     :style="{ '--gap': spacing }"
-    v-bind="attrs"
+    v-bind="{
+      ...(toldDefault === undefined ? {} : { defaultValue: toldDefault }),
+      ...(told === undefined ? {} : { modelValue: told }),
+      ...attrs,
+    }"
     :sx="[toggleGroup.root, sx]"
     @update:model-value="
       (value: unknown) =>

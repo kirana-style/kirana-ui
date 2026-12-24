@@ -21,6 +21,7 @@ import {
 import type {
   Calendar as CalendarSystem,
   CalendarIdentifier,
+  DateFields,
   DateValue,
 } from "@internationalized/date"
 import { useSx } from "@kirana-style/core/vue"
@@ -194,10 +195,7 @@ function move(next: DateValue) {
   emit("update:month", toDate(next))
 }
 /** The dropdowns' month or year, set on the month shown. */
-const goTo = (fields: {
-  month?: number | undefined
-  year?: number | undefined
-}) => move(shown.value.set(fields))
+const goTo = (fields: DateFields) => move(shown.value.set(fields))
 
 const isDisabled = (date: Date) =>
   props.disabled !== undefined && matches(date, props.disabled)
@@ -307,14 +305,16 @@ function weekNumber(week: DateValue[]) {
   <component
     :is="parts.Root"
     :model-value="value as never"
-    :multiple="range ? undefined : mode === 'multiple'"
     :placeholder="shown as DateValue"
     :number-of-months="numberOfMonths"
-    :locale="locale"
-    :week-starts-on="weekStartsOn"
     :fixed-weeks="fixedWeeks"
     :is-date-disabled="(v: DateValue) => isDisabled(toDate(v))"
-    :dir="dir"
+    v-bind="{
+      ...(range ? {} : { multiple: mode === 'multiple' }),
+      ...(locale === undefined ? {} : { locale }),
+      ...(weekStartsOn === undefined ? {} : { weekStartsOn }),
+      ...(dir === undefined ? {} : { dir }),
+    }"
     as-child
     @update:model-value="select"
     @update:placeholder="move"

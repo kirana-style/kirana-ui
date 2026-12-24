@@ -23,10 +23,14 @@ const { sx, attrs } = useSx()
     data-slot="input-otp"
     :count="maxLength"
     type="alphanumeric"
-    :default-value="defaultValue === undefined ? undefined : [...defaultValue]"
-    :model-value="model === undefined ? undefined : [...model]"
     otp
-    v-bind="attrs"
+    v-bind="{
+      ...(defaultValue === undefined
+        ? {}
+        : { defaultValue: [...defaultValue] }),
+      ...(model === undefined ? {} : { modelValue: [...model] }),
+      ...attrs,
+    }"
     :sx="[inputOtp.container, sx]"
     @value-change="model = $event.valueAsString"
   >

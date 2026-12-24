@@ -31,7 +31,7 @@ function Accordion(props: {
   ])
   return (
     <AccordionRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="accordion"
       lazyMount
       unmountOnExit
@@ -58,7 +58,7 @@ function AccordionContent(props: {
   ])
   return (
     <AccordionItemContent
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="accordion-content"
       {...rest}
       {...styleProps(accordion.content, accordion.contentArk)}
@@ -88,7 +88,7 @@ function AccordionItem(props: {
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
   return (
     <ArkAccordionItem
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="accordion-item"
       value={local.value}
       {...rest}

@@ -26,8 +26,10 @@ const {
 <template>
   <JSONUIProvider
     :registry="registry"
-    :initial-state="spec?.state ?? undefined"
-    :handlers="handlers"
+    v-bind="{
+      ...(spec?.state ? { initialState: spec.state } : {}),
+      ...(handlers === undefined ? {} : { handlers }),
+    }"
   >
     <div data-slot="json-render" :sx="jsonRender.surface">
       <Renderer :spec="spec" :registry="registry" :loading="loading" />

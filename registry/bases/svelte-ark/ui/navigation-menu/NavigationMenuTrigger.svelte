@@ -22,7 +22,7 @@
   } = $props()
 </script>
 
-<NavigationMenuTrigger {asChild} data-slot="navigation-menu-trigger" {...rest} sx={[navigationMenu.trigger, className as Sx]}>
+<NavigationMenuTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="navigation-menu-trigger" {...rest} sx={[navigationMenu.trigger, className as Sx]}>
   {@render children?.()}
   <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" aria-hidden="true" sx={navigationMenu.triggerIcon} />
 </NavigationMenuTrigger>

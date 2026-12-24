@@ -17,11 +17,13 @@ const open = defineModel<boolean | undefined>("open", { default: undefined })
 <template>
   <HoverCard
     :container="popupContainer()"
-    :delay="openDelay"
-    :close-delay="closeDelay"
-    :open="open"
+    v-bind="{
+      ...(openDelay === undefined ? {} : { delay: openDelay }),
+      ...(closeDelay === undefined ? {} : { closeDelay }),
+      ...(open === undefined ? {} : { open }),
+      ...$attrs,
+    }"
     @update:open="(value: boolean) => (open = value)"
-    v-bind="$attrs"
   >
     <slot />
   </HoverCard>

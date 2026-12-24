@@ -26,7 +26,10 @@ function HoverCard(props: ComponentProps<typeof HoverCardPrimitive.HoverCard>) {
       <HoverCardPrimitive.HoverCard
         data-slot="hover-card"
         container={popupContainer()}
-        {...delays}
+        {...(delays.delay === undefined ? {} : { delay: delays.delay })}
+        {...(delays.closeDelay === undefined
+          ? {}
+          : { closeDelay: delays.closeDelay })}
         {...props}
       />
     </SetDelays>

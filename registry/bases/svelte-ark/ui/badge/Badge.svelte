@@ -24,6 +24,6 @@
   type BadgeVariants = NonNullable<Parameters<typeof badge>[0]>
 </script>
 
-<Ark as="span" data-slot="badge" data-variant={variant} {...rest} sx={[badge({ variant }), className as Sx]} {asChild}>
+<Ark as="span" data-slot="badge" data-variant={variant} {...rest} sx={[badge({ variant }), className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
   {@render children?.()}
 </Ark>

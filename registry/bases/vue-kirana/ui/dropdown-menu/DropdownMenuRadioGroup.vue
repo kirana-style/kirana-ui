@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Menu } from "@kirana-ui/vue/menu"
 
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 </script>
 
 <template>

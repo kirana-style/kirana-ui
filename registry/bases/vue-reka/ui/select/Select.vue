@@ -58,9 +58,11 @@ provide(SELECT, {
 <template>
   <!-- Closed, the popup leaves the page, as Base UI's does; Reka keeps it while its exit runs. -->
   <SelectRoot
-    :default-value="defaultValue"
-    :model-value="modelValue"
-    v-bind="$attrs"
+    v-bind="{
+      ...(defaultValue === undefined ? {} : { defaultValue }),
+      ...(modelValue === undefined ? {} : { modelValue }),
+      ...$attrs,
+    }"
     @update:model-value="
       (value) => emit('update:modelValue', value as string | string[] | null)
     "

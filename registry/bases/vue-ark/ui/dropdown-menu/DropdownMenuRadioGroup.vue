@@ -9,7 +9,11 @@ provide(RADIO_GROUP, model)
 </script>
 
 <template>
-  <MenuRadioItemGroup v-model="model" data-slot="dropdown-menu-radio-group">
+  <MenuRadioItemGroup
+    v-bind="model === undefined ? {} : { modelValue: model }"
+    data-slot="dropdown-menu-radio-group"
+    @update:model-value="model = $event"
+  >
     <slot />
   </MenuRadioItemGroup>
 </template>

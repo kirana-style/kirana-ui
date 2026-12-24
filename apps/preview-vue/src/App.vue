@@ -56,7 +56,10 @@ const [, base = "ark", item] =
   location.pathname.match(/\/(ark|reka|uisdk|kirana)\/?$/) ??
   []
 /** The base's map and the page's item from it, once the map has loaded. */
-const page = shallowRef<{ previews: Previews; current?: Component }>()
+const page = shallowRef<{
+  previews: Previews
+  current?: Component | undefined
+}>()
 if (item !== "showcase" && item !== "charts")
   void (BASES[base] ?? BASES.ark)().then(({ previews }) => {
     const load = item ? previews[item] : undefined

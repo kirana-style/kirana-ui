@@ -10,6 +10,7 @@
    */
   let {
     open = $bindable(),
+    defaultOpen,
     openDelay,
     closeDelay,
     onOpenChange,
@@ -28,9 +29,10 @@
 
 <HoverCard
   container={popupContainer()}
-  delay={openDelay}
-  {closeDelay}
-  {open}
+  {...(openDelay === undefined ? {} : { delay: openDelay })}
+  {...(closeDelay === undefined ? {} : { closeDelay })}
+  {...(open === undefined ? {} : { open })}
+  {...(defaultOpen === undefined ? {} : { defaultOpen })}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

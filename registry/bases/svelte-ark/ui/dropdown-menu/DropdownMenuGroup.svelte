@@ -25,11 +25,11 @@
 </script>
 
 {#if radio}
-  <MenuRadioItemGroup {asChild} data-slot="dropdown-menu-group" value={radio.value} onValueChange={radio.onValueChange} {...rest} sx={className as Sx}>
+  <MenuRadioItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="dropdown-menu-group" {...(radio.value === undefined ? {} : { value: radio.value })} {...(radio.onValueChange === undefined ? {} : { onValueChange: radio.onValueChange })} {...rest} sx={className as Sx}>
     {@render children?.()}
   </MenuRadioItemGroup>
 {:else}
-  <MenuItemGroup {asChild} data-slot="dropdown-menu-group" {...rest} sx={className as Sx}>
+  <MenuItemGroup {...(asChild === undefined ? {} : { asChild })} data-slot="dropdown-menu-group" {...rest} sx={className as Sx}>
     {@render children?.()}
   </MenuItemGroup>
 {/if}

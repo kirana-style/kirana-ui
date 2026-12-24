@@ -63,6 +63,7 @@ function TraceDescription({ sx, ...props }: Span) {
 
 function TraceCollapsible({
   sx,
+  open,
   ...props
 }: Omit<React.ComponentProps<typeof Collapsible>, "open" | "className"> & {
   sx?: Sx | undefined
@@ -78,6 +79,7 @@ function TraceCollapsible({
   return (
     <Collapsible
       data-slot="trace-collapsible"
+      {...(open === undefined ? {} : { open })}
       {...props}
       {...styleProps(trace.collapsible, sx)}
     />

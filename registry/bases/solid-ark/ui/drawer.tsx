@@ -179,7 +179,7 @@ function DrawerClose(props: {
   ])
   return (
     <DrawerCloseTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="drawer-close"
       {...rest}
       {...styleProps(local.class, local.sx)}
@@ -262,7 +262,7 @@ function DrawerOverlay(props: {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
   return (
     <DrawerBackdrop
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="drawer-overlay"
       {...rest}
       {...styleProps(local.class, drawer.overlay, local.sx)}
@@ -301,7 +301,7 @@ function DrawerTitle(props: {
   ])
   return (
     <ArkDrawerTitle
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="drawer-title"
       {...rest}
       {...styleProps(local.class, drawer.title, local.sx)}
@@ -326,7 +326,7 @@ function DrawerTrigger(props: {
   ])
   return (
     <ArkDrawerTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="drawer-trigger"
       {...rest}
       {...styleProps(local.class, local.sx)}

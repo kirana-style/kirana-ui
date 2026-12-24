@@ -63,6 +63,7 @@
   // width (the marks wait meanwhile: `data-entering`, `chart.container`).
   let box = $state<HTMLDivElement>()
   let width = $state<number>()
+  const startWidth = $derived(width ?? initialWidth)
   // Measured once laid out: a chart mounted in a drawer still opening measures 0 at first.
   onMount(() =>
     box
@@ -93,12 +94,12 @@
         <Chart
           {definition}
           {ariaLabel}
-          {height}
-          initialWidth={width ?? initialWidth}
-          aspectRatio={height === undefined && !fill ? aspectRatio : undefined}
-          class={plot.className}
+          {...(height === undefined ? {} : { height })}
+          {...(startWidth === undefined ? {} : { initialWidth: startWidth })}
+          {...(height === undefined && !fill ? { aspectRatio } : {})}
+          {...(plot.className === undefined ? {} : { class: plot.className })}
           style={fill ? `${css(plot.style)}; height: auto` : css(plot.style)}
-          tooltipBody={tooltip ? body : undefined}
+          {...(tooltip ? { tooltipBody: body } : {})}
         />
       {/key}
       {@render legend()}
@@ -108,12 +109,12 @@
       <Chart
         {definition}
         {ariaLabel}
-        {height}
-        initialWidth={width ?? initialWidth}
-        aspectRatio={height === undefined ? aspectRatio : undefined}
-        class={plot.className}
+        {...(height === undefined ? {} : { height })}
+        {...(startWidth === undefined ? {} : { initialWidth: startWidth })}
+        {...(height === undefined ? { aspectRatio } : {})}
+        {...(plot.className === undefined ? {} : { class: plot.className })}
         style={css(plot.style)}
-        tooltipBody={tooltip ? body : undefined}
+        {...(tooltip ? { tooltipBody: body } : {})}
       />
     {/key}
   {/if}

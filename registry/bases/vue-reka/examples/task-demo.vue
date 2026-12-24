@@ -122,8 +122,8 @@ function replay() {
           <MessageContent :sx="styles.messageContent">
             <Trace v-if="tasksOf(message).length > 0">
               <TaskRow
-                v-for="part in tasksOf(message)"
-                :key="part.id"
+                v-for="(part, index) in tasksOf(message)"
+                :key="part.id ?? index"
                 :task="part.data"
                 :streaming="streaming(message)"
               />

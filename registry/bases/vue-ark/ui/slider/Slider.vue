@@ -30,7 +30,7 @@ const {
 const emit = defineEmits<{ "update:modelValue": [value: number | number[]] }>()
 const { sx, attrs } = useSx()
 
-const list = (value: number | number[] | undefined) =>
+const list = <T extends number[] | undefined>(value: number | T) =>
   typeof value === "number" ? [value] : value
 const single = computed(
   () => typeof modelValue === "number" || typeof defaultValue === "number"
@@ -63,14 +63,18 @@ const thumbs = computed(
   <!-- `thumbAlignment="contain"`, Base UI's `edge`: the thumbs stay inside the track. -->
   <SliderRoot
     data-slot="slider"
-    :default-value="list(defaultValue)"
-    :model-value="list(modelValue)"
     :min="min"
     :max="max"
     ref="root"
     thumb-alignment="contain"
-    :thumb-size="thumbSize"
-    v-bind="attrs"
+    v-bind="{
+      ...(defaultValue === undefined
+        ? {}
+        : { defaultValue: list(defaultValue) }),
+      ...(modelValue === undefined ? {} : { modelValue: list(modelValue) }),
+      ...(thumbSize === undefined ? {} : { thumbSize }),
+      ...attrs,
+    }"
     :sx="[slider.root, sx]"
     @update:model-value="
       emit('update:modelValue', single ? ($event[0] ?? min) : $event)

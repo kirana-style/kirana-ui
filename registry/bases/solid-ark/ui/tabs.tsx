@@ -26,7 +26,7 @@ function Tabs(props: {
   ])
   return (
     <TabsRoot
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="tabs"
       lazyMount
       unmountOnExit
@@ -56,7 +56,7 @@ function TabsContent(props: {
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
   return (
     <TabContent
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="tabs-content"
       value={local.value}
       {...rest}
@@ -81,7 +81,7 @@ function TabsList(props: {
   )
   return (
     <TabList
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="tabs-list"
       data-variant={local.variant}
       {...rest}
@@ -115,7 +115,7 @@ function TabsTrigger(props: {
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
   return (
     <TabTrigger
-      asChild={local.asChild}
+      {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="tabs-trigger"
       value={local.value}
       {...rest}

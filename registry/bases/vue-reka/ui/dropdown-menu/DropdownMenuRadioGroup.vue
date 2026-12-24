@@ -5,7 +5,11 @@ const model = defineModel<string>()
 </script>
 
 <template>
-  <DropdownMenuRadioGroup v-model="model" data-slot="dropdown-menu-radio-group">
+  <DropdownMenuRadioGroup
+    v-bind="model === undefined ? {} : { modelValue: model }"
+    data-slot="dropdown-menu-radio-group"
+    @update:model-value="model = $event as string"
+  >
     <slot />
   </DropdownMenuRadioGroup>
 </template>

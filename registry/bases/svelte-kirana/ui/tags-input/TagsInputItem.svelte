@@ -28,7 +28,7 @@
 
 <TagsInput.Item data-slot="tags-input-item" {entry} {...rest} sx={[combobox.chip, tagsInput.item, className as Sx]}>
   <!-- The tag's own text unless given children: the children go on only when there are some. -->
-  <TagsInput.ItemText data-slot="tags-input-item-text" {children} />
+  <TagsInput.ItemText data-slot="tags-input-item-text" {...(children === undefined ? {} : { children })} />
   <TagsInput.ItemInput data-slot="tags-input-item-input" sx={tagsInput.itemInput} />
   {#if showRemove}
     <TagsInput.ItemRemove data-slot="tags-input-item-remove">

@@ -35,10 +35,17 @@ function Calendar({
   locale,
   formatters,
   components,
+  defaultMonth,
+  month,
   ...props
-}: OmitEach<React.ComponentProps<typeof DayPicker>, "className"> & {
+}: OmitEach<
+  React.ComponentProps<typeof DayPicker>,
+  "className" | "defaultMonth" | "month"
+> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
   sx?: Sx | undefined
+  defaultMonth?: Date | undefined
+  month?: Date | undefined
 }) {
   const defaultClassNames = getDefaultClassNames()
   const weekNumbers = props.showWeekNumber
@@ -179,6 +186,8 @@ function Calendar({
         },
         ...components,
       }}
+      {...(defaultMonth === undefined ? {} : { defaultMonth })}
+      {...(month === undefined ? {} : { month })}
       {...props}
     />
   )
@@ -190,6 +199,9 @@ function CalendarDayButton({
   modifiers,
   locale,
   firstCell = "first",
+  disabled,
+  style,
+  type,
   ...props
 }: Omit<React.ComponentProps<typeof DayButton>, "className"> & {
   locale?: Partial<Locale> | undefined
@@ -217,6 +229,9 @@ function CalendarDayButton({
       data-range-start={modifiers.range_start}
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
+      {...(disabled === undefined ? {} : { disabled })}
+      {...(style === undefined ? {} : { style })}
+      {...(type === undefined ? {} : { type })}
       {...props}
       sx={[
         calendar.dayButton,
