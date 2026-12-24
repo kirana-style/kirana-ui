@@ -9,7 +9,7 @@
  * card draws the focus, so the control keeps its edge and only Vega's shadow.
  */
 import { checkCtx } from "../core/context"
-import { check, when } from "../core/states"
+import { check, when, whenAt, whenNested } from "../core/states"
 import { alpha, surface, theme } from "../core/tokens"
 import { fieldLabelScope } from "./field-scope.styles"
 
@@ -21,24 +21,25 @@ const ring = (color: string) => `0 0 0 ${checkCtx.ringWidth} ${color}`
 export const checkControl = {
   [checkCtx.stateEdge]: {
     base: checkCtx.edge,
-    ...when(check.focusVisible, {
+    ...whenNested(check.focusVisible, (at) => ({
       base: theme.ring,
-      ...when(check.invalid, surface.borderInvalid),
+      ...whenAt(at, check.invalid, surface.borderInvalid),
       [IN_FOCUSED_CARD]: checkCtx.edge,
-    }),
+    })),
     ...when(check.invalid, surface.borderInvalid),
   },
   // Upstream's `dark:aria-invalid:border-destructive/50` comes after its checked edge, so in the
   // dark scheme an invalid control keeps the destructive edge even when checked.
   borderColor: {
     base: checkCtx.stateEdge,
-    ...when(check.checked, {
+    ...whenNested(check.checked, (at) => ({
       base: checkCtx.checkedEdge,
-      ...when(
+      ...whenAt(
+        at,
         check.invalid,
         `light-dark(${checkCtx.checkedEdge}, ${alpha.destructive50})`
       ),
-    }),
+    })),
   },
   backgroundColor: {
     base: checkCtx.fill,
@@ -46,14 +47,15 @@ export const checkControl = {
   },
   // The rings, over the shadow under them (a control with one sets it at rest too).
   boxShadow: {
-    ...when(check.focusVisible, {
+    ...whenNested(check.focusVisible, (at) => ({
       base: `${ring(checkCtx.ringFocus)}, ${checkCtx.shadow}`,
-      ...when(
+      ...whenAt(
+        at,
         check.invalid,
         `${ring(surface.ringInvalid)}, ${checkCtx.shadow}`
       ),
       [IN_FOCUSED_CARD]: checkCtx.shadow,
-    }),
+    })),
     ...when(check.invalid, `${ring(surface.ringInvalid)}, ${checkCtx.shadow}`),
   },
 }

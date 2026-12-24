@@ -47,6 +47,53 @@ export const isRelation = (
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 
+/** An object of conditions or properties: not a handle, a recipe or a relation. */
+const isPlain = (value: unknown): value is Record<string, unknown> =>
+  isObject(value) && !isStyle(value) && !isRecipe(value) && !isRelation(value)
+
+/** Two objects as one: each name once, an object under a name in both merged in turn. */
+function union(
+  first: Record<string, unknown>,
+  second: Record<string, unknown>
+): Record<string, unknown> {
+  const out = { ...first }
+  for (const [name, value] of Object.entries(second)) {
+    const earlier = out[name]
+    if (!(name in out)) out[name] = value
+    else if (isPlain(earlier) && isPlain(value))
+      out[name] = union(earlier, value)
+    else if (earlier !== value)
+      throw new Error(`${name} written twice with different values`)
+  }
+  return out
+}
+
+/**
+ * Entries whose keys are one attribute, merged. Two bases' state keys can be one attribute (Ark
+ * UI's and Reka UI's `[data-state="checked"]`), each holding its own base's state inside it
+ * (`whenNested`), where the source has the attribute once, holding both: two objects under one
+ * attribute are one, their entries in order. Anything else is left for `once` to compare.
+ */
+function byAttribute(entries: [string, unknown][]): [string, unknown][] {
+  const attribute = (name: string) => {
+    const marker = only(name)
+    return marker?.kind === "state" ? marker.key : name
+  }
+  const out: [string, unknown][] = []
+  const at = new Map<string, number>()
+  for (const [name, value] of entries) {
+    const index = at.get(attribute(name))
+    const earlier = index === undefined ? undefined : out[index]
+    if (earlier && isPlain(earlier[1]) && isPlain(value)) {
+      out[index!] = [earlier[0], union(earlier[1], value)]
+      continue
+    }
+    if (index === undefined) at.set(attribute(name), out.length)
+    out.push([name, value])
+  }
+  return out
+}
+
 export function quote(text: string) {
   return text.includes('"') && !text.includes("'")
     ? `'${text}'`
@@ -216,7 +263,7 @@ export function generate(
   function object(value: StyleObject, indent: string): string {
     const inner = `${indent}  `
     const written = once(
-      Object.entries(value).map(([name, entry]) => [
+      byAttribute(Object.entries(value)).map(([name, entry]) => [
         key(name),
         any(entry, inner),
       ])
@@ -277,7 +324,7 @@ export function generate(
       const inner = `${indent}  `
       const members = [
         ...once(
-          Object.entries(entry).flatMap(([name, part]) => {
+          byAttribute(Object.entries(entry)).flatMap(([name, part]) => {
             if (typeof part === "string" && options.keep && !options.keep(part))
               return []
             const code = member(part, `${path}.${name}`, inner)

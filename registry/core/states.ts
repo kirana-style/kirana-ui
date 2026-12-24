@@ -62,6 +62,67 @@ export function when<Value>(state: StateKeys, value: Value) {
   }
 }
 
+/** Where `whenNested` hands its value: one of the outer state's keys, and the state. */
+export type NestedAt = { readonly state: StateKeys; readonly key: string }
+
+/**
+ * A state inside another, each base's key with its own: `value(at)` under every base's key for
+ * `state`, where `whenAt(at, inner, v)` is `v` under the keys `inner` has for the same base.
+ *
+ * `when()` inside `when()` pairs every base's key with every other base's. Where both keys are a
+ * library's attributes, Kirana leaves the pairs across bases out of the stylesheet itself
+ * (`exclusiveAcross`, in `kirana.ts`); where one is the platform's (`:focus-visible`,
+ * `[aria-invalid="true"]`), the pair is written, or reported as an entry nothing can reach. So a
+ * state whose keys include the platform's is nested with this:
+ * `whenNested(check.focusVisible, (at) => ({ base: ring, ...whenAt(at, check.invalid, red) }))`.
+ *
+ * `at` is data rather than a function the value calls: Kirana folds a function written in place
+ * only when it reads nothing of the function it is written in.
+ */
+export function whenNested<Value>(
+  state: StateKeys,
+  value: (at: NestedAt) => Value
+) {
+  return {
+    ...(state.base ? { [state.base]: value({ state, key: state.base }) } : {}),
+    ...(state.aria ? { [state.aria]: value({ state, key: state.aria }) } : {}),
+    ...(state.ark ? { [state.ark]: value({ state, key: state.ark }) } : {}),
+    ...(state.ng ? { [state.ng]: value({ state, key: state.ng }) } : {}),
+    ...(state.reka ? { [state.reka]: value({ state, key: state.reka }) } : {}),
+    ...(state.bits ? { [state.bits]: value({ state, key: state.bits }) } : {}),
+    ...(state.uisdk
+      ? { [state.uisdk]: value({ state, key: state.uisdk }) }
+      : {}),
+    ...(state.kirana
+      ? { [state.kirana]: value({ state, key: state.kirana }) }
+      : {}),
+  }
+}
+
+/**
+ * `value` under the keys `inner` has for the bases whose key for the outer state is `at.key`: each
+ * base's own, and Base UI's with Kirana Primitives', whose vocabulary the primitives write. These
+ * are the pairs a flattened build keeps, so an installed component is the same either way.
+ */
+export function whenAt<Value>(at: NestedAt, inner: StateKeys, value: Value) {
+  return {
+    ...(inner.base && (at.state.base === at.key || at.state.kirana === at.key)
+      ? { [inner.base]: value }
+      : {}),
+    ...(inner.aria && at.state.aria === at.key ? { [inner.aria]: value } : {}),
+    ...(inner.ark && at.state.ark === at.key ? { [inner.ark]: value } : {}),
+    ...(inner.ng && at.state.ng === at.key ? { [inner.ng]: value } : {}),
+    ...(inner.reka && at.state.reka === at.key ? { [inner.reka]: value } : {}),
+    ...(inner.bits && at.state.bits === at.key ? { [inner.bits]: value } : {}),
+    ...(inner.uisdk && at.state.uisdk === at.key
+      ? { [inner.uisdk]: value }
+      : {}),
+    ...(inner.kirana && (at.state.kirana === at.key || at.state.base === at.key)
+      ? { [inner.kirana]: value }
+      : {}),
+  }
+}
+
 /** A popup's or a modal's first frame, and its exit. */
 export const overlay = {
   starting: {
