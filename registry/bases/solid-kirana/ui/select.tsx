@@ -251,12 +251,21 @@ function SelectContent(props: {
             local.sx
           )}
         >
-          <SelectScrollButton direction="up" />
+          {/*
+            Each arrow is in the page only while the list can scroll its way, so it sits in an element
+            that always is: Solid puts siblings in around an element by taking the element out and
+            back where the browser has no `moveBefore` (Safari), and the list would lose its scroll.
+          */}
+          <span sx={select.scrollButtonPlace}>
+            <SelectScrollButton direction="up" />
+          </span>
           {/* The list scrolls, not the popup, whose scroll buttons and edges then stay where they are. */}
           <SelectPrimitive.List {...styleProps(select.list)}>
             {local.children}
           </SelectPrimitive.List>
-          <SelectScrollButton direction="down" />
+          <span sx={select.scrollButtonPlace}>
+            <SelectScrollButton direction="down" />
+          </span>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
