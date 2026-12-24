@@ -5,6 +5,8 @@
 export type MessageAnimatedMessage = {
   id: string
   role: string
-  text?: string
-  parts?: ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+  text?: string | undefined
+  parts?:
+    | ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+    | undefined
 }

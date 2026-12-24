@@ -9,9 +9,9 @@ function Textarea(
     JSX.TextareaHTMLAttributes<HTMLTextAreaElement>,
     "class" | "value"
   > & {
-    value?: string | number
-    class?: string
-    sx?: Sx
+    value?: string | number | undefined
+    class?: string | undefined
+    sx?: Sx | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["value", "class", "sx"])

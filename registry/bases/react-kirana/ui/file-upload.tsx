@@ -14,7 +14,7 @@ import { item } from "../../../styles/item.styles"
 import type { buttonVariants } from "./button"
 import { Button } from "./button"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 type ButtonVariants = NonNullable<Parameters<typeof buttonVariants>[0]>
 
 /** The file an item is, for the parts inside it (the remove button's name). */

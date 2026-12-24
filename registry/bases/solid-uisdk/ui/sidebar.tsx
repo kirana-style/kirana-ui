@@ -32,13 +32,13 @@ import type { AsChild } from "../../../lib/solid2/element"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Sidebar(props: {
-  side?: "left" | "right"
-  variant?: "sidebar" | "floating" | "inset"
-  collapsible?: "offcanvas" | "icon" | "none"
-  dir?: "ltr" | "rtl"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: "left" | "right" | undefined
+  variant?: "sidebar" | "floating" | "inset" | undefined
+  collapsible?: "offcanvas" | "icon" | "none" | undefined
+  dir?: "ltr" | "rtl" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -143,9 +143,9 @@ function Sidebar(props: {
 }
 
 function SidebarContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -163,9 +163,9 @@ function SidebarContent(props: {
 }
 
 function SidebarFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -183,9 +183,9 @@ function SidebarFooter(props: {
 }
 
 function SidebarGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -203,10 +203,10 @@ function SidebarGroup(props: {
 }
 
 function SidebarGroupAction(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -226,9 +226,9 @@ function SidebarGroupAction(props: {
 }
 
 function SidebarGroupContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -246,10 +246,10 @@ function SidebarGroupContent(props: {
 }
 
 function SidebarGroupLabel(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -269,9 +269,9 @@ function SidebarGroupLabel(props: {
 }
 
 function SidebarHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -289,8 +289,8 @@ function SidebarHeader(props: {
 }
 
 function SidebarInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -307,9 +307,9 @@ function SidebarInput(props: {
 }
 
 function SidebarInset(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -326,9 +326,9 @@ function SidebarInset(props: {
 }
 
 function SidebarMenu(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -346,11 +346,11 @@ function SidebarMenu(props: {
 }
 
 function SidebarMenuAction(props: {
-  showOnHover?: boolean
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showOnHover?: boolean | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ showOnHover: false } as const, props)
@@ -375,9 +375,9 @@ function SidebarMenuAction(props: {
 }
 
 function SidebarMenuBadge(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -395,16 +395,19 @@ function SidebarMenuBadge(props: {
 }
 
 function SidebarMenuButton(props: {
-  isActive?: boolean
+  isActive?: boolean | undefined
   /** A label shown beside the button while the sidebar is collapsed to its icons. */
-  tooltip?: string | { children: string; hidden?: boolean }
-  variant?: "default" | "outline"
-  size?: "default" | "sm" | "lg"
+  tooltip?:
+    | string
+    | { children: string; hidden?: boolean | undefined }
+    | undefined
+  variant?: "default" | "outline" | undefined
+  size?: "default" | "sm" | "lg" | undefined
   /** Ark UI's `asChild`: the element given takes the button's props. */
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -497,9 +500,9 @@ function SidebarMenuButton(props: {
 }
 
 function SidebarMenuItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -517,9 +520,9 @@ function SidebarMenuItem(props: {
 }
 
 function SidebarMenuSkeleton(props: {
-  showIcon?: boolean
-  class?: string
-  sx?: Sx
+  showIcon?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ showIcon: false } as const, props)
@@ -549,9 +552,9 @@ function SidebarMenuSkeleton(props: {
 }
 
 function SidebarMenuSub(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -569,12 +572,12 @@ function SidebarMenuSub(props: {
 }
 
 function SidebarMenuSubButton(props: {
-  size?: "sm" | "md"
-  isActive?: boolean
-  asChild?: AsChild<"a">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: "sm" | "md" | undefined
+  isActive?: boolean | undefined
+  asChild?: AsChild<"a"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ size: "md", isActive: false } as const, props)
@@ -604,9 +607,9 @@ function SidebarMenuSubButton(props: {
 }
 
 function SidebarMenuSubItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -648,13 +651,13 @@ const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 function SidebarProvider(props: {
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
   /** The caller's state, in place of the sidebar's own, with `onOpenChange`. */
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  open?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ defaultOpen: true } as const, props)
@@ -738,8 +741,8 @@ function SidebarProvider(props: {
 }
 
 function SidebarRail(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -760,8 +763,8 @@ function SidebarRail(props: {
 }
 
 function SidebarSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -778,8 +781,8 @@ function SidebarSeparator(props: {
 }
 
 function SidebarTrigger(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

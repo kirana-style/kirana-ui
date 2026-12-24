@@ -15,9 +15,9 @@
     class: className,
     ...rest
   }: {
-    variant?: ButtonVariants["variant"]
-    size?: ButtonVariants["size"]
-    class?: ClassValue | null
+    variant?: ButtonVariants["variant"] | undefined
+    size?: ButtonVariants["size"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

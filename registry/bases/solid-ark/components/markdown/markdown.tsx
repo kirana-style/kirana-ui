@@ -109,9 +109,9 @@ const DEFAULT_COMPONENTS: MarkdownComponents = {
 
 export function Markdown(props: {
   source: string
-  components?: MarkdownComponents
-  class?: string
-  sx?: Sx
+  components?: MarkdownComponents | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

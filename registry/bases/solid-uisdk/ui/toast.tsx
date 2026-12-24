@@ -28,16 +28,18 @@ type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
 /** What `toast.add` takes: Base UI's options. */
 export type ToastOptions = {
-  id?: string
-  title?: string
-  description?: string
-  type?: ToastType
+  id?: string | undefined
+  title?: string | undefined
+  description?: string | undefined
+  type?: ToastType | undefined
   /** Milliseconds before it closes; 0 keeps it open. */
-  timeout?: number
-  priority?: "low" | "high"
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
   /** Its action button: the label, and what a press does. */
-  actionProps?: { children: string; onClick?: () => void }
-  onClose?: () => void
+  actionProps?:
+    | { children: string; onClick?: (() => void) | undefined }
+    | undefined
+  onClose?: (() => void) | undefined
 }
 
 /** A promise's toast at each step: options, a description, or one read from the result. */
@@ -184,9 +186,9 @@ function ToastIcon(props: { type: string }) {
 
 /** ui-sdk's region is Base UI's viewport, at the bottom's end; each toast Base UI's content inside it. */
 function Toaster(props: {
-  limit?: number
-  class?: string
-  sx?: Sx
+  limit?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ limit: 3 }, props)
@@ -205,7 +207,10 @@ function Toaster(props: {
       {...rest}
       {...styleProps(local.class, styles.viewport, local.sx)}
     >
-      {(item: { type?: string; action?: { label: string } }) => (
+      {(item: {
+        type?: string | undefined
+        action?: { label: string } | undefined
+      }) => (
         <UisdkPart
           part={Toast}
           slotName="toast"

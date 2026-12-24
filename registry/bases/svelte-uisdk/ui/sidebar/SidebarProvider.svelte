@@ -20,12 +20,12 @@
     children,
     ...rest
   }: {
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** The caller's state, in place of the sidebar's own, with `onOpenChange`. */
-    open?: boolean
-    onOpenChange?: (open: boolean) => void
-    class?: ClassValue | null
-    children?: Snippet
+    open?: boolean | undefined
+    onOpenChange?: ((open: boolean) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

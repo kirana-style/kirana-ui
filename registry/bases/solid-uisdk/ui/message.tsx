@@ -6,10 +6,10 @@ import type { Sx } from "@kirana-style/core"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Message(props: {
-  align?: "start" | "end"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  align?: "start" | "end" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ align: "start" } as const, props)
@@ -27,9 +27,9 @@ function Message(props: {
 }
 
 function MessageAvatar(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -46,9 +46,9 @@ function MessageAvatar(props: {
 }
 
 function MessageContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -65,9 +65,9 @@ function MessageContent(props: {
 }
 
 function MessageFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -84,9 +84,9 @@ function MessageFooter(props: {
 }
 
 function MessageGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -103,9 +103,9 @@ function MessageGroup(props: {
 }
 
 function MessageHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

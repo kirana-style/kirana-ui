@@ -36,15 +36,19 @@ import { button } from "../../../styles/button.styles"
 import { calendar } from "../../../styles/calendar.styles"
 
 type Shared = {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-  captionLayout?: "label" | "dropdown"
-  numberOfMonths?: number
-  showWeekNumber?: boolean
-  headerFormat?: Intl.DateTimeFormatOptions
-  renderCell?: (
-    renderProps: CalendarCellRenderProps & { defaultChildren: React.ReactNode }
-  ) => React.ReactNode
-  sx?: Sx
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
+  captionLayout?: "label" | "dropdown" | undefined
+  numberOfMonths?: number | undefined
+  showWeekNumber?: boolean | undefined
+  headerFormat?: Intl.DateTimeFormatOptions | undefined
+  renderCell?:
+    | ((
+        renderProps: CalendarCellRenderProps & {
+          defaultChildren: React.ReactNode
+        }
+      ) => React.ReactNode)
+    | undefined
+  sx?: Sx | undefined
 }
 
 /** `relative` on the dropdowns' selects, `min-w-0` on their lists. */
@@ -112,7 +116,7 @@ function CalendarInner({
   headerFormat,
   renderCell,
   isRange,
-}: Omit<Shared, "sx"> & { isRange?: boolean }) {
+}: Omit<Shared, "sx"> & { isRange?: boolean | undefined }) {
   return (
     <div sx={calendar.months}>
       <header sx={calendar.nav}>
@@ -206,7 +210,11 @@ function CalendarInner({
   )
 }
 
-function MonthDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
+function MonthDropdown({
+  format,
+}: {
+  format?: Intl.DateTimeFormatOptions | undefined
+}) {
   return (
     <CalendarMonthPicker format={format?.month}>
       {(props) => (
@@ -229,7 +237,11 @@ function MonthDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
   )
 }
 
-function YearDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
+function YearDropdown({
+  format,
+}: {
+  format?: Intl.DateTimeFormatOptions | undefined
+}) {
   return (
     <CalendarYearPicker format={format}>
       {(props) => (

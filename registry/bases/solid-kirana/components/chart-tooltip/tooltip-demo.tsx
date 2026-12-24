@@ -6,13 +6,13 @@ import type { Sx } from "@kirana-style/core"
 import { withDefaults } from "../../../../lib/solid2/with-defaults"
 
 export function TooltipDemo(props: {
-  indicator?: "line" | "dot" | "dashed"
+  indicator?: "line" | "dot" | "dashed" | undefined
   label: string
   payload: { name: string; value: number; fill: string }[]
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  class?: string
-  sx?: Sx
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ indicator: "dot" } as const, props)

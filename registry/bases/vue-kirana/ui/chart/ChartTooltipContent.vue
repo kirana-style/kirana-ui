@@ -23,33 +23,39 @@ const {
   labelSx,
   rows,
 } = defineProps<{
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  indicator?: "line" | "dot" | "dashed"
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
+  indicator?: "line" | "dot" | "dashed" | undefined
   /** The heading; by default the focused category, or its config label. */
-  label?: string
-  labelFormatter?: (label: string, points: readonly ChartPoint[]) => string
+  label?: string | undefined
+  labelFormatter?:
+    | ((label: string, points: readonly ChartPoint[]) => string)
+    | undefined
   /**
    * A row's text, in place of its indicator, name and value, given the value, the series' key, the
    * point, its index and its datum; for markup, the `row` slot takes the same.
    */
-  formatter?: (
-    value: ChartValue,
-    name: string,
-    point: ChartPoint,
-    index: number,
-    datum: unknown
-  ) => string
+  formatter?:
+    | ((
+        value: ChartValue,
+        name: string,
+        point: ChartPoint,
+        index: number,
+        datum: unknown
+      ) => string)
+    | undefined
   /** One indicator colour for every row, instead of each series' own. */
-  color?: string
-  nameKey?: string
-  labelKey?: string
-  labelSx?: StyleHandle
+  color?: string | undefined
+  nameKey?: string | undefined
+  labelKey?: string | undefined
+  labelSx?: StyleHandle | undefined
   /**
    * The rows to show instead of the focused points: every series at the focused category, say,
    * for a chart that focuses one bar, the focused one marked `active`.
    */
-  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
+  rows?:
+    | ((points: readonly ChartPoint[]) => readonly ChartTooltipRow[])
+    | undefined
 }>()
 const { sx, attrs } = useSx()
 const chart = inject(CHART)

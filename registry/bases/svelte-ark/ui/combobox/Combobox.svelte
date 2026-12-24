@@ -28,20 +28,20 @@
     children,
     ...rest
   }: {
-    items?: readonly unknown[]
+    items?: readonly unknown[] | undefined
     defaultValue?: unknown
     /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
     value?: unknown
-    onValueChange?: (details: { value: unknown }) => void
-    multiple?: boolean
-    autoHighlight?: boolean
-    disabled?: boolean
+    onValueChange?: ((details: { value: unknown }) => void) | undefined
+    multiple?: boolean | undefined
+    autoHighlight?: boolean | undefined
+    disabled?: boolean | undefined
     // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
     // oxlint-disable-next-line no-explicit-any
-    itemToStringLabel?: (item: any) => string
+    itemToStringLabel?: ((item: any) => string) | undefined
     // oxlint-disable-next-line no-explicit-any
-    itemToStringValue?: (item: any) => string
-    children?: Snippet
+    itemToStringValue?: ((item: any) => string) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

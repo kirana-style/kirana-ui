@@ -9,8 +9,8 @@ defineOptions({ inheritAttrs: false })
 type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 
 const { variant = "default", asChild = false } = defineProps<{
-  variant?: MarkerVariants["variant"]
-  asChild?: boolean
+  variant?: MarkerVariants["variant"] | undefined
+  asChild?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

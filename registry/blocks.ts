@@ -27,7 +27,7 @@ export type Block = {
   description: string
   categories: readonly string[]
   /** The frame's height on the blocks page, where upstream's sets one; 930px otherwise. */
-  height?: string
+  height?: string | undefined
 }
 
 /** Every block the registry has, in upstream's order. */

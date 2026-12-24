@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 type ButtonGroupVariants = NonNullable<Parameters<typeof buttonGroup.root>[0]>
 
 const { orientation } = defineProps<{
-  orientation?: ButtonGroupVariants["orientation"]
+  orientation?: ButtonGroupVariants["orientation"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

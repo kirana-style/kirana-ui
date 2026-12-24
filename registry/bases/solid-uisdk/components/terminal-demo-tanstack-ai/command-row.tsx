@@ -16,11 +16,11 @@ import type { ToolPart, ToolResultPart } from "./types"
 
 export function CommandRow(props: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
-  defaultOpen?: boolean
-  sx?: Sx
-  class?: string
+  defaultOpen?: boolean | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

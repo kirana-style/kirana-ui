@@ -17,9 +17,9 @@
     class: className,
     ...rest
   }: {
-    value: string; id?: string
-    asChild?: RadioGroupItemProps["asChild"]
-    class?: ClassValue | null
+    value: string; id?: string | undefined
+    asChild?: RadioGroupItemProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

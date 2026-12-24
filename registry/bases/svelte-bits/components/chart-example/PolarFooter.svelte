@@ -14,8 +14,8 @@
     ...rest
   }: {
     note: string
-    row?: boolean
-    class?: ClassValue | null
+    row?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

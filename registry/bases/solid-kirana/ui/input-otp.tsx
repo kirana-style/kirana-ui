@@ -23,21 +23,21 @@ const VALIDATION = {
 function InputOTP(props: {
   maxLength: number
   /** Upstream's, one string. */
-  defaultValue?: string
-  value?: string
+  defaultValue?: string | undefined
+  value?: string | undefined
   /** Ark's change, as a details object: the code as one string. */
-  onValueChange?: (details: { value: string }) => void
+  onValueChange?: ((details: { value: string }) => void) | undefined
   /**
    * Ark UI's `type`, Kirana Primitives' `validationType`: letters and digits, as upstream's, unless it
    * narrows them.
    */
-  type?: "numeric" | "alphabetic" | "alphanumeric"
-  disabled?: boolean
-  name?: string
-  form?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
+  disabled?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -99,9 +99,9 @@ function InputOTP(props: {
 }
 
 function InputOTPGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -117,8 +117,8 @@ function InputOTPGroup(props: {
 }
 
 function InputOTPSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -146,9 +146,9 @@ function InputOTPSeparator(props: {
  */
 function InputOTPSlot(props: {
   index: number
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "index", "asChild", "class", "sx")

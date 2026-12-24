@@ -22,12 +22,12 @@
     children,
     ...rest
   }: {
-    value?: string
-    inset?: boolean
-    variant?: "default" | "destructive"
-    asChild?: AsChild<"div">
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    inset?: boolean | undefined
+    variant?: "default" | "destructive" | undefined
+    asChild?: AsChild<"div"> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

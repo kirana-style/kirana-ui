@@ -18,8 +18,8 @@ const {
   size = "icon-xs",
 } = defineProps<{
   value: string
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 

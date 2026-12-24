@@ -6,7 +6,7 @@
   let {
     class: className,
     ...rest
-  }: Omit<HTMLAttributes<HTMLDivElement>, "class"> & { class?: string } =
+  }: Omit<HTMLAttributes<HTMLDivElement>, "class"> & { class?: string | undefined } =
     $props()
 </script>
 

@@ -16,10 +16,10 @@ import { resizable } from "../../../styles/resizable.styles"
 /** A panel's entry in its group's `panels`, as Ark UI's splitter takes it. */
 type PanelEntry = {
   id: string
-  minSize?: number
-  maxSize?: number
-  collapsible?: boolean
-  collapsedSize?: number
+  minSize?: number | undefined
+  maxSize?: number | undefined
+  collapsible?: boolean | undefined
+  collapsedSize?: number | undefined
 }
 
 /** The group's panels, which each panel reads its limits from. */
@@ -33,9 +33,9 @@ const PanelsContext = createContext<Accessor<PanelEntry[] | undefined> | null>(
  */
 function ResizableHandle(props: {
   id: `${string}:${string}`
-  withHandle?: boolean
-  class?: string
-  sx?: Sx
+  withHandle?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "id", "withHandle", "class", "sx")
@@ -57,10 +57,10 @@ function ResizableHandle(props: {
 /** A panel, its limits from its group's `panels` entry, as Ark UI's splitter reads them. */
 function ResizablePanel(props: {
   id: string
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -91,13 +91,13 @@ function ResizablePanel(props: {
  */
 function ResizablePanelGroup(props: {
   panels: PanelEntry[]
-  defaultSize?: number[]
-  orientation?: "horizontal" | "vertical"
-  onResize?: (details: { size: number[] }) => void
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultSize?: number[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  onResize?: ((details: { size: number[] }) => void) | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(

@@ -10,8 +10,8 @@
     class: className,
     ...rest
   }: {
-    orientation?: "vertical" | "horizontal"
-    class?: ClassValue | null
+    orientation?: "vertical" | "horizontal" | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

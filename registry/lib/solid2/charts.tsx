@@ -41,8 +41,8 @@ export type {
 } from "@tanstack/charts"
 
 export interface ChartPresentationProps {
-  class?: string
-  style?: JSX.CSSProperties
+  class?: string | undefined
+  style?: JSX.CSSProperties | undefined
 }
 
 export interface ChartTooltipBodyRenderContext<
@@ -58,9 +58,11 @@ export interface ChartTooltipBodyRenderProps<
   TXValue extends ChartValue = ChartValue,
   TYValue extends ChartValue = ChartValue,
 > {
-  renderTooltipBody?: (
-    context: ChartTooltipBodyRenderContext<TDatum, TXValue, TYValue>
-  ) => JSX.Element
+  renderTooltipBody?:
+    | ((
+        context: ChartTooltipBodyRenderContext<TDatum, TXValue, TYValue>
+      ) => JSX.Element)
+    | undefined
 }
 
 export type ChartCommonProps<

@@ -21,7 +21,10 @@ function directionOf(locale: string): Direction {
 
 const DirectionContext = createContext<Accessor<Direction> | null>(null)
 
-function DirectionProvider(props: { locale?: string; children?: JSX.Element }) {
+function DirectionProvider(props: {
+  locale?: string | undefined
+  children?: JSX.Element | undefined
+}) {
   const direction = createMemo(() => directionOf(props.locale ?? "en-US"))
   return <DirectionContext value={direction}>{props.children}</DirectionContext>
 }

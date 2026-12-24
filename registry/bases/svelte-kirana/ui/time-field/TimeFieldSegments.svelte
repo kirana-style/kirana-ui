@@ -9,7 +9,7 @@
   let {
     children: draw,
   }: {
-    children?: Snippet<[Segment]>
+    children?: Snippet<[Segment]> | undefined
   } = $props()
 </script>
 

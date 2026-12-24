@@ -23,14 +23,14 @@
     class: className,
     ...rest
   }: {
-    state?: AgentState
-    barCount?: number
-    mediaStream?: MediaStream | null
-    minHeight?: number
-    maxHeight?: number
-    demo?: boolean
-    centerAlign?: boolean
-    class?: ClassValue | null
+    state?: AgentState | undefined
+    barCount?: number | undefined
+    mediaStream?: MediaStream | null | undefined
+    minHeight?: number | undefined
+    maxHeight?: number | undefined
+    demo?: boolean | undefined
+    centerAlign?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

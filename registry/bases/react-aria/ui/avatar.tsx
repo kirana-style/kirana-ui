@@ -8,13 +8,13 @@ import { avatar } from "../../../styles/avatar.styles"
 type El<T extends "div" | "span" | "img"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Avatar({
   sx,
   size = "default",
   ...props
-}: El<"div"> & { size?: "default" | "sm" | "lg" }) {
+}: El<"div"> & { size?: "default" | "sm" | "lg" | undefined }) {
   return (
     <div
       data-slot="avatar"

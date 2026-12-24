@@ -8,7 +8,9 @@ import AlertDialogOverlay from "./AlertDialogOverlay.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const { size = "default" } = defineProps<{ size?: "default" | "sm" }>()
+const { size = "default" } = defineProps<{
+  size?: "default" | "sm" | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

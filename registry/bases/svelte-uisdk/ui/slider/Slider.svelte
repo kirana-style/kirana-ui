@@ -26,15 +26,15 @@
     class: className,
     ...rest
   }: {
-    defaultValue?: number | number[]
-    value?: number | number[]
-    min?: number
-    max?: number
-    orientation?: "horizontal" | "vertical"
-    disabled?: boolean
+    defaultValue?: number | number[] | undefined
+    value?: number | number[] | undefined
+    min?: number | undefined
+    max?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    disabled?: boolean | undefined
     // `any`: one value is a number, several a list, and a caller types its handler for its own.
-    onValueChange?: (details: { value: any }) => void
-    class?: ClassValue | null
+    onValueChange?: ((details: { value: any }) => void) | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

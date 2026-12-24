@@ -13,8 +13,8 @@ defineOptions({ inheritAttrs: false })
 // as Base UI's does (Reka's `collapsible`). The value is kept here so a panel can enter the page a
 // frame before Reka opens it (`panels.ts`).
 const { multiple, defaultValue } = defineProps<{
-  multiple?: boolean
-  defaultValue?: string[]
+  multiple?: boolean | undefined
+  defaultValue?: string[] | undefined
 }>()
 const model = defineModel<string[] | undefined>({ default: undefined })
 const own = ref(defaultValue ?? [])

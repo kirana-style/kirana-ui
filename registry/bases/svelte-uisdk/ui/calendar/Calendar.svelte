@@ -53,39 +53,39 @@
     class: className,
     ...rest
   }: {
-    mode?: Mode
+    mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
-    selected?: Selected<Mode>
-    onSelectedChange?: (details: { selected: Selected<Mode> }) => void
+    selected?: Selected<Mode> | undefined
+    onSelectedChange?: ((details: { selected: Selected<Mode> }) => void) | undefined
     /** The month shown first, while `month` is not given. */
-    defaultMonth?: Date
-    month?: Date
-    onMonthChange?: (details: { month: Date }) => void
-    numberOfMonths?: number
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years"
-    disabled?: Matcher | Matcher[]
+    defaultMonth?: Date | undefined
+    month?: Date | undefined
+    onMonthChange?: ((details: { month: Date }) => void) | undefined
+    numberOfMonths?: number | undefined
+    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years" | undefined
+    disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
-    modifiers?: Record<string, Matcher | Matcher[]>
-    modifiersClassNames?: Record<string, string>
-    showOutsideDays?: boolean
-    showWeekNumber?: boolean
+    modifiers?: Record<string, Matcher | Matcher[]> | undefined
+    modifiersClassNames?: Record<string, string> | undefined
+    showOutsideDays?: boolean | undefined
+    showWeekNumber?: boolean | undefined
     /** Always six weeks, so the height holds from month to month. */
-    fixedWeeks?: boolean
-    buttonVariant?: ButtonVariants["variant"]
+    fixedWeeks?: boolean | undefined
+    buttonVariant?: ButtonVariants["variant"] | undefined
     /** A BCP 47 tag; the browser's by default. */
-    locale?: string
+    locale?: string | undefined
     /** The week's first day, 0 for Sunday. */
-    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined
     /** React DayPicker's add-on calendars: taken for the API's sake, unused. */
-    createCalendar?: (identifier: never) => unknown
-    dir?: "ltr" | "rtl"
+    createCalendar?: ((identifier: never) => unknown) | undefined
+    dir?: "ltr" | "rtl" | undefined
     /** React DayPicker's formatters: the month dropdown's names, and the weekdays'. */
     formatters?: {
-      formatMonthDropdown?: (date: Date) => string
-      formatWeekdayName?: (date: Date) => string
-    }
-    day?: Snippet<[{ date: Date; outside: boolean }]>
-    class?: ClassValue | null
+      formatMonthDropdown?: ((date: Date) => string) | undefined
+      formatWeekdayName?: ((date: Date) => string) | undefined
+    } | undefined
+    day?: Snippet<[{ date: Date; outside: boolean }]> | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
@@ -140,7 +140,7 @@
     onMonthChange?.({ month: toDate(next) })
   }
   /** The dropdowns' month or year, set on the month shown. */
-  const goTo = (fields: { month?: number; year?: number }) => {
+  const goTo = (fields: { month?: number | undefined; year?: number | undefined }) => {
     const [y, m] = shown.split("-").map(Number)
     move(`${fields.year ?? y}-${pad(fields.month ?? m!)}`)
   }

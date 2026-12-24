@@ -38,7 +38,7 @@ function ContextMenuTrigger({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.Trigger>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.Trigger
@@ -60,7 +60,7 @@ function ContextMenuContent({
   Pick<
     React.ComponentProps<typeof MenuPrimitive.Positioner>,
     "align" | "alignOffset" | "side" | "sideOffset"
-  > & { sx?: Sx }) {
+  > & { sx?: Sx | undefined }) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -91,8 +91,8 @@ function ContextMenuLabel({
   inset,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.GroupLabel>, "className"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.GroupLabel
@@ -110,9 +110,9 @@ function ContextMenuItem({
   variant = "default",
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.Item>, "className"> & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-  sx?: Sx
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.Item
@@ -145,8 +145,8 @@ function ContextMenuSubTrigger({
   React.ComponentProps<typeof MenuPrimitive.SubmenuTrigger>,
   "className"
 > & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.SubmenuTrigger
@@ -191,8 +191,8 @@ function ContextMenuCheckboxItem({
   React.ComponentProps<typeof MenuPrimitive.CheckboxItem>,
   "className"
 > & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.CheckboxItem
@@ -239,8 +239,8 @@ function ContextMenuRadioItem({
   inset,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.RadioItem>, "className"> & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.RadioItem
@@ -274,7 +274,7 @@ function ContextMenuSeparator({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.Separator>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.Separator
@@ -288,7 +288,7 @@ function ContextMenuSeparator({
 function ContextMenuShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span
       data-slot="context-menu-shortcut"

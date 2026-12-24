@@ -15,8 +15,8 @@
     ...rest
   }: {
     /** Ark's own placement, over what the content asks for. */
-    positioning?: PopoverRootProps["positioning"]
-    children?: Snippet
+    positioning?: PopoverRootProps["positioning"] | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

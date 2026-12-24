@@ -9,7 +9,7 @@ defineOptions({ inheritAttrs: false })
 // Ark's required `id`, the two panels it sits between (`"a:b"`), declared here and passed on.
 const { id, withHandle = false } = defineProps<{
   id: `${string}:${string}`
-  withHandle?: boolean
+  withHandle?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

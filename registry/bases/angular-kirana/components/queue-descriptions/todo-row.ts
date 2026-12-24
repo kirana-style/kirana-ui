@@ -9,7 +9,11 @@ import {
   TraceTitle,
 } from "../../ui/trace"
 
-export type Todo = { title: string; description?: string; done: boolean }
+export type Todo = {
+  title: string
+  description?: string | undefined
+  done: boolean
+}
 
 @Component({
   selector: "kui-todo-row",

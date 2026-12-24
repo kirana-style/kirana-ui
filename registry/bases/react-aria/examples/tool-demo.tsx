@@ -94,7 +94,7 @@ function ToolRow({
 }: {
   part: ToolPart
   streaming: boolean
-  defaultExpanded?: boolean
+  defaultExpanded?: boolean | undefined
 }) {
   const command = part.input?.command
 

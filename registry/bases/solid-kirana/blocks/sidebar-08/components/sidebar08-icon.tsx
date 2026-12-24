@@ -10,8 +10,8 @@ export function Sidebar08Icon(props: {
     phosphor: string
     remixicon: string
   }
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   /**

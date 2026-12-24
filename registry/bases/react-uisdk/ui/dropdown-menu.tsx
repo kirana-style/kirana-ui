@@ -37,7 +37,11 @@ function DropdownMenu({
 }
 
 /** Base UI's portal, which ui-sdk's content does itself: its children as they are. */
-function DropdownMenuPortal({ children }: { children?: React.ReactNode }) {
+function DropdownMenuPortal({
+  children,
+}: {
+  children?: React.ReactNode | undefined
+}) {
   return <>{children}</>
 }
 
@@ -70,7 +74,7 @@ function DropdownMenuContent({
   Pick<
     React.ComponentProps<typeof MenuPrimitive.MenuContent>,
     "align" | "alignOffset" | "sideOffset"
-  > & { sx?: Sx; side?: BaseSide }) {
+  > & { sx?: Sx | undefined; side?: BaseSide | undefined }) {
   return (
     <MenuPrimitive.MenuContent
       {...props}
@@ -117,8 +121,8 @@ function DropdownMenuLabel({
   React.ComponentProps<typeof MenuPrimitive.MenuGroupLabel>,
   "className"
 > & {
-  inset?: boolean
-  sx?: Sx
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.MenuGroupLabel
@@ -141,12 +145,12 @@ function DropdownMenuItem({
   closeOnClick,
   ...props
 }: Omit<React.ComponentProps<typeof MenuPrimitive.MenuItem>, "className"> & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-  sx?: Sx
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  sx?: Sx | undefined
 } & {
   /** Base UI's name for ui-sdk's `closeOnSelect`. */
-  closeOnClick?: boolean
+  closeOnClick?: boolean | undefined
 }) {
   return (
     <MenuPrimitive.MenuItem
@@ -183,9 +187,9 @@ function DropdownMenuSubTrigger({
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuSubTrigger>,
   "className" | "children"
-> & { children?: React.ReactNode } & {
-  inset?: boolean
-  sx?: Sx
+> & { children?: React.ReactNode | undefined } & {
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <MenuPrimitive.MenuSubTrigger
@@ -222,7 +226,7 @@ function DropdownMenuSubContent({
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuSubContent>,
   "className" | "side"
-> & { sx?: Sx; side?: BaseSide }) {
+> & { sx?: Sx | undefined; side?: BaseSide | undefined }) {
   return (
     <MenuPrimitive.MenuSubContent
       align={align}
@@ -256,12 +260,12 @@ function DropdownMenuCheckboxItem({
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuCheckboxItem>,
   "className" | "children" | "value"
-> & { children?: React.ReactNode; value?: string } & {
-  inset?: boolean
-  sx?: Sx
+> & { children?: React.ReactNode | undefined; value?: string | undefined } & {
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 } & {
   /** Base UI's name for ui-sdk's `closeOnSelect`. */
-  closeOnClick?: boolean
+  closeOnClick?: boolean | undefined
 }) {
   // Base UI\'s item needs no value; ui-sdk\'s names it within the menu.
   const id = React.useId()
@@ -321,12 +325,12 @@ function DropdownMenuRadioItem({
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuRadioItem>,
   "className" | "children"
-> & { children?: React.ReactNode } & {
-  inset?: boolean
-  sx?: Sx
+> & { children?: React.ReactNode | undefined } & {
+  inset?: boolean | undefined
+  sx?: Sx | undefined
 } & {
   /** Base UI's name for ui-sdk's `closeOnSelect`. */
-  closeOnClick?: boolean
+  closeOnClick?: boolean | undefined
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
@@ -362,7 +366,7 @@ function DropdownMenuSeparator({
 }: Omit<
   React.ComponentProps<typeof MenuPrimitive.MenuSeparator>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <MenuPrimitive.MenuSeparator
       {...props}
@@ -379,7 +383,7 @@ function DropdownMenuSeparator({
 function DropdownMenuShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"

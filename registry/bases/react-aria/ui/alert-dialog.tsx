@@ -19,7 +19,9 @@ import { alertDialog } from "../../../styles/alert-dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { Button } from "./button"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function AlertDialogTrigger({ ...props }: AlertDialogTriggerPrimitiveProps) {
   return (
@@ -32,7 +34,7 @@ function AlertDialogOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> & {
-  sx?: Sx
+  sx?: Sx | undefined
   children: React.ReactNode
 }) {
   return (
@@ -54,8 +56,8 @@ function AlertDialog({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    sx?: Sx
-    size?: "default" | "sm"
+    sx?: Sx | undefined
+    size?: "default" | "sm" | undefined
     children: React.ReactNode
   }) {
   return (
@@ -126,7 +128,7 @@ function AlertDialogTitle({
   React.ComponentProps<typeof Heading>,
   "slot" | "className" | "style"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Heading

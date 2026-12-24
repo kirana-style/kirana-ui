@@ -14,9 +14,9 @@
     children,
     ...rest
   }: {
-    asChild?: RadioGroupRootProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: RadioGroupRootProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

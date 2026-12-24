@@ -14,12 +14,12 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 /** Kirana Primitives' toggle group, with Vue's Ark UI parts' `v-model` and `default-value` (a list). */
 const props = withDefaults(
   defineProps<{
-    variant?: ToggleVariants["variant"]
-    size?: ToggleVariants["size"]
-    spacing?: number
-    orientation?: "horizontal" | "vertical"
-    defaultValue?: string[]
-    modelValue?: string[]
+    variant?: ToggleVariants["variant"] | undefined
+    size?: ToggleVariants["size"] | undefined
+    spacing?: number | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    defaultValue?: string[] | undefined
+    modelValue?: string[] | undefined
   }>(),
   {
     spacing: 2,

@@ -70,7 +70,7 @@ function ReasoningRow({
 }: {
   text: string
   running: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }) {
   const [open, setOpen] = React.useState(defaultOpen)
 

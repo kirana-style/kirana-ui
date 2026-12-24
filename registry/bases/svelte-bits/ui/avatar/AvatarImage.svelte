@@ -9,8 +9,8 @@
     class: className,
     ...rest
   }: {
-    src?: string
-    class?: ClassValue | null
+    src?: string | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -19,10 +19,10 @@
     ...rest
   }: {
     value: string
-    inset?: boolean
-    closeOnSelect?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    inset?: boolean | undefined
+    closeOnSelect?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

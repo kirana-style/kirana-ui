@@ -2,7 +2,7 @@
   export type Test = {
     name: string
     status: "passed" | "failed" | "skipped"
-    error?: string
+    error?: string | undefined
   }
 </script>
 

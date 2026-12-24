@@ -37,8 +37,8 @@ function Calendar({
   components,
   ...props
 }: OmitEach<React.ComponentProps<typeof DayPicker>, "className"> & {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-  sx?: Sx
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
+  sx?: Sx | undefined
 }) {
   const defaultClassNames = getDefaultClassNames()
   const weekNumbers = props.showWeekNumber
@@ -192,10 +192,10 @@ function CalendarDayButton({
   firstCell = "first",
   ...props
 }: Omit<React.ComponentProps<typeof DayButton>, "className"> & {
-  locale?: Partial<Locale>
+  locale?: Partial<Locale> | undefined
   /** The row's first day: its first cell, or its second beside week numbers. */
-  firstCell?: "first" | "second"
-  sx?: Sx
+  firstCell?: "first" | "second" | undefined
+  sx?: Sx | undefined
 }) {
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {

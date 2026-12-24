@@ -10,7 +10,7 @@ import { Button } from "../button"
 defineOptions({ inheritAttrs: false })
 
 const { showRemove = true, value } = defineProps<{
-  showRemove?: boolean
+  showRemove?: boolean | undefined
   /** The chip's item, which its remove button takes out of the selection. */
   value?: unknown
 }>()

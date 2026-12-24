@@ -223,14 +223,14 @@ export interface EventHandle {
 /** What a catalog's component is given: its resolved props, children, events and bindings. */
 export interface BaseComponentProps<P = Record<string, unknown>> {
   props: P
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   /** Fires the event's actions. */
   emit: (event: string) => void
   /** The event's handle, to read `shouldPreventDefault` before firing it. */
   on: (event: string) => EventHandle
   /** The state path each `$bindState` / `$bindItem` prop writes back to, by prop. */
-  bindings?: Record<string, string>
-  loading?: boolean
+  bindings?: Record<string, string> | undefined
+  loading?: boolean | undefined
 }
 
 export type ComponentFn<
@@ -244,11 +244,11 @@ export type Components<C extends Catalog> = {
 
 export interface ComponentRenderProps<P = Record<string, unknown>> {
   element: UIElement<string, P>
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   emit: (event: string) => void
   on: (event: string) => EventHandle
-  bindings?: Record<string, string>
-  loading?: boolean
+  bindings?: Record<string, string> | undefined
+  loading?: boolean | undefined
 }
 
 export type ComponentRenderer<P = Record<string, unknown>> = (
@@ -261,17 +261,19 @@ export interface JSONUIProviderProps {
   /** Component registry */
   registry: ComponentRegistry
   /** Initial state model; a change to it writes the paths it changes. */
-  initialState?: StateModel
+  initialState?: StateModel | undefined
   /** Handlers of the actions an app adds to its catalog */
-  handlers?: Record<string, (params: Record<string, unknown>) => unknown>
+  handlers?:
+    | Record<string, (params: Record<string, unknown>) => unknown>
+    | undefined
   /** Navigation function */
-  navigate?: (path: string) => void
+  navigate?: ((path: string) => void) | undefined
   /** Custom validation functions */
-  validationFunctions?: Record<string, ValidationFunction>
+  validationFunctions?: Record<string, ValidationFunction> | undefined
   /** Named functions for `$computed` expressions in props */
-  functions?: Record<string, ComputedFunction>
+  functions?: Record<string, ComputedFunction> | undefined
   /** Callback when state changes */
-  onStateChange?: (changes: StateChange[]) => void
+  onStateChange?: ((changes: StateChange[]) => void) | undefined
   children: JSX.Element
 }
 
@@ -576,12 +578,16 @@ interface ElementProps {
   element: UIElement
   spec: Spec
   registry: ComponentRegistry
-  loading?: boolean
-  fallback?: ComponentRenderer
+  loading?: boolean | undefined
+  fallback?: ComponentRenderer | undefined
 }
 
 /** A child the spec names but has not defined: none yet while it streams, a mistake after. */
-function Missing(props: { name: string; parent: string; loading?: boolean }) {
+function Missing(props: {
+  name: string
+  parent: string
+  loading?: boolean | undefined
+}) {
   if (!untrack(() => props.loading))
     console.warn(
       `[json-render] Missing element "${untrack(() => props.name)}" referenced as child of "${untrack(() => props.parent)}". This element will not render.`
@@ -797,9 +803,9 @@ export interface RendererProps {
   /** Component registry */
   registry: ComponentRegistry
   /** Whether the spec is still streaming: a child it names may not have arrived. */
-  loading?: boolean
+  loading?: boolean | undefined
   /** Fallback component for unknown types */
-  fallback?: ComponentRenderer
+  fallback?: ComponentRenderer | undefined
 }
 
 /** A spec drawn from its root, inside a `JSONUIProvider`. */
@@ -824,7 +830,7 @@ export function Renderer(props: RendererProps) {
 /** A part of an AI SDK message, as far as the spec's parts need: its type, text and data. */
 export interface DataPart {
   type: string
-  text?: string
+  text?: string | undefined
   data?: unknown
 }
 

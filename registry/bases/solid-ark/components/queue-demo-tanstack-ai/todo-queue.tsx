@@ -16,8 +16,8 @@ import type { Todo } from "./types"
 export function TodoQueue(props: {
   todos: Todo[]
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["todos", "streaming", "sx", "class"])
   const pending = createMemo(() =>

@@ -29,11 +29,11 @@ const PlacementContext = createContext<(placement: PlacementProps) => void>()
 
 function HoverCard(props: {
   /** Ark's own placement, over what the content asks for. */
-  positioning?: HoverCardRootProps["positioning"]
-  children?: JSX.Element
+  positioning?: HoverCardRootProps["positioning"] | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, [
     "positioning",
@@ -63,13 +63,20 @@ function HoverCard(props: {
 function HoverCardContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -111,10 +118,10 @@ function HoverCardContent(props: {
 }
 
 function HoverCardTrigger(props: {
-  asChild?: HoverCardTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: HoverCardTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

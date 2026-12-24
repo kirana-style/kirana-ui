@@ -36,7 +36,7 @@ const { part, streaming, defaultOpen } = defineProps<{
   part: ToolPart
   output: string
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }>()
 const open = ref(defaultOpen)
 const running = computed(

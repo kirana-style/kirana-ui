@@ -15,10 +15,10 @@
     children,
     ...rest
   }: {
-    open?: boolean
-    defaultOpen?: boolean
-    onOpenChange?: (details: { open: boolean }) => void
-    children?: Snippet
+    open?: boolean | undefined
+    defaultOpen?: boolean | undefined
+    onOpenChange?: ((details: { open: boolean }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

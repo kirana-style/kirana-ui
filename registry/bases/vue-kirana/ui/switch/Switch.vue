@@ -8,8 +8,8 @@ defineOptions({ inheritAttrs: false })
 
 /** Kirana Primitives' switch, with Vue's Ark UI parts' `checked`, `v-model:checked` and `checked-change`. */
 const { defaultChecked, size = "default" } = defineProps<{
-  defaultChecked?: boolean
-  size?: "sm" | "default"
+  defaultChecked?: boolean | undefined
+  size?: "sm" | "default" | undefined
 }>()
 const checked = defineModel<boolean | undefined>("checked", {
   default: undefined,

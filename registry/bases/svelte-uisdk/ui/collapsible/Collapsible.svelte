@@ -21,15 +21,15 @@
     asChild,
     ...rest
   }: {
-    defaultOpen?: boolean
-    open?: boolean
-    onOpenChange?: (details: { open: boolean }) => void
-    lazyMount?: boolean
-    unmountOnExit?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    defaultOpen?: boolean | undefined
+    open?: boolean | undefined
+    onOpenChange?: ((details: { open: boolean }) => void) | undefined
+    lazyMount?: boolean | undefined
+    unmountOnExit?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     /** The caller's element as the collapsible, as Ark UI's Svelte parts take `asChild`. */
-    asChild?: AsChild<"div">
+    asChild?: AsChild<"div"> | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

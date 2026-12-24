@@ -17,9 +17,9 @@
     ...rest
   }: {
     steps: readonly Step[]
-    open?: boolean
-    step?: number
-    children?: Snippet
+    open?: boolean | undefined
+    step?: number | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

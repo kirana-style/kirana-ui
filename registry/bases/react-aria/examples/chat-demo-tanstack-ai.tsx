@@ -519,7 +519,7 @@ function StepRow({
   last,
 }: {
   part: ChatPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
   last: boolean
 }) {
@@ -578,7 +578,7 @@ function ToolRow({
   streaming,
 }: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
 }) {
   const command = part.input?.command

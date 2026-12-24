@@ -10,7 +10,7 @@ import type { BaseSide } from "../../../lib/uisdk-slot"
 import { popupMotion } from "../../../styles/overlay.styles"
 import { popover } from "../../../styles/popover.styles"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 function Popover(props: React.ComponentProps<typeof PopoverPrimitive.Popover>) {
   return (
@@ -27,7 +27,7 @@ function PopoverTrigger({
   nativeButton,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.PopoverTrigger> & {
-  nativeButton?: boolean
+  nativeButton?: boolean | undefined
 }) {
   void nativeButton
   return (
@@ -51,7 +51,7 @@ function PopoverContent({
   ...props
 }: Props<
   Omit<React.ComponentProps<typeof PopoverPrimitive.PopoverContent>, "side">
-> & { side?: BaseSide }) {
+> & { side?: BaseSide | undefined }) {
   // ui-sdk's content places itself (no positioner): the positioner's styles join the content's.
   return (
     <PopoverPrimitive.PopoverContent
@@ -69,7 +69,7 @@ function PopoverContent({
 function PopoverHeader({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="popover-header" {...props} sx={[popover.header, sx]} />
 }
 

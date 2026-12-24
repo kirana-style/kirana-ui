@@ -17,11 +17,11 @@
     ...rest
   }: {
   
-    size?: "sm" | "md"
-    isActive?: boolean
-    asChild?: Snippet<[PropsFn<"a">]>
-    class?: ClassValue | null
-    children?: Snippet
+    size?: "sm" | "md" | undefined
+    isActive?: boolean | undefined
+    asChild?: Snippet<[PropsFn<"a">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

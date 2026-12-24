@@ -18,16 +18,16 @@ import { combobox } from "../../../../styles/combobox.styles"
 import { COMBOBOX } from "./context"
 
 const props = defineProps<{
-  items?: readonly unknown[]
+  items?: readonly unknown[] | undefined
   defaultValue?: unknown
   /** `v-model`: one item (`null` for none), or a list in a `multiple` combobox. */
   modelValue?: unknown
-  multiple?: boolean
-  autoHighlight?: boolean
-  disabled?: boolean
+  multiple?: boolean | undefined
+  autoHighlight?: boolean | undefined
+  disabled?: boolean | undefined
   // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
-  itemToStringLabel?: (item: any) => string
-  itemToStringValue?: (item: any) => string
+  itemToStringLabel?: ((item: any) => string) | undefined
+  itemToStringValue?: ((item: any) => string) | undefined
 }>()
 const emit = defineEmits<{ "update:modelValue": [value: unknown] }>()
 

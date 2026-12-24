@@ -15,9 +15,9 @@
     ...rest
   }: {
     panels: SplitterRootProps["panels"]
-    asChild?: SplitterRootProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: SplitterRootProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

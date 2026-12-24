@@ -10,7 +10,7 @@ import { accordion } from "../../../styles/accordion.styles"
 function Accordion({
   sx,
   ...props
-}: Omit<AccordionPrimitive.Root.Props, "className"> & { sx?: Sx }) {
+}: Omit<AccordionPrimitive.Root.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
@@ -23,7 +23,7 @@ function Accordion({
 function AccordionItem({
   sx,
   ...props
-}: Omit<AccordionPrimitive.Item.Props, "className"> & { sx?: Sx }) {
+}: Omit<AccordionPrimitive.Item.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
@@ -37,7 +37,9 @@ function AccordionTrigger({
   sx,
   children,
   ...props
-}: Omit<AccordionPrimitive.Trigger.Props, "className"> & { sx?: Sx }) {
+}: Omit<AccordionPrimitive.Trigger.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <AccordionPrimitive.Header {...styleProps(accordion.header)}>
       <AccordionPrimitive.Trigger
@@ -73,7 +75,9 @@ function AccordionContent({
   sx,
   children,
   ...props
-}: Omit<AccordionPrimitive.Panel.Props, "className"> & { sx?: Sx }) {
+}: Omit<AccordionPrimitive.Panel.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"

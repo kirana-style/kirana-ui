@@ -12,9 +12,9 @@ import type { Sx } from "@kirana-style/core"
 export function ReasoningRow(props: {
   text: string
   running: boolean
-  defaultOpen?: boolean
-  sx?: Sx
-  class?: string
+  defaultOpen?: boolean | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

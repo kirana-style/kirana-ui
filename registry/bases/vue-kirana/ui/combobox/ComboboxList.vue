@@ -9,9 +9,9 @@ defineOptions({ inheritAttrs: false })
 
 // Each item and its place, or nothing when the root has no items.
 defineSlots<{
-  default?: (
-    props: { item: any; index: number } | Record<string, never>
-  ) => unknown
+  default?:
+    | ((props: { item: any; index: number } | Record<string, never>) => unknown)
+    | undefined
 }>()
 const { sx, attrs } = useSx()
 const { items, listed } = useCombobox()

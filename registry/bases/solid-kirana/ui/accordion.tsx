@@ -14,13 +14,13 @@ import type { AsChild } from "../../../lib/solid2/element"
  * panel leaves the page, as Ark UI's `lazyMount` and `unmountOnExit` had it.
  */
 function Accordion(props: {
-  defaultValue?: string[]
-  value?: string[]
-  onValueChange?: (details: { value: string[] }) => void
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultValue?: string[] | undefined
+  value?: string[] | undefined
+  onValueChange?: ((details: { value: string[] }) => void) | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -47,10 +47,10 @@ function Accordion(props: {
 }
 
 function AccordionContent(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -78,10 +78,10 @@ function AccordionContent(props: {
 
 function AccordionItem(props: {
   value: string
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "asChild", "class", "sx", "children")
@@ -100,9 +100,9 @@ function AccordionItem(props: {
 }
 
 function AccordionTrigger(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

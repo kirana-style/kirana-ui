@@ -14,7 +14,7 @@ function Separator({
 }: Omit<
   React.ComponentProps<typeof SeparatorPrimitive>,
   "className" | "style"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <SeparatorPrimitive
       data-slot="separator"

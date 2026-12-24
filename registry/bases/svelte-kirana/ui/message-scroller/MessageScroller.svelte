@@ -23,10 +23,10 @@
     onItemsInViewChange,
     ...rest
   }: {
-    class?: ClassValue | null
-    children?: Snippet
-    onCurrentItemChange?: (value: string | null, details: ChangeDetails) => void
-    onItemsInViewChange?: (values: readonly string[], details: ChangeDetails) => void
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
+    onCurrentItemChange?: ((value: string | null, details: ChangeDetails) => void) | undefined
+    onItemsInViewChange?: ((values: readonly string[], details: ChangeDetails) => void) | undefined
     [attribute: string]: unknown
   } = $props()
 

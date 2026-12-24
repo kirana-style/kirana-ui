@@ -10,9 +10,9 @@
     children,
     ...rest
   }: {
-    errors?: Array<{ message?: string } | undefined>
-    class?: ClassValue | null
-    children?: Snippet
+    errors?: Array<{ message?: string | undefined } | undefined> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

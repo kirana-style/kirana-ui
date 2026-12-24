@@ -16,8 +16,8 @@ import type { Part } from "./types"
 export function SourcesRow(props: {
   sources: Extract<Part, { type: "source-url" }>[]
   running: boolean
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["sources", "running", "class", "sx"])

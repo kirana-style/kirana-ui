@@ -16,8 +16,8 @@ import type { CommandEntry } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const { shouldFilter = true, dir } = defineProps<{
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
 }>()
 const { sx, attrs } = useSx()
 
@@ -34,7 +34,7 @@ const shown = computed(() => entries.value.filter(matches))
 
 // cmdk highlights the first match, again whenever what is typed changes; Reka's highlight is the
 // one shown (`data-selected`), kept when the pointer leaves the list, as cmdk keeps its own.
-const root = ref<{ highlightFirstItem?: () => void }>()
+const root = ref<{ highlightFirstItem?: (() => void) | undefined }>()
 const highlighted = ref<string | null>(null)
 watch(
   [query, () => entries.value.length],

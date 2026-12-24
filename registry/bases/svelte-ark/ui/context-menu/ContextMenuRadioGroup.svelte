@@ -12,9 +12,9 @@
     children,
     ...rest
   }: {
-    asChild?: MenuRadioItemGroupProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: MenuRadioItemGroupProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

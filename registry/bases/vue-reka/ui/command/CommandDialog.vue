@@ -18,9 +18,9 @@ const {
   description = "Search for a command to run...",
   showCloseButton = false,
 } = defineProps<{
-  title?: string
-  description?: string
-  showCloseButton?: boolean
+  title?: string | undefined
+  description?: string | undefined
+  showCloseButton?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -17,8 +17,8 @@ export type FileTreeEntry =
 // The Hugeicons names, which upstream's two copies of the tree draw differently.
 const { folderIcon = "FolderIcon", fileIcon = "FileIcon" } = defineProps<{
   item: FileTreeEntry
-  folderIcon?: string
-  fileIcon?: string
+  folderIcon?: string | undefined
+  fileIcon?: string | undefined
 }>()
 </script>
 

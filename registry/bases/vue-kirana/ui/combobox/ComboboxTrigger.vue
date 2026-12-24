@@ -9,8 +9,8 @@ import { combobox } from "../../../../styles/combobox.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { asChild = false } = defineProps<{ asChild?: boolean }>()
-const slots = defineSlots<{ default?: () => VNode[] }>()
+const { asChild = false } = defineProps<{ asChild?: boolean | undefined }>()
+const slots = defineSlots<{ default?: (() => VNode[]) | undefined }>()
 const { sx, attrs } = useSx()
 
 // As Base UI's `render`, the element given as the child takes the trigger's children: the chevron

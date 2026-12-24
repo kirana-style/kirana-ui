@@ -16,10 +16,11 @@ function Bubble(props: {
     | "outline"
     | "ghost"
     | "destructive"
-  align?: "start" | "end"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+    | undefined
+  align?: "start" | "end" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -41,10 +42,10 @@ function Bubble(props: {
 }
 
 function BubbleContent(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -63,9 +64,9 @@ function BubbleContent(props: {
 }
 
 function BubbleGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -82,11 +83,11 @@ function BubbleGroup(props: {
 }
 
 function BubbleReactions(props: {
-  side?: "top" | "bottom"
-  align?: "start" | "end"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: "top" | "bottom" | undefined
+  align?: "start" | "end" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ side: "bottom", align: "end" } as const, props)

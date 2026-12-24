@@ -8,7 +8,9 @@ import type { Sx } from "../../../lib/sx"
 import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { drawer } from "../../../styles/drawer.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 /** Base UI's swipe directions, each the edge ui-sdk names as its `side`. */
 type SwipeDirection = "up" | "down" | "left" | "right"
@@ -48,13 +50,13 @@ function Drawer({
   disablePointerDismissal,
   ...props
 }: Omit<RootProps, "side" | "snapPoints"> & {
-  showSwipeHandle?: boolean
+  showSwipeHandle?: boolean | undefined
   // Base UI's, as every React base's part takes them: the edge it leaves through, its snap points
   // (a fraction, or a length such as `"148px"`, which ui-sdk reads the same), and whether a press
   // outside leaves it open (ui-sdk's `closeOnOutsidePress`, inverted).
-  swipeDirection?: SwipeDirection
-  snapPoints?: (number | string)[]
-  disablePointerDismissal?: boolean
+  swipeDirection?: SwipeDirection | undefined
+  snapPoints?: (number | string)[] | undefined
+  disablePointerDismissal?: boolean | undefined
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   const contextValue = React.useMemo(
@@ -97,7 +99,11 @@ function DrawerTrigger(
 }
 
 /** Base UI's portal, which ui-sdk's content does itself: its children as they are. */
-function DrawerPortal({ children }: { children?: React.ReactNode }) {
+function DrawerPortal({
+  children,
+}: {
+  children?: React.ReactNode | undefined
+}) {
   return <>{children}</>
 }
 
@@ -119,7 +125,7 @@ function DrawerOverlay({
   React.ComponentProps<typeof DrawerPrimitive.DrawerBackdrop>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.DrawerBackdrop
@@ -153,7 +159,7 @@ function DrawerContent({
 }: Omit<
   React.ComponentProps<typeof DrawerPrimitive.DrawerContent>,
   "className" | "children"
-> & { sx?: Sx; children?: React.ReactNode }) {
+> & { sx?: Sx | undefined; children?: React.ReactNode | undefined }) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeDirection } = useDrawer()
   const swipeAxis =
     swipeDirection === "down" || swipeDirection === "up" ? "y" : "x"
@@ -197,7 +203,7 @@ function DrawerTitle({
   React.ComponentProps<typeof DrawerPrimitive.DrawerTitle>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.DrawerTitle
@@ -215,7 +221,7 @@ function DrawerDescription({
   React.ComponentProps<typeof DrawerPrimitive.DrawerDescription>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <DrawerPrimitive.DrawerDescription

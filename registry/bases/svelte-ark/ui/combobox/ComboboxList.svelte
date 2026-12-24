@@ -15,10 +15,10 @@
     children,
     ...rest
   }: {
-    asChild?: ComboboxListProps["asChild"]
-    class?: ClassValue | null
+    asChild?: ComboboxListProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     /** Each matching item, as Base UI's list calls its children with each. */
-    children?: Snippet<[{ item: any; index: number }]>
+    children?: Snippet<[{ item: any; index: number }]> | undefined
     [attribute: string]: unknown
   } = $props()
   const ctx = useCombobox()

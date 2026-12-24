@@ -180,11 +180,11 @@ function TooltipDemo({
   sx,
 }: {
   label: string
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  indicator?: "line" | "dot" | "dashed"
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
+  indicator?: "line" | "dot" | "dashed" | undefined
   payload: { name: string; value: number; fill: string }[]
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   const tooltipLabel = hideLabel ? null : (
     <div sx={chart.tooltipLabel}>{label}</div>

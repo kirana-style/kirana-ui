@@ -7,7 +7,7 @@ import { pagination } from "../../../../styles/pagination.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { text = "Next" } = defineProps<{ text?: string }>()
+const { text = "Next" } = defineProps<{ text?: string | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

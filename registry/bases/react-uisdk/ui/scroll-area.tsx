@@ -14,7 +14,7 @@ function ScrollArea({
   children,
   ...props
 }: Omit<ComponentProps<typeof ScrollAreaPrimitive.ScrollArea>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ScrollAreaPrimitive.ScrollArea
@@ -41,7 +41,7 @@ function ScrollBar({
 }: Omit<
   ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <ScrollAreaPrimitive.ScrollAreaScrollbar
       data-orientation={orientation}

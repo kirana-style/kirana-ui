@@ -15,11 +15,11 @@
     children,
     ...rest
   }: {
-    inset?: boolean
-    variant?: "default" | "destructive"
-    asChild?: AsChild<"div">
-    class?: ClassValue | null
-    children?: Snippet
+    inset?: boolean | undefined
+    variant?: "default" | "destructive" | undefined
+    asChild?: AsChild<"div"> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

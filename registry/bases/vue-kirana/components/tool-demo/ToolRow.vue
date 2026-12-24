@@ -24,7 +24,7 @@ const styles = {
 const { part } = defineProps<{
   part: ToolPart
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }>()
 const command = computed(() => part.input?.command)
 </script>

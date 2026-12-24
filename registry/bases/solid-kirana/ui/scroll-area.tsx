@@ -10,10 +10,10 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 /** The viewport holds the content directly, as React's: no content element between them. */
 function ScrollArea(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -39,10 +39,10 @@ function ScrollArea(props: {
 
 /** In the page while there is something to scroll its way, as Kirana Primitives' scrollbar is. */
 function ScrollBar(props: {
-  orientation?: "vertical" | "horizontal"
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  orientation?: "vertical" | "horizontal" | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ orientation: "vertical" } as const, props)

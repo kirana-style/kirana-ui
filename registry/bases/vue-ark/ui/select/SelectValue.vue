@@ -8,7 +8,7 @@ import { PLACEHOLDER } from "./placeholder"
 
 defineOptions({ inheritAttrs: false })
 
-const { placeholder } = defineProps<{ placeholder?: string }>()
+const { placeholder } = defineProps<{ placeholder?: string | undefined }>()
 const { sx, attrs } = useSx()
 const fallback = inject(PLACEHOLDER, undefined)
 const context = useSelectContext()

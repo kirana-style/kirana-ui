@@ -21,10 +21,10 @@
     source: MarkdownInput
     // `any`: each component takes its own element's attributes.
     // oxlint-disable-next-line no-explicit-any
-    components?: Partial<Record<string, Component<any>>>
-    extensions?: RenderOptions["extensions"]
-    highlighter?: RenderOptions["highlighter"]
-    allowHtml?: boolean
+    components?: Partial<Record<string, Component<any>>> | undefined
+    extensions?: RenderOptions["extensions"] | undefined
+    highlighter?: RenderOptions["highlighter"] | undefined
+    allowHtml?: boolean | undefined
   } = $props()
 
   const tree = $derived(markdownTree(source, { extensions, highlighter, allowHtml }))

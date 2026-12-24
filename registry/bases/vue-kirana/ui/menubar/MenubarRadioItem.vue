@@ -16,9 +16,9 @@ const {
   closeOnSelect = false,
 } = defineProps<{
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
   /** Closes the menu when chosen, as DropdownMenu's item; Base UI's stays open. */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

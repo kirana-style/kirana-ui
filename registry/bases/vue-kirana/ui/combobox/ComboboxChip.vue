@@ -9,7 +9,7 @@ import { Button } from "../button"
 defineOptions({ inheritAttrs: false })
 
 const { showRemove = true, value } = defineProps<{
-  showRemove?: boolean
+  showRemove?: boolean | undefined
   value?: unknown
 }>()
 const { sx, attrs } = useSx()

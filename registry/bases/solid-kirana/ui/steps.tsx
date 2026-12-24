@@ -21,7 +21,10 @@ import { Button } from "./button"
 import type { ButtonProps } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 function Steps(props: Styled<RootProps>) {
   const rest = omit(props, "class", "sx", "orientation")
@@ -47,7 +50,9 @@ function StepsList(props: Styled<ListProps>) {
 }
 
 /** A step: its trigger, then the line to the next step, which the last step hides. */
-function StepsItem(props: Styled<ItemProps> & { separator?: boolean }) {
+function StepsItem(
+  props: Styled<ItemProps> & { separator?: boolean | undefined }
+) {
   const rest = omit(props, "class", "sx", "children", "separator")
   return (
     <StepsPrimitive.Item

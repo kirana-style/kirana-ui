@@ -3,7 +3,9 @@ import * as React from "react"
 import type { Sx } from "../../../lib/sx"
 import { alert } from "../../../styles/alert.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 type AlertVariants = NonNullable<Parameters<typeof alert.root>[0]>
 
 function Alert({ sx, variant = "default", ...props }: El & AlertVariants) {

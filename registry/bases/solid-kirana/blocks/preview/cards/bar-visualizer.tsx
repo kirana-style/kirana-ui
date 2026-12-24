@@ -12,15 +12,15 @@ import type { AgentState } from "./use-bar-visualizer"
 import { withDefaults } from "../../../../../lib/solid2/with-defaults"
 
 export function BarVisualizer(props: {
-  state?: AgentState
-  barCount?: number
-  mediaStream?: MediaStream | null
-  minHeight?: number
-  maxHeight?: number
-  demo?: boolean
-  centerAlign?: boolean
-  class?: string
-  sx?: Sx
+  state?: AgentState | undefined
+  barCount?: number | undefined
+  mediaStream?: MediaStream | null | undefined
+  minHeight?: number | undefined
+  maxHeight?: number | undefined
+  demo?: boolean | undefined
+  centerAlign?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(

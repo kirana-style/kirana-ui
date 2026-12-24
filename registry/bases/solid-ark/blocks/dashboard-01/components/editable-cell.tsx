@@ -9,8 +9,8 @@ import type { Item } from "./table"
 export function EditableCell(props: {
   item: Item
   field: "target" | "limit"
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["item", "field", "sx", "class"])
   // The target's and the limit's inline field: saved, as a toast says, when it is submitted.

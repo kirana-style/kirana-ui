@@ -34,18 +34,18 @@
     ...rest
   }: {
     /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
-    items?: readonly (Value | { value: unknown; items: readonly Value[] })[]
-    defaultValue?: Chosen
+    items?: readonly (Value | { value: unknown; items: readonly Value[] })[] | undefined
+    defaultValue?: Chosen | undefined
     /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
-    value?: Chosen
-    onValueChange?: (details: { value: Chosen }) => void
-    multiple?: Multiple
-    autoHighlight?: boolean
-    disabled?: boolean
-    itemToStringLabel?: (item: Value) => string
+    value?: Chosen | undefined
+    onValueChange?: ((details: { value: Chosen }) => void) | undefined
+    multiple?: Multiple | undefined
+    autoHighlight?: boolean | undefined
+    disabled?: boolean | undefined
+    itemToStringLabel?: ((item: Value) => string) | undefined
     /** Base UI's object values' keys: Kirana Primitives compares values itself, so taken only. */
-    itemToStringValue?: (item: Value) => string
-    children?: Snippet
+    itemToStringValue?: ((item: Value) => string) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } & Pick<
     // The highlight, Kirana Primitives' own, passed on: the item Enter chooses.

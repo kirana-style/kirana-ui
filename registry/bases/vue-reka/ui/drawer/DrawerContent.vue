@@ -32,7 +32,7 @@ const swipeAxis = computed(() =>
 const shown = ref(false)
 // Base UI focuses a drawer's popup when it opens, not its first tabbable element (a dialog's):
 // a chart or a field inside would take the focus, and with it its focus ring or keyboard tooltip.
-const popup = ref<{ $el?: HTMLElement }>()
+const popup = ref<{ $el?: HTMLElement | undefined }>()
 const focusPopup = (event: Event) => {
   event.preventDefault()
   popup.value?.$el?.focus()

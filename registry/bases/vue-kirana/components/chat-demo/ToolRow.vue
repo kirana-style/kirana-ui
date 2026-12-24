@@ -24,9 +24,9 @@ const styles = {
  * none while it runs or after it stopped short.
  */
 const { command, result, failed, streaming } = defineProps<{
-  command?: string
-  result?: string
-  failed?: boolean
+  command?: string | undefined
+  result?: string | undefined
+  failed?: boolean | undefined
   streaming: boolean
 }>()
 </script>

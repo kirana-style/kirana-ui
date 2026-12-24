@@ -30,13 +30,13 @@ import type { PlacementProps } from "../../../lib/placement"
 const PlacementContext = createContext<(placement: PlacementProps) => void>()
 
 function Tooltip(props: {
-  openDelay?: number
+  openDelay?: number | undefined
   /** Ark's own placement, over what the content asks for. */
-  positioning?: TooltipRootProps["positioning"]
-  children?: JSX.Element
+  positioning?: TooltipRootProps["positioning"] | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(
     mergeProps({ openDelay: 0 } as const, props),
@@ -72,13 +72,20 @@ function Tooltip(props: {
 function TooltipContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -118,10 +125,10 @@ function TooltipContent(props: {
 }
 
 function TooltipTrigger(props: {
-  asChild?: TooltipTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: TooltipTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

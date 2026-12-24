@@ -17,16 +17,18 @@ type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
 /** What `toast.add` takes: Base UI's options. */
 export type ToastOptions = {
-  id?: string
-  title?: string
-  description?: string
-  type?: ToastType
+  id?: string | undefined
+  title?: string | undefined
+  description?: string | undefined
+  type?: ToastType | undefined
   /** Milliseconds before it closes; 0 keeps it open. */
-  timeout?: number
-  priority?: "low" | "high"
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
   /** Its action button: the label, and what a press does. */
-  actionProps?: { children: string; onClick?: () => void }
-  onClose?: () => void
+  actionProps?:
+    | { children: string; onClick?: (() => void) | undefined }
+    | undefined
+  onClose?: (() => void) | undefined
 }
 
 /** A promise's toast at each step: options, a title, or one read from the result. */
@@ -43,7 +45,9 @@ export const toaster = createToaster({ limit: 3 })
  * `actionProps` their `action`, its `priority` their politeness. Base UI's action leaves the toast
  * open: pressing it keeps the toast unless its handler closes it.
  */
-function optionsOf(options: ToastOptions): KiranaOptions & { id?: string } {
+function optionsOf(
+  options: ToastOptions
+): KiranaOptions & { id?: string | undefined } {
   const { priority, actionProps, onClose, ...rest } = options
   return {
     ...rest,
@@ -99,8 +103,8 @@ const TYPES = ["success", "info", "warning", "error", "loading"]
 
 /** Kirana Primitives' viewport, always in the page; each toast its root, Base UI's content inside it. */
 function Toaster(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")

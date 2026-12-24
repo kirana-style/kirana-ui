@@ -5,8 +5,8 @@ defineOptions({ inheritAttrs: false })
 
 /** Vue's Ark UI parts' `open-delay` and `close-delay`, the root's `delay` and `close-delay`. */
 const { openDelay, closeDelay } = defineProps<{
-  openDelay?: number
-  closeDelay?: number
+  openDelay?: number | undefined
+  closeDelay?: number | undefined
 }>()
 </script>
 

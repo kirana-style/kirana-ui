@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    asChild?: DrawerBackdropProps["asChild"]
-    class?: ClassValue | null
+    asChild?: DrawerBackdropProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

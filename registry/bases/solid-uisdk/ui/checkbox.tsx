@@ -18,16 +18,18 @@ import { checkbox } from "../../../styles/checkbox.styles"
  * `onCheckedChange` called with `{ checked }`.
  */
 function Checkbox(props: {
-  id?: string
+  id?: string | undefined
   /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-  defaultChecked?: boolean
-  checked?: boolean | "indeterminate"
-  onCheckedChange?: (details: { checked: boolean | "indeterminate" }) => void
-  disabled?: boolean
-  name?: string
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
+  defaultChecked?: boolean | undefined
+  checked?: boolean | "indeterminate" | undefined
+  onCheckedChange?:
+    | ((details: { checked: boolean | "indeterminate" }) => void)
+    | undefined
+  disabled?: boolean | undefined
+  name?: string | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "onCheckedChange", "asChild", "class", "sx")

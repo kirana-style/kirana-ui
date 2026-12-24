@@ -9,10 +9,10 @@ import type { AsChild } from "../../../lib/solid2/element"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Avatar(props: {
-  size?: "default" | "sm" | "lg"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: "default" | "sm" | "lg" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ size: "default" } as const, props)
@@ -30,9 +30,9 @@ function Avatar(props: {
 }
 
 function AvatarBadge(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -50,9 +50,9 @@ function AvatarBadge(props: {
 
 /** In the page until the picture has loaded, or when it cannot, as Kirana Primitives' fallback is. */
 function AvatarFallback(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -69,9 +69,9 @@ function AvatarFallback(props: {
 }
 
 function AvatarGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -88,9 +88,9 @@ function AvatarGroup(props: {
 }
 
 function AvatarGroupCount(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -108,9 +108,9 @@ function AvatarGroupCount(props: {
 
 /** In the page once the picture has loaded. */
 function AvatarImage(props: {
-  asChild?: AsChild<"img">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"img"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

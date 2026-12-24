@@ -42,7 +42,11 @@ function DialogTrigger(
 }
 
 /** Base UI's portal, which ui-sdk's content does itself: its children as they are. */
-function DialogPortal({ children }: { children?: React.ReactNode }) {
+function DialogPortal({
+  children,
+}: {
+  children?: React.ReactNode | undefined
+}) {
   return <>{children}</>
 }
 
@@ -63,7 +67,7 @@ function DialogOverlay({
 }: Omit<
   React.ComponentProps<typeof DialogPrimitive.DialogBackdrop>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <DialogPrimitive.DialogBackdrop
       {...props}
@@ -82,9 +86,9 @@ function DialogContent({
   React.ComponentProps<typeof DialogPrimitive.DialogContent>,
   "className" | "children"
 > & {
-  children?: React.ReactNode
-  showCloseButton?: boolean
-  sx?: Sx
+  children?: React.ReactNode | undefined
+  showCloseButton?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <>
@@ -122,7 +126,9 @@ function DialogContent({
   )
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function DialogHeader({ sx, ...props }: El) {
   return <div data-slot="dialog-header" {...props} sx={[dialog.header, sx]} />
@@ -133,7 +139,7 @@ function DialogFooter({
   showCloseButton = false,
   children,
   ...props
-}: El & { showCloseButton?: boolean }) {
+}: El & { showCloseButton?: boolean | undefined }) {
   return (
     <div data-slot="dialog-footer" {...props} sx={[dialog.footer, sx]}>
       {children}
@@ -152,7 +158,7 @@ function DialogTitle({
 }: Omit<
   React.ComponentProps<typeof DialogPrimitive.DialogTitle>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <DialogPrimitive.DialogTitle
       {...props}
@@ -168,7 +174,7 @@ function DialogDescription({
 }: Omit<
   React.ComponentProps<typeof DialogPrimitive.DialogDescription>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <DialogPrimitive.DialogDescription
       {...props}

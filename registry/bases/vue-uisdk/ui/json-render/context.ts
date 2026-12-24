@@ -58,7 +58,11 @@ export function useValue<T>(
   return { value, set }
 }
 
-type Check = { type: string; message: string; args?: Record<string, unknown> }
+type Check = {
+  type: string
+  message: string
+  args?: Record<string, unknown> | undefined
+}
 
 /**
  * A field's checks, run when `validateOn` says (`fallback` when it does not), on a bound value

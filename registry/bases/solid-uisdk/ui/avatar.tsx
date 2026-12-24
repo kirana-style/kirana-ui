@@ -14,10 +14,10 @@ import { avatar } from "../../../styles/avatar.styles"
 
 /** ui-sdk's avatar (a `span`, as Base UI's): its fallback shows until the image has loaded. */
 function Avatar(props: {
-  size?: "default" | "sm" | "lg"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: "default" | "sm" | "lg" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "size", "class", "sx")
@@ -34,9 +34,9 @@ function Avatar(props: {
 }
 
 function AvatarBadge(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -52,9 +52,9 @@ function AvatarBadge(props: {
 }
 
 function AvatarFallback(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -70,9 +70,9 @@ function AvatarFallback(props: {
 }
 
 function AvatarGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -88,9 +88,9 @@ function AvatarGroup(props: {
 }
 
 function AvatarGroupCount(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -106,9 +106,9 @@ function AvatarGroupCount(props: {
 }
 
 function AvatarImage(props: {
-  asChild?: AsChild<"img">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"img"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")

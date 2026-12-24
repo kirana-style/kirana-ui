@@ -12,7 +12,7 @@ function Label({
   htmlFor,
   slot,
   ...props
-}: Omit<LabelProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<LabelProps, "className" | "style"> & { sx?: Sx | undefined }) {
   const element = (
     <LabelPrimitive
       data-slot="label"

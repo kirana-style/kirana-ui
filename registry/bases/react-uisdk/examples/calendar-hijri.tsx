@@ -81,8 +81,8 @@ function Calendar({
   components,
   ...props
 }: OmitEach<React.ComponentProps<typeof DayPicker>, "className"> & {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-  sx?: Sx
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"] | undefined
+  sx?: Sx | undefined
 }) {
   const defaultClassNames = getDefaultClassNames()
   const weekNumbers = props.showWeekNumber

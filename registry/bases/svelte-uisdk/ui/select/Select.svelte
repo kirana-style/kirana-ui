@@ -19,14 +19,14 @@
     children,
     ...rest
   }: {
-    items?: readonly Entry[]
+    items?: readonly Entry[] | undefined
     /** Base UI's: one value, or several in a `multiple` select. */
-    defaultValue?: string | string[]
-    value?: string | string[] | null
-    multiple?: boolean
+    defaultValue?: string | string[] | undefined
+    value?: string | string[] | null | undefined
+    multiple?: boolean | undefined
     // `any`: one value or several, and a caller types its handler for its own.
-    onValueChange?: (details: { value: any }) => void
-    children?: Snippet
+    onValueChange?: ((details: { value: any }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

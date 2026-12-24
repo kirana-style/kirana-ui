@@ -11,8 +11,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /** A Button that removes every file: hidden while there is none. */
 const { variant = "ghost", size = "sm" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

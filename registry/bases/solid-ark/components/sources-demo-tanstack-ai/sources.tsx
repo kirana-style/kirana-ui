@@ -13,7 +13,11 @@ import { css } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import type { Source } from "./types"
 
-export function Sources(props: { sources: Source[]; sx?: Sx; class?: string }) {
+export function Sources(props: {
+  sources: Source[]
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const [local] = splitProps(props, ["sources", "sx", "class"])
   const styles = {
     sourcesSpan: css({

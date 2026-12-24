@@ -24,7 +24,7 @@ export function slotRender<State>(
         render(props, state) as ReactElement<Record<string, unknown>>,
         { "data-slot": slot }
       )
-  return isValidElement<{ "data-slot"?: string }>(render) &&
+  return isValidElement<{ "data-slot"?: string | undefined }>(render) &&
     render.props["data-slot"] !== undefined
     ? render
     : cloneElement(render as ReactElement<Record<string, unknown>>, {

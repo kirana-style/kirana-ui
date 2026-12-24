@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 type AlertVariants = NonNullable<Parameters<typeof alert.root>[0]>
 
 const { variant = "default" } = defineProps<{
-  variant?: AlertVariants["variant"]
+  variant?: AlertVariants["variant"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

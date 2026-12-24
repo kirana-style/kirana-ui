@@ -168,7 +168,7 @@ function CommandRow({
   part: ToolPart
   output: string
   streaming: boolean
-  defaultExpanded?: boolean
+  defaultExpanded?: boolean | undefined
 }) {
   const [open, setOpen] = React.useState(defaultExpanded)
   const running =

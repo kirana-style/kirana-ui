@@ -10,9 +10,9 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type MarqueeDirection = "left" | "right" | "up" | "down"
 
 type El = Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
 }
 
 /** One run of the items. The marquee draws it twice; a caller rarely writes it. */
@@ -49,14 +49,14 @@ function MarqueeItem(props: El) {
  */
 function Marquee(
   props: El & {
-    direction?: MarqueeDirection
+    direction?: MarqueeDirection | undefined
     /** One loop, as a CSS time. */
-    speed?: string
+    speed?: string | undefined
     /** The space between items, as a CSS length. */
-    gap?: string
-    pauseOnHover?: boolean
-    reverse?: boolean
-    fade?: boolean
+    gap?: string | undefined
+    pauseOnHover?: boolean | undefined
+    reverse?: boolean | undefined
+    fade?: boolean | undefined
   }
 ) {
   const local = withDefaults(

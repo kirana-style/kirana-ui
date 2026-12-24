@@ -19,9 +19,9 @@
     children,
     ...rest
   }: {
-   value: string; inset?: boolean 
-    class?: ClassValue | null
-    children?: Snippet
+   value: string; inset?: boolean | undefined 
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

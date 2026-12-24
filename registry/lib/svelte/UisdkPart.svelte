@@ -28,15 +28,15 @@
     /** The registry's slot, shadcn/ui's name, which the styles read. Not `name`, a form field's. */
     slotName: string
     /** The element it renders, as Base UI's part renders it. */
-    tag?: string
-    asChild?: AsChild
+    tag?: string | undefined
+    asChild?: AsChild | undefined
     /**
      * Told the part's element as it mounts, and `null` as it leaves (a modal's content, whose
      * animations end as it closes).
      */
-    element?: (el: HTMLElement | null) => void
+    element?: ((el: HTMLElement | null) => void) | undefined
     /** Its content, given the part's state. */
-    children?: Snippet<[any]>
+    children?: Snippet<[any]> | undefined
     [attribute: string]: unknown
   } = $props()
 

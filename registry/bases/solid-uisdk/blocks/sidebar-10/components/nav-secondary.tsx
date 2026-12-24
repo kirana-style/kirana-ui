@@ -22,10 +22,10 @@ export function NavSecondary(props: {
       phosphor: string
       remixicon: string
     }
-    badge?: JSX.Element
+    badge?: JSX.Element | undefined
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

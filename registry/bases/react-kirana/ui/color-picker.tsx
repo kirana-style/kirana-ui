@@ -16,7 +16,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 type ColorPickerInputChannel = React.ComponentProps<
   typeof ColorPickerPrimitive.ChannelInput
@@ -267,7 +267,9 @@ function ColorPickerSwatches({
   values,
   children,
   ...props
-}: Props<React.ComponentProps<"div">> & { values?: readonly string[] }) {
+}: Props<React.ComponentProps<"div">> & {
+  values?: readonly string[] | undefined
+}) {
   return (
     <div
       data-slot="color-picker-swatches"

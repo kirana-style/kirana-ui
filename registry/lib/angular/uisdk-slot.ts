@@ -10,7 +10,7 @@ import {
 type Keeper = {
   readonly slots: { readonly slot: string; readonly wins: boolean }[]
   readonly lead: () => string | undefined
-  readonly observer?: MutationObserver
+  readonly observer?: MutationObserver | undefined
 }
 
 const keepers = new WeakMap<HTMLElement, Keeper>()

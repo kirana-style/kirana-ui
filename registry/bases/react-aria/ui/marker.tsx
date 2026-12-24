@@ -4,7 +4,9 @@ import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "../../../lib/sx"
 import { marker } from "../../../styles/marker.styles"
 
-type El = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 
 function Marker({
@@ -14,8 +16,10 @@ function Marker({
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
   MarkerVariants & {
-    sx?: Sx
-    render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
+    sx?: Sx | undefined
+    render?:
+      | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactNode)
+      | undefined
   }) {
   const own = {
     ...props,

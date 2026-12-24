@@ -52,7 +52,7 @@ const styles = {
 type Test = {
   name: string
   status: "passed" | "failed" | "skipped"
-  error?: string
+  error?: string | undefined
 }
 
 type ChatMessage = UIMessage<

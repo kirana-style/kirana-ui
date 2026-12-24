@@ -17,13 +17,13 @@
     children,
     ...rest
   }: {
-    open?: boolean
-    defaultOpen?: boolean
+    open?: boolean | undefined
+    defaultOpen?: boolean | undefined
     /** Svelte's Ark UI parts' delays, the root's `delay` and `closeDelay`. */
-    openDelay?: number
-    closeDelay?: number
-    onOpenChange?: (details: { open: boolean }) => void
-    children?: Snippet
+    openDelay?: number | undefined
+    closeDelay?: number | undefined
+    onOpenChange?: ((details: { open: boolean }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

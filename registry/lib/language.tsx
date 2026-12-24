@@ -34,9 +34,9 @@ export function LanguageProvider({
   onLanguageChange,
 }: {
   children: React.ReactNode
-  defaultLanguage?: Language
-  language?: Language
-  onLanguageChange?: (language: Language) => void
+  defaultLanguage?: Language | undefined
+  language?: Language | undefined
+  onLanguageChange?: ((language: Language) => void) | undefined
 }) {
   const [own, setOwn] = React.useState<Language>(defaultLanguage)
   const language = controlled ?? own

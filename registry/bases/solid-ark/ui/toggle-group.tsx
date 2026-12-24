@@ -21,22 +21,22 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 /** What a ToggleGroup hands its items, as React's context does: getters, so they follow it. */
 type ToggleGroupContext = {
-  readonly variant?: ToggleVariants["variant"]
-  readonly size?: ToggleVariants["size"]
+  readonly variant?: ToggleVariants["variant"] | undefined
+  readonly size?: ToggleVariants["size"] | undefined
   readonly spacing: number
 }
 
 const ToggleGroupContext = createContext<ToggleGroupContext>()
 
 function ToggleGroup(props: {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  spacing?: number
-  orientation?: "horizontal" | "vertical"
-  asChild?: ToggleGroupRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  spacing?: number | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  asChild?: ToggleGroupRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -78,12 +78,12 @@ function ToggleGroup(props: {
 
 function ToggleGroupItem(props: {
   value: string
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  asChild?: ToggleGroupItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  asChild?: ToggleGroupItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

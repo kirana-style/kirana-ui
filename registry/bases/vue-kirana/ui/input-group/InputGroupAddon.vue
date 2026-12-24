@@ -8,7 +8,7 @@ defineOptions({ inheritAttrs: false })
 type AddonOptions = NonNullable<Parameters<typeof inputGroup.addon>[0]>
 
 const { align = "inline-start" } = defineProps<{
-  align?: AddonOptions["align"]
+  align?: AddonOptions["align"] | undefined
 }>()
 const { sx, attrs } = useSx()
 

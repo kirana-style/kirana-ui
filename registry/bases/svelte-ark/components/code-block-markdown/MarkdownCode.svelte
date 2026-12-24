@@ -6,7 +6,7 @@
   import { fontFamily, space } from "../../../../core/scales"
   import { radius, theme } from "../../../../core/tokens"
 
-  let { children }: { children?: Snippet; [attribute: string]: unknown } = $props()
+  let { children }: { children?: Snippet | undefined; [attribute: string]: unknown } = $props()
 
   const styles = {
     code: css({

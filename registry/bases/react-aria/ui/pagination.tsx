@@ -10,7 +10,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 function Pagination({
   sx,
   ...props
-}: Omit<React.ComponentProps<"nav">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"nav">, "className"> & { sx?: Sx | undefined }) {
   return (
     <nav
       role="navigation"
@@ -25,7 +25,7 @@ function Pagination({
 function PaginationContent({
   sx,
   ...props
-}: Omit<React.ComponentProps<"ul">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"ul">, "className"> & { sx?: Sx | undefined }) {
   return (
     <ul
       data-slot="pagination-content"
@@ -40,7 +40,7 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 }
 
 type PaginationLinkProps = {
-  isActive?: boolean
+  isActive?: boolean | undefined
 } & Omit<React.ComponentProps<typeof LinkButton>, "variant">
 
 function PaginationLink({
@@ -66,7 +66,9 @@ function PaginationPrevious({
   sx,
   text = "Previous",
   ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+}: React.ComponentProps<typeof PaginationLink> & {
+  text?: string | undefined
+}) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -92,7 +94,9 @@ function PaginationNext({
   sx,
   text = "Next",
   ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+}: React.ComponentProps<typeof PaginationLink> & {
+  text?: string | undefined
+}) {
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -117,7 +121,7 @@ function PaginationNext({
 function PaginationEllipsis({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span
       aria-hidden

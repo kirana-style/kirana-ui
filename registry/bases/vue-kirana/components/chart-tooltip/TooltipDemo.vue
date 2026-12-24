@@ -20,11 +20,11 @@ const {
   hideLabel,
   hideIndicator,
 } = defineProps<{
-  indicator?: "line" | "dot" | "dashed"
+  indicator?: "line" | "dot" | "dashed" | undefined
   label: string
   payload: { name: string; value: number; fill: string }[]
-  hideLabel?: boolean
-  hideIndicator?: boolean
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
 }>()
 const nestLabel = payload.length === 1 && indicator !== "dot"
 </script>

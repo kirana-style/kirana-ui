@@ -28,7 +28,9 @@ function HoverCard({
   offset = 4,
   crossOffset = 0,
   ...props
-}: Omit<PopoverPrimitiveProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<PopoverPrimitiveProps, "className" | "style"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <PopoverPrimitive
       data-slot="hover-card-content"

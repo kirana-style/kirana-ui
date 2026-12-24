@@ -29,17 +29,17 @@
        * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
        * A slide as wide as the view rests the same whichever it is.
        */
-      align?: "start" | "center" | "end"
-      loop?: boolean
+      align?: "start" | "center" | "end" | undefined
+      loop?: boolean | undefined
       /** The page's direction for the carousel, written as its root's `dir`. */
-      direction?: "ltr" | "rtl"
-    }
+      direction?: "ltr" | "rtl" | undefined
+    } | undefined
     /** Goes on by itself: `true` (every 4 seconds), a delay in milliseconds, or `{ delay, stopOnInteraction }`. */
-    autoplay?: boolean | number | CarouselAutoplay
-    orientation?: "horizontal" | "vertical"
-    setApi?: (api: CarouselApi) => void
-    class?: ClassValue | null
-    children?: Snippet
+    autoplay?: boolean | number | CarouselAutoplay | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    setApi?: ((api: CarouselApi) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

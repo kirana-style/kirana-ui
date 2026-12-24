@@ -42,8 +42,8 @@ import { buttonLabels } from "./button"
 
 /** A step: the primitive's (`id`, `target`, `side`, `align`), with what `TourContent` draws by itself. */
 type TourStep = TourStepPrimitive & {
-  title?: string
-  description?: string
+  title?: string | undefined
+  description?: string | undefined
 }
 
 /**

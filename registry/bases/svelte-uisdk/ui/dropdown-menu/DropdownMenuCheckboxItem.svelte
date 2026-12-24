@@ -26,13 +26,13 @@
     children,
     ...rest
   }: {
-    value?: string
-    checked?: boolean
-    defaultChecked?: boolean
-    onCheckedChange?: (details: { checked: boolean }) => void
-    inset?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    checked?: boolean | undefined
+    defaultChecked?: boolean | undefined
+    onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+    inset?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

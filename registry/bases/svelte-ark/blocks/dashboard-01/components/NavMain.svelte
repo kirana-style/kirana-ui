@@ -31,9 +31,9 @@
     hugeicons: string
     phosphor: string
     remixicon: string
-    }
+    } | undefined
     }[]
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

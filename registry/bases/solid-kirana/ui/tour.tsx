@@ -19,16 +19,16 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 type El = {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }
 
 /** A step: the primitive's (`id`, `target`, `side`, `align`), with what `TourContent` draws by itself. */
 type TourStep = TourStepPrimitive & {
-  title?: JSX.Element
-  description?: JSX.Element
+  title?: JSX.Element | undefined
+  description?: JSX.Element | undefined
 }
 
 /** The step shown, for the parts inside the popup: its progress and its next button's label. */
@@ -52,14 +52,15 @@ function Tour<Step extends TourStepPrimitive = TourStep>(
  */
 function TourContent<Step extends TourStep = TourStep>(
   props: {
-    class?: string
-    sx?: Sx
+    class?: string | undefined
+    sx?: Sx | undefined
     [attribute: string]: unknown
   } & Pick<PositionerProps, "side" | "align" | "sideOffset" | "alignOffset"> & {
-      showCloseButton?: boolean
+      showCloseButton?: boolean | undefined
       children?:
         | JSX.Element
         | ((shown: Accessor<TourShownStep<Step>>) => JSX.Element)
+        | undefined
     }
 ) {
   const rest = omit(

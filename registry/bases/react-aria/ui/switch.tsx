@@ -16,8 +16,8 @@ function Switch({
   children,
   ...props
 }: Omit<SwitchProps, "className" | "style"> & {
-  sx?: Sx
-  size?: "sm" | "default"
+  sx?: Sx | undefined
+  size?: "sm" | "default" | undefined
 }) {
   return (
     <SwitchPrimitive

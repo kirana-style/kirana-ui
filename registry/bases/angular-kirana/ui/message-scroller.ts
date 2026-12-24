@@ -53,9 +53,9 @@ type MessageScrollerScrollAlign = "start" | "center" | "end" | "nearest"
 
 /** shadcn/ui's scroll options: `align` is the primitive's `block`, the others its own. */
 type MessageScrollerScrollOptions = {
-  align?: MessageScrollerScrollAlign
-  behavior?: ScrollBehavior
-  scrollMargin?: number
+  align?: MessageScrollerScrollAlign | undefined
+  behavior?: ScrollBehavior | undefined
+  scrollMargin?: number | undefined
 }
 
 type MessageScrollerScrollable = { start: boolean; end: boolean }
@@ -328,9 +328,9 @@ class MessageScrollerContent {
 
 /** What a component hosting the item gives it in place of its inputs. */
 type MessageScrollerItemGiven = {
-  messageId?: () => string | undefined
-  scrollAnchor?: () => boolean
-  sx?: () => Sx
+  messageId?: (() => string | undefined) | undefined
+  scrollAnchor?: (() => boolean) | undefined
+  sx?: (() => Sx) | undefined
 }
 
 /**

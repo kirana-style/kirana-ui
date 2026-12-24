@@ -1,6 +1,6 @@
 <script lang="ts" module>
   /** A source as the search tool returns it: TanStack AI has no source part. */
-  export type Source = { url: string; title?: string }
+  export type Source = { url: string; title?: string | undefined }
 </script>
 
 <script lang="ts">

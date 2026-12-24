@@ -17,9 +17,9 @@ const {
   min = 0,
   max = 100,
 } = defineProps<{
-  defaultValue?: number | number[]
-  min?: number
-  max?: number
+  defaultValue?: number | number[] | undefined
+  min?: number | undefined
+  max?: number | undefined
 }>()
 const model = defineModel<number | number[] | undefined>({ default: undefined })
 const { sx, attrs } = useSx()

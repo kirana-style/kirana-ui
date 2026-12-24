@@ -21,13 +21,13 @@ const SegmentedControlContext = createContext<{
  * `name`, `required`, `loopFocus`).
  */
 function SegmentedControl(props: {
-  size?: SegmentedControlSize
-  value?: string | null
-  defaultValue?: string | null
-  onValueChange?: (value: string, details: ChangeDetails) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: SegmentedControlSize | undefined
+  value?: string | null | undefined
+  defaultValue?: string | null | undefined
+  onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -73,9 +73,9 @@ function SegmentedControl(props: {
 /** One choice, a radio with a `value`, which the control holds while it is chosen. */
 function SegmentedControlItem(props: {
   value: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "class", "sx", "children")

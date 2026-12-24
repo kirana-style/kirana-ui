@@ -16,11 +16,11 @@ import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
 
 function CodeBlock(props: {
-  variant?: "default" | "destructive"
-  size?: "default" | "sm"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "default" | "destructive" | undefined
+  size?: "default" | "sm" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -41,9 +41,9 @@ function CodeBlock(props: {
 }
 
 function CodeBlockActions(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -59,17 +59,17 @@ function CodeBlockActions(props: {
 }
 
 function CodeBlockContent(props: {
-  wrap?: boolean
-  lineNumbers?: boolean
-  startLine?: number
+  wrap?: boolean | undefined
+  lineNumbers?: boolean | undefined
+  startLine?: number | undefined
   /**
    * The code as text, numbered a line each: Svelte gives a component its children as a snippet,
    * which it cannot read, where React's and Vue's read their text children.
    */
-  code?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  code?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -119,10 +119,10 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function CodeBlockCopyButton(props: {
   value: string
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -182,9 +182,9 @@ function CodeBlockCopyButton(props: {
 }
 
 function CodeBlockFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -200,9 +200,9 @@ function CodeBlockFooter(props: {
 }
 
 function CodeBlockHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -218,10 +218,10 @@ function CodeBlockHeader(props: {
 }
 
 function CodeBlockLine(props: {
-  variant?: "default" | "added" | "removed" | "highlighted"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "default" | "added" | "removed" | "highlighted" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -243,9 +243,9 @@ function CodeBlockLine(props: {
 }
 
 function CodeBlockTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

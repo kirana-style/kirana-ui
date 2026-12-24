@@ -21,12 +21,12 @@
     children,
     ...rest
   }: {
-    multiple?: boolean
-    defaultValue?: string[]
-    value?: string[]
-    onValueChange?: (details: { value: string[] }) => void
-    class?: ClassValue | null
-    children?: Snippet
+    multiple?: boolean | undefined
+    defaultValue?: string[] | undefined
+    value?: string[] | undefined
+    onValueChange?: ((details: { value: string[] }) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -7,7 +7,7 @@ import { menuLabel, menuLabelWeight } from "../../../../styles/menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { inset } = defineProps<{ inset?: boolean }>()
+const { inset } = defineProps<{ inset?: boolean | undefined }>()
 
 const { sx, attrs } = useSx()
 </script>

@@ -20,11 +20,11 @@ type ButtonProps = Omit<
   "className" | "onClick" | "children"
 > &
   ButtonVariants & {
-    sx?: Sx
-    children?: React.ReactNode
-    nativeButton?: boolean
+    sx?: Sx | undefined
+    children?: React.ReactNode | undefined
+    nativeButton?: boolean | undefined
     /** Base UI's handler, of the event alone; ui-sdk's also hands how it was pressed. */
-    onClick?: React.MouseEventHandler<HTMLButtonElement>
+    onClick?: React.MouseEventHandler<HTMLButtonElement> | undefined
   }
 
 /**
@@ -70,7 +70,7 @@ function Button({
   onClick,
   "data-slot": slot = "button",
   ...props
-}: ButtonProps & { "data-slot"?: string }) {
+}: ButtonProps & { "data-slot"?: string | undefined }) {
   // `nativeButton={false}` is a button drawn on a link (`render={<a href>}`): it keeps the link's
   // role, as Base UI's part does.
   const link = nativeButton === false ? { role: props.role ?? "link" } : null

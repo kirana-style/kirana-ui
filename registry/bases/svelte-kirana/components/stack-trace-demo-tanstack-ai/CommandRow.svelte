@@ -15,7 +15,7 @@
   import type { ToolPart, ToolResultPart } from "./types"
 
   let { part, result, streaming }: {
-    part: ToolPart; result?: ToolResultPart; streaming: boolean
+    part: ToolPart; result?: ToolResultPart | undefined; streaming: boolean
   } = $props()
 
   const styles = {

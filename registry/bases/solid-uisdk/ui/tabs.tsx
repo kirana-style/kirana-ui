@@ -18,14 +18,14 @@ import { tabs } from "../../../styles/tabs.styles"
  * called with `{ value }`. A panel whose tab is not selected leaves the page, as Base UI's does.
  */
 function Tabs(props: {
-  defaultValue?: string
-  value?: string
-  onValueChange?: (details: { value: string }) => void
-  orientation?: "horizontal" | "vertical"
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultValue?: string | undefined
+  value?: string | undefined
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "onValueChange", "asChild", "class", "sx")
@@ -45,10 +45,10 @@ function Tabs(props: {
 
 function TabsContent(props: {
   value: string
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -64,11 +64,11 @@ function TabsContent(props: {
 }
 
 function TabsList(props: {
-  variant?: "default" | "line"
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "default" | "line" | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "variant", "asChild", "class", "sx")
@@ -92,11 +92,11 @@ function TabsList(props: {
 
 function TabsTrigger(props: {
   value: string
-  disabled?: boolean
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  disabled?: boolean | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")

@@ -52,13 +52,13 @@ const popupContainer = () =>
  * rest go to ui-sdk's root, and `onOpenChange` is called with `{ open }`, as the Ark UI part's.
  */
 function DropdownMenu(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
   return (
@@ -73,17 +73,17 @@ function DropdownMenu(props: {
 }
 
 function DropdownMenuCheckboxItem(props: {
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Controlled with `onCheckedChange`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-  checked?: boolean | null
+  checked?: boolean | null | undefined
   /** Called with `{ checked }`, as the Ark UI part's. */
-  onCheckedChange?: (details: { checked: boolean }) => void
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -146,13 +146,13 @@ function DropdownMenuCheckboxItem(props: {
 function DropdownMenuContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -191,10 +191,10 @@ function DropdownMenuContent(props: {
 
 /** A group: radio items read their radio group through it, as Base UI's do. */
 function DropdownMenuGroup(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -213,13 +213,13 @@ function DropdownMenuGroup(props: {
 }
 
 function DropdownMenuItem(props: {
-  value?: string
-  inset?: boolean
-  variant?: "default" | "destructive"
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -259,11 +259,11 @@ function DropdownMenuItem(props: {
 }
 
 function DropdownMenuLabel(props: {
-  inset?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -283,9 +283,9 @@ function DropdownMenuLabel(props: {
 }
 
 function DropdownMenuPortal(props: {
-  children?: JSX.Element
-  sx?: Sx
-  class?: string
+  children?: JSX.Element | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   // Base UI's portal, which ui-sdk's content does itself (the root's `container`): its children,
   // for markup written for both.
@@ -294,14 +294,14 @@ function DropdownMenuPortal(props: {
 
 /** ui-sdk's radio group, called with `{ value }` as the Ark UI part's. */
 function DropdownMenuRadioGroup<V extends string = string>(props: {
-  value?: V
-  defaultValue?: V
+  value?: V | undefined
+  defaultValue?: V | undefined
   // The caller's own values (`"top" | "bottom"`), which its handler is typed for.
-  onValueChange?: (details: { value: V }) => void
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -329,11 +329,11 @@ function DropdownMenuRadioGroup<V extends string = string>(props: {
 
 function DropdownMenuRadioItem(props: {
   value: string
-  inset?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -379,8 +379,8 @@ function DropdownMenuRadioItem(props: {
 }
 
 function DropdownMenuSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -396,9 +396,9 @@ function DropdownMenuSeparator(props: {
 }
 
 function DropdownMenuShortcut(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -418,13 +418,13 @@ function DropdownMenuShortcut(props: {
  * element; `onOpenChange` is called with `{ open }`, as the Ark UI part's.
  */
 function DropdownMenuSub(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
   return (
@@ -441,13 +441,13 @@ function DropdownMenuSub(props: {
 function DropdownMenuSubContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -485,11 +485,11 @@ function DropdownMenuSubContent(props: {
 }
 
 function DropdownMenuSubTrigger(props: {
-  inset?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  inset?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "inset", "asChild", "class", "sx", "children")
@@ -523,10 +523,10 @@ function DropdownMenuSubTrigger(props: {
 }
 
 function DropdownMenuTrigger(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

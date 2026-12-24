@@ -6,8 +6,8 @@ import { timeline } from "../../../../styles/timeline.styles"
 defineOptions({ inheritAttrs: false })
 
 const { orientation = "vertical", align = "start" } = defineProps<{
-  orientation?: "vertical" | "horizontal"
-  align?: "start" | "alternate"
+  orientation?: "vertical" | "horizontal" | undefined
+  align?: "start" | "alternate" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

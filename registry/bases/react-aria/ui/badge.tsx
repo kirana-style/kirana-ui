@@ -13,8 +13,10 @@ function Badge({
   ...props
 }: Omit<React.ComponentProps<"span">, "className"> &
   BadgeVariants & {
-    sx?: Sx
-    render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
+    sx?: Sx | undefined
+    render?:
+      | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactNode)
+      | undefined
   }) {
   const own = {
     "data-slot": "badge",

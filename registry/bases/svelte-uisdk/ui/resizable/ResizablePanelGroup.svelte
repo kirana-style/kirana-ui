@@ -24,12 +24,12 @@
     children,
     ...rest
   }: {
-    panels?: PanelEntry[]
-    defaultSize?: number[]
-    orientation?: "horizontal" | "vertical"
-    onResize?: (details: { size: number[] }) => void
-    class?: ClassValue | null
-    children?: Snippet
+    panels?: PanelEntry[] | undefined
+    defaultSize?: number[] | undefined
+    orientation?: "horizontal" | "vertical" | undefined
+    onResize?: ((details: { size: number[] }) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

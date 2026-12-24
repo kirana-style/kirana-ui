@@ -13,9 +13,9 @@ function NavigationMenu({
   ...props
 }: Omit<NavigationMenuPrimitive.Root.Props, "className"> &
   Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & {
-    sx?: Sx
+    sx?: Sx | undefined
     /** Merged over the popup's own style, on the popup the open content is shown in. */
-    popupSx?: Sx
+    popupSx?: Sx | undefined
   }) {
   return (
     <NavigationMenuPrimitive.Root
@@ -35,7 +35,7 @@ function NavigationMenuList({
 }: Omit<
   React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
@@ -51,7 +51,7 @@ function NavigationMenuItem({
 }: Omit<
   React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Item>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
@@ -71,7 +71,9 @@ function NavigationMenuTrigger({
   sx,
   children,
   ...props
-}: Omit<NavigationMenuPrimitive.Trigger.Props, "className"> & { sx?: Sx }) {
+}: Omit<NavigationMenuPrimitive.Trigger.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
@@ -95,7 +97,9 @@ function NavigationMenuTrigger({
 function NavigationMenuContent({
   sx,
   ...props
-}: Omit<NavigationMenuPrimitive.Content.Props, "className"> & { sx?: Sx }) {
+}: Omit<NavigationMenuPrimitive.Content.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
@@ -114,9 +118,9 @@ function NavigationMenuPositioner({
   alignOffset = 0,
   ...props
 }: Omit<NavigationMenuPrimitive.Positioner.Props, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
   /** Merged over the popup's own style. */
-  popupSx?: Sx
+  popupSx?: Sx | undefined
 }) {
   return (
     <NavigationMenuPrimitive.Portal>
@@ -143,7 +147,9 @@ function NavigationMenuPositioner({
 function NavigationMenuLink({
   sx,
   ...props
-}: Omit<NavigationMenuPrimitive.Link.Props, "className"> & { sx?: Sx }) {
+}: Omit<NavigationMenuPrimitive.Link.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
@@ -159,7 +165,7 @@ function NavigationMenuIndicator({
 }: Omit<
   React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.Icon>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-indicator"

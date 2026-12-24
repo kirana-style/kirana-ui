@@ -18,7 +18,7 @@ const style = computed(() => ({
 }))
 const attach = (element: unknown) =>
   panel?.attach(
-    (element as { $el?: Element } | null)?.$el ??
+    (element as { $el?: Element | undefined } | null)?.$el ??
       (element as Element | undefined)
   )
 </script>

@@ -66,8 +66,10 @@ const styles = {
 export type MessageAnimatedMessage = {
   id: string
   role: string
-  text?: string
-  parts?: ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+  text?: string | undefined
+  parts?:
+    | ReadonlyArray<{ type: string; text?: unknown; content?: unknown }>
+    | undefined
 }
 
 /** What a message shows: its text parts, and its reasoning (the AI SDK) or thinking (TanStack AI). */

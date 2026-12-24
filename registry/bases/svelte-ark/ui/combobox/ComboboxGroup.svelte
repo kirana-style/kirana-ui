@@ -16,10 +16,10 @@
     children,
     ...rest
   }: {
-    items?: readonly unknown[]
-    asChild?: ComboboxItemGroupProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    items?: readonly unknown[] | undefined
+    asChild?: ComboboxItemGroupProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

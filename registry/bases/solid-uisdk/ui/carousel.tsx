@@ -36,14 +36,14 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /** Embla's options that ui-sdk's carousel has under its own names. */
 export type CarouselOptions = {
-  align?: "start" | "center" | "end"
-  loop?: boolean
-  direction?: "ltr" | "rtl"
-  dragFree?: boolean
-  skipSnaps?: boolean
-  slidesToScroll?: number | "auto"
-  startIndex?: number
-  watchDrag?: boolean
+  align?: "start" | "center" | "end" | undefined
+  loop?: boolean | undefined
+  direction?: "ltr" | "rtl" | undefined
+  dragFree?: boolean | undefined
+  skipSnaps?: boolean | undefined
+  slidesToScroll?: number | "auto" | undefined
+  startIndex?: number | undefined
+  watchDrag?: boolean | undefined
 }
 
 /** An Embla plugin: Autoplay (`name: "autoplay"`) is read; the others are not run. */
@@ -98,7 +98,7 @@ function autoplayOf(plugins: readonly CarouselPlugin[] | undefined) {
   if (!plugin) return undefined
   const options = (plugin.options ?? {}) as {
     delay?: unknown
-    playOnInit?: boolean
+    playOnInit?: boolean | undefined
   }
   return {
     playing: options.playOnInit !== false,
@@ -108,13 +108,13 @@ function autoplayOf(plugins: readonly CarouselPlugin[] | undefined) {
 }
 
 function Carousel(props: {
-  opts?: CarouselOptions
-  plugins?: readonly CarouselPlugin[]
-  orientation?: "horizontal" | "vertical"
-  setApi?: (api: CarouselApi) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  opts?: CarouselOptions | undefined
+  plugins?: readonly CarouselPlugin[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  setApi?: ((api: CarouselApi) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ orientation: "horizontal" } as const, props)
@@ -248,9 +248,9 @@ function Carousel(props: {
  * shadcn/ui's box, and each page brings its slide's padding to the viewport's edge, out of view.
  */
 function CarouselContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -344,9 +344,9 @@ function CarouselContent(props: {
 }
 
 function CarouselItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -386,8 +386,8 @@ function CarouselStep(props: {
   variant: ButtonVariants["variant"]
   size: ButtonVariants["size"]
   own: Sx
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   children: JSX.Element
   rest: Record<string, unknown>
 }) {
@@ -416,10 +416,10 @@ function CarouselStep(props: {
 }
 
 function CarouselNext(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(
@@ -457,10 +457,10 @@ function CarouselNext(props: {
 }
 
 function CarouselPrevious(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults(

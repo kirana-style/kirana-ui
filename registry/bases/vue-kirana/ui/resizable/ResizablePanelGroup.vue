@@ -17,9 +17,13 @@ const {
   defaultSize,
   orientation = "horizontal",
 } = defineProps<{
-  panels: readonly { id: string; minSize?: number; maxSize?: number }[]
-  defaultSize?: readonly number[]
-  orientation?: "horizontal" | "vertical"
+  panels: readonly {
+    id: string
+    minSize?: number | undefined
+    maxSize?: number | undefined
+  }[]
+  defaultSize?: readonly number[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
 }>()
 const { sx, attrs } = useSx()
 // Inside another group's panel: the outer group's sizes are there to find.

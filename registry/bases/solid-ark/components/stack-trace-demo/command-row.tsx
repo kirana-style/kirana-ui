@@ -18,8 +18,8 @@ import type { ToolPart } from "./types"
 export function CommandRow(props: {
   part: ToolPart
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, ["part", "streaming", "sx", "class"])
   const styles = {

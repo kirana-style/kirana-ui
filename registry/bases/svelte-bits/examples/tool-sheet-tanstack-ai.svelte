@@ -64,8 +64,8 @@
     "name" | "input" | "output"
   > & {
     name: "readFile"
-    input?: { path: string }
-    output?: { path: string; content: string }
+    input?: { path: string } | undefined
+    output?: { path: string; content: string } | undefined
   }
 
   const isReadFile = (part: UIMessage["parts"][number]): part is ReadFilePart =>

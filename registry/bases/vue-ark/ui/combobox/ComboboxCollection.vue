@@ -3,7 +3,9 @@ import { inject } from "vue"
 
 import { COMBOBOX_GROUP } from "./context"
 
-defineSlots<{ default?: (props: { item: any; index: number }) => unknown }>()
+defineSlots<{
+  default?: ((props: { item: any; index: number }) => unknown) | undefined
+}>()
 const items = inject(COMBOBOX_GROUP, undefined)
 </script>
 

@@ -7,7 +7,9 @@ import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "../../../lib/sx"
 import { drawer } from "../../../styles/drawer.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 type DrawerContextProps = {
   hasSnapPoints: boolean
@@ -35,7 +37,7 @@ function Drawer({
   swipeDirection = "down",
   ...props
 }: DrawerPrimitive.Root.Props & {
-  showSwipeHandle?: boolean
+  showSwipeHandle?: boolean | undefined
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   const contextValue = React.useMemo(
@@ -71,7 +73,9 @@ function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
 function DrawerOverlay({
   sx,
   ...props
-}: Omit<DrawerPrimitive.Backdrop.Props, "className"> & { sx?: Sx }) {
+}: Omit<DrawerPrimitive.Backdrop.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <DrawerPrimitive.Backdrop
       data-slot="drawer-overlay"
@@ -96,7 +100,7 @@ function DrawerContent({
   sx,
   children,
   ...props
-}: Omit<DrawerPrimitive.Popup.Props, "className"> & { sx?: Sx }) {
+}: Omit<DrawerPrimitive.Popup.Props, "className"> & { sx?: Sx | undefined }) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeDirection } = useDrawer()
   const swipeAxis =
     swipeDirection === "down" || swipeDirection === "up" ? "y" : "x"
@@ -142,7 +146,7 @@ function DrawerFooter({ sx, ...props }: El) {
 function DrawerTitle({
   sx,
   ...props
-}: Omit<DrawerPrimitive.Title.Props, "className"> & { sx?: Sx }) {
+}: Omit<DrawerPrimitive.Title.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
@@ -155,7 +159,9 @@ function DrawerTitle({
 function DrawerDescription({
   sx,
   ...props
-}: Omit<DrawerPrimitive.Description.Props, "className"> & { sx?: Sx }) {
+}: Omit<DrawerPrimitive.Description.Props, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"

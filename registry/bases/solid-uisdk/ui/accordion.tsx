@@ -20,14 +20,14 @@ import { IconPlaceholder } from "./icon-placeholder"
  * `onValueChange` called with `{ value }`. A closed panel leaves the page, as Base UI's does.
  */
 function Accordion(props: {
-  multiple?: boolean
-  defaultValue?: string[]
-  value?: string[]
-  onValueChange?: (details: { value: string[] }) => void
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  multiple?: boolean | undefined
+  defaultValue?: string[] | undefined
+  value?: string[] | undefined
+  onValueChange?: ((details: { value: string[] }) => void) | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "onValueChange", "asChild", "class", "sx")
@@ -45,10 +45,10 @@ function Accordion(props: {
 
 /** ui-sdk's panel, its height Base UI's `--accordion-panel-height`, held by the inner part. */
 function AccordionContent(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -76,11 +76,11 @@ function AccordionContent(props: {
 
 function AccordionItem(props: {
   value: string
-  disabled?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  disabled?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -97,9 +97,9 @@ function AccordionItem(props: {
 
 /** ui-sdk's header (an `h3`) around the trigger, as Base UI's. */
 function AccordionTrigger(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

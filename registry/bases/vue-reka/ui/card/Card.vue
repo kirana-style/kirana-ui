@@ -5,7 +5,9 @@ import { card } from "../../../../styles/card.styles"
 
 defineOptions({ inheritAttrs: false })
 
-withDefaults(defineProps<{ size?: "default" | "sm" }>(), { size: "default" })
+withDefaults(defineProps<{ size?: "default" | "sm" | undefined }>(), {
+  size: "default",
+})
 
 const { sx, attrs } = useSx()
 </script>

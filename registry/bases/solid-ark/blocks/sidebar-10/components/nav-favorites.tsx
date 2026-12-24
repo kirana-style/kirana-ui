@@ -29,8 +29,8 @@ export function NavFavorites(props: {
     url: string
     emoji: string
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["favorites", "class", "sx"])

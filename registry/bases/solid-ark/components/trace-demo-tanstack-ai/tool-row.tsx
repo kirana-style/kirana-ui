@@ -16,12 +16,12 @@ import type { ToolPart, ToolResultPart } from "./types"
 
 export function ToolRow(props: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local] = splitProps(props, [
     "part",

@@ -47,11 +47,13 @@ const { items } = defineProps<{
       phosphor: string
       remixicon: string
     }
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
 }>()
 </script>

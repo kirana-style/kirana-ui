@@ -4,7 +4,7 @@
   let {
     children
   }: {
-    children?: Snippet
+    children?: Snippet | undefined
   } = $props()
 
   // Upstream's portal around the content. The content here teleports itself to `<body>`, so this only

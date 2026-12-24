@@ -17,8 +17,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * "Remove" and the file's name.
  */
 const { variant = "ghost", size = "icon-xs" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

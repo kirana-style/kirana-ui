@@ -14,7 +14,7 @@ type ButtonProps = Omit<
   React.ComponentProps<typeof ButtonPrimitive>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx }
+  ButtonVariants & { sx?: Sx | undefined }
 
 /**
  * Wraps each run of text so it is trimmed to its capitals; icons and elements pass through.

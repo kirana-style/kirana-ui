@@ -36,14 +36,14 @@
     hugeicons: string
     phosphor: string
     remixicon: string
-    }
-    isActive?: boolean
+    } | undefined
+    isActive?: boolean | undefined
     items?: {
     title: string
     url: string
+    }[] | undefined
     }[]
-    }[]
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

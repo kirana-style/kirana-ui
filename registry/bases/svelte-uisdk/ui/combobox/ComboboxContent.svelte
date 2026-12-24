@@ -23,14 +23,14 @@
     children,
     ...rest
   }: {
-    side?: BaseSide
-    sideOffset?: number
-    align?: "start" | "center" | "end"
-    alignOffset?: number
+    side?: BaseSide | undefined
+    sideOffset?: number | undefined
+    align?: "start" | "center" | "end" | undefined
+    alignOffset?: number | undefined
     /** Base UI's anchor (`useComboboxAnchor`'s); without it, the chips, the input's group or the trigger. */
-    anchor?: { current: HTMLElement | null } | HTMLElement | null
-    class?: ClassValue | null
-    children?: Snippet
+    anchor?: { current: HTMLElement | null } | HTMLElement | null | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

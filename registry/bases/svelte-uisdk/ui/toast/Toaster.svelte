@@ -22,8 +22,8 @@
     class: className,
     ...rest
   }: {
-    limit?: number
-    class?: ClassValue | null
+    limit?: number | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

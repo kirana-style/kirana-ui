@@ -20,18 +20,18 @@
     children,
     ...rest
   }: {
-    side?: Side
-    sideOffset?: number
-    align?: "start" | "center" | "end"
-    alignOffset?: number
+    side?: Side | undefined
+    sideOffset?: number | undefined
+    align?: "start" | "center" | "end" | undefined
+    alignOffset?: number | undefined
     anchor?: unknown
-    class?: ClassValue | null
-    children?: Snippet
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 
   const element = $derived(
-    (anchor as { current?: HTMLElement | null } | undefined)?.current ?? undefined
+    (anchor as { current?: HTMLElement | null | undefined } | undefined)?.current ?? undefined
   )
 </script>
 

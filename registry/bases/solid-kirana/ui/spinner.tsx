@@ -5,8 +5,8 @@ import { IconPlaceholder } from "./icon-placeholder"
 import type { Sx } from "@kirana-style/core"
 
 function Spinner(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

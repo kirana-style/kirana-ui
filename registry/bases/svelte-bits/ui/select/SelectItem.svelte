@@ -25,10 +25,10 @@
     ...rest
   }: {
     item?: unknown
-    value?: string | null
-    disabled?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | null | undefined
+    disabled?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 
@@ -36,7 +36,7 @@
   const own = $derived(
     value !== undefined
       ? value
-      : ((item as { value?: string | null } | undefined)?.value ?? null)
+      : ((item as { value?: string | null | undefined } | undefined)?.value ?? null)
   )
   // Read from the markup, the item registers once its text is in the page (Svelte's children are
   // a snippet, which cannot be read before it renders).

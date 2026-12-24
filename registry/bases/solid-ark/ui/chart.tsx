@@ -41,11 +41,11 @@ type Theme = "light" | "dark"
 export type ChartConfig = Record<
   string,
   {
-    label?: string
-    icon?: Component
+    label?: string | undefined
+    icon?: Component | undefined
   } & (
-    | { color?: string; theme?: never }
-    | { color?: never; theme: Record<Theme, string> }
+    | { color?: string | undefined; theme?: undefined }
+    | { color?: undefined; theme: Record<Theme, string> }
   )
 >
 
@@ -61,16 +61,16 @@ function ChartContainer(props: {
   // `any`: a caller's definition is of its own data, which `unknown` would refuse.
   // oxlint-disable-next-line no-explicit-any
   definition: DomChartDefinition<any, any, any>
-  aspectRatio?: number
-  height?: number
-  initialWidth?: number
+  aspectRatio?: number | undefined
+  height?: number | undefined
+  initialWidth?: number | undefined
   ariaLabel: string
   /** The tooltip's body: a `ChartTooltipContent`. */
-  tooltip?: JSX.Element
+  tooltip?: JSX.Element | undefined
   /** The legend under the chart: a `ChartLegendContent`. */
-  legend?: JSX.Element
-  class?: string
-  sx?: Sx
+  legend?: JSX.Element | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -171,12 +171,12 @@ function ChartContainer(props: {
 }
 
 function ChartLegendContent(props: {
-  hideIcon?: boolean
-  verticalAlign?: "top" | "bottom"
+  hideIcon?: boolean | undefined
+  verticalAlign?: "top" | "bottom" | undefined
   /** The series to list, in order; by default every config entry with a colour. */
-  keys?: readonly string[]
-  class?: string
-  sx?: Sx
+  keys?: readonly string[] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -226,43 +226,51 @@ function ChartLegendContent(props: {
 }
 
 function ChartTooltipContent(props: {
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  indicator?: "line" | "dot" | "dashed"
+  hideLabel?: boolean | undefined
+  hideIndicator?: boolean | undefined
+  indicator?: "line" | "dot" | "dashed" | undefined
   /** The heading; by default the focused category, or its config label. */
-  label?: string
-  labelFormatter?: (label: string, points: readonly ChartPoint[]) => string
+  label?: string | undefined
+  labelFormatter?:
+    | ((label: string, points: readonly ChartPoint[]) => string)
+    | undefined
   /**
    * A row's text, in place of its indicator, name and value, given the value, the series' key, the
    * point, its index and its datum; for markup, `row` takes the same.
    */
-  formatter?: (
-    value: ChartValue,
-    name: string,
-    point: ChartPoint,
-    index: number,
-    datum: unknown
-  ) => string
+  formatter?:
+    | ((
+        value: ChartValue,
+        name: string,
+        point: ChartPoint,
+        index: number,
+        datum: unknown
+      ) => string)
+    | undefined
   /** One indicator colour for every row, instead of each series' own. */
-  color?: string
-  nameKey?: string
-  labelKey?: string
-  labelSx?: StyleHandle
+  color?: string | undefined
+  nameKey?: string | undefined
+  labelKey?: string | undefined
+  labelSx?: StyleHandle | undefined
   /** A row's markup, in place of its indicator, name and value; given what `formatter` is. */
-  row?: (row: {
-    value: ChartValue
-    name: string
-    point: ChartPoint
-    index: number
-    datum: unknown
-  }) => JSX.Element
+  row?:
+    | ((row: {
+        value: ChartValue
+        name: string
+        point: ChartPoint
+        index: number
+        datum: unknown
+      }) => JSX.Element)
+    | undefined
   /**
    * The rows to show instead of the focused points: every series at the focused category, say,
    * for a chart that focuses one bar, the focused one marked `active`.
    */
-  rows?: (points: readonly ChartPoint[]) => readonly ChartTooltipRow[]
-  class?: string
-  sx?: Sx
+  rows?:
+    | ((points: readonly ChartPoint[]) => readonly ChartTooltipRow[])
+    | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

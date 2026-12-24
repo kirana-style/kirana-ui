@@ -6,7 +6,7 @@ import { field } from "../../../../styles/field.styles"
 defineOptions({ inheritAttrs: false })
 
 const { orientation = "vertical" } = defineProps<{
-  orientation?: "vertical" | "horizontal" | "responsive"
+  orientation?: "vertical" | "horizontal" | "responsive" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

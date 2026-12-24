@@ -10,9 +10,9 @@
     children,
     ...rest
   }: {
-    variant?: TimelineMarkerVariants["variant"]
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: TimelineMarkerVariants["variant"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

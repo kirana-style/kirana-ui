@@ -15,10 +15,10 @@
 
   /** A step: a line, or a collapsible line when it has `content` to show. */
   let { title, status, defaultOpen, content, children }: { title: string
-    status?: Status
-    defaultOpen?: boolean
+    status?: Status | undefined
+    defaultOpen?: boolean | undefined
     content: boolean
-    children?: Snippet } = $props()
+    children?: Snippet | undefined } = $props()
 </script>
 
 {#if content}

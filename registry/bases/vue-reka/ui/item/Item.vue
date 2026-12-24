@@ -13,9 +13,9 @@ const {
   size = "default",
   asChild = false,
 } = defineProps<{
-  variant?: ItemVariants["variant"]
-  size?: ItemVariants["size"]
-  asChild?: boolean
+  variant?: ItemVariants["variant"] | undefined
+  size?: ItemVariants["size"] | undefined
+  asChild?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

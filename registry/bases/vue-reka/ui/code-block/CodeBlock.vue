@@ -6,8 +6,8 @@ import { codeBlock } from "../../../../styles/code-block.styles"
 defineOptions({ inheritAttrs: false })
 
 const { variant = "default", size = "default" } = defineProps<{
-  variant?: "default" | "destructive"
-  size?: "default" | "sm"
+  variant?: "default" | "destructive" | undefined
+  size?: "default" | "sm" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

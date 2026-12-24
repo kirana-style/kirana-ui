@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    asChild?: NavigationMenuIndicatorProps["asChild"]
-    class?: ClassValue | null
+    asChild?: NavigationMenuIndicatorProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

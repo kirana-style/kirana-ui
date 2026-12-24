@@ -15,15 +15,15 @@ const KeepPanel = createContext<(() => boolean) | null>(null)
  * panel leaves the page, as Base UI's does, unless `unmountOnExit` is `false`.
  */
 function Collapsible(props: {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  lazyMount?: boolean
-  unmountOnExit?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultOpen?: boolean | undefined
+  open?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  lazyMount?: boolean | undefined
+  unmountOnExit?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -58,11 +58,11 @@ function Collapsible(props: {
 
 function CollapsibleContent(props: {
   /** In the page while closed, `hidden`, as Base UI's panel with its `keepMounted`. */
-  keepMounted?: boolean
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  keepMounted?: boolean | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "keepMounted", "asChild", "class", "sx", "children")
@@ -85,10 +85,10 @@ function CollapsibleContent(props: {
  * caller's own props, so a button it draws submits no form.
  */
 function CollapsibleTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

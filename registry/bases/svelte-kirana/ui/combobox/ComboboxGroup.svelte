@@ -13,9 +13,9 @@
     children,
     ...rest
   }: {
-    items?: readonly unknown[]
-    class?: ClassValue | null
-    children?: Snippet
+    items?: readonly unknown[] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

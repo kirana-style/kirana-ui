@@ -11,10 +11,10 @@
     children,
     ...rest
   }: {
-    orientation?: "vertical" | "horizontal"
-    align?: "start" | "alternate"
-    class?: ClassValue | null
-    children?: Snippet
+    orientation?: "vertical" | "horizontal" | undefined
+    align?: "start" | "alternate" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -14,12 +14,12 @@ type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
  * `onPressedChange(pressed)`, which Kirana Primitives' callback is (its details come second).
  */
 function Toggle(props: {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {

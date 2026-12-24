@@ -8,7 +8,7 @@ import { codeBlock } from "../../../../styles/code-block.styles"
 defineOptions({ inheritAttrs: false })
 
 const { variant = "default" } = defineProps<{
-  variant?: "default" | "added" | "removed" | "highlighted"
+  variant?: "default" | "added" | "removed" | "highlighted" | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

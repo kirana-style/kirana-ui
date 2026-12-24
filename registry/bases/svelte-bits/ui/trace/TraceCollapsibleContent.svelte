@@ -14,9 +14,9 @@
     children,
     ...rest
   }: {
-    keepMounted?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    keepMounted?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

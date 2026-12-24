@@ -14,7 +14,7 @@ import { sonner } from "../../../styles/sonner.styles"
  */
 function Toaster(
   props: Omit<ComponentProps<typeof Sonner>, "class" | "className"> & {
-    sx?: Sx
+    sx?: Sx | undefined
   }
 ) {
   const [local, rest] = splitProps(props, ["theme", "sx"])

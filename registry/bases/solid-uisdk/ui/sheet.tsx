@@ -25,13 +25,13 @@ import { IconPlaceholder } from "./icon-placeholder"
  * body, as Base UI's portal puts it.
  */
 function Sheet(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
   return (
@@ -48,10 +48,10 @@ function Sheet(props: {
 }
 
 function SheetClose(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -70,11 +70,11 @@ function SheetClose(props: {
 }
 
 function SheetContent(props: {
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: "top" | "right" | "bottom" | "left" | undefined
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "side", "showCloseButton", "class", "sx", "children")
@@ -126,9 +126,9 @@ function SheetContent(props: {
 }
 
 function SheetDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -146,9 +146,9 @@ function SheetDescription(props: {
 }
 
 function SheetFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -164,9 +164,9 @@ function SheetFooter(props: {
 }
 
 function SheetHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -182,9 +182,9 @@ function SheetHeader(props: {
 }
 
 function SheetOverlay(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -201,9 +201,9 @@ function SheetOverlay(props: {
 }
 
 function SheetTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -221,10 +221,10 @@ function SheetTitle(props: {
 }
 
 function SheetTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

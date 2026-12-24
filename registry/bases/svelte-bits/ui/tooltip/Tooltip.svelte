@@ -17,11 +17,11 @@
     children,
     ...rest
   }: {
-    open?: boolean
-    defaultOpen?: boolean
-    openDelay?: number
-    onOpenChange?: (details: { open: boolean }) => void
-    children?: Snippet
+    open?: boolean | undefined
+    defaultOpen?: boolean | undefined
+    openDelay?: number | undefined
+    onOpenChange?: ((details: { open: boolean }) => void) | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

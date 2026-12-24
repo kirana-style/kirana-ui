@@ -18,9 +18,9 @@
     children: render,
     ...rest
   }: {
-    placeholder?: string
-    class?: ClassValue | null
-    children?: Snippet<[{ value: string[]; items: Entry[] }]>
+    placeholder?: string | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet<[{ value: string[]; items: Entry[] }]> | undefined
     [attribute: string]: unknown
   } = $props()
 

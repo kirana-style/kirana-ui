@@ -39,7 +39,7 @@ function RatingItem({
   children = <Star />,
   ...props
 }: Omit<React.ComponentProps<typeof RatingPrimitive.Item>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <RatingPrimitive.Item
@@ -62,7 +62,7 @@ function Rating({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof RatingPrimitive.Root>, "className"> &
-  RatingVariants & { sx?: Sx }) {
+  RatingVariants & { sx?: Sx | undefined }) {
   return (
     <RatingPrimitive.Root
       data-slot="rating"

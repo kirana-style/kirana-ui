@@ -31,14 +31,16 @@ export function NavMain(props: {
       phosphor: string
       remixicon: string
     }
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["items", "class", "sx"])

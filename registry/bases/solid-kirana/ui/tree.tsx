@@ -18,8 +18,8 @@ const TreeBranchContext = createContext<Accessor<boolean>>(() => false)
  */
 function Tree<Value = unknown>(
   props: Omit<RootProps<Value>, "class" | "render"> & {
-    class?: string
-    sx?: Sx
+    class?: string | undefined
+    sx?: Sx | undefined
   }
 ) {
   const rest = omit(props, "class", "sx")
@@ -34,13 +34,13 @@ function Tree<Value = unknown>(
 
 function TreeItem(props: {
   value: unknown
-  branch?: boolean
-  disabled?: boolean
-  loading?: boolean
-  label?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  branch?: boolean | undefined
+  disabled?: boolean | undefined
+  loading?: boolean | undefined
+  label?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "branch", "class", "sx")
@@ -61,9 +61,9 @@ function TreeItem(props: {
  * children: an icon and the `TreeItemText`.
  */
 function TreeItemContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const branch = useContext(TreeBranchContext)
@@ -99,9 +99,9 @@ function TreeItemContent(props: {
 
 /** The chevron that turns while its branch is open. Without children it draws a chevron. */
 function TreeItemIndicator(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -125,9 +125,9 @@ function TreeItemIndicator(props: {
 }
 
 function TreeItemText(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -141,10 +141,10 @@ function TreeItemText(props: {
 }
 
 function TreeGroup(props: {
-  keepMounted?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  keepMounted?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")

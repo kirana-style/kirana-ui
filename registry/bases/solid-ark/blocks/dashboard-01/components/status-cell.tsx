@@ -7,8 +7,8 @@ import type { Sx } from "@kirana-style/core"
 
 export function StatusCell(props: {
   status: string
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["status", "class", "sx"])

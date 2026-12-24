@@ -18,12 +18,12 @@ const {
   orientation = "horizontal",
   disabled,
 } = defineProps<{
-  defaultValue?: number | number[]
-  modelValue?: number | number[]
-  min?: number
-  max?: number
-  orientation?: "horizontal" | "vertical"
-  disabled?: boolean
+  defaultValue?: number | number[] | undefined
+  modelValue?: number | number[] | undefined
+  min?: number | undefined
+  max?: number | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  disabled?: boolean | undefined
 }>()
 const emit = defineEmits<{ "update:modelValue": [value: number | number[]] }>()
 const { sx, attrs } = useSx()

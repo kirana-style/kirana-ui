@@ -21,7 +21,7 @@ function Command({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CommandPrimitive
@@ -40,10 +40,10 @@ function CommandDialog({
   showCloseButton = false,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
-  title?: string
-  description?: string
-  sx?: Sx
-  showCloseButton?: boolean
+  title?: string | undefined
+  description?: string | undefined
+  sx?: Sx | undefined
+  showCloseButton?: boolean | undefined
   children: React.ReactNode
 }) {
   return (
@@ -66,7 +66,7 @@ function CommandInput({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.Input>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
@@ -95,7 +95,7 @@ function CommandList({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.List>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CommandPrimitive.List
@@ -110,7 +110,7 @@ function CommandEmpty({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.Empty>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CommandPrimitive.Empty
@@ -125,7 +125,7 @@ function CommandGroup({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.Group>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CommandPrimitive.Group
@@ -142,7 +142,7 @@ function CommandSeparator({
 }: Omit<
   React.ComponentProps<typeof CommandPrimitive.Separator>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
@@ -157,7 +157,7 @@ function CommandItem({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.Item>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <CommandPrimitive.Item
@@ -181,7 +181,7 @@ function CommandItem({
 function CommandShortcut({
   sx,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
   return (
     <span data-slot="command-shortcut" {...props} sx={[command.shortcut, sx]} />
   )

@@ -4,9 +4,9 @@ import { separator } from "../../../styles/separator.styles"
 import type { Sx } from "@kirana-style/core"
 
 function Separator(props: {
-  orientation?: "horizontal" | "vertical"
-  class?: string
-  sx?: Sx
+  orientation?: "horizontal" | "vertical" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

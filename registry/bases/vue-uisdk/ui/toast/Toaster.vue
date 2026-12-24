@@ -17,7 +17,7 @@ import { toaster } from "./toast"
 
 defineOptions({ inheritAttrs: false })
 
-const { limit = 3 } = defineProps<{ limit?: number }>()
+const { limit = 3 } = defineProps<{ limit?: number | undefined }>()
 const { sx, attrs } = useSx()
 
 /** The types that draw an icon, as React's `ToastIcon`. */

@@ -11,11 +11,11 @@ function NativeSelect(
     JSX.SelectHTMLAttributes<HTMLSelectElement>,
     "class" | "value" | "size"
   > & {
-    value?: string
-    size?: "sm" | "default"
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    value?: string | undefined
+    size?: "sm" | "default" | undefined
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = withDefaults({ size: "default" } as const, props)
@@ -51,9 +51,9 @@ function NativeSelect(
 }
 
 function NativeSelectOptGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -70,9 +70,9 @@ function NativeSelectOptGroup(props: {
 }
 
 function NativeSelectOption(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

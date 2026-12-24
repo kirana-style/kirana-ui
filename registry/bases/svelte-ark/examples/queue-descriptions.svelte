@@ -20,7 +20,7 @@
     }),
   }
 
-  const todos: { title: string; description?: string; done: boolean }[] = [
+  const todos: { title: string; description?: string | undefined; done: boolean }[] = [
     {
       title: "Write the migration guide",
       description: "Cover the renamed props and the new data attributes.",

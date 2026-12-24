@@ -35,11 +35,13 @@ const { items } = defineProps<{
     title: string
     url: string
     icon?: unknown
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
 }>()
 const { isMobile } = useSidebar()

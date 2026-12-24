@@ -16,9 +16,9 @@
     class: className,
     ...rest
   }: {
-    orientation?: "vertical" | "horizontal"
-    asChild?: ScrollAreaScrollbarProps["asChild"]
-    class?: ClassValue | null
+    orientation?: "vertical" | "horizontal" | undefined
+    asChild?: ScrollAreaScrollbarProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

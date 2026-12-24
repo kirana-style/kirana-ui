@@ -3,7 +3,7 @@ import type { UIMessage } from "@tanstack/ai-svelte"
 export type Test = {
   name: string
   status: "passed" | "failed" | "skipped"
-  error?: string
+  error?: string | undefined
 }
 
 export type Part = UIMessage["parts"][number]
@@ -16,8 +16,8 @@ export type ToolPart = Omit<
   "name" | "input" | "output"
 > & {
   name: "runTests"
-  input?: { command: string }
-  output?: { suites: { name: string; tests: Test[] }[] }
+  input?: { command: string } | undefined
+  output?: { suites: { name: string; tests: Test[] }[] } | undefined
 }
 
 export const isRunTests = (part: Part): part is ToolPart =>

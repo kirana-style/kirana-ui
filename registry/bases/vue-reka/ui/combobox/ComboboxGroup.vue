@@ -7,7 +7,7 @@ import { COMBOBOX_GROUP, useCombobox } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { items } = defineProps<{ items?: readonly unknown[] }>()
+const { items } = defineProps<{ items?: readonly unknown[] | undefined }>()
 const { sx, attrs } = useSx()
 const { filter } = useCombobox()
 provide(

@@ -7,7 +7,7 @@ import { COMMAND_GROUP, useCommand } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { heading } = defineProps<{ heading?: string }>()
+const { heading } = defineProps<{ heading?: string | undefined }>()
 const { sx, attrs } = useSx()
 const { groupVisible } = useCommand()
 const group = Symbol("group")

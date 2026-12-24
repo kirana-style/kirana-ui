@@ -87,7 +87,7 @@ export default function DrawerDialogDemo() {
   )
 }
 
-function ProfileForm({ sx }: { sx?: Sx }) {
+function ProfileForm({ sx }: { sx?: Sx | undefined }) {
   return (
     <form sx={[styles.form, sx]}>
       <div sx={styles.field}>

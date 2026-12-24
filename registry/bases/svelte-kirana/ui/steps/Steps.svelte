@@ -21,12 +21,12 @@
     children,
     ...rest
   }: {
-    step?: number
-    defaultStep?: number
-    onStepChange?: (step: number, details: ChangeDetails) => void
-    orientation?: Orientation
-    class?: ClassValue | null
-    children?: Snippet
+    step?: number | undefined
+    defaultStep?: number | undefined
+    onStepChange?: ((step: number, details: ChangeDetails) => void) | undefined
+    orientation?: Orientation | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

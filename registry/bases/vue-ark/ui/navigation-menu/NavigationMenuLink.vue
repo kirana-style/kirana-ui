@@ -7,9 +7,9 @@ import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 defineOptions({ inheritAttrs: false })
 
 const { asChild = false, active = false } = defineProps<{
-  asChild?: boolean
+  asChild?: boolean | undefined
   /** Base UI's: the current page's link. */
-  active?: boolean
+  active?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

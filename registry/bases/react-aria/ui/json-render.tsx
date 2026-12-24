@@ -112,7 +112,11 @@ import { Tooltip, TooltipTrigger } from "./tooltip"
 /** The catalog a model composes from: `catalog.prompt()` is its system prompt. */
 export const catalog = defineCatalog(schema, { components, actions: {} })
 
-type Check = { type: string; message: string; args?: Record<string, unknown> }
+type Check = {
+  type: string
+  message: string
+  args?: Record<string, unknown> | undefined
+}
 
 /**
  * A value bound to json-render's state when the spec binds it (`bindings[prop]`), else the
@@ -919,7 +923,7 @@ function JsonRender({
   ...provider
 }: Omit<JSONUIProviderProps, "registry" | "children"> & {
   spec: Spec | null
-  loading?: boolean
+  loading?: boolean | undefined
 }) {
   return (
     <JSONUIProvider

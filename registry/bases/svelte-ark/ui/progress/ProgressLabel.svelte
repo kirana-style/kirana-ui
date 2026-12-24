@@ -14,9 +14,9 @@
     children,
     ...rest
   }: {
-    asChild?: ProgressLabelProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: ProgressLabelProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -31,10 +31,10 @@
     ...rest
   }: {
     item?: unknown
-    value?: string | null
-    disabled?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | null | undefined
+    disabled?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

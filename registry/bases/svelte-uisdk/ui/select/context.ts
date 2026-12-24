@@ -8,7 +8,7 @@ import { getContext, setContext } from "svelte"
 export type Entry = {
   label: string
   value: string | null
-  disabled?: boolean
+  disabled?: boolean | undefined
   [field: string]: any
 }
 

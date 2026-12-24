@@ -24,9 +24,9 @@ const {
   min = 0,
   max = 100,
 } = defineProps<{
-  defaultValue?: number | number[]
-  min?: number
-  max?: number
+  defaultValue?: number | number[] | undefined
+  min?: number | undefined
+  max?: number | undefined
 }>()
 const value = defineModel<number | number[] | undefined>({ default: undefined })
 const thumbs = computed(() => {

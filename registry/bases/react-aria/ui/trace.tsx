@@ -10,12 +10,14 @@ import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import { trace } from "../../../styles/trace.styles"
 
-type Span = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type Span = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function Trace({
   sx,
   ...props
-}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }) {
+}: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
   return <div data-slot="trace" {...props} sx={[trace.root, sx]} />
 }
 
@@ -23,7 +25,7 @@ function TraceLine({
   sx,
   status,
   ...props
-}: Span & { status?: "running" | "error" | "pending" }) {
+}: Span & { status?: "running" | "error" | "pending" | undefined }) {
   return (
     <span
       data-slot="trace-line"
@@ -65,7 +67,7 @@ function TraceCollapsible({
 }: Omit<
   React.ComponentProps<typeof Collapsible>,
   "isExpanded" | "className" | "style"
-> & { sx?: Sx } & (
+> & { sx?: Sx | undefined } & (
     | { isExpanded?: undefined }
     | {
         isExpanded: boolean
@@ -88,8 +90,8 @@ function TraceCollapsibleTrigger({
   children,
   ...props
 }: Omit<ButtonProps, "className" | "children" | "slot" | "style"> & {
-  sx?: Sx
-  children?: React.ReactNode
+  sx?: Sx | undefined
+  children?: React.ReactNode | undefined
 }) {
   return (
     <ButtonPrimitive
@@ -120,8 +122,8 @@ function TraceCollapsibleContent({
   React.ComponentProps<typeof CollapsibleContent>,
   "className" | "children" | "style"
 > & {
-  sx?: Sx
-  children?: React.ReactNode
+  sx?: Sx | undefined
+  children?: React.ReactNode | undefined
 }) {
   return (
     <CollapsibleContent

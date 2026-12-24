@@ -17,11 +17,11 @@
     class: className,
     ...rest
   }: {
-    defaultChecked?: boolean
-    checked?: boolean | "indeterminate"
-    onCheckedChange?: (details: { checked: boolean | "indeterminate" }) => void
-    disabled?: boolean
-    class?: ClassValue | null
+    defaultChecked?: boolean | undefined
+    checked?: boolean | "indeterminate" | undefined
+    onCheckedChange?: ((details: { checked: boolean | "indeterminate" }) => void) | undefined
+    disabled?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -8,7 +8,7 @@ import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 defineOptions({ inheritAttrs: false })
 
 // Base UI's `value` is optional: one is made when it is not given.
-const { value = useId() } = defineProps<{ value?: string }>()
+const { value = useId() } = defineProps<{ value?: string | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

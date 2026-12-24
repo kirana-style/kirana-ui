@@ -27,16 +27,18 @@ type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
 /** What `toast.add` takes: Base UI's options. */
 export type ToastOptions = {
-  id?: string
-  title?: string
-  description?: string
-  type?: ToastType
+  id?: string | undefined
+  title?: string | undefined
+  description?: string | undefined
+  type?: ToastType | undefined
   /** Milliseconds before it closes; 0 keeps it open. */
-  timeout?: number
-  priority?: "low" | "high"
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
   /** Its action button: the label, and what a press does. */
-  actionProps?: { children: string; onClick?: () => void }
-  onClose?: () => void
+  actionProps?:
+    | { children: string; onClick?: (() => void) | undefined }
+    | undefined
+  onClose?: (() => void) | undefined
 }
 
 /** A promise's toast at each step: options, a description, or one read from the result. */
@@ -141,8 +143,8 @@ const groupStyle: JSX.CSSProperties = {
 
 /** Ark's toaster is the viewport; each toast its root, Base UI's content inside it. */
 function Toaster(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -156,7 +158,8 @@ function Toaster(props: {
       style={{ ...own().style, ...groupStyle }}
     >
       {(item) => {
-        const type = () => (item().meta as { type?: string } | undefined)?.type
+        const type = () =>
+          (item().meta as { type?: string | undefined } | undefined)?.type
         return (
           <ToastRoot
             data-slot="toast"

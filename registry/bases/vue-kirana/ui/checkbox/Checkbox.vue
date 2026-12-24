@@ -11,7 +11,9 @@ defineOptions({ inheritAttrs: false })
  * Kirana Primitives' checkbox, with Vue's Ark UI parts' props: `checked` and `v-model:checked` (`true`,
  * `false` or `"indeterminate"`), `default-checked`, and `checked-change` given `{ checked }`.
  */
-const { defaultChecked } = defineProps<{ defaultChecked?: boolean }>()
+const { defaultChecked } = defineProps<{
+  defaultChecked?: boolean | undefined
+}>()
 const checked = defineModel<boolean | "indeterminate" | undefined>("checked", {
   default: undefined,
 })

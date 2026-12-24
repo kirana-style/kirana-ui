@@ -13,8 +13,8 @@
     ...rest
   }: {
     index: number
-    asChild?: PinInputInputProps["asChild"]
-    class?: ClassValue | null
+    asChild?: PinInputInputProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

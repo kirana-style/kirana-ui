@@ -15,7 +15,9 @@ import DialogOverlay from "./DialogOverlay.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const { showCloseButton = true } = defineProps<{ showCloseButton?: boolean }>()
+const { showCloseButton = true } = defineProps<{
+  showCloseButton?: boolean | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

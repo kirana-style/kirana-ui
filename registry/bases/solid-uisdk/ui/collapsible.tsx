@@ -22,16 +22,16 @@ const KeepMounted = createContext<Accessor<boolean> | null>(null)
  * keeps it there, hidden: ui-sdk's panel's `keepMounted`. `lazyMount` is taken and not needed.
  */
 function Collapsible(props: {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  disabled?: boolean
-  lazyMount?: boolean
-  unmountOnExit?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultOpen?: boolean | undefined
+  open?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  disabled?: boolean | undefined
+  lazyMount?: boolean | undefined
+  unmountOnExit?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -59,11 +59,11 @@ function Collapsible(props: {
 
 function CollapsibleContent(props: {
   /** In the page while closed, `hidden`: its collapsible's `unmountOnExit={false}` by default. */
-  keepMounted?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  keepMounted?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "keepMounted", "asChild", "class", "sx")
@@ -81,10 +81,10 @@ function CollapsibleContent(props: {
 }
 
 function CollapsibleTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")

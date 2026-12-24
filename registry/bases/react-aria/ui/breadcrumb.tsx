@@ -22,7 +22,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 type El<T extends "nav" | "span"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function Breadcrumb({ sx, ...props }: El<"nav">) {
   return (
@@ -33,7 +33,7 @@ function Breadcrumb({ sx, ...props }: El<"nav">) {
 function BreadcrumbList<T extends object>({
   sx,
   ...props
-}: Omit<BreadcrumbsProps<T>, "className" | "style"> & { sx?: Sx }) {
+}: Omit<BreadcrumbsProps<T>, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <BreadcrumbsPrimitive
       data-slot="breadcrumb-list"
@@ -50,8 +50,8 @@ function BreadcrumbItem({
   separatorSx,
   ...props
 }: Omit<BreadcrumbProps, "className" | "style"> & {
-  sx?: Sx
-  separatorSx?: Sx
+  sx?: Sx | undefined
+  separatorSx?: Sx | undefined
 }) {
   return (
     <BreadcrumbPrimitive
@@ -87,7 +87,7 @@ function BreadcrumbItem({
 function BreadcrumbLink({
   sx,
   ...props
-}: Omit<LinkProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<LinkProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <LinkPrimitive
       data-slot="breadcrumb-link"

@@ -47,7 +47,7 @@ function DialogOverlay({
   children,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> & {
-  sx?: Sx
+  sx?: Sx | undefined
   children: React.ReactNode
 }) {
   return (
@@ -70,9 +70,9 @@ function Dialog({
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
-    sx?: Sx
+    sx?: Sx | undefined
     children: React.ReactNode
-    showCloseButton?: boolean
+    showCloseButton?: boolean | undefined
   }) {
   return (
     <DialogOverlay isDismissable={isDismissable} {...props}>
@@ -100,7 +100,9 @@ function Dialog({
   )
 }
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function DialogHeader({ sx, ...props }: El) {
   return <div data-slot="dialog-header" {...props} sx={[dialog.header, sx]} />
@@ -111,7 +113,7 @@ function DialogFooter({
   showCloseButton = false,
   children,
   ...props
-}: El & { showCloseButton?: boolean }) {
+}: El & { showCloseButton?: boolean | undefined }) {
   return (
     <div data-slot="dialog-footer" {...props} sx={[dialog.footer, sx]}>
       {children}
@@ -124,7 +126,7 @@ function DialogTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof Heading>, "slot" | "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Heading

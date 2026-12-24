@@ -10,7 +10,7 @@ import type { Sx } from "../../../lib/sx"
 import { steps } from "../../../styles/steps.styles"
 import { Button } from "./button"
 
-type Props<P> = Omit<P, "className"> & { sx?: Sx }
+type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 function Steps({
   sx,
@@ -47,7 +47,7 @@ function StepsItem({
   separator = true,
   ...props
 }: Props<React.ComponentProps<typeof StepsPrimitive.Item>> & {
-  separator?: boolean
+  separator?: boolean | undefined
 }) {
   return (
     <StepsPrimitive.Item

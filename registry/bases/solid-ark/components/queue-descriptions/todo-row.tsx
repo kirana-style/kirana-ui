@@ -10,9 +10,17 @@ import {
 } from "../../ui/trace"
 import type { Sx } from "@kirana-style/core"
 
-export type Todo = { title: string; description?: string; done: boolean }
+export type Todo = {
+  title: string
+  description?: string | undefined
+  done: boolean
+}
 
-export function TodoRow(props: { todo: Todo; sx?: Sx; class?: string }) {
+export function TodoRow(props: {
+  todo: Todo
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const [local] = splitProps(props, ["todo", "sx", "class"])
   return (
     <>

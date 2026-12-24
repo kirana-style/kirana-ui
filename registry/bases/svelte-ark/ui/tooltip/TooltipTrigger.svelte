@@ -12,9 +12,9 @@
     children,
     ...rest
   }: {
-    asChild?: TooltipTriggerProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: TooltipTriggerProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

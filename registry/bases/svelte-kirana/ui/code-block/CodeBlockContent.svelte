@@ -14,16 +14,16 @@
     children,
     ...rest
   }: {
-    wrap?: boolean
-    lineNumbers?: boolean
-    startLine?: number
+    wrap?: boolean | undefined
+    lineNumbers?: boolean | undefined
+    startLine?: number | undefined
     /**
      * The code as text, numbered a line each: Svelte gives a component its children as a snippet,
      * which it cannot read, where React's and Vue's read their text children.
      */
-    code?: string
-    class?: ClassValue | null
-    children?: Snippet
+    code?: string | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

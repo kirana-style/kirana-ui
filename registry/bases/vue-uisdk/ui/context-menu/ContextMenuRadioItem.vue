@@ -12,7 +12,10 @@ import {
 
 defineOptions({ inheritAttrs: false })
 
-const { value, inset } = defineProps<{ value: string; inset?: boolean }>()
+const { value, inset } = defineProps<{
+  value: string
+  inset?: boolean | undefined
+}>()
 
 const { sx, attrs } = useSx()
 </script>

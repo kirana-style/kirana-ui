@@ -22,7 +22,10 @@ defineOptions({ inheritAttrs: false })
 
 // Its entry of the select's collection: `item`, or the one Base UI's `value` names. `unknown`: a
 // caller's items are of its own type.
-const { item, value } = defineProps<{ item?: unknown; value?: string | null }>()
+const { item, value } = defineProps<{
+  item?: unknown
+  value?: string | null | undefined
+}>()
 const { sx, attrs } = useSx()
 const context = useSelectContext()
 

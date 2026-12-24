@@ -16,9 +16,11 @@ defineOptions({ inheritAttrs: false })
  * field, as the root draws it.
  */
 const { defaultVisible, disabled, toggleLabels } = defineProps<{
-  defaultVisible?: boolean
-  disabled?: boolean
-  toggleLabels?: { show?: string; hide?: string }
+  defaultVisible?: boolean | undefined
+  disabled?: boolean | undefined
+  toggleLabels?:
+    | { show?: string | undefined; hide?: string | undefined }
+    | undefined
 }>()
 const visible = defineModel<boolean | undefined>("visible", {
   default: undefined,

@@ -199,7 +199,7 @@ function ToolRow({
 }: {
   part: Extract<Part, { type: "tool-runCommand" }>
   streaming: boolean
-  defaultOpen?: boolean
+  defaultOpen?: boolean | undefined
 }) {
   const command = part.input?.command
 

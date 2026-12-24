@@ -10,8 +10,8 @@
     class: className,
     ...rest
   }: {
-    "aria-label"?: string
-    class?: ClassValue | null
+    "aria-label"?: string | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

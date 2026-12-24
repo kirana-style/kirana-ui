@@ -12,9 +12,9 @@ defineOptions({ inheritAttrs: false })
 
 // Opens at once, as shadcn/ui's `TooltipProvider` (`delay = 0`) does.
 const { openDelay = 0, positioning } = defineProps<{
-  openDelay?: number
+  openDelay?: number | undefined
   /** Ark's own placement, over what the content asks for. */
-  positioning?: TooltipRootProps["positioning"]
+  positioning?: TooltipRootProps["positioning"] | undefined
 }>()
 
 // The content's `side`, `align` and offsets (Base UI's), placed from here as Ark places a popup.

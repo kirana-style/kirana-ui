@@ -45,11 +45,11 @@
     class: className,
   }: {
     message: MessageAnimatedMessage
-    animationPreset?: MessageAnimationPreset
-    assistantVariant?: BubbleVariant
-    scrollAnchor?: boolean
-    userVariant?: BubbleVariant
-    class?: ClassValue | null
+    animationPreset?: MessageAnimationPreset | undefined
+    assistantVariant?: BubbleVariant | undefined
+    scrollAnchor?: boolean | undefined
+    userVariant?: BubbleVariant | undefined
+    class?: ClassValue | null | undefined
   } = $props()
 
   const styles = {

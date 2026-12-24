@@ -9,12 +9,12 @@ import type { ToggleRootProps } from "@ark-ui/solid"
 type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
 function Toggle(props: {
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  asChild?: ToggleRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  asChild?: ToggleRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

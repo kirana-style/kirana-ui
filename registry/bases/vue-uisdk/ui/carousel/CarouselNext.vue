@@ -13,8 +13,8 @@ defineOptions({ inheritAttrs: false })
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 const { variant = "outline", size = "icon-sm" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 const { orientation, scrollNext, canScrollNext } = useCarousel()

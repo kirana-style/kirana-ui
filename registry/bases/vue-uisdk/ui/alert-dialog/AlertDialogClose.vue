@@ -5,7 +5,7 @@ import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 
 defineOptions({ inheritAttrs: false })
 
-const { asChild = false } = defineProps<{ asChild?: boolean }>()
+const { asChild = false } = defineProps<{ asChild?: boolean | undefined }>()
 </script>
 
 <template>

@@ -14,13 +14,15 @@ import type { AsChild } from "../../../lib/solid2/element"
  * what a `<Label for>` beside it reaches, and `aria-invalid` marks it as upstream's demos do.
  */
 function Checkbox(props: {
-  id?: string
-  defaultChecked?: boolean
-  checked?: boolean | "indeterminate"
-  onCheckedChange?: (details: { checked: boolean | "indeterminate" }) => void
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
+  id?: string | undefined
+  defaultChecked?: boolean | undefined
+  checked?: boolean | "indeterminate" | undefined
+  onCheckedChange?:
+    | ((details: { checked: boolean | "indeterminate" }) => void)
+    | undefined
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(

@@ -31,8 +31,8 @@ import type { Item } from "./table"
 
 export function TableCellViewer(props: {
   item: Item
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

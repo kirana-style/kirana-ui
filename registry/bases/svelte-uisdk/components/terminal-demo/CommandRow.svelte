@@ -20,7 +20,7 @@
     part: ToolPart
     output: string
     streaming: boolean
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
   } = $props()
 
   const styles = {

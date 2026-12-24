@@ -20,7 +20,7 @@ function Editable({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof EditablePrimitive.Root>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <EditablePrimitive.Root
@@ -35,7 +35,7 @@ function EditablePreview({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof EditablePrimitive.Preview>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <EditablePrimitive.Preview
@@ -50,7 +50,7 @@ function EditableInput({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof EditablePrimitive.Input>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <EditablePrimitive.Input
@@ -72,7 +72,7 @@ function EditableEditTrigger({
   React.ComponentProps<typeof EditablePrimitive.EditTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx }) {
+  ButtonVariants & { sx?: Sx | undefined }) {
   return (
     <EditablePrimitive.EditTrigger
       data-slot="editable-edit-trigger"
@@ -104,7 +104,7 @@ function EditableSubmitTrigger({
   React.ComponentProps<typeof EditablePrimitive.SubmitTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx }) {
+  ButtonVariants & { sx?: Sx | undefined }) {
   return (
     <EditablePrimitive.SubmitTrigger
       data-slot="editable-submit-trigger"
@@ -136,7 +136,7 @@ function EditableCancelTrigger({
   React.ComponentProps<typeof EditablePrimitive.CancelTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx }) {
+  ButtonVariants & { sx?: Sx | undefined }) {
   return (
     <EditablePrimitive.CancelTrigger
       data-slot="editable-cancel-trigger"

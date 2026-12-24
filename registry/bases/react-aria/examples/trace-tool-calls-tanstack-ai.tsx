@@ -82,10 +82,11 @@ function ToolTrace({
   live,
 }: {
   part: ToolCallPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   live: boolean
 }) {
-  const command = (part.input as { command?: string } | undefined)?.command
+  const command = (part.input as { command?: string | undefined } | undefined)
+    ?.command
 
   if (part.state === "complete" || part.state === "error") {
     const failed = part.state === "error"

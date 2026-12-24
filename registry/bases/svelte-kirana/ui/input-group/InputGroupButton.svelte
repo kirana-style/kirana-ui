@@ -14,17 +14,17 @@
     children,
     ...rest
   }: {
-    type?: "button" | "submit" | "reset"
+    type?: "button" | "submit" | "reset" | undefined
     variant?:
     | "default"
     | "outline"
     | "secondary"
     | "ghost"
     | "destructive"
-    | "link"
-    size?: ButtonOptions["size"]
-    class?: ClassValue | null
-    children?: Snippet
+    | "link" | undefined
+    size?: ButtonOptions["size"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -24,14 +24,14 @@
     children,
     ...rest
   }: {
-    value?: string
-    defaultValue?: string
-    onValueChange?: (value: string, details: ChangeDetails) => void
-    editing?: boolean
-    defaultEditing?: boolean
-    onEditingChange?: (editing: boolean, details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    defaultValue?: string | undefined
+    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    editing?: boolean | undefined
+    defaultEditing?: boolean | undefined
+    onEditingChange?: ((editing: boolean, details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

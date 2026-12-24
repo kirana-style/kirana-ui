@@ -9,7 +9,7 @@ defineOptions({ inheritAttrs: false })
 
 /** Its other props are the primitive root's (`v-model:step`, `default-step`, `count`, `linear`). */
 const { orientation = "horizontal" } = defineProps<{
-  orientation?: Orientation
+  orientation?: Orientation | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -9,7 +9,7 @@ import { dropdownMenu } from "../../../../styles/dropdown-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { inset } = defineProps<{ inset?: boolean }>()
+const { inset } = defineProps<{ inset?: boolean | undefined }>()
 
 const { sx, attrs } = useSx()
 </script>

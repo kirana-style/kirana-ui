@@ -14,10 +14,10 @@
     children,
     ...rest
   }: {
-    shouldFilter?: boolean
-    dir?: "ltr" | "rtl"
-    class?: ClassValue | null
-    children?: Snippet
+    shouldFilter?: boolean | undefined
+    dir?: "ltr" | "rtl" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

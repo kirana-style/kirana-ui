@@ -17,7 +17,7 @@ const { items } = defineProps<{
       phosphor: string
       remixicon: string
     }
-    isActive?: boolean
+    isActive?: boolean | undefined
   }[]
 }>()
 </script>

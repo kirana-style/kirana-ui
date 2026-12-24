@@ -37,10 +37,10 @@ export type CarouselOptions = {
    * Where a slide rests in the view, as its `scroll-snap-align`: Embla's `center` by default.
    * A slide as wide as the view rests the same whichever it is.
    */
-  align?: "start" | "center" | "end"
-  loop?: boolean
+  align?: "start" | "center" | "end" | undefined
+  loop?: boolean | undefined
   /** The page's direction for the carousel, written as its root's `dir`. */
-  direction?: "ltr" | "rtl"
+  direction?: "ltr" | "rtl" | undefined
 }
 
 type CarouselEvent = "select" | "reInit"

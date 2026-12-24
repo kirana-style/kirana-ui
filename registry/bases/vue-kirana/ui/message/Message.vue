@@ -6,7 +6,7 @@ import { message } from "../../../../styles/message.styles"
 defineOptions({ inheritAttrs: false })
 
 const { align = "start" } = defineProps<{
-  align?: "start" | "end"
+  align?: "start" | "end" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

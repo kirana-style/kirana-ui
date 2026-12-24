@@ -7,7 +7,7 @@ import { bubble } from "../../../../styles/bubble.styles"
 defineOptions({ inheritAttrs: false })
 
 const { asChild = false } = defineProps<{
-  asChild?: boolean
+  asChild?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

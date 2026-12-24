@@ -29,15 +29,15 @@
     children,
     ...rest
   }: {
-    value?: string
-    format?: ColorFormat
-    alpha?: boolean
-    thumbAlignment?: "center" | "edge"
-    open?: boolean
-    defaultOpen?: boolean
-    onOpenChange?: (open: boolean, details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    value?: string | undefined
+    format?: ColorFormat | undefined
+    alpha?: boolean | undefined
+    thumbAlignment?: "center" | "edge" | undefined
+    open?: boolean | undefined
+    defaultOpen?: boolean | undefined
+    onOpenChange?: ((open: boolean, details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

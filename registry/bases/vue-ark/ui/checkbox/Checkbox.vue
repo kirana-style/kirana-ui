@@ -16,9 +16,9 @@ defineOptions({ inheritAttrs: false })
 
 // `id` names the hidden input, so a `<Label for>` beside the box reaches it, as React's `htmlFor`.
 const { id, defaultChecked } = defineProps<{
-  id?: string
+  id?: string | undefined
   /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-  defaultChecked?: boolean
+  defaultChecked?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 // `aria-invalid`, as upstream's demos mark an invalid control: Ark's `invalid`, which marks the box.

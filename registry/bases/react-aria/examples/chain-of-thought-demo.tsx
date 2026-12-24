@@ -144,7 +144,7 @@ const transcript = chat.get()
 const [question] = chat.get(1)
 const transport = chat.transport({ delayMs: 20 })
 
-function StatusIcon({ status }: { status?: "running" | "error" }) {
+function StatusIcon({ status }: { status?: "running" | "error" | undefined }) {
   if (status === "running") {
     return (
       <IconPlaceholder
@@ -184,9 +184,9 @@ function Step({
   children,
 }: {
   title: string
-  status?: "running" | "error"
-  defaultExpanded?: boolean
-  children?: React.ReactNode
+  status?: "running" | "error" | undefined
+  defaultExpanded?: boolean | undefined
+  children?: React.ReactNode | undefined
 }) {
   const line = (
     <TraceLine status={status}>

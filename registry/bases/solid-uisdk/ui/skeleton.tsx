@@ -7,8 +7,8 @@ import { skeleton } from "../../../styles/skeleton.styles"
 
 function Skeleton(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
+    class?: string | undefined
+    sx?: Sx | undefined
   }
 ) {
   const local = props

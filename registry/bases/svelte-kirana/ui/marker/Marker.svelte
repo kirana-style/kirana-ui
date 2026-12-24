@@ -15,10 +15,10 @@
     children,
     ...rest
   }: {
-    variant?: MarkerVariants["variant"]
-    asChild?: Snippet<[PropsFn<"div">]>
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: MarkerVariants["variant"] | undefined
+    asChild?: Snippet<[PropsFn<"div">]> | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

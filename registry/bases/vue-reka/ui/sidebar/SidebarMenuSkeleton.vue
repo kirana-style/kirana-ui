@@ -6,7 +6,7 @@ import { Skeleton } from "../skeleton"
 
 defineOptions({ inheritAttrs: false })
 
-const { showIcon = false } = defineProps<{ showIcon?: boolean }>()
+const { showIcon = false } = defineProps<{ showIcon?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 
 // A width between 50 and 90%, so a list of them reads as text.

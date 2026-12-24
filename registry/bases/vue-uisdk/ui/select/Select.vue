@@ -17,9 +17,9 @@ const {
   defaultValue,
   multiple = false,
 } = defineProps<{
-  items?: readonly Entry[]
-  defaultValue?: string | string[]
-  multiple?: boolean
+  items?: readonly Entry[] | undefined
+  defaultValue?: string | string[] | undefined
+  multiple?: boolean | undefined
 }>()
 const value = defineModel<string | string[] | null | undefined>({
   default: undefined,

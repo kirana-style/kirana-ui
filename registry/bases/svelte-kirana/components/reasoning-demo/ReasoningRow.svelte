@@ -12,7 +12,7 @@
   let { defaultOpen, text, running }: {
     text: string
     running: boolean
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
   } = $props()
 
   const styles = {

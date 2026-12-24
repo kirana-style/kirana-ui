@@ -29,7 +29,7 @@ export type Part = ChatMessage["parts"][number]
 
 /** A tool call, with the error its result carries when it failed. */
 export type ToolCall = Extract<Part, { type: "tool-call" }> & {
-  errorText?: string
+  errorText?: string | undefined
 }
 
 /** A message's tool calls: TanStack AI keeps each one's result in a part of its own. */

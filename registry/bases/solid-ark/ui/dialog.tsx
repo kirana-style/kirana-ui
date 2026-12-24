@@ -25,10 +25,10 @@ import type {
 } from "@ark-ui/solid"
 
 function Dialog(props: {
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, ["children", "sx", "class"])
   return (
@@ -39,10 +39,10 @@ function Dialog(props: {
 }
 
 function DialogClose(props: {
-  asChild?: DialogCloseTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DialogCloseTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -64,10 +64,10 @@ function DialogClose(props: {
 }
 
 function DialogContent(props: {
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -115,9 +115,9 @@ function DialogContent(props: {
 }
 
 function DialogDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -143,10 +143,10 @@ function DialogDescription(props: {
 }
 
 function DialogFooter(props: {
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -176,9 +176,9 @@ function DialogFooter(props: {
 }
 
 function DialogHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -194,9 +194,9 @@ function DialogHeader(props: {
 }
 
 function DialogOverlay(props: {
-  asChild?: DialogBackdropProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: DialogBackdropProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -211,9 +211,9 @@ function DialogOverlay(props: {
 }
 
 function DialogTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -229,10 +229,10 @@ function DialogTitle(props: {
 }
 
 function DialogTrigger(props: {
-  asChild?: DialogTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DialogTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

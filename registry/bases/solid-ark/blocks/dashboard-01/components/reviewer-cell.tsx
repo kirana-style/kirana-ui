@@ -12,7 +12,11 @@ import { styles } from "./table"
 import type { Sx } from "@kirana-style/core"
 import type { Item } from "./table"
 
-export function ReviewerCell(props: { item: Item; sx?: Sx; class?: string }) {
+export function ReviewerCell(props: {
+  item: Item
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const [local] = splitProps(props, ["item", "sx", "class"])
   const reviewers = [
     { label: "Eddie Lake", value: "Eddie Lake" },

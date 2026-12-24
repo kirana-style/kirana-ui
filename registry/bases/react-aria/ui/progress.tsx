@@ -15,9 +15,9 @@ import type { Sx } from "../../../lib/sx"
 import { progress } from "../../../styles/progress.styles"
 
 type ProgressContextValue = {
-  percentage?: number
+  percentage?: number | undefined
   isIndeterminate: boolean
-  valueText?: string
+  valueText?: string | undefined
 }
 
 const ProgressContext = React.createContext<ProgressContextValue | null>(null)
@@ -37,7 +37,7 @@ function ProgressContent({
   isIndeterminate,
   valueText,
 }: ProgressContextValue & {
-  children?: React.ReactNode
+  children?: React.ReactNode | undefined
 }) {
   const context = React.useMemo(
     () => ({ percentage, isIndeterminate, valueText }),
@@ -59,8 +59,8 @@ function Progress({
   children,
   ...props
 }: Omit<ProgressPrimitiveProps, "children" | "className" | "style"> & {
-  children?: React.ReactNode
-  sx?: Sx
+  children?: React.ReactNode | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ProgressPrimitive
@@ -81,7 +81,9 @@ function Progress({
   )
 }
 
-type El = Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function ProgressTrack({ sx, ...props }: El) {
   return (
@@ -108,7 +110,7 @@ function ProgressIndicator({ sx, style, ...props }: El) {
 function ProgressLabel({
   sx,
   ...props
-}: Omit<LabelProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<LabelProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <LabelPrimitive
       data-slot="progress-label"
@@ -123,7 +125,7 @@ function ProgressValue({
   children,
   ...props
 }: Omit<El, "children"> & {
-  children?: (value: string) => React.ReactNode
+  children?: ((value: string) => React.ReactNode) | undefined
 }) {
   const { valueText } = useProgress()
   return (

@@ -7,9 +7,9 @@ import type { Sx } from "@kirana-style/core"
 
 function Input(
   props: Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "class" | "value"> & {
-    value?: string | number
-    class?: string
-    sx?: Sx
+    value?: string | number | undefined
+    class?: string | undefined
+    sx?: Sx | undefined
   }
 ) {
   const local = props

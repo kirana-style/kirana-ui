@@ -20,7 +20,7 @@ type Part = UIMessage["parts"][number]
 const props = defineProps<{
   part: Extract<Part, { type: "tool-call" }>
   // TanStack AI keeps a call's result, its error and whether it was denied, in a part of its own.
-  result?: Extract<Part, { type: "tool-result" }>
+  result?: Extract<Part, { type: "tool-result" }> | undefined
   live: boolean
 }>()
 
@@ -31,7 +31,8 @@ const styles = {
 }
 
 const command = computed(
-  () => (props.part.input as { command?: string } | undefined)?.command
+  () =>
+    (props.part.input as { command?: string | undefined } | undefined)?.command
 )
 const denied = computed(() => props.result?.outcome === "denied")
 const done = computed(

@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    asChild?: ComboboxInputProps["asChild"]
-    class?: ClassValue | null
+    asChild?: ComboboxInputProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -6,7 +6,7 @@ import { field } from "../../../../styles/field.styles"
 defineOptions({ inheritAttrs: false })
 
 const { variant = "legend" } = defineProps<{
-  variant?: "legend" | "label"
+  variant?: "legend" | "label" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

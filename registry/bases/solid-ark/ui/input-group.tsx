@@ -8,9 +8,9 @@ import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 
 function InputGroup(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -29,10 +29,10 @@ function InputGroup(props: {
 type AddonOptions = NonNullable<Parameters<typeof inputGroup.addon>[0]>
 
 function InputGroupAddon(props: {
-  align?: AddonOptions["align"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  align?: AddonOptions["align"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -68,7 +68,7 @@ function InputGroupAddon(props: {
 type ButtonOptions = NonNullable<Parameters<typeof inputGroup.button>[0]>
 
 function InputGroupButton(props: {
-  type?: "button" | "submit" | "reset"
+  type?: "button" | "submit" | "reset" | undefined
   variant?:
     | "default"
     | "outline"
@@ -76,10 +76,11 @@ function InputGroupButton(props: {
     | "ghost"
     | "destructive"
     | "link"
-  size?: ButtonOptions["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+    | undefined
+  size?: ButtonOptions["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -104,8 +105,8 @@ function InputGroupButton(props: {
 }
 
 function InputGroupInput(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -120,9 +121,9 @@ function InputGroupInput(props: {
 }
 
 function InputGroupText(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -134,8 +135,8 @@ function InputGroupText(props: {
 }
 
 function InputGroupTextarea(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])

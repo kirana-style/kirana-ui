@@ -12,7 +12,7 @@ function ButtonGroup({
   orientation,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
-  ButtonGroupVariants & { sx?: Sx }) {
+  ButtonGroupVariants & { sx?: Sx | undefined }) {
   return (
     <div
       role="group"
@@ -29,8 +29,10 @@ function ButtonGroupText({
   render,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> & {
-  sx?: Sx
-  render?: (props: React.HTMLAttributes<HTMLElement>) => React.ReactNode
+  sx?: Sx | undefined
+  render?:
+    | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactNode)
+    | undefined
 }) {
   const own = {
     "data-slot": "button-group-text",

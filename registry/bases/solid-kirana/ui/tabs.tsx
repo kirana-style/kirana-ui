@@ -13,14 +13,14 @@ import type { AsChild } from "../../../lib/solid2/element"
  * `lazyMount` and `unmountOnExit` had it.
  */
 function Tabs(props: {
-  defaultValue?: string
-  value?: string
-  onValueChange?: (details: { value: string }) => void
-  orientation?: "horizontal" | "vertical"
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultValue?: string | undefined
+  value?: string | undefined
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -56,10 +56,10 @@ function Tabs(props: {
 
 function TabsContent(props: {
   value: string
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "asChild", "class", "sx", "children")
@@ -78,11 +78,11 @@ function TabsContent(props: {
 }
 
 function TabsList(props: {
-  variant?: "default" | "line"
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: "default" | "line" | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = merge(props, {
@@ -111,10 +111,10 @@ function TabsList(props: {
 
 function TabsTrigger(props: {
   value: string
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "asChild", "class", "sx", "children")

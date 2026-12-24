@@ -10,7 +10,7 @@ function AspectRatio({
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> & {
   ratio: number
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <div

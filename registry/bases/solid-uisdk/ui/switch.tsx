@@ -13,16 +13,16 @@ import { switchStyles } from "../../../styles/switch.styles"
  * `defaultChecked`, and `onCheckedChange` called with `{ checked }`.
  */
 function Switch(props: {
-  id?: string
+  id?: string | undefined
   /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-  defaultChecked?: boolean
-  checked?: boolean
-  onCheckedChange?: (details: { checked: boolean }) => void
-  disabled?: boolean
-  size?: "sm" | "default"
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
+  defaultChecked?: boolean | undefined
+  checked?: boolean | undefined
+  onCheckedChange?: ((details: { checked: boolean }) => void) | undefined
+  disabled?: boolean | undefined
+  size?: "sm" | "default" | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "size", "onCheckedChange", "asChild", "class", "sx")

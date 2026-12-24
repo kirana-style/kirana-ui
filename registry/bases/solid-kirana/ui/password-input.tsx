@@ -15,7 +15,10 @@ import { inputGroup } from "../../../styles/input-group.styles"
 import { passwordInput } from "../../../styles/password-input.styles"
 import { IconPlaceholder } from "./icon-placeholder"
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 /** The root's own props, which `PasswordInput` takes beside its input's. */
 type PasswordInputOwnProps = Pick<

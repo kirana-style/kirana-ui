@@ -54,7 +54,11 @@ import type {
 } from "@ark-ui/solid"
 
 /** An entry of the select's collection: its value and text (`null`, the placeholder). */
-type Entry = { label: string; value: string | null; disabled?: boolean }
+type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 /** How a `SelectItem` adds itself to a select given no items. */
 const RegisterContext = createContext<(entry: Entry) => void>()
 /** The label of the select's `null` entry, which its value shows while none is chosen. */
@@ -71,16 +75,16 @@ const TriggerIdContext = createContext<(id: string | undefined) => void>()
 function Select<
   V extends string | string[] | null = string | string[] | null,
 >(props: {
-  items?: readonly Entry[]
+  items?: readonly Entry[] | undefined
   // `any`: a caller's collection is of its own items, which `unknown` would refuse.
   // oxlint-disable-next-line no-explicit-any
-  collection?: ListCollection<any>
+  collection?: ListCollection<any> | undefined
   /** Base UI's: one value, or several in a `multiple` select. */
-  defaultValue?: string | string[]
-  value?: V
+  defaultValue?: string | string[] | undefined
+  value?: V | undefined
   /** Ark's details, the value in the shape the caller gave it: one (`null` for none), or the list. */
-  onValueChange?: (details: { value: V }) => void
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -165,14 +169,21 @@ function Select<
 }
 
 function SelectContent(props: {
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  alignItemWithTrigger?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  alignItemWithTrigger?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -256,10 +267,10 @@ function SelectContent(props: {
 }
 
 function SelectGroup(props: {
-  asChild?: SelectItemGroupProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: SelectItemGroupProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -282,11 +293,11 @@ function SelectGroup(props: {
 
 function SelectItem(props: {
   item?: unknown
-  value?: string | null
-  disabled?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | null | undefined
+  disabled?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -344,10 +355,10 @@ function SelectItem(props: {
 }
 
 function SelectLabel(props: {
-  asChild?: SelectItemGroupLabelProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: SelectItemGroupLabelProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -372,8 +383,8 @@ function SelectScrollButton(props: {
   direction: "up" | "down"
   /** The list it scrolls. */
   list: HTMLElement | undefined
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["direction", "list", "class", "sx"])
@@ -440,8 +451,8 @@ function SelectScrollButton(props: {
 }
 
 function SelectSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -457,13 +468,13 @@ function SelectSeparator(props: {
 }
 
 function SelectTrigger(props: {
-  size?: "sm" | "default"
+  size?: "sm" | "default" | undefined
   /** A label's `for`: handed to the root, which writes it here as Zag's own. */
-  id?: string
-  asChild?: SelectTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  id?: string | undefined
+  asChild?: SelectTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -491,7 +502,7 @@ function SelectTrigger(props: {
             phosphor="CaretDownIcon"
             remixicon="RiArrowDownSLine"
             {...styleProps(
-              (childProps() as { class?: string }).class,
+              (childProps() as { class?: string | undefined }).class,
               select.triggerIcon
             )}
           />
@@ -502,11 +513,13 @@ function SelectTrigger(props: {
 }
 
 function SelectValue(props: {
-  placeholder?: string
-  class?: string
-  sx?: Sx
+  placeholder?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** What the trigger shows, as Base UI's render function: the value and its entries. */
-  children?: (state: { value: string[]; items: unknown[] }) => JSX.Element
+  children?:
+    | ((state: { value: string[]; items: unknown[] }) => JSX.Element)
+    | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

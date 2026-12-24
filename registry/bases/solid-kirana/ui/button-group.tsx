@@ -12,10 +12,10 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type ButtonGroupVariants = NonNullable<Parameters<typeof buttonGroup.root>[0]>
 
 function ButtonGroup(props: {
-  orientation?: ButtonGroupVariants["orientation"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  orientation?: ButtonGroupVariants["orientation"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -39,9 +39,9 @@ function ButtonGroup(props: {
 }
 
 function ButtonGroupSeparator(props: {
-  orientation?: "horizontal" | "vertical"
-  class?: string
-  sx?: Sx
+  orientation?: "horizontal" | "vertical" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ orientation: "vertical" } as const, props)
@@ -58,10 +58,10 @@ function ButtonGroupSeparator(props: {
 }
 
 function ButtonGroupText(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

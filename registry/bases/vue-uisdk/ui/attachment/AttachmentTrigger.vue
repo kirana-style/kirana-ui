@@ -7,8 +7,8 @@ import { attachment } from "../../../../styles/attachment.styles"
 defineOptions({ inheritAttrs: false })
 
 const { asChild = false, type } = defineProps<{
-  asChild?: boolean
-  type?: "button" | "submit" | "reset"
+  asChild?: boolean | undefined
+  type?: "button" | "submit" | "reset" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

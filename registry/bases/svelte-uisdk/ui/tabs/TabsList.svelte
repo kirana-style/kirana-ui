@@ -13,9 +13,9 @@
     children,
     ...rest
   }: {
-   variant?: "default" | "line" 
-    class?: ClassValue | null
-    children?: Snippet
+   variant?: "default" | "line" | undefined 
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

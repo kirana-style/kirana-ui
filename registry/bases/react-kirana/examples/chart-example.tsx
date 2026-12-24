@@ -743,7 +743,13 @@ function ChartBarExample() {
 }
 
 /** The pie, radar and radial cards' footer, as upstream's. */
-function PolarFooter({ note, row }: { note: string; row?: boolean }) {
+function PolarFooter({
+  note,
+  row,
+}: {
+  note: string
+  row?: boolean | undefined
+}) {
   return (
     <CardFooter sx={styles.polarFooter}>
       <div sx={styles.trendRow}>

@@ -518,9 +518,9 @@ function SidebarContentInner({
   navMain: Array<{
     title: string
     url: string
-    icon?: React.ReactNode
-    isActive?: boolean
-    items?: Array<{ title: string; url: string }>
+    icon?: React.ReactNode | undefined
+    isActive?: boolean | undefined
+    items?: Array<{ title: string; url: string }> | undefined
   }>
   projects: Array<{
     name: string

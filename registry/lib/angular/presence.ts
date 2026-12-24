@@ -38,9 +38,9 @@ export function exitFinished(...elements: Element[]) {
 export function presence(
   open: () => boolean,
   options: {
-    heightVar?: string
-    widthVar?: string
-    keepMounted?: () => boolean
+    heightVar?: string | undefined
+    widthVar?: string | undefined
+    keepMounted?: (() => boolean) | undefined
   } = {}
 ) {
   const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement

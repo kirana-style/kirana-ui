@@ -6,7 +6,7 @@ import { trace } from "../../../../styles/trace.styles"
 defineOptions({ inheritAttrs: false })
 
 const { status } = defineProps<{
-  status?: "running" | "error" | "pending"
+  status?: "running" | "error" | "pending" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

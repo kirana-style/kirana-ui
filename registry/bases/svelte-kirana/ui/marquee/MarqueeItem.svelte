@@ -10,8 +10,8 @@
     children,
     ...rest
   }: Omit<HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: ClassValue | null
-    children?: Snippet
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
   } = $props()
 </script>
 

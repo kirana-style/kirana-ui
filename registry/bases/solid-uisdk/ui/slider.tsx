@@ -20,17 +20,17 @@ type Value = number | number[]
  * is told which value it moves, which ui-sdk does not take from their order.
  */
 function Slider<V extends Value = Value>(props: {
-  defaultValue?: V
-  value?: V
+  defaultValue?: V | undefined
+  value?: V | undefined
   /** Ark's details, the value one number where the caller gave one. */
-  onValueChange?: (details: { value: V }) => void
-  min?: number
-  max?: number
-  step?: number
-  orientation?: "horizontal" | "vertical"
-  disabled?: boolean
-  class?: string
-  sx?: Sx
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  min?: number | undefined
+  max?: number | undefined
+  step?: number | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  disabled?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(

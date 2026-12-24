@@ -14,9 +14,9 @@ const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 const props = withDefaults(
   defineProps<{
-    defaultOpen?: boolean
+    defaultOpen?: boolean | undefined
     /** `v-model:open`: the caller's state, in place of the sidebar's own. */
-    open?: boolean
+    open?: boolean | undefined
   }>(),
   { defaultOpen: true, open: undefined }
 )

@@ -9,7 +9,7 @@ import { resizable } from "../../../styles/resizable.styles"
 function ResizablePanelGroup({
   sx,
   ...props
-}: Omit<ResizablePrimitive.GroupProps, "className"> & { sx?: Sx }) {
+}: Omit<ResizablePrimitive.GroupProps, "className"> & { sx?: Sx | undefined }) {
   return (
     <ResizablePrimitive.Group
       data-slot="resizable-panel-group"
@@ -28,8 +28,8 @@ function ResizableHandle({
   sx,
   ...props
 }: Omit<ResizablePrimitive.SeparatorProps, "className"> & {
-  withHandle?: boolean
-  sx?: Sx
+  withHandle?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ResizablePrimitive.Separator

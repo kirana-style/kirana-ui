@@ -1,7 +1,11 @@
 import type { ComputedRef, InjectionKey } from "vue"
 
 /** An entry of the select, as Base UI's `items` take it: `value` `null` is the placeholder's. */
-export type Entry = { label: string; value: string | null; disabled?: boolean }
+export type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 
 /** What a Select hands its parts. */
 export const SELECT: InjectionKey<{

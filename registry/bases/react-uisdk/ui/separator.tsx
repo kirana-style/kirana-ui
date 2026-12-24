@@ -12,7 +12,9 @@ function Separator({
   sx,
   orientation = "horizontal",
   ...props
-}: Omit<ComponentProps<typeof SeparatorPrimitive>, "className"> & { sx?: Sx }) {
+}: Omit<ComponentProps<typeof SeparatorPrimitive>, "className"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <SeparatorPrimitive
       orientation={orientation}

@@ -10,7 +10,7 @@ defineOptions({ inheritAttrs: false })
 
 /** What scrolls. `preserveScrollOnPrepend` is the root's `keepPlace`. */
 const { preserveScrollOnPrepend = true } = defineProps<{
-  preserveScrollOnPrepend?: boolean
+  preserveScrollOnPrepend?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 const { keepPlace } = useMessageScrollerContext("MessageScrollerViewport")

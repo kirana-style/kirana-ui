@@ -26,17 +26,17 @@
   }: {
     block: StreamingBlockData
     code: string
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
   type StreamingBlockData = {
-    title?: string
+    title?: string | undefined
     language: string
     code: string
-    lineNumbers?: boolean
-    highlight?: number[]
-    diff?: boolean
+    lineNumbers?: boolean | undefined
+    highlight?: number[] | undefined
+    diff?: boolean | undefined
   }
 
   const rows = $derived.by(() => code.split("\n"))

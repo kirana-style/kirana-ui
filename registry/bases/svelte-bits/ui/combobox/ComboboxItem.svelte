@@ -21,8 +21,8 @@
   }: {
     /** Base UI's `value`: the item itself, as the combobox's `items` hold it. */
     value: unknown
-    class?: ClassValue | null
-    children?: Snippet
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

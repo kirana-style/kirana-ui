@@ -115,7 +115,12 @@ const PACE = { read: 260, act: 800 }
 const rest = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 type Status = "waiting" | "running" | "done" | "failed"
-type Line = { text: string; ref?: string; status: Status; detail?: string }
+type Line = {
+  text: string
+  ref?: string | undefined
+  status: Status
+  detail?: string | undefined
+}
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 /** Where a row has room to spare, by the rows' own width. */
@@ -877,7 +882,7 @@ function Row({
   children,
 }: {
   name: React.ReactNode
-  mark?: string
+  mark?: string | undefined
   here: boolean
   children: React.ReactNode
 }) {

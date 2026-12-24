@@ -48,13 +48,13 @@ function useCarousel() {
 }
 
 function Carousel(props: {
-  opts?: EmblaOptionsType
-  plugins?: EmblaPluginType[]
-  orientation?: "horizontal" | "vertical"
-  setApi?: (api: CarouselApi) => void
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  opts?: EmblaOptionsType | undefined
+  plugins?: EmblaPluginType[] | undefined
+  orientation?: "horizontal" | "vertical" | undefined
+  setApi?: ((api: CarouselApi) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -124,9 +124,9 @@ function Carousel(props: {
 }
 
 function CarouselContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -154,9 +154,9 @@ function CarouselContent(props: {
 }
 
 function CarouselItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -181,10 +181,10 @@ function CarouselItem(props: {
 }
 
 function CarouselNext(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -222,10 +222,10 @@ function CarouselNext(props: {
 }
 
 function CarouselPrevious(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

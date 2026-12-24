@@ -7,7 +7,7 @@ import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { value } = defineProps<{ value?: string }>()
+const { value } = defineProps<{ value?: string | undefined }>()
 
 const { sx, attrs } = useSx()
 </script>

@@ -15,9 +15,9 @@
     children,
     ...rest
   }: {
-    asChild?: NavigationMenuTriggerProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    asChild?: NavigationMenuTriggerProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

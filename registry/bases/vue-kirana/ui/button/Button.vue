@@ -13,9 +13,9 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 const props = withDefaults(
   defineProps<{
-    variant?: ButtonVariants["variant"]
-    size?: ButtonVariants["size"]
-    asChild?: boolean
+    variant?: ButtonVariants["variant"] | undefined
+    size?: ButtonVariants["size"] | undefined
+    asChild?: boolean | undefined
   }>(),
   { variant: "default", size: "default", asChild: false }
 )

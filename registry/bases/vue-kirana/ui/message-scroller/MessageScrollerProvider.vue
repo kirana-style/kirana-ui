@@ -10,11 +10,11 @@ import type { MessageScrollerDefaultScrollPosition } from "./context"
  */
 const props = withDefaults(
   defineProps<{
-    autoScroll?: boolean
-    defaultScrollPosition?: MessageScrollerDefaultScrollPosition
-    scrollEdgeThreshold?: number
-    scrollPreviousItemPeek?: number
-    scrollMargin?: number
+    autoScroll?: boolean | undefined
+    defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined
+    scrollEdgeThreshold?: number | undefined
+    scrollPreviousItemPeek?: number | undefined
+    scrollMargin?: number | undefined
   }>(),
   {
     autoScroll: false,

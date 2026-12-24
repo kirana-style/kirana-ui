@@ -14,7 +14,7 @@ defineOptions({ inheritAttrs: false })
 
 // Ark's required `value` is declared here and passed on. `id` names the hidden input, so a
 // `<Label for>` beside the item reaches it, as React's `htmlFor`.
-const { value, id } = defineProps<{ value: string; id?: string }>()
+const { value, id } = defineProps<{ value: string; id?: string | undefined }>()
 const { sx, attrs } = useSx()
 // `aria-invalid`, as upstream's demos mark an invalid radio: Ark marks only a whole group invalid,
 // so the item marks its own radio as Ark would.

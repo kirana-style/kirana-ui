@@ -6,7 +6,7 @@ import { attachment } from "../../../../styles/attachment.styles"
 defineOptions({ inheritAttrs: false })
 
 const { variant = "icon" } = defineProps<{
-  variant?: "icon" | "image"
+  variant?: "icon" | "image" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

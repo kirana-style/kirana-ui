@@ -22,10 +22,10 @@ const {
   min = 0,
   max = 100,
 } = defineProps<{
-  defaultValue?: number | number[]
-  modelValue?: number | number[]
-  min?: number
-  max?: number
+  defaultValue?: number | number[] | undefined
+  modelValue?: number | number[] | undefined
+  min?: number | undefined
+  max?: number | undefined
 }>()
 const emit = defineEmits<{ "update:modelValue": [value: number | number[]] }>()
 const { sx, attrs } = useSx()
@@ -39,7 +39,7 @@ const single = computed(
  * The thumbs' size, which Ark's `contain` needs to keep them inside the track (Base UI's `edge`)
  * and which each style sets: measured from the first thumb, and again as it changes.
  */
-const root = ref<{ $el?: Element }>()
+const root = ref<{ $el?: Element | undefined }>()
 const thumbSize = ref<{ width: number; height: number }>()
 let observer: ResizeObserver | undefined
 onMounted(() => {

@@ -17,9 +17,9 @@ import type { ToolPart } from "./types"
 export function ToolRow(props: {
   part: ToolPart
   streaming: boolean
-  defaultOpen?: boolean
-  sx?: Sx
-  class?: string
+  defaultOpen?: boolean | undefined
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

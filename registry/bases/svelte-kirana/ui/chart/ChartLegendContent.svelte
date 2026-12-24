@@ -13,11 +13,11 @@
     class: className,
     ...rest
   }: {
-    hideIcon?: boolean
-    verticalAlign?: "top" | "bottom"
+    hideIcon?: boolean | undefined
+    verticalAlign?: "top" | "bottom" | undefined
     /** The series to list, in order; by default every config entry with a colour. */
-    keys?: readonly string[]
-    class?: ClassValue | null
+    keys?: readonly string[] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

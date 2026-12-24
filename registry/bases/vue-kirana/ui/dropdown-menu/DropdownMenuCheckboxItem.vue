@@ -19,11 +19,11 @@ const {
   inset = false,
   closeOnSelect = false,
 } = defineProps<{
-  value?: string
-  defaultChecked?: boolean
-  inset?: boolean
+  value?: string | undefined
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Closes the menu when chosen, as Ark UI's `close-on-select`; Base UI's stays open. */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | undefined
 }>()
 // `null` while the caller keeps none: a boolean model would read an absent one as `false`.
 const checked = defineModel<boolean | null>("checked", { default: null })

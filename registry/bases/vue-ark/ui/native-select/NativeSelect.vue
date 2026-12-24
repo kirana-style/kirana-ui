@@ -8,7 +8,9 @@ defineOptions({ inheritAttrs: false })
 
 // `v-model` on the select, as on a native one.
 const model = defineModel<string>()
-const { size = "default" } = defineProps<{ size?: "sm" | "default" }>()
+const { size = "default" } = defineProps<{
+  size?: "sm" | "default" | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 

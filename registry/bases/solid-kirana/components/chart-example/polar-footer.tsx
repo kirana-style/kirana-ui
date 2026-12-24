@@ -8,9 +8,9 @@ import type { Sx } from "@kirana-style/core"
 
 export function PolarFooter(props: {
   note: string
-  row?: boolean
-  class?: string
-  sx?: Sx
+  row?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

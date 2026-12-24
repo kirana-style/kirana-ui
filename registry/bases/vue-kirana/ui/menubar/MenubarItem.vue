@@ -7,8 +7,8 @@ import { DropdownMenuItem } from "../dropdown-menu"
 defineOptions({ inheritAttrs: false })
 
 const { inset = false, variant = "default" } = defineProps<{
-  inset?: boolean
-  variant?: "default" | "destructive"
+  inset?: boolean | undefined
+  variant?: "default" | "destructive" | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

@@ -9,7 +9,9 @@ import { TRIGGER_ID } from "./placement"
 
 defineOptions({ inheritAttrs: false })
 
-const { size = "default" } = defineProps<{ size?: "sm" | "default" }>()
+const { size = "default" } = defineProps<{
+  size?: "sm" | "default" | undefined
+}>()
 const { sx, attrs } = useSx()
 // A caller's id goes to the root, which writes it on this element as Zag's own.
 const triggerId = inject(TRIGGER_ID, undefined)

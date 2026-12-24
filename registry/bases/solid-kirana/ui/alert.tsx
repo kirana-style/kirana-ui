@@ -8,10 +8,10 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type AlertVariants = NonNullable<Parameters<typeof alert.root>[0]>
 
 function Alert(props: {
-  variant?: AlertVariants["variant"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: AlertVariants["variant"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "default" } as const, props)
@@ -35,9 +35,9 @@ function Alert(props: {
 }
 
 function AlertAction(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -54,9 +54,9 @@ function AlertAction(props: {
 }
 
 function AlertDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -73,9 +73,9 @@ function AlertDescription(props: {
 }
 
 function AlertTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

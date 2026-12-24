@@ -14,9 +14,9 @@ const {
   size = "default",
   defaultPressed,
 } = defineProps<{
-  variant?: ToggleVariants["variant"]
-  size?: ToggleVariants["size"]
-  defaultPressed?: boolean
+  variant?: ToggleVariants["variant"] | undefined
+  size?: ToggleVariants["size"] | undefined
+  defaultPressed?: boolean | undefined
 }>()
 const pressed = defineModel<boolean | undefined>("pressed", {
   default: undefined,

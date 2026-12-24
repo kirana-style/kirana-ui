@@ -8,7 +8,9 @@ import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import { inputOtp } from "../../../styles/input-otp.styles"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 /**
  * A one-time code: one input the code is typed in, laid unseen over the cells, which draw it.
@@ -44,15 +46,15 @@ function InputOTP({
   | "children"
 > & {
   maxLength: number
-  value?: string
-  defaultValue?: string
-  onChange?: (value: string) => void
-  onComplete?: (value: string) => void
-  pattern?: string
-  sx?: Sx
+  value?: string | undefined
+  defaultValue?: string | undefined
+  onChange?: ((value: string) => void) | undefined
+  onComplete?: ((value: string) => void) | undefined
+  pattern?: string | undefined
+  sx?: Sx | undefined
   /** The container around the slots. */
-  containerSx?: Sx
-  children?: React.ReactNode
+  containerSx?: Sx | undefined
+  children?: React.ReactNode | undefined
 }) {
   // The container's height, which the input's font follows (`--root-height`), so its unseen
   // text spans the cells.
@@ -115,7 +117,7 @@ function InputOTPSlot({
   children,
   ...props
 }: Omit<React.ComponentProps<typeof Otp.Slot>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <Otp.Slot

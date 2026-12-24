@@ -19,8 +19,8 @@ export type FileTreeEntry =
 // The Hugeicons names, which upstream's two copies of the tree draw differently.
 export function FileTreeItem(props: {
   item: FileTreeEntry
-  folderIcon?: string
-  fileIcon?: string
+  folderIcon?: string | undefined
+  fileIcon?: string | undefined
 }) {
   const merged = withDefaults(
     { folderIcon: "FolderIcon", fileIcon: "FileIcon" },

@@ -12,7 +12,10 @@ import type { Sx } from "@kirana-style/core"
 import { input } from "../../../styles/input.styles"
 import { timeField } from "../../../styles/time-field.styles"
 
-type Styled<P> = Omit<P, "class"> & { class?: string; sx?: Sx }
+type Styled<P> = Omit<P, "class"> & {
+  class?: string | undefined
+  sx?: Sx | undefined
+}
 
 /** The field, drawn as an Input; it draws its segments and hidden input unless given children. */
 function TimeField(props: Styled<RootProps>) {

@@ -9,11 +9,11 @@ import type { PolymorphicProps } from "@ark-ui/solid"
 type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 
 function Marker(props: {
-  variant?: MarkerVariants["variant"]
-  asChild?: PolymorphicProps<"div">["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: MarkerVariants["variant"] | undefined
+  asChild?: PolymorphicProps<"div">["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -39,9 +39,9 @@ function Marker(props: {
 }
 
 function MarkerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -57,9 +57,9 @@ function MarkerContent(props: {
 }
 
 function MarkerIcon(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

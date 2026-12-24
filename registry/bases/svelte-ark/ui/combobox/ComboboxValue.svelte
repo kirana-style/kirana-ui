@@ -8,7 +8,7 @@
   }: {
     /** Given the selected items, as Base UI's value calls its children. */
     // oxlint-disable-next-line no-explicit-any
-    children?: Snippet<[any[]]>
+    children?: Snippet<[any[]]> | undefined
   } = $props()
 
   const ctx = useCombobox()

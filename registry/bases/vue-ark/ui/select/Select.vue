@@ -28,7 +28,11 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   items: {
     type: Array as PropType<
-      readonly { label: string; value: string | null; disabled?: boolean }[]
+      readonly {
+        label: string
+        value: string | null
+        disabled?: boolean | undefined
+      }[]
     >,
     default: undefined,
   },
@@ -54,7 +58,11 @@ const emit = defineEmits<{
 
 // Without `items` or a `collection`, the items are read from the markup, as Base UI's are: each
 // `SelectItem` registers its value and text.
-type Entry = { label: string; value: string | null; disabled?: boolean }
+type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 const registered = ref<Entry[]>([])
 provide(REGISTER, (entry: Entry) => {
   if (props.items || props.collection) return

@@ -10,12 +10,12 @@ export type ToolPart = Omit<
   "name" | "input" | "output"
 > & {
   name: "runCommand"
-  input?: { command: string }
-  output?: { stdout: string }
+  input?: { command: string } | undefined
+  output?: { stdout: string } | undefined
 }
 
 /** A source as the search tool returns it: TanStack AI has no source part. */
-export type Source = { url: string; title?: string }
+export type Source = { url: string; title?: string | undefined }
 
 /** A `searchDocs` call, whose output holds the sources. */
 export type SearchPart = Omit<
@@ -23,8 +23,8 @@ export type SearchPart = Omit<
   "name" | "input" | "output"
 > & {
   name: "searchDocs"
-  input?: { query: string }
-  output?: { sources: Source[] }
+  input?: { query: string } | undefined
+  output?: { sources: Source[] } | undefined
 }
 
 export const isSearchDocs = (part: Part): part is SearchPart =>

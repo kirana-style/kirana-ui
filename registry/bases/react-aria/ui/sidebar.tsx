@@ -48,13 +48,13 @@ function useSidebar() {
 type El<T extends "div" | "main" | "ul" | "li" | "button" = "div"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 /** A link when it has an `href`, a button when not. */
 type SidebarButtonProps = (
   | (Omit<LinkProps, "className" | "style"> & { href: string })
-  | (Omit<ButtonProps, "className" | "style"> & { href?: never })
-) & { sx?: Sx }
+  | (Omit<ButtonProps, "className" | "style"> & { href?: undefined })
+) & { sx?: Sx | undefined }
 
 function SidebarProvider({
   defaultOpen = true,
@@ -64,9 +64,9 @@ function SidebarProvider({
   children,
   ...props
 }: El & {
-  defaultOpen?: boolean
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
+  defaultOpen?: boolean | undefined
+  open?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
 }) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = React.useState(false)
@@ -145,9 +145,9 @@ function Sidebar({
   dir,
   ...props
 }: El & {
-  side?: "left" | "right"
-  variant?: "sidebar" | "floating" | "inset"
-  collapsible?: "offcanvas" | "icon" | "none"
+  side?: "left" | "right" | undefined
+  variant?: "sidebar" | "floating" | "inset" | undefined
+  collapsible?: "offcanvas" | "icon" | "none" | undefined
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   const padded = variant === "floating" || variant === "inset"
@@ -341,8 +341,8 @@ function SidebarGroupLabel({
   elementType: Element = "div",
   ...props
 }: Omit<React.HTMLAttributes<HTMLElement>, "className"> & {
-  elementType?: React.ElementType
-  sx?: Sx
+  elementType?: React.ElementType | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <Element
@@ -416,10 +416,10 @@ function SidebarMenuButton({
   sx,
   ...props
 }: SidebarButtonProps & {
-  isActive?: boolean
-  tooltip?: string | React.ComponentProps<typeof Tooltip>
-  variant?: keyof typeof MENU_BUTTON_VARIANTS
-  size?: keyof typeof MENU_BUTTON_SIZES
+  isActive?: boolean | undefined
+  tooltip?: string | React.ComponentProps<typeof Tooltip> | undefined
+  variant?: keyof typeof MENU_BUTTON_VARIANTS | undefined
+  size?: keyof typeof MENU_BUTTON_SIZES | undefined
 }) {
   const { isMobile, state } = useSidebar()
   const style = styleProps(
@@ -471,8 +471,8 @@ function SidebarMenuAction({
   showOnHover = false,
   ...props
 }: Omit<ButtonProps, "className" | "style"> & {
-  showOnHover?: boolean
-  sx?: Sx
+  showOnHover?: boolean | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <ButtonPrimitive
@@ -503,7 +503,7 @@ function SidebarMenuSkeleton({
   sx,
   showIcon = false,
   ...props
-}: El & { showIcon?: boolean }) {
+}: El & { showIcon?: boolean | undefined }) {
   // A width between 50 and 90%, so a list of them reads as text.
   const [width] = React.useState(() => {
     return `${Math.floor(Math.random() * 40) + 50}%`
@@ -559,8 +559,8 @@ function SidebarMenuSubButton({
   sx,
   ...props
 }: SidebarButtonProps & {
-  size?: "sm" | "md"
-  isActive?: boolean
+  size?: "sm" | "md" | undefined
+  isActive?: boolean | undefined
 }) {
   const style = styleProps(sidebar.menuSubButton, sx)
   return props.href !== undefined ? (

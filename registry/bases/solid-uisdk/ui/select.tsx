@@ -36,7 +36,11 @@ import type { Sx } from "@kirana-style/core"
 type Side = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
 
 /** An entry of the select's `items`, as Base UI's: its value and text (`null`, the placeholder). */
-type Entry = { label: string; value: string | null; disabled?: boolean }
+type Entry = {
+  label: string
+  value: string | null
+  disabled?: boolean | undefined
+}
 
 /** The root's items, which the value's render function reads the chosen entries from. */
 const ItemsContext = createContext<(() => readonly Entry[] | undefined) | null>(
@@ -72,13 +76,13 @@ const SelectRoot = UisdkSelect as Component<Record<string, unknown>>
 function Select<
   V extends string | string[] | null = string | string[] | null,
 >(props: {
-  items?: readonly Entry[]
+  items?: readonly Entry[] | undefined
   /** Base UI's: one value, or several in a `multiple` select. */
-  defaultValue?: string | string[]
-  value?: V
+  defaultValue?: string | string[] | undefined
+  value?: V | undefined
   /** Called with `{ value }`: one (`null` for none), or the list in a `multiple` select. */
-  onValueChange?: (details: { value: V }) => void
-  children?: JSX.Element
+  onValueChange?: ((details: { value: V }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "items", "onValueChange", "children")
@@ -116,14 +120,14 @@ function Select<
  * opens beside the trigger, with the popup's motion (`data-align-trigger="false"`).
  */
 function SelectContent(props: {
-  side?: Side
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  alignItemWithTrigger?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: Side | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  alignItemWithTrigger?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -212,10 +216,10 @@ function SelectScrollButton(props: { direction: "up" | "down" }) {
 }
 
 function SelectGroup(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -234,11 +238,11 @@ function SelectGroup(props: {
 }
 
 function SelectItem(props: {
-  value?: string | null
-  disabled?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | null | undefined
+  disabled?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "value", "class", "sx", "children")
@@ -274,10 +278,10 @@ function SelectItem(props: {
 }
 
 function SelectLabel(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")
@@ -296,8 +300,8 @@ function SelectLabel(props: {
 }
 
 function SelectSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx")
@@ -313,13 +317,13 @@ function SelectSeparator(props: {
 }
 
 function SelectTrigger(props: {
-  size?: "sm" | "default"
+  size?: "sm" | "default" | undefined
   /** A label's `for`. */
-  id?: string
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  id?: string | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "size", "asChild", "class", "sx", "children")
@@ -351,11 +355,13 @@ function SelectTrigger(props: {
  * list and the chosen entries of the root's `items`, as the Ark UI part gives them.
  */
 function SelectValue(props: {
-  placeholder?: string
-  class?: string
-  sx?: Sx
+  placeholder?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** What the trigger shows, as Base UI's render function: the value and its entries. */
-  children?: (state: { value: string[]; items: unknown[] }) => JSX.Element
+  children?:
+    | ((state: { value: string[]; items: unknown[] }) => JSX.Element)
+    | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")

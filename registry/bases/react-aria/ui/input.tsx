@@ -12,7 +12,7 @@ function Input({
   type,
   ...props
 }: Omit<React.ComponentProps<typeof InputPrimitive>, "className" | "style"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <InputPrimitive

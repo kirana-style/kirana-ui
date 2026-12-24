@@ -6,7 +6,7 @@ import { DropdownMenuSubTrigger } from "../dropdown-menu"
 
 defineOptions({ inheritAttrs: false })
 
-const { inset = false } = defineProps<{ inset?: boolean }>()
+const { inset = false } = defineProps<{ inset?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

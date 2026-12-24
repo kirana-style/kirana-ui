@@ -9,7 +9,7 @@ import { GROUP_ITEMS } from "./context"
 defineOptions({ inheritAttrs: false })
 
 /** Base UI's group `items`, which its collection draws. */
-const { items } = defineProps<{ items?: readonly unknown[] }>()
+const { items } = defineProps<{ items?: readonly unknown[] | undefined }>()
 const { sx, attrs } = useSx()
 provide(
   GROUP_ITEMS,

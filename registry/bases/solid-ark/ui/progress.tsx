@@ -19,11 +19,11 @@ import type {
 } from "@ark-ui/solid"
 
 function Progress(props: {
-  value?: number | null
-  asChild?: ProgressRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: number | null | undefined
+  asChild?: ProgressRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -51,10 +51,10 @@ function Progress(props: {
 }
 
 function ProgressIndicator(props: {
-  asChild?: ProgressRangeProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ProgressRangeProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -76,10 +76,10 @@ function ProgressIndicator(props: {
 }
 
 function ProgressLabel(props: {
-  asChild?: ProgressLabelProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ProgressLabelProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -101,10 +101,10 @@ function ProgressLabel(props: {
 }
 
 function ProgressTrack(props: {
-  asChild?: ProgressTrackProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ProgressTrackProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -126,10 +126,10 @@ function ProgressTrack(props: {
 }
 
 function ProgressValue(props: {
-  asChild?: ProgressValueTextProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ProgressValueTextProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

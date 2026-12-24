@@ -146,13 +146,25 @@ export type FlexRenderProps<
   TData extends RowData,
   TValue extends CellData = CellData,
 > =
-  | { cell: Cell<TFeatures, TData, TValue>; header?: never; footer?: never }
-  | { header: Header<TFeatures, TData, TValue>; cell?: never; footer?: never }
-  | { footer: Header<TFeatures, TData, TValue>; cell?: never; header?: never }
+  | {
+      cell: Cell<TFeatures, TData, TValue>
+      header?: undefined
+      footer?: undefined
+    }
+  | {
+      header: Header<TFeatures, TData, TValue>
+      cell?: undefined
+      footer?: undefined
+    }
+  | {
+      footer: Header<TFeatures, TData, TValue>
+      cell?: undefined
+      header?: undefined
+    }
 
 type AnyCell = Cell<TableFeatures, RowData, CellData> & {
-  getIsAggregated?: () => boolean
-  getIsPlaceholder?: () => boolean
+  getIsAggregated?: (() => boolean) | undefined
+  getIsPlaceholder?: (() => boolean) | undefined
 }
 type AnyHeader = Header<TableFeatures, RowData, CellData>
 type Template = ((props: object) => JSX.Element) | JSX.Element | undefined

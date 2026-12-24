@@ -23,7 +23,9 @@ import { accordion } from "../../../styles/accordion.styles"
 function Accordion({
   sx,
   ...props
-}: Omit<DisclosureGroupProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<DisclosureGroupProps, "className" | "style"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <AccordionPrimitive
       data-slot="accordion"
@@ -36,7 +38,7 @@ function Accordion({
 function AccordionItem({
   sx,
   ...props
-}: Omit<DisclosureProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<DisclosureProps, "className" | "style"> & { sx?: Sx | undefined }) {
   return (
     <AccordionItemPrimitive
       data-slot="accordion-item"
@@ -52,7 +54,7 @@ function AccordionTrigger({
   ...props
 }: Omit<ButtonProps, "children" | "className" | "style"> & {
   children: React.ReactNode
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AccordionHeaderPrimitive {...styleProps(accordion.header)}>
@@ -90,7 +92,9 @@ function AccordionContent({
   sx,
   children,
   ...props
-}: Omit<DisclosurePanelProps, "className" | "style"> & { sx?: Sx }) {
+}: Omit<DisclosurePanelProps, "className" | "style"> & {
+  sx?: Sx | undefined
+}) {
   return (
     <AccordionContentPrimitive
       data-slot="accordion-content"

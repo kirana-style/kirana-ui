@@ -52,47 +52,47 @@
     class: className,
     ...rest
   }: {
-    mode?: Mode
+    mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
-    selected?: Selected<Mode>
-    onSelectedChange?: (details: { selected: Selected<Mode> }) => void
+    selected?: Selected<Mode> | undefined
+    onSelectedChange?: ((details: { selected: Selected<Mode> }) => void) | undefined
     /** The month shown first, while `month` is not given. */
-    defaultMonth?: Date
-    month?: Date
-    onMonthChange?: (details: { month: Date }) => void
-    numberOfMonths?: number
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years"
-    disabled?: Matcher | Matcher[]
+    defaultMonth?: Date | undefined
+    month?: Date | undefined
+    onMonthChange?: ((details: { month: Date }) => void) | undefined
+    numberOfMonths?: number | undefined
+    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years" | undefined
+    disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
-    modifiers?: Record<string, Matcher | Matcher[]>
-    modifiersClassNames?: Record<string, string>
-    showOutsideDays?: boolean
-    showWeekNumber?: boolean
+    modifiers?: Record<string, Matcher | Matcher[]> | undefined
+    modifiersClassNames?: Record<string, string> | undefined
+    showOutsideDays?: boolean | undefined
+    showWeekNumber?: boolean | undefined
     /** Always six weeks, so the height holds from month to month. */
-    fixedWeeks?: boolean
-    buttonVariant?: ButtonVariants["variant"]
+    fixedWeeks?: boolean | undefined
+    buttonVariant?: ButtonVariants["variant"] | undefined
     /** A BCP 47 tag; the page's by default. */
-    locale?: string
+    locale?: string | undefined
     /** The week's first day, 0 for Sunday: day-picker reads it from its locale, a BCP 47 tag carries none. */
-    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6
+    weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined
     /**
      * The calendar system for a locale's identifier, as `@internationalized/date`'s
      * `createCalendar` (Persian for `fa-IR`): React DayPicker's add-on calendars.
      */
-    createCalendar?: (identifier: CalendarIdentifier) => CalendarSystem
-    dir?: "ltr" | "rtl"
+    createCalendar?: ((identifier: CalendarIdentifier) => CalendarSystem) | undefined
+    dir?: "ltr" | "rtl" | undefined
     /**
      * React DayPicker's formatters: the month dropdown's names, and the weekdays' (two letters of
      * each by default, as date-fns' `cccccc` in English; a date-fns locale carries its own, which a
      * BCP 47 tag does not).
      */
     formatters?: {
-      formatMonthDropdown?: (date: Date) => string
-      formatWeekdayName?: (date: Date) => string
-    }
+      formatMonthDropdown?: ((date: Date) => string) | undefined
+      formatWeekdayName?: ((date: Date) => string) | undefined
+    } | undefined
     /** A day's button content, given its date. */
-    day?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
-    class?: ClassValue | null
+    day?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]> | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
@@ -134,7 +134,7 @@
     const chosen =
       mode === "range"
         ? (() => {
-            const r = (next ?? {}) as { start?: DateValue; end?: DateValue }
+            const r = (next ?? {}) as { start?: DateValue | undefined; end?: DateValue | undefined }
             return { from: r.start ? toDate(r.start) : undefined, to: r.end ? toDate(r.end) : undefined }
           })()
         : mode === "multiple"
@@ -165,7 +165,7 @@
     onMonthChange?.({ month: toDate(next) })
   }
   /** The dropdowns' month or year, set on the month shown. */
-  const goTo = (fields: { month?: number; year?: number }) => move(shown.set(fields))
+  const goTo = (fields: { month?: number | undefined; year?: number | undefined }) => move(shown.set(fields))
 
   const isDisabled = (date: Date) => disabled !== undefined && matches(date, disabled)
   const ownClasses = (date: Date) =>
@@ -183,7 +183,7 @@
     let firstInRange = false
     let lastInRange = false
     if (mode === "range" && s && !Array.isArray(s) && typeof s === "object" && "start" in s) {
-      const { start, end } = s as { start?: DateValue; end?: DateValue }
+      const { start, end } = s as { start?: DateValue | undefined; end?: DateValue | undefined }
       firstInRange = !!start && isSameDay(date, start)
       lastInRange = end ? isSameDay(date, end) : firstInRange
       inRange = !!start && (end ? date.compare(start) >= 0 && date.compare(end) <= 0 : isSameDay(date, start))

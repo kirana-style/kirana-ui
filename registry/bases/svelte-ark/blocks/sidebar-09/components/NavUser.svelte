@@ -41,7 +41,7 @@
     email: string
     avatar: string
     }
-    class?: ClassValue | null
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

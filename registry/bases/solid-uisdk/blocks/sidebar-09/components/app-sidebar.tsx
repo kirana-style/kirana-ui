@@ -39,9 +39,9 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 export function AppSidebar(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

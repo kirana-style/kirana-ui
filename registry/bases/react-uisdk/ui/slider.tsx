@@ -17,7 +17,7 @@ function Slider({
   max = 100,
   ...props
 }: Omit<ComponentProps<typeof SliderPrimitive.Slider>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   const values = Array.isArray(value)
     ? value

@@ -11,8 +11,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 /** A Button that opens the file picker: outline unless told otherwise. */
 const { variant = "outline", size = "default" } = defineProps<{
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

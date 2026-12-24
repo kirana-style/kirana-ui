@@ -9,8 +9,8 @@
     class: className,
     ...rest
   }: {
-    showIcon?: boolean
-    class?: ClassValue | null
+    showIcon?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

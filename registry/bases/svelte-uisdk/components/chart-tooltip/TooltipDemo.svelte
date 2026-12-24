@@ -12,12 +12,12 @@
     hideIndicator,
     class: className
   }: {
-    indicator?: "line" | "dot" | "dashed"
+    indicator?: "line" | "dot" | "dashed" | undefined
     label: string
     payload: { name: string; value: number; fill: string }[]
-    hideLabel?: boolean
-    hideIndicator?: boolean
-    class?: ClassValue | null
+    hideLabel?: boolean | undefined
+    hideIndicator?: boolean | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

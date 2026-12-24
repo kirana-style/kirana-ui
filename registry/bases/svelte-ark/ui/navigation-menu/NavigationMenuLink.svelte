@@ -16,10 +16,10 @@
   }: {
   
     /** Base UI's: the current page's link. */
-    active?: boolean
-    asChild?: NavigationMenuLinkProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    active?: boolean | undefined
+    asChild?: NavigationMenuLinkProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

@@ -18,10 +18,10 @@ const {
   defaultChecked,
   size = "default",
 } = defineProps<{
-  id?: string
+  id?: string | undefined
   /** Base UI's boolean: Ark's own takes `"indeterminate"` too, so a bare attribute would not read as `true`. */
-  defaultChecked?: boolean
-  size?: "sm" | "default"
+  defaultChecked?: boolean | undefined
+  size?: "sm" | "default" | undefined
 }>()
 const { sx, attrs } = useSx()
 // `aria-invalid`, as upstream's demos mark an invalid control: Ark's `invalid`, which marks the box.

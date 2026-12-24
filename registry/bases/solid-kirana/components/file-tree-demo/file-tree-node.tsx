@@ -19,8 +19,8 @@ export function FileTreeNode(props: {
   node: FileNode
   selected: string
   onselect: (path: string) => void
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {

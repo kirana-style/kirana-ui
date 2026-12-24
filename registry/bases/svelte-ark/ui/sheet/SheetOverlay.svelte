@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    asChild?: DialogBackdropProps["asChild"]
-    class?: ClassValue | null
+    asChild?: DialogBackdropProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

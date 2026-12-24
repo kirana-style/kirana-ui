@@ -10,9 +10,9 @@
     children,
     ...rest
   }: {
-    variant?: MediaVariants["variant"]
-    class?: ClassValue | null
-    children?: Snippet
+    variant?: MediaVariants["variant"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

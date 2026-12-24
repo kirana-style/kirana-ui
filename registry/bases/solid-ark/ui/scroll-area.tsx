@@ -18,10 +18,10 @@ import type {
 } from "@ark-ui/solid"
 
 function ScrollArea(props: {
-  asChild?: ScrollAreaRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ScrollAreaRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -50,10 +50,10 @@ function ScrollArea(props: {
 }
 
 function ScrollBar(props: {
-  orientation?: "vertical" | "horizontal"
-  asChild?: ScrollAreaScrollbarProps["asChild"]
-  class?: string
-  sx?: Sx
+  orientation?: "vertical" | "horizontal" | undefined
+  asChild?: ScrollAreaScrollbarProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

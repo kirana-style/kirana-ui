@@ -46,7 +46,7 @@ export function elementOf(target: unknown): globalThis.Element | null {
   let node =
     target instanceof Node
       ? target
-      : ((target as { $el?: Node | null }).$el ?? null)
+      : ((target as { $el?: Node | null | undefined }).$el ?? null)
   while (node && !isElement(node)) node = node.nextSibling
   return node
 }
@@ -73,9 +73,9 @@ function withChildren(node: VNode, extra: VNode[]): VNode {
 type Ref = (target: unknown) => void
 type Hook = (vnode: { el: unknown }) => void
 type Hooks = {
-  onVnodeMounted?: Hook
-  onVnodeUpdated?: Hook
-  onVnodeUnmounted?: Hook
+  onVnodeMounted?: Hook | undefined
+  onVnodeUpdated?: Hook | undefined
+  onVnodeUnmounted?: Hook | undefined
 }
 const elementHooks = new WeakMap<Hook, Hooks>()
 /**
@@ -113,8 +113,10 @@ function toElementHooks(own: Hooks): Hooks {
  * ref on the returned node named as its part, and a ref on a component is its instance, whose
  * `$el` it reads as the element. The hooks above bind it instead.
  */
-const Child = (_: unknown, { slots }: { slots: { default?: () => VNode[] } }) =>
-  slots.default?.()[0]
+const Child = (
+  _: unknown,
+  { slots }: { slots: { default?: (() => VNode[]) | undefined } }
+) => slots.default?.()[0]
 
 export const UisdkPart = defineComponent({
   name: "UisdkPart",

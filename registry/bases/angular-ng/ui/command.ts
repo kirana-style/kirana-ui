@@ -47,7 +47,7 @@ type CommandEntry = {
   element: HTMLElement
   value: Signal<string>
   keywords: Signal<string[]>
-  group?: symbol
+  group?: symbol | undefined
   disabled: Signal<boolean>
   select: () => void
 }

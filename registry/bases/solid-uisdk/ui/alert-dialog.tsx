@@ -25,13 +25,13 @@ import { Button } from "./button"
  * renders no element; its popup renders in the body, as Base UI's portal puts it.
  */
 function AlertDialog(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(props, "onOpenChange", "children", "sx", "class")
   return (
@@ -48,9 +48,9 @@ function AlertDialog(props: {
 }
 
 function AlertDialogAction(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -69,11 +69,11 @@ function AlertDialogAction(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function AlertDialogCancel(props: {
-  variant?: ButtonVariants["variant"]
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: ButtonVariants["variant"] | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "variant", "size", "class", "sx", "children")
@@ -100,10 +100,10 @@ function AlertDialogCancel(props: {
 }
 
 function AlertDialogContent(props: {
-  size?: "default" | "sm"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  size?: "default" | "sm" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "size", "class", "sx", "children")
@@ -125,9 +125,9 @@ function AlertDialogContent(props: {
 }
 
 function AlertDialogDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -145,9 +145,9 @@ function AlertDialogDescription(props: {
 }
 
 function AlertDialogFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -163,9 +163,9 @@ function AlertDialogFooter(props: {
 }
 
 function AlertDialogHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -181,9 +181,9 @@ function AlertDialogHeader(props: {
 }
 
 function AlertDialogMedia(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -199,9 +199,9 @@ function AlertDialogMedia(props: {
 }
 
 function AlertDialogOverlay(props: {
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -223,9 +223,9 @@ function AlertDialogOverlay(props: {
 }
 
 function AlertDialogTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -243,10 +243,10 @@ function AlertDialogTitle(props: {
 }
 
 function AlertDialogTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

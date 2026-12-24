@@ -18,8 +18,8 @@ export function ToolTrace(props: {
   part: DynamicToolUIPart
   live: boolean
 
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const styles = {
@@ -29,7 +29,9 @@ export function ToolTrace(props: {
   }
 
   const command = createMemo(
-    () => (local.part.input as { command?: string } | undefined)?.command
+    () =>
+      (local.part.input as { command?: string | undefined } | undefined)
+        ?.command
   )
   const done = createMemo(
     () =>

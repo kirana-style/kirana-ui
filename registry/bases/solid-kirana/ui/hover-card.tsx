@@ -13,16 +13,16 @@ import type { AsChild } from "../../../lib/solid2/element"
  * (given `{ open }`), `openDelay` (the root's `delay`) and `closeDelay`. It renders no element.
  */
 function HoverCard(props: {
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (details: { open: boolean }) => void
-  openDelay?: number
-  closeDelay?: number
-  disabled?: boolean
-  children?: JSX.Element
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((details: { open: boolean }) => void) | undefined
+  openDelay?: number | undefined
+  closeDelay?: number | undefined
+  disabled?: boolean | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const rest = omit(
     props,
@@ -46,13 +46,20 @@ function HoverCard(props: {
 }
 
 function HoverCardContent(props: {
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -87,10 +94,10 @@ function HoverCardContent(props: {
 }
 
 function HoverCardTrigger(props: {
-  asChild?: AsChild<"a">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"a"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

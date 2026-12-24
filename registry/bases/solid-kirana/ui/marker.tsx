@@ -11,11 +11,11 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 
 function Marker(props: {
-  variant?: MarkerVariants["variant"]
-  asChild?: AsChild<"div">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: MarkerVariants["variant"] | undefined
+  asChild?: AsChild<"div"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "default" } as const, props)
@@ -40,9 +40,9 @@ function Marker(props: {
 }
 
 function MarkerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -59,9 +59,9 @@ function MarkerContent(props: {
 }
 
 function MarkerIcon(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

@@ -8,7 +8,7 @@ import ProgressTrack from "./ProgressTrack.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const { value = null } = defineProps<{ value?: number | null }>()
+const { value = null } = defineProps<{ value?: number | null | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

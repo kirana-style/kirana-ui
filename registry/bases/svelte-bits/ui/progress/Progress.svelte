@@ -19,10 +19,10 @@
     children,
     ...rest
   }: {
-    value?: number | null
-    max?: number
-    class?: ClassValue | null
-    children?: Snippet
+    value?: number | null | undefined
+    max?: number | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

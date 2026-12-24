@@ -22,8 +22,8 @@ import { fontSize, lineHeight, space } from "../../../../../core/scales"
 import type { Sx } from "@kirana-style/core"
 
 export function LoginForm(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

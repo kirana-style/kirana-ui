@@ -28,7 +28,7 @@ const styles = {
 
 const { note, row } = defineProps<{
   note: string
-  row?: boolean
+  row?: boolean | undefined
 }>()
 </script>
 

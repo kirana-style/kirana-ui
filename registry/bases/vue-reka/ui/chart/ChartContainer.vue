@@ -37,10 +37,10 @@ const {
   config: ChartConfig
   // `any`: a caller's definition is of its own data, which `unknown` would refuse.
   definition: DomChartDefinition<any, any, any>
-  aspectRatio?: number
-  height?: number
-  initialWidth?: number
-  ariaLabel?: string
+  aspectRatio?: number | undefined
+  height?: number | undefined
+  initialWidth?: number | undefined
+  ariaLabel?: string | undefined
 }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()

@@ -32,7 +32,7 @@ export type ChartItem = {
   description: string
   type: string
   /** Across the page's grid, as upstream's `fullWidth` charts are (the interactive ones). */
-  fullWidth?: boolean
+  fullWidth?: boolean | undefined
 }
 
 /** Every chart the registry has, in upstream's order within its type. */

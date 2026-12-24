@@ -229,7 +229,7 @@ function CommandRow({
   streaming,
 }: {
   part: ToolPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
 }) {
   const command = part.input?.command

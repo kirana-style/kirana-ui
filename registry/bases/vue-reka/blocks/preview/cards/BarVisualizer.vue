@@ -16,13 +16,13 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    state?: AgentState
-    barCount?: number
-    mediaStream?: MediaStream | null
-    minHeight?: number
-    maxHeight?: number
-    demo?: boolean
-    centerAlign?: boolean
+    state?: AgentState | undefined
+    barCount?: number | undefined
+    mediaStream?: MediaStream | null | undefined
+    minHeight?: number | undefined
+    maxHeight?: number | undefined
+    demo?: boolean | undefined
+    centerAlign?: boolean | undefined
   }>(),
   {
     barCount: 15,

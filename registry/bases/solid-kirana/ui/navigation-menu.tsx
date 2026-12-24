@@ -15,13 +15,13 @@ import { IconPlaceholder } from "./icon-placeholder"
  * `onValueChange` is given Ark UI's details, `{ value }`, the open item's (`""` for none).
  */
 function NavigationMenu(props: {
-  align?: "start" | "center" | "end"
-  onValueChange?: (details: { value: string }) => void
-  class?: string
-  sx?: Sx
+  align?: "start" | "center" | "end" | undefined
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** Merged over the popup's own style, on the popup the open content is shown in. */
-  popupSx?: Sx
-  children?: JSX.Element
+  popupSx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -65,9 +65,9 @@ function NavigationMenu(props: {
 }
 
 function NavigationMenuContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -84,9 +84,9 @@ function NavigationMenuContent(props: {
 }
 
 function NavigationMenuIndicator(props: {
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -105,10 +105,10 @@ function NavigationMenuIndicator(props: {
 
 function NavigationMenuItem(props: {
   /** Base UI's `value` is optional: one is made when it is not given. */
-  value?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -125,11 +125,11 @@ function NavigationMenuItem(props: {
 
 function NavigationMenuLink(props: {
   /** Base UI's: the current page's link. */
-  active?: boolean
-  asChild?: AsChild<"a">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  active?: boolean | undefined
+  asChild?: AsChild<"a"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "active", "class", "sx", "children")
@@ -147,9 +147,9 @@ function NavigationMenuLink(props: {
 }
 
 function NavigationMenuList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -165,10 +165,10 @@ function NavigationMenuList(props: {
 }
 
 function NavigationMenuTrigger(props: {
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

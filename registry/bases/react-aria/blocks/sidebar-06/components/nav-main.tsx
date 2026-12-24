@@ -36,12 +36,14 @@ export function NavMain({
   items: {
     title: string
     url: string
-    icon?: React.ReactNode
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
+    icon?: React.ReactNode | undefined
+    isActive?: boolean | undefined
+    items?:
+      | {
+          title: string
+          url: string
+        }[]
+      | undefined
   }[]
 }) {
   const { isMobile } = useSidebar()

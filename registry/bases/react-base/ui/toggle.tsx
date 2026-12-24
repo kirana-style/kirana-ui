@@ -13,7 +13,8 @@ function Toggle({
   variant = "default",
   size = "default",
   ...props
-}: Omit<TogglePrimitive.Props, "className"> & ToggleVariants & { sx?: Sx }) {
+}: Omit<TogglePrimitive.Props, "className"> &
+  ToggleVariants & { sx?: Sx | undefined }) {
   return (
     <TogglePrimitive
       data-slot="toggle"

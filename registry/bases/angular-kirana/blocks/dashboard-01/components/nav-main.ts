@@ -132,13 +132,15 @@ export class NavMain {
     {
       title: string
       url: string
-      icon?: {
-        lucide: string
-        tabler: string
-        hugeicons: string
-        phosphor: string
-        remixicon: string
-      }
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
     }[]
   >()
   protected readonly styles = styles

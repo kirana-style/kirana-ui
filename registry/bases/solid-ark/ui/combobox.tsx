@@ -103,20 +103,20 @@ function useCombobox() {
  * of them (`multiple`), in the shape the items were given; `autoHighlight`.
  */
 function Combobox(props: {
-  items?: readonly unknown[]
+  items?: readonly unknown[] | undefined
   defaultValue?: unknown
   /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
   value?: unknown
-  onValueChange?: (details: { value: unknown }) => void
-  multiple?: boolean
-  autoHighlight?: boolean
-  disabled?: boolean
+  onValueChange?: ((details: { value: unknown }) => void) | undefined
+  multiple?: boolean | undefined
+  autoHighlight?: boolean | undefined
+  disabled?: boolean | undefined
   // `any`: a caller's callback takes its own items' type, which `unknown` would refuse.
   // oxlint-disable-next-line no-explicit-any
-  itemToStringLabel?: (item: any) => string
+  itemToStringLabel?: ((item: any) => string) | undefined
   // oxlint-disable-next-line no-explicit-any
-  itemToStringValue?: (item: any) => string
-  children?: JSX.Element
+  itemToStringValue?: ((item: any) => string) | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -280,12 +280,12 @@ function Combobox(props: {
 }
 
 function ComboboxChip(props: {
-  showRemove?: boolean
+  showRemove?: boolean | undefined
   /** The chip's item, which its ctx.remove button takes out of the selection. */
   value?: unknown
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -325,9 +325,9 @@ function ComboboxChip(props: {
 }
 
 function ComboboxChips(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -356,9 +356,9 @@ function ComboboxChips(props: {
 }
 
 function ComboboxChipsInput(props: {
-  asChild?: ComboboxInputProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: ComboboxInputProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -373,8 +373,8 @@ function ComboboxChipsInput(props: {
 }
 
 function ComboboxClear(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -406,7 +406,7 @@ function ComboboxClear(props: {
 function ComboboxCollection(props: {
   /** Each of its group's matching items. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (entry: { item: any; index: number }) => JSX.Element
+  children?: ((entry: { item: any; index: number }) => JSX.Element) | undefined
 }) {
   const [local] = splitProps(props, ["children"])
   const items = useContext(ComboboxGroupContext)
@@ -418,15 +418,22 @@ function ComboboxCollection(props: {
 }
 
 function ComboboxContent(props: {
-  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  alignOffset?: number
+  side?:
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "inline-start"
+    | "inline-end"
+    | undefined
+  sideOffset?: number | undefined
+  align?: "start" | "center" | "end" | undefined
+  alignOffset?: number | undefined
   /** Base UI's anchor; Ark's popup is anchored to the chips themselves (`ComboboxChips`). */
   anchor?: unknown
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -486,9 +493,9 @@ function ComboboxContent(props: {
 }
 
 function ComboboxEmpty(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -504,11 +511,11 @@ function ComboboxEmpty(props: {
 }
 
 function ComboboxGroup(props: {
-  items?: readonly unknown[]
-  asChild?: ComboboxItemGroupProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  items?: readonly unknown[] | undefined
+  asChild?: ComboboxItemGroupProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -534,12 +541,12 @@ function ComboboxGroup(props: {
 }
 
 function ComboboxInput(props: {
-  disabled?: boolean
-  showTrigger?: boolean
-  showClear?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  disabled?: boolean | undefined
+  showTrigger?: boolean | undefined
+  showClear?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -626,10 +633,10 @@ function ComboboxInput(props: {
 
 function ComboboxItem(props: {
   value: unknown
-  asChild?: ComboboxItemProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ComboboxItemProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -680,10 +687,10 @@ function ComboboxItem(props: {
 }
 
 function ComboboxLabel(props: {
-  asChild?: ComboboxItemGroupLabelProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: ComboboxItemGroupLabelProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -705,12 +712,12 @@ function ComboboxLabel(props: {
 }
 
 function ComboboxList(props: {
-  asChild?: ComboboxListProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: ComboboxListProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** Each matching item, as Base UI's list calls its children with each. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (entry: { item: any; index: number }) => JSX.Element
+  children?: ((entry: { item: any; index: number }) => JSX.Element) | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -735,8 +742,8 @@ function ComboboxList(props: {
 }
 
 function ComboboxSeparator(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -757,13 +764,15 @@ function ComboboxTrigger(props: {
    * function's second argument, to render after its own children (Base UI puts the trigger's
    * children inside the element it renders).
    */
-  asChild?: (
-    props: Parameters<NonNullable<ComboboxTriggerProps["asChild"]>>[0],
-    chevron: () => JSX.Element
-  ) => JSX.Element
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?:
+    | ((
+        props: Parameters<NonNullable<ComboboxTriggerProps["asChild"]>>[0],
+        chevron: () => JSX.Element
+      ) => JSX.Element)
+    | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -811,7 +820,7 @@ function ComboboxTrigger(props: {
 function ComboboxValue(props: {
   /** Given the selected items, as Base UI's value calls its children. */
   // oxlint-disable-next-line no-explicit-any
-  children?: (values: any[]) => JSX.Element
+  children?: ((values: any[]) => JSX.Element) | undefined
 }) {
   const ctx = useCombobox()
   return (

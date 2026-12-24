@@ -7,8 +7,8 @@ import { sidebar } from "../../../../styles/sidebar.styles"
 defineOptions({ inheritAttrs: false })
 
 const { asChild = false, showOnHover = false } = defineProps<{
-  asChild?: boolean
-  showOnHover?: boolean
+  asChild?: boolean | undefined
+  showOnHover?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

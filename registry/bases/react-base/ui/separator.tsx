@@ -10,7 +10,7 @@ function Separator({
   sx,
   orientation = "horizontal",
   ...props
-}: Omit<SeparatorPrimitive.Props, "className"> & { sx?: Sx }) {
+}: Omit<SeparatorPrimitive.Props, "className"> & { sx?: Sx | undefined }) {
   return (
     <SeparatorPrimitive
       data-slot="separator"

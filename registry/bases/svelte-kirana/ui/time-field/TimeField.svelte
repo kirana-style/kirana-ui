@@ -23,11 +23,11 @@
     children,
     ...rest
   }: {
-    value?: IsoTime | null
-    defaultValue?: IsoTime | null
-    onValueChange?: (value: IsoTime | null, details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    value?: IsoTime | null | undefined
+    defaultValue?: IsoTime | null | undefined
+    onValueChange?: ((value: IsoTime | null, details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

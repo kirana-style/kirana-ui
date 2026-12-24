@@ -48,7 +48,11 @@ import { popupMotion } from "../../../styles/overlay.styles"
 import { select } from "../../../styles/select.styles"
 
 /** An entry of a select's `items`, as Base UI takes them: the one whose value is `null` is the placeholder. */
-export type SelectEntry = { label: string; value: unknown; disabled?: boolean }
+export type SelectEntry = {
+  label: string
+  value: unknown
+  disabled?: boolean | undefined
+}
 
 /** What the registry's select keeps beside Kirana Primitives': its value as Base UI's, and its `items`. */
 class SelectState {

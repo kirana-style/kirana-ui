@@ -12,8 +12,8 @@ import SheetOverlay from "./SheetOverlay.vue"
 defineOptions({ inheritAttrs: false })
 
 const { side = "right", showCloseButton = true } = defineProps<{
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
+  side?: "top" | "right" | "bottom" | "left" | undefined
+  showCloseButton?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

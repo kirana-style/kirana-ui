@@ -41,12 +41,12 @@ const ViewportContext = createContext<() => HTMLElement | undefined>()
  * (`--viewport-*`), which the popup reads (`navigationMenu.popupArk`).
  */
 function NavigationMenu(props: {
-  align?: "start" | "center" | "end"
-  class?: string
-  sx?: Sx
+  align?: "start" | "center" | "end" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** Merged over the popup's own style, on the popup the open content is shown in. */
-  popupSx?: Sx
-  children?: JSX.Element
+  popupSx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -112,9 +112,9 @@ function NavigationMenu(props: {
 }
 
 function NavigationMenuContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -133,9 +133,9 @@ function NavigationMenuContent(props: {
 }
 
 function NavigationMenuIndicator(props: {
-  asChild?: NavigationMenuIndicatorProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: NavigationMenuIndicatorProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -153,10 +153,10 @@ function NavigationMenuIndicator(props: {
 
 function NavigationMenuItem(props: {
   /** Base UI's `value` is optional: one is made when it is not given. */
-  value?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const id = createUniqueId()
@@ -190,11 +190,11 @@ function NavigationMenuItem(props: {
 
 function NavigationMenuLink(props: {
   /** Base UI's: the current page's link. */
-  active?: boolean
-  asChild?: NavigationMenuLinkProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  active?: boolean | undefined
+  asChild?: NavigationMenuLinkProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -215,9 +215,9 @@ function NavigationMenuLink(props: {
 }
 
 function NavigationMenuList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -245,10 +245,10 @@ function NavigationMenuList(props: {
 }
 
 function NavigationMenuTrigger(props: {
-  asChild?: NavigationMenuTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: NavigationMenuTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

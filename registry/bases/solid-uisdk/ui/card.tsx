@@ -7,10 +7,10 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Card(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    size?: "default" | "sm"
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    size?: "default" | "sm" | undefined
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = withDefaults({ size: "default" } as const, props)
@@ -29,9 +29,9 @@ function Card(
 
 function CardAction(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props
@@ -49,9 +49,9 @@ function CardAction(
 
 function CardContent(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props
@@ -69,9 +69,9 @@ function CardContent(
 
 function CardDescription(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props
@@ -89,9 +89,9 @@ function CardDescription(
 
 function CardFooter(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props
@@ -109,9 +109,9 @@ function CardFooter(
 
 function CardHeader(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props
@@ -129,9 +129,9 @@ function CardHeader(
 
 function CardTitle(
   props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "class"> & {
-    class?: string
-    sx?: Sx
-    children?: JSX.Element
+    class?: string | undefined
+    sx?: Sx | undefined
+    children?: JSX.Element | undefined
   }
 ) {
   const local = props

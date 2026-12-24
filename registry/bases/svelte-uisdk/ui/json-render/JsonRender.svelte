@@ -17,7 +17,7 @@
     ...provider
   }: Omit<JSONUIProviderProps, "registry" | "children"> & {
     spec: Spec | null
-    loading?: boolean
+    loading?: boolean | undefined
   } = $props()
 </script>
 

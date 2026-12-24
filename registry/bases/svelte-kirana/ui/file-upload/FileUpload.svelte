@@ -13,9 +13,9 @@
     children,
     ...rest
   }: {
-    files?: File[]
-    class?: ClassValue | null
-    children?: Snippet
+    files?: File[] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

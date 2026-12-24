@@ -8,7 +8,7 @@
   let {
     children
   }: {
-    children?: Snippet<[{ item: any; index: number }]>
+    children?: Snippet<[{ item: any; index: number }]> | undefined
   } = $props()
   const group = getContext<ComboboxGroupContext | undefined>(COMBOBOX_GROUP)
 </script>

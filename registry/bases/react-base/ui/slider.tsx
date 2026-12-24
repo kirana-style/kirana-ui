@@ -13,7 +13,7 @@ function Slider({
   min = 0,
   max = 100,
   ...props
-}: Omit<SliderPrimitive.Root.Props, "className"> & { sx?: Sx }) {
+}: Omit<SliderPrimitive.Root.Props, "className"> & { sx?: Sx | undefined }) {
   const values = Array.isArray(value)
     ? value
     : Array.isArray(defaultValue)

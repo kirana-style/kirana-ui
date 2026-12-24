@@ -6,7 +6,7 @@ import { styles } from "./data-table"
 defineProps<{
   checked: boolean | "indeterminate"
   label: string
-  header?: boolean
+  header?: boolean | undefined
 }>()
 const emit = defineEmits<{ toggle: [checked: boolean] }>()
 </script>

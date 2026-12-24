@@ -59,11 +59,11 @@ export type ChartIcon = TemplateRef<unknown>
 export type ChartConfig = Record<
   string,
   {
-    label?: string
-    icon?: ChartIcon
+    label?: string | undefined
+    icon?: ChartIcon | undefined
   } & (
-    | { color?: string; theme?: never }
-    | { color?: never; theme: Record<Theme, string> }
+    | { color?: string | undefined; theme?: undefined }
+    | { color?: undefined; theme: Record<Theme, string> }
   )
 >
 
@@ -274,12 +274,13 @@ class ChartTooltipContent {
    * The rows to show instead of the focused points: every series at the focused
    * category, say, for a chart that focuses one bar, the focused one marked `active`.
    */
-  readonly rows =
-    input<
-      (
-        points: readonly ChartPoint[]
-      ) => readonly { name: string; value: string | number; active?: boolean }[]
-    >()
+  readonly rows = input<
+    (points: readonly ChartPoint[]) => readonly {
+      name: string
+      value: string | number
+      active?: boolean | undefined
+    }[]
+  >()
   readonly sx = input<SxInput>()
   protected readonly styles = styles
   protected readonly rowTemplate = contentChild(ChartTooltipRow, {

@@ -57,8 +57,8 @@
     "name" | "input" | "output"
   > & {
     name: "runCommand"
-    input?: { command: string }
-    output?: { approved: boolean }
+    input?: { command: string } | undefined
+    output?: { approved: boolean } | undefined
   }
 
   const isRunCommand = (part: Part): part is RunCommandPart =>

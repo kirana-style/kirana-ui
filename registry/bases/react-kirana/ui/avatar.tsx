@@ -13,8 +13,8 @@ function Avatar({
   size = "default",
   ...props
 }: Omit<React.ComponentProps<typeof AvatarPrimitive.Root>, "className"> & {
-  size?: "default" | "sm" | "lg"
-  sx?: Sx
+  size?: "default" | "sm" | "lg" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <AvatarPrimitive.Root
@@ -30,7 +30,7 @@ function AvatarImage({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof AvatarPrimitive.Image>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AvatarPrimitive.Image
@@ -45,7 +45,7 @@ function AvatarFallback({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof AvatarPrimitive.Fallback>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AvatarPrimitive.Fallback
@@ -59,7 +59,7 @@ function AvatarFallback({
 type El<T extends "div" | "span"> = Omit<
   React.ComponentProps<T>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 function AvatarBadge({ sx, ...props }: El<"span">) {
   return <span data-slot="avatar-badge" {...props} sx={[avatar.badge, sx]} />

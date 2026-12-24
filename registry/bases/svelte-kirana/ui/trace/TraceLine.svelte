@@ -10,9 +10,9 @@
     children,
     ...rest
   }: {
-    status?: "running" | "error" | "pending"
-    class?: ClassValue | null
-    children?: Snippet
+    status?: "running" | "error" | "pending" | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

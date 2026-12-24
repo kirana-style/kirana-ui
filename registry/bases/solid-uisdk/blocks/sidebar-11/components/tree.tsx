@@ -16,7 +16,11 @@ import type { Sx } from "@kirana-style/core"
 
 type TreeItem = string | TreeItem[]
 
-export function Tree(props: { item: TreeItem; sx?: Sx; class?: string }) {
+export function Tree(props: {
+  item: TreeItem
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const local = props
   const styles = {
     // `data-[active=true]:bg-transparent`: Base UI's button writes `data-active=""`, which it never

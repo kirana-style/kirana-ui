@@ -24,10 +24,10 @@ import type {
 } from "@ark-ui/solid"
 
 function Sheet(props: {
-  children?: JSX.Element
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const [local, rest] = splitProps(props, ["children", "sx", "class"])
   return (
@@ -38,10 +38,10 @@ function Sheet(props: {
 }
 
 function SheetClose(props: {
-  asChild?: DialogCloseTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DialogCloseTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -63,11 +63,11 @@ function SheetClose(props: {
 }
 
 function SheetContent(props: {
-  side?: "top" | "right" | "bottom" | "left"
-  showCloseButton?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  side?: "top" | "right" | "bottom" | "left" | undefined
+  showCloseButton?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -121,9 +121,9 @@ function SheetContent(props: {
 }
 
 function SheetDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -149,9 +149,9 @@ function SheetDescription(props: {
 }
 
 function SheetFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -167,9 +167,9 @@ function SheetFooter(props: {
 }
 
 function SheetHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -185,9 +185,9 @@ function SheetHeader(props: {
 }
 
 function SheetOverlay(props: {
-  asChild?: DialogBackdropProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: DialogBackdropProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -202,9 +202,9 @@ function SheetOverlay(props: {
 }
 
 function SheetTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -220,10 +220,10 @@ function SheetTitle(props: {
 }
 
 function SheetTrigger(props: {
-  asChild?: DialogTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DialogTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

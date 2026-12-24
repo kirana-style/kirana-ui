@@ -10,9 +10,9 @@ import type { button } from "../../../styles/button.styles"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
 
 function Pagination(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -31,9 +31,9 @@ function Pagination(props: {
 }
 
 function PaginationContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -50,8 +50,8 @@ function PaginationContent(props: {
 }
 
 function PaginationEllipsis(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -76,9 +76,9 @@ function PaginationEllipsis(props: {
 }
 
 function PaginationItem(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -97,11 +97,11 @@ function PaginationItem(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function PaginationLink(props: {
-  isActive?: boolean
-  size?: ButtonVariants["size"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  isActive?: boolean | undefined
+  size?: ButtonVariants["size"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ isActive: false, size: "icon" } as const, props)
@@ -129,9 +129,9 @@ function PaginationLink(props: {
 }
 
 function PaginationNext(props: {
-  text?: string
-  class?: string
-  sx?: Sx
+  text?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ text: "Next" } as const, props)
@@ -159,9 +159,9 @@ function PaginationNext(props: {
 }
 
 function PaginationPrevious(props: {
-  text?: string
-  class?: string
-  sx?: Sx
+  text?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ text: "Previous" } as const, props)

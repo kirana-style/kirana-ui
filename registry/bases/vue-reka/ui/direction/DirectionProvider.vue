@@ -7,7 +7,7 @@ import { computed } from "vue"
  * (`<DirectionProvider locale="ar">`, Base UI's `<DirectionProvider direction="rtl">`): Reka UI
  * reads it from its `ConfigProvider`'s `dir`.
  */
-const { locale = "en-US" } = defineProps<{ locale?: string }>()
+const { locale = "en-US" } = defineProps<{ locale?: string | undefined }>()
 
 const RTL = new Set(["ar", "fa", "he", "ur", "ps", "dv", "yi", "ckb"])
 const dir = computed(() =>

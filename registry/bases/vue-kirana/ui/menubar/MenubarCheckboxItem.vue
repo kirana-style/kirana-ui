@@ -16,10 +16,10 @@ const {
   inset = false,
   closeOnSelect = false,
 } = defineProps<{
-  defaultChecked?: boolean
-  inset?: boolean
+  defaultChecked?: boolean | undefined
+  inset?: boolean | undefined
   /** Closes the menu when chosen, as DropdownMenu's item; Base UI's stays open. */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | undefined
 }>()
 // `null` while the caller keeps none: a boolean model would read an absent one as `false`.
 const checked = defineModel<boolean | null>("checked", { default: null })

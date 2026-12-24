@@ -9,11 +9,11 @@ import type { PolymorphicProps } from "@ark-ui/solid"
 type BadgeVariants = NonNullable<Parameters<typeof badge>[0]>
 
 function Badge(props: {
-  variant?: BadgeVariants["variant"]
-  asChild?: PolymorphicProps<"span">["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: BadgeVariants["variant"] | undefined
+  asChild?: PolymorphicProps<"span">["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(

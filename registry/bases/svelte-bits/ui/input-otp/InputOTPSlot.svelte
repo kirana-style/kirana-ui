@@ -22,8 +22,8 @@
     ...rest
   }: {
     index: number
-    asChild?: Snippet<[() => Record<string, unknown>]>
-    class?: ClassValue | null
+    asChild?: Snippet<[() => Record<string, unknown>]> | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

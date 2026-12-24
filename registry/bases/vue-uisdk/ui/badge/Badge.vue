@@ -9,8 +9,8 @@ defineOptions({ inheritAttrs: false })
 type BadgeVariants = NonNullable<Parameters<typeof badge>[0]>
 
 const { variant = "default", asChild = false } = defineProps<{
-  variant?: BadgeVariants["variant"]
-  asChild?: boolean
+  variant?: BadgeVariants["variant"] | undefined
+  asChild?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

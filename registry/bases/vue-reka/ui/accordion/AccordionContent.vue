@@ -14,7 +14,7 @@ const panels = inject(ACCORDION_PANELS, undefined)
 const attach = (element: unknown) =>
   panels?.attach(
     item.value.value,
-    (element as { $el?: Element } | null)?.$el ??
+    (element as { $el?: Element | undefined } | null)?.$el ??
       (element as Element | undefined)
   )
 </script>

@@ -18,9 +18,9 @@ const {
   closeOnSelect = false,
 } = defineProps<{
   value: string
-  inset?: boolean
+  inset?: boolean | undefined
   /** Closes the menu when chosen, as Ark UI's `close-on-select`; Base UI's stays open. */
-  closeOnSelect?: boolean
+  closeOnSelect?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
 </script>

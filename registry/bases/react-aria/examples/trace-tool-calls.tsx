@@ -80,7 +80,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
-  const command = (part.input as { command?: string } | undefined)?.command
+  const command = (part.input as { command?: string | undefined } | undefined)
+    ?.command
 
   if (part.state === "output-available" || part.state === "output-error") {
     const failed = part.state === "output-error"

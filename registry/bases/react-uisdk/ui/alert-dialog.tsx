@@ -10,7 +10,9 @@ import { alertDialog } from "../../../styles/alert-dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { Button } from "./button"
 
-type El = Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx }
+type El = Omit<React.ComponentProps<"div">, "className"> & {
+  sx?: Sx | undefined
+}
 
 function AlertDialog(
   props: React.ComponentProps<typeof AlertDialogPrimitive.AlertDialog>
@@ -40,7 +42,11 @@ function AlertDialogTrigger({
 }
 
 /** Base UI's portal, which ui-sdk's content does itself: its children as they are. */
-function AlertDialogPortal({ children }: { children?: React.ReactNode }) {
+function AlertDialogPortal({
+  children,
+}: {
+  children?: React.ReactNode | undefined
+}) {
   return <>{children}</>
 }
 
@@ -50,7 +56,7 @@ function AlertDialogOverlay({
 }: Omit<
   React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogBackdrop>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
       {...props}
@@ -72,8 +78,8 @@ function AlertDialogContent({
   React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogContent>,
   "className"
 > & {
-  size?: "default" | "sm"
-  sx?: Sx
+  size?: "default" | "sm" | undefined
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPortal>
@@ -129,7 +135,7 @@ function AlertDialogTitle({
   React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogTitle>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <AlertDialogPrimitive.AlertDialogTitle
@@ -150,7 +156,7 @@ function AlertDialogDescription({
 }: Omit<
   React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogDescription>,
   "className"
-> & { sx?: Sx }) {
+> & { sx?: Sx | undefined }) {
   return (
     <AlertDialogPrimitive.AlertDialogDescription
       {...props}

@@ -20,8 +20,8 @@ export type Plan = {
 export function PlanRow(props: {
   plan: Plan
   streaming: boolean
-  sx?: Sx
-  class?: string
+  sx?: Sx | undefined
+  class?: string | undefined
 }) {
   const local = props
   const done = createMemo(

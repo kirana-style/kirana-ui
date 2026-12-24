@@ -6,5 +6,9 @@ export const PLACEHOLDER: InjectionKey<Ref<string | undefined>> =
 
 /** How a `SelectItem` adds itself to a select given no items: its value and text. */
 export const REGISTER: InjectionKey<
-  (entry: { label: string; value: string | null; disabled?: boolean }) => void
+  (entry: {
+    label: string
+    value: string | null
+    disabled?: boolean | undefined
+  }) => void
 > = Symbol("select-register")

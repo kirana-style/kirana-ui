@@ -24,7 +24,8 @@ const styles = {
 }
 
 const command = computed(
-  () => (props.part.input as { command?: string } | undefined)?.command
+  () =>
+    (props.part.input as { command?: string | undefined } | undefined)?.command
 )
 const done = computed(
   () =>

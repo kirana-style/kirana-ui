@@ -17,7 +17,7 @@ import { select } from "../../../../styles/select.styles"
 
 defineOptions({ inheritAttrs: false })
 
-const { value } = defineProps<{ value?: string | null }>()
+const { value } = defineProps<{ value?: string | null | undefined }>()
 
 const { sx, attrs } = useSx()
 </script>

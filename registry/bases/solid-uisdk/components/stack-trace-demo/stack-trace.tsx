@@ -19,7 +19,11 @@ import {
 } from "../../../../core/scales"
 import type { Sx } from "@kirana-style/core"
 
-export function StackTrace(props: { stack: string; sx?: Sx; class?: string }) {
+export function StackTrace(props: {
+  stack: string
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const local = props
   const styles = {
     stackTraceTraceCollapsibleContent: css({

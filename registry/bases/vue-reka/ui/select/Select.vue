@@ -18,7 +18,11 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps({
   items: {
     type: Array as PropType<
-      readonly { label: string; value: string | null; disabled?: boolean }[]
+      readonly {
+        label: string
+        value: string | null
+        disabled?: boolean | undefined
+      }[]
     >,
     default: undefined,
   },

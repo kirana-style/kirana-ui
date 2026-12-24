@@ -14,10 +14,10 @@ import type {
 } from "@ark-ui/solid"
 
 function Collapsible(props: {
-  asChild?: CollapsibleRootProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: CollapsibleRootProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -42,10 +42,10 @@ function Collapsible(props: {
 }
 
 function CollapsibleContent(props: {
-  asChild?: CollapsibleContentProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: CollapsibleContentProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -67,10 +67,10 @@ function CollapsibleContent(props: {
 }
 
 function CollapsibleTrigger(props: {
-  asChild?: CollapsibleTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: CollapsibleTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [

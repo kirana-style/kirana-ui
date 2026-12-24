@@ -8,8 +8,8 @@ defineOptions({ inheritAttrs: false })
 
 /** Vue's Ark UI handle names the panels it lies between (`id="a:b"`); Kirana Primitives' knows them. */
 const { id, withHandle = false } = defineProps<{
-  id?: string
-  withHandle?: boolean
+  id?: string | undefined
+  withHandle?: boolean | undefined
 }>()
 void id
 const { sx, attrs } = useSx()

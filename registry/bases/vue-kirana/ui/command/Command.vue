@@ -14,8 +14,8 @@ import { COMMAND } from "./context"
 defineOptions({ inheritAttrs: false })
 
 const { shouldFilter = true, dir } = defineProps<{
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
 }>()
 const { sx, attrs } = useSx()
 const selects = new Set<{ value: () => string; select: () => void }>()

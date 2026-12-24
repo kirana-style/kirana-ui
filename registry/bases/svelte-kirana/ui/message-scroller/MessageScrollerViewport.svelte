@@ -17,9 +17,9 @@
     children,
     ...rest
   }: {
-    preserveScrollOnPrepend?: boolean
-    class?: ClassValue | null
-    children?: Snippet
+    preserveScrollOnPrepend?: boolean | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

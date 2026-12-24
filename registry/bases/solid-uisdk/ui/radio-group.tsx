@@ -17,14 +17,14 @@ import { radioGroup } from "../../../styles/radio-group.styles"
  * `onValueChange` called with `{ value }`.
  */
 function RadioGroup(props: {
-  defaultValue?: string
-  value?: string
-  onValueChange?: (details: { value: string }) => void
-  disabled?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  defaultValue?: string | undefined
+  value?: string | undefined
+  onValueChange?: ((details: { value: string }) => void) | undefined
+  disabled?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "onValueChange", "asChild", "class", "sx")
@@ -45,11 +45,11 @@ function RadioGroup(props: {
 /** A radio (a `button`, which a `<label for>` reaches), its dot there while checked, and ui-sdk's hidden radio beside it. */
 function RadioGroupItem(props: {
   value: string
-  id?: string
-  disabled?: boolean
-  asChild?: AsChild<"button">
-  class?: string
-  sx?: Sx
+  id?: string | undefined
+  disabled?: boolean | undefined
+  asChild?: AsChild<"button"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")

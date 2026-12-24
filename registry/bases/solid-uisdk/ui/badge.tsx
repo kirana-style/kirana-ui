@@ -10,11 +10,11 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 type BadgeVariants = NonNullable<Parameters<typeof badge>[0]>
 
 function Badge(props: {
-  variant?: BadgeVariants["variant"]
-  asChild?: AsChild<"span">
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: BadgeVariants["variant"] | undefined
+  asChild?: AsChild<"span"> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ variant: "default" } as const, props)

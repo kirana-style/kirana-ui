@@ -14,11 +14,11 @@
     title,
   }: {
     value: string
-    size?: number
-    level?: "L" | "M" | "Q" | "H"
-    bgColor?: string
-    fgColor?: string
-    title?: string
+    size?: number | undefined
+    level?: "L" | "M" | "Q" | "H" | undefined
+    bgColor?: string | undefined
+    fgColor?: string | undefined
+    title?: string | undefined
   } = $props()
 
   // As `react-qr-code`, the text is encoded as UTF-8.

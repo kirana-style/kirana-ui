@@ -112,8 +112,8 @@
     source: string
     // `any`: each component takes its own element's attributes.
     // oxlint-disable-next-line no-explicit-any
-    components?: Partial<Record<string, Component<any>>>
-    class?: ClassValue | null
+    components?: Partial<Record<string, Component<any>>> | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>

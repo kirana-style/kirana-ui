@@ -13,8 +13,8 @@ export type WriteTodosPart = Omit<
   "name" | "input" | "output"
 > & {
   name: "writeTodos"
-  input?: { todos: Todo[] }
-  output?: string
+  input?: { todos: Todo[] } | undefined
+  output?: string | undefined
 }
 
 export const isWriteTodos = (part: Part): part is WriteTodosPart =>

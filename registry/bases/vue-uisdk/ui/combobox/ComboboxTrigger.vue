@@ -10,7 +10,7 @@ import { ANCHORS } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const { asChild = false } = defineProps<{ asChild?: boolean }>()
+const { asChild = false } = defineProps<{ asChild?: boolean | undefined }>()
 const { sx, attrs } = useSx()
 
 // Without an input outside the popup, the trigger places it.

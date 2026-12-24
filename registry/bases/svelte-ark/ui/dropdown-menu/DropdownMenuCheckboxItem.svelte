@@ -23,14 +23,14 @@
     children,
     ...rest
   }: {
-    value?: string
-    defaultChecked?: boolean
-    inset?: boolean
+    value?: string | undefined
+    defaultChecked?: boolean | undefined
+    inset?: boolean | undefined
     /** `bind:checked`, or `defaultChecked` for an item that keeps its own, as Base UI's. */
-    checked?: boolean | null
-    asChild?: MenuCheckboxItemProps["asChild"]
-    class?: ClassValue | null
-    children?: Snippet
+    checked?: boolean | null | undefined
+    asChild?: MenuCheckboxItemProps["asChild"] | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
   // The item's own state while the caller keeps none (`checked` is `null` then: a boolean would

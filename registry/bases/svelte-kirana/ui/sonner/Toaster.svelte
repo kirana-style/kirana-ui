@@ -12,8 +12,8 @@
     class: className,
     ...rest
   }: {
-    theme?: "light" | "dark" | "system"
-    class?: ClassValue | null
+    theme?: "light" | "dark" | "system" | undefined
+    class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -14,7 +14,11 @@ import { space } from "../../../../core/scales"
 import type { Sx } from "@kirana-style/core"
 import type { Step } from "./types"
 
-export function StepRow(props: { step: Step; sx?: Sx; class?: string }) {
+export function StepRow(props: {
+  step: Step
+  sx?: Sx | undefined
+  class?: string | undefined
+}) {
   const [local] = splitProps(props, ["step", "sx", "class"])
   const styles = {
     stepRowCodeBlockContent: css({

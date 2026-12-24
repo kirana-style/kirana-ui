@@ -18,8 +18,8 @@ defineOptions({ inheritAttrs: false })
 // Ark's listbox takes its direction from the locale provider alone (a `dir` prop is ignored), so a
 // right-to-left command sits in a `DirectionProvider`, as its demo does.
 const { shouldFilter = true, dir } = defineProps<{
-  shouldFilter?: boolean
-  dir?: "ltr" | "rtl"
+  shouldFilter?: boolean | undefined
+  dir?: "ltr" | "rtl" | undefined
 }>()
 const { sx, attrs } = useSx()
 

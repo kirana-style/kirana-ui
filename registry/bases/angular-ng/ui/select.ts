@@ -43,7 +43,11 @@ import { select } from "../../../styles/select.styles"
 let next = 0
 
 /** An entry of a select's `items`, as Base UI takes them: the one whose value is `null` is the placeholder. */
-export type SelectEntry = { label: string; value: unknown; disabled?: boolean }
+export type SelectEntry = {
+  label: string
+  value: unknown
+  disabled?: boolean | undefined
+}
 
 /** One select's state: its value, its listbox (a `Menu` of options) and its items' labels. */
 class SelectState {

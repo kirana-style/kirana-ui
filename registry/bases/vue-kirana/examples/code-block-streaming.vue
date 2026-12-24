@@ -22,12 +22,12 @@ const styles = {
 }
 
 const blocks: {
-  title?: string
+  title?: string | undefined
   language: string
   code: string
-  lineNumbers?: boolean
-  highlight?: number[]
-  diff?: boolean
+  lineNumbers?: boolean | undefined
+  highlight?: number[] | undefined
+  diff?: boolean | undefined
 }[] = [
   {
     title: "hooks/use-debounce.ts",

@@ -573,8 +573,8 @@ class Calendar {
   readonly dir = input<"ltr" | "rtl">()
   /** React DayPicker's formatters: the month dropdown's names and the weekdays'. */
   readonly formatters = input<{
-    formatMonthDropdown?: (date: Date) => string
-    formatWeekdayName?: (date: Date) => string
+    formatMonthDropdown?: ((date: Date) => string) | undefined
+    formatWeekdayName?: ((date: Date) => string) | undefined
   }>()
   readonly sx = input<SxInput>()
 

@@ -15,19 +15,19 @@ import { passwordInput } from "../../../styles/password-input.styles"
 type RootProps = Omit<
   React.ComponentProps<typeof PasswordInputPrimitive.Root>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type InputProps = Omit<
   React.ComponentProps<typeof PasswordInputPrimitive.Input>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type ToggleProps = Omit<
   React.ComponentProps<typeof PasswordInputPrimitive.Toggle>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 type IndicatorProps = Omit<
   React.ComponentProps<typeof PasswordInputPrimitive.Indicator>,
   "className"
-> & { sx?: Sx }
+> & { sx?: Sx | undefined }
 
 /** The root's own props, which `PasswordInput` takes beside its input's. */
 type PasswordInputOwnProps = Pick<
@@ -54,7 +54,8 @@ function PasswordInput({
   disabled,
   toggleLabels,
   ...props
-}: Omit<InputProps, "sx" | "disabled"> & PasswordInputOwnProps & { sx?: Sx }) {
+}: Omit<InputProps, "sx" | "disabled"> &
+  PasswordInputOwnProps & { sx?: Sx | undefined }) {
   return (
     <PasswordInputRoot
       visible={visible}

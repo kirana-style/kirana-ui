@@ -13,8 +13,8 @@ import {
 import type { Sx } from "@kirana-style/core"
 
 export function AppSidebar(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])

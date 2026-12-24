@@ -4,7 +4,7 @@ import type { InjectionKey } from "vue"
 export type Entry = {
   label: string
   value: string | null
-  disabled?: boolean
+  disabled?: boolean | undefined
   // `any`, as Ark UI types a caller's items: an entry's own fields (an icon) pass to its slot.
   [field: string]: any
 }

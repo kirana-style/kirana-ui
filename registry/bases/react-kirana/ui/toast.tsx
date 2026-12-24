@@ -16,17 +16,21 @@ import { toast as styles } from "../../../styles/toast.styles"
 
 /** Base UI's toast options, as every React base's `toast.add` takes them. */
 type ToastOptions = {
-  id?: string
-  title?: React.ReactNode
-  description?: React.ReactNode
-  type?: string
-  timeout?: number
-  priority?: "low" | "high"
-  actionProps?: {
-    children?: React.ReactNode
-    onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
-  }
-  onClose?: () => void
+  id?: string | undefined
+  title?: React.ReactNode | undefined
+  description?: React.ReactNode | undefined
+  type?: string | undefined
+  timeout?: number | undefined
+  priority?: "low" | "high" | undefined
+  actionProps?:
+    | {
+        children?: React.ReactNode | undefined
+        onClick?:
+          | ((event: React.MouseEvent<HTMLButtonElement>) => void)
+          | undefined
+      }
+    | undefined
+  onClose?: (() => void) | undefined
   data?: unknown
 }
 
@@ -35,7 +39,9 @@ type ToastOptions = {
  * their `action`, and its `priority` their politeness. Base UI's action leaves the toast open,
  * so pressing it keeps the toast unless its handler closes it.
  */
-function optionsOf(options: ToastOptions): KiranaOptions & { id?: string } {
+function optionsOf(
+  options: ToastOptions
+): KiranaOptions & { id?: string | undefined } {
   const { priority, actionProps, onClose, ...rest } = options
   return {
     ...rest,
@@ -91,8 +97,8 @@ function createToastManager(
       promise: Promise<Value>,
       messages: {
         loading: React.ReactNode | ToastOptions
-        success?: PromiseMessage<Value>
-        error?: PromiseMessage<unknown>
+        success?: PromiseMessage<Value> | undefined
+        error?: PromiseMessage<unknown> | undefined
       }
     ) {
       // The toaster hands the promise back, as Base UI's manager does.
@@ -115,14 +121,14 @@ function ToastProvider({
   toastManager = toast,
   children,
 }: {
-  toastManager?: ToastManager
-  children?: React.ReactNode
+  toastManager?: ToastManager | undefined
+  children?: React.ReactNode | undefined
 }) {
   return <ManagerContext value={toastManager}>{children}</ManagerContext>
 }
 
 /** Base UI's portal; the primitives' viewport is always in the page, so its children as they are. */
-function ToastPortal({ children }: { children?: React.ReactNode }) {
+function ToastPortal({ children }: { children?: React.ReactNode | undefined }) {
   return <>{children}</>
 }
 
@@ -135,8 +141,8 @@ function ToastViewport({
   React.ComponentProps<typeof ToastPrimitive.Viewport>,
   "className" | "toaster" | "children"
 > & {
-  sx?: Sx
-  children?: (toast: ToastRecord) => React.ReactNode
+  sx?: Sx | undefined
+  children?: ((toast: ToastRecord) => React.ReactNode) | undefined
 }) {
   const manager = React.use(ManagerContext)
   return (
@@ -155,7 +161,7 @@ function Toast({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ToastPrimitive.Root>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ToastPrimitive.Root
@@ -170,7 +176,7 @@ function ToastContent({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ToastPrimitive.Content>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ToastPrimitive.Content
@@ -185,7 +191,7 @@ function ToastTitle({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof ToastPrimitive.Title>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ToastPrimitive.Title
@@ -203,7 +209,7 @@ function ToastDescription({
   React.ComponentProps<typeof ToastPrimitive.Description>,
   "className"
 > & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   return (
     <ToastPrimitive.Description
@@ -219,7 +225,7 @@ function ToastAction({
   render,
   ...props
 }: Omit<React.ComponentProps<typeof ToastPrimitive.Action>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   // The part draws as a Button, which takes the part's style in its own `sx`.
   return (
@@ -241,7 +247,7 @@ function ToastClose({
   render,
   ...props
 }: Omit<React.ComponentProps<typeof ToastPrimitive.Close>, "className"> & {
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   // The part draws as a Button, which takes the part's style in its own `sx`.
   return (
@@ -367,8 +373,8 @@ function Toaster({
   children,
   toastManager = toast,
 }: {
-  children?: React.ReactNode
-  toastManager?: ToastManager
+  children?: React.ReactNode | undefined
+  toastManager?: ToastManager | undefined
 }) {
   return (
     <ToastProvider toastManager={toastManager}>

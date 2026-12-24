@@ -19,8 +19,8 @@ import type { Sx } from "@kirana-style/core"
 export function VersionSwitcher(props: {
   versions: string[]
   defaultVersion: string
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

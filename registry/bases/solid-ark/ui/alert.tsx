@@ -7,10 +7,10 @@ import type { Sx } from "@kirana-style/core"
 type AlertVariants = NonNullable<Parameters<typeof alert.root>[0]>
 
 function Alert(props: {
-  variant?: AlertVariants["variant"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  variant?: AlertVariants["variant"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -36,9 +36,9 @@ function Alert(props: {
 }
 
 function AlertAction(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -54,9 +54,9 @@ function AlertAction(props: {
 }
 
 function AlertDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -72,9 +72,9 @@ function AlertDescription(props: {
 }
 
 function AlertTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])

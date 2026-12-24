@@ -17,9 +17,9 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 
 function Trace(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -39,9 +39,9 @@ function Trace(props: {
 const KeepMounted = createContext<(keep: boolean) => void>()
 
 function TraceCollapsible(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -68,10 +68,10 @@ function TraceCollapsible(props: {
 
 function TraceCollapsibleContent(props: {
   /** In the page while closed, `hidden`, as Base UI's panel with its `keepMounted`. */
-  keepMounted?: boolean
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  keepMounted?: boolean | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -95,9 +95,9 @@ function TraceCollapsibleContent(props: {
 }
 
 function TraceCollapsibleTrigger(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -124,9 +124,9 @@ function TraceCollapsibleTrigger(props: {
 }
 
 function TraceDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -143,9 +143,9 @@ function TraceDescription(props: {
 }
 
 function TraceIcon(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -163,10 +163,10 @@ function TraceIcon(props: {
 }
 
 function TraceLine(props: {
-  status?: "running" | "error" | "pending"
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  status?: "running" | "error" | "pending" | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
@@ -184,9 +184,9 @@ function TraceLine(props: {
 }
 
 function TraceTitle(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props

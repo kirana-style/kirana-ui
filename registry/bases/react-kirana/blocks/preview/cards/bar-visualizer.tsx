@@ -81,18 +81,18 @@ type AgentState =
 type AnimationState = AgentState | undefined
 
 interface AudioAnalyserOptions {
-  fftSize?: number
-  smoothingTimeConstant?: number
-  minDecibels?: number
-  maxDecibels?: number
+  fftSize?: number | undefined
+  smoothingTimeConstant?: number | undefined
+  minDecibels?: number | undefined
+  maxDecibels?: number | undefined
 }
 
 interface MultiBandVolumeOptions {
-  bands?: number
-  loPass?: number
-  hiPass?: number
-  updateInterval?: number
-  analyserOptions?: AudioAnalyserOptions
+  bands?: number | undefined
+  loPass?: number | undefined
+  hiPass?: number | undefined
+  updateInterval?: number | undefined
+  analyserOptions?: AudioAnalyserOptions | undefined
 }
 
 const multibandDefaults: MultiBandVolumeOptions = {
@@ -341,7 +341,7 @@ const useBarAnimator = (
 const Bar = React.memo<{
   heightPct: number
   isHighlighted: boolean
-  state?: AgentState
+  state?: AgentState | undefined
 }>(({ heightPct, isHighlighted, state }) => (
   <div
     data-highlighted={isHighlighted}
@@ -362,14 +362,14 @@ Bar.displayName = "Bar"
 const BarVisualizerComponent = React.forwardRef<
   HTMLDivElement,
   {
-    state?: AgentState
-    barCount?: number
-    mediaStream?: MediaStream | null
-    minHeight?: number
-    maxHeight?: number
-    demo?: boolean
-    centerAlign?: boolean
-    sx?: Sx
+    state?: AgentState | undefined
+    barCount?: number | undefined
+    mediaStream?: MediaStream | null | undefined
+    minHeight?: number | undefined
+    maxHeight?: number | undefined
+    demo?: boolean | undefined
+    centerAlign?: boolean | undefined
+    sx?: Sx | undefined
   } & Omit<React.HTMLAttributes<HTMLDivElement>, "className">
 >(
   (

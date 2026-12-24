@@ -31,15 +31,15 @@ const popupContainer = () =>
  * `onValueChange` is called with `{ value }`, as the Ark UI part's.
  */
 function NavigationMenu(props: {
-  align?: "start" | "center" | "end"
-  value?: string | null
-  defaultValue?: string | null
-  onValueChange?: (details: { value: string | null }) => void
-  class?: string
-  sx?: Sx
+  align?: "start" | "center" | "end" | undefined
+  value?: string | null | undefined
+  defaultValue?: string | null | undefined
+  onValueChange?: ((details: { value: string | null }) => void) | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   /** Merged over the popup's own style, on the popup the open content is shown in. */
-  popupSx?: Sx
-  children?: JSX.Element
+  popupSx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(
@@ -81,9 +81,9 @@ function NavigationMenu(props: {
 
 /** An item's panel, which ui-sdk shows in the menu's viewport while its item is open. */
 function NavigationMenuContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -102,9 +102,9 @@ function NavigationMenuContent(props: {
 
 /** The arrow under the open trigger: ui-sdk's indicator, which follows it. */
 function NavigationMenuIndicator(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx")
@@ -124,10 +124,10 @@ function NavigationMenuIndicator(props: {
 
 function NavigationMenuItem(props: {
   /** Base UI's `value` is optional: ui-sdk makes one when it is not given. */
-  value?: string
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  value?: string | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -147,11 +147,11 @@ function NavigationMenuItem(props: {
 /** A link: Base UI's `active` is ui-sdk's `current` (`aria-current="page"`). */
 function NavigationMenuLink(props: {
   /** Base UI's: the current page's link. */
-  active?: boolean
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  active?: boolean | undefined
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "active", "class", "sx", "children")
@@ -171,9 +171,9 @@ function NavigationMenuLink(props: {
 }
 
 function NavigationMenuList(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
@@ -191,10 +191,10 @@ function NavigationMenuList(props: {
 }
 
 function NavigationMenuTrigger(props: {
-  asChild?: AsChild
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: AsChild | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "asChild", "class", "sx", "children")

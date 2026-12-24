@@ -156,7 +156,7 @@ const transcript = chat.get()
 const [question] = chat.get(1)
 const connection = chat.transport({ delayMs: 20 })
 
-function StatusIcon({ status }: { status?: "running" | "error" }) {
+function StatusIcon({ status }: { status?: "running" | "error" | undefined }) {
   if (status === "running") {
     return (
       <IconPlaceholder
@@ -196,9 +196,9 @@ function Step({
   children,
 }: {
   title: string
-  status?: "running" | "error"
-  defaultOpen?: boolean
-  children?: React.ReactNode
+  status?: "running" | "error" | undefined
+  defaultOpen?: boolean | undefined
+  children?: React.ReactNode | undefined
 }) {
   const line = (
     <TraceLine status={status}>
@@ -227,7 +227,7 @@ function StepRow({
   streaming,
 }: {
   part: StepPart
-  result?: ToolResultPart
+  result?: ToolResultPart | undefined
   streaming: boolean
 }) {
   const status =

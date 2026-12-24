@@ -7,7 +7,7 @@ import ColorPickerSwatchTrigger from "./ColorPickerSwatchTrigger.vue"
 defineOptions({ inheritAttrs: false })
 
 /** The presets: a trigger for each of `values`, unless given a slot. */
-const { values } = defineProps<{ values?: readonly string[] }>()
+const { values } = defineProps<{ values?: readonly string[] | undefined }>()
 const { sx, attrs } = useSx()
 </script>
 

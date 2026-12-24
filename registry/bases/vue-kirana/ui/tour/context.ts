@@ -5,8 +5,8 @@ import type { InjectionKey, PropType } from "vue"
 
 /** A step: the primitive's (`id`, `target`, `side`, `align`), with what `TourContent` draws by itself. */
 export type TourStep = TourStepPrimitive & {
-  title?: string
-  description?: string
+  title?: string | undefined
+  description?: string | undefined
 }
 
 /** The step shown, for the parts inside the popup: its progress and its next button's label. */

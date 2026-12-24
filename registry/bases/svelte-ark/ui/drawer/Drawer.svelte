@@ -15,13 +15,13 @@
     children,
     ...rest
   }: {
-    modal?: boolean
-    showSwipeHandle?: boolean
-    snapPoints?: (number | string)[]
-    swipeDirection?: SwipeDirection
+    modal?: boolean | undefined
+    showSwipeHandle?: boolean | undefined
+    snapPoints?: (number | string)[] | undefined
+    swipeDirection?: SwipeDirection | undefined
     /** Base UI's name for staying open on a click outside. */
-    disablePointerDismissal?: boolean
-    children?: Snippet
+    disablePointerDismissal?: boolean | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

@@ -9,8 +9,8 @@ import type { Sx } from "@kirana-style/core"
 export function FileCode(props: {
   code: string
   language: string
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props

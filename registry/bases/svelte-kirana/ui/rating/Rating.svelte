@@ -25,12 +25,12 @@
     children,
     ...rest
   }: {
-    size?: RatingVariants["size"]
-    value?: number
-    defaultValue?: number
-    onValueChange?: (value: number, details: ChangeDetails) => void
-    class?: ClassValue | null
-    children?: Snippet
+    size?: RatingVariants["size"] | undefined
+    value?: number | undefined
+    defaultValue?: number | undefined
+    onValueChange?: ((value: number, details: ChangeDetails) => void) | undefined
+    class?: ClassValue | null | undefined
+    children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 

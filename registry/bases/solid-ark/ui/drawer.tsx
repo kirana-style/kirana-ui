@@ -43,13 +43,13 @@ type DrawerContext = {
 const DrawerContext = createContext<DrawerContext>()
 
 function Drawer(props: {
-  modal?: boolean
-  showSwipeHandle?: boolean
-  snapPoints?: (number | string)[]
-  swipeDirection?: SwipeDirection
+  modal?: boolean | undefined
+  showSwipeHandle?: boolean | undefined
+  snapPoints?: (number | string)[] | undefined
+  swipeDirection?: SwipeDirection | undefined
   /** Base UI's name for staying open on a click outside. */
-  disablePointerDismissal?: boolean
-  children?: JSX.Element
+  disablePointerDismissal?: boolean | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
@@ -119,9 +119,9 @@ function Drawer(props: {
 }
 
 function DrawerContent(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -165,10 +165,10 @@ function DrawerContent(props: {
 }
 
 function DrawerClose(props: {
-  asChild?: DrawerCloseTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DrawerCloseTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -190,9 +190,9 @@ function DrawerClose(props: {
 }
 
 function DrawerDescription(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -218,9 +218,9 @@ function DrawerDescription(props: {
 }
 
 function DrawerFooter(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -236,9 +236,9 @@ function DrawerFooter(props: {
 }
 
 function DrawerHeader(props: {
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
@@ -254,9 +254,9 @@ function DrawerHeader(props: {
 }
 
 function DrawerOverlay(props: {
-  asChild?: DrawerBackdropProps["asChild"]
-  class?: string
-  sx?: Sx
+  asChild?: DrawerBackdropProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["asChild", "class", "sx"])
@@ -271,8 +271,8 @@ function DrawerOverlay(props: {
 }
 
 function DrawerSwipeHandle(props: {
-  class?: string
-  sx?: Sx
+  class?: string | undefined
+  sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
@@ -287,10 +287,10 @@ function DrawerSwipeHandle(props: {
 }
 
 function DrawerTitle(props: {
-  asChild?: DrawerTitleProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DrawerTitleProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
@@ -312,10 +312,10 @@ function DrawerTitle(props: {
 }
 
 function DrawerTrigger(props: {
-  asChild?: DrawerTriggerProps["asChild"]
-  class?: string
-  sx?: Sx
-  children?: JSX.Element
+  asChild?: DrawerTriggerProps["asChild"] | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, [
