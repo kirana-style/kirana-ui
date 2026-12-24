@@ -17,4 +17,8 @@
   } = $props()
 </script>
 
-<Combobox.Input data-slot="combobox-chip-input" {...rest} sx={[combobox.chipInput, className as Sx]} />
+<Combobox.Input
+  data-slot="combobox-chip-input"
+  {...rest}
+  sx={[combobox.chipInput, className as Sx]}
+/>

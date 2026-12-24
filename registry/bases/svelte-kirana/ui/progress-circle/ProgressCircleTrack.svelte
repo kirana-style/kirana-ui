@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<circle data-slot="progress-circle-track" pathLength="100" {...rest} sx={[progressCircleParts.track, className as Sx]} />
+<circle
+  data-slot="progress-circle-track"
+  pathLength="100"
+  {...rest}
+  sx={[progressCircleParts.track, className as Sx]}
+/>

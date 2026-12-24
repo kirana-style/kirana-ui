@@ -4,10 +4,8 @@
 </script>
 
 <div sx={page.example}>
-  <ToggleGroup size="sm" defaultValue={['top']} variant="outline" spacing={2}>
-    <ToggleGroupItem value="top" aria-label="Toggle top">
-      Top
-    </ToggleGroupItem>
+  <ToggleGroup size="sm" defaultValue={["top"]} variant="outline" spacing={2}>
+    <ToggleGroupItem value="top" aria-label="Toggle top">Top</ToggleGroupItem>
     <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
       Bottom
     </ToggleGroupItem>

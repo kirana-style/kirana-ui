@@ -24,6 +24,13 @@
   } = $props()
 </script>
 
-<DropdownMenuItem data-slot="menubar-item" {inset} {variant} {asChild} {...rest} sx={[menubar.item, menubar.inset, className as Sx]}>
+<DropdownMenuItem
+  data-slot="menubar-item"
+  {inset}
+  {variant}
+  {asChild}
+  {...rest}
+  sx={[menubar.item, menubar.inset, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenuItem>

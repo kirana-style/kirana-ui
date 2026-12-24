@@ -23,6 +23,12 @@
   setKeepMounted(keep)
 </script>
 
-<Collapsible data-slot="trace-collapsible" lazyMount={!keep.value} unmountOnExit={!keep.value} {...rest} sx={[trace.collapsible, className as Sx]}>
+<Collapsible
+  data-slot="trace-collapsible"
+  lazyMount={!keep.value}
+  unmountOnExit={!keep.value}
+  {...rest}
+  sx={[trace.collapsible, className as Sx]}
+>
   {@render children?.()}
 </Collapsible>

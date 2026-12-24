@@ -141,7 +141,8 @@
   const container = (element: HTMLElement) => {
     scroller = element.parentElement
   }
-  const measure = (element: HTMLTableRowElement) => instance().measureElement(element)
+  const measure = (element: HTMLTableRowElement) =>
+    instance().measureElement(element)
 </script>
 
 <div sx={page.example}>
@@ -155,15 +156,41 @@
                 <TableHead>
                   {#if !header.isPlaceholder}
                     {#if header.column.id === "email"}
-                      <Button variant="ghost" onclick={() => header.column.toggleSorting(header.column.getIsSorted() === "asc")}>
+                      <Button
+                        variant="ghost"
+                        onclick={() =>
+                          header.column.toggleSorting(
+                            header.column.getIsSorted() === "asc"
+                          )
+                        }
+                      >
                         Email
-                        <IconPlaceholder lucide="ArrowUpDownIcon" tabler="IconArrowsSort" hugeicons="ArrowUpDownIcon" phosphor="ArrowsDownUpIcon" remixicon="RiArrowUpDownLine" />
+                        <IconPlaceholder
+                          lucide="ArrowUpDownIcon"
+                          tabler="IconArrowsSort"
+                          hugeicons="ArrowUpDownIcon"
+                          phosphor="ArrowsDownUpIcon"
+                          remixicon="RiArrowUpDownLine"
+                        />
                       </Button>
                     {:else if header.column.id === "amount"}
                       <div sx={styles.right}>
-                        <Button variant="ghost" onclick={() => header.column.toggleSorting(header.column.getIsSorted() === "asc")}>
+                        <Button
+                          variant="ghost"
+                          onclick={() =>
+                            header.column.toggleSorting(
+                              header.column.getIsSorted() === "asc"
+                            )
+                          }
+                        >
                           Amount
-                          <IconPlaceholder lucide="ArrowUpDownIcon" tabler="IconArrowsSort" hugeicons="ArrowUpDownIcon" phosphor="ArrowsDownUpIcon" remixicon="RiArrowUpDownLine" />
+                          <IconPlaceholder
+                            lucide="ArrowUpDownIcon"
+                            tabler="IconArrowsSort"
+                            hugeicons="ArrowUpDownIcon"
+                            phosphor="ArrowsDownUpIcon"
+                            remixicon="RiArrowUpDownLine"
+                          />
                         </Button>
                       </div>
                     {:else}
@@ -187,7 +214,9 @@
                   {#if cell.column.id === "status"}
                     <div sx={styles.status}>{row.original.status}</div>
                   {:else if cell.column.id === "amount"}
-                    <div sx={styles.amount}>{currency.format(row.original.amount)}</div>
+                    <div sx={styles.amount}>
+                      {currency.format(row.original.amount)}
+                    </div>
                   {:else}
                     <FlexRender {cell} />
                   {/if}

@@ -9,7 +9,8 @@
   import { menuLabel, menuLabelWeight } from "../../../../styles/menu.styles"
 
   let {
-    inset = false, asChild,
+    inset = false,
+    asChild,
     class: className,
     children,
     ...rest
@@ -22,6 +23,12 @@
   } = $props()
 </script>
 
-<MenuItemGroupLabel {...(asChild === undefined ? {} : { asChild })} data-slot="context-menu-label" data-inset={inset || undefined} {...rest} sx={[menuLabel, menuLabelWeight, className as Sx]}>
+<MenuItemGroupLabel
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="context-menu-label"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuLabel, menuLabelWeight, className as Sx]}
+>
   {@render children?.()}
 </MenuItemGroupLabel>

@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { css } from "@kirana-style/core"
   import { space, spacing } from "../../../core/scales"
@@ -25,7 +24,6 @@
     SelectTrigger,
     SelectValue,
   } from "../ui/select"
-
 
   const styles = {
     stack: css({ display: "flex", flexDirection: "column", gap: space[4] }),
@@ -225,19 +223,21 @@
   <!-- SelectSides -->
   <Example title="Sides" containerSx={styles.span}>
     <div sx={[styles.sides, example.row]}>
-      {#each [
-            'inline-start',
-            'left',
-            'top',
-            'bottom',
-            'right',
-            'inline-end',
-          ] as const as side (side)}
+      {#each
+        [
+          "inline-start",
+          "left",
+          "top",
+          "bottom",
+          "right",
+          "inline-end",
+        ] as const as side (side)
+      }
         <Select items={selectSidesItems}>
           <SelectTrigger sx={styles.w28Capitalize}>
-            <SelectValue placeholder={side.replace('-', ' ')} />
+            <SelectValue placeholder={side.replace("-", " ")} />
           </SelectTrigger>
-          <SelectContent side={side} alignItemWithTrigger={false}>
+          <SelectContent {side} alignItemWithTrigger={false}>
             <SelectGroup>
               {#each selectSidesItems as item (item.label)}
                 <SelectItem value={item.value}>
@@ -257,13 +257,35 @@
         <SelectTrigger size="sm">
           <SelectValue>
             {#snippet children({ items })}
-              {const selected = $derived((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0])}
+              {const selected = $derived(
+                (items[0] as
+                  | (typeof selectWithIconsItems)[number]
+                  | undefined) ?? selectWithIconsItems[0]
+              )}
               {#if selected.icon.lucide === "ChartLineIcon"}
-                <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                <IconPlaceholder
+                  lucide="ChartLineIcon"
+                  tabler="IconChartLine"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartLineIcon"
+                  remixicon="RiLineChartLine"
+                />
               {:else if selected.icon.lucide === "ChartBarIcon"}
-                <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                <IconPlaceholder
+                  lucide="ChartBarIcon"
+                  tabler="IconChartBar"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartBarIcon"
+                  remixicon="RiBarChartLine"
+                />
               {:else if selected.icon.lucide === "ChartPieIcon"}
-                <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                <IconPlaceholder
+                  lucide="ChartPieIcon"
+                  tabler="IconChartPie"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartPieIcon"
+                  remixicon="RiPieChartLine"
+                />
               {/if}
               {selected.label}
             {/snippet}
@@ -274,11 +296,29 @@
             {#each selectWithIconsItems as item (item.label)}
               <SelectItem value={item.value}>
                 {#if item.icon.lucide === "ChartLineIcon"}
-                  <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartLineIcon"
+                    tabler="IconChartLine"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartLineIcon"
+                    remixicon="RiLineChartLine"
+                  />
                 {:else if item.icon.lucide === "ChartBarIcon"}
-                  <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartBarIcon"
+                    tabler="IconChartBar"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartBarIcon"
+                    remixicon="RiBarChartLine"
+                  />
                 {:else if item.icon.lucide === "ChartPieIcon"}
-                  <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartPieIcon"
+                    tabler="IconChartPie"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartPieIcon"
+                    remixicon="RiPieChartLine"
+                  />
                 {/if}
                 {item.label}
               </SelectItem>
@@ -290,13 +330,35 @@
         <SelectTrigger size="default">
           <SelectValue>
             {#snippet children({ items })}
-              {const selected = $derived((items[0] as (typeof selectWithIconsItems)[number] | undefined) ?? selectWithIconsItems[0])}
+              {const selected = $derived(
+                (items[0] as
+                  | (typeof selectWithIconsItems)[number]
+                  | undefined) ?? selectWithIconsItems[0]
+              )}
               {#if selected.icon.lucide === "ChartLineIcon"}
-                <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                <IconPlaceholder
+                  lucide="ChartLineIcon"
+                  tabler="IconChartLine"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartLineIcon"
+                  remixicon="RiLineChartLine"
+                />
               {:else if selected.icon.lucide === "ChartBarIcon"}
-                <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                <IconPlaceholder
+                  lucide="ChartBarIcon"
+                  tabler="IconChartBar"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartBarIcon"
+                  remixicon="RiBarChartLine"
+                />
               {:else if selected.icon.lucide === "ChartPieIcon"}
-                <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                <IconPlaceholder
+                  lucide="ChartPieIcon"
+                  tabler="IconChartPie"
+                  hugeicons="Chart03Icon"
+                  phosphor="ChartPieIcon"
+                  remixicon="RiPieChartLine"
+                />
               {/if}
               {selected.label}
             {/snippet}
@@ -307,11 +369,29 @@
             {#each selectWithIconsItems as item (item.label)}
               <SelectItem value={item.value}>
                 {#if item.icon.lucide === "ChartLineIcon"}
-                  <IconPlaceholder lucide="ChartLineIcon" tabler="IconChartLine" hugeicons="Chart03Icon" phosphor="ChartLineIcon" remixicon="RiLineChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartLineIcon"
+                    tabler="IconChartLine"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartLineIcon"
+                    remixicon="RiLineChartLine"
+                  />
                 {:else if item.icon.lucide === "ChartBarIcon"}
-                  <IconPlaceholder lucide="ChartBarIcon" tabler="IconChartBar" hugeicons="Chart03Icon" phosphor="ChartBarIcon" remixicon="RiBarChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartBarIcon"
+                    tabler="IconChartBar"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartBarIcon"
+                    remixicon="RiBarChartLine"
+                  />
                 {:else if item.icon.lucide === "ChartPieIcon"}
-                  <IconPlaceholder lucide="ChartPieIcon" tabler="IconChartPie" hugeicons="Chart03Icon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                  <IconPlaceholder
+                    lucide="ChartPieIcon"
+                    tabler="IconChartPie"
+                    hugeicons="Chart03Icon"
+                    phosphor="ChartPieIcon"
+                    remixicon="RiPieChartLine"
+                  />
                 {/if}
                 {item.label}
               </SelectItem>
@@ -329,9 +409,7 @@
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>
-            Fruits
-          </SelectLabel>
+          <SelectLabel>Fruits</SelectLabel>
           {#each selectWithGroupsFruits as item (item.label)}
             <SelectItem value={item.value}>
               {item.label}
@@ -340,9 +418,7 @@
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>
-            Vegetables
-          </SelectLabel>
+          <SelectLabel>Vegetables</SelectLabel>
           {#each selectWithGroupsVegetables as item (item.label)}
             <SelectItem value={item.value}>
               {item.label}
@@ -378,7 +454,10 @@
             {#if value.length === 0}
               Select fruits
             {:else if value.length === 1}
-              {selectMultipleItems.find((item) => item.value === value[0])?.label}
+              {
+                selectMultipleItems.find((item) => item.value === value[0])
+                  ?.label
+              }
             {:else}
               {value.length} fruits selected
             {/if}
@@ -447,9 +526,7 @@
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Button variant="outline" size="sm">
-          Submit
-        </Button>
+        <Button variant="outline" size="sm">Submit</Button>
       </div>
       <div sx={styles.row}>
         <Select items={selectWithButtonItems}>
@@ -466,9 +543,7 @@
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Button variant="outline">
-          Submit
-        </Button>
+        <Button variant="outline">Submit</Button>
       </div>
     </div>
   </Example>
@@ -492,9 +567,7 @@
   <!-- SelectWithField -->
   <Example title="With Field">
     <Field>
-      <FieldLabel for="select-fruit">
-        Favorite Fruit
-      </FieldLabel>
+      <FieldLabel for="select-fruit">Favorite Fruit</FieldLabel>
       <Select items={selectWithFieldItems}>
         <SelectTrigger id="select-fruit">
           <SelectValue />
@@ -532,9 +605,7 @@
         </SelectContent>
       </Select>
       <Field data-invalid="true">
-        <FieldLabel for="select-fruit-invalid">
-          Favorite Fruit
-        </FieldLabel>
+        <FieldLabel for="select-fruit-invalid">Favorite Fruit</FieldLabel>
         <Select items={selectInvalidItems}>
           <SelectTrigger id="select-fruit-invalid" aria-invalid="true">
             <SelectValue />
@@ -549,7 +620,7 @@
             </SelectGroup>
           </SelectContent>
         </Select>
-        <FieldError errors={[{ message: 'Please select a valid fruit.' }]} />
+        <FieldError errors={[{ message: "Please select a valid fruit." }]} />
       </Field>
     </div>
   </Example>
@@ -575,16 +646,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Select Example
-          </DialogTitle>
+          <DialogTitle>Select Example</DialogTitle>
           <DialogDescription>
             Use the select below to choose a fruit.
           </DialogDescription>

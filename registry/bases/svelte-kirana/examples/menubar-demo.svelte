@@ -28,44 +28,28 @@
 <div sx={page.example}>
   <Menubar sx={styles.w72}>
     <MenubarMenu>
-      <MenubarTrigger>
-        File
-      </MenubarTrigger>
+      <MenubarTrigger>File</MenubarTrigger>
       <MenubarContent>
         <MenubarGroup>
           <MenubarItem>
             New Tab
-            <MenubarShortcut>
-              ⌘T
-            </MenubarShortcut>
+            <MenubarShortcut>⌘T</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
             New Window
-            <MenubarShortcut>
-              ⌘N
-            </MenubarShortcut>
+            <MenubarShortcut>⌘N</MenubarShortcut>
           </MenubarItem>
-          <MenubarItem disabled>
-            New Incognito Window
-          </MenubarItem>
+          <MenubarItem disabled>New Incognito Window</MenubarItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
           <MenubarSub>
-            <MenubarSubTrigger>
-              Share
-            </MenubarSubTrigger>
+            <MenubarSubTrigger>Share</MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarGroup>
-                <MenubarItem>
-                  Email link
-                </MenubarItem>
-                <MenubarItem>
-                  Messages
-                </MenubarItem>
-                <MenubarItem>
-                  Notes
-                </MenubarItem>
+                <MenubarItem>Email link</MenubarItem>
+                <MenubarItem>Messages</MenubarItem>
+                <MenubarItem>Notes</MenubarItem>
               </MenubarGroup>
             </MenubarSubContent>
           </MenubarSub>
@@ -74,142 +58,92 @@
         <MenubarGroup>
           <MenubarItem>
             Print...
-            <MenubarShortcut>
-              ⌘P
-            </MenubarShortcut>
+            <MenubarShortcut>⌘P</MenubarShortcut>
           </MenubarItem>
         </MenubarGroup>
       </MenubarContent>
     </MenubarMenu>
     <MenubarMenu>
-      <MenubarTrigger>
-        Edit
-      </MenubarTrigger>
+      <MenubarTrigger>Edit</MenubarTrigger>
       <MenubarContent>
         <MenubarGroup>
           <MenubarItem>
             Undo
-            <MenubarShortcut>
-              ⌘Z
-            </MenubarShortcut>
+            <MenubarShortcut>⌘Z</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
             Redo
-            <MenubarShortcut>
-              ⇧⌘Z
-            </MenubarShortcut>
+            <MenubarShortcut>⇧⌘Z</MenubarShortcut>
           </MenubarItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
           <MenubarSub>
-            <MenubarSubTrigger>
-              Find
-            </MenubarSubTrigger>
+            <MenubarSubTrigger>Find</MenubarSubTrigger>
             <MenubarSubContent>
               <MenubarGroup>
-                <MenubarItem>
-                  Search the web
-                </MenubarItem>
+                <MenubarItem>Search the web</MenubarItem>
               </MenubarGroup>
               <MenubarSeparator />
               <MenubarGroup>
-                <MenubarItem>
-                  Find...
-                </MenubarItem>
-                <MenubarItem>
-                  Find Next
-                </MenubarItem>
-                <MenubarItem>
-                  Find Previous
-                </MenubarItem>
+                <MenubarItem>Find...</MenubarItem>
+                <MenubarItem>Find Next</MenubarItem>
+                <MenubarItem>Find Previous</MenubarItem>
               </MenubarGroup>
             </MenubarSubContent>
           </MenubarSub>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
-          <MenubarItem>
-            Cut
-          </MenubarItem>
-          <MenubarItem>
-            Copy
-          </MenubarItem>
-          <MenubarItem>
-            Paste
-          </MenubarItem>
+          <MenubarItem>Cut</MenubarItem>
+          <MenubarItem>Copy</MenubarItem>
+          <MenubarItem>Paste</MenubarItem>
         </MenubarGroup>
       </MenubarContent>
     </MenubarMenu>
     <MenubarMenu>
-      <MenubarTrigger>
-        View
-      </MenubarTrigger>
+      <MenubarTrigger>View</MenubarTrigger>
       <MenubarContent sx={styles.w44}>
         <MenubarGroup>
-          <MenubarCheckboxItem>
-            Bookmarks Bar
-          </MenubarCheckboxItem>
-          <MenubarCheckboxItem checked>
-            Full URLs
-          </MenubarCheckboxItem>
+          <MenubarCheckboxItem>Bookmarks Bar</MenubarCheckboxItem>
+          <MenubarCheckboxItem checked>Full URLs</MenubarCheckboxItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
           <MenubarItem inset>
             Reload
-            <MenubarShortcut>
-              ⌘R
-            </MenubarShortcut>
+            <MenubarShortcut>⌘R</MenubarShortcut>
           </MenubarItem>
           <MenubarItem disabled inset>
             Force Reload
-            <MenubarShortcut>
-              ⇧⌘R
-            </MenubarShortcut>
+            <MenubarShortcut>⇧⌘R</MenubarShortcut>
           </MenubarItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
-          <MenubarItem inset>
-            Toggle Fullscreen
-          </MenubarItem>
+          <MenubarItem inset>Toggle Fullscreen</MenubarItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
-          <MenubarItem inset>
-            Hide Sidebar
-          </MenubarItem>
+          <MenubarItem inset>Hide Sidebar</MenubarItem>
         </MenubarGroup>
       </MenubarContent>
     </MenubarMenu>
     <MenubarMenu>
-      <MenubarTrigger>
-        Profiles
-      </MenubarTrigger>
+      <MenubarTrigger>Profiles</MenubarTrigger>
       <MenubarContent>
         <MenubarRadioGroup value="benoit">
-          <MenubarRadioItem value="andy">
-            Andy
-          </MenubarRadioItem>
-          <MenubarRadioItem value="benoit">
-            Benoit
-          </MenubarRadioItem>
-          <MenubarRadioItem value="Luis">
-            Luis
-          </MenubarRadioItem>
+          <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
+          <MenubarRadioItem value="benoit">Benoit</MenubarRadioItem>
+          <MenubarRadioItem value="Luis">Luis</MenubarRadioItem>
         </MenubarRadioGroup>
         <MenubarSeparator />
         <MenubarGroup>
-          <MenubarItem inset>
-            Edit...
-          </MenubarItem>
+          <MenubarItem inset>Edit...</MenubarItem>
         </MenubarGroup>
         <MenubarSeparator />
         <MenubarGroup>
-          <MenubarItem inset>
-            Add Profile...
-          </MenubarItem>
+          <MenubarItem inset>Add Profile...</MenubarItem>
         </MenubarGroup>
       </MenubarContent>
     </MenubarMenu>

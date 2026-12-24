@@ -116,15 +116,19 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Q2 Dividend Income
-    </CardTitle>
+    <CardTitle>Q2 Dividend Income</CardTitle>
     <CardDescription>
       Quarterly dividend payouts across your portfolio holdings.
     </CardDescription>
     <CardAction>
       <Button variant="ghost" size="icon-sm" sx={styles.button}>
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
@@ -140,9 +144,16 @@
               {holding.shares}
             </ItemDescription>
           </ItemContent>
-          <ChartContainer config={miniChartConfig} definition={
+          <ChartContainer
+            config={miniChartConfig}
+            definition={
               rounded.current ? CHARTS[index]!.rounded : CHARTS[index]!.square
-            } ariaLabel={`${holding.name}, dividends by quarter`} initialWidth={96} height={32} sx={styles.chartContainer}>
+            }
+            ariaLabel={`${holding.name}, dividends by quarter`}
+            initialWidth={96}
+            height={32}
+            sx={styles.chartContainer}
+          >
             {#snippet tooltip()}
               <ChartTooltipContent hideLabel />
             {/snippet}

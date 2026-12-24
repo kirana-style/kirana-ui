@@ -5,19 +5,21 @@
   import { bubble } from "../../../../styles/bubble.styles"
 
   let {
-    variant = "default", align = "start",
+    variant = "default",
+    align = "start",
     class: className,
     children,
     ...rest
   }: {
     variant?:
-    | "default"
-    | "secondary"
-    | "muted"
-    | "tinted"
-    | "outline"
-    | "ghost"
-    | "destructive" | undefined
+      | "default"
+      | "secondary"
+      | "muted"
+      | "tinted"
+      | "outline"
+      | "ghost"
+      | "destructive"
+      | undefined
     align?: "start" | "end" | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -25,6 +27,13 @@
   } = $props()
 </script>
 
-<div data-slot="bubble" data-variant={variant} data-align={align} {...rest} class={className} sx={bubble.root}>
+<div
+  data-slot="bubble"
+  data-variant={variant}
+  data-align={align}
+  {...rest}
+  class={className}
+  sx={bubble.root}
+>
   {@render children?.()}
 </div>

@@ -35,26 +35,42 @@
 
 <Example title="Date Picker Simple" {...rest} sx={className as Sx}>
   <Field sx={styles.w72}>
-    <FieldLabel for="date-picker-simple">
-      Date
-    </FieldLabel>
+    <FieldLabel for="date-picker-simple">Date</FieldLabel>
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" id="date-picker-simple" sx={styles.justifyStartPx25FontNorm}>
-            <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarBlankIcon" remixicon="RiCalendarLine" data-icon="inline-start" />
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            id="date-picker-simple"
+            sx={styles.justifyStartPx25FontNorm}
+          >
+            <IconPlaceholder
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarBlankIcon"
+              remixicon="RiCalendarLine"
+              data-icon="inline-start"
+            />
             {#if date}
               {format(date, "PPP")}
             {:else}
-              <span>
-                Pick a date
-              </span>
+              <span>Pick a date</span>
             {/if}
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.wAutoP0} align="start">
-        <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} />
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelectedChange={(details: { selected: typeof date }) =>
+            (date = details.selected)
+          }
+        />
       </PopoverContent>
     </Popover>
   </Field>

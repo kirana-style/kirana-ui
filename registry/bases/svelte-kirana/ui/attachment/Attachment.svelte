@@ -21,6 +21,14 @@
   } = $props()
 </script>
 
-<div data-slot="attachment" data-state={state} data-size={size} data-orientation={orientation} {...rest} class={className} sx={attachment.root}>
+<div
+  data-slot="attachment"
+  data-state={state}
+  data-size={size}
+  data-orientation={orientation}
+  {...rest}
+  class={className}
+  sx={attachment.root}
+>
   {@render children?.()}
 </div>

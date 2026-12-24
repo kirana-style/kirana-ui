@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import {
     Trace,
@@ -77,11 +76,15 @@
   <TraceCollapsibleTrigger>
     <TraceLine status="error">
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Failed: {parsed.error}
-      </TraceTitle>
+      <TraceTitle>Failed: {parsed.error}</TraceTitle>
     </TraceLine>
   </TraceCollapsibleTrigger>
   <TraceCollapsibleContent sx={styles.stackTraceTraceCollapsibleContent}>
@@ -93,7 +96,13 @@
         <a href={`#${frame.file}:${frame.lineNumber}`}>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+              <IconPlaceholder
+                lucide="FileCodeIcon"
+                tabler="IconFileCode"
+                hugeicons="File01Icon"
+                phosphor="FileCodeIcon"
+                remixicon="RiFileCodeLine"
+              />
             </TraceIcon>
             <TraceTitle>
               {frame.name} in {frame.file}:{frame.lineNumber}
@@ -105,7 +114,13 @@
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="LayersIcon" tabler="IconStack2" hugeicons="Layers01Icon" phosphor="StackIcon" remixicon="RiStackLine" />
+              <IconPlaceholder
+                lucide="LayersIcon"
+                tabler="IconStack2"
+                hugeicons="Layers01Icon"
+                phosphor="StackIcon"
+                remixicon="RiStackLine"
+              />
             </TraceIcon>
             <TraceTitle>
               {parsed.internalFrames.length} framework frames

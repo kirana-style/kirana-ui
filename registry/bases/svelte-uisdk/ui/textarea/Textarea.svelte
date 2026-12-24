@@ -14,4 +14,10 @@
   } = $props()
 </script>
 
-<textarea data-slot="textarea" bind:value {...rest} class={className} sx={textarea}></textarea>
+<textarea
+  data-slot="textarea"
+  bind:value
+  {...rest}
+  class={className}
+  sx={textarea}
+></textarea>

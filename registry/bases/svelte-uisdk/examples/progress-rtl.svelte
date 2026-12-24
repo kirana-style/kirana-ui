@@ -62,9 +62,7 @@
         {translation.t.label}
       </ProgressLabel>
       <ProgressValue>
-        <span sx={styles.span}>
-          {formatNumber(VALUE)}%
-        </span>
+        <span sx={styles.span}>{formatNumber(VALUE)}%</span>
       </ProgressValue>
     </Progress>
   </div>

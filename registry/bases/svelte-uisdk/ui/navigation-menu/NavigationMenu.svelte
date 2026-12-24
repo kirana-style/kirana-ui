@@ -32,13 +32,26 @@
   } = $props()
 </script>
 
-<UisdkPart part={NavigationMenu} slotName="navigation-menu" tag="nav" container={popupContainer()} {...rest} sx={[navigationMenu.root, className as Sx]}>
+<UisdkPart
+  part={NavigationMenu}
+  slotName="navigation-menu"
+  tag="nav"
+  container={popupContainer()}
+  {...rest}
+  sx={[navigationMenu.root, className as Sx]}
+>
   {@render children?.()}
-  <NavigationMenuViewport side="bottom" sideOffset={8} align={align} alignOffset={0} sx={[
+  <NavigationMenuViewport
+    side="bottom"
+    sideOffset={8}
+    {align}
+    alignOffset={0}
+    sx={[
       navigationMenu.positioner,
       navigationMenu.popup,
       popupSx,
       navigationMenu.viewport,
       navigationMenu.viewportUisdk,
-    ]} />
+    ]}
+  />
 </UisdkPart>

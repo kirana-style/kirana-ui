@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<li data-slot="sidebar-menu-sub-item" data-sidebar="menu-sub-item" {...rest} class={className} sx={sidebar.menuSubItem}>
+<li
+  data-slot="sidebar-menu-sub-item"
+  data-sidebar="menu-sub-item"
+  {...rest}
+  class={className}
+  sx={sidebar.menuSubItem}
+>
   {@render children?.()}
 </li>

@@ -15,7 +15,7 @@
   import { duration, easing } from "../../../../../core/scales"
 
   let {
-    item
+    item,
   }: {
     item: TreeItem
   } = $props()
@@ -47,18 +47,40 @@
 </script>
 
 {#if !items.length}
-  <SidebarMenuButton isActive={name === 'button.tsx'} sx={styles.treeSidebarMenuButton}>
-    <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
+  <SidebarMenuButton
+    isActive={name === "button.tsx"}
+    sx={styles.treeSidebarMenuButton}
+  >
+    <IconPlaceholder
+      lucide="FileIcon"
+      tabler="IconFile"
+      hugeicons="FileIcon"
+      phosphor="FileIcon"
+      remixicon="RiFileLine"
+    />
     {name}
   </SidebarMenuButton>
 {:else}
   <SidebarMenuItem>
-    <Collapsible defaultOpen={name === 'components' || name === 'ui'}>
+    <Collapsible defaultOpen={name === "components" || name === "ui"}>
       <SidebarMenuButton sx={styles.treeTrigger}>
         {#snippet asChild(props)}
           <CollapsibleTrigger {...props()}>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.treeIconPlaceholder} />
-            <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.treeIconPlaceholder}
+            />
+            <IconPlaceholder
+              lucide="FolderIcon"
+              tabler="IconFolder"
+              hugeicons="FolderIcon"
+              phosphor="FolderIcon"
+              remixicon="RiFolderLine"
+            />
             {name}
           </CollapsibleTrigger>
         {/snippet}

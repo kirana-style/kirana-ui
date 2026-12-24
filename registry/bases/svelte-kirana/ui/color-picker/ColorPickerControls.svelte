@@ -16,6 +16,11 @@
   } = $props()
 </script>
 
-<div data-slot="color-picker-controls" {...rest} class={className} sx={colorPicker.controls}>
+<div
+  data-slot="color-picker-controls"
+  {...rest}
+  class={className}
+  sx={colorPicker.controls}
+>
   {@render children?.()}
 </div>

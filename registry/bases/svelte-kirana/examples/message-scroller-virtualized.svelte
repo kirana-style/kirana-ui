@@ -159,7 +159,8 @@
   const scrolls = (element: HTMLElement) => {
     viewport = element
   }
-  const measure = (element: HTMLDivElement) => instance().measureElement(element)
+  const measure = (element: HTMLDivElement) =>
+    instance().measureElement(element)
 </script>
 
 <div sx={page.example}>
@@ -168,7 +169,8 @@
       <CardHeader sx={styles.cardHeader}>
         <CardTitle>Long transcript</CardTitle>
         <CardDescription>
-          {turns.length.toLocaleString("en-US")} messages, only the ones in view drawn.
+          {turns.length.toLocaleString("en-US")} messages, only the ones in view
+          drawn.
         </CardDescription>
       </CardHeader>
       <MessageScrollerProvider>
@@ -176,12 +178,22 @@
           <MessageScroller>
             <MessageScrollerViewport {@attach scrolls}>
               <MessageScrollerContent sx={styles.content}>
-                <div sx={styles.sizer} style:height={`${$virtualizer.getTotalSize()}px`}>
-                  <div sx={styles.window} style:transform={`translateY(${(drawn[0]?.start ?? padding) - padding}px)`}>
+                <div
+                  sx={styles.sizer}
+                  style:height={`${$virtualizer.getTotalSize()}px`}
+                >
+                  <div
+                    sx={styles.window}
+                    style:transform={`translateY(${(drawn[0]?.start ?? padding) - padding}px)`}
+                  >
                     {#each drawn as each (each.key)}
                       {const message = $derived(turns[each.index]!)}
                       {const mine = $derived(message.role === "user")}
-                      <div {@attach measure} data-index={each.index} sx={styles.row}>
+                      <div
+                        {@attach measure}
+                        data-index={each.index}
+                        sx={styles.row}
+                      >
                         <Message align={mine ? "end" : "start"}>
                           <MessageContent>
                             <Bubble variant={mine ? "muted" : "ghost"}>
@@ -206,7 +218,9 @@
         <Button
           size="sm"
           variant="outline"
-          onclick={() => (turns = [...turns, turn(turns.length), turn(turns.length + 1)])}
+          onclick={() =>
+            (turns = [...turns, turn(turns.length), turn(turns.length + 1)])
+          }
         >
           Add a reply
         </Button>

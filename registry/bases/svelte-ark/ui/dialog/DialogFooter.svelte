@@ -25,9 +25,7 @@
   {#if showCloseButton}
     <DialogCloseTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Close
-        </Button>
+        <Button {...props()} variant="outline">Close</Button>
       {/snippet}
     </DialogCloseTrigger>
   {/if}

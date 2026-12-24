@@ -22,6 +22,16 @@
   } = $props()
 </script>
 
-<UisdkPart part={Command} slotName="command" tag="div" cmdk-root tabindex="-1" dir={dir} filter={shouldFilter ? undefined : false} {...rest} sx={[command.root, className as Sx]}>
+<UisdkPart
+  part={Command}
+  slotName="command"
+  tag="div"
+  cmdk-root
+  tabindex="-1"
+  {dir}
+  filter={shouldFilter ? undefined : false}
+  {...rest}
+  sx={[command.root, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

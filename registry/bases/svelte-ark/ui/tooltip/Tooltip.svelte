@@ -10,7 +10,8 @@
   import { PLACEMENT } from "./placement"
 
   let {
-    openDelay = 0, positioning,
+    openDelay = 0,
+    positioning,
     children,
     ...rest
   }: {
@@ -37,6 +38,12 @@
 </script>
 
 <!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-<TooltipRoot lazyMount unmountOnExit openDelay={openDelay} positioning={resolved} {...rest}>
+<TooltipRoot
+  lazyMount
+  unmountOnExit
+  {openDelay}
+  positioning={resolved}
+  {...rest}
+>
   {@render children?.()}
 </TooltipRoot>

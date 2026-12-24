@@ -93,13 +93,17 @@
   <Trace sx={styles.trace}>
     <TraceCollapsible defaultOpen>
       <TraceCollapsibleTrigger>
-        <TraceLine status={summary.failed > 0 ? 'error' : undefined}>
+        <TraceLine status={summary.failed > 0 ? "error" : undefined}>
           <TraceIcon>
-            <IconPlaceholder lucide="FlaskConicalIcon" tabler="IconFlask" hugeicons="TestTube01Icon" phosphor="FlaskIcon" remixicon="RiFlaskLine" />
+            <IconPlaceholder
+              lucide="FlaskConicalIcon"
+              tabler="IconFlask"
+              hugeicons="TestTube01Icon"
+              phosphor="FlaskIcon"
+              remixicon="RiFlaskLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran {formatCounts(summary)}
-          </TraceTitle>
+          <TraceTitle>Ran {formatCounts(summary)}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -107,11 +111,19 @@
           {#each suites as suite (suite.name)}
             <TraceCollapsible defaultOpen={countTests(suite.tests).failed > 0}>
               <TraceCollapsibleTrigger>
-                <TraceLine status={
-                    countTests(suite.tests).failed > 0 ? 'error' : undefined
-                  }>
+                <TraceLine
+                  status={
+                    countTests(suite.tests).failed > 0 ? "error" : undefined
+                  }
+                >
                   <TraceIcon>
-                    <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+                    <IconPlaceholder
+                      lucide="FileCodeIcon"
+                      tabler="IconFileCode"
+                      hugeicons="File01Icon"
+                      phosphor="FileCodeIcon"
+                      remixicon="RiFileCodeLine"
+                    />
                   </TraceIcon>
                   <TraceTitle>
                     {suite.name}, {formatCounts(countTests(suite.tests))}
@@ -121,7 +133,7 @@
               <TraceCollapsibleContent keepMounted>
                 <Trace>
                   {#each suite.tests as test (test.name)}
-                    <TestRow test={test} />
+                    <TestRow {test} />
                   {/each}
                 </Trace>
               </TraceCollapsibleContent>

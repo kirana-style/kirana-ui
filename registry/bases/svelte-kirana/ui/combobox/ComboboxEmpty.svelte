@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Combobox.Empty data-slot="combobox-empty" {...rest} sx={[combobox.empty, className as Sx]}>
+<Combobox.Empty
+  data-slot="combobox-empty"
+  {...rest}
+  sx={[combobox.empty, className as Sx]}
+>
   {@render children?.()}
 </Combobox.Empty>

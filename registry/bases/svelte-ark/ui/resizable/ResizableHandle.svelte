@@ -7,7 +7,8 @@
   import { resizable } from "../../../../styles/resizable.styles"
 
   let {
-    id, withHandle = false,
+    id,
+    withHandle = false,
     class: className,
     ...rest
   }: {
@@ -21,9 +22,16 @@
 </script>
 
 <!-- A div, as react-resizable-panels' handle. -->
-<SplitterResizeTrigger id={id}>
+<SplitterResizeTrigger {id}>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="resizable-handle" {...rest} sx={[resizable.handle, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="resizable-handle"
+      {...rest}
+      sx={[resizable.handle, className as Sx]}
+    >
       {#if withHandle}
         <div sx={resizable.grip}></div>
       {/if}

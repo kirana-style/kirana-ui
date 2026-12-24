@@ -86,7 +86,7 @@
                 </Button>
               {/snippet}
             </TooltipTrigger>
-            <TooltipContent side={side} dir={translation.dir}>
+            <TooltipContent {side} dir={translation.dir}>
               {translation.t.content}
             </TooltipContent>
           </Tooltip>
@@ -102,7 +102,7 @@
                 </Button>
               {/snippet}
             </TooltipTrigger>
-            <TooltipContent side={side} dir={translation.dir}>
+            <TooltipContent {side} dir={translation.dir}>
               {translation.t.content}
             </TooltipContent>
           </Tooltip>

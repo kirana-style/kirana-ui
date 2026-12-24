@@ -59,40 +59,35 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Invite Team
-    </CardTitle>
-    <CardDescription>
-      Add members to your workspace
-    </CardDescription>
+    <CardTitle>Invite Team</CardTitle>
+    <CardDescription>Add members to your workspace</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
-      {#each [
-            { email: 'alex@example.com', role: 'Editor' },
-            { email: 'sam@example.com', role: 'Viewer' },
-          ] as invite (invite.email)}
+      {#each
+        [
+          { email: "alex@example.com", role: "Editor" },
+          { email: "sam@example.com", role: "Viewer" },
+        ] as invite (invite.email)
+      }
         <div sx={styles.div2}>
           <Input value={invite.email} sx={styles.input} />
-          <Select items={[
-              { label: 'Admin', value: 'admin' },
-              { label: 'Editor', value: 'editor' },
-              { label: 'Viewer', value: 'viewer' },
-            ]} defaultValue={invite.role.toLowerCase()}>
+          <Select
+            items={[
+              { label: "Admin", value: "admin" },
+              { label: "Editor", value: "editor" },
+              { label: "Viewer", value: "viewer" },
+            ]}
+            defaultValue={invite.role.toLowerCase()}
+          >
             <SelectTrigger sx={styles.selectTrigger}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent alignItemWithTrigger={false} align="end">
               <SelectGroup>
-                <SelectItem value="admin">
-                  Admin
-                </SelectItem>
-                <SelectItem value="editor">
-                  Editor
-                </SelectItem>
-                <SelectItem value="viewer">
-                  Viewer
-                </SelectItem>
+                <SelectItem value="admin">Admin</SelectItem>
+                <SelectItem value="editor">Editor</SelectItem>
+                <SelectItem value="viewer">Viewer</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -100,27 +95,40 @@
       {/each}
     </div>
     <Button variant="outline">
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" data-icon="inline-start" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+        data-icon="inline-start"
+      />
       Add another
     </Button>
     <Separator />
     <Field>
-      <FieldLabel for="invite-link">
-        Or share invite link
-      </FieldLabel>
+      <FieldLabel for="invite-link">Or share invite link</FieldLabel>
       <InputGroup>
-        <InputGroupInput id="invite-link" defaultValue="https://app.co/invite/x8f2k" readonly />
+        <InputGroupInput
+          id="invite-link"
+          defaultValue="https://app.co/invite/x8f2k"
+          readonly
+        />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="Copy link">
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </Field>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      Send Invites
-    </Button>
+    <Button sx={styles.button}>Send Invites</Button>
   </CardFooter>
 </Card>

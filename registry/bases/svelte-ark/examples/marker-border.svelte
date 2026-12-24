@@ -21,27 +21,39 @@
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker variant="border">
       <MarkerIcon>
-        <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+        <IconPlaceholder
+          lucide="GitBranchIcon"
+          tabler="IconGitBranch"
+          hugeicons="GitBranchIcon"
+          phosphor="GitBranchIcon"
+          remixicon="RiGitBranchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Switched to release-candidate
-      </MarkerContent>
+      <MarkerContent>Switched to release-candidate</MarkerContent>
     </Marker>
     <Marker variant="border">
       <MarkerIcon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Reviewed 8 related files
-      </MarkerContent>
+      <MarkerContent>Reviewed 8 related files</MarkerContent>
     </Marker>
     <Marker variant="border">
       <MarkerIcon>
-        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+        <IconPlaceholder
+          lucide="FileTextIcon"
+          tabler="IconFileText"
+          hugeicons="FileIcon"
+          phosphor="FileTextIcon"
+          remixicon="RiFileTextLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Opened implementation notes
-      </MarkerContent>
+      <MarkerContent>Opened implementation notes</MarkerContent>
     </Marker>
   </div>
 </div>

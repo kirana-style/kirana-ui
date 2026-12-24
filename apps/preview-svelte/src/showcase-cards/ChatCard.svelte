@@ -226,25 +226,34 @@
   <div sx={styles.div}>
     <Card sx={styles.card}>
       <CardHeader sx={styles.cardHeader}>
-        <CardTitle>
-          New Chat
-        </CardTitle>
-        <CardDescription>
-          How can I help you today?
-        </CardDescription>
+        <CardTitle>New Chat</CardTitle>
+        <CardDescription>How can I help you today?</CardDescription>
         <CardAction>
           <Tooltip>
             <TooltipTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline" size="icon" aria-label="Reset conversation" disabled={isBusy} onclick={() => { conversation.messages = initialMessages }}>
-                  <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                <Button
+                  {...props()}
+                  variant="outline"
+                  size="icon"
+                  aria-label="Reset conversation"
+                  disabled={isBusy}
+                  onclick={() => {
+                    conversation.messages = initialMessages
+                  }}
+                >
+                  <IconPlaceholder
+                    lucide="RotateCwIcon"
+                    tabler="IconRotateClockwise2"
+                    hugeicons="Rotate01Icon"
+                    phosphor="ArrowClockwiseIcon"
+                    remixicon="RiRefreshLine"
+                  />
                 </Button>
               {/snippet}
             </TooltipTrigger>
             <TooltipContent>
-              <p>
-                Reset
-              </p>
+              <p>Reset</p>
             </TooltipContent>
           </Tooltip>
         </CardAction>
@@ -254,27 +263,42 @@
           <Empty sx={styles.empty}>
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                <IconPlaceholder
+                  lucide="MessageCircleDashedIcon"
+                  tabler="IconMessageCircle"
+                  hugeicons="BubbleChatIcon"
+                  phosphor="ChatCircleDotsIcon"
+                  remixicon="RiChat3Line"
+                />
               </EmptyMedia>
-              <EmptyTitle>
-                Morning, kirana!
-              </EmptyTitle>
+              <EmptyTitle>Morning, kirana!</EmptyTitle>
               <EmptyDescription>
-                What are we working on today? Press send to start a new conversation
+                What are we working on today? Press send to start a new
+                conversation
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
         {:else}
-          <div bind:this={list} role="log" aria-relevant="additions" aria-busy={isBusy} sx={styles.messages}>
+          <div
+            bind:this={list}
+            role="log"
+            aria-relevant="additions"
+            aria-busy={isBusy}
+            sx={styles.messages}
+          >
             {#each conversation.messages as message (message.id)}
-              <div sx={message.role === 'user' && entrance}>
-                <Message align={message.role === 'user' ? 'end' : 'start'}>
+              <div sx={message.role === "user" && entrance}>
+                <Message align={message.role === "user" ? "end" : "start"}>
                   <MessageContent>
-                    <Bubble variant={message.role === 'user' ? 'muted' : 'ghost'}>
+                    <Bubble
+                      variant={message.role === "user" ? "muted" : "ghost"}
+                    >
                       <BubbleContent sx={styles.paragraphs}>
-                        {#each paragraphs(
-                          getMessageText(message)
-                        ) as paragraph, index (index)}
+                        {#each
+                          paragraphs(
+                            getMessageText(message)
+                          ) as paragraph, index (index)
+                        }
                           <p sx={styles.paragraph}>
                             {paragraph}
                           </p>
@@ -289,7 +313,13 @@
         {/if}
       </CardContent>
       <CardFooter sx={styles.cardFooter}>
-        <form sx={styles.form} onsubmit={(event) => { event.preventDefault(); send() }}>
+        <form
+          sx={styles.form}
+          onsubmit={(event) => {
+            event.preventDefault()
+            send()
+          }}
+        >
           <InputGroup>
             <div sx={styles.div2}>
               <span sx={styles.span} data-status={conversation.status}>
@@ -306,44 +336,92 @@
               <DropdownMenu>
                 <DropdownMenuTrigger>
                   {#snippet asChild(props)}
-                    <InputGroupButton {...props()} aria-label="Add files" type="button" size="icon-sm" variant="outline">
-                      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                    <InputGroupButton
+                      {...props()}
+                      aria-label="Add files"
+                      type="button"
+                      size="icon-sm"
+                      variant="outline"
+                    >
+                      <IconPlaceholder
+                        lucide="PlusIcon"
+                        tabler="IconPlus"
+                        hugeicons="PlusSignIcon"
+                        phosphor="PlusIcon"
+                        remixicon="RiAddLine"
+                      />
                     </InputGroupButton>
                   {/snippet}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                <DropdownMenuContent
+                  align="start"
+                  side="top"
+                  sx={styles.dropdownMenuContent}
+                >
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                    <IconPlaceholder
+                      lucide="PaperclipIcon"
+                      tabler="IconPaperclip"
+                      hugeicons="AttachmentIcon"
+                      phosphor="PaperclipIcon"
+                      remixicon="RiAttachmentLine"
+                    />
                     Add Photos & Files
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="ImageIcon" phosphor="ImageIcon" remixicon="RiImageLine" />
+                    <IconPlaceholder
+                      lucide="ImageIcon"
+                      tabler="IconPhoto"
+                      hugeicons="ImageIcon"
+                      phosphor="ImageIcon"
+                      remixicon="RiImageLine"
+                    />
                     Create Image
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                    <IconPlaceholder
+                      lucide="TelescopeIcon"
+                      tabler="IconTelescope"
+                      hugeicons="Telescope01Icon"
+                      phosphor="BinocularsIcon"
+                      remixicon="RiSearchEyeLine"
+                    />
                     Deep Research
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                    <IconPlaceholder
+                      lucide="GlobeIcon"
+                      tabler="IconGlobe"
+                      hugeicons="Globe02Icon"
+                      phosphor="GlobeIcon"
+                      remixicon="RiGlobeLine"
+                    />
                     Web Search
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || isBusy} sx={styles.inputGroupButton}>
-                <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
-                <span sx={styles.span3}>
-                  Send
-                </span>
+              <InputGroupButton
+                type="submit"
+                variant="default"
+                size="icon-sm"
+                disabled={!nextMessage || isBusy}
+                sx={styles.inputGroupButton}
+              >
+                <IconPlaceholder
+                  lucide="ArrowUpIcon"
+                  tabler="IconArrowUp"
+                  hugeicons="ArrowUp02Icon"
+                  phosphor="ArrowUpIcon"
+                  remixicon="RiArrowUpLine"
+                />
+                <span sx={styles.span3}>Send</span>
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </form>
       </CardFooter>
     </Card>
-    <div sx={styles.div3}>
-      Demo is read only. Press send to send messages.
-    </div>
+    <div sx={styles.div3}>Demo is read only. Press send to send messages.</div>
   </div>
 </div>

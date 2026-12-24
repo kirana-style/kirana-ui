@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   asChild?: AsChild | undefined 
+    asChild?: AsChild | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={HoverCardTrigger} slotName="hover-card-trigger" tag="a" asChild={asChild} {...rest} sx={className as Sx}>
+<UisdkPart
+  part={HoverCardTrigger}
+  slotName="hover-card-trigger"
+  tag="a"
+  {asChild}
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

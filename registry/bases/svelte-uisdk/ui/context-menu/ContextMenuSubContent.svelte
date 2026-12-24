@@ -20,7 +20,14 @@
   }: {
     // Declared here, not imported: Vue resolves an imported props type through TypeScript's
     // JavaScript API, which TypeScript 7 does not have.
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -30,13 +37,23 @@
   } = $props()
 </script>
 
-<UisdkPart part={MenuSubContent} slotName="context-menu-sub-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[
+<UisdkPart
+  part={MenuSubContent}
+  slotName="context-menu-sub-content"
+  tag="div"
+  {side}
+  {sideOffset}
+  {align}
+  {alignOffset}
+  {...rest}
+  sx={[
     menuPositioner,
     popupMotion,
     menuSurface,
     contextMenu.content,
     contextMenu.subContent,
     className as Sx,
-  ]}>
+  ]}
+>
   {@render children?.()}
 </UisdkPart>

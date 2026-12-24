@@ -13,7 +13,10 @@
 
   let { item }: { item: Component } = $props()
 
-  setContext<IconLibraryContext>(ICON_LIBRARY, () => design.current.system.iconLibrary)
+  setContext<IconLibraryContext>(
+    ICON_LIBRARY,
+    () => design.current.system.iconLibrary
+  )
   setContext<LanguageContext>(LANGUAGE, () => design.current.options.language)
 
   const Item = $derived(item)

@@ -14,4 +14,8 @@
   } = $props()
 </script>
 
-<Menu.Separator data-slot="dropdown-menu-separator" {...rest} sx={[menuSeparator, className as Sx]} />
+<Menu.Separator
+  data-slot="dropdown-menu-separator"
+  {...rest}
+  sx={[menuSeparator, className as Sx]}
+/>

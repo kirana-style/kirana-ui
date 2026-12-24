@@ -84,11 +84,15 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="GitCommitHorizontalIcon" tabler="IconGitCommit" hugeicons="GitCommitIcon" phosphor="GitCommitIcon" remixicon="RiGitCommitLine" />
+            <IconPlaceholder
+              lucide="GitCommitHorizontalIcon"
+              tabler="IconGitCommit"
+              hugeicons="GitCommitIcon"
+              phosphor="GitCommitIcon"
+              remixicon="RiGitCommitLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Committed a1b2c3: Fix the login redirect
-          </TraceTitle>
+          <TraceTitle>Committed a1b2c3: Fix the login redirect</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
@@ -99,9 +103,21 @@
                 <TraceLine>
                   <TraceIcon>
                     {#if file.added}
-                      <IconPlaceholder lucide="FilePlusIcon" tabler="IconFilePlus" hugeicons="FileAddIcon" phosphor="FilePlusIcon" remixicon="RiFileAddLine" />
+                      <IconPlaceholder
+                        lucide="FilePlusIcon"
+                        tabler="IconFilePlus"
+                        hugeicons="FileAddIcon"
+                        phosphor="FilePlusIcon"
+                        remixicon="RiFileAddLine"
+                      />
                     {:else}
-                      <IconPlaceholder lucide="FilePenIcon" tabler="IconFilePencil" hugeicons="FileEditIcon" phosphor="NotePencilIcon" remixicon="RiFileEditLine" />
+                      <IconPlaceholder
+                        lucide="FilePenIcon"
+                        tabler="IconFilePencil"
+                        hugeicons="FileEditIcon"
+                        phosphor="NotePencilIcon"
+                        remixicon="RiFileEditLine"
+                      />
                     {/if}
                   </TraceIcon>
                   <TraceTitle>
@@ -111,7 +127,13 @@
                     +{file.additions} −{file.deletions}
                   </TraceDescription>
                   <TraceIcon>
-                    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                    <IconPlaceholder
+                      lucide="ChevronRightIcon"
+                      tabler="IconChevronRight"
+                      hugeicons="ArrowRight01Icon"
+                      phosphor="CaretRightIcon"
+                      remixicon="RiArrowRightSLine"
+                    />
                   </TraceIcon>
                 </TraceLine>
               </SheetTrigger>
@@ -125,7 +147,19 @@
                   </SheetDescription>
                 </SheetHeader>
                 <CodeBlock sx={styles.mx6Mb6WAuto}>
-                  <CodeBlockContent>{#each file.diff.split('\n') as line, index (index)}{#if line.startsWith('@@')}<CodeBlockLine sx={styles.textMutedForeground}>{line}</CodeBlockLine>{:else}<CodeBlockLine variant={variant(line)}>{line.slice(1)}</CodeBlockLine>{/if}{/each}</CodeBlockContent>
+                  <CodeBlockContent>
+                    {#each file.diff.split("\n") as line, index (index)}
+                      {#if line.startsWith("@@")}
+                        <CodeBlockLine sx={styles.textMutedForeground}>
+                          {line}
+                        </CodeBlockLine>
+                      {:else}
+                        <CodeBlockLine variant={variant(line)}>
+                          {line.slice(1)}
+                        </CodeBlockLine>
+                      {/if}
+                    {/each}
+                  </CodeBlockContent>
                 </CodeBlock>
               </SheetContent>
             </Sheet>

@@ -65,20 +65,10 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapGap2}>
-    <Badge sx={styles.bgBlue50TextBlue700DarkB}>
-      Blue
-    </Badge>
-    <Badge sx={styles.bgGreen50TextGreen700Dar}>
-      Green
-    </Badge>
-    <Badge sx={styles.bgSky50TextSky700DarkBgS}>
-      Sky
-    </Badge>
-    <Badge sx={styles.bgPurple50TextPurple700D}>
-      Purple
-    </Badge>
-    <Badge sx={styles.bgRed50TextRed700DarkBgR}>
-      Red
-    </Badge>
+    <Badge sx={styles.bgBlue50TextBlue700DarkB}>Blue</Badge>
+    <Badge sx={styles.bgGreen50TextGreen700Dar}>Green</Badge>
+    <Badge sx={styles.bgSky50TextSky700DarkBgS}>Sky</Badge>
+    <Badge sx={styles.bgPurple50TextPurple700D}>Purple</Badge>
+    <Badge sx={styles.bgRed50TextRed700DarkBgR}>Red</Badge>
   </div>
 </div>

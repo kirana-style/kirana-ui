@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<p data-slot="item-description" {...rest} class={className} sx={item.description}>
+<p
+  data-slot="item-description"
+  {...rest}
+  class={className}
+  sx={item.description}
+>
   {@render children?.()}
 </p>

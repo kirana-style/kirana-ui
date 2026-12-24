@@ -44,7 +44,9 @@
     modifierClass?: string | undefined
     onfocused: (on: boolean) => void
     /** The day's button content, given its date: the calendar's own, or the caller's `day`. */
-    children?: Snippet<[{ date: Date; value: string; outside: boolean }]> | undefined
+    children?:
+      | Snippet<[{ date: Date; value: string; outside: boolean }]>
+      | undefined
   } = $props()
 
   const date = $derived(fromIso(day.date))
@@ -72,7 +74,6 @@
       .filter(Boolean)
       .join(" ")
   )
-
 </script>
 
 <td
@@ -115,7 +116,10 @@
           data-today={undefined}
           data-outside-month={undefined}
           data-unavailable={undefined}
-          sx={[calendar.dayButton, second ? calendar.dayButtonSecond : calendar.dayButtonFirst]}
+          sx={[
+            calendar.dayButton,
+            second ? calendar.dayButtonSecond : calendar.dayButtonFirst,
+          ]}
         >
           {@render children?.({ date, value: day.date, outside: day.outside })}
         </Button>

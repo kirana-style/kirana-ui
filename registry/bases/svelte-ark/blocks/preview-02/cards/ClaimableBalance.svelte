@@ -107,12 +107,8 @@
 
 <Card>
   <CardHeader>
-    <CardDescription>
-      Claimable Balance
-    </CardDescription>
-    <CardTitle sx={styles.cardTitle}>
-      $0.00
-    </CardTitle>
+    <CardDescription>Claimable Balance</CardDescription>
+    <CardTitle sx={styles.cardTitle}>$0.00</CardTitle>
     <Badge variant="outline">
       <span sx={styles.span}></span>
       Pending Setup
@@ -122,36 +118,25 @@
     <Item variant="muted" sx={styles.item}>
       <ItemContent sx={styles.itemContent}>
         <div sx={styles.div}>
-          <span sx={styles.span2}>
-            Net Royalties
-          </span>
-          <span sx={styles.span3}>
-            $0.00
-          </span>
+          <span sx={styles.span2}>Net Royalties</span>
+          <span sx={styles.span3}>$0.00</span>
         </div>
         <div sx={styles.div2}>
-          <span sx={styles.span4}>
-            Processing Fee
-          </span>
-          <span sx={styles.span5}>
-            -$0.00
-          </span>
+          <span sx={styles.span4}>Processing Fee</span>
+          <span sx={styles.span5}>-$0.00</span>
         </div>
         <Separator />
         <div sx={styles.div3}>
-          <span sx={styles.span6}>
-            Total Ready to Claim
-          </span>
-          <span sx={styles.span7}>
-            $0.00 USD
-          </span>
+          <span sx={styles.span6}>Total Ready to Claim</span>
+          <span sx={styles.span7}>$0.00 USD</span>
         </div>
       </ItemContent>
     </Item>
   </CardContent>
   <CardFooter>
     <CardDescription>
-      Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.
+      Once your bank is connected, balances over $10.00 are automatically
+      eligible for monthly distribution on the 15th of each month.
     </CardDescription>
   </CardFooter>
 </Card>

@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<Tabs.Panel data-slot="tabs-content" {value} {...rest} sx={[tabs.content, className as Sx]}>
+<Tabs.Panel
+  data-slot="tabs-content"
+  {value}
+  {...rest}
+  sx={[tabs.content, className as Sx]}
+>
   {@render children?.()}
 </Tabs.Panel>

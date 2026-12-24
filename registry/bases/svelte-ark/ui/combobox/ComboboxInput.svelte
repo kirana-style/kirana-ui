@@ -4,7 +4,11 @@
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
 
-  import { ComboboxControl, ComboboxInput, ComboboxTrigger } from "@ark-ui/svelte"
+  import {
+    ComboboxControl,
+    ComboboxInput,
+    ComboboxTrigger,
+  } from "@ark-ui/svelte"
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { combobox } from "../../../../styles/combobox.styles"
@@ -52,7 +56,7 @@
   {#if inContent}
     <ComboboxInput>
       {#snippet asChild(props)}
-        <InputGroupInput {...props()} disabled={disabled} {...others} />
+        <InputGroupInput {...props()} {disabled} {...others} />
       {/snippet}
     </ComboboxInput>
   {:else}
@@ -60,7 +64,7 @@
       {#snippet asChild(props)}
         <ComboboxInput {...props()}>
           {#snippet asChild(props)}
-            <InputGroupInput {...props()} disabled={disabled} {...others} />
+            <InputGroupInput {...props()} {disabled} {...others} />
           {/snippet}
         </ComboboxInput>
       {/snippet}
@@ -69,16 +73,30 @@
   <InputGroupAddon align="inline-end">
     <!-- The trigger renders the InputGroup's button, so the button keeps its own styles. -->
     {#if showTrigger}
-      <ComboboxTrigger data-slot="input-group-button" disabled={disabled}>
+      <ComboboxTrigger data-slot="input-group-button" {disabled}>
         {#snippet asChild(props)}
-          <InputGroupButton {...props()} class={props().class} style={props().style} size="icon-xs" variant="ghost" sx={combobox.trigger}>
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={combobox.triggerIcon} />
+          <InputGroupButton
+            {...props()}
+            class={props().class}
+            style={props().style}
+            size="icon-xs"
+            variant="ghost"
+            sx={combobox.trigger}
+          >
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              sx={combobox.triggerIcon}
+            />
           </InputGroupButton>
         {/snippet}
       </ComboboxTrigger>
     {/if}
     {#if showClear}
-      <ComboboxClear disabled={disabled} />
+      <ComboboxClear {disabled} />
     {/if}
   </InputGroupAddon>
   {@render children?.()}

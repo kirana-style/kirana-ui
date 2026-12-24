@@ -307,14 +307,18 @@
 <Card sx={styles.card}>
   <CardHeader sx={styles.cardHeader}>
     <div sx={styles.div}>
-      <CardTitle>
-        Area Chart - Interactive
-      </CardTitle>
+      <CardTitle>Area Chart - Interactive</CardTitle>
       <CardDescription>
         Showing total visitors for the last 3 months
       </CardDescription>
     </div>
-    <Select items={RANGES} value={timeRange} onValueChange={(details: { value: typeof timeRange }) => (timeRange = details.value)}>
+    <Select
+      items={RANGES}
+      value={timeRange}
+      onValueChange={(details: { value: typeof timeRange }) =>
+        (timeRange = details.value)
+      }
+    >
       <SelectTrigger sx={styles.selectTrigger} aria-label="Select a value">
         <SelectValue placeholder="Last 3 months" />
       </SelectTrigger>
@@ -328,9 +332,18 @@
     </Select>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors by day, April to June 2024" initialWidth={960} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and mobile visitors by day, April to June 2024"
+      initialWidth={960}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
-        <ChartTooltipContent labelFormatter={(value) => day(String(value))} indicator="dot" />
+        <ChartTooltipContent
+          labelFormatter={(value) => day(String(value))}
+          indicator="dot"
+        />
       {/snippet}
       {#snippet legend()}
         <ChartLegendContent />

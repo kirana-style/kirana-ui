@@ -21,11 +21,36 @@
 <!-- An `h3`, as Base UI's header, where Bits draws a `div` with the heading's role. -->
 <Accordion.Header level={3}>
   {#snippet child({ props })}
-    <h3 {...props} role={undefined} aria-level={undefined} sx={accordion.header}>
-      <Accordion.Trigger data-slot="accordion-trigger" {...rest} sx={[accordion.trigger, className as Sx]}>
+    <h3
+      {...props}
+      role={undefined}
+      aria-level={undefined}
+      sx={accordion.header}
+    >
+      <Accordion.Trigger
+        data-slot="accordion-trigger"
+        {...rest}
+        sx={[accordion.trigger, className as Sx]}
+      >
         {@render children?.()}
-        <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" data-slot="accordion-trigger-icon" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={accordion.iconClosed} />
-        <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" data-slot="accordion-trigger-icon" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" sx={accordion.iconOpen} />
+        <IconPlaceholder
+          lucide="ChevronDownIcon"
+          tabler="IconChevronDown"
+          data-slot="accordion-trigger-icon"
+          hugeicons="ArrowDown01Icon"
+          phosphor="CaretDownIcon"
+          remixicon="RiArrowDownSLine"
+          sx={accordion.iconClosed}
+        />
+        <IconPlaceholder
+          lucide="ChevronUpIcon"
+          tabler="IconChevronUp"
+          data-slot="accordion-trigger-icon"
+          hugeicons="ArrowUp01Icon"
+          phosphor="CaretUpIcon"
+          remixicon="RiArrowUpSLine"
+          sx={accordion.iconOpen}
+        />
       </Accordion.Trigger>
     </h3>
   {/snippet}

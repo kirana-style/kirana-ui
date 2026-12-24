@@ -60,16 +60,17 @@
   <CardHeader>
     <CardTitle>
       Contributors
-      <Badge variant="secondary">
-        312
-      </Badge>
+      <Badge variant="secondary">312</Badge>
     </CardTitle>
   </CardHeader>
   <CardContent>
     <div sx={styles.div}>
       {#each usernames as username (username)}
         <Avatar sx={styles.avatar}>
-          <AvatarImage src={`https://github.com/${username}.png`} alt={username} />
+          <AvatarImage
+            src={`https://github.com/${username}.png`}
+            alt={username}
+          />
           <AvatarFallback>
             {username.charAt(0)}
           </AvatarFallback>
@@ -78,8 +79,6 @@
     </div>
   </CardContent>
   <CardFooter>
-    <a href="#" sx={styles.a}>
-      + 810 contributors
-    </a>
+    <a href="#" sx={styles.a}>+ 810 contributors</a>
   </CardFooter>
 </Card>

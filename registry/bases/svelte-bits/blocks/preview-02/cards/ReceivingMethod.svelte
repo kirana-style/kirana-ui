@@ -61,41 +61,35 @@
 
 <Card>
   <CardHeader>
-    <CardDescription>
-      Payout Preferences
-    </CardDescription>
-    <CardTitle>
-      Receiving Method
-    </CardTitle>
+    <CardDescription>Payout Preferences</CardDescription>
+    <CardTitle>Receiving Method</CardTitle>
     <CardAction>
       <Button variant="ghost" size="icon-sm" sx={styles.button}>
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="account-holder">
-          Account Holder Name
-        </FieldLabel>
+        <FieldLabel for="account-holder">Account Holder Name</FieldLabel>
         <Input id="account-holder" value="Synthetic Horizons Music LLC" />
       </Field>
       <FieldSet>
-        <FieldLegend variant="label">
-          Receiving Method
-        </FieldLegend>
+        <FieldLegend variant="label">Receiving Method</FieldLegend>
         <RadioGroup defaultValue="bank" sx={styles.radioGroup}>
           <FieldLabel for="method-bank">
             <Field orientation="horizontal" sx={styles.field}>
               <RadioGroupItem value="bank" id="method-bank" />
               <FieldContent>
-                <FieldTitle>
-                  Bank Transfer
-                </FieldTitle>
-                <FieldDescription>
-                  SWIFT / IBAN
-                </FieldDescription>
+                <FieldTitle>Bank Transfer</FieldTitle>
+                <FieldDescription>SWIFT / IBAN</FieldDescription>
               </FieldContent>
             </Field>
           </FieldLabel>
@@ -103,9 +97,7 @@
             <Field orientation="horizontal" sx={styles.field2}>
               <RadioGroupItem value="paypal" id="method-paypal" />
               <FieldContent>
-                <FieldTitle>
-                  PayPal
-                </FieldTitle>
+                <FieldTitle>PayPal</FieldTitle>
                 <FieldDescription sx={styles.fieldDescription}>
                   Instant Payout
                 </FieldDescription>
@@ -115,16 +107,12 @@
         </RadioGroup>
       </FieldSet>
       <Field>
-        <FieldLabel for="iban">
-          IBAN / Account Number
-        </FieldLabel>
+        <FieldLabel for="iban">IBAN / Account Number</FieldLabel>
         <Input id="iban" placeholder="DE89 3704 0044 ...." />
       </Field>
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button2} disabled>
-      Save Payout Settings
-    </Button>
+    <Button sx={styles.button2} disabled>Save Payout Settings</Button>
   </CardFooter>
 </Card>

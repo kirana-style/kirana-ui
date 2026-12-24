@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={PopoverDescription} slotName="popover-description" tag="p" {...rest} sx={[popover.description, className as Sx]}>
+<UisdkPart
+  part={PopoverDescription}
+  slotName="popover-description"
+  tag="p"
+  {...rest}
+  sx={[popover.description, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

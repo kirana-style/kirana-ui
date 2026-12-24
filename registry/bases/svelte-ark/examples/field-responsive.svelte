@@ -26,18 +26,12 @@
   <div sx={styles.wFullMaxWLg}>
     <form>
       <FieldSet>
-        <FieldLegend>
-          Profile
-        </FieldLegend>
-        <FieldDescription>
-          Fill in your profile information.
-        </FieldDescription>
+        <FieldLegend>Profile</FieldLegend>
+        <FieldDescription>Fill in your profile information.</FieldDescription>
         <FieldGroup>
           <Field orientation="responsive">
             <FieldContent>
-              <FieldLabel for="name">
-                Name
-              </FieldLabel>
+              <FieldLabel for="name">Name</FieldLabel>
               <FieldDescription>
                 Provide your full name for identification
               </FieldDescription>
@@ -45,12 +39,8 @@
             <Input id="name" placeholder="Evil Rabbit" required />
           </Field>
           <Field orientation="responsive">
-            <Button type="submit">
-              Submit
-            </Button>
-            <Button type="button" variant="outline">
-              Cancel
-            </Button>
+            <Button type="submit">Submit</Button>
+            <Button type="button" variant="outline">Cancel</Button>
           </Field>
         </FieldGroup>
       </FieldSet>

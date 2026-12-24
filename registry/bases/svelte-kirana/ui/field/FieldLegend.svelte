@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<legend data-slot="field-legend" data-variant={variant} {...rest} class={className} sx={field.legend}>
+<legend
+  data-slot="field-legend"
+  data-variant={variant}
+  {...rest}
+  class={className}
+  sx={field.legend}
+>
   {@render children?.()}
 </legend>

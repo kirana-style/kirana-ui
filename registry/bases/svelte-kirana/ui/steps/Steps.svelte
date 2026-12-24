@@ -38,6 +38,13 @@
   }
 </script>
 
-<Steps.Root data-slot="steps" bind:step={get, set} {onStepChange} {orientation} {...rest} sx={[steps.root, className as Sx]}>
+<Steps.Root
+  data-slot="steps"
+  bind:step={get, set}
+  {onStepChange}
+  {orientation}
+  {...rest}
+  sx={[steps.root, className as Sx]}
+>
   {@render children?.()}
 </Steps.Root>

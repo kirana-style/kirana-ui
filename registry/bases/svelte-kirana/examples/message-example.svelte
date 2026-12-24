@@ -92,27 +92,21 @@
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              Deploying to prod real quick.
-            </BubbleContent>
+            <BubbleContent>Deploying to prod real quick.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>
-              It's 4:55 PM. On a Friday.
-            </BubbleContent>
+            <BubbleContent>It's 4:55 PM. On a Friday.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              It's a one-line change.
-            </BubbleContent>
+            <BubbleContent>It's a one-line change.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -121,13 +115,12 @@
           <BubbleGroup>
             <Bubble variant="muted">
               <BubbleContent>
-                It's always a one-line change 😭. Make sure to run the tests this time.
+                It's always a one-line change 😭. Make sure to run the tests
+                this time.
               </BubbleContent>
             </Bubble>
             <Bubble variant="muted">
-              <BubbleContent>
-                Alright, go for it.
-              </BubbleContent>
+              <BubbleContent>Alright, go for it.</BubbleContent>
             </Bubble>
           </BubbleGroup>
         </MessageContent>
@@ -140,33 +133,35 @@
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" sx={styles.grayscale} />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage
+              src={"/avatars/kirana.png"}
+              alt="@kirana"
+              sx={styles.grayscale}
+            />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>
-              Something went wrong. Any idea?
-            </BubbleContent>
+            <BubbleContent>Something went wrong. Any idea?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              I checked the latest deployment and found the build failed during dependency installation.
+              I checked the latest deployment and found the build failed during
+              dependency installation.
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -174,38 +169,34 @@
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>
-              Something went wrong. Any idea?
-            </BubbleContent>
+            <BubbleContent>Something went wrong. Any idea?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent sx={styles.spaceY2}>
               <div>
-                I checked the latest deployment and found the build failed during dependency installation.
+                I checked the latest deployment and found the build failed
+                during dependency installation.
               </div>
-              <div>
-                Can you share the exact error message from the logs?
-              </div>
+              <div>Can you share the exact error message from the logs?</div>
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -213,16 +204,12 @@
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="destructive">
-            <BubbleContent>
-              Something went wrong. Any idea?
-            </BubbleContent>
+            <BubbleContent>Something went wrong. Any idea?</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -235,9 +222,7 @@
         <Message>
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                I checked the registry addresses.
-              </BubbleContent>
+              <BubbleContent>I checked the registry addresses.</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -255,9 +240,7 @@
         <Message align="end">
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                I checked the registry addresses.
-              </BubbleContent>
+              <BubbleContent>I checked the registry addresses.</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -276,19 +259,15 @@
           <MessageAvatar />
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                I checked the registry addresses.
-              </BubbleContent>
+              <BubbleContent>I checked the registry addresses.</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
         <Message align="end">
           <MessageAvatar>
             <Avatar>
-              <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-              <AvatarFallback>
-                CN
-              </AvatarFallback>
+              <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+              <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </MessageAvatar>
           <MessageContent>
@@ -305,19 +284,15 @@
           <MessageAvatar />
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                I checked the registry addresses.
-              </BubbleContent>
+              <BubbleContent>I checked the registry addresses.</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
         <Message>
           <MessageAvatar>
             <Avatar>
-              <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-              <AvatarFallback>
-                CN
-              </AvatarFallback>
+              <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+              <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </MessageAvatar>
           <MessageContent>
@@ -348,26 +323,23 @@
           <MessageAvatar />
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                Define "zero."
-              </BubbleContent>
+              <BubbleContent>Define "zero."</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
         <Message>
           <MessageAvatar>
             <Avatar>
-              <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-              <AvatarFallback>
-                ER
-              </AvatarFallback>
+              <AvatarImage
+                src="https://github.com/evilrabbit.png"
+                alt="@evilrabbit"
+              />
+              <AvatarFallback>ER</AvatarFallback>
             </Avatar>
           </MessageAvatar>
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>
-                What do you mean?
-              </BubbleContent>
+              <BubbleContent>What do you mean?</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -376,9 +348,7 @@
         <MessageContent>
           <Bubble variant="tinted">
             <BubbleContent>
-              <span sx={styles.medium}>
-                @eve
-              </span>
+              <span sx={styles.medium}>@eve</span>
               can you check?
             </BubbleContent>
           </Bubble>
@@ -389,16 +359,12 @@
           <MarkerIcon>
             <Spinner />
           </MarkerIcon>
-          <MarkerContent>
-            Checking the logs...
-          </MarkerContent>
+          <MarkerContent>Checking the logs...</MarkerContent>
         </Marker>
       </Message>
       <Message>
         <MessageContent>
-          <MessageHeader>
-            Eve
-          </MessageHeader>
+          <MessageHeader>Eve</MessageHeader>
           <Bubble variant="ghost">
             <BubbleContent>
               <span sx={styles.whitespacePreWrap}>
@@ -422,94 +388,67 @@ Can you check if the users are being created?`}
     <div sx={styles.flexWFullMaxWMdFlexColGa2}>
       <Message align="end">
         <MessageContent>
-          <MessageHeader sx={styles.justifyEnd}>
-            You
-          </MessageHeader>
+          <MessageHeader sx={styles.justifyEnd}>You</MessageHeader>
           <Bubble>
             <BubbleContent>
               Can we keep this style quiet and send the update today?
             </BubbleContent>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span>
-              Delivered
-            </span>
-            <Button variant="ghost" size="xs">
-              Undo
-            </Button>
+            <span>Delivered</span>
+            <Button variant="ghost" size="xs">Undo</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
       <Message align="start">
         <MessageContent>
           <MessageHeader>
-            <span>
-              Olivia
-            </span>
-            <span sx={styles.mlAutoFontNormal}>
-              1m ago
-            </span>
+            <span>Olivia</span>
+            <span sx={styles.mlAutoFontNormal}>1m ago</span>
           </MessageHeader>
           <Bubble variant="muted">
             <BubbleContent>
-              I checked the logs. The retry finished and the missing invoices are included now.
+              I checked the logs. The retry finished and the missing invoices
+              are included now.
             </BubbleContent>
             <BubbleReactions>
-              <Button variant="ghost" size="xs">
-                Thanks
-              </Button>
+              <Button variant="ghost" size="xs">Thanks</Button>
             </BubbleReactions>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span>
-              From Support queue
-            </span>
-            <Button variant="ghost" size="xs">
-              Copy
-            </Button>
+            <span>From Support queue</span>
+            <Button variant="ghost" size="xs">Copy</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
       <Message align="end">
         <MessageContent>
-          <MessageHeader>
-            Marina
-          </MessageHeader>
+          <MessageHeader>Marina</MessageHeader>
           <Bubble variant="outline">
             <BubbleContent>
-              I drafted the reply with the exact filter path and a link to the export history.
+              I drafted the reply with the exact filter path and a link to the
+              export history.
             </BubbleContent>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span>
-              Draft ready
-            </span>
-            <Button variant="outline" size="xs">
-              Review
-            </Button>
-            <Button size="xs">
-              Send
-            </Button>
+            <span>Draft ready</span>
+            <Button variant="outline" size="xs">Review</Button>
+            <Button size="xs">Send</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
       <Message align="start">
         <MessageContent>
-          <MessageHeader>
-            Assistant note
-          </MessageHeader>
+          <MessageHeader>Assistant note</MessageHeader>
           <Bubble variant="ghost">
             <BubbleContent>
-              Ghost messages keep long-form assistant notes aligned with the surrounding text instead of adding a frame.
+              Ghost messages keep long-form assistant notes aligned with the
+              surrounding text instead of adding a frame.
             </BubbleContent>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span>
-              Internal only
-            </span>
-            <Button variant="ghost" size="xs">
-              Pin
-            </Button>
+            <span>Internal only</span>
+            <Button variant="ghost" size="xs">Pin</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -520,16 +459,13 @@ Can you check if the users are being created?`}
           </MessageHeader>
           <Bubble variant="destructive">
             <BubbleContent>
-              The old export link expires in 10 minutes. Regenerate before sending this transcript externally.
+              The old export link expires in 10 minutes. Regenerate before
+              sending this transcript externally.
             </BubbleContent>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span>
-              Needs action
-            </span>
-            <Button variant="destructive" size="xs">
-              Regenerate
-            </Button>
+            <span>Needs action</span>
+            <Button variant="destructive" size="xs">Regenerate</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -541,16 +477,31 @@ Can you check if the users are being created?`}
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              What is the status of the deployment?
-            </BubbleContent>
+            <BubbleContent>What is the status of the deployment?</BubbleContent>
           </Bubble>
           <MessageFooter>
             <Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
-              <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+              <IconPlaceholder
+                lucide="CopyIcon"
+                tabler="IconCopy"
+                hugeicons="Copy01Icon"
+                phosphor="CopyIcon"
+                remixicon="RiFileCopyLine"
+              />
             </Button>
-            <Button variant="ghost" size="icon" aria-label="Retry" title="Retry">
-              <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Retry"
+              title="Retry"
+            >
+              <IconPlaceholder
+                lucide="RefreshCcwIcon"
+                tabler="IconRefresh"
+                hugeicons="ReloadIcon"
+                phosphor="ArrowClockwiseIcon"
+                remixicon="RiRefreshLine"
+              />
             </Button>
           </MessageFooter>
         </MessageContent>
@@ -558,27 +509,57 @@ Can you check if the users are being created?`}
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              The install failure is coming from the workspace package. I can open the exact log line or retry the deployment.
+              The install failure is coming from the workspace package. I can
+              open the exact log line or retry the deployment.
             </BubbleContent>
           </Bubble>
           <MessageFooter>
             <Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
-              <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+              <IconPlaceholder
+                lucide="CopyIcon"
+                tabler="IconCopy"
+                hugeicons="Copy01Icon"
+                phosphor="CopyIcon"
+                remixicon="RiFileCopyLine"
+              />
             </Button>
-            <Button variant="ghost" size="icon" aria-label="Like: thumbs up" title="Like: thumbs up">
-              <IconPlaceholder lucide="ThumbsUpIcon" tabler="IconThumbUp" hugeicons="ThumbsUpIcon" phosphor="ThumbsUpIcon" remixicon="RiThumbUpLine" />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Like: thumbs up"
+              title="Like: thumbs up"
+            >
+              <IconPlaceholder
+                lucide="ThumbsUpIcon"
+                tabler="IconThumbUp"
+                hugeicons="ThumbsUpIcon"
+                phosphor="ThumbsUpIcon"
+                remixicon="RiThumbUpLine"
+              />
             </Button>
-            <Button variant="ghost" size="icon" aria-label="Like: thumbs down" title="Like: thumbs down">
-              <IconPlaceholder lucide="ThumbsDownIcon" tabler="IconThumbDown" hugeicons="ThumbsDownIcon" phosphor="ThumbsDownIcon" remixicon="RiThumbDownLine" />
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Like: thumbs down"
+              title="Like: thumbs down"
+            >
+              <IconPlaceholder
+                lucide="ThumbsDownIcon"
+                tabler="IconThumbDown"
+                hugeicons="ThumbsDownIcon"
+                phosphor="ThumbsDownIcon"
+                remixicon="RiThumbDownLine"
+              />
             </Button>
           </MessageFooter>
         </MessageContent>
@@ -591,12 +572,8 @@ Can you check if the users are being created?`}
             </BubbleContent>
           </Bubble>
           <MessageFooter sx={styles.gap2}>
-            <span sx={styles.fontNormalTextDestructiv}>
-              Failed to send
-            </span>
-            <Button variant="secondary" size="xs">
-              Retry
-            </Button>
+            <span sx={styles.fontNormalTextDestructiv}>Failed to send</span>
+            <Button variant="secondary" size="xs">Retry</Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -609,12 +586,16 @@ Can you check if the users are being created?`}
         <MessageContent>
           <Attachment orientation="vertical">
             <AttachmentMedia variant="image">
-              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80" alt="Workspace" />
+              <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+                alt="Workspace"
+              />
             </AttachmentMedia>
           </Attachment>
           <Bubble>
             <BubbleContent>
-              Here's the image. Can you add it to the PDF? Use it for the cover page.
+              Here's the image. Can you add it to the PDF? Use it for the cover
+              page.
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -628,19 +609,33 @@ Can you check if the users are being created?`}
           </Bubble>
           <Attachment>
             <AttachmentMedia>
-              <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+              <IconPlaceholder
+                lucide="FileTextIcon"
+                tabler="IconFileText"
+                hugeicons="FileIcon"
+                phosphor="FileTextIcon"
+                remixicon="RiFileTextLine"
+              />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>
-                sales-dashboard.pdf
-              </AttachmentTitle>
-              <AttachmentDescription>
-                PDF · 2.4 MB
-              </AttachmentDescription>
+              <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+              <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction type="button" title="Download" aria-label="Download" size="icon-sm" variant="secondary">
-                <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="Download01Icon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+              <AttachmentAction
+                type="button"
+                title="Download"
+                aria-label="Download"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <IconPlaceholder
+                  lucide="DownloadIcon"
+                  tabler="IconDownload"
+                  hugeicons="Download01Icon"
+                  phosphor="DownloadIcon"
+                  remixicon="RiDownloadLine"
+                />
               </AttachmentAction>
             </AttachmentActions>
           </Attachment>
@@ -649,9 +644,7 @@ Can you check if the users are being created?`}
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              Thanks. Looks good.
-            </BubbleContent>
+            <BubbleContent>Thanks. Looks good.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -665,17 +658,26 @@ Can you check if the users are being created?`}
           <AttachmentGroup sx={styles.w80}>
             <Attachment orientation="vertical">
               <AttachmentMedia variant="image">
-                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80" alt="Workspace" />
+                <img
+                  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+                  alt="Workspace"
+                />
               </AttachmentMedia>
             </Attachment>
             <Attachment orientation="vertical">
               <AttachmentMedia variant="image">
-                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80" alt="Desk" />
+                <img
+                  src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
+                  alt="Desk"
+                />
               </AttachmentMedia>
             </Attachment>
             <Attachment orientation="vertical">
               <AttachmentMedia variant="image">
-                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80" alt="Office" />
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
+                  alt="Office"
+                />
               </AttachmentMedia>
             </Attachment>
           </AttachmentGroup>
@@ -696,55 +698,97 @@ Can you check if the users are being created?`}
           <AttachmentGroup sx={styles.full}>
             <Attachment sx={styles.w64}>
               <AttachmentMedia>
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="FileIcon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </AttachmentMedia>
               <AttachmentContent>
-                <AttachmentTitle>
-                  brand-deck.pdf
-                </AttachmentTitle>
-                <AttachmentDescription>
-                  PDF · 3.1 MB
-                </AttachmentDescription>
+                <AttachmentTitle>brand-deck.pdf</AttachmentTitle>
+                <AttachmentDescription>PDF · 3.1 MB</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction type="button" title="Download" aria-label="Download brand-deck.pdf" size="icon-sm" variant="secondary">
-                  <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="Download01Icon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+                <AttachmentAction
+                  type="button"
+                  title="Download"
+                  aria-label="Download brand-deck.pdf"
+                  size="icon-sm"
+                  variant="secondary"
+                >
+                  <IconPlaceholder
+                    lucide="DownloadIcon"
+                    tabler="IconDownload"
+                    hugeicons="Download01Icon"
+                    phosphor="DownloadIcon"
+                    remixicon="RiDownloadLine"
+                  />
                 </AttachmentAction>
               </AttachmentActions>
             </Attachment>
             <Attachment sx={styles.w64}>
               <AttachmentMedia>
-                <IconPlaceholder lucide="PresentationIcon" tabler="IconPresentation" hugeicons="Presentation01Icon" phosphor="PresentationIcon" remixicon="RiSlideshowLine" />
+                <IconPlaceholder
+                  lucide="PresentationIcon"
+                  tabler="IconPresentation"
+                  hugeicons="Presentation01Icon"
+                  phosphor="PresentationIcon"
+                  remixicon="RiSlideshowLine"
+                />
               </AttachmentMedia>
               <AttachmentContent>
-                <AttachmentTitle>
-                  brand-deck.key
-                </AttachmentTitle>
-                <AttachmentDescription>
-                  Keynote · 9 MB
-                </AttachmentDescription>
+                <AttachmentTitle>brand-deck.key</AttachmentTitle>
+                <AttachmentDescription>Keynote · 9 MB</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction type="button" title="Download" aria-label="Download brand-deck.key" size="icon-sm" variant="secondary">
-                  <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="Download01Icon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+                <AttachmentAction
+                  type="button"
+                  title="Download"
+                  aria-label="Download brand-deck.key"
+                  size="icon-sm"
+                  variant="secondary"
+                >
+                  <IconPlaceholder
+                    lucide="DownloadIcon"
+                    tabler="IconDownload"
+                    hugeicons="Download01Icon"
+                    phosphor="DownloadIcon"
+                    remixicon="RiDownloadLine"
+                  />
                 </AttachmentAction>
               </AttachmentActions>
             </Attachment>
             <Attachment sx={styles.w64}>
               <AttachmentMedia>
-                <IconPlaceholder lucide="FileArchiveIcon" tabler="IconFileZip" hugeicons="File01Icon" phosphor="FileZipIcon" remixicon="RiFileZipLine" />
+                <IconPlaceholder
+                  lucide="FileArchiveIcon"
+                  tabler="IconFileZip"
+                  hugeicons="File01Icon"
+                  phosphor="FileZipIcon"
+                  remixicon="RiFileZipLine"
+                />
               </AttachmentMedia>
               <AttachmentContent>
-                <AttachmentTitle>
-                  brand-assets.zip
-                </AttachmentTitle>
-                <AttachmentDescription>
-                  ZIP · 4.2 MB
-                </AttachmentDescription>
+                <AttachmentTitle>brand-assets.zip</AttachmentTitle>
+                <AttachmentDescription>ZIP · 4.2 MB</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction type="button" title="Download" aria-label="Download brand-assets.zip" size="icon-sm" variant="secondary">
-                  <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="Download01Icon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+                <AttachmentAction
+                  type="button"
+                  title="Download"
+                  aria-label="Download brand-assets.zip"
+                  size="icon-sm"
+                  variant="secondary"
+                >
+                  <IconPlaceholder
+                    lucide="DownloadIcon"
+                    tabler="IconDownload"
+                    hugeicons="Download01Icon"
+                    phosphor="DownloadIcon"
+                    remixicon="RiDownloadLine"
+                  />
                 </AttachmentAction>
               </AttachmentActions>
             </Attachment>

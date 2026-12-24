@@ -6,9 +6,11 @@
 
 <div sx={page.example}>
   <Field sx={page.narrow} data-disabled="true">
-    <FieldLabel for="textarea-disabled">
-      Message
-    </FieldLabel>
-    <Textarea id="textarea-disabled" placeholder="Type your message here." disabled />
+    <FieldLabel for="textarea-disabled">Message</FieldLabel>
+    <Textarea
+      id="textarea-disabled"
+      placeholder="Type your message here."
+      disabled
+    />
   </Field>
 </div>

@@ -67,8 +67,21 @@
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.px25FontNormal}>
-            <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarBlankIcon" remixicon="RiCalendarLine" data-icon="inline-start" />
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.px25FontNormal}
+          >
+            <IconPlaceholder
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarBlankIcon"
+              remixicon="RiCalendarLine"
+              data-icon="inline-start"
+            />
             Open Calendar
           </Button>
         {/snippet}

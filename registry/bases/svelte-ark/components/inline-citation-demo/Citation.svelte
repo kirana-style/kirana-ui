@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { Button } from "../../ui/button"
   import {
     HoverCard,
@@ -80,9 +79,7 @@
     </p>
     <a href={source.url} target="_blank" rel="noreferrer" sx={styles.citationA}>
       {host}
-      <span sx={styles.citationSpan}>
-        (opens in a new tab)
-      </span>
+      <span sx={styles.citationSpan}>(opens in a new tab)</span>
     </a>
   </HoverCardContent>
 </HoverCard>

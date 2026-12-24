@@ -34,20 +34,30 @@
   const ctx = useSidebar()
 </script>
 
-{#if collapsible === 'none'}
+{#if collapsible === "none"}
   <div data-slot="sidebar" {...rest} class={className} sx={sidebar.static}>
     {@render children?.()}
   </div>
 {:else if ctx.isMobile}
-  <Sheet open={ctx.openMobile} {...rest} onOpenChange={(details: { open: boolean }) => ctx.setOpenMobile(details.open)}>
-    <SheetContent dir={dir} data-sidebar="sidebar" data-slot="sidebar" data-mobile="true" sx={sidebar.mobile} side={side} showCloseButton={false}>
+  <Sheet
+    open={ctx.openMobile}
+    {...rest}
+    onOpenChange={(details: { open: boolean }) =>
+      ctx.setOpenMobile(details.open)
+    }
+  >
+    <SheetContent
+      {dir}
+      data-sidebar="sidebar"
+      data-slot="sidebar"
+      data-mobile="true"
+      sx={sidebar.mobile}
+      {side}
+      showCloseButton={false}
+    >
       <SheetHeader sx={visuallyHidden}>
-        <SheetTitle>
-          Sidebar
-        </SheetTitle>
-        <SheetDescription>
-          Displays the mobile sidebar.
-        </SheetDescription>
+        <SheetTitle>Sidebar</SheetTitle>
+        <SheetDescription>Displays the mobile sidebar.</SheetDescription>
       </SheetHeader>
       <div sx={sidebar.mobileInner}>
         {@render children?.()}
@@ -55,14 +65,34 @@
     </SheetContent>
   </Sheet>
 {:else}
-  <div data-state={ctx.state} data-collapsible={ctx.state === 'collapsed' ? collapsible : ''} data-variant={variant} data-side={side} data-slot="sidebar" sx={sidebar.root}>
+  <div
+    data-state={ctx.state}
+    data-collapsible={ctx.state === "collapsed" ? collapsible : ""}
+    data-variant={variant}
+    data-side={side}
+    data-slot="sidebar"
+    sx={sidebar.root}
+  >
     <!-- Holds the room the fixed panel takes on the page. -->
-    <div data-slot="sidebar-gap" sx={[
+    <div
+      data-slot="sidebar-gap"
+      sx={[
         sidebar.gap,
-        (variant === 'floating' || variant === 'inset') && sidebar.gapPadded,
-      ]}></div>
-    <div data-slot="sidebar-container" data-side={side} dir={dir} {...rest} class={className} sx={[sidebar.container, (variant === 'floating' || variant === 'inset') &&
-          sidebar.containerPadded]}>
+        (variant === "floating" || variant === "inset") && sidebar.gapPadded,
+      ]}
+    ></div>
+    <div
+      data-slot="sidebar-container"
+      data-side={side}
+      {dir}
+      {...rest}
+      class={className}
+      sx={[
+        sidebar.container,
+        (variant === "floating" || variant === "inset") &&
+          sidebar.containerPadded,
+      ]}
+    >
       <div data-sidebar="sidebar" data-slot="sidebar-inner" sx={sidebar.inner}>
         {@render children?.()}
       </div>

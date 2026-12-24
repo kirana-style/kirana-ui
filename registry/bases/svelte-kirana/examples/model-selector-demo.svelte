@@ -112,22 +112,59 @@
   <div sx={styles.div}>
     <form bind:this={form} onsubmit={onSubmit}>
       <InputGroup>
-        <InputGroupTextarea bind:value={text} placeholder="Ask the agent to change your code..." onkeydown={onKeydown} sx={styles.inputGroupTextarea} />
+        <InputGroupTextarea
+          bind:value={text}
+          placeholder="Ask the agent to change your code..."
+          onkeydown={onKeydown}
+          sx={styles.inputGroupTextarea}
+        />
         <InputGroupAddon align="block-end">
-          <InputGroupButton type="submit" size="icon-sm" variant="outline" sx={styles.inputGroupButton} disabled={canSend} aria-label="Attach">
-            <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <InputGroupButton
+            type="submit"
+            size="icon-sm"
+            variant="outline"
+            sx={styles.inputGroupButton}
+            disabled={canSend}
+            aria-label="Attach"
+          >
+            <IconPlaceholder
+              lucide="PlusIcon"
+              tabler="IconPlus"
+              hugeicons="PlusSignIcon"
+              phosphor="PlusIcon"
+              remixicon="RiAddLine"
+            />
           </InputGroupButton>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <InputGroupButton {...props()} class={props().class} style={props().style} size="sm" variant="outline" aria-label={`Model: ${currentModel.name}`} sx={styles.inputGroupButton2}>
+                <InputGroupButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  size="sm"
+                  variant="outline"
+                  aria-label={`Model: ${currentModel.name}`}
+                  sx={styles.inputGroupButton2}
+                >
                   {currentModel.name}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                  />
                 </InputGroupButton>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" sx={styles.dropdownMenuContent}>
-              <DropdownMenuRadioGroup value={model} onValueChange={(details: { value: typeof model }) => (model = details.value)}>
+              <DropdownMenuRadioGroup
+                value={model}
+                onValueChange={(details: { value: typeof model }) =>
+                  (model = details.value)
+                }
+              >
                 {#each providers as provider, index (provider.name)}
                   {#if index > 0}
                     <DropdownMenuSeparator />
@@ -149,21 +186,33 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <InputGroupButton {...props()} size="sm" variant="outline" aria-label={`Effort: ${currentEffort.name}`}>
-                  <span sx={styles.span}>
-                    Effort
-                  </span>
+                <InputGroupButton
+                  {...props()}
+                  size="sm"
+                  variant="outline"
+                  aria-label={`Effort: ${currentEffort.name}`}
+                >
+                  <span sx={styles.span}>Effort</span>
                   {currentEffort.name}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                  />
                 </InputGroupButton>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" sx={styles.dropdownMenuContent2}>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>
-                  Effort
-                </DropdownMenuLabel>
-                <DropdownMenuRadioGroup value={effort} onValueChange={(details: { value: typeof effort }) => (effort = details.value)}>
+                <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  value={effort}
+                  onValueChange={(details: { value: typeof effort }) =>
+                    (effort = details.value)
+                  }
+                >
                   {#each efforts as item (item.id)}
                     <DropdownMenuRadioItem value={item.id} closeOnSelect>
                       {item.name}
@@ -173,8 +222,21 @@
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <InputGroupButton type="submit" size="icon-sm" variant="default" sx={styles.inputGroupButton3} disabled={!canSend} aria-label="Send">
-            <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+          <InputGroupButton
+            type="submit"
+            size="icon-sm"
+            variant="default"
+            sx={styles.inputGroupButton3}
+            disabled={!canSend}
+            aria-label="Send"
+          >
+            <IconPlaceholder
+              lucide="ArrowUpIcon"
+              tabler="IconArrowUp"
+              hugeicons="ArrowUp02Icon"
+              phosphor="ArrowUpIcon"
+              remixicon="RiArrowUpLine"
+            />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

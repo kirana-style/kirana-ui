@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { css, select } from "@kirana-style/core"
   import { Example, ExampleWrapper } from "../components/example"
   import { example } from "../../../styles/example.styles"
@@ -20,7 +19,11 @@
   } from "../ui/combobox"
   import { Field, FieldDescription, FieldError, FieldLabel } from "../ui/field"
   import { Input } from "../ui/input"
-  import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupInput,
+  } from "../ui/input-group"
   import { Item, ItemContent, ItemDescription, ItemTitle } from "../ui/item"
   import {
     Select,
@@ -39,7 +42,6 @@
   import ComboboxMultipleInvalid from "../components/combobox-example/ComboboxMultipleInvalid.svelte"
   import ComboboxMultipleNoRemove from "../components/combobox-example/ComboboxMultipleNoRemove.svelte"
   import ComboboxInDialog from "../components/combobox-example/ComboboxInDialog.svelte"
-
 
   const styles = {
     span2: css({ gridColumn: "span 2 / span 2" }),
@@ -83,7 +85,12 @@
 
   const countries = [
     { code: "", value: "", continent: "", label: "Select country" },
-    { code: "af", value: "afghanistan", label: "Afghanistan", continent: "Asia" },
+    {
+      code: "af",
+      value: "afghanistan",
+      label: "Afghanistan",
+      continent: "Asia",
+    },
     { code: "al", value: "albania", label: "Albania", continent: "Europe" },
     { code: "dz", value: "algeria", label: "Algeria", continent: "Africa" },
     { code: "ad", value: "andorra", label: "Andorra", continent: "Europe" },
@@ -95,7 +102,12 @@
       continent: "South America",
     },
     { code: "am", value: "armenia", label: "Armenia", continent: "Asia" },
-    { code: "au", value: "australia", label: "Australia", continent: "Oceania" },
+    {
+      code: "au",
+      value: "australia",
+      label: "Australia",
+      continent: "Oceania",
+    },
     { code: "at", value: "austria", label: "Austria", continent: "Europe" },
     { code: "az", value: "azerbaijan", label: "Azerbaijan", continent: "Asia" },
     {
@@ -114,7 +126,12 @@
     },
     { code: "by", value: "belarus", label: "Belarus", continent: "Europe" },
     { code: "be", value: "belgium", label: "Belgium", continent: "Europe" },
-    { code: "bz", value: "belize", label: "Belize", continent: "North America" },
+    {
+      code: "bz",
+      value: "belize",
+      label: "Belize",
+      continent: "North America",
+    },
     { code: "bj", value: "benin", label: "Benin", continent: "Africa" },
     { code: "bt", value: "bhutan", label: "Bhutan", continent: "Asia" },
     {
@@ -130,7 +147,12 @@
       continent: "Europe",
     },
     { code: "bw", value: "botswana", label: "Botswana", continent: "Africa" },
-    { code: "br", value: "brazil", label: "Brazil", continent: "South America" },
+    {
+      code: "br",
+      value: "brazil",
+      label: "Brazil",
+      continent: "South America",
+    },
     { code: "bn", value: "brunei", label: "Brunei", continent: "Asia" },
     { code: "bg", value: "bulgaria", label: "Bulgaria", continent: "Europe" },
     {
@@ -142,8 +164,18 @@
     { code: "bi", value: "burundi", label: "Burundi", continent: "Africa" },
     { code: "kh", value: "cambodia", label: "Cambodia", continent: "Asia" },
     { code: "cm", value: "cameroon", label: "Cameroon", continent: "Africa" },
-    { code: "ca", value: "canada", label: "Canada", continent: "North America" },
-    { code: "cv", value: "cape-verde", label: "Cape Verde", continent: "Africa" },
+    {
+      code: "ca",
+      value: "canada",
+      label: "Canada",
+      continent: "North America",
+    },
+    {
+      code: "cv",
+      value: "cape-verde",
+      label: "Cape Verde",
+      continent: "Africa",
+    },
     {
       code: "cf",
       value: "central-african-republic",
@@ -240,7 +272,12 @@
       label: "Guinea-Bissau",
       continent: "Africa",
     },
-    { code: "gy", value: "guyana", label: "Guyana", continent: "South America" },
+    {
+      code: "gy",
+      value: "guyana",
+      label: "Guyana",
+      continent: "South America",
+    },
     { code: "ht", value: "haiti", label: "Haiti", continent: "North America" },
     {
       code: "hn",
@@ -282,8 +319,18 @@
       continent: "Europe",
     },
     { code: "lt", value: "lithuania", label: "Lithuania", continent: "Europe" },
-    { code: "lu", value: "luxembourg", label: "Luxembourg", continent: "Europe" },
-    { code: "mg", value: "madagascar", label: "Madagascar", continent: "Africa" },
+    {
+      code: "lu",
+      value: "luxembourg",
+      label: "Luxembourg",
+      continent: "Europe",
+    },
+    {
+      code: "mg",
+      value: "madagascar",
+      label: "Madagascar",
+      continent: "Africa",
+    },
     { code: "mw", value: "malawi", label: "Malawi", continent: "Africa" },
     { code: "my", value: "malaysia", label: "Malaysia", continent: "Asia" },
     { code: "mv", value: "maldives", label: "Maldives", continent: "Asia" },
@@ -295,9 +342,19 @@
       label: "Marshall Islands",
       continent: "Oceania",
     },
-    { code: "mr", value: "mauritania", label: "Mauritania", continent: "Africa" },
+    {
+      code: "mr",
+      value: "mauritania",
+      label: "Mauritania",
+      continent: "Africa",
+    },
     { code: "mu", value: "mauritius", label: "Mauritius", continent: "Africa" },
-    { code: "mx", value: "mexico", label: "Mexico", continent: "North America" },
+    {
+      code: "mx",
+      value: "mexico",
+      label: "Mexico",
+      continent: "North America",
+    },
     {
       code: "fm",
       value: "micronesia",
@@ -307,9 +364,19 @@
     { code: "md", value: "moldova", label: "Moldova", continent: "Europe" },
     { code: "mc", value: "monaco", label: "Monaco", continent: "Europe" },
     { code: "mn", value: "mongolia", label: "Mongolia", continent: "Asia" },
-    { code: "me", value: "montenegro", label: "Montenegro", continent: "Europe" },
+    {
+      code: "me",
+      value: "montenegro",
+      label: "Montenegro",
+      continent: "Europe",
+    },
     { code: "ma", value: "morocco", label: "Morocco", continent: "Africa" },
-    { code: "mz", value: "mozambique", label: "Mozambique", continent: "Africa" },
+    {
+      code: "mz",
+      value: "mozambique",
+      label: "Mozambique",
+      continent: "Africa",
+    },
     { code: "mm", value: "myanmar", label: "Myanmar", continent: "Asia" },
     { code: "na", value: "namibia", label: "Namibia", continent: "Africa" },
     { code: "nr", value: "nauru", label: "Nauru", continent: "Oceania" },
@@ -334,7 +401,12 @@
     },
     { code: "ne", value: "niger", label: "Niger", continent: "Africa" },
     { code: "ng", value: "nigeria", label: "Nigeria", continent: "Africa" },
-    { code: "kp", value: "north-korea", label: "North Korea", continent: "Asia" },
+    {
+      code: "kp",
+      value: "north-korea",
+      label: "North Korea",
+      continent: "Asia",
+    },
     {
       code: "mk",
       value: "north-macedonia",
@@ -346,7 +418,12 @@
     { code: "pk", value: "pakistan", label: "Pakistan", continent: "Asia" },
     { code: "pw", value: "palau", label: "Palau", continent: "Oceania" },
     { code: "ps", value: "palestine", label: "Palestine", continent: "Asia" },
-    { code: "pa", value: "panama", label: "Panama", continent: "North America" },
+    {
+      code: "pa",
+      value: "panama",
+      label: "Panama",
+      continent: "North America",
+    },
     {
       code: "pg",
       value: "papua-new-guinea",
@@ -360,7 +437,12 @@
       continent: "South America",
     },
     { code: "pe", value: "peru", label: "Peru", continent: "South America" },
-    { code: "ph", value: "philippines", label: "Philippines", continent: "Asia" },
+    {
+      code: "ph",
+      value: "philippines",
+      label: "Philippines",
+      continent: "Asia",
+    },
     { code: "pl", value: "poland", label: "Poland", continent: "Europe" },
     { code: "pt", value: "portugal", label: "Portugal", continent: "Europe" },
     { code: "qa", value: "qatar", label: "Qatar", continent: "Asia" },
@@ -368,7 +450,12 @@
     { code: "ru", value: "russia", label: "Russia", continent: "Europe" },
     { code: "rw", value: "rwanda", label: "Rwanda", continent: "Africa" },
     { code: "ws", value: "samoa", label: "Samoa", continent: "Oceania" },
-    { code: "sm", value: "san-marino", label: "San Marino", continent: "Europe" },
+    {
+      code: "sm",
+      value: "san-marino",
+      label: "San Marino",
+      continent: "Europe",
+    },
     {
       code: "sa",
       value: "saudi-arabia",
@@ -377,7 +464,12 @@
     },
     { code: "sn", value: "senegal", label: "Senegal", continent: "Africa" },
     { code: "rs", value: "serbia", label: "Serbia", continent: "Europe" },
-    { code: "sc", value: "seychelles", label: "Seychelles", continent: "Africa" },
+    {
+      code: "sc",
+      value: "seychelles",
+      label: "Seychelles",
+      continent: "Africa",
+    },
     {
       code: "sl",
       value: "sierra-leone",
@@ -400,7 +492,12 @@
       label: "South Africa",
       continent: "Africa",
     },
-    { code: "kr", value: "south-korea", label: "South Korea", continent: "Asia" },
+    {
+      code: "kr",
+      value: "south-korea",
+      label: "South Korea",
+      continent: "Asia",
+    },
     {
       code: "ss",
       value: "south-sudan",
@@ -428,7 +525,12 @@
     { code: "tj", value: "tajikistan", label: "Tajikistan", continent: "Asia" },
     { code: "tz", value: "tanzania", label: "Tanzania", continent: "Africa" },
     { code: "th", value: "thailand", label: "Thailand", continent: "Asia" },
-    { code: "tl", value: "timor-leste", label: "Timor-Leste", continent: "Asia" },
+    {
+      code: "tl",
+      value: "timor-leste",
+      label: "Timor-Leste",
+      continent: "Asia",
+    },
     { code: "tg", value: "togo", label: "Togo", continent: "Africa" },
     { code: "to", value: "tonga", label: "Tonga", continent: "Oceania" },
     {
@@ -574,9 +676,7 @@
     <Combobox items={frameworks}>
       <ComboboxInput placeholder="Select a framework" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -592,9 +692,7 @@
     <Combobox items={frameworks}>
       <ComboboxInput placeholder="Select a framework" disabled />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -608,20 +706,23 @@
   <!-- ComboboxSides -->
   <Example title="Sides" containerSx={styles.span2}>
     <div sx={styles.flexWrapCenter2}>
-      {#each [
-            'inline-start',
-            'left',
-            'top',
-            'bottom',
-            'right',
-            'inline-end',
-          ] as const as side (side)}
+      {#each
+        [
+          "inline-start",
+          "left",
+          "top",
+          "bottom",
+          "right",
+          "inline-end",
+        ] as const as side (side)
+      }
         <Combobox items={frameworks}>
-          <ComboboxInput placeholder={side.replace('-', ' ')} sx={styles.w32Capitalize} />
-          <ComboboxContent side={side}>
-            <ComboboxEmpty>
-              No items found.
-            </ComboboxEmpty>
+          <ComboboxInput
+            placeholder={side.replace("-", " ")}
+            sx={styles.w32Capitalize}
+          />
+          <ComboboxContent {side}>
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
             <ComboboxList>
               {#snippet children({ item })}
                 <ComboboxItem value={item}>
@@ -640,9 +741,7 @@
       <Combobox items={frameworks}>
         <ComboboxInput placeholder="Select a framework" aria-invalid="true" />
         <ComboboxContent>
-          <ComboboxEmpty>
-            No items found.
-          </ComboboxEmpty>
+          <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
             {#snippet children({ item })}
               <ComboboxItem value={item}>
@@ -653,15 +752,15 @@
         </ComboboxContent>
       </Combobox>
       <Field data-invalid="true">
-        <FieldLabel for="combobox-framework-invalid">
-          Framework
-        </FieldLabel>
+        <FieldLabel for="combobox-framework-invalid">Framework</FieldLabel>
         <Combobox items={frameworks}>
-          <ComboboxInput id="combobox-framework-invalid" placeholder="Select a framework" aria-invalid="true" />
+          <ComboboxInput
+            id="combobox-framework-invalid"
+            placeholder="Select a framework"
+            aria-invalid="true"
+          />
           <ComboboxContent>
-            <ComboboxEmpty>
-              No items found.
-            </ComboboxEmpty>
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
             <ComboboxList>
               {#snippet children({ item })}
                 <ComboboxItem value={item}>
@@ -671,10 +770,8 @@
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
-        <FieldDescription>
-          Please select a valid framework.
-        </FieldDescription>
-        <FieldError errors={[{ message: 'This field is required.' }]} />
+        <FieldDescription>Please select a valid framework.</FieldDescription>
+        <FieldError errors={[{ message: "This field is required." }]} />
       </Field>
     </div>
   </Example>
@@ -683,9 +780,7 @@
     <Combobox items={frameworks} defaultValue={frameworks[0]}>
       <ComboboxInput placeholder="Select a framework" showClear />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -701,9 +796,7 @@
     <Combobox items={frameworks} autoHighlight>
       <ComboboxInput placeholder="Select a framework" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -719,9 +812,7 @@
     <Combobox items={timezones}>
       <ComboboxInput placeholder="Select a timezone" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No timezones found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item: group })}
             <ComboboxGroup items={group.items}>
@@ -746,9 +837,7 @@
     <Combobox items={timezones}>
       <ComboboxInput placeholder="Select a timezone" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No timezones found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item: group })}
             <ComboboxGroup items={group.items}>
@@ -774,9 +863,7 @@
     <Combobox items={largeListItems}>
       <ComboboxInput placeholder="Search from 100 items" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -792,13 +879,17 @@
     <Combobox items={timezones}>
       <ComboboxInput placeholder="Select a timezone">
         <InputGroupAddon>
-          <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+          <IconPlaceholder
+            lucide="GlobeIcon"
+            tabler="IconGlobe"
+            hugeicons="Globe02Icon"
+            phosphor="GlobeIcon"
+            remixicon="RiGlobeLine"
+          />
         </InputGroupAddon>
       </ComboboxInput>
       <ComboboxContent alignOffset={-28} sx={styles.w60}>
-        <ComboboxEmpty>
-          No timezones found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item: group })}
             <ComboboxGroup items={group.items}>
@@ -823,7 +914,14 @@
     <Combobox items={countries} defaultValue={countries[0]}>
       <ComboboxTrigger>
         {#snippet asChild(props, chevron)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" labelText={false} sx={styles.triggerWide}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            labelText={false}
+            sx={styles.triggerWide}
+          >
             <ComboboxValue />
             {@render chevron()}
           </Button>
@@ -831,9 +929,7 @@
       </ComboboxTrigger>
       <ComboboxContent>
         <ComboboxInput showTrigger={false} placeholder="Search" />
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -851,14 +947,13 @@
   <ComboboxMultipleNoRemove />
   <!-- ComboboxWithCustomItems -->
   <Example title="With Custom Item Rendering">
-    <Combobox items={countries.filter((country) => country.code !== '')} itemToStringValue={
-          (country: (typeof countries)[number]) => country.label
-        }>
+    <Combobox
+      items={countries.filter((country) => country.code !== "")}
+      itemToStringValue={(country: (typeof countries)[number]) => country.label}
+    >
       <ComboboxInput placeholder="Search countries..." />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No countries found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No countries found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item: country })}
             <ComboboxItem value={country}>
@@ -884,9 +979,7 @@
     <Combobox items={frameworks}>
       <ComboboxInput placeholder="Select a framework" sx={styles.w52} />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
             <ComboboxItem value={item}>
@@ -896,7 +989,7 @@
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-    <Select items={items}>
+    <Select {items}>
       <SelectTrigger sx={styles.w52}>
         <SelectValue />
       </SelectTrigger>
@@ -912,13 +1005,25 @@
     </Select>
     <Button variant="outline" sx={styles.triggerMuted}>
       Select a framework
-      <IconPlaceholder lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+      <IconPlaceholder
+        lucide="ChevronDownIcon"
+        tabler="IconSelector"
+        hugeicons="UnfoldMoreIcon"
+        phosphor="CaretDownIcon"
+        remixicon="RiArrowDownSLine"
+      />
     </Button>
     <Input placeholder="Select a framework" sx={styles.w52} />
     <InputGroup sx={styles.w52}>
       <InputGroupInput placeholder="Select a framework" />
       <InputGroupAddon align="inline-end">
-        <IconPlaceholder lucide="ChevronDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+        <IconPlaceholder
+          lucide="ChevronDownIcon"
+          tabler="IconSelector"
+          hugeicons="UnfoldMoreIcon"
+          phosphor="CaretDownIcon"
+          remixicon="RiArrowDownSLine"
+        />
       </InputGroupAddon>
     </InputGroup>
   </Example>
@@ -927,12 +1032,13 @@
     <Combobox items={frameworks}>
       <ComboboxInput placeholder="Select a framework" />
       <ComboboxContent>
-        <ComboboxEmpty>
-          No items found.
-        </ComboboxEmpty>
+        <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {#snippet children({ item })}
-            <ComboboxItem value={item} disabled={disabledFrameworks.includes(item)}>
+            <ComboboxItem
+              value={item}
+              disabled={disabledFrameworks.includes(item)}
+            >
               {item}
             </ComboboxItem>
           {/snippet}

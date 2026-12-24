@@ -6,7 +6,13 @@
 
 <div sx={page.example}>
   <Toggle aria-label="Toggle italic">
-    <IconPlaceholder lucide="ItalicIcon" tabler="IconItalic" hugeicons="TextItalicIcon" phosphor="TextItalicIcon" remixicon="RiItalic" />
+    <IconPlaceholder
+      lucide="ItalicIcon"
+      tabler="IconItalic"
+      hugeicons="TextItalicIcon"
+      phosphor="TextItalicIcon"
+      remixicon="RiItalic"
+    />
     Italic
   </Toggle>
 </div>

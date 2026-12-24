@@ -34,6 +34,14 @@
 
 <SidebarGroup sx={[styles.sidebarGroup, className as Sx]} {...rest}>
   <SidebarGroupContent>
-    <Calendar mode="single" selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} captionLayout="dropdown" sx={styles.datePickerCalendar} />
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelectedChange={(details: { selected: typeof date }) =>
+        (date = details.selected)
+      }
+      captionLayout="dropdown"
+      sx={styles.datePickerCalendar}
+    />
   </SidebarGroupContent>
 </SidebarGroup>

@@ -41,12 +41,24 @@ Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`
   <div sx={styles.div}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />Terminal</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />Terminal
+        </CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={ansiText(output)} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent wrap>{#each lines as line, index (index)}<CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent wrap>
+        {#each lines as line, index (index)}
+          <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

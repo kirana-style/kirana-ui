@@ -19,21 +19,31 @@
 <div sx={page.example}>
   <div sx={styles.gridWFullMaxWMdItemsStar}>
     <Alert>
-      <IconPlaceholder lucide="CheckCircle2Icon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" />
-      <AlertTitle>
-        Payment successful
-      </AlertTitle>
+      <IconPlaceholder
+        lucide="CheckCircle2Icon"
+        tabler="IconCircleCheckFilled"
+        hugeicons="CheckmarkCircle02Icon"
+        phosphor="CheckCircleIcon"
+        remixicon="RiCheckboxCircleLine"
+      />
+      <AlertTitle>Payment successful</AlertTitle>
       <AlertDescription>
-        Your payment of $29.99 has been processed. A receipt has been sent to your email address.
+        Your payment of $29.99 has been processed. A receipt has been sent to
+        your email address.
       </AlertDescription>
     </Alert>
     <Alert>
-      <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
-      <AlertTitle>
-        New feature available
-      </AlertTitle>
+      <IconPlaceholder
+        lucide="InfoIcon"
+        tabler="IconInfoCircle"
+        hugeicons="AlertCircleIcon"
+        phosphor="InfoIcon"
+        remixicon="RiInformationLine"
+      />
+      <AlertTitle>New feature available</AlertTitle>
       <AlertDescription>
-        We've added dark mode support. You can enable it in your account settings.
+        We've added dark mode support. You can enable it in your account
+        settings.
       </AlertDescription>
     </Alert>
   </div>

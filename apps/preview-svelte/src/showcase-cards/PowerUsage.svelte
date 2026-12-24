@@ -104,18 +104,17 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Power Usage
-    </CardTitle>
-    <CardDescription>
-      Whole Home
-    </CardDescription>
+    <CardTitle>Power Usage</CardTitle>
+    <CardDescription>Whole Home</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div} role="img" aria-label="Power usage by hour">
       {#each chartData as item (item.hour)}
         <div sx={styles.div2}>
-          <div sx={styles.div3} style:height={`${(item.usage / maxUsage) * 100}%`}></div>
+          <div
+            sx={styles.div3}
+            style:height={`${(item.usage / maxUsage) * 100}%`}
+          ></div>
           <span sx={styles.span}>
             {item.hour}
           </span>
@@ -125,20 +124,12 @@
     <Separator />
     <div sx={styles.div4}>
       <div sx={styles.div5}>
-        <span sx={styles.span2}>
-          Currently Using
-        </span>
-        <span sx={styles.span3}>
-          3.4 kW
-        </span>
+        <span sx={styles.span2}>Currently Using</span>
+        <span sx={styles.span3}>3.4 kW</span>
       </div>
       <div sx={styles.div6}>
-        <span sx={styles.span4}>
-          Solar Gen
-        </span>
-        <span sx={styles.span5}>
-          +1.2 kW
-        </span>
+        <span sx={styles.span4}>Solar Gen</span>
+        <span sx={styles.span5}>+1.2 kW</span>
       </div>
     </div>
   </CardContent>

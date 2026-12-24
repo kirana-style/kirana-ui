@@ -38,16 +38,30 @@
 <DropdownMenu>
   <DropdownMenuTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} class={props().class} style={props().style} type="button" variant="secondary">
+      <Button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        type="button"
+        variant="secondary"
+      >
         Jump to...
       </Button>
     {/snippet}
   </DropdownMenuTrigger>
-  <DropdownMenuContent align="end" side="bottom" sx={styles.commandMenuDropdownMenuContent}>
+  <DropdownMenuContent
+    align="end"
+    side="bottom"
+    sx={styles.commandMenuDropdownMenuContent}
+  >
     <DropdownMenuGroup>
       <DropdownMenuLabel>Conversations</DropdownMenuLabel>
       {#each messages as message (message.id)}
-        <DropdownMenuItem onclick={() => scrollToMessage(message.id, { align: "start", behavior: "smooth" })}>
+        <DropdownMenuItem
+          onclick={() =>
+            scrollToMessage(message.id, { align: "start", behavior: "smooth" })
+          }
+        >
           <span sx={styles.commandMenuSpan}>
             {getTrimmedMessageText(message.text)}
           </span>

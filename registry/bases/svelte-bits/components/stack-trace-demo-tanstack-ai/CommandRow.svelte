@@ -14,8 +14,14 @@
   import StackTrace from "./StackTrace.svelte"
   import type { ToolPart, ToolResultPart } from "./types"
 
-  let { part, result, streaming }: {
-    part: ToolPart; result?: ToolResultPart | undefined; streaming: boolean
+  let {
+    part,
+    result,
+    streaming,
+  }: {
+    part: ToolPart
+    result?: ToolResultPart | undefined
+    streaming: boolean
   } = $props()
 
   const styles = {
@@ -27,33 +33,43 @@
   const command = $derived.by(() => part.input?.command)
 </script>
 
-{#if part.state === 'error'}
+{#if part.state === "error"}
   <StackTrace stack={result?.error ?? ""} />
-{:else if part.state === 'complete' && part.output}
+{:else if part.state === "complete" && part.output}
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
       <TraceLine>
         <TraceIcon>
-          <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Ran {command}
-        </TraceTitle>
+        <TraceTitle>Ran {command}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>{part.output.stdout}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>
+          {part.output.stdout}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
-  <TraceLine status={streaming ? 'running' : 'error'}>
+  <TraceLine status={streaming ? "running" : "error"}>
     <TraceIcon>
-      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+      <IconPlaceholder
+        lucide="CommandIcon"
+        tabler="IconCommand"
+        hugeicons="CommandIcon"
+        phosphor="CommandIcon"
+        remixicon="RiCommandLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      {streaming ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{streaming ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

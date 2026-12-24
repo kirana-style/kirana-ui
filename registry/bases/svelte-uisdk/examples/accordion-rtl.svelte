@@ -83,7 +83,7 @@
 </script>
 
 <div sx={page.example}>
-  <Accordion defaultValue={['item-1']} sx={styles.accordion}>
+  <Accordion defaultValue={["item-1"]} sx={styles.accordion}>
     {#each items as item (item.value)}
       <AccordionItem value={item.value}>
         <AccordionTrigger>

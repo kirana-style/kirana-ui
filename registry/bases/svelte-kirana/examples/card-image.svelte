@@ -55,24 +55,22 @@
 <div sx={page.example}>
   <Card sx={styles.card}>
     <div sx={styles.div}></div>
-    <img src="https://avatar.vercel.sh/shadcn1" alt="Event cover" sx={styles.img} />
+    <img
+      src="https://avatar.vercel.sh/shadcn1"
+      alt="Event cover"
+      sx={styles.img}
+    />
     <CardHeader>
       <CardAction>
-        <Badge variant="secondary">
-          Featured
-        </Badge>
+        <Badge variant="secondary">Featured</Badge>
       </CardAction>
-      <CardTitle>
-        Design systems meetup
-      </CardTitle>
+      <CardTitle>Design systems meetup</CardTitle>
       <CardDescription>
         A practical talk on component APIs, accessibility, and shipping faster.
       </CardDescription>
     </CardHeader>
     <CardFooter>
-      <Button sx={styles.button}>
-        View Event
-      </Button>
+      <Button sx={styles.button}>View Event</Button>
     </CardFooter>
   </Card>
 </div>

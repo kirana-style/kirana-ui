@@ -39,7 +39,7 @@
 </script>
 
 <ToggleGroupItem
-  {...(asChild === undefined ? {} : { asChild })}
+  {...asChild === undefined ? {} : { asChild }}
   data-slot="toggle-group-item"
   {value}
   data-variant={chosen.variant}

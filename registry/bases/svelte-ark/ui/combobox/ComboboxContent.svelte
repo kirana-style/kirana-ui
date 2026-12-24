@@ -19,7 +19,14 @@
     children,
     ...rest
   }: {
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -41,7 +48,18 @@
 
 <Portal>
   <ComboboxPositioner sx={menuPositioner}>
-    <ComboboxContent data-slot="combobox-content" data-chips={String(ctx.chips)} {...rest} sx={[popupMotion, menuSurface, combobox.content, combobox.contentArk, className as Sx]}>
+    <ComboboxContent
+      data-slot="combobox-content"
+      data-chips={String(ctx.chips)}
+      {...rest}
+      sx={[
+        popupMotion,
+        menuSurface,
+        combobox.content,
+        combobox.contentArk,
+        className as Sx,
+      ]}
+    >
       {@render children?.()}
     </ComboboxContent>
   </ComboboxPositioner>

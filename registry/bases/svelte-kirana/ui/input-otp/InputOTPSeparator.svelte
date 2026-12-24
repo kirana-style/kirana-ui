@@ -13,6 +13,18 @@
   } = $props()
 </script>
 
-<div data-slot="input-otp-separator" role="separator" {...rest} class={className} sx={inputOtp.separator}>
-  <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" />
+<div
+  data-slot="input-otp-separator"
+  role="separator"
+  {...rest}
+  class={className}
+  sx={inputOtp.separator}
+>
+  <IconPlaceholder
+    lucide="MinusIcon"
+    tabler="IconMinus"
+    hugeicons="MinusSignIcon"
+    phosphor="MinusIcon"
+    remixicon="RiSubtractLine"
+  />
 </div>

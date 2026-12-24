@@ -20,7 +20,14 @@
        element, hidden, until then. -->
   {#snippet child({ props })}
     {#if props["data-status"] === "loaded"}
-      <img {...props} style={undefined} alt={rest.alt as string | undefined} data-slot="avatar-image" class={className} sx={avatar.image} />
+      <img
+        {...props}
+        style={undefined}
+        alt={rest.alt as string | undefined}
+        data-slot="avatar-image"
+        class={className}
+        sx={avatar.image}
+      />
     {/if}
   {/snippet}
 </Avatar.Image>

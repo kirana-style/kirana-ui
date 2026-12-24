@@ -28,7 +28,9 @@
   part={Accordion}
   slotName="accordion"
   {...rest}
-  onValueChange={(value: string[] | null) => onValueChange?.({ value: value as string[] })}
+  onValueChange={(value: string[] | null) =>
+    onValueChange?.({ value: value as string[] })
+  }
   sx={[accordion.root, className as Sx]}
 >
   {@render children?.()}

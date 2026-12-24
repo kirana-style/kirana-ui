@@ -16,7 +16,12 @@
 </script>
 
 <div sx={example.page}>
-  <div data-slot="example-wrapper" {...rest} class={className} sx={example.wrapper}>
+  <div
+    data-slot="example-wrapper"
+    {...rest}
+    class={className}
+    sx={example.wrapper}
+  >
     {@render children?.()}
   </div>
 </div>

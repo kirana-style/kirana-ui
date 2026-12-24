@@ -21,7 +21,12 @@
 
 <Tour.Previous data-slot="tour-previous" {...rest}>
   {#snippet child({ props })}
-    <Button {...props} variant="outline" size="sm" sx={[tour.previous, className as Sx]}>
+    <Button
+      {...props}
+      variant="outline"
+      size="sm"
+      sx={[tour.previous, className as Sx]}
+    >
       {#if children}{@render children()}{:else}Back{/if}
     </Button>
   {/snippet}

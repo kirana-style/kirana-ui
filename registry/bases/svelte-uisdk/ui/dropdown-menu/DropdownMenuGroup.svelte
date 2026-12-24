@@ -17,6 +17,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={MenuGroup} slotName="dropdown-menu-group" tag="div" {...rest} sx={className as Sx}>
+<UisdkPart
+  part={MenuGroup}
+  slotName="dropdown-menu-group"
+  tag="div"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

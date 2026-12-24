@@ -90,20 +90,36 @@
 
 <Card>
   <CardContent sx={styles.cardContent}>
-    <Label for="cover-art" sx={styles.label}>
-      Cover Art
-    </Label>
+    <Label for="cover-art" sx={styles.label}>Cover Art</Label>
     <Item sx={styles.item} variant="outline">
       <label for="cover-art" sx={styles.label2}>
-        <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" sx={styles.icon} />
+        <IconPlaceholder
+          lucide="ImageIcon"
+          tabler="IconPhoto"
+          hugeicons="Image01Icon"
+          phosphor="ImageIcon"
+          remixicon="RiImageLine"
+          sx={styles.icon}
+        />
       </label>
     </Item>
-    <input id="cover-art" type="file" accept="image/jpeg,image/png" sx={styles.input} />
+    <input
+      id="cover-art"
+      type="file"
+      accept="image/jpeg,image/png"
+      sx={styles.input}
+    />
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
     <Button variant="secondary" sx={styles.button} nativeButton={false}>
       {#snippet asChild(props)}
-        <label {...props()} class={props().class} style={props().style} for="cover-art" sx={styles.label3}>
+        <label
+          {...props()}
+          class={props().class}
+          style={props().style}
+          for="cover-art"
+          sx={styles.label3}
+        >
           Upload Artwork
         </label>
       {/snippet}

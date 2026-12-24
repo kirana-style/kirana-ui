@@ -18,6 +18,10 @@
   } = $props()
 </script>
 
-<DropdownMenuSubContent data-slot="menubar-sub-content" {...rest} sx={[menubar.subContent, className as Sx]}>
+<DropdownMenuSubContent
+  data-slot="menubar-sub-content"
+  {...rest}
+  sx={[menubar.subContent, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenuSubContent>

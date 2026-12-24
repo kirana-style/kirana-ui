@@ -46,21 +46,15 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
         <ContextMenuCheckboxItem defaultChecked>
           Show Bookmarks Bar
         </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>
-          Show Full URLs
-        </ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
         <ContextMenuCheckboxItem defaultChecked>
           Show Developer Tools
         </ContextMenuCheckboxItem>

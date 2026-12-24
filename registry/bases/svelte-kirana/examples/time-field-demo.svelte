@@ -9,6 +9,10 @@
 <div sx={page.example}>
   <Field sx={page.narrow}>
     <FieldLabel id="time-field-demo-label">Meeting starts at</FieldLabel>
-    <TimeField aria-labelledby="time-field-demo-label" locale="en-US" bind:value={start} />
+    <TimeField
+      aria-labelledby="time-field-demo-label"
+      locale="en-US"
+      bind:value={start}
+    />
   </Field>
 </div>

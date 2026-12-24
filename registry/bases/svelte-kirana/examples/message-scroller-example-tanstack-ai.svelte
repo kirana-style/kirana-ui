@@ -176,13 +176,24 @@ That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins ca
             <MessageScrollerViewport>
               <MessageScrollerContent sx={styles.content}>
                 {#each conversation.messages as message (message.id)}
-                  <MessageScrollerItem messageId={message.id} scrollAnchor={message.role === "user"}>
+                  <MessageScrollerItem
+                    messageId={message.id}
+                    scrollAnchor={message.role === "user"}
+                  >
                     <Message align={message.role === "user" ? "end" : "start"}>
                       <MessageContent>
-                        {#each message.parts as part, index (`${message.id}-${index}`)}
+                        {#each
+                          message.parts as part, index (`${message.id}-${index}`)
+                        }
                           {#if part.type === "text"}
-                            <Bubble variant={message.role === "user" ? "default" : "muted"}>
-                              <BubbleContent sx={styles.bubbleContent}>{part.content}</BubbleContent>
+                            <Bubble
+                              variant={
+                                message.role === "user" ? "default" : "muted"
+                              }
+                            >
+                              <BubbleContent sx={styles.bubbleContent}>
+                                {part.content}
+                              </BubbleContent>
                             </Bubble>
                           {/if}
                         {/each}
@@ -209,14 +220,46 @@ That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins ca
       <CardFooter>
         <form id="chat-form" sx={styles.form} onsubmit={handleFormSubmit}>
           <InputGroup>
-            <InputGroupTextarea placeholder="Ask me anything..." sx={styles.textarea} value={isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""} readonly />
+            <InputGroupTextarea
+              placeholder="Ask me anything..."
+              sx={styles.textarea}
+              value={
+                isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
+              }
+              readonly
+            />
             <InputGroupAddon align="block-end" sx={styles.addon}>
-              <InputGroupButton variant="default" size="icon-sm" type="submit" disabled={!nextMessage || isBusy} sx={styles.send} data-hidden={String(isBusy)}>
-                <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+              <InputGroupButton
+                variant="default"
+                size="icon-sm"
+                type="submit"
+                disabled={!nextMessage || isBusy}
+                sx={styles.send}
+                data-hidden={String(isBusy)}
+              >
+                <IconPlaceholder
+                  lucide="ArrowUpIcon"
+                  tabler="IconArrowUp"
+                  hugeicons="ArrowUp02Icon"
+                  phosphor="ArrowUpIcon"
+                  remixicon="RiArrowUpLine"
+                />
                 <span sx={visuallyHidden}>Send</span>
               </InputGroupButton>
-              <InputGroupButton size="icon-sm" type="button" data-hidden={String(!isBusy)} sx={styles.send} onclick={() => conversation.stop()}>
-                <IconPlaceholder lucide="StopCircleIcon" tabler="IconPlayerStop" hugeicons="StopCircleIcon" phosphor="StopCircleIcon" remixicon="RiStopCircleLine" />
+              <InputGroupButton
+                size="icon-sm"
+                type="button"
+                data-hidden={String(!isBusy)}
+                sx={styles.send}
+                onclick={() => conversation.stop()}
+              >
+                <IconPlaceholder
+                  lucide="StopCircleIcon"
+                  tabler="IconPlayerStop"
+                  hugeicons="StopCircleIcon"
+                  phosphor="StopCircleIcon"
+                  remixicon="RiStopCircleLine"
+                />
                 <span sx={visuallyHidden}>Stop</span>
               </InputGroupButton>
             </InputGroupAddon>

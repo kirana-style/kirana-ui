@@ -1,4 +1,7 @@
-<script lang="ts" generics="Value, Multiple extends boolean | undefined = false">
+<script
+  lang="ts"
+  generics="Value, Multiple extends boolean | undefined = false"
+>
   import type { Snippet } from "svelte"
   import { Combobox } from "@kirana-ui/svelte/combobox"
   import type { RootProps } from "@kirana-ui/svelte/combobox"
@@ -34,7 +37,9 @@
     ...rest
   }: {
     /** The items, or groups of them (`{ value, items }`): the value is an item's either way. */
-    items?: readonly (Value | { value: unknown; items: readonly Value[] })[] | undefined
+    items?:
+      | readonly (Value | { value: unknown; items: readonly Value[] })[]
+      | undefined
     defaultValue?: Chosen | undefined
     /** One item (`null` for none), or a list in a `multiple` combobox, with `onValueChange`. */
     value?: Chosen | undefined
@@ -64,10 +69,15 @@
       ? String((item as { label: unknown }).label)
       : String(item))
   const leaves = $derived(
-    ((items ?? []) as readonly unknown[]).flatMap((item) => (isGroup(item) ? item.items : [item]))
+    ((items ?? []) as readonly unknown[]).flatMap((item) =>
+      isGroup(item) ? item.items : [item]
+    )
   )
-  const labels = $derived(leaves.map((item) => ({ value: item, label: label(item) })))
-  const list = (v: unknown) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v])
+  const labels = $derived(
+    leaves.map((item) => ({ value: item, label: label(item) }))
+  )
+  const list = (v: unknown) =>
+    v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]
 
   // What `ComboboxValue` hands its snippet: the caller's while controlled, else the last chosen.
   // Raw, so an object item stays the item itself, which the root compares its values with, and not
@@ -104,7 +114,9 @@
     {disabled}
     {highlightedValue}
     {defaultHighlightedValue}
-    onHighlightedValueChange={onHighlightedValueChange as RootProps["onHighlightedValueChange"]}
+    onHighlightedValueChange={
+      onHighlightedValueChange as RootProps["onHighlightedValueChange"]
+    }
     {...rest}
   >
     {@render children?.()}
@@ -118,7 +130,9 @@
     {disabled}
     {highlightedValue}
     {defaultHighlightedValue}
-    onHighlightedValueChange={onHighlightedValueChange as RootProps["onHighlightedValueChange"]}
+    onHighlightedValueChange={
+      onHighlightedValueChange as RootProps["onHighlightedValueChange"]
+    }
     {...rest}
   >
     {@render children?.()}

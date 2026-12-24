@@ -30,45 +30,33 @@
     <form>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent sx={styles.dialogContent}>
         <DialogHeader>
-          <DialogTitle>
-            Edit profile
-          </DialogTitle>
+          <DialogTitle>Edit profile</DialogTitle>
           <DialogDescription>
             Make changes to your profile here. Click save when you're done.
           </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <Field>
-            <Label for="name-1">
-              Name
-            </Label>
+            <Label for="name-1">Name</Label>
             <Input id="name-1" name="name" value="Pedro Duarte" />
           </Field>
           <Field>
-            <Label for="username-1">
-              Username
-            </Label>
+            <Label for="username-1">Username</Label>
             <Input id="username-1" name="username" value="@peduarte" />
           </Field>
         </FieldGroup>
         <DialogFooter>
           <DialogClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Cancel
-              </Button>
+              <Button {...props()} variant="outline">Cancel</Button>
             {/snippet}
           </DialogClose>
-          <Button type="submit">
-            Save changes
-          </Button>
+          <Button type="submit">Save changes</Button>
         </DialogFooter>
       </DialogContent>
     </form>

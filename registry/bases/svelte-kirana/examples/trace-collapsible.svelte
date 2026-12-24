@@ -25,16 +25,22 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran node --version
-          </TraceTitle>
+          <TraceTitle>Ran node --version</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.maxH64}>{"$ node --version\nv24.18.0"}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.maxH64}>
+            {"$ node --version\nv24.18.0"}
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>

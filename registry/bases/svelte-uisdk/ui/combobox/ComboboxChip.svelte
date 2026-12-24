@@ -25,12 +25,27 @@
   } = $props()
 </script>
 
-<UisdkPart part={ComboboxChip} slotName="combobox-chip" {value} {...rest} sx={[combobox.chip, className as Sx]}>
+<UisdkPart
+  part={ComboboxChip}
+  slotName="combobox-chip"
+  {value}
+  {...rest}
+  sx={[combobox.chip, className as Sx]}
+>
   {@render children?.()}
   {#if showRemove}
-    <UisdkPart part={ComboboxChipRemove} slotName="combobox-chip-remove" tag="button">
+    <UisdkPart
+      part={ComboboxChipRemove}
+      slotName="combobox-chip-remove"
+      tag="button"
+    >
       {#snippet asChild(props)}
-        <Button {...props()} variant="ghost" size="icon-xs" sx={combobox.chipRemove}>
+        <Button
+          {...props()}
+          variant="ghost"
+          size="icon-xs"
+          sx={combobox.chipRemove}
+        >
           <IconPlaceholder
             lucide="XIcon"
             tabler="IconX"

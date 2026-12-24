@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<CollapsibleContent {...(asChild === undefined ? {} : { asChild })} data-slot="collapsible-content" {...rest} sx={className as Sx}>
+<CollapsibleContent
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="collapsible-content"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </CollapsibleContent>

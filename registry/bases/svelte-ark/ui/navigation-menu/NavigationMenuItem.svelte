@@ -24,9 +24,16 @@
   // Base UI's `value` is optional: one is made when it is not given.
 </script>
 
-<NavigationMenuItem value={value}>
+<NavigationMenuItem {value}>
   {#snippet asChild(props)}
-    <li {...props()} class={props().class} style={props().style} data-slot="navigation-menu-item" {...rest} sx={[navigationMenu.item, className as Sx]}>
+    <li
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="navigation-menu-item"
+      {...rest}
+      sx={[navigationMenu.item, className as Sx]}
+    >
       {@render children?.()}
     </li>
   {/snippet}

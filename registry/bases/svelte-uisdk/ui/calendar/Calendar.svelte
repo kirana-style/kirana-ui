@@ -1,4 +1,7 @@
-<script lang="ts" generics="Mode extends 'single' | 'multiple' | 'range' = 'single'">
+<script
+  lang="ts"
+  generics="Mode extends 'single' | 'multiple' | 'range' = 'single'"
+>
   /**
    * Calendar on ui-sdk's calendar (its months, days, keys and month steps), drawn as
    * react-day-picker draws React's: the same elements, each cell writing day-picker's attributes, so
@@ -56,13 +59,20 @@
     mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
     selected?: Selected<Mode> | undefined
-    onSelectedChange?: ((details: { selected: Selected<Mode> }) => void) | undefined
+    onSelectedChange?:
+      | ((details: { selected: Selected<Mode> }) => void)
+      | undefined
     /** The month shown first, while `month` is not given. */
     defaultMonth?: Date | undefined
     month?: Date | undefined
     onMonthChange?: ((details: { month: Date }) => void) | undefined
     numberOfMonths?: number | undefined
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years" | undefined
+    captionLayout?:
+      | "label"
+      | "dropdown"
+      | "dropdown-months"
+      | "dropdown-years"
+      | undefined
     disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
     modifiers?: Record<string, Matcher | Matcher[]> | undefined
@@ -80,10 +90,12 @@
     createCalendar?: ((identifier: never) => unknown) | undefined
     dir?: "ltr" | "rtl" | undefined
     /** React DayPicker's formatters: the month dropdown's names, and the weekdays'. */
-    formatters?: {
-      formatMonthDropdown?: ((date: Date) => string) | undefined
-      formatWeekdayName?: ((date: Date) => string) | undefined
-    } | undefined
+    formatters?:
+      | {
+          formatMonthDropdown?: ((date: Date) => string) | undefined
+          formatWeekdayName?: ((date: Date) => string) | undefined
+        }
+      | undefined
     day?: Snippet<[{ date: Date; outside: boolean }]> | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -116,7 +128,10 @@
     const chosen =
       mode === "range"
         ? next
-          ? { from: toDate((next as string[])[0]!), to: toDate((next as string[])[1]!) }
+          ? {
+              from: toDate((next as string[])[0]!),
+              to: toDate((next as string[])[1]!),
+            }
           : { from: undefined, to: undefined }
         : mode === "multiple"
           ? ((next ?? []) as string[]).map(toDate)
@@ -128,7 +143,9 @@
   /** A range's first pick, which day-picker reports at once (`from` alone); ui-sdk at the second. */
   function anchored(anchor: string | null) {
     if (mode === "range" && anchor)
-      onSelectedChange?.({ selected: { from: toDate(anchor), to: undefined } as Selected<Mode> })
+      onSelectedChange?.({
+        selected: { from: toDate(anchor), to: undefined } as Selected<Mode>,
+      })
   }
 
   /** The month shown first: `month` when given, the calendar's own otherwise. */
@@ -140,7 +157,10 @@
     onMonthChange?.({ month: toDate(next) })
   }
   /** The dropdowns' month or year, set on the month shown. */
-  const goTo = (fields: { month?: number | undefined; year?: number | undefined }) => {
+  const goTo = (fields: {
+    month?: number | undefined
+    year?: number | undefined
+  }) => {
     const [y, m] = shown.split("-").map(Number)
     move(`${fields.year ?? y}-${pad(fields.month ?? m!)}`)
   }
@@ -158,14 +178,14 @@
       .map(([name]) => modifiersClassNames?.[name])
       .filter(Boolean)
       .join(" ")
-  
+
   /** Years in the dropdown: the hundred before this one, as react-day-picker's. */
   const thisYear = new Date().getFullYear()
   /** A day past the dropdown's last year, or before its first, which day-picker leaves empty. */
   const beyond = (date: Date) =>
     date.getFullYear() > thisYear || date.getFullYear() < thisYear - 100
   const years = Array.from({ length: 101 }, (_, i) => thisYear - 100 + i)
-  
+
   const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale ?? "en-US", options).format(date)
   /** The month and its year, as day-picker's caption (date-fns' `LLLL y`). */
@@ -179,11 +199,13 @@
   const weekdays = $derived.by(() => {
     const tag = locale ?? "en-US"
     const two = weekdayNames(tag, "two-letter")
-    return two.every((name) => name.length <= 2) ? two : weekdayNames(tag, "narrow")
+    return two.every((name) => name.length <= 2)
+      ? two
+      : weekdayNames(tag, "narrow")
   })
   const weekdayName = (date: Date) =>
     formatters?.formatWeekdayName?.(date) ?? weekdays[date.getDay()]
-  
+
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
     return (
@@ -191,7 +213,7 @@
       date.toLocaleString(locale, { month: "short" })
     )
   }
-  
+
   /** A week's number, as date-fns' `getWeek` with the week's first day: week 1 holds January 1st. */
   function weekNumber(week: { date: string }[]) {
     const first = toDate(week[0]!.date)
@@ -224,11 +246,11 @@
 
 <Calendar
   {mode}
-  {...(value === undefined ? {} : { value })}
+  {...value === undefined ? {} : { value }}
   month={shown}
   months={numberOfMonths}
-  {...(locale === undefined ? {} : { locale })}
-  {...(weekStartsOn === undefined ? {} : { weekStartsOn })}
+  {...locale === undefined ? {} : { locale }}
+  {...weekStartsOn === undefined ? {} : { weekStartsOn }}
   {fixedWeeks}
   {showOutsideDays}
   unavailable={(iso: string) => isDisabled(toDate(iso))}
@@ -250,7 +272,11 @@
       <div sx={calendar.months}>
         <nav aria-label="Navigation bar" sx={calendar.nav}>
           <CalendarPrevious>
-            {#snippet render({ props: step }: { props: Record<PropertyKey, unknown> })}
+            {#snippet render({
+              props: step,
+            }: {
+              props: Record<PropertyKey, unknown>
+            })}
               <button
                 {...{
                   ...step,
@@ -272,7 +298,11 @@
             {/snippet}
           </CalendarPrevious>
           <CalendarNext>
-            {#snippet render({ props: step }: { props: Record<PropertyKey, unknown> })}
+            {#snippet render({
+              props: step,
+            }: {
+              props: Record<PropertyKey, unknown>
+            })}
               <button
                 {...{
                   ...step,
@@ -305,15 +335,20 @@
                       value={monthAt(0).getMonth()}
                       sx={calendar.dropdown}
                       onchange={(event) =>
-                        goTo({ month: Number((event.target as HTMLSelectElement).value) + 1 })}
+                        goTo({
+                          month:
+                            Number((event.target as HTMLSelectElement).value) +
+                            1,
+                        })
+                      }
                     >
                       {#each { length: 12 }, m (m)}
                         <option value={m}>{monthName(m)}</option>
                       {/each}
                     </select>
-                    <span aria-hidden="true" sx={calendar.captionLabel}
-                      >{monthName(monthAt(0).getMonth())}{@render chevronDown()}</span
-                    >
+                    <span aria-hidden="true" sx={calendar.captionLabel}>
+                      {monthName(monthAt(0).getMonth())}{@render chevronDown()}
+                    </span>
                   </span>
                   <span data-disabled="false" sx={calendar.dropdownRoot}>
                     <select
@@ -321,21 +356,26 @@
                       value={monthAt(0).getFullYear()}
                       sx={calendar.dropdown}
                       onchange={(event) =>
-                        goTo({ year: Number((event.target as HTMLSelectElement).value) })}
+                        goTo({
+                          year: Number(
+                            (event.target as HTMLSelectElement).value
+                          ),
+                        })
+                      }
                     >
                       {#each years as y (y)}
                         <option value={y}>{y}</option>
                       {/each}
                     </select>
-                    <span aria-hidden="true" sx={calendar.captionLabel}
-                      >{monthAt(0).getFullYear()}{@render chevronDown()}</span
-                    >
+                    <span aria-hidden="true" sx={calendar.captionLabel}>
+                      {monthAt(0).getFullYear()}{@render chevronDown()}
+                    </span>
                   </span>
                 </div>
               {:else}
-                <span role="status" aria-live="polite" sx={calendar.caption}
-                  >{caption(monthAt(index))}</span
-                >
+                <span role="status" aria-live="polite" sx={calendar.caption}>
+                  {caption(monthAt(index))}
+                </span>
               {/if}
             </div>
             <!-- ui-sdk's grid, drawn as day-picker's table (no slot: day-picker's has none). ui-sdk
@@ -350,17 +390,26 @@
                 state: { weeks: { date: string; hidden: boolean }[][] }
               })}
                 <table
-                  {...{ ...grid, "data-slot": undefined, "aria-label": caption(monthAt(index)) }}
+                  {...{
+                    ...grid,
+                    "data-slot": undefined,
+                    "aria-label": caption(monthAt(index)),
+                  }}
                   sx={calendar.monthGrid}
                 >
                   <thead aria-hidden="true">
                     <tr sx={calendar.weekdays}>
                       {#if showWeekNumber}
-                        <th aria-label="Week Number" sx={calendar.weekNumberHeader}></th>
+                        <th
+                          aria-label="Week Number"
+                          sx={calendar.weekNumberHeader}
+                        ></th>
                       {/if}
                       {#each state.weeks[0] ?? [] as cell (cell.date)}
                         <th
-                          aria-label={format(toDate(cell.date), { weekday: "long" })}
+                          aria-label={format(toDate(cell.date), {
+                            weekday: "long",
+                          })}
                           scope="col"
                           sx={calendar.weekday}
                         >
@@ -374,7 +423,9 @@
                       <tr sx={calendar.week}>
                         {#if showWeekNumber}
                           <td sx={calendar.weekNumber}>
-                            <div sx={calendar.weekNumberCell}>{weekNumber(week)}</div>
+                            <div sx={calendar.weekNumberCell}>
+                              {weekNumber(week)}
+                            </div>
                           </td>
                         {/if}
                         {#each week as cell (cell.date)}
@@ -383,15 +434,25 @@
                             mode={mode ?? "single"}
                             disabled={isDisabled(toDate(cell.date))}
                             hidden={cell.hidden && !showOutsideDays}
-                            beyond={captionLayout !== "label" && beyond(toDate(cell.date))}
+                            beyond={
+                              captionLayout !== "label" &&
+                              beyond(toDate(cell.date))
+                            }
                             second={showWeekNumber}
                             {locale}
                             class={ownClasses(toDate(cell.date))}
                           >
-                            {#snippet children(cellDay: { date: Date; outside: boolean })}
-                              {#if day}{@render day(cellDay)}{:else}{new Intl.NumberFormat(
-                                  locale
-                                ).format(cellDay.date.getDate())}{/if}
+                            {#snippet children(cellDay: {
+                              date: Date
+                              outside: boolean
+                            })}
+                              {#if day}
+                                {@render day(cellDay)}
+                              {:else}
+                                {new Intl.NumberFormat(locale).format(
+                                  cellDay.date.getDate()
+                                )}
+                              {/if}
                             {/snippet}
                           </CalendarDay>
                         {/each}

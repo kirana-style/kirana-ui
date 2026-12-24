@@ -27,6 +27,14 @@
   }
 </script>
 
-<div data-slot="input-group-addon" role="group" data-align={align} onclick={focusInput} {...rest} class={className} sx={[inputGroup.addonScope, inputGroup.addon({ align })]}>
+<div
+  data-slot="input-group-addon"
+  role="group"
+  data-align={align}
+  onclick={focusInput}
+  {...rest}
+  class={className}
+  sx={[inputGroup.addonScope, inputGroup.addon({ align })]}
+>
   {@render children?.()}
 </div>

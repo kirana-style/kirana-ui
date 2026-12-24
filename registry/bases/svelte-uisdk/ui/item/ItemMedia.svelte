@@ -19,6 +19,12 @@
   type ItemMediaVariants = NonNullable<Parameters<typeof item.media>[0]>
 </script>
 
-<div data-slot="item-media" data-variant={variant} {...rest} class={className} sx={item.media({ variant })}>
+<div
+  data-slot="item-media"
+  data-variant={variant}
+  {...rest}
+  class={className}
+  sx={item.media({ variant })}
+>
   {@render children?.()}
 </div>

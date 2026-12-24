@@ -19,7 +19,14 @@
 </script>
 
 {#if ctx.empty}
-  <div data-slot="command-empty" {...{ "cmdk-empty": "" }} role="presentation" {...rest} class={className} sx={command.empty}>
+  <div
+    data-slot="command-empty"
+    {...{ "cmdk-empty": "" }}
+    role="presentation"
+    {...rest}
+    class={className}
+    sx={command.empty}
+  >
     {@render children?.()}
   </div>
 {/if}

@@ -2,7 +2,12 @@
   import { DirectionProvider } from "../ui/direction"
   import { useTranslation } from "../components/language-selector"
   import type { Translations } from "../components/language-selector"
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "../ui/field"
+  import {
+    Field,
+    FieldContent,
+    FieldDescription,
+    FieldLabel,
+  } from "../ui/field"
   import { RadioGroup, RadioGroupItem } from "../ui/radio-group"
   import { css } from "@kirana-style/core"
   import { page } from "../../../styles/page.styles"
@@ -54,7 +59,11 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <RadioGroup defaultValue="comfortable" sx={styles.radioGroup} dir={translation.dir}>
+    <RadioGroup
+      defaultValue="comfortable"
+      sx={styles.radioGroup}
+      dir={translation.dir}
+    >
       <Field orientation="horizontal">
         <RadioGroupItem value="default" id="r1-rtl" dir={translation.dir} />
         <FieldContent>

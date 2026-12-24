@@ -19,7 +19,11 @@
 
 <!-- The list alone, the root's own child as Base UI's: Bits' wrapper around it is only for its
      indicator, which these menus do not draw. -->
-<NavigationMenu.List data-slot="navigation-menu-list" {...rest} sx={[navigationMenu.list, className as Sx]}>
+<NavigationMenu.List
+  data-slot="navigation-menu-list"
+  {...rest}
+  sx={[navigationMenu.list, className as Sx]}
+>
   {#snippet child({ props })}
     <ul {...props}>
       {@render children?.()}

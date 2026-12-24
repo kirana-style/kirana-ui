@@ -35,6 +35,12 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Slider defaultValue={[75]} max={100} step={1} sx={styles.slider} dir={translation.dir} />
+    <Slider
+      defaultValue={[75]}
+      max={100}
+      step={1}
+      sx={styles.slider}
+      dir={translation.dir}
+    />
   </div>
 </DirectionProvider>

@@ -51,9 +51,7 @@
         {each.content}
       </StepsContent>
     {/each}
-    <StepsCompleted sx={styles.muted}>
-      Your account is ready.
-    </StepsCompleted>
+    <StepsCompleted sx={styles.muted}>Your account is ready.</StepsCompleted>
     <div sx={styles.actions}>
       <StepsPrevious>Back</StepsPrevious>
       <StepsNext>Continue</StepsNext>

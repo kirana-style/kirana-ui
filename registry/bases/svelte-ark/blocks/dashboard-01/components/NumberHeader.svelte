@@ -13,10 +13,12 @@
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
-
-
 </script>
 
-<div class={className} sx={field === 'target' ? styles.div4 : styles.div5} {...rest}>
+<div
+  class={className}
+  sx={field === "target" ? styles.div4 : styles.div5}
+  {...rest}
+>
   {field === "target" ? "Target" : "Limit"}
 </div>

@@ -29,22 +29,36 @@
 
 <div sx={page.example}>
   <Field sx={styles.datePickerSimpleField}>
-    <FieldLabel for="date">
-      Date of birth
-    </FieldLabel>
-    <Popover open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+    <FieldLabel for="date">Date of birth</FieldLabel>
+    <Popover
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" id="date" sx={styles.datePickerSimpleButton}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            id="date"
+            sx={styles.datePickerSimpleButton}
+          >
             {date ? date.toLocaleDateString() : "Select date"}
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.datePickerSimplePopoverContent} align="start">
-        <Calendar mode="single" selected={date} defaultMonth={date} captionLayout="dropdown" onSelectedChange={({ selected }: { selected: Date | undefined }) => {
-                date = selected
-                open = false
-              }} />
+        <Calendar
+          mode="single"
+          selected={date}
+          defaultMonth={date}
+          captionLayout="dropdown"
+          onSelectedChange={({ selected }: { selected: Date | undefined }) => {
+            date = selected
+            open = false
+          }}
+        />
       </PopoverContent>
     </Popover>
   </Field>

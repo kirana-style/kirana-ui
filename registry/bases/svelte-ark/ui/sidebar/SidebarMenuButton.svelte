@@ -20,10 +20,12 @@
     children,
     ...rest
   }: {
-  
     isActive?: boolean | undefined
     /** A label shown beside the button while the sidebar is collapsed to its icons. */
-    tooltip?: string | { children: string; hidden?: boolean | undefined } | undefined
+    tooltip?:
+      | string
+      | { children: string; hidden?: boolean | undefined }
+      | undefined
     variant?: "default" | "outline" | undefined
     size?: "default" | "sm" | "lg" | undefined
     /** Ark UI's `asChild`: the element given takes the button's props. */
@@ -35,7 +37,8 @@
 
   const ctx = useSidebar()
 
-  const label = $derived.by(() => typeof tooltip === "string" ? { children: tooltip } : tooltip
+  const label = $derived.by(() =>
+    typeof tooltip === "string" ? { children: tooltip } : tooltip
   )
 
   const VARIANTS = { default: null, outline: sidebar.menuButtonOutline }
@@ -47,10 +50,27 @@
 </script>
 
 {#if label}
-  <Tooltip disabled={ctx.state !== 'collapsed' || ctx.isMobile || label.hidden}>
+  <Tooltip disabled={ctx.state !== "collapsed" || ctx.isMobile || label.hidden}>
     <TooltipTrigger>
       {#snippet asChild(props)}
-        <Ark {...props()} class={props().class} style={props().style} as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} {...(child === undefined ? {} : { asChild: child })}>
+        <Ark
+          {...props()}
+          class={props().class}
+          style={props().style}
+          as="button"
+          data-slot="sidebar-menu-button"
+          data-sidebar="menu-button"
+          data-size={size}
+          data-active={isActive ? "" : undefined}
+          {...rest}
+          sx={[
+            sidebar.menuButton,
+            VARIANTS[variant],
+            SIZES[size],
+            className as Sx,
+          ]}
+          {...child === undefined ? {} : { asChild: child }}
+        >
           {@render children?.()}
         </Ark>
       {/snippet}
@@ -60,7 +80,16 @@
     </TooltipContent>
   </Tooltip>
 {:else}
-  <Ark as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} {...(child === undefined ? {} : { asChild: child })}>
+  <Ark
+    as="button"
+    data-slot="sidebar-menu-button"
+    data-sidebar="menu-button"
+    data-size={size}
+    data-active={isActive ? "" : undefined}
+    {...rest}
+    sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]}
+    {...child === undefined ? {} : { asChild: child }}
+  >
     {@render children?.()}
   </Ark>
 {/if}

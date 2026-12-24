@@ -13,8 +13,6 @@
 <div sx={page.example}>
   <div sx={[styles.stack, page.narrow]}>
     <Textarea placeholder="Type your message here." />
-    <Button>
-      Send message
-    </Button>
+    <Button>Send message</Button>
   </div>
 </div>

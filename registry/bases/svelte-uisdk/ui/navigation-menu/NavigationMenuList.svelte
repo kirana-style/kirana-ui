@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={NavigationMenuList} slotName="navigation-menu-list" tag="ul" {...rest} sx={[navigationMenu.list, className as Sx]}>
+<UisdkPart
+  part={NavigationMenuList}
+  slotName="navigation-menu-list"
+  tag="ul"
+  {...rest}
+  sx={[navigationMenu.list, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

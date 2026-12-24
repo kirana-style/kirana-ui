@@ -67,23 +67,13 @@
 
 <div sx={page.example}>
   <Table>
-    <TableCaption>
-      A list of your recent invoices.
-    </TableCaption>
+    <TableCaption>A list of your recent invoices.</TableCaption>
     <TableHeader>
       <TableRow>
-        <TableHead sx={styles.invoice}>
-          Invoice
-        </TableHead>
-        <TableHead>
-          Status
-        </TableHead>
-        <TableHead>
-          Method
-        </TableHead>
-        <TableHead sx={styles.end}>
-          Amount
-        </TableHead>
+        <TableHead sx={styles.invoice}>Invoice</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead>Method</TableHead>
+        <TableHead sx={styles.end}>Amount</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
@@ -106,12 +96,8 @@
     </TableBody>
     <TableFooter>
       <TableRow>
-        <TableCell colspan={3}>
-          Total
-        </TableCell>
-        <TableCell sx={styles.end}>
-          $2,500.00
-        </TableCell>
+        <TableCell colspan={3}>Total</TableCell>
+        <TableCell sx={styles.end}>$2,500.00</TableCell>
       </TableRow>
     </TableFooter>
   </Table>

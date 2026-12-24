@@ -13,13 +13,21 @@
     children,
     ...rest
   }: {
-   asChild?: AsChild | undefined 
+    asChild?: AsChild | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={TooltipTrigger} slotName="tooltip-trigger" tag="button" asChild={asChild} type="button" {...rest} sx={className as Sx}>
+<UisdkPart
+  part={TooltipTrigger}
+  slotName="tooltip-trigger"
+  tag="button"
+  {asChild}
+  type="button"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </UisdkPart>

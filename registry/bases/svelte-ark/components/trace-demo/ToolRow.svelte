@@ -13,7 +13,11 @@
   import { css, keyframes } from "@kirana-style/core"
   import type { Part } from "./types"
 
-  let { part, streaming, defaultOpen }: {
+  let {
+    part,
+    streaming,
+    defaultOpen,
+  }: {
     part: Extract<Part, { type: "tool-runCommand" }>
     streaming: boolean
     defaultOpen?: boolean | undefined
@@ -36,56 +40,81 @@
 
   const command = $derived.by(() => part.input?.command)
   const done = $derived.by(
-    () =>
-      part.state === "output-available" ||
-      part.state === "output-error"
+    () => part.state === "output-available" || part.state === "output-error"
   )
   const failed = $derived.by(() => part.state === "output-error")
-  const errorText = $derived.by(() => part.state === "output-error" ? part.errorText : ""
+  const errorText = $derived.by(() =>
+    part.state === "output-error" ? part.errorText : ""
   )
-  const stdout = $derived.by(() => part.state === "output-available" ? part.output.stdout : ""
+  const stdout = $derived.by(() =>
+    part.state === "output-available" ? part.output.stdout : ""
   )
 </script>
 
 {#if done}
-  <TraceCollapsible defaultOpen={defaultOpen}>
+  <TraceCollapsible {defaultOpen}>
     <TraceCollapsibleTrigger>
-      <TraceLine status={failed ? 'error' : undefined}>
+      <TraceLine status={failed ? "error" : undefined}>
         <TraceIcon>
           {#if failed}
-            <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+            <IconPlaceholder
+              lucide="CircleAlertIcon"
+              tabler="IconExclamationCircle"
+              hugeicons="AlertCircleIcon"
+              phosphor="WarningCircleIcon"
+              remixicon="RiErrorWarningLine"
+            />
           {:else}
-            <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+            <IconPlaceholder
+              lucide="CircleCheckIcon"
+              tabler="IconCircleCheckFilled"
+              hugeicons="CheckmarkCircle01Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleFill"
+            />
           {/if}
         </TraceIcon>
-        <TraceTitle>
-          {failed ? "Failed to run" : "Ran"} {command}
-        </TraceTitle>
+        <TraceTitle>{failed ? "Failed to run" : "Ran"} {command}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       {#if failed}
         <CodeBlock size="sm" variant="destructive">
-          <CodeBlockContent wrap sx={styles.codeBlockContent}>{errorText}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.codeBlockContent}>
+            {errorText}
+          </CodeBlockContent>
         </CodeBlock>
       {:else}
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.codeBlockContent}>{stdout}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.codeBlockContent}>
+            {stdout}
+          </CodeBlockContent>
         </CodeBlock>
       {/if}
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
-  <TraceLine status={streaming ? 'running' : 'error'}>
+  <TraceLine status={streaming ? "running" : "error"}>
     <TraceIcon>
       {#if streaming}
-        <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.spin} />
+        <IconPlaceholder
+          lucide="LoaderCircleIcon"
+          tabler="IconLoader2"
+          hugeicons="Loading03Icon"
+          phosphor="CircleNotchIcon"
+          remixicon="RiLoader4Line"
+          sx={styles.spin}
+        />
       {:else}
-        <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+        <IconPlaceholder
+          lucide="CircleAlertIcon"
+          tabler="IconExclamationCircle"
+          hugeicons="AlertCircleIcon"
+          phosphor="WarningCircleIcon"
+          remixicon="RiErrorWarningLine"
+        />
       {/if}
     </TraceIcon>
-    <TraceTitle>
-      {streaming ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{streaming ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

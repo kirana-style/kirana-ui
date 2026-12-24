@@ -22,20 +22,29 @@
   // Embla's action says the carousel is made with an `emblaInit` event on the viewport. Spread from
   // here, it is set before the attachment runs the action, as an event attribute beside `use:` was.
   const viewportEvents = {
-    onemblaInit: (event: CustomEvent<CarouselApi>) => context.init(event.detail),
+    onemblaInit: (event: CustomEvent<CarouselApi>) =>
+      context.init(event.detail),
   }
 </script>
 
 <!-- The viewport Embla moves: its action as an attachment, with the carousel's options and plugins. -->
 <div
-  {@attach fromAction(emblaCarouselSvelte, () => ({ options: context.options, plugins: context.plugins }))}
+  {@attach fromAction(emblaCarouselSvelte, () => ({
+    options: context.options,
+    plugins: context.plugins,
+  }))}
   {...viewportEvents}
   sx={carousel.viewport}
   data-slot="carousel-content"
 >
   <div
     {...rest}
-    class={className} sx={context.orientation === "horizontal" ? carousel.content : carousel.contentVertical}
+    class={className}
+    sx={
+      context.orientation === "horizontal"
+        ? carousel.content
+        : carousel.contentVertical
+    }
   >
     {@render children?.()}
   </div>

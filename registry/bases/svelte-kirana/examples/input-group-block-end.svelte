@@ -22,39 +22,30 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.narrow}>
     <Field>
-      <FieldLabel for="block-end-input">
-        Input
-      </FieldLabel>
+      <FieldLabel for="block-end-input">Input</FieldLabel>
       <InputGroup sx={styles.hAuto}>
         <InputGroupInput id="block-end-input" placeholder="Enter amount" />
         <InputGroupAddon align="block-end">
-          <InputGroupText>
-            USD
-          </InputGroupText>
+          <InputGroupText>USD</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>
-        Footer positioned below the input.
-      </FieldDescription>
+      <FieldDescription>Footer positioned below the input.</FieldDescription>
     </Field>
     <Field>
-      <FieldLabel for="block-end-textarea">
-        Textarea
-      </FieldLabel>
+      <FieldLabel for="block-end-textarea">Textarea</FieldLabel>
       <InputGroup>
-        <InputGroupTextarea id="block-end-textarea" placeholder="Write a comment..." />
+        <InputGroupTextarea
+          id="block-end-textarea"
+          placeholder="Write a comment..."
+        />
         <InputGroupAddon align="block-end">
-          <InputGroupText>
-            0/280
-          </InputGroupText>
+          <InputGroupText>0/280</InputGroupText>
           <InputGroupButton variant="default" size="sm" sx={styles.mlAuto}>
             Post
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>
-        Footer positioned below the textarea.
-      </FieldDescription>
+      <FieldDescription>Footer positioned below the textarea.</FieldDescription>
     </Field>
   </FieldGroup>
 </div>

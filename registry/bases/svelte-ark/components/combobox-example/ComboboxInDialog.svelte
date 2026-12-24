@@ -60,19 +60,18 @@
 </script>
 
 <Example title="Combobox in Dialog" {...rest} sx={className as Sx}>
-  <Dialog open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+  <Dialog
+    {open}
+    onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+  >
     <DialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open Dialog
-        </Button>
+        <Button {...props()} variant="outline">Open Dialog</Button>
       {/snippet}
     </DialogTrigger>
     <DialogContent sx={styles.narrow}>
       <DialogHeader>
-        <DialogTitle>
-          Select Framework
-        </DialogTitle>
+        <DialogTitle>Select Framework</DialogTitle>
         <DialogDescription>
           Choose your preferred framework from the list below.
         </DialogDescription>
@@ -82,11 +81,12 @@
           Framework
         </FieldLabel>
         <Combobox items={frameworks}>
-          <ComboboxInput id="framework-dialog" placeholder="Select a framework" />
+          <ComboboxInput
+            id="framework-dialog"
+            placeholder="Select a framework"
+          />
           <ComboboxContent>
-            <ComboboxEmpty>
-              No items found.
-            </ComboboxEmpty>
+            <ComboboxEmpty>No items found.</ComboboxEmpty>
             <ComboboxList>
               {#snippet children({ item })}
                 <ComboboxItem value={item}>
@@ -101,12 +101,13 @@
         <Button type="button" variant="outline" onclick={() => (open = false)}>
           Cancel
         </Button>
-        <Button type="button" onclick={
-              () => {
-                toast('Framework selected.')
-                open = false
-              }
-            }>
+        <Button
+          type="button"
+          onclick={() => {
+            toast("Framework selected.")
+            open = false
+          }}
+        >
           Confirm
         </Button>
       </DialogFooter>

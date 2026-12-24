@@ -33,7 +33,8 @@
     aria-labelledby={id}
     value={choice.value}
     onValueChange={(details: { value: string | null | undefined }) =>
-      choose(details.value)}
+      choose(details.value)
+    }
   >
     {#each options as option, index (option)}
       <Field orientation="horizontal">

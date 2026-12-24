@@ -179,7 +179,8 @@
         ],
         scales: {
           x: {
-            scale: () => scaleBand<string>().paddingInner(0.2).paddingOuter(0.1),
+            scale: () =>
+              scaleBand<string>().paddingInner(0.2).paddingOuter(0.1),
             axis: {
               line: false,
               ticks: {
@@ -215,15 +216,21 @@
 
 <Card>
   <CardHeader>
-    <CardTitle sx={styles.cardTitle}>
-      Traffic channels
-    </CardTitle>
+    <CardTitle sx={styles.cardTitle}>Traffic channels</CardTitle>
     <CardDescription sx={styles.cardDescription}>
-      Monthly desktop and mobile traffic for the last six months—compare volume and mix across platforms and devices at a glance.
+      Monthly desktop and mobile traffic for the last six months—compare volume
+      and mix across platforms and devices at a glance.
     </CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={barChartConfig} definition={rounded.current ? CHARTS.rounded : CHARTS.square} ariaLabel="Desktop and mobile visitors, January to June" initialWidth={340} aspectRatio={2.4} sx={styles.chartContainer}>
+    <ChartContainer
+      config={barChartConfig}
+      definition={rounded.current ? CHARTS.rounded : CHARTS.square}
+      ariaLabel="Desktop and mobile visitors, January to June"
+      initialWidth={340}
+      aspectRatio={2.4}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="dashed" />
       {/snippet}
@@ -233,34 +240,24 @@
     </ChartContainer>
     <div sx={styles.div}>
       <div sx={styles.div2}>
-        <div sx={styles.div3}>
-          Desktop
-        </div>
+        <div sx={styles.div3}>Desktop</div>
         <div sx={styles.div4}>
           {desktopTotal.toLocaleString()}
         </div>
       </div>
       <div sx={styles.div5}>
-        <div sx={styles.div6}>
-          Mobile
-        </div>
+        <div sx={styles.div6}>Mobile</div>
         <div sx={styles.div7}>
           {mobileTotal.toLocaleString()}
         </div>
       </div>
       <div sx={styles.div8}>
-        <div sx={styles.div9}>
-          Mix Delta
-        </div>
-        <div sx={styles.div10}>
-          {desktopDeltaPrefix}{desktopDelta}%
-        </div>
+        <div sx={styles.div9}>Mix Delta</div>
+        <div sx={styles.div10}>{desktopDeltaPrefix}{desktopDelta}%</div>
       </div>
     </div>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      View report
-    </Button>
+    <Button sx={styles.button}>View report</Button>
   </CardFooter>
 </Card>

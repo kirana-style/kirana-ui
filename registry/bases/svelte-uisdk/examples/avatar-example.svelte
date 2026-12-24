@@ -94,38 +94,26 @@
     <div sx={styles.avatarSizesDiv}>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
     </div>
     <div sx={styles.avatarSizesDiv2}>
       <Avatar size="sm">
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
     </div>
   </Example>
@@ -133,44 +121,41 @@
   <Example title="Badge">
     <div sx={styles.avatarWithBadgeDiv}>
       <Avatar size="sm">
-        <AvatarImage src="https://github.com/jorgezreik.png" alt="@jorgezreik" />
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/jorgezreik.png"
+          alt="@jorgezreik"
+        />
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/jorgezreik.png" alt="@jorgezreik" />
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/jorgezreik.png"
+          alt="@jorgezreik"
+        />
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/jorgezreik.png" alt="@jorgezreik" />
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/jorgezreik.png"
+          alt="@jorgezreik"
+        />
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
     </div>
     <div sx={styles.avatarWithBadgeDiv2}>
       <Avatar size="sm">
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
       <Avatar>
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
       <Avatar size="lg">
-        <AvatarFallback>
-          JZ
-        </AvatarFallback>
+        <AvatarFallback>JZ</AvatarFallback>
         <AvatarBadge />
       </Avatar>
     </div>
@@ -180,55 +165,79 @@
     <div sx={styles.avatarWithBadgeIconDiv}>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </AvatarBadge>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </AvatarBadge>
       </Avatar>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/pranathip.png" alt="@pranathip" />
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
         </AvatarBadge>
       </Avatar>
     </div>
     <div sx={styles.avatarWithBadgeIconDiv2}>
       <Avatar size="sm">
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+          <IconPlaceholder
+            lucide="CheckIcon"
+            tabler="IconCheck"
+            hugeicons="Tick02Icon"
+            phosphor="CheckIcon"
+            remixicon="RiCheckLine"
+          />
         </AvatarBadge>
       </Avatar>
       <Avatar>
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+          <IconPlaceholder
+            lucide="CheckIcon"
+            tabler="IconCheck"
+            hugeicons="Tick02Icon"
+            phosphor="CheckIcon"
+            remixicon="RiCheckLine"
+          />
         </AvatarBadge>
       </Avatar>
       <Avatar size="lg">
-        <AvatarFallback>
-          PP
-        </AvatarFallback>
+        <AvatarFallback>PP</AvatarFallback>
         <AvatarBadge>
-          <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+          <IconPlaceholder
+            lucide="CheckIcon"
+            tabler="IconCheck"
+            hugeicons="Tick02Icon"
+            phosphor="CheckIcon"
+            remixicon="RiCheckLine"
+          />
         </AvatarBadge>
       </Avatar>
     </div>
@@ -238,61 +247,52 @@
     <AvatarGroup sx={example.row}>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar>
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
     </AvatarGroup>
   </Example>
@@ -301,71 +301,56 @@
     <AvatarGroup sx={example.row}>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
-      <AvatarGroupCount>
-        +3
-      </AvatarGroupCount>
+      <AvatarGroupCount>+3</AvatarGroupCount>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar>
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
-      <AvatarGroupCount>
-        +3
-      </AvatarGroupCount>
+      <AvatarGroupCount>+3</AvatarGroupCount>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
-      <AvatarGroupCount>
-        +3
-      </AvatarGroupCount>
+      <AvatarGroupCount>+3</AvatarGroupCount>
     </AvatarGroup>
   </Example>
   <!-- AvatarGroupWithIconCount -->
@@ -373,70 +358,88 @@
     <AvatarGroup sx={example.row}>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="sm">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
       <AvatarGroupCount>
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </AvatarGroupCount>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar>
         <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
         <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
       <AvatarGroupCount>
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </AvatarGroupCount>
     </AvatarGroup>
     <AvatarGroup sx={example.row}>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" sx={styles.avatarGroupWithIconCountAvatarImage} />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/shadcn.png"
+          alt="@shadcn"
+          sx={styles.avatarGroupWithIconCountAvatarImage}
+        />
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" sx={styles.avatarGroupWithIconCountAvatarImage2} />
-        <AvatarFallback>
-          LR
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/maxleiter.png"
+          alt="@maxleiter"
+          sx={styles.avatarGroupWithIconCountAvatarImage2}
+        />
+        <AvatarFallback>LR</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" sx={styles.avatarGroupWithIconCountAvatarImage3} />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+          sx={styles.avatarGroupWithIconCountAvatarImage3}
+        />
+        <AvatarFallback>ER</AvatarFallback>
       </Avatar>
       <AvatarGroupCount>
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="PlusSignIcon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </AvatarGroupCount>
     </AvatarGroup>
   </Example>
@@ -447,38 +450,54 @@
         <EmptyMedia>
           <AvatarGroup>
             <Avatar size="lg">
-              <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" sx={styles.avatarInEmptyAvatarImage} />
-              <AvatarFallback>
-                CN
-              </AvatarFallback>
+              <AvatarImage
+                src="https://github.com/shadcn.png"
+                alt="@shadcn"
+                sx={styles.avatarInEmptyAvatarImage}
+              />
+              <AvatarFallback>CN</AvatarFallback>
             </Avatar>
             <Avatar size="lg">
-              <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" sx={styles.avatarInEmptyAvatarImage2} />
-              <AvatarFallback>
-                LR
-              </AvatarFallback>
+              <AvatarImage
+                src="https://github.com/maxleiter.png"
+                alt="@maxleiter"
+                sx={styles.avatarInEmptyAvatarImage2}
+              />
+              <AvatarFallback>LR</AvatarFallback>
             </Avatar>
             <Avatar size="lg">
-              <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" sx={styles.avatarInEmptyAvatarImage3} />
-              <AvatarFallback>
-                ER
-              </AvatarFallback>
+              <AvatarImage
+                src="https://github.com/evilrabbit.png"
+                alt="@evilrabbit"
+                sx={styles.avatarInEmptyAvatarImage3}
+              />
+              <AvatarFallback>ER</AvatarFallback>
             </Avatar>
             <AvatarGroupCount>
-              <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+              <IconPlaceholder
+                lucide="PlusIcon"
+                tabler="IconPlus"
+                hugeicons="PlusSignIcon"
+                phosphor="PlusIcon"
+                remixicon="RiAddLine"
+              />
             </AvatarGroupCount>
           </AvatarGroup>
         </EmptyMedia>
-        <EmptyTitle>
-          No Team Members
-        </EmptyTitle>
+        <EmptyTitle>No Team Members</EmptyTitle>
         <EmptyDescription>
           Invite your team to collaborate on this project.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
           Invite Members
         </Button>
       </EmptyContent>

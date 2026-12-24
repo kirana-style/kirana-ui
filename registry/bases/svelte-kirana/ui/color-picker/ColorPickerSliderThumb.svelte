@@ -15,4 +15,8 @@
   } = $props()
 </script>
 
-<ColorPicker.ChannelSliderThumb data-slot="color-picker-slider-thumb" {...rest} sx={[slider.thumb, colorPicker.thumb, className as Sx]} />
+<ColorPicker.ChannelSliderThumb
+  data-slot="color-picker-slider-thumb"
+  {...rest}
+  sx={[slider.thumb, colorPicker.thumb, className as Sx]}
+/>

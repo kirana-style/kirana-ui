@@ -22,35 +22,25 @@
       <Tooltip>
         <TooltipTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Save
-            </Button>
+            <Button {...props()} variant="outline">Save</Button>
           {/snippet}
         </TooltipTrigger>
         <TooltipContent>
           Save Changes
-          <Kbd>
-            S
-          </Kbd>
+          <Kbd>S</Kbd>
         </TooltipContent>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Print
-            </Button>
+            <Button {...props()} variant="outline">Print</Button>
           {/snippet}
         </TooltipTrigger>
         <TooltipContent>
           Print Document
           <KbdGroup>
-            <Kbd>
-              Ctrl
-            </Kbd>
-            <Kbd>
-              P
-            </Kbd>
+            <Kbd>Ctrl</Kbd>
+            <Kbd>P</Kbd>
           </KbdGroup>
         </TooltipContent>
       </Tooltip>

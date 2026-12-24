@@ -73,7 +73,11 @@
   }
 </script>
 
-<Sidebar collapsible="none" sx={[styles.sidebarRightSidebar, className as Sx]} {...rest}>
+<Sidebar
+  collapsible="none"
+  sx={[styles.sidebarRightSidebar, className as Sx]}
+  {...rest}
+>
   <SidebarHeader sx={styles.sidebarHeader}>
     <NavUser user={data.user} />
   </SidebarHeader>
@@ -86,10 +90,14 @@
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
-          <span>
-            New Calendar
-          </span>
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
+          <span>New Calendar</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

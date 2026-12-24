@@ -26,11 +26,19 @@
   const branch = useTreeBranch()
 </script>
 
-<Tree.ItemRow data-slot="tree-item-content" {...rest} sx={[menuRowBase, menuRowPadding, tree.row, className as Sx]}>
+<Tree.ItemRow
+  data-slot="tree-item-content"
+  {...rest}
+  sx={[menuRowBase, menuRowPadding, tree.row, className as Sx]}
+>
   {#if branch()}
     <TreeItemIndicator />
   {:else}
-    <span aria-hidden="true" data-slot="tree-item-indicator-space" sx={tree.indicatorSpace}></span>
+    <span
+      aria-hidden="true"
+      data-slot="tree-item-indicator-space"
+      sx={tree.indicatorSpace}
+    ></span>
   {/if}
   {@render children?.()}
 </Tree.ItemRow>

@@ -51,7 +51,12 @@
       <FieldLabel for="feedback" dir={translation.dir}>
         {translation.t.label}
       </FieldLabel>
-      <Textarea id="feedback" placeholder={translation.t.placeholder} dir={translation.dir} rows={4} />
+      <Textarea
+        id="feedback"
+        placeholder={translation.t.placeholder}
+        dir={translation.dir}
+        rows={4}
+      />
       <FieldDescription dir={translation.dir}>
         {translation.t.description}
       </FieldDescription>

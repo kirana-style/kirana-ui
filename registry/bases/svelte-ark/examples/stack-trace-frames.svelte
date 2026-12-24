@@ -87,11 +87,15 @@
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
           <TraceIcon>
-            <IconPlaceholder lucide="CircleXIcon" tabler="IconCircleX" hugeicons="CancelCircleIcon" phosphor="XCircleIcon" remixicon="RiCloseCircleLine" />
+            <IconPlaceholder
+              lucide="CircleXIcon"
+              tabler="IconCircleX"
+              hugeicons="CancelCircleIcon"
+              phosphor="XCircleIcon"
+              remixicon="RiCloseCircleLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Failed: {error}
-          </TraceTitle>
+          <TraceTitle>Failed: {error}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted sx={styles.traceCollapsibleContent}>
@@ -103,7 +107,13 @@
             <a href={`#${frame.file}:${frame.lineNumber}`}>
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+                  <IconPlaceholder
+                    lucide="FileCodeIcon"
+                    tabler="IconFileCode"
+                    hugeicons="File01Icon"
+                    phosphor="FileCodeIcon"
+                    remixicon="RiFileCodeLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {frame.name} in {frame.file}:{frame.lineNumber}
@@ -115,7 +125,13 @@
             <TraceCollapsibleTrigger>
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="LayersIcon" tabler="IconStack2" hugeicons="Layers01Icon" phosphor="StackIcon" remixicon="RiStackLine" />
+                  <IconPlaceholder
+                    lucide="LayersIcon"
+                    tabler="IconStack2"
+                    hugeicons="Layers01Icon"
+                    phosphor="StackIcon"
+                    remixicon="RiStackLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {internalFrames.length} framework frames

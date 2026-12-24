@@ -48,9 +48,12 @@
 </script>
 
 <div sx={page.example}>
-  <Carousel opts={{
-        align: 'start',
-      }} sx={styles.frame12Md}>
+  <Carousel
+    opts={{
+      align: "start",
+    }}
+    sx={styles.frame12Md}
+  >
     <CarouselContent>
       {#each Array.from({ length: 5 }) as _, index (index)}
         <CarouselItem sx={styles.halfThird}>

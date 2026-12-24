@@ -20,7 +20,11 @@
     }),
   }
 
-  const todos: { title: string; description?: string | undefined; done: boolean }[] = [
+  const todos: {
+    title: string
+    description?: string | undefined
+    done: boolean
+  }[] = [
     {
       title: "Write the migration guide",
       description: "Cover the renamed props and the new data attributes.",
@@ -50,17 +54,21 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="ListTodoIcon" tabler="IconChecklist" hugeicons="TaskDone01Icon" phosphor="CheckSquareOffsetIcon" remixicon="RiTaskLine" />
+            <IconPlaceholder
+              lucide="ListTodoIcon"
+              tabler="IconChecklist"
+              hugeicons="TaskDone01Icon"
+              phosphor="CheckSquareOffsetIcon"
+              remixicon="RiTaskLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            {pending.length} to do
-          </TraceTitle>
+          <TraceTitle>{pending.length} to do</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
         <Trace>
           {#each pending as todo (todo.title)}
-            <TodoRow todo={todo} />
+            <TodoRow {todo} />
           {/each}
         </Trace>
       </TraceCollapsibleContent>
@@ -69,17 +77,21 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="ListChecksIcon" tabler="IconListCheck" hugeicons="CheckListIcon" phosphor="ListChecksIcon" remixicon="RiListCheck3" />
+            <IconPlaceholder
+              lucide="ListChecksIcon"
+              tabler="IconListCheck"
+              hugeicons="CheckListIcon"
+              phosphor="ListChecksIcon"
+              remixicon="RiListCheck3"
+            />
           </TraceIcon>
-          <TraceTitle>
-            {completed.length} completed
-          </TraceTitle>
+          <TraceTitle>{completed.length} completed</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
         <Trace>
           {#each completed as todo (todo.title)}
-            <TodoRow todo={todo} />
+            <TodoRow {todo} />
           {/each}
         </Trace>
       </TraceCollapsibleContent>

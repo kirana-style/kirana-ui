@@ -16,17 +16,18 @@
   <Tooltip>
     <TooltipTrigger>
       {#snippet asChild(props)}
-        <span {...props()} class={props().class} style={props().style} sx={styles.span}>
-          <Button variant="outline" disabled>
-            Disabled
-          </Button>
+        <span
+          {...props()}
+          class={props().class}
+          style={props().style}
+          sx={styles.span}
+        >
+          <Button variant="outline" disabled>Disabled</Button>
         </span>
       {/snippet}
     </TooltipTrigger>
     <TooltipContent>
-      <p>
-        This feature is currently unavailable
-      </p>
+      <p>This feature is currently unavailable</p>
     </TooltipContent>
   </Tooltip>
 </div>

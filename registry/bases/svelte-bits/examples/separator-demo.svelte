@@ -14,7 +14,11 @@
       fontSize: fontSize.sm,
       lineHeight: lineHeight.sm,
     }),
-    heading: css({ display: "flex", flexDirection: "column", gap: space["1.5"] }),
+    heading: css({
+      display: "flex",
+      flexDirection: "column",
+      gap: space["1.5"],
+    }),
     title: css({ lineHeight: 1, fontWeight: fontWeight.medium }),
     muted: css({ color: theme.mutedForeground }),
   }
@@ -23,16 +27,13 @@
 <div sx={page.example}>
   <div sx={styles.root}>
     <div sx={styles.heading}>
-      <div sx={styles.title}>
-        shadcn/ui
-      </div>
-      <div sx={styles.muted}>
-        The Foundation for your Design System
-      </div>
+      <div sx={styles.title}>shadcn/ui</div>
+      <div sx={styles.muted}>The Foundation for your Design System</div>
     </div>
     <Separator />
     <div>
-      A set of beautifully designed components that you can customize, extend, and build on.
+      A set of beautifully designed components that you can customize, extend,
+      and build on.
     </div>
   </div>
 </div>

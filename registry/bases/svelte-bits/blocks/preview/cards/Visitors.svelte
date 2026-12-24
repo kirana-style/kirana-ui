@@ -61,7 +61,9 @@
   const trendPercent =
     previousVisitors === 0
       ? 0
-      : Math.round(((latestVisitors - previousVisitors) / previousVisitors) * 100)
+      : Math.round(
+          ((latestVisitors - previousVisitors) / previousVisitors) * 100
+        )
 
   const trendPrefix = trendPercent > 0 ? "+" : ""
 
@@ -99,20 +101,23 @@
 
 <Card sx={styles.card}>
   <CardHeader>
-    <CardTitle>
-      Visitors
-    </CardTitle>
-    <CardDescription>
-      Last 6 months
-    </CardDescription>
+    <CardTitle>Visitors</CardTitle>
+    <CardDescription>Last 6 months</CardDescription>
     <CardAction>
-      <Badge variant={trendPercent >= 0 ? 'secondary' : 'destructive'}>
+      <Badge variant={trendPercent >= 0 ? "secondary" : "destructive"}>
         {trendPrefix}{trendPercent}% vs last month
       </Badge>
     </CardAction>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={areaChartConfig} definition={chart} ariaLabel="Desktop visitors, January to June" initialWidth={340} height={192} sx={styles.chartContainer}>
+    <ChartContainer
+      config={areaChartConfig}
+      definition={chart}
+      ariaLabel="Desktop visitors, January to June"
+      initialWidth={340}
+      height={192}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="line" />
       {/snippet}

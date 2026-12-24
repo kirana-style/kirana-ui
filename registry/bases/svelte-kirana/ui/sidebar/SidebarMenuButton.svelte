@@ -21,10 +21,12 @@
     children,
     ...rest
   }: {
-  
     isActive?: boolean | undefined
     /** A label shown beside the button while the sidebar is collapsed to its icons. */
-    tooltip?: string | { children: string; hidden?: boolean | undefined } | undefined
+    tooltip?:
+      | string
+      | { children: string; hidden?: boolean | undefined }
+      | undefined
     variant?: "default" | "outline" | undefined
     size?: "default" | "sm" | "lg" | undefined
     /** `asChild`, as Ark UI's Svelte parts take it: the element given takes the button's props. */
@@ -36,7 +38,8 @@
 
   const ctx = useSidebar()
 
-  const label = $derived.by(() => typeof tooltip === "string" ? { children: tooltip } : tooltip
+  const label = $derived.by(() =>
+    typeof tooltip === "string" ? { children: tooltip } : tooltip
   )
 
   const VARIANTS = { default: null, outline: sidebar.menuButtonOutline }
@@ -53,10 +56,27 @@
 {/snippet}
 
 {#if label}
-  <Tooltip disabled={ctx.state !== 'collapsed' || ctx.isMobile || label.hidden}>
+  <Tooltip disabled={ctx.state !== "collapsed" || ctx.isMobile || label.hidden}>
     <TooltipTrigger>
       {#snippet asChild(props)}
-        <Primitive {...props()} class={props().class} style={props().style} as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} child={child && composed}>
+        <Primitive
+          {...props()}
+          class={props().class}
+          style={props().style}
+          as="button"
+          data-slot="sidebar-menu-button"
+          data-sidebar="menu-button"
+          data-size={size}
+          data-active={isActive ? "" : undefined}
+          {...rest}
+          sx={[
+            sidebar.menuButton,
+            VARIANTS[variant],
+            SIZES[size],
+            className as Sx,
+          ]}
+          child={child && composed}
+        >
           {@render children?.()}
         </Primitive>
       {/snippet}
@@ -66,7 +86,16 @@
     </TooltipContent>
   </Tooltip>
 {:else}
-  <Primitive as="button" data-slot="sidebar-menu-button" data-sidebar="menu-button" data-size={size} data-active={isActive ? '' : undefined} {...rest} sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]} child={child && composed}>
+  <Primitive
+    as="button"
+    data-slot="sidebar-menu-button"
+    data-sidebar="menu-button"
+    data-size={size}
+    data-active={isActive ? "" : undefined}
+    {...rest}
+    sx={[sidebar.menuButton, VARIANTS[variant], SIZES[size], className as Sx]}
+    child={child && composed}
+  >
     {@render children?.()}
   </Primitive>
 {/if}

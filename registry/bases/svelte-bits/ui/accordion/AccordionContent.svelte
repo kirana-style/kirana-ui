@@ -24,7 +24,8 @@
     {#if !props.hidden}
       <div
         {...props}
-        style="--height: var(--bits-accordion-content-height); {props.style ?? ''}"
+        style="--height: var(--bits-accordion-content-height); {props.style ??
+        ''}"
         data-slot="accordion-content"
         sx={[accordion.content, accordion.contentArk]}
       >

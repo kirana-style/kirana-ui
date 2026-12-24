@@ -16,26 +16,42 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Actions
-        </Button>
+        <Button {...props()} variant="outline">Actions</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent>
       <DropdownMenuGroup>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+          <IconPlaceholder
+            lucide="PencilIcon"
+            tabler="IconPencil"
+            hugeicons="EditIcon"
+            phosphor="PencilIcon"
+            remixicon="RiPencilLine"
+          />
           Edit
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="ShareIcon" tabler="IconShare2" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+          <IconPlaceholder
+            lucide="ShareIcon"
+            tabler="IconShare2"
+            hugeicons="Share03Icon"
+            phosphor="ShareIcon"
+            remixicon="RiShareLine"
+          />
           Share
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem variant="destructive">
-          <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+          <IconPlaceholder
+            lucide="TrashIcon"
+            tabler="IconTrash"
+            hugeicons="DeleteIcon"
+            phosphor="TrashIcon"
+            remixicon="RiDeleteBinLine"
+          />
           Delete
         </DropdownMenuItem>
       </DropdownMenuGroup>

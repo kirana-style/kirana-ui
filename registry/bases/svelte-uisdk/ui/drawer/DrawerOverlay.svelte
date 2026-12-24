@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={DrawerBackdrop} slotName="drawer-overlay" tag="div" {...rest} sx={[drawer.overlay, className as Sx]}>
+<UisdkPart
+  part={DrawerBackdrop}
+  slotName="drawer-overlay"
+  tag="div"
+  {...rest}
+  sx={[drawer.overlay, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

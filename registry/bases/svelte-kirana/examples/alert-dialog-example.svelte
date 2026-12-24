@@ -41,27 +41,20 @@
     <AlertDialog>
       <AlertDialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Default
-          </Button>
+          <Button {...props()} variant="outline">Default</Button>
         {/snippet}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            Are you absolutely sure?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your account and remove your data from our servers.
+            This action cannot be undone. This will permanently delete your
+            account and remove your data from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>
-            Cancel
-          </AlertDialogCancel>
-          <AlertDialogAction>
-            Continue
-          </AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -71,27 +64,19 @@
     <AlertDialog>
       <AlertDialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Small
-          </Button>
+          <Button {...props()} variant="outline">Small</Button>
         {/snippet}
       </AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            Allow accessory to connect?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
           <AlertDialogDescription>
             Do you want to allow the USB accessory to connect to this device?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>
-            Don't allow
-          </AlertDialogCancel>
-          <AlertDialogAction>
-            Allow
-          </AlertDialogAction>
+          <AlertDialogCancel>Don't allow</AlertDialogCancel>
+          <AlertDialogAction>Allow</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -101,30 +86,29 @@
     <AlertDialog>
       <AlertDialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Default (Media)
-          </Button>
+          <Button {...props()} variant="outline">Default (Media)</Button>
         {/snippet}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <IconPlaceholder lucide="BluetoothIcon" tabler="IconBluetooth" hugeicons="BluetoothIcon" phosphor="BluetoothIcon" remixicon="RiBluetoothLine" />
+            <IconPlaceholder
+              lucide="BluetoothIcon"
+              tabler="IconBluetooth"
+              hugeicons="BluetoothIcon"
+              phosphor="BluetoothIcon"
+              remixicon="RiBluetoothLine"
+            />
           </AlertDialogMedia>
-          <AlertDialogTitle>
-            Are you absolutely sure?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            This will permanently delete your account and remove your data from our servers.
+            This will permanently delete your account and remove your data from
+            our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>
-            Cancel
-          </AlertDialogCancel>
-          <AlertDialogAction>
-            Continue
-          </AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -134,30 +118,28 @@
     <AlertDialog>
       <AlertDialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Small (Media)
-          </Button>
+          <Button {...props()} variant="outline">Small (Media)</Button>
         {/snippet}
       </AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia>
-            <IconPlaceholder lucide="BluetoothIcon" tabler="IconBluetooth" hugeicons="BluetoothIcon" phosphor="BluetoothIcon" remixicon="RiBluetoothLine" />
+            <IconPlaceholder
+              lucide="BluetoothIcon"
+              tabler="IconBluetooth"
+              hugeicons="BluetoothIcon"
+              phosphor="BluetoothIcon"
+              remixicon="RiBluetoothLine"
+            />
           </AlertDialogMedia>
-          <AlertDialogTitle>
-            Allow accessory to connect?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
           <AlertDialogDescription>
             Do you want to allow the USB accessory to connect to this device?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>
-            Don't allow
-          </AlertDialogCancel>
-          <AlertDialogAction>
-            Allow
-          </AlertDialogAction>
+          <AlertDialogCancel>Don't allow</AlertDialogCancel>
+          <AlertDialogAction>Allow</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -167,34 +149,30 @@
     <AlertDialog>
       <AlertDialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="destructive">
-            Delete Chat
-          </Button>
+          <Button {...props()} variant="destructive">Delete Chat</Button>
         {/snippet}
       </AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia sx={styles.bgDestructive10TextDestr}>
-            <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+            <IconPlaceholder
+              lucide="Trash2Icon"
+              tabler="IconTrash"
+              hugeicons="Delete02Icon"
+              phosphor="TrashIcon"
+              remixicon="RiDeleteBinLine"
+            />
           </AlertDialogMedia>
-          <AlertDialogTitle>
-            Delete chat?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Delete chat?</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete this chat conversation. View
-            <a href="#">
-              Settings
-            </a>
+            <a href="#">Settings</a>
             delete any memories saved during this chat.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="ghost">
-            Cancel
-          </AlertDialogCancel>
-          <AlertDialogAction variant="destructive">
-            Delete
-          </AlertDialogAction>
+          <AlertDialogCancel variant="ghost">Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -204,16 +182,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Alert Dialog Example
-          </DialogTitle>
+          <DialogTitle>Alert Dialog Example</DialogTitle>
           <DialogDescription>
             Click the button below to open an alert dialog.
           </DialogDescription>
@@ -222,27 +196,20 @@
           <AlertDialog>
             <AlertDialogTrigger>
               {#snippet asChild(props)}
-                <Button {...props()}>
-                  Open Alert Dialog
-                </Button>
+                <Button {...props()}>Open Alert Dialog</Button>
               {/snippet}
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
-                <AlertDialogTitle>
-                  Are you absolutely sure?
-                </AlertDialogTitle>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete your account and remove your data from our servers.
+                  This action cannot be undone. This will permanently delete
+                  your account and remove your data from our servers.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>
-                  Cancel
-                </AlertDialogCancel>
-                <AlertDialogAction>
-                  Continue
-                </AlertDialogAction>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Continue</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

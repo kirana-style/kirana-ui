@@ -33,23 +33,29 @@
 
 <Card sx={styles.card} size="sm">
   <CardHeader>
-    <CardTitle>
-      Analytics
-    </CardTitle>
+    <CardTitle>Analytics</CardTitle>
     <CardDescription>
       418.2K Visitors
-      <Badge>
-        +10%
-      </Badge>
+      <Badge>+10%</Badge>
     </CardDescription>
     <CardAction>
-      <Button variant="outline" size="sm">
-        View Analytics
-      </Button>
+      <Button variant="outline" size="sm">View Analytics</Button>
     </CardAction>
   </CardHeader>
-  <svg viewBox="0 0 100 86" preserveAspectRatio="none" sx={styles.svg} role="img" aria-label="Visitor trend">
+  <svg
+    viewBox="0 0 100 86"
+    preserveAspectRatio="none"
+    sx={styles.svg}
+    role="img"
+    aria-label="Visitor trend"
+  >
     <path d={areaPath} fill="currentColor" opacity="0.28"></path>
-    <path d={strokePath} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    <path
+      d={strokePath}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      vector-effect="non-scaling-stroke"
+    ></path>
   </svg>
 </Card>

@@ -28,13 +28,18 @@
   } = $props()
 
   const drawerState = getContext<DrawerState | undefined>(DRAWER)
-  if (!drawerState) throw new Error("DrawerContent must be used within a Drawer.")
+  if (!drawerState)
+    throw new Error("DrawerContent must be used within a Drawer.")
   const options = drawerState.options
   const axis = $derived(
-    options.swipeDirection === "down" || options.swipeDirection === "up" ? "y" : "x"
+    options.swipeDirection === "down" || options.swipeDirection === "up"
+      ? "y"
+      : "x"
   )
   const sign = $derived(
-    options.swipeDirection === "up" || options.swipeDirection === "left" ? -1 : 1
+    options.swipeDirection === "up" || options.swipeDirection === "left"
+      ? -1
+      : 1
   )
 
   let popup = $state<HTMLElement | null>(null)
@@ -70,7 +75,10 @@
   const snapOffset = $derived.by(() => {
     const points = options.snapPoints
     if (!points?.length || !height) return 0
-    return Math.max(0, height - toPixels(points[Math.min(drawerState.snap, points.length - 1)]!))
+    return Math.max(
+      0,
+      height - toPixels(points[Math.min(drawerState.snap, points.length - 1)]!)
+    )
   })
   const progress = $derived.by(() => {
     const size = axis === "y" ? height : width
@@ -102,7 +110,8 @@
     const time = performance.now()
     element.setPointerCapture(event.pointerId)
     const move = (next: PointerEvent) => {
-      const delta = ((vertical ? next.clientY : next.clientX) - start) * direction
+      const delta =
+        ((vertical ? next.clientY : next.clientX) - start) * direction
       swiping = true
       // Toward its edge it follows the pointer; away from it, a quarter as far.
       movement = delta >= 0 ? delta : delta / 4
@@ -111,7 +120,8 @@
       element.removeEventListener("pointermove", move)
       element.removeEventListener("pointerup", end)
       element.removeEventListener("pointercancel", end)
-      const delta = ((vertical ? last.clientY : last.clientX) - start) * direction
+      const delta =
+        ((vertical ? last.clientY : last.clientX) - start) * direction
       const speed = delta / Math.max(1, performance.now() - time)
       const size = vertical ? element.offsetHeight : element.offsetWidth
       swiping = false
@@ -136,7 +146,10 @@
 
 <Dialog.Portal>
   {#if options.modal}
-    <DrawerOverlay data-snap-points={drawerState.hasSnapPoints ? "" : undefined} style={overlayStyle} />
+    <DrawerOverlay
+      data-snap-points={drawerState.hasSnapPoints ? "" : undefined}
+      style={overlayStyle}
+    />
   {/if}
   <!-- Base UI focuses a drawer's popup when it opens, not its first tabbable element (a dialog's):
        a chart or a field inside would take the focus, and with it its focus ring or keyboard tooltip.
@@ -156,7 +169,11 @@
   >
     {#snippet child({ props })}
       <!-- Base UI's viewport around the popup, in the page only while the popup is. -->
-      <div data-slot="drawer-viewport" data-modal={String(options.modal)} sx={drawer.viewport}>
+      <div
+        data-slot="drawer-viewport"
+        data-modal={String(options.modal)}
+        sx={drawer.viewport}
+      >
         <div
           {...props}
           bind:this={popup}
@@ -168,8 +185,12 @@
           data-nested-drawer-open={drawerState.nested ? "" : undefined}
           data-swiping={swiping ? "" : undefined}
           onpointerdown={press}
-          style:--drawer-swipe-movement-x={axis === "x" ? `${sign * movement}px` : "0px"}
-          style:--drawer-swipe-movement-y={axis === "y" ? `${sign * movement}px` : "0px"}
+          style:--drawer-swipe-movement-x={
+            axis === "x" ? `${sign * movement}px` : "0px"
+          }
+          style:--drawer-swipe-movement-y={
+            axis === "y" ? `${sign * movement}px` : "0px"
+          }
           style:--drawer-swipe-progress={String(progress)}
           style:--nested-drawers={String(drawerState.nested)}
           style:--drawer-snap-point-offset={`${snapOffset}px`}

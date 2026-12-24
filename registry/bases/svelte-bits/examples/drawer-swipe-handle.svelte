@@ -37,19 +37,13 @@
   <Drawer showSwipeHandle>
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="secondary">
-          Open Drawer
-        </Button>
+        <Button {...props()} variant="secondary">Open Drawer</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Drawer
-        </DrawerTitle>
-        <DrawerDescription>
-          Drawer with a swipe handle.
-        </DrawerDescription>
+        <DrawerTitle>Drawer</DrawerTitle>
+        <DrawerDescription>Drawer with a swipe handle.</DrawerDescription>
       </DrawerHeader>
       <div sx={styles.flex1P4}>
         <div sx={styles.rounded2XlBgMutedGroupDa}></div>
@@ -57,9 +51,7 @@
       <DrawerFooter>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()}>
-              Close
-            </Button>
+            <Button {...props()}>Close</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

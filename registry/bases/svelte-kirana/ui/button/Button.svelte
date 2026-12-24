@@ -39,7 +39,10 @@
     [attribute: string]: unknown
   } = $props()
 
-  const labels = textLabels("button-label", styleProps(buttonLabel).className ?? "")
+  const labels = textLabels(
+    "button-label",
+    styleProps(buttonLabel).className ?? ""
+  )
 </script>
 
 <!-- `asChild` (Ark UI's, given the props as a function) as the primitive's `child`. -->

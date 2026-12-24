@@ -123,7 +123,8 @@
     transport,
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: ChatMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -139,7 +140,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -155,9 +156,14 @@
             {#if toolsOf(message).length > 0}
               <Trace>
                 {#each toolsOf(message) as part (part.toolCallId)}
-                  <CommandRow part={part} output={getOutput(message, part.toolCallId)} streaming={streaming(message)} defaultOpen={
-                  busy ? undefined : part === toolsOf(message).at(-1)
-                } />
+                  <CommandRow
+                    {part}
+                    output={getOutput(message, part.toolCallId)}
+                    streaming={streaming(message)}
+                    defaultOpen={
+                      busy ? undefined : part === toolsOf(message).at(-1)
+                    }
+                  />
                 {/each}
               </Trace>
             {/if}

@@ -36,13 +36,18 @@
   const matches = (entry: CommandEntry) => {
     const q = query.trim().toLowerCase()
     if (!shouldFilter || !q) return true
-    return [entry.value, ...entry.keywords].some((word) => word.toLowerCase().includes(q))
+    return [entry.value, ...entry.keywords].some((word) =>
+      word.toLowerCase().includes(q)
+    )
   }
   const shown = $derived(entries.filter(matches))
   // Ark's collection holds plain items, the same shape each `CommandItem` hands its `ListboxItem`.
   const collection = $derived(
     createListCollection({
-      items: shown.map((entry) => ({ value: entry.value, disabled: entry.disabled })),
+      items: shown.map((entry) => ({
+        value: entry.value,
+        disabled: entry.disabled,
+      })),
       itemToValue: (item) => item.value,
       itemToString: (item) => item.value,
       isItemDisabled: (item) => !!item.disabled,
@@ -86,12 +91,28 @@
   })
 </script>
 
-<ListboxRoot collection={collection} value={[]} highlightedValue={highlighted ?? undefined} loopFocus onHighlightChange={
-      (d: { highlightedValue: string | null }) =>
-        (highlighted = d.highlightedValue)
-    } onSelect={(d: { value: string }) => select(d.value)}>
+<ListboxRoot
+  {collection}
+  value={[]}
+  highlightedValue={highlighted ?? undefined}
+  loopFocus
+  onHighlightChange={(d: { highlightedValue: string | null }) =>
+    (highlighted = d.highlightedValue)
+  }
+  onSelect={(d: { value: string }) => select(d.value)}
+>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="command" {...{ "cmdk-root": "" }} tabindex="-1" dir={dir} {...rest} sx={[command.root, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="command"
+      {...{ "cmdk-root": "" }}
+      tabindex="-1"
+      {dir}
+      {...rest}
+      sx={[command.root, className as Sx]}
+    >
       {@render children?.()}
     </div>
   {/snippet}

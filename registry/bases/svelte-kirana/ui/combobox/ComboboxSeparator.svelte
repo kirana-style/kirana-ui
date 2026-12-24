@@ -17,4 +17,8 @@
   } = $props()
 </script>
 
-<Combobox.Separator data-slot="combobox-separator" {...rest} sx={[menuSeparator, className as Sx]} />
+<Combobox.Separator
+  data-slot="combobox-separator"
+  {...rest}
+  sx={[menuSeparator, className as Sx]}
+/>

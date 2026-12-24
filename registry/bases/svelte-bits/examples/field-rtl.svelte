@@ -132,7 +132,8 @@
         month11: "١١",
         month12: "١٢",
         billingAddress: "عنوان الفوترة",
-        billingAddressDescription: "عنوان الفوترة المرتبط بطريقة الدفع الخاصة بك",
+        billingAddressDescription:
+          "عنوان الفوترة المرتبط بطريقة الدفع الخاصة بك",
         sameAsShipping: "نفس عنوان الشحن",
         comments: "تعليقات",
         commentsPlaceholder: "أضف أي تعليقات إضافية",
@@ -201,13 +202,21 @@
                 <FieldLabel for="checkout-7j9-card-name-43j-rtl">
                   {translation.t.nameOnCard}
                 </FieldLabel>
-                <Input id="checkout-7j9-card-name-43j-rtl" placeholder="Evil Rabbit" required />
+                <Input
+                  id="checkout-7j9-card-name-43j-rtl"
+                  placeholder="Evil Rabbit"
+                  required
+                />
               </Field>
               <Field>
                 <FieldLabel for="checkout-7j9-card-number-uw1-rtl">
                   {translation.t.cardNumber}
                 </FieldLabel>
-                <Input id="checkout-7j9-card-number-uw1-rtl" placeholder="1234 5678 9012 3456" required />
+                <Input
+                  id="checkout-7j9-card-number-uw1-rtl"
+                  placeholder="1234 5678 9012 3456"
+                  required
+                />
                 <FieldDescription>
                   {translation.t.cardNumberDescription}
                 </FieldDescription>
@@ -270,8 +279,14 @@
             </FieldDescription>
             <FieldGroup>
               <Field orientation="horizontal">
-                <Checkbox id="checkout-7j9-same-as-shipping-wgm-rtl" defaultChecked />
-                <FieldLabel for="checkout-7j9-same-as-shipping-wgm-rtl" sx={styles.fieldLabel}>
+                <Checkbox
+                  id="checkout-7j9-same-as-shipping-wgm-rtl"
+                  defaultChecked
+                />
+                <FieldLabel
+                  for="checkout-7j9-same-as-shipping-wgm-rtl"
+                  sx={styles.fieldLabel}
+                >
                   {translation.t.sameAsShipping}
                 </FieldLabel>
               </Field>
@@ -283,7 +298,11 @@
                 <FieldLabel for="checkout-7j9-optional-comments-rtl">
                   {translation.t.comments}
                 </FieldLabel>
-                <Textarea id="checkout-7j9-optional-comments-rtl" placeholder={translation.t.commentsPlaceholder} sx={styles.textarea} />
+                <Textarea
+                  id="checkout-7j9-optional-comments-rtl"
+                  placeholder={translation.t.commentsPlaceholder}
+                  sx={styles.textarea}
+                />
               </Field>
             </FieldGroup>
           </FieldSet>

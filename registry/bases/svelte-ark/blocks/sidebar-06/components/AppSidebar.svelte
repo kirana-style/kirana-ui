@@ -196,15 +196,18 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="GalleryVerticalEndIcon"
+                  tabler="IconLayoutRows"
+                  hugeicons="LayoutBottomIcon"
+                  phosphor="RowsIcon"
+                  remixicon="RiGalleryLine"
+                  sx={styles.icon}
+                />
               </div>
               <div sx={styles.div2}>
-                <span sx={styles.appSidebarSpan}>
-                  Documentation
-                </span>
-                <span>
-                  v1.0.0
-                </span>
+                <span sx={styles.appSidebarSpan}>Documentation</span>
+                <span>v1.0.0</span>
               </div>
             </a>
           {/snippet}

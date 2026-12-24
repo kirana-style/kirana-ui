@@ -48,18 +48,22 @@
       : String(item)
 
   setItems(() => items ?? [])
-  const anchors = $state<ComboboxAnchors>({ chips: null, input: null, trigger: null })
+  const anchors = $state<ComboboxAnchors>({
+    chips: null,
+    input: null,
+    trigger: null,
+  })
   setAnchors(anchors)
 </script>
 
 <Combobox
   container={popupContainer()}
   itemToLabel={itemToStringLabel ?? labelOf}
-  {...(itemToStringValue === undefined ? {} : { itemToValue: itemToStringValue })}
+  {...itemToStringValue === undefined ? {} : { itemToValue: itemToStringValue }}
   {value}
-  {...(multiple === undefined ? {} : { multiple })}
-  {...(autoHighlight === undefined ? {} : { autoHighlight })}
-  {...(disabled === undefined ? {} : { disabled })}
+  {...multiple === undefined ? {} : { multiple }}
+  {...autoHighlight === undefined ? {} : { autoHighlight }}
+  {...disabled === undefined ? {} : { disabled }}
   {...rest}
   onValueChange={(next: unknown) => {
     value = next

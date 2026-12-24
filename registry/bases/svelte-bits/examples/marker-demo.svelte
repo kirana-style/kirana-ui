@@ -23,32 +23,36 @@
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker>
       <MarkerIcon>
-        <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+        <IconPlaceholder
+          lucide="GitBranchIcon"
+          tabler="IconGitBranch"
+          hugeicons="GitBranchIcon"
+          phosphor="GitBranchIcon"
+          remixicon="RiGitBranchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Switched to a new branch
-      </MarkerContent>
+      <MarkerContent>Switched to a new branch</MarkerContent>
     </Marker>
     <Marker role="status">
       <MarkerIcon>
         <Spinner />
       </MarkerIcon>
-      <MarkerContent sx={shimmer}>
-        Thinking...
-      </MarkerContent>
+      <MarkerContent sx={shimmer}>Thinking...</MarkerContent>
     </Marker>
     <Marker variant="separator">
-      <MarkerContent>
-        Conversation compacted
-      </MarkerContent>
+      <MarkerContent>Conversation compacted</MarkerContent>
     </Marker>
     <Marker>
       <MarkerIcon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Explored 4 files
-      </MarkerContent>
+      <MarkerContent>Explored 4 files</MarkerContent>
     </Marker>
   </div>
 </div>

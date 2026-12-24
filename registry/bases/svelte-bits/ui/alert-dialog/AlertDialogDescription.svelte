@@ -18,7 +18,11 @@
   } = $props()
 </script>
 
-<AlertDialog.Description data-slot="alert-dialog-description" {...rest} sx={[alertDialog.description, className as Sx]}>
+<AlertDialog.Description
+  data-slot="alert-dialog-description"
+  {...rest}
+  sx={[alertDialog.description, className as Sx]}
+>
   {#snippet child({ props })}
     <p {...props}>
       {@render children?.()}

@@ -23,7 +23,15 @@
 <!-- A span, as Base UI's avatar. -->
 <AvatarRoot>
   {#snippet asChild(props)}
-    <span {...props()} class={props().class} style={props().style} data-slot="avatar" data-size={size} {...rest} sx={[avatar.root, className as Sx]}>
+    <span
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="avatar"
+      data-size={size}
+      {...rest}
+      sx={[avatar.root, className as Sx]}
+    >
       {@render children?.()}
     </span>
   {/snippet}

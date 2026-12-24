@@ -42,7 +42,12 @@
       <FieldLabel for="input-rtl-api-key">
         {translation.t.apiKey}
       </FieldLabel>
-      <Input id="input-rtl-api-key" type="password" placeholder={translation.t.placeholder} dir={translation.dir} />
+      <Input
+        id="input-rtl-api-key"
+        type="password"
+        placeholder={translation.t.placeholder}
+        dir={translation.dir}
+      />
       <FieldDescription>
         {translation.t.description}
       </FieldDescription>

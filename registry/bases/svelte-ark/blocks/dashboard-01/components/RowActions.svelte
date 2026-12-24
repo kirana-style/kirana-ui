@@ -25,27 +25,30 @@
 <DropdownMenu {...rest} sx={className as Sx}>
   <DropdownMenuTrigger>
     {#snippet asChild(props)}
-      <Button {...props()} class={props().class} style={props().style} variant="ghost" sx={styles.button} size="icon">
-        <IconPlaceholder lucide="EllipsisVerticalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeVerticalIcon" remixicon="RiMore2Line" />
-        <span sx={styles.span}>
-          Open menu
-        </span>
+      <Button
+        {...props()}
+        class={props().class}
+        style={props().style}
+        variant="ghost"
+        sx={styles.button}
+        size="icon"
+      >
+        <IconPlaceholder
+          lucide="EllipsisVerticalIcon"
+          tabler="IconDotsVertical"
+          hugeicons="MoreVerticalCircle01Icon"
+          phosphor="DotsThreeVerticalIcon"
+          remixicon="RiMore2Line"
+        />
+        <span sx={styles.span}>Open menu</span>
       </Button>
     {/snippet}
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end" sx={styles.dropdownMenuContent}>
-    <DropdownMenuItem>
-      Edit
-    </DropdownMenuItem>
-    <DropdownMenuItem>
-      Make a copy
-    </DropdownMenuItem>
-    <DropdownMenuItem>
-      Favorite
-    </DropdownMenuItem>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuItem>Make a copy</DropdownMenuItem>
+    <DropdownMenuItem>Favorite</DropdownMenuItem>
     <DropdownMenuSeparator />
-    <DropdownMenuItem variant="destructive">
-      Delete
-    </DropdownMenuItem>
+    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>

@@ -9,7 +9,8 @@
   import { marker } from "../../../../styles/marker.styles"
 
   let {
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -24,6 +25,13 @@
   type MarkerVariants = NonNullable<Parameters<typeof marker.root>[0]>
 </script>
 
-<Ark as="div" data-slot="marker" data-variant={variant} {...rest} sx={[marker.scope, marker.root({ variant }), className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="div"
+  data-slot="marker"
+  data-variant={variant}
+  {...rest}
+  sx={[marker.scope, marker.root({ variant }), className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

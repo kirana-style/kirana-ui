@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<DropdownMenu.Group data-slot="dropdown-menu-group" {...rest} sx={className as Sx}>
+<DropdownMenu.Group
+  data-slot="dropdown-menu-group"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DropdownMenu.Group>

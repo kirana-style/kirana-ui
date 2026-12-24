@@ -28,18 +28,31 @@
     kirana: () => import("@workspace/registry/bases/svelte-kirana/previews.ts"),
   }
 
-  setContext<IconLibraryContext>(ICON_LIBRARY, () => design.current.system.iconLibrary)
+  setContext<IconLibraryContext>(
+    ICON_LIBRARY,
+    () => design.current.system.iconLibrary
+  )
   // A right-to-left demo's language, from `?lang=` and the docs page's selector, under each base's
   // own key.
-  for (const key of [ARK_LANGUAGE, BITS_LANGUAGE, KIRANA_LANGUAGE, UISDK_LANGUAGE])
+  for (const key of [
+    ARK_LANGUAGE,
+    BITS_LANGUAGE,
+    KIRANA_LANGUAGE,
+    UISDK_LANGUAGE,
+  ])
     setContext<LanguageContext>(key, () => design.current.options.language)
 
   /**
    * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana Primitives'), the showcase
    * and `/create`'s charts; anything else lists them.
    */
-  const route = location.pathname.match(/\/(ark|bits|uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/)
-  const base = route?.[1] ?? location.pathname.match(/\/(ark|bits|uisdk|kirana)\/?$/)?.[1] ?? "ark"
+  const route = location.pathname.match(
+    /\/(ark|bits|uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/
+  )
+  const base =
+    route?.[1] ??
+    location.pathname.match(/\/(ark|bits|uisdk|kirana)\/?$/)?.[1] ??
+    "ark"
   const item = route?.[2]
   // The base's map, then the page's item from it, loaded only on its own page.
   const previews =
@@ -74,21 +87,33 @@
       {/await}
       <!-- Sonner's toaster, as upstream's site mounts it on every page (`top-center`): loaded after
            the page, since only the items that call `toast()` need it. -->
-      {#await base === "bits" ? import("@workspace/registry/bases/svelte-bits/ui/sonner/Toaster.svelte") : base === "uisdk" ? import("@workspace/registry/bases/svelte-uisdk/ui/sonner/Toaster.svelte") : import("@workspace/registry/bases/svelte-ark/ui/sonner/Toaster.svelte") then toaster}
+      {#await
+        base === "bits"
+          ? import("@workspace/registry/bases/svelte-bits/ui/sonner/Toaster.svelte")
+          : base === "uisdk"
+            ? import("@workspace/registry/bases/svelte-uisdk/ui/sonner/Toaster.svelte")
+            : import("@workspace/registry/bases/svelte-ark/ui/sonner/Toaster.svelte") then toaster
+      }
         <toaster.default position="top-center" />
       {/await}
       <!-- The toast's toaster (Ark UI's or ui-sdk's), as React's preview mounts Base UI's beside every
            item. Bits UI has no toast. -->
       {#if base === "ark"}
-        {#await import("@workspace/registry/bases/svelte-ark/ui/toast/Toaster.svelte") then toaster}
+        {#await
+          import("@workspace/registry/bases/svelte-ark/ui/toast/Toaster.svelte") then toaster
+        }
           <toaster.default />
         {/await}
       {:else if base === "uisdk"}
-        {#await import("@workspace/registry/bases/svelte-uisdk/ui/toast/Toaster.svelte") then toaster}
+        {#await
+          import("@workspace/registry/bases/svelte-uisdk/ui/toast/Toaster.svelte") then toaster
+        }
           <toaster.default />
         {/await}
       {:else if base === "kirana"}
-        {#await import("@workspace/registry/bases/svelte-kirana/ui/toast/Toaster.svelte") then toaster}
+        {#await
+          import("@workspace/registry/bases/svelte-kirana/ui/toast/Toaster.svelte") then toaster
+        }
           <toaster.default />
         {/await}
       {/if}

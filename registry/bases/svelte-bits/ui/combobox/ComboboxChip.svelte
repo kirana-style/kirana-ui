@@ -8,7 +8,8 @@
   import { useCombobox } from "./context"
 
   let {
-    showRemove = true, value,
+    showRemove = true,
+    value,
     class: className,
     children,
     ...rest
@@ -27,8 +28,23 @@
 <div data-slot="combobox-chip" {...rest} class={className} sx={combobox.chip}>
   {@render children?.()}
   {#if showRemove}
-    <Button data-slot="combobox-chip-remove" variant="ghost" size="icon-xs" tabindex="-1" sx={combobox.chipRemove} onclick={() => { ctx.remove(value) }}>
-      <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+    <Button
+      data-slot="combobox-chip-remove"
+      variant="ghost"
+      size="icon-xs"
+      tabindex="-1"
+      sx={combobox.chipRemove}
+      onclick={() => {
+        ctx.remove(value)
+      }}
+    >
+      <IconPlaceholder
+        lucide="XIcon"
+        tabler="IconX"
+        hugeicons="Cancel01Icon"
+        phosphor="XIcon"
+        remixicon="RiCloseLine"
+      />
     </Button>
   {/if}
 </div>

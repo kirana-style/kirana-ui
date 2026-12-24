@@ -39,38 +39,38 @@
       <SheetTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="FolderSearchIcon" tabler="IconFolderSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+            <IconPlaceholder
+              lucide="FolderSearchIcon"
+              tabler="IconFolderSearch"
+              hugeicons="SearchIcon"
+              phosphor="MagnifyingGlassIcon"
+              remixicon="RiSearchLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Explored 4 files
-          </TraceTitle>
+          <TraceTitle>Explored 4 files</TraceTitle>
           <TraceIcon>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+            />
           </TraceIcon>
         </TraceLine>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>
-            Explored 4 files
-          </SheetTitle>
+          <SheetTitle>Explored 4 files</SheetTitle>
           <SheetDescription>
             Files read while preparing the response.
           </SheetDescription>
         </SheetHeader>
         <ul sx={styles.flexFlexColGap2Px6FontMo}>
-          <li>
-            apps/v4/lib/docs.ts
-          </li>
-          <li>
-            apps/v4/lib/components.ts
-          </li>
-          <li>
-            apps/v4/next.config.mjs
-          </li>
-          <li>
-            apps/v4/package.json
-          </li>
+          <li>apps/v4/lib/docs.ts</li>
+          <li>apps/v4/lib/components.ts</li>
+          <li>apps/v4/next.config.mjs</li>
+          <li>apps/v4/package.json</li>
         </ul>
       </SheetContent>
     </Sheet>

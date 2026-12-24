@@ -26,7 +26,12 @@
 <Portal>
   <AlertDialogOverlay />
   <Dialog.Positioner>
-    <DialogContent data-slot="alert-dialog-content" data-size={size} {...rest} sx={[modalMotion, alertDialog.content, className as Sx]}>
+    <DialogContent
+      data-slot="alert-dialog-content"
+      data-size={size}
+      {...rest}
+      sx={[modalMotion, alertDialog.content, className as Sx]}
+    >
       {@render children?.()}
     </DialogContent>
   </Dialog.Positioner>

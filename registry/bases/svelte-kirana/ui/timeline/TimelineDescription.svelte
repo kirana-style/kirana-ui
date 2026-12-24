@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<p data-slot="timeline-description" {...rest} class={className} sx={timeline.description}>
+<p
+  data-slot="timeline-description"
+  {...rest}
+  class={className}
+  sx={timeline.description}
+>
   {@render children?.()}
 </p>

@@ -17,4 +17,9 @@
   } = $props()
 </script>
 
-<Separator data-slot="separator" {orientation} {...rest} sx={[separator, className as Sx]} />
+<Separator
+  data-slot="separator"
+  {orientation}
+  {...rest}
+  sx={[separator, className as Sx]}
+/>

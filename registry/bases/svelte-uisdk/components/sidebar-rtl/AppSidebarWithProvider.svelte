@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { useTranslation } from "../../components/language-selector"
   import type { Translations } from "../../components/language-selector"
   import { DirectionProvider } from "../../ui/direction"

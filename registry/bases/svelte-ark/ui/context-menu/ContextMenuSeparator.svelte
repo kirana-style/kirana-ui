@@ -18,6 +18,13 @@
 <!-- A div, as Base UI's separator; Ark's is an `hr`. -->
 <MenuSeparator>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="context-menu-separator" {...rest} sx={[menuSeparator, className as Sx]}></div>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="context-menu-separator"
+      {...rest}
+      sx={[menuSeparator, className as Sx]}
+    ></div>
   {/snippet}
 </MenuSeparator>

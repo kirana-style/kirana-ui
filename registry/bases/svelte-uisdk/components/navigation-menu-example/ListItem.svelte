@@ -14,7 +14,8 @@
   import { theme } from "../../../../core/tokens"
 
   let {
-    title, href,
+    title,
+    href,
     class: className,
     children,
     ...rest
@@ -62,7 +63,7 @@
 <li {...rest} class={className}>
   <NavigationMenuLink>
     {#snippet asChild(props)}
-      <a {...props()} href={href}>
+      <a {...props()} {href}>
         <div sx={styles.listItem}>
           <div sx={styles.title}>
             {title}

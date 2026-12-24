@@ -21,12 +21,16 @@
   }: {
     defaultChecked?: boolean | undefined
     checked?: boolean | "indeterminate" | undefined
-    onCheckedChange?: ((details: { checked: boolean | "indeterminate" }) => void) | undefined
+    onCheckedChange?:
+      | ((details: { checked: boolean | "indeterminate" }) => void)
+      | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
-  let own = $state<boolean | "indeterminate">(untrack(() => defaultChecked ?? false))
+  let own = $state<boolean | "indeterminate">(
+    untrack(() => defaultChecked ?? false)
+  )
   const current = $derived(checked ?? own)
 </script>
 
@@ -42,6 +46,12 @@
   sx={[checkbox.root, className as Sx]}
 >
   <Checkbox.Indicator data-slot="checkbox-indicator" sx={checkbox.indicator}>
-    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+    <IconPlaceholder
+      lucide="CheckIcon"
+      tabler="IconCheck"
+      hugeicons="Tick02Icon"
+      phosphor="CheckIcon"
+      remixicon="RiCheckLine"
+    />
   </Checkbox.Indicator>
 </Checkbox.Root>

@@ -71,9 +71,7 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Account Access
-    </CardTitle>
+    <CardTitle>Account Access</CardTitle>
     <CardDescription>
       Update your credentials or re-authenticate.
     </CardDescription>
@@ -81,44 +79,64 @@
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="email-address">
-          Email Address
-        </FieldLabel>
-        <Input id="email-address" type="email" placeholder="artist@studio.inc" />
+        <FieldLabel for="email-address">Email Address</FieldLabel>
+        <Input
+          id="email-address"
+          type="email"
+          placeholder="artist@studio.inc"
+        />
       </Field>
       <Field>
         <div sx={styles.div}>
-          <FieldLabel for="current-password">
-            Current Password
-          </FieldLabel>
-          <a href="#" sx={styles.a}>
-            Forgot?
-          </a>
+          <FieldLabel for="current-password">Current Password</FieldLabel>
+          <a href="#" sx={styles.a}>Forgot?</a>
         </div>
-        <Input id="current-password" type="password" placeholder="••••••••••••••••••••••••" />
+        <Input
+          id="current-password"
+          type="password"
+          placeholder="••••••••••••••••••••••••"
+        />
       </Field>
     </FieldGroup>
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
     <Button sx={styles.button}>
-      <IconPlaceholder lucide="LockIcon" tabler="IconLock" hugeicons="SquareLock02Icon" phosphor="LockKeyIcon" remixicon="RiLockLine" />
+      <IconPlaceholder
+        lucide="LockIcon"
+        tabler="IconLock"
+        hugeicons="SquareLock02Icon"
+        phosphor="LockKeyIcon"
+        remixicon="RiLockLine"
+      />
       Update Security
     </Button>
     <Item variant="muted">
       {#snippet asChild(props)}
         <a {...props()} href="#">
           <ItemMedia variant="icon">
-            <IconPlaceholder lucide="AlertCircleIcon" tabler="IconAlertCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="AlertCircleIcon"
+              tabler="IconAlertCircle"
+              hugeicons="AlertCircleIcon"
+              phosphor="WarningCircleIcon"
+              remixicon="RiErrorWarningLine"
+              sx={styles.icon}
+            />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>
-              Danger Zone
-            </ItemTitle>
+            <ItemTitle>Danger Zone</ItemTitle>
             <ItemDescription sx={styles.itemDescription}>
               Archive account and remove catalog
             </ItemDescription>
           </ItemContent>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={styles.icon2}
+          />
         </a>
       {/snippet}
     </Item>

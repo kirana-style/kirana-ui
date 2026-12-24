@@ -72,41 +72,51 @@
     <Tooltip>
       <TooltipTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.tooltipBasicButton}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.tooltipBasicButton}
+          >
             Show Tooltip
           </Button>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
-        <p>
-          Add to library
-        </p>
+        <p>Add to library</p>
       </TooltipContent>
     </Tooltip>
   </Example>
   <!-- TooltipSides -->
   <Example title="Sides">
     <div sx={styles.tooltipSidesDiv}>
-      {#each [
-            'inline-start',
-            'left',
-            'top',
-            'bottom',
-            'right',
-            'inline-end',
-          ] as const as side (side)}
+      {#each
+        [
+          "inline-start",
+          "left",
+          "top",
+          "bottom",
+          "right",
+          "inline-end",
+        ] as const as side (side)
+      }
         <Tooltip>
           <TooltipTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.tooltipSidesButton}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.tooltipSidesButton}
+              >
                 {side.replace("-", " ")}
               </Button>
             {/snippet}
           </TooltipTrigger>
-          <TooltipContent side={side}>
-            <p>
-              Add to library
-            </p>
+          <TooltipContent {side}>
+            <p>Add to library</p>
           </TooltipContent>
         </Tooltip>
       {/each}
@@ -118,17 +128,19 @@
       <TooltipTrigger>
         {#snippet asChild(props)}
           <Button {...props()} variant="ghost" size="icon">
-            <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
-            <span sx={styles.tooltipWithIconSpan}>
-              Info
-            </span>
+            <IconPlaceholder
+              lucide="InfoIcon"
+              tabler="IconInfoCircle"
+              hugeicons="AlertCircleIcon"
+              phosphor="InfoIcon"
+              remixicon="RiInformationLine"
+            />
+            <span sx={styles.tooltipWithIconSpan}>Info</span>
           </Button>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
-        <p>
-          Additional information
-        </p>
+        <p>Additional information</p>
       </TooltipContent>
     </Tooltip>
   </Example>
@@ -137,13 +149,20 @@
     <Tooltip>
       <TooltipTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.tooltipLongContentButton}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.tooltipLongContentButton}
+          >
             Show Tooltip
           </Button>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
-        To learn more about how this works, check out the docs. If you have any questions, please reach out to us.
+        To learn more about how this works, check out the docs. If you have any
+        questions, please reach out to us.
       </TooltipContent>
     </Tooltip>
   </Example>
@@ -152,17 +171,18 @@
     <Tooltip>
       <TooltipTrigger>
         {#snippet asChild(props)}
-          <span {...props()} class={props().class} style={props().style} sx={styles.tooltipDisabledSpan}>
-            <Button variant="outline" disabled>
-              Disabled
-            </Button>
+          <span
+            {...props()}
+            class={props().class}
+            style={props().style}
+            sx={styles.tooltipDisabledSpan}
+          >
+            <Button variant="outline" disabled>Disabled</Button>
           </span>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
-        <p>
-          This feature is currently unavailable
-        </p>
+        <p>This feature is currently unavailable</p>
       </TooltipContent>
     </Tooltip>
   </Example>
@@ -172,15 +192,19 @@
       <TooltipTrigger>
         {#snippet asChild(props)}
           <Button {...props()} variant="outline" size="icon-sm">
-            <IconPlaceholder lucide="SaveIcon" tabler="IconDeviceFloppy" hugeicons="FloppyDiskIcon" phosphor="FloppyDiskIcon" remixicon="RiSaveLine" />
+            <IconPlaceholder
+              lucide="SaveIcon"
+              tabler="IconDeviceFloppy"
+              hugeicons="FloppyDiskIcon"
+              phosphor="FloppyDiskIcon"
+              remixicon="RiSaveLine"
+            />
           </Button>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
         Save Changes
-        <Kbd>
-          S
-        </Kbd>
+        <Kbd>S</Kbd>
       </TooltipContent>
     </Tooltip>
   </Example>
@@ -189,15 +213,20 @@
     <Tooltip>
       <TooltipTrigger>
         {#snippet asChild(props)}
-          <a {...props()} class={props().class} style={props().style} href="#" sx={styles.tooltipOnLinkA} onclick={(e) => e.preventDefault()}>
+          <a
+            {...props()}
+            class={props().class}
+            style={props().style}
+            href="#"
+            sx={styles.tooltipOnLinkA}
+            onclick={(e) => e.preventDefault()}
+          >
             Learn more
           </a>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
-        <p>
-          Click to read the documentation
-        </p>
+        <p>Click to read the documentation</p>
       </TooltipContent>
     </Tooltip>
   </Example>
@@ -206,19 +235,21 @@
     <Tooltip>
       <TooltipTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.tooltipFormattedButton}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.tooltipFormattedButton}
+          >
             Status
           </Button>
         {/snippet}
       </TooltipTrigger>
       <TooltipContent>
         <div sx={styles.tooltipFormattedDiv}>
-          <p sx={styles.tooltipFormattedP}>
-            Active
-          </p>
-          <p sx={styles.tooltipFormattedP2}>
-            Last updated 2 hours ago
-          </p>
+          <p sx={styles.tooltipFormattedP}>Active</p>
+          <p sx={styles.tooltipFormattedP2}>Last updated 2 hours ago</p>
         </div>
       </TooltipContent>
     </Tooltip>

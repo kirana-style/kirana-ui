@@ -37,43 +37,46 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.narrow}>
     <Field>
-      <FieldLabel for="block-start-input">
-        Input
-      </FieldLabel>
+      <FieldLabel for="block-start-input">Input</FieldLabel>
       <InputGroup sx={styles.hAuto}>
         <InputGroupInput id="block-start-input" placeholder="Enter your name" />
         <InputGroupAddon align="block-start">
-          <InputGroupText>
-            Full Name
-          </InputGroupText>
+          <InputGroupText>Full Name</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>
-        Header positioned above the input.
-      </FieldDescription>
+      <FieldDescription>Header positioned above the input.</FieldDescription>
     </Field>
     <Field>
-      <FieldLabel for="block-start-textarea">
-        Textarea
-      </FieldLabel>
+      <FieldLabel for="block-start-textarea">Textarea</FieldLabel>
       <InputGroup>
-        <InputGroupTextarea id="block-start-textarea" placeholder="console.log('Hello, world!');" sx={styles.fontMonoTextSm} />
+        <InputGroupTextarea
+          id="block-start-textarea"
+          placeholder="console.log('Hello, world!');"
+          sx={styles.fontMonoTextSm}
+        />
         <InputGroupAddon align="block-start">
-          <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" sx={styles.textMutedForeground} />
-          <InputGroupText sx={styles.fontMono}>
-            script.js
-          </InputGroupText>
+          <IconPlaceholder
+            lucide="FileCodeIcon"
+            tabler="IconFileCode"
+            hugeicons="File01Icon"
+            phosphor="FileCodeIcon"
+            remixicon="RiFileCodeLine"
+            sx={styles.textMutedForeground}
+          />
+          <InputGroupText sx={styles.fontMono}>script.js</InputGroupText>
           <InputGroupButton size="icon-xs" sx={styles.mlAuto}>
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
-            <span sx={visuallyHidden}>
-              Copy
-            </span>
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
+            <span sx={visuallyHidden}>Copy</span>
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>
-        Header positioned above the textarea.
-      </FieldDescription>
+      <FieldDescription>Header positioned above the textarea.</FieldDescription>
     </Field>
   </FieldGroup>
 </div>

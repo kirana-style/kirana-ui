@@ -14,4 +14,10 @@
   } = $props()
 </script>
 
-<div role="separator" data-slot="select-separator" {...rest} class={className} sx={[menuSeparator, select.separator]}></div>
+<div
+  role="separator"
+  data-slot="select-separator"
+  {...rest}
+  class={className}
+  sx={[menuSeparator, select.separator]}
+></div>

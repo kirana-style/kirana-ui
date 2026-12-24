@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<DropdownMenu.GroupHeading data-slot="dropdown-menu-label" data-inset={inset || undefined} {...rest} sx={[menuLabel, menuLabelWeight, className as Sx]}>
+<DropdownMenu.GroupHeading
+  data-slot="dropdown-menu-label"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuLabel, menuLabelWeight, className as Sx]}
+>
   {@render children?.()}
 </DropdownMenu.GroupHeading>

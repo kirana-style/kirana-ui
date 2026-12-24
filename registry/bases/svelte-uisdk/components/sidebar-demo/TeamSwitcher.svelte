@@ -28,18 +28,18 @@
   } from "../../../../core/scales"
 
   let {
-    teams
+    teams,
   }: {
     teams: {
-    name: string
-    logo: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
-    plan: string
+      name: string
+      logo: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
+      plan: string
     }[]
   } = $props()
 
@@ -143,15 +143,39 @@
       <DropdownMenu>
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
-            <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.teamSwitcherSidebarMenuButton}>
+            <SidebarMenuButton
+              {...props()}
+              class={props().class}
+              style={props().style}
+              size="lg"
+              sx={styles.teamSwitcherSidebarMenuButton}
+            >
               <div sx={styles.teamSwitcherDiv}>
                 {#if activeTeam.logo}
                   {#if activeTeam.logo.lucide === "GalleryVerticalEndIcon"}
-                    <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" />
+                    <IconPlaceholder
+                      lucide="GalleryVerticalEndIcon"
+                      tabler="IconLayoutRows"
+                      hugeicons="LayoutBottomIcon"
+                      phosphor="RowsIcon"
+                      remixicon="RiGalleryLine"
+                    />
                   {:else if activeTeam.logo.lucide === "AudioWaveformIcon"}
-                    <IconPlaceholder lucide="AudioWaveformIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                    <IconPlaceholder
+                      lucide="AudioWaveformIcon"
+                      tabler="IconWaveSine"
+                      hugeicons="AudioWave01Icon"
+                      phosphor="WaveformIcon"
+                      remixicon="RiPulseLine"
+                    />
                   {:else if activeTeam.logo.lucide === "CommandIcon"}
-                    <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                    <IconPlaceholder
+                      lucide="CommandIcon"
+                      tabler="IconInnerShadowTop"
+                      hugeicons="CommandIcon"
+                      phosphor="CommandIcon"
+                      remixicon="RiCommandLine"
+                    />
                   {/if}
                 {/if}
               </div>
@@ -163,32 +187,63 @@
                   {activeTeam.plan}
                 </span>
               </div>
-              <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.teamSwitcherIconPlaceholder} />
+              <IconPlaceholder
+                lucide="ChevronsUpDownIcon"
+                tabler="IconSelector"
+                hugeicons="UnfoldMoreIcon"
+                phosphor="CaretUpDownIcon"
+                remixicon="RiArrowUpDownLine"
+                sx={styles.teamSwitcherIconPlaceholder}
+              />
             </SidebarMenuButton>
           {/snippet}
         </DropdownMenuTrigger>
-        <DropdownMenuContent sx={styles.teamSwitcherDropdownMenuContent} align="start" side={ctx.isMobile ? 'bottom' : 'right'} sideOffset={4}>
+        <DropdownMenuContent
+          sx={styles.teamSwitcherDropdownMenuContent}
+          align="start"
+          side={ctx.isMobile ? "bottom" : "right"}
+          sideOffset={4}
+        >
           <DropdownMenuGroup>
             <DropdownMenuLabel sx={styles.teamSwitcherDropdownMenuLabel}>
               Teams
             </DropdownMenuLabel>
             {#each teams as team, index (team.name)}
-              <DropdownMenuItem onclick={() => (activeTeam = team)} sx={styles.teamSwitcherDropdownMenuItem}>
+              <DropdownMenuItem
+                onclick={() => (activeTeam = team)}
+                sx={styles.teamSwitcherDropdownMenuItem}
+              >
                 <div sx={styles.teamSwitcherDiv3}>
                   {#if team.logo}
                     {#if team.logo.lucide === "GalleryVerticalEndIcon"}
-                      <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" />
+                      <IconPlaceholder
+                        lucide="GalleryVerticalEndIcon"
+                        tabler="IconLayoutRows"
+                        hugeicons="LayoutBottomIcon"
+                        phosphor="RowsIcon"
+                        remixicon="RiGalleryLine"
+                      />
                     {:else if team.logo.lucide === "AudioWaveformIcon"}
-                      <IconPlaceholder lucide="AudioWaveformIcon" tabler="IconWaveSine" hugeicons="AudioWave01Icon" phosphor="WaveformIcon" remixicon="RiPulseLine" />
+                      <IconPlaceholder
+                        lucide="AudioWaveformIcon"
+                        tabler="IconWaveSine"
+                        hugeicons="AudioWave01Icon"
+                        phosphor="WaveformIcon"
+                        remixicon="RiPulseLine"
+                      />
                     {:else if team.logo.lucide === "CommandIcon"}
-                      <IconPlaceholder lucide="CommandIcon" tabler="IconInnerShadowTop" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                      <IconPlaceholder
+                        lucide="CommandIcon"
+                        tabler="IconInnerShadowTop"
+                        hugeicons="CommandIcon"
+                        phosphor="CommandIcon"
+                        remixicon="RiCommandLine"
+                      />
                     {/if}
                   {/if}
                 </div>
                 {team.name}
-                <DropdownMenuShortcut>
-                  ⌘{index + 1}
-                </DropdownMenuShortcut>
+                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             {/each}
           </DropdownMenuGroup>
@@ -196,11 +251,16 @@
           <DropdownMenuGroup>
             <DropdownMenuItem sx={styles.teamSwitcherDropdownMenuItem2}>
               <div sx={styles.teamSwitcherDiv4}>
-                <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.teamSwitcherIconPlaceholder2} />
+                <IconPlaceholder
+                  lucide="PlusIcon"
+                  tabler="IconPlus"
+                  hugeicons="PlusSignIcon"
+                  phosphor="PlusIcon"
+                  remixicon="RiAddLine"
+                  sx={styles.teamSwitcherIconPlaceholder2}
+                />
               </div>
-              <div sx={styles.teamSwitcherDiv5}>
-                Add team
-              </div>
+              <div sx={styles.teamSwitcherDiv5}>Add team</div>
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

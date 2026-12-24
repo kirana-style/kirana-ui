@@ -90,15 +90,16 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Bar Chart
-    </CardTitle>
-    <CardDescription>
-      January - June 2024
-    </CardDescription>
+    <CardTitle>Bar Chart</CardTitle>
+    <CardDescription>January - June 2024</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop visitors, January to June 2024" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop visitors, January to June 2024"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel />
       {/snippet}
@@ -107,10 +108,15 @@
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      Showing total visitors for the last 6 months
-    </div>
+    <div sx={styles.note}>Showing total visitors for the last 6 months</div>
   </CardFooter>
 </Card>

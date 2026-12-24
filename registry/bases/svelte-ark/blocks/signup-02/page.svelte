@@ -87,7 +87,14 @@
     <div sx={styles.signupPageDiv3}>
       <a href="#" sx={styles.signupPageA}>
         <div sx={styles.signupPageDiv4}>
-          <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.signupPageIconPlaceholder} />
+          <IconPlaceholder
+            lucide="GalleryVerticalEndIcon"
+            tabler="IconLayoutRows"
+            hugeicons="LayoutBottomIcon"
+            phosphor="RowsIcon"
+            remixicon="RiGalleryLine"
+            sx={styles.signupPageIconPlaceholder}
+          />
         </div>
         Acme Inc.
       </a>
@@ -99,6 +106,6 @@
     </div>
   </div>
   <div sx={styles.signupPageDiv7}>
-    <img src={'/placeholder.svg'} alt="Image" sx={styles.signupPageImg} />
+    <img src={"/placeholder.svg"} alt="Image" sx={styles.signupPageImg} />
   </div>
 </div>

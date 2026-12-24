@@ -111,15 +111,18 @@
 
 <Card sx={styles.card}>
   <CardHeader sx={styles.header}>
-    <CardTitle>
-      Pie Chart - Legend
-    </CardTitle>
-    <CardDescription>
-      January - June 2024
-    </CardDescription>
+    <CardTitle>Pie Chart - Legend</CardTitle>
+    <CardDescription>January - June 2024</CardDescription>
   </CardHeader>
   <CardContent sx={styles.content}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Visitors by browser, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Visitors by browser, January to June 2024"
+      initialWidth={250}
+      aspectRatio={1}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel nameKey="browser" />
       {/snippet}

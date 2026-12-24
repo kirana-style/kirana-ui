@@ -79,9 +79,13 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Carousel dir={translation.dir} sx={styles.carousel} opts={{
-          direction: translation.dir,
-        }}>
+    <Carousel
+      dir={translation.dir}
+      sx={styles.carousel}
+      opts={{
+        direction: translation.dir,
+      }}
+    >
       <CarouselContent>
         {#each Array.from({ length: 5 }) as _, index (index)}
           <CarouselItem>

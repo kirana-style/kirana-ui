@@ -26,23 +26,18 @@
     <Button onclick={() => (open = true)} variant="outline" sx={styles.wFit}>
       Open Menu
     </Button>
-    <CommandDialog open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+    <CommandDialog
+      {open}
+      onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    >
       <Command>
         <CommandInput placeholder="Type a command or search..." />
         <CommandList>
-          <CommandEmpty>
-            No results found.
-          </CommandEmpty>
+          <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Suggestions">
-            <CommandItem>
-              Calendar
-            </CommandItem>
-            <CommandItem>
-              Search Emoji
-            </CommandItem>
-            <CommandItem>
-              Calculator
-            </CommandItem>
+            <CommandItem>Calendar</CommandItem>
+            <CommandItem>Search Emoji</CommandItem>
+            <CommandItem>Calculator</CommandItem>
           </CommandGroup>
         </CommandList>
       </Command>

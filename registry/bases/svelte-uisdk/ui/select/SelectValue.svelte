@@ -32,7 +32,9 @@
         ? (value as string[])
         : [value as string]
   const chosen = (value: unknown) =>
-    (items?.() ?? []).filter((item) => list(value).includes(item.value as string))
+    (items?.() ?? []).filter((item) =>
+      list(value).includes(item.value as string)
+    )
 </script>
 
 {#snippet drawn(state: { value: unknown })}

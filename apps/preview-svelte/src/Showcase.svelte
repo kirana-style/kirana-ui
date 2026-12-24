@@ -51,8 +51,8 @@
       },
     }),
     // `mx-auto grid gap-(--gap) **:data-[slot=card]:w-full md:max-w-3xl md:grid-cols-2
-  // lg:max-w-none lg:grid-cols-3 min-[1400px]:grid-cols-4 min-[1900px]:grid-cols-5
-  // xl:max-w-[1600px] 2xl:max-w-[1900px]`.
+    // lg:max-w-none lg:grid-cols-3 min-[1400px]:grid-cols-4 min-[1900px]:grid-cols-5
+    // xl:max-w-[1600px] 2xl:max-w-[1900px]`.
     grid: css({
       position: "relative",
       zIndex: 1,
@@ -113,7 +113,11 @@
     railEnd: css({
       right: `calc(50% - 950px - (${RAIL_COLUMN} * 2 + ${space[10]}) - ${space[10]})`,
     }),
-    railColumn: css({ display: "flex", flexDirection: "column", gap: space[10] }),
+    railColumn: css({
+      display: "flex",
+      flexDirection: "column",
+      gap: space[10],
+    }),
   }
 </script>
 

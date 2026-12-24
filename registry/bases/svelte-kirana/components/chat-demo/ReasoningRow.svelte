@@ -30,14 +30,30 @@
   let open = $state<boolean>()
 </script>
 
-<TraceCollapsible open={open ?? running} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<TraceCollapsible
+  open={open ?? running}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <TraceCollapsibleTrigger>
     <TraceLine status={running ? "running" : undefined}>
       <TraceIcon>
         {#if running}
-          <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.reasoningRowIconPlaceholder} />
+          <IconPlaceholder
+            lucide="LoaderCircleIcon"
+            tabler="IconLoader2"
+            hugeicons="Loading03Icon"
+            phosphor="CircleNotchIcon"
+            remixicon="RiLoader4Line"
+            sx={styles.reasoningRowIconPlaceholder}
+          />
         {:else}
-          <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+          <IconPlaceholder
+            lucide="CircleCheckIcon"
+            tabler="IconCircleCheckFilled"
+            hugeicons="CheckmarkCircle01Icon"
+            phosphor="CheckCircleIcon"
+            remixicon="RiCheckboxCircleFill"
+          />
         {/if}
       </TraceIcon>
       <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>

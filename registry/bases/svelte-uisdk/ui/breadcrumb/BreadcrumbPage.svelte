@@ -15,6 +15,14 @@
   } = $props()
 </script>
 
-<span data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" {...rest} class={className} sx={breadcrumb.page}>
+<span
+  data-slot="breadcrumb-page"
+  role="link"
+  aria-disabled="true"
+  aria-current="page"
+  {...rest}
+  class={className}
+  sx={breadcrumb.page}
+>
   {@render children?.()}
 </span>

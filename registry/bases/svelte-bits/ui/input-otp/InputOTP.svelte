@@ -30,7 +30,9 @@
     defaultValue?: string | undefined
     value?: string | undefined
     type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
-    onValueChange?: ((details: { value: string; valueAsString: string }) => void) | undefined
+    onValueChange?:
+      | ((details: { value: string; valueAsString: string }) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -49,7 +51,9 @@
 
   // The input's own class (`cn-input-otp-input`): Bits gives `class` to the container and the rest
   // to the input, so the input's is attached to it.
-  const inputClass = (styleProps(inputOtp.input).className ?? "").split(" ").filter(Boolean)
+  const inputClass = (styleProps(inputOtp.input).className ?? "")
+    .split(" ")
+    .filter(Boolean)
   const styleInput = (node: HTMLElement) => {
     node.classList.add(...inputClass)
   }

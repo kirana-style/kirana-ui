@@ -1,4 +1,7 @@
-<script lang="ts" generics="Mode extends 'single' | 'multiple' | 'range' = 'single'">
+<script
+  lang="ts"
+  generics="Mode extends 'single' | 'multiple' | 'range' = 'single'"
+>
   /**
    * Calendar on Ark UI's date picker (inline), drawn as react-day-picker draws React's: the same
    * elements, each cell writing day-picker's attributes from Ark's cell state, so the style module
@@ -22,7 +25,10 @@
     parseDate,
   } from "@ark-ui/svelte"
   import type { DateValue } from "@ark-ui/svelte"
-  import type { Calendar as CalendarSystem, CalendarIdentifier } from "@internationalized/date"
+  import type {
+    Calendar as CalendarSystem,
+    CalendarIdentifier,
+  } from "@internationalized/date"
   import type { Sx } from "@kirana-style/core"
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
@@ -64,13 +70,20 @@
     mode?: Mode | undefined
     /** The selection: a date, a list of dates, or a range (`from`, `to`), by `mode`. */
     selected?: Selected<Mode> | undefined
-    onSelectedChange?: ((details: { selected: Selected<Mode> }) => void) | undefined
+    onSelectedChange?:
+      | ((details: { selected: Selected<Mode> }) => void)
+      | undefined
     /** The month shown first, while `month` is not given. */
     defaultMonth?: Date | undefined
     month?: Date | undefined
     onMonthChange?: ((details: { month: Date }) => void) | undefined
     numberOfMonths?: number | undefined
-    captionLayout?: "label" | "dropdown" | "dropdown-months" | "dropdown-years" | undefined
+    captionLayout?:
+      | "label"
+      | "dropdown"
+      | "dropdown-months"
+      | "dropdown-years"
+      | undefined
     disabled?: Matcher | Matcher[] | undefined
     /** Named days, and the classes they take (`modifiersClassNames`). */
     modifiers?: Record<string, Matcher | Matcher[]> | undefined
@@ -88,19 +101,25 @@
      * The calendar system for a locale's identifier, as `@internationalized/date`'s
      * `createCalendar` (Persian for `fa-IR`): React DayPicker's add-on calendars.
      */
-    createCalendar?: ((identifier: CalendarIdentifier) => CalendarSystem) | undefined
+    createCalendar?:
+      | ((identifier: CalendarIdentifier) => CalendarSystem)
+      | undefined
     dir?: "ltr" | "rtl" | undefined
     /**
      * React DayPicker's formatters: the month dropdown's names, and the weekdays' (two letters of
      * each by default, as date-fns' `cccccc` in English; a date-fns locale carries its own, which a
      * BCP 47 tag does not).
      */
-    formatters?: {
-      formatMonthDropdown?: ((date: Date) => string) | undefined
-      formatWeekdayName?: ((date: Date) => string) | undefined
-    } | undefined
+    formatters?:
+      | {
+          formatMonthDropdown?: ((date: Date) => string) | undefined
+          formatWeekdayName?: ((date: Date) => string) | undefined
+        }
+      | undefined
     /** A day's button content, given its date. */
-    day?: Snippet<[{ date: Date; value: DateValue; outside: boolean }]> | undefined
+    day?:
+      | Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
+      | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
@@ -120,14 +139,19 @@
   function select(values: DateValue[]) {
     const dates = values.map(toDate)
     const next: Date | Date[] | DateRange | undefined =
-      mode === "single" ? dates[0] : mode === "multiple" ? dates : { from: dates[0], to: dates[1] }
+      mode === "single"
+        ? dates[0]
+        : mode === "multiple"
+          ? dates
+          : { from: dates[0], to: dates[1] }
     onSelectedChange?.({ selected: next as Selected<Mode> })
   }
 
   const focused = $derived(month ? toValue(month) : undefined)
   const defaultFocused = $derived(toValue(defaultMonth ?? month ?? new Date()))
 
-  const isDisabled = (date: Date) => disabled !== undefined && matches(date, disabled)
+  const isDisabled = (date: Date) =>
+    disabled !== undefined && matches(date, disabled)
   const own = (date: Date) =>
     Object.entries(modifiers ?? {})
       .filter(([, matcher]) => matches(date, matcher))
@@ -138,21 +162,28 @@
   /** Years in the dropdown: the hundred before this one, as react-day-picker's. */
   const thisYear = new Date().getFullYear()
   /** A day past the dropdown's last year, or before its first, which day-picker leaves empty. */
-  const beyond = (date: Date) => date.getFullYear() > thisYear || date.getFullYear() < thisYear - 100
+  const beyond = (date: Date) =>
+    date.getFullYear() > thisYear || date.getFullYear() < thisYear - 100
   const years = Array.from({ length: 101 }, (_, i) => thisYear - 100 + i)
   /**
    * The month and its year, in that order, as day-picker's caption (date-fns' `LLLL y`): Intl
    * writes some locales' year first (`fa-IR`), so each is formatted alone in the calendar's system.
    */
   const caption = (
-    api: { format: (value: DateValue, options: Intl.DateTimeFormatOptions) => string },
+    api: {
+      format: (value: DateValue, options: Intl.DateTimeFormatOptions) => string
+    },
     shown: DateValue
-  ) => `${api.format(shown, { month: "long" })} ${api.format(shown, { year: "numeric" })}`
+  ) =>
+    `${api.format(shown, { month: "long" })} ${api.format(shown, { year: "numeric" })}`
   /**
    * A weekday's heading: its first two letters, as date-fns' `cccccc` in English, unless that names
    * two weekdays alike (Arabic's article), where its narrow name.
    */
-  const weekdayName = (weekdays: { long: string; narrow: string; value: DateValue }[], index: number) => {
+  const weekdayName = (
+    weekdays: { long: string; narrow: string; value: DateValue }[],
+    index: number
+  ) => {
     const weekday = weekdays[index]!
     const formatted = formatters?.formatWeekdayName?.(toDate(weekday.value))
     if (formatted !== undefined) return formatted
@@ -161,162 +192,333 @@
   }
   const monthName = (index: number) => {
     const date = new Date(2000, index, 1)
-    return formatters?.formatMonthDropdown?.(date) ?? date.toLocaleString(locale, { month: "short" })
+    return (
+      formatters?.formatMonthDropdown?.(date) ??
+      date.toLocaleString(locale, { month: "short" })
+    )
   }
 </script>
 
-<DatePickerRoot inline selectionMode={mode ?? 'single'} numOfMonths={numberOfMonths} value={value} focusedValue={focused} defaultFocusedValue={defaultFocused} locale={locale} startOfWeek={weekStartsOn} createCalendar={createCalendar} isDateUnavailable={(v: DateValue) => isDisabled(toDate(v))} outsideDaySelectable fixedWeeks={fixedWeeks} onValueChange={(details) => select(details.value)} onFocusChange={(details: { focusedValue: DateValue }) => onMonthChange?.({ month: toDate(details.focusedValue) })}>
+<DatePickerRoot
+  inline
+  selectionMode={mode ?? "single"}
+  numOfMonths={numberOfMonths}
+  {value}
+  focusedValue={focused}
+  defaultFocusedValue={defaultFocused}
+  {locale}
+  startOfWeek={weekStartsOn}
+  {createCalendar}
+  isDateUnavailable={(v: DateValue) => isDisabled(toDate(v))}
+  outsideDaySelectable
+  {fixedWeeks}
+  onValueChange={(details) => select(details.value)}
+  onFocusChange={(details: { focusedValue: DateValue }) =>
+    onMonthChange?.({ month: toDate(details.focusedValue) })
+  }
+>
   {#snippet asChild(props)}
-    <div {...props()} class={props().class} style={props().style} data-slot="calendar" data-mode={mode} data-multiple-months={numberOfMonths > 1 ? 'true' : undefined} dir={dir} {...rest} sx={[calendar.root, className as Sx]}>
+    <div
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="calendar"
+      data-mode={mode}
+      data-multiple-months={numberOfMonths > 1 ? "true" : undefined}
+      {dir}
+      {...rest}
+      sx={[calendar.root, className as Sx]}
+    >
       <DatePickerView view="day">
         {#snippet asChild(props)}
           <DatePickerContent {...props()}>
             {#snippet asChild(props)}
-              <div {...props()} class={props().class} style={props().style} sx={calendar.months}>
+              <div
+                {...props()}
+                class={props().class}
+                style={props().style}
+                sx={calendar.months}
+              >
                 <DatePickerContext>
                   {#snippet render(api)}
                     <nav aria-label="Navigation bar" sx={calendar.nav}>
                       <DatePickerPrevTrigger>
                         {#snippet asChild(props)}
-                          <button {...props()} class={props().class} style={props().style} type="button" aria-label="Go to the Previous Month" sx={[
-                      button({ variant: buttonVariant }),
-                      calendar.navButton,
-                    ]}>
-                            <IconPlaceholder lucide="ChevronLeftIcon" tabler="IconChevronLeft" hugeicons="ArrowLeftIcon" phosphor="CaretLeftIcon" remixicon="RiArrowLeftSLine" sx={calendar.chevron} />
+                          <button
+                            {...props()}
+                            class={props().class}
+                            style={props().style}
+                            type="button"
+                            aria-label="Go to the Previous Month"
+                            sx={[
+                              button({ variant: buttonVariant }),
+                              calendar.navButton,
+                            ]}
+                          >
+                            <IconPlaceholder
+                              lucide="ChevronLeftIcon"
+                              tabler="IconChevronLeft"
+                              hugeicons="ArrowLeftIcon"
+                              phosphor="CaretLeftIcon"
+                              remixicon="RiArrowLeftSLine"
+                              sx={calendar.chevron}
+                            />
                           </button>
                         {/snippet}
                       </DatePickerPrevTrigger>
                       <DatePickerNextTrigger>
                         {#snippet asChild(props)}
-                          <button {...props()} class={props().class} style={props().style} type="button" aria-label="Go to the Next Month" sx={[
-                      button({ variant: buttonVariant }),
-                      calendar.navButton,
-                    ]}>
-                            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRightIcon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={calendar.chevron} />
+                          <button
+                            {...props()}
+                            class={props().class}
+                            style={props().style}
+                            type="button"
+                            aria-label="Go to the Next Month"
+                            sx={[
+                              button({ variant: buttonVariant }),
+                              calendar.navButton,
+                            ]}
+                          >
+                            <IconPlaceholder
+                              lucide="ChevronRightIcon"
+                              tabler="IconChevronRight"
+                              hugeicons="ArrowRightIcon"
+                              phosphor="CaretRightIcon"
+                              remixicon="RiArrowRightSLine"
+                              sx={calendar.chevron}
+                            />
                           </button>
                         {/snippet}
                       </DatePickerNextTrigger>
                     </nav>
-                    {#each Array.from({ length: numberOfMonths }, (_, i) => i + 1) as index (index)}
-                      {const offset = $derived(index === 1
-                          ? { weeks: api().weeks, visibleRange: api().visibleRange }
-                          : api().getOffset({ months: index - 1 }))}
+                    {#each
+                      Array.from(
+                        { length: numberOfMonths },
+                        (_, i) => i + 1
+                      ) as index (index)
+                    }
+                      {const offset = $derived(
+                        index === 1
+                          ? {
+                              weeks: api().weeks,
+                              visibleRange: api().visibleRange,
+                            }
+                          : api().getOffset({ months: index - 1 })
+                      )}
                       <div sx={calendar.month}>
-                          <div sx={calendar.monthCaption}>
-                            {#if captionLayout !== 'label' && index === 1}
-                              <div sx={calendar.dropdowns}>
-                                <span data-disabled="false" sx={calendar.dropdownRoot}>
-                                  <select aria-label="Choose the Month" value={api().focusedValue.month - 1} sx={calendar.dropdown} onchange={(event) => { 
-                            api().focusMonth(
-                              Number(
-                                (event.target as HTMLSelectElement).value
-                              ) + 1
-                            )
-                           }}>
-                                    {#each Array.from({ length: 12 }, (_, i) => i + 1) as m (m)}
-                                      <option value={m - 1}>
-                                        {monthName(m - 1)}
-                                      </option>
-                                    {/each}
-                                  </select>
-                                  <span aria-hidden="true" sx={calendar.captionLabel}>
-                                    {monthName(api().focusedValue.month - 1)}
-                                    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={calendar.chevronDown} />
-                                  </span>
+                        <div sx={calendar.monthCaption}>
+                          {#if captionLayout !== "label" && index === 1}
+                            <div sx={calendar.dropdowns}>
+                              <span
+                                data-disabled="false"
+                                sx={calendar.dropdownRoot}
+                              >
+                                <select
+                                  aria-label="Choose the Month"
+                                  value={api().focusedValue.month - 1}
+                                  sx={calendar.dropdown}
+                                  onchange={(event) => {
+                                    api().focusMonth(
+                                      Number(
+                                        (event.target as HTMLSelectElement)
+                                          .value
+                                      ) + 1
+                                    )
+                                  }}
+                                >
+                                  {#each
+                                    Array.from(
+                                      { length: 12 },
+                                      (_, i) => i + 1
+                                    ) as m (m)
+                                  }
+                                    <option value={m - 1}>
+                                      {monthName(m - 1)}
+                                    </option>
+                                  {/each}
+                                </select>
+                                <span
+                                  aria-hidden="true"
+                                  sx={calendar.captionLabel}
+                                >
+                                  {monthName(api().focusedValue.month - 1)}
+                                  <IconPlaceholder
+                                    lucide="ChevronDownIcon"
+                                    tabler="IconChevronDown"
+                                    hugeicons="ArrowDownIcon"
+                                    phosphor="CaretDownIcon"
+                                    remixicon="RiArrowDownSLine"
+                                    sx={calendar.chevronDown}
+                                  />
                                 </span>
-                                <span data-disabled="false" sx={calendar.dropdownRoot}>
-                                  <select aria-label="Choose the Year" value={api().focusedValue.year} sx={calendar.dropdown} onchange={(event) => { 
-                            api().focusYear(
-                              Number((event.target as HTMLSelectElement).value)
-                            )
-                           }}>
-                                    {#each years as y (y)}
-                                      <option value={y}>
-                                        {y}
-                                      </option>
-                                    {/each}
-                                  </select>
-                                  <span aria-hidden="true" sx={calendar.captionLabel}>
-                                    {api().focusedValue.year}
-                                    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDownIcon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={calendar.chevronDown} />
-                                  </span>
-                                </span>
-                              </div>
-                            {:else}
-                              <span role="status" aria-live="polite" sx={calendar.caption}>
-                                {caption(api(), offset.visibleRange.start)}
                               </span>
-                            {/if}
-                          </div>
-                          <DatePickerTable>
-                            {#snippet asChild(props)}
-                              <table {...props()} class={props().class} style={props().style} role="grid" aria-multiselectable={
-                        mode !== 'single' ? 'true' : 'false'
-                      } aria-label={caption(api(), offset.visibleRange.start)} sx={calendar.monthGrid}>
-                                <DatePickerTableHead>
-                                  {#snippet asChild(props)}
-                                    <thead {...props()} aria-hidden="true">
-                                      <tr sx={calendar.weekdays}>
-                                        {#if showWeekNumber}
-                                          <th aria-label="Week Number" sx={calendar.weekNumberHeader}></th>
-                                        {/if}
-                                        {#each api().weekDays as day, i (i)}
-                                          <th aria-label={day.long} scope="col" sx={calendar.weekday}>
-                                            {weekdayName(api().weekDays, i)}
-                                          </th>
-                                        {/each}
-                                      </tr>
-                                    </thead>
-                                  {/snippet}
-                                </DatePickerTableHead>
-                                <DatePickerTableBody>
-                                  {#snippet asChild(props)}
-                                    <tbody {...props()}>
-                                      {#each offset.weeks as week, w (w)}
-                                        <DatePickerTableRow>
-                                          {#snippet asChild(props)}
-                                            <tr {...props()} class={props().class} style={props().style} sx={calendar.week}>
-                                              {#if showWeekNumber}
-                                                <td sx={calendar.weekNumber}>
-                                                  <div sx={calendar.weekNumberCell}>
-                                                    {api().getWeekNumber(week)}
-                                                  </div>
-                                                </td>
-                                              {/if}
-                                              {#each week as date, d (d)}
-                                                <DatePickerTableCell value={date} visibleRange={offset.visibleRange}>
-                                                  {#snippet asChild(props)}
-                                                    <CalendarDay {...props()} day={date} state={
-                                    api().getDayTableCellState({
-                                      value: date,
-                                      visibleRange: offset.visibleRange,
-                                    })
-                                  } mode={mode ?? 'single'} disabled={isDisabled(toDate(date))} hidden={!showOutsideDays} beyond={
-                                    captionLayout !== 'label' &&
-                                    beyond(toDate(date))
-                                  } second={showWeekNumber} locale={locale} class={own(toDate(date))}>
-                                                      <!-- The day in the calendar's own system, which a Persian one counts its own way. -->
-                                                      {#snippet children(cell)}
-                                                        {#if day}{@render day(cell)}{:else}
-                                                          {new Intl.NumberFormat(locale).format(
-                                        cell.value.day
-                                      )}
-                                                        {/if}
-                                                      {/snippet}
-                                                    </CalendarDay>
-                                                  {/snippet}
-                                                </DatePickerTableCell>
-                                              {/each}
-                                            </tr>
-                                          {/snippet}
-                                        </DatePickerTableRow>
+                              <span
+                                data-disabled="false"
+                                sx={calendar.dropdownRoot}
+                              >
+                                <select
+                                  aria-label="Choose the Year"
+                                  value={api().focusedValue.year}
+                                  sx={calendar.dropdown}
+                                  onchange={(event) => {
+                                    api().focusYear(
+                                      Number(
+                                        (event.target as HTMLSelectElement)
+                                          .value
+                                      )
+                                    )
+                                  }}
+                                >
+                                  {#each years as y (y)}
+                                    <option value={y}>
+                                      {y}
+                                    </option>
+                                  {/each}
+                                </select>
+                                <span
+                                  aria-hidden="true"
+                                  sx={calendar.captionLabel}
+                                >
+                                  {api().focusedValue.year}
+                                  <IconPlaceholder
+                                    lucide="ChevronDownIcon"
+                                    tabler="IconChevronDown"
+                                    hugeicons="ArrowDownIcon"
+                                    phosphor="CaretDownIcon"
+                                    remixicon="RiArrowDownSLine"
+                                    sx={calendar.chevronDown}
+                                  />
+                                </span>
+                              </span>
+                            </div>
+                          {:else}
+                            <span
+                              role="status"
+                              aria-live="polite"
+                              sx={calendar.caption}
+                            >
+                              {caption(api(), offset.visibleRange.start)}
+                            </span>
+                          {/if}
+                        </div>
+                        <DatePickerTable>
+                          {#snippet asChild(props)}
+                            <table
+                              {...props()}
+                              class={props().class}
+                              style={props().style}
+                              role="grid"
+                              aria-multiselectable={
+                                mode !== "single" ? "true" : "false"
+                              }
+                              aria-label={caption(
+                                api(),
+                                offset.visibleRange.start
+                              )}
+                              sx={calendar.monthGrid}
+                            >
+                              <DatePickerTableHead>
+                                {#snippet asChild(props)}
+                                  <thead {...props()} aria-hidden="true">
+                                    <tr sx={calendar.weekdays}>
+                                      {#if showWeekNumber}
+                                        <th
+                                          aria-label="Week Number"
+                                          sx={calendar.weekNumberHeader}
+                                        ></th>
+                                      {/if}
+                                      {#each api().weekDays as day, i (i)}
+                                        <th
+                                          aria-label={day.long}
+                                          scope="col"
+                                          sx={calendar.weekday}
+                                        >
+                                          {weekdayName(api().weekDays, i)}
+                                        </th>
                                       {/each}
-                                    </tbody>
-                                  {/snippet}
-                                </DatePickerTableBody>
-                              </table>
-                            {/snippet}
-                          </DatePickerTable>
+                                    </tr>
+                                  </thead>
+                                {/snippet}
+                              </DatePickerTableHead>
+                              <DatePickerTableBody>
+                                {#snippet asChild(props)}
+                                  <tbody {...props()}>
+                                    {#each offset.weeks as week, w (w)}
+                                      <DatePickerTableRow>
+                                        {#snippet asChild(props)}
+                                          <tr
+                                            {...props()}
+                                            class={props().class}
+                                            style={props().style}
+                                            sx={calendar.week}
+                                          >
+                                            {#if showWeekNumber}
+                                              <td sx={calendar.weekNumber}>
+                                                <div
+                                                  sx={calendar.weekNumberCell}
+                                                >
+                                                  {api().getWeekNumber(week)}
+                                                </div>
+                                              </td>
+                                            {/if}
+                                            {#each week as date, d (d)}
+                                              <DatePickerTableCell
+                                                value={date}
+                                                visibleRange={
+                                                  offset.visibleRange
+                                                }
+                                              >
+                                                {#snippet asChild(props)}
+                                                  <CalendarDay
+                                                    {...props()}
+                                                    day={date}
+                                                    state={api().getDayTableCellState(
+                                                      {
+                                                        value: date,
+                                                        visibleRange:
+                                                          offset.visibleRange,
+                                                      }
+                                                    )}
+                                                    mode={mode ?? "single"}
+                                                    disabled={isDisabled(
+                                                      toDate(date)
+                                                    )}
+                                                    hidden={!showOutsideDays}
+                                                    beyond={
+                                                      captionLayout !==
+                                                        "label" &&
+                                                      beyond(toDate(date))
+                                                    }
+                                                    second={showWeekNumber}
+                                                    {locale}
+                                                    class={own(toDate(date))}
+                                                  >
+                                                    <!-- The day in the calendar's own system, which a Persian one counts its own way. -->
+                                                    {#snippet children(cell)}
+                                                      {#if day}
+                                                        {@render day(cell)}
+                                                      {:else}
+                                                        {new Intl.NumberFormat(
+                                                          locale
+                                                        ).format(
+                                                          cell.value.day
+                                                        )}
+                                                      {/if}
+                                                    {/snippet}
+                                                  </CalendarDay>
+                                                {/snippet}
+                                              </DatePickerTableCell>
+                                            {/each}
+                                          </tr>
+                                        {/snippet}
+                                      </DatePickerTableRow>
+                                    {/each}
+                                  </tbody>
+                                {/snippet}
+                              </DatePickerTableBody>
+                            </table>
+                          {/snippet}
+                        </DatePickerTable>
                       </div>
                     {/each}
                   {/snippet}

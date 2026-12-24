@@ -20,7 +20,8 @@
   import { fontWeight, space } from "../../../../../core/scales"
 
   let {
-    versions, defaultVersion,
+    versions,
+    defaultVersion,
     class: className,
     ...rest
   }: {
@@ -75,19 +76,35 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarMenuButton}>
+          <SidebarMenuButton
+            {...props()}
+            class={props().class}
+            style={props().style}
+            size="lg"
+            sx={styles.sidebarMenuButton}
+          >
             <div sx={styles.versionSwitcherDiv}>
-              <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
+              <IconPlaceholder
+                lucide="GalleryVerticalEndIcon"
+                tabler="IconLayoutRows"
+                hugeicons="LayoutBottomIcon"
+                phosphor="RowsIcon"
+                remixicon="RiGalleryLine"
+                sx={styles.icon}
+              />
             </div>
             <div sx={styles.div2}>
-              <span sx={styles.versionSwitcherSpan}>
-                Documentation
-              </span>
-              <span>
-                v{selectedVersion}
-              </span>
+              <span sx={styles.versionSwitcherSpan}>Documentation</span>
+              <span>v{selectedVersion}</span>
             </div>
-            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.icon2} />
+            <IconPlaceholder
+              lucide="ChevronsUpDownIcon"
+              tabler="IconSelector"
+              hugeicons="UnfoldMoreIcon"
+              phosphor="CaretUpDownIcon"
+              remixicon="RiArrowUpDownLine"
+              sx={styles.icon2}
+            />
           </SidebarMenuButton>
         {/snippet}
       </DropdownMenuTrigger>
@@ -96,7 +113,14 @@
           <DropdownMenuItem onSelect={() => (selectedVersion = version)}>
             v{version}
             {#if version === selectedVersion}
-              <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.icon3} />
+              <IconPlaceholder
+                lucide="CheckIcon"
+                tabler="IconCheck"
+                hugeicons="Tick02Icon"
+                phosphor="CheckIcon"
+                remixicon="RiCheckLine"
+                sx={styles.icon3}
+              />
             {/if}
           </DropdownMenuItem>
         {/each}

@@ -50,22 +50,27 @@
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <InputGroupButton {...props()} variant="ghost" aria-label="More" size="icon-xs">
-                <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+              <InputGroupButton
+                {...props()}
+                variant="ghost"
+                aria-label="More"
+                size="icon-xs"
+              >
+                <IconPlaceholder
+                  lucide="MoreHorizontalIcon"
+                  tabler="IconDots"
+                  hugeicons="MoreHorizontalCircle01Icon"
+                  phosphor="DotsThreeOutlineIcon"
+                  remixicon="RiMoreLine"
+                />
               </InputGroupButton>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                Settings
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Copy path
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Open location
-              </DropdownMenuItem>
+              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuItem>Copy path</DropdownMenuItem>
+              <DropdownMenuItem>Open location</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -77,23 +82,30 @@
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <InputGroupButton {...props()} class={props().class} style={props().style} variant="ghost" sx={styles.pr15TextXs}>
+              <InputGroupButton
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="ghost"
+                sx={styles.pr15TextXs}
+              >
                 Search In...
-                <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={styles.size3} />
+                <IconPlaceholder
+                  lucide="ChevronDownIcon"
+                  tabler="IconChevronDown"
+                  hugeicons="ArrowDown01Icon"
+                  phosphor="CaretDownIcon"
+                  remixicon="RiArrowDownSLine"
+                  sx={styles.size3}
+                />
               </InputGroupButton>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                Documentation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Blog Posts
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Changelog
-              </DropdownMenuItem>
+              <DropdownMenuItem>Documentation</DropdownMenuItem>
+              <DropdownMenuItem>Blog Posts</DropdownMenuItem>
+              <DropdownMenuItem>Changelog</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

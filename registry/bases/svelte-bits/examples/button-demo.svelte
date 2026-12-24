@@ -18,11 +18,15 @@
 
 <div sx={page.example}>
   <div sx={styles.div}>
-    <Button variant="outline">
-      Button
-    </Button>
+    <Button variant="outline">Button</Button>
     <Button variant="outline" size="icon" aria-label="Submit">
-      <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+      <IconPlaceholder
+        lucide="ArrowUpIcon"
+        tabler="IconArrowUp"
+        hugeicons="ArrowUp02Icon"
+        phosphor="ArrowUpIcon"
+        remixicon="RiArrowUpLine"
+      />
     </Button>
   </div>
 </div>

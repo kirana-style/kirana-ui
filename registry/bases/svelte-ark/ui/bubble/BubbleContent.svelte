@@ -14,7 +14,6 @@
     children,
     ...rest
   }: {
-
     asChild?: Snippet<[PropsFn<"div">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -22,6 +21,12 @@
   } = $props()
 </script>
 
-<Ark as="div" data-slot="bubble-content" {...rest} sx={[bubble.content, className as Sx]} {...(asChild === undefined ? {} : { asChild })}>
+<Ark
+  as="div"
+  data-slot="bubble-content"
+  {...rest}
+  sx={[bubble.content, className as Sx]}
+  {...asChild === undefined ? {} : { asChild }}
+>
   {@render children?.()}
 </Ark>

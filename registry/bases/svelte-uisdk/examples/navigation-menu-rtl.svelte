@@ -137,7 +137,8 @@
         typographyDesc: "סגנונות לכותרות, פסקאות, רשימות...וכו'",
         components: "רכיבים",
         alertDialog: "דיאלוג התראה",
-        alertDialogDesc: "דיאלוג מודאלי שמפריע למשתמש עם תוכן חשוב ומצפה לתגובה.",
+        alertDialogDesc:
+          "דיאלוג מודאלי שמפריע למשתמש עם תוכן חשוב ומצפה לתגובה.",
         hoverCard: "כרטיס ריחוף",
         hoverCardDesc:
           "למשתמשים רואים כדי להציג תצוגה מקדימה של תוכן זמין מאחורי קישור.",
@@ -199,21 +200,35 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <NavigationMenu dir={translation.dir} align={translation.dir === 'rtl' ? 'end' : 'start'}>
+    <NavigationMenu
+      dir={translation.dir}
+      align={translation.dir === "rtl" ? "end" : "start"}
+    >
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>
             {translation.t.gettingStarted}
           </NavigationMenuTrigger>
-          <NavigationMenuContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+          <NavigationMenuContent
+            dir={translation.dir}
+            data-lang={
+              translation.dir === "rtl" ? translation.language : undefined
+            }
+          >
             <ul sx={styles.ul}>
               <ListItem href="/docs" title={translation.t.introduction}>
                 {translation.t.introductionDesc}
               </ListItem>
-              <ListItem href="/docs/installation" title={translation.t.installation}>
+              <ListItem
+                href="/docs/installation"
+                title={translation.t.installation}
+              >
                 {translation.t.installationDesc}
               </ListItem>
-              <ListItem href="/docs/primitives/typography" title={translation.t.typography}>
+              <ListItem
+                href="/docs/primitives/typography"
+                title={translation.t.typography}
+              >
                 {translation.t.typographyDesc}
               </ListItem>
             </ul>
@@ -223,10 +238,18 @@
           <NavigationMenuTrigger>
             {translation.t.components}
           </NavigationMenuTrigger>
-          <NavigationMenuContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+          <NavigationMenuContent
+            dir={translation.dir}
+            data-lang={
+              translation.dir === "rtl" ? translation.language : undefined
+            }
+          >
             <ul sx={styles.ul2}>
               {#each components as component (component.titleKey)}
-                <ListItem title={translation.t[component.titleKey]} href={component.href}>
+                <ListItem
+                  title={translation.t[component.titleKey]}
+                  href={component.href}
+                >
                   {translation.t[component.descriptionKey]}
                 </ListItem>
               {/each}
@@ -237,29 +260,70 @@
           <NavigationMenuTrigger>
             {translation.t.withIcon}
           </NavigationMenuTrigger>
-          <NavigationMenuContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+          <NavigationMenuContent
+            dir={translation.dir}
+            data-lang={
+              translation.dir === "rtl" ? translation.language : undefined
+            }
+          >
             <ul sx={styles.ul3}>
               <li>
                 <NavigationMenuLink>
                   {#snippet asChild(props)}
-                    <a {...props()} class={props().class} style={props().style} href="#" sx={styles.a}>
-                      <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+                    <a
+                      {...props()}
+                      class={props().class}
+                      style={props().style}
+                      href="#"
+                      sx={styles.a}
+                    >
+                      <IconPlaceholder
+                        lucide="CircleAlertIcon"
+                        tabler="IconExclamationCircle"
+                        hugeicons="AlertCircleIcon"
+                        phosphor="WarningCircleIcon"
+                        remixicon="RiErrorWarningLine"
+                      />
                       {translation.t.backlog}
                     </a>
                   {/snippet}
                 </NavigationMenuLink>
                 <NavigationMenuLink>
                   {#snippet asChild(props)}
-                    <a {...props()} class={props().class} style={props().style} href="#" sx={styles.a2}>
-                      <IconPlaceholder lucide="CircleDashedIcon" tabler="IconCircleDashed" hugeicons="DashedLineCircleIcon" phosphor="CircleDashedIcon" remixicon="RiLoaderLine" />
+                    <a
+                      {...props()}
+                      class={props().class}
+                      style={props().style}
+                      href="#"
+                      sx={styles.a2}
+                    >
+                      <IconPlaceholder
+                        lucide="CircleDashedIcon"
+                        tabler="IconCircleDashed"
+                        hugeicons="DashedLineCircleIcon"
+                        phosphor="CircleDashedIcon"
+                        remixicon="RiLoaderLine"
+                      />
                       {translation.t.toDo}
                     </a>
                   {/snippet}
                 </NavigationMenuLink>
                 <NavigationMenuLink>
                   {#snippet asChild(props)}
-                    <a {...props()} class={props().class} style={props().style} href="#" sx={styles.a3}>
-                      <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+                    <a
+                      {...props()}
+                      class={props().class}
+                      style={props().style}
+                      href="#"
+                      sx={styles.a3}
+                    >
+                      <IconPlaceholder
+                        lucide="CircleCheckIcon"
+                        tabler="IconCircleCheckFilled"
+                        hugeicons="CheckmarkCircle01Icon"
+                        phosphor="CheckCircleIcon"
+                        remixicon="RiCheckboxCircleFill"
+                      />
                       {translation.t.done}
                     </a>
                   {/snippet}
@@ -269,7 +333,12 @@
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink sx={navigationMenuTriggerStyle} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+          <NavigationMenuLink
+            sx={navigationMenuTriggerStyle}
+            data-lang={
+              translation.dir === "rtl" ? translation.language : undefined
+            }
+          >
             {#snippet asChild(props)}
               <a {...props()} href="/docs">
                 {translation.t.docs}

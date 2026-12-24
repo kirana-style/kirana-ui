@@ -26,14 +26,16 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon?: unknown
-    isActive?: boolean | undefined
-    items?: {
-    title: string
-    url: string
-    }[] | undefined
+      title: string
+      url: string
+      icon?: unknown
+      isActive?: boolean | undefined
+      items?:
+        | {
+            title: string
+            url: string
+          }[]
+        | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -62,14 +64,30 @@
         <SidebarMenuItem>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <SidebarMenuButton {...props()} class={props().class} style={props().style} sx={styles.sidebarMenuButton}>
+              <SidebarMenuButton
+                {...props()}
+                class={props().class}
+                style={props().style}
+                sx={styles.sidebarMenuButton}
+              >
                 {item.title}
-                <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="MoreHorizontalIcon"
+                  tabler="IconDots"
+                  hugeicons="MoreHorizontalCircle01Icon"
+                  phosphor="DotsThreeOutlineIcon"
+                  remixicon="RiMoreLine"
+                  sx={styles.icon}
+                />
               </SidebarMenuButton>
             {/snippet}
           </DropdownMenuTrigger>
           {#if item.items?.length}
-            <DropdownMenuContent side={ctx.isMobile ? 'bottom' : 'right'} align={ctx.isMobile ? 'end' : 'start'} sx={styles.dropdownMenuContent}>
+            <DropdownMenuContent
+              side={ctx.isMobile ? "bottom" : "right"}
+              align={ctx.isMobile ? "end" : "start"}
+              sx={styles.dropdownMenuContent}
+            >
               {#each item.items as subItem (subItem.title)}
                 <DropdownMenuItem>
                   {#snippet asChild(props)}

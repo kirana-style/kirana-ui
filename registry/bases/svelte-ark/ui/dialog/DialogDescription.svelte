@@ -21,7 +21,14 @@
 <!-- A paragraph, as Base UI's description. -->
 <DialogDescription>
   {#snippet asChild(props)}
-    <p {...props()} class={props().class} style={props().style} data-slot="dialog-description" {...rest} sx={[dialog.description, className as Sx]}>
+    <p
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="dialog-description"
+      {...rest}
+      sx={[dialog.description, className as Sx]}
+    >
       {@render children?.()}
     </p>
   {/snippet}

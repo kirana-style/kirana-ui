@@ -24,20 +24,23 @@
   <CardContent>
     <Empty sx={styles.empty}>
       <EmptyMedia variant="icon">
-        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="Add01Icon" phosphor="PlusIcon" remixicon="RiAddLine" />
+        <IconPlaceholder
+          lucide="PlusIcon"
+          tabler="IconPlus"
+          hugeicons="Add01Icon"
+          phosphor="PlusIcon"
+          remixicon="RiAddLine"
+        />
       </EmptyMedia>
       <EmptyHeader>
-        <EmptyTitle>
-          Distribute Track
-        </EmptyTitle>
+        <EmptyTitle>Distribute Track</EmptyTitle>
         <EmptyDescription>
-          Upload your first master to start reaching listeners on Spotify, Apple Music, and more.
+          Upload your first master to start reaching listeners on Spotify, Apple
+          Music, and more.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button>
-          Create Release
-        </Button>
+        <Button>Create Release</Button>
       </EmptyContent>
     </Empty>
   </CardContent>

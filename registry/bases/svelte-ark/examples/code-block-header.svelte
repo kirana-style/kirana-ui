@@ -31,7 +31,15 @@ Done in 2.8s using pnpm v10.18.0`
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />Terminal</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />Terminal
+        </CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={command} />
         </CodeBlockActions>

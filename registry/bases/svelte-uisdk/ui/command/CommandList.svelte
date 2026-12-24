@@ -18,6 +18,14 @@
   } = $props()
 </script>
 
-<UisdkPart part={CommandList} slotName="command-list" tag="div" cmdk-list aria-label="Suggestions" {...rest} sx={[command.list, className as Sx]}>
+<UisdkPart
+  part={CommandList}
+  slotName="command-list"
+  tag="div"
+  cmdk-list
+  aria-label="Suggestions"
+  {...rest}
+  sx={[command.list, className as Sx]}
+>
   <div {...{ "cmdk-list-sizer": "" }}>{@render children?.()}</div>
 </UisdkPart>

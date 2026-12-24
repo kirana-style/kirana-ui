@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<ColorPicker.AreaThumb data-slot="color-picker-area-thumb" aria-label={ariaLabel} {...rest} sx={[colorPicker.areaThumb, className as Sx]} />
+<ColorPicker.AreaThumb
+  data-slot="color-picker-area-thumb"
+  aria-label={ariaLabel}
+  {...rest}
+  sx={[colorPicker.areaThumb, className as Sx]}
+/>

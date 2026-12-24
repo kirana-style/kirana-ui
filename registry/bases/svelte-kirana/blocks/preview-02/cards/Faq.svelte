@@ -82,9 +82,7 @@
         <TabsTrigger value="billing" sx={styles.tabsTrigger2}>
           Billing
         </TabsTrigger>
-        <TabsTrigger value="goals" sx={styles.tabsTrigger3}>
-          Goals
-        </TabsTrigger>
+        <TabsTrigger value="goals" sx={styles.tabsTrigger3}>Goals</TabsTrigger>
       </TabsList>
       <TabsContent value="general">
         <QuestionList questions={GENERAL_QUESTIONS} />
@@ -98,11 +96,7 @@
     </Tabs>
   </CardContent>
   <CardFooter>
-    <Button variant="outline" sx={styles.button}>
-      Contact Support
-    </Button>
-    <Button variant="link" sx={styles.button2}>
-      Learn More
-    </Button>
+    <Button variant="outline" sx={styles.button}>Contact Support</Button>
+    <Button variant="link" sx={styles.button2}>Learn More</Button>
   </CardFooter>
 </Card>

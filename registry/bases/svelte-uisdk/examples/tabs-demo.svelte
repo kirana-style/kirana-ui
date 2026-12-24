@@ -42,27 +42,18 @@
 <div sx={page.example}>
   <Tabs defaultValue="overview" sx={styles.tabs}>
     <TabsList>
-      <TabsTrigger value="overview">
-        Overview
-      </TabsTrigger>
-      <TabsTrigger value="analytics">
-        Analytics
-      </TabsTrigger>
-      <TabsTrigger value="reports">
-        Reports
-      </TabsTrigger>
-      <TabsTrigger value="settings">
-        Settings
-      </TabsTrigger>
+      <TabsTrigger value="overview">Overview</TabsTrigger>
+      <TabsTrigger value="analytics">Analytics</TabsTrigger>
+      <TabsTrigger value="reports">Reports</TabsTrigger>
+      <TabsTrigger value="settings">Settings</TabsTrigger>
     </TabsList>
     <TabsContent value="overview">
       <Card>
         <CardHeader>
-          <CardTitle>
-            Overview
-          </CardTitle>
+          <CardTitle>Overview</CardTitle>
           <CardDescription>
-            View your key metrics and recent project activity. Track progress across all your active projects.
+            View your key metrics and recent project activity. Track progress
+            across all your active projects.
           </CardDescription>
         </CardHeader>
         <CardContent sx={styles.cardContent}>
@@ -73,11 +64,10 @@
     <TabsContent value="analytics">
       <Card>
         <CardHeader>
-          <CardTitle>
-            Analytics
-          </CardTitle>
+          <CardTitle>Analytics</CardTitle>
           <CardDescription>
-            Track performance and user engagement metrics. Monitor trends and identify growth opportunities.
+            Track performance and user engagement metrics. Monitor trends and
+            identify growth opportunities.
           </CardDescription>
         </CardHeader>
         <CardContent sx={styles.cardContent2}>
@@ -88,11 +78,10 @@
     <TabsContent value="reports">
       <Card>
         <CardHeader>
-          <CardTitle>
-            Reports
-          </CardTitle>
+          <CardTitle>Reports</CardTitle>
           <CardDescription>
-            Generate and download your detailed reports. Export data in multiple formats for analysis.
+            Generate and download your detailed reports. Export data in multiple
+            formats for analysis.
           </CardDescription>
         </CardHeader>
         <CardContent sx={styles.cardContent3}>
@@ -103,11 +92,10 @@
     <TabsContent value="settings">
       <Card>
         <CardHeader>
-          <CardTitle>
-            Settings
-          </CardTitle>
+          <CardTitle>Settings</CardTitle>
           <CardDescription>
-            Manage your account preferences and options. Customize your experience to fit your needs.
+            Manage your account preferences and options. Customize your
+            experience to fit your needs.
           </CardDescription>
         </CardHeader>
         <CardContent sx={styles.cardContent4}>

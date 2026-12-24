@@ -22,26 +22,37 @@
     const { style, ...rest } = props
     if (!style || typeof style !== "object") return props
     const text = Object.entries(style)
-      .map(([key, value]) => `${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${value}`)
+      .map(
+        ([key, value]) =>
+          `${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${value}`
+      )
       .join("; ")
     return { ...rest, style: text }
   }
 </script>
 
-{#if typeof node === "string"}{node}{:else if node}
+{#if typeof node === "string"}
+  {node}
+{:else if node}
   {const Custom = $derived(components?.[node.tag])}
   {#if Custom}
     <!-- The element itself too (`node`), so a component can read its text. -->
     <Custom {...node.props} {node}>
-      {#each node.children as child, index (index)}<Self node={child} {components} />{/each}
+      {#each node.children as child, index (index)}
+        <Self node={child} {components} />
+      {/each}
     </Custom>
   {:else if VOID.has(node.tag)}
     <svelte:element this={node.tag} {...attributes(node.props)} />
   {:else if node.html !== undefined}
-    <svelte:element this={node.tag} {...attributes(node.props)}>{@html node.html}</svelte:element>
+    <svelte:element this={node.tag} {...attributes(node.props)}>
+      {@html node.html}
+    </svelte:element>
   {:else}
-    <svelte:element this={node.tag} {...attributes(node.props)}
-      >{#each node.children as child, index (index)}<Self node={child} {components} />{/each}</svelte:element
-    >
+    <svelte:element this={node.tag} {...attributes(node.props)}>
+      {#each node.children as child, index (index)}
+        <Self node={child} {components} />
+      {/each}
+    </svelte:element>
   {/if}
 {/if}

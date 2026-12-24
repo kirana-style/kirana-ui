@@ -14,4 +14,9 @@
   } = $props()
 </script>
 
-<Separator data-slot="sidebar-separator" data-sidebar="separator" {...rest} sx={[sidebar.separator, className as Sx]} />
+<Separator
+  data-slot="sidebar-separator"
+  data-sidebar="separator"
+  {...rest}
+  sx={[sidebar.separator, className as Sx]}
+/>

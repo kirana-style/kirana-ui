@@ -38,47 +38,62 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="/">
-              Home
-            </a>
+            <a {...props()} href="/">Home</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
-        <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+        <IconPlaceholder
+          lucide="DotIcon"
+          tabler="IconPoint"
+          hugeicons="DotIcon"
+          phosphor="DotIcon"
+          remixicon="RiCheckboxBlankCircleFill"
+        />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <button {...props()} class={props().class} style={props().style} sx={styles.button}>
+              <button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                sx={styles.button}
+              >
                 Components
-                <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="ChevronDownIcon"
+                  tabler="IconChevronDown"
+                  hugeicons="ArrowDown01Icon"
+                  phosphor="CaretDownIcon"
+                  remixicon="RiArrowDownSLine"
+                  data-icon="inline-end"
+                  sx={styles.icon}
+                />
               </button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                Documentation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Themes
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                GitHub
-              </DropdownMenuItem>
+              <DropdownMenuItem>Documentation</DropdownMenuItem>
+              <DropdownMenuItem>Themes</DropdownMenuItem>
+              <DropdownMenuItem>GitHub</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
-        <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+        <IconPlaceholder
+          lucide="DotIcon"
+          tabler="IconPoint"
+          hugeicons="DotIcon"
+          phosphor="DotIcon"
+          remixicon="RiCheckboxBlankCircleFill"
+        />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
-        <BreadcrumbPage>
-          Breadcrumb
-        </BreadcrumbPage>
+        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

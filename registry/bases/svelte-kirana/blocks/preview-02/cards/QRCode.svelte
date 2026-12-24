@@ -46,7 +46,12 @@
       .join(" ")
 </script>
 
-<svg height={size} viewBox={`0 0 ${cells.length} ${cells.length}`} width={size} xmlns="http://www.w3.org/2000/svg">
+<svg
+  height={size}
+  viewBox={`0 0 ${cells.length} ${cells.length}`}
+  width={size}
+  xmlns="http://www.w3.org/2000/svg"
+>
   {#if title}
     <title>
       {title}

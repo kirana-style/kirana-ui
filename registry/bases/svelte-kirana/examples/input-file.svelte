@@ -6,12 +6,8 @@
 
 <div sx={page.example}>
   <Field>
-    <FieldLabel for="picture">
-      Picture
-    </FieldLabel>
+    <FieldLabel for="picture">Picture</FieldLabel>
     <Input id="picture" type="file" />
-    <FieldDescription>
-      Select a picture to upload.
-    </FieldDescription>
+    <FieldDescription>Select a picture to upload.</FieldDescription>
   </Field>
 </div>

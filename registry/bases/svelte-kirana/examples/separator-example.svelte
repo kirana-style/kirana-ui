@@ -127,63 +127,44 @@
   <Example title="Horizontal">
     <div sx={styles.separatorHorizontalDiv}>
       <div sx={styles.separatorHorizontalDiv2}>
-        <div sx={styles.separatorHorizontalDiv3}>
-          shadcn/ui
-        </div>
+        <div sx={styles.separatorHorizontalDiv3}>shadcn/ui</div>
         <div sx={styles.separatorHorizontalDiv4}>
           The Foundation for your Design System
         </div>
       </div>
       <Separator />
       <div>
-        A set of beautifully designed components that you can customize, extend, and build on.
+        A set of beautifully designed components that you can customize, extend,
+        and build on.
       </div>
     </div>
   </Example>
   <!-- SeparatorVertical -->
   <Example title="Vertical">
     <div sx={styles.separatorVerticalDiv}>
-      <div>
-        Blog
-      </div>
+      <div>Blog</div>
       <Separator orientation="vertical" />
-      <div>
-        Docs
-      </div>
+      <div>Docs</div>
       <Separator orientation="vertical" />
-      <div>
-        Source
-      </div>
+      <div>Source</div>
     </div>
   </Example>
   <!-- SeparatorVerticalMenu -->
   <Example title="Vertical Menu">
     <div sx={styles.separatorVerticalMenuDiv}>
       <div sx={styles.separatorVerticalMenuDiv2}>
-        <span sx={styles.separatorVerticalMenuSpan}>
-          Settings
-        </span>
-        <span sx={styles.separatorVerticalMenuSpan2}>
-          Manage preferences
-        </span>
+        <span sx={styles.separatorVerticalMenuSpan}>Settings</span>
+        <span sx={styles.separatorVerticalMenuSpan2}>Manage preferences</span>
       </div>
       <Separator orientation="vertical" />
       <div sx={styles.separatorVerticalMenuDiv3}>
-        <span sx={styles.separatorVerticalMenuSpan3}>
-          Account
-        </span>
-        <span sx={styles.separatorVerticalMenuSpan4}>
-          Profile & security
-        </span>
+        <span sx={styles.separatorVerticalMenuSpan3}>Account</span>
+        <span sx={styles.separatorVerticalMenuSpan4}>Profile & security</span>
       </div>
       <Separator orientation="vertical" />
       <div sx={styles.separatorVerticalMenuDiv4}>
-        <span sx={styles.separatorVerticalMenuSpan5}>
-          Help
-        </span>
-        <span sx={styles.separatorVerticalMenuSpan6}>
-          Support & docs
-        </span>
+        <span sx={styles.separatorVerticalMenuSpan5}>Help</span>
+        <span sx={styles.separatorVerticalMenuSpan6}>Support & docs</span>
       </div>
     </div>
   </Example>
@@ -191,30 +172,18 @@
   <Example title="In List">
     <div sx={[styles.separatorInListDiv, example.row]}>
       <dl sx={styles.separatorInListDl}>
-        <dt>
-          Item 1
-        </dt>
-        <dd sx={styles.separatorInListDd}>
-          Value 1
-        </dd>
+        <dt>Item 1</dt>
+        <dd sx={styles.separatorInListDd}>Value 1</dd>
       </dl>
       <Separator />
       <dl sx={styles.separatorInListDl2}>
-        <dt>
-          Item 2
-        </dt>
-        <dd sx={styles.separatorInListDd2}>
-          Value 2
-        </dd>
+        <dt>Item 2</dt>
+        <dd sx={styles.separatorInListDd2}>Value 2</dd>
       </dl>
       <Separator />
       <dl sx={styles.separatorInListDl3}>
-        <dt>
-          Item 3
-        </dt>
-        <dd sx={styles.separatorInListDd3}>
-          Value 3
-        </dd>
+        <dt>Item 3</dt>
+        <dd sx={styles.separatorInListDd3}>Value 3</dd>
       </dl>
     </div>
   </Example>

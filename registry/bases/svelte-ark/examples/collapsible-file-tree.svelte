@@ -56,7 +56,11 @@
     },
     {
       name: "public",
-      items: [{ name: "favicon.ico" }, { name: "logo.svg" }, { name: "images" }],
+      items: [
+        { name: "favicon.ico" },
+        { name: "logo.svg" },
+        { name: "images" },
+      ],
     },
     { name: "app.tsx" },
     { name: "layout.tsx" },
@@ -73,19 +77,15 @@
     <CardHeader>
       <Tabs defaultValue="explorer">
         <TabsList sx={styles.tabsList}>
-          <TabsTrigger value="explorer">
-            Explorer
-          </TabsTrigger>
-          <TabsTrigger value="settings">
-            Outline
-          </TabsTrigger>
+          <TabsTrigger value="explorer">Explorer</TabsTrigger>
+          <TabsTrigger value="settings">Outline</TabsTrigger>
         </TabsList>
       </Tabs>
     </CardHeader>
     <CardContent>
       <div sx={styles.div}>
         {#each fileTree as item (item.name)}
-          <FileTreeItem item={item} />
+          <FileTreeItem {item} />
         {/each}
       </div>
     </CardContent>

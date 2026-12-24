@@ -72,19 +72,23 @@
   <!-- InputWithLabel -->
   <Example title="With Label">
     <Field>
-      <FieldLabel for="input-demo-email">
-        Email
-      </FieldLabel>
-      <Input id="input-demo-email" type="email" placeholder="name@example.com" />
+      <FieldLabel for="input-demo-email">Email</FieldLabel>
+      <Input
+        id="input-demo-email"
+        type="email"
+        placeholder="name@example.com"
+      />
     </Field>
   </Example>
   <!-- InputWithDescription -->
   <Example title="With Description">
     <Field>
-      <FieldLabel for="input-demo-username">
-        Username
-      </FieldLabel>
-      <Input id="input-demo-username" type="text" placeholder="Enter your username" />
+      <FieldLabel for="input-demo-username">Username</FieldLabel>
+      <Input
+        id="input-demo-username"
+        type="text"
+        placeholder="Enter your username"
+      />
       <FieldDescription>
         Choose a unique username for your account.
       </FieldDescription>
@@ -93,61 +97,56 @@
   <!-- InputDisabled -->
   <Example title="Disabled">
     <Field>
-      <FieldLabel for="input-demo-disabled">
-        Email
-      </FieldLabel>
-      <Input id="input-demo-disabled" type="email" placeholder="Email" disabled />
+      <FieldLabel for="input-demo-disabled">Email</FieldLabel>
+      <Input
+        id="input-demo-disabled"
+        type="email"
+        placeholder="Email"
+        disabled
+      />
     </Field>
   </Example>
   <!-- InputTypes -->
   <Example title="Input Types">
     <div sx={styles.inputTypesDiv}>
       <Field>
-        <FieldLabel for="input-demo-password">
-          Password
-        </FieldLabel>
-        <Input id="input-demo-password" type="password" placeholder="Password" />
+        <FieldLabel for="input-demo-password">Password</FieldLabel>
+        <Input
+          id="input-demo-password"
+          type="password"
+          placeholder="Password"
+        />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-tel">
-          Phone
-        </FieldLabel>
+        <FieldLabel for="input-demo-tel">Phone</FieldLabel>
         <Input id="input-demo-tel" type="tel" placeholder="+1 (555) 123-4567" />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-url">
-          URL
-        </FieldLabel>
-        <Input id="input-demo-url" type="url" placeholder="https://example.com" />
+        <FieldLabel for="input-demo-url">URL</FieldLabel>
+        <Input
+          id="input-demo-url"
+          type="url"
+          placeholder="https://example.com"
+        />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-search">
-          Search
-        </FieldLabel>
+        <FieldLabel for="input-demo-search">Search</FieldLabel>
         <Input id="input-demo-search" type="search" placeholder="Search" />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-number">
-          Number
-        </FieldLabel>
+        <FieldLabel for="input-demo-number">Number</FieldLabel>
         <Input id="input-demo-number" type="number" placeholder="123" />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-date">
-          Date
-        </FieldLabel>
+        <FieldLabel for="input-demo-date">Date</FieldLabel>
         <Input id="input-demo-date" type="date" />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-time">
-          Time
-        </FieldLabel>
+        <FieldLabel for="input-demo-time">Time</FieldLabel>
         <Input id="input-demo-time" type="time" />
       </Field>
       <Field>
-        <FieldLabel for="input-demo-file">
-          File
-        </FieldLabel>
+        <FieldLabel for="input-demo-file">File</FieldLabel>
         <Input id="input-demo-file" type="file" />
       </Field>
     </div>
@@ -155,22 +154,20 @@
   <!-- InputWithSelect -->
   <Example title="With Select">
     <div sx={styles.inputWithSelectDiv}>
-      <Input type="text" placeholder="Enter amount" sx={styles.inputWithSelectInput} />
+      <Input
+        type="text"
+        placeholder="Enter amount"
+        sx={styles.inputWithSelectInput}
+      />
       <Select defaultValue="usd">
         <SelectTrigger sx={styles.inputWithSelectSelectTrigger}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="usd">
-              USD
-            </SelectItem>
-            <SelectItem value="eur">
-              EUR
-            </SelectItem>
-            <SelectItem value="gbp">
-              GBP
-            </SelectItem>
+            <SelectItem value="usd">USD</SelectItem>
+            <SelectItem value="eur">EUR</SelectItem>
+            <SelectItem value="gbp">GBP</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -179,26 +176,26 @@
   <!-- InputWithButton -->
   <Example title="With Button">
     <div sx={styles.inputWithButtonDiv}>
-      <Input type="search" placeholder="Search..." sx={styles.inputWithButtonInput} />
-      <Button>
-        Search
-      </Button>
+      <Input
+        type="search"
+        placeholder="Search..."
+        sx={styles.inputWithButtonInput}
+      />
+      <Button>Search</Button>
     </div>
   </Example>
   <!-- InputWithNativeSelect -->
   <Example title="With Native Select">
     <div sx={styles.inputWithNativeSelectDiv}>
-      <Input type="tel" placeholder="(555) 123-4567" sx={styles.inputWithNativeSelectInput} />
+      <Input
+        type="tel"
+        placeholder="(555) 123-4567"
+        sx={styles.inputWithNativeSelectInput}
+      />
       <NativeSelect value="+1">
-        <NativeSelectOption value="+1">
-          +1
-        </NativeSelectOption>
-        <NativeSelectOption value="+44">
-          +44
-        </NativeSelectOption>
-        <NativeSelectOption value="+46">
-          +46
-        </NativeSelectOption>
+        <NativeSelectOption value="+1">+1</NativeSelectOption>
+        <NativeSelectOption value="+44">+44</NativeSelectOption>
+        <NativeSelectOption value="+46">+46</NativeSelectOption>
       </NativeSelect>
     </div>
   </Example>
@@ -207,15 +204,11 @@
     <form sx={styles.inputFormForm}>
       <FieldGroup>
         <Field>
-          <FieldLabel for="form-name">
-            Name
-          </FieldLabel>
+          <FieldLabel for="form-name">Name</FieldLabel>
           <Input id="form-name" type="text" placeholder="John Doe" />
         </Field>
         <Field>
-          <FieldLabel for="form-email">
-            Email
-          </FieldLabel>
+          <FieldLabel for="form-email">Email</FieldLabel>
           <Input id="form-email" type="email" placeholder="john@example.com" />
           <FieldDescription>
             We'll never share your email with anyone.
@@ -223,48 +216,32 @@
         </Field>
         <div sx={styles.inputFormDiv}>
           <Field>
-            <FieldLabel for="form-phone">
-              Phone
-            </FieldLabel>
+            <FieldLabel for="form-phone">Phone</FieldLabel>
             <Input id="form-phone" type="tel" placeholder="+1 (555) 123-4567" />
           </Field>
           <Field>
-            <FieldLabel for="form-country">
-              Country
-            </FieldLabel>
+            <FieldLabel for="form-country">Country</FieldLabel>
             <Select defaultValue="us">
               <SelectTrigger id="form-country">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="us">
-                    United States
-                  </SelectItem>
-                  <SelectItem value="uk">
-                    United Kingdom
-                  </SelectItem>
-                  <SelectItem value="ca">
-                    Canada
-                  </SelectItem>
+                  <SelectItem value="us">United States</SelectItem>
+                  <SelectItem value="uk">United Kingdom</SelectItem>
+                  <SelectItem value="ca">Canada</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
           </Field>
         </div>
         <Field>
-          <FieldLabel for="form-address">
-            Address
-          </FieldLabel>
+          <FieldLabel for="form-address">Address</FieldLabel>
           <Input id="form-address" type="text" placeholder="123 Main St" />
         </Field>
         <Field orientation="horizontal">
-          <Button type="button" variant="outline">
-            Cancel
-          </Button>
-          <Button type="submit">
-            Submit
-          </Button>
+          <Button type="button" variant="outline">Cancel</Button>
+          <Button type="submit">Submit</Button>
         </Field>
       </FieldGroup>
     </form>

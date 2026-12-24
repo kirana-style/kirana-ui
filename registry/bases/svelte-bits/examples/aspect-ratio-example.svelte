@@ -41,26 +41,54 @@
 <ExampleWrapper sx={styles.maxW4Xl2XlMaxW4Xl}>
   <!-- AspectRatio16x9 -->
   <Example title="16:9" sx={styles.itemsCenterJustifyCenter}>
-    <AspectRatio ratio={16 / 9} sx={[styles.roundedLgBgMutedStyleLum, styles.row]}>
-      <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.hFullWFullRoundedLgObjec} />
+    <AspectRatio
+      ratio={16 / 9}
+      sx={[styles.roundedLgBgMutedStyleLum, styles.row]}
+    >
+      <img
+        src="https://avatar.vercel.sh/shadcn1"
+        alt="Photo"
+        sx={styles.hFullWFullRoundedLgObjec}
+      />
     </AspectRatio>
   </Example>
   <!-- AspectRatio21x9 -->
   <Example title="21:9" sx={styles.itemsCenterJustifyCenter}>
-    <AspectRatio ratio={21 / 9} sx={[styles.roundedLgBgMutedStyleLum, styles.row]}>
-      <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.hFullWFullRoundedLgObjec} />
+    <AspectRatio
+      ratio={21 / 9}
+      sx={[styles.roundedLgBgMutedStyleLum, styles.row]}
+    >
+      <img
+        src="https://avatar.vercel.sh/shadcn1"
+        alt="Photo"
+        sx={styles.hFullWFullRoundedLgObjec}
+      />
     </AspectRatio>
   </Example>
   <!-- AspectRatio1x1 -->
   <Example title="1:1" sx={styles.itemsStart}>
-    <AspectRatio ratio={1 / 1} sx={[styles.roundedLgBgMutedStyleLum, styles.row]}>
-      <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.hFullWFullRoundedLgObjec} />
+    <AspectRatio
+      ratio={1 / 1}
+      sx={[styles.roundedLgBgMutedStyleLum, styles.row]}
+    >
+      <img
+        src="https://avatar.vercel.sh/shadcn1"
+        alt="Photo"
+        sx={styles.hFullWFullRoundedLgObjec}
+      />
     </AspectRatio>
   </Example>
   <!-- AspectRatio9x16 -->
   <Example title="9:16" sx={styles.itemsCenterJustifyCenter}>
-    <AspectRatio ratio={9 / 16} sx={[styles.roundedLgBgMutedStyleLum, styles.row]}>
-      <img src="https://avatar.vercel.sh/shadcn1" alt="Photo" sx={styles.hFullWFullRoundedLgObjec} />
+    <AspectRatio
+      ratio={9 / 16}
+      sx={[styles.roundedLgBgMutedStyleLum, styles.row]}
+    >
+      <img
+        src="https://avatar.vercel.sh/shadcn1"
+        alt="Photo"
+        sx={styles.hFullWFullRoundedLgObjec}
+      />
     </AspectRatio>
   </Example>
 </ExampleWrapper>

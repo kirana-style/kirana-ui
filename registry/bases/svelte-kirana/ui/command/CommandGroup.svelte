@@ -20,9 +20,16 @@
 </script>
 
 <!-- Hidden while none of its items is shown, as cmdk's. -->
-<Command.Group data-slot="command-group" {...{ "cmdk-group": "" }} {...rest} sx={[command.group, className as Sx]}>
+<Command.Group
+  data-slot="command-group"
+  {...{ "cmdk-group": "" }}
+  {...rest}
+  sx={[command.group, className as Sx]}
+>
   {#if heading}
-    <Command.GroupHeading {...{ "cmdk-group-heading": "" }}>{heading}</Command.GroupHeading>
+    <Command.GroupHeading {...{ "cmdk-group-heading": "" }}>
+      {heading}
+    </Command.GroupHeading>
   {/if}
   <div {...{ "cmdk-group-items": "" }}>
     {@render children?.()}

@@ -85,7 +85,13 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <ResizablePanelGroup panels={[{ id: 'a1' }, { id: 'a2' }]} defaultSize={[50, 50]} orientation="horizontal" sx={styles.resizablePanelGroup} dir={translation.dir}>
+    <ResizablePanelGroup
+      panels={[{ id: "a1" }, { id: "a2" }]}
+      defaultSize={[50, 50]}
+      orientation="horizontal"
+      sx={styles.resizablePanelGroup}
+      dir={translation.dir}
+    >
       <ResizablePanel id="a1">
         <div sx={styles.div}>
           <span sx={styles.span}>
@@ -95,7 +101,12 @@
       </ResizablePanel>
       <ResizableHandle id="a1:a2" withHandle />
       <ResizablePanel id="a2">
-        <ResizablePanelGroup panels={[{ id: 'b1' }, { id: 'b2' }]} defaultSize={[25, 75]} orientation="vertical" dir={translation.dir}>
+        <ResizablePanelGroup
+          panels={[{ id: "b1" }, { id: "b2" }]}
+          defaultSize={[25, 75]}
+          orientation="vertical"
+          dir={translation.dir}
+        >
           <ResizablePanel id="b1">
             <div sx={styles.div2}>
               <span sx={styles.span2}>

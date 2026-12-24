@@ -29,27 +29,37 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapGap2}>
-    <Button variant="outline" onclick={() => toast('Event has been created')}>
+    <Button variant="outline" onclick={() => toast("Event has been created")}>
       Default
     </Button>
-    <Button variant="outline" onclick={() => toast.success('Event has been created')}>
+    <Button
+      variant="outline"
+      onclick={() => toast.success("Event has been created")}
+    >
       Success
     </Button>
-    <Button variant="outline" onclick={
-          () => toast.info('Be at the area 10 minutes before the event time')
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.info("Be at the area 10 minutes before the event time")
+      }
+    >
       Info
     </Button>
-    <Button variant="outline" onclick={
-          () => toast.warning('Event start time cannot be earlier than 8am')
-        }>
+    <Button
+      variant="outline"
+      onclick={() =>
+        toast.warning("Event start time cannot be earlier than 8am")
+      }
+    >
       Warning
     </Button>
-    <Button variant="outline" onclick={() => toast.error('Event has not been created')}>
+    <Button
+      variant="outline"
+      onclick={() => toast.error("Event has not been created")}
+    >
       Error
     </Button>
-    <Button variant="outline" onclick={showPromise}>
-      Promise
-    </Button>
+    <Button variant="outline" onclick={showPromise}>Promise</Button>
   </div>
 </div>

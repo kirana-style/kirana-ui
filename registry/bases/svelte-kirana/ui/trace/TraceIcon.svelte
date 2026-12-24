@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<span data-slot="trace-icon" aria-hidden="true" {...rest} class={className} sx={trace.icon}>
+<span
+  data-slot="trace-icon"
+  aria-hidden="true"
+  {...rest}
+  class={className}
+  sx={trace.icon}
+>
   {@render children?.()}
 </span>

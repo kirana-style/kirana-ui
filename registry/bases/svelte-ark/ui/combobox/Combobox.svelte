@@ -5,7 +5,11 @@
    * `ComboboxList` and `ComboboxCollection` drawing each match through their `children` snippet; a
    * value or a list of them (`multiple`), in the shape the items were given; `autoHighlight`.
    */
-  import { ComboboxRoot, createListCollection, useLocaleContext } from "@ark-ui/svelte"
+  import {
+    ComboboxRoot,
+    createListCollection,
+    useLocaleContext,
+  } from "@ark-ui/svelte"
   import { setContext } from "svelte"
   import type { Snippet } from "svelte"
 
@@ -46,7 +50,9 @@
   } = $props()
 
   const isGroup = (item: unknown): item is { items: unknown[] } =>
-    typeof item === "object" && item !== null && Array.isArray((item as { items?: unknown }).items)
+    typeof item === "object" &&
+    item !== null &&
+    Array.isArray((item as { items?: unknown }).items)
   const label = (item: unknown) =>
     itemToStringLabel?.(item) ??
     (typeof item === "object" && item !== null && "label" in item
@@ -58,11 +64,14 @@
       ? String((item as { value: unknown }).value)
       : String(item))
 
-  const leaves = $derived(items.flatMap((item) => (isGroup(item) ? item.items : [item])))
+  const leaves = $derived(
+    items.flatMap((item) => (isGroup(item) ? item.items : [item]))
+  )
 
   // What is typed, while it is typed: an input showing the chosen item's label lists every item.
   let query = $state("")
-  const matches = (item: unknown) => label(item).toLowerCase().includes(query.trim().toLowerCase())
+  const matches = (item: unknown) =>
+    label(item).toLowerCase().includes(query.trim().toLowerCase())
   const filter = (pool: readonly unknown[]) => pool.filter(matches)
   const filtered = $derived(
     items.flatMap((item) => {
@@ -71,10 +80,15 @@
     })
   )
   const collection = $derived(
-    createListCollection({ items: leaves.filter(matches), itemToString: label, itemToValue: value })
+    createListCollection({
+      items: leaves.filter(matches),
+      itemToString: label,
+      itemToValue: value,
+    })
   )
 
-  const list = (v: unknown) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v])
+  const list = (v: unknown) =>
+    v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]
   // svelte-ignore state_referenced_locally
   let own = $state<unknown[]>(list(defaultValue))
   const selected = $derived(controlled === undefined ? own : list(controlled))
@@ -88,14 +102,19 @@
   // Opened, Base UI's single combobox highlights its chosen item; Ark's highlights none.
   let highlighted = $state<string | null>(null)
   function opened(open: boolean) {
-    if (open) highlighted = !multiple && selected[0] !== undefined ? value(selected[0]) : null
+    if (open)
+      highlighted =
+        !multiple && selected[0] !== undefined ? value(selected[0]) : null
   }
-  const remove = (item: unknown) => report(selected.filter((s) => s !== item).map(value))
+  const remove = (item: unknown) =>
+    report(selected.filter((s) => s !== item).map(value))
 
   // The content's `side`, `align` and offsets (Base UI's), placed from here as Ark places a popup.
   let placement = $state<PlacementProps>({})
   const locale = useLocaleContext()
-  const positioning = $derived(place(placement, { rtl: locale?.()?.dir === "rtl" }))
+  const positioning = $derived(
+    place(placement, { rtl: locale?.()?.dir === "rtl" })
+  )
   let inputId = $state<string>()
   let chips = $state(false)
 
@@ -137,7 +156,9 @@
   unmountOnExit
   {collection}
   value={selected.map(value)}
-  defaultInputValue={!multiple && selected[0] !== undefined ? label(selected[0]) : undefined}
+  defaultInputValue={
+    !multiple && selected[0] !== undefined ? label(selected[0]) : undefined
+  }
   {multiple}
   {disabled}
   inputBehavior={autoHighlight ? "autohighlight" : "none"}
@@ -152,7 +173,8 @@
   onOpenChange={(details) => opened(details.open)}
   onHighlightChange={(details) => (highlighted = details.highlightedValue)}
   onInputValueChange={(details) =>
-    (query = details.reason === "input-change" ? details.inputValue : "")}
+    (query = details.reason === "input-change" ? details.inputValue : "")
+  }
 >
   {@render children?.()}
 </ComboboxRoot>

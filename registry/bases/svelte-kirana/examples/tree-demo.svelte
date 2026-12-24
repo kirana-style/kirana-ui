@@ -4,7 +4,13 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { Tree, TreeGroup, TreeItem, TreeItemContent, TreeItemText } from "../ui/tree"
+  import {
+    Tree,
+    TreeGroup,
+    TreeItem,
+    TreeItemContent,
+    TreeItemText,
+  } from "../ui/tree"
 
   const styles = {
     tree: css({ maxWidth: containerSize.xs }),
@@ -12,19 +18,42 @@
 </script>
 
 {#snippet folder()}
-  <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+  <IconPlaceholder
+    lucide="FolderIcon"
+    tabler="IconFolder"
+    hugeicons="FolderIcon"
+    phosphor="FolderIcon"
+    remixicon="RiFolderLine"
+  />
 {/snippet}
 
 {#snippet codeFile()}
-  <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+  <IconPlaceholder
+    lucide="FileCodeIcon"
+    tabler="IconFileCode"
+    hugeicons="File01Icon"
+    phosphor="FileCodeIcon"
+    remixicon="RiFileCodeLine"
+  />
 {/snippet}
 
 {#snippet textFile()}
-  <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+  <IconPlaceholder
+    lucide="FileTextIcon"
+    tabler="IconFileText"
+    hugeicons="FileIcon"
+    phosphor="FileTextIcon"
+    remixicon="RiFileTextLine"
+  />
 {/snippet}
 
 <div sx={page.example}>
-  <Tree aria-label="Project files" defaultExpandedValue={["src"]} defaultSelectedValue={["src/app.tsx"]} sx={styles.tree}>
+  <Tree
+    aria-label="Project files"
+    defaultExpandedValue={["src"]}
+    defaultSelectedValue={["src/app.tsx"]}
+    sx={styles.tree}
+  >
     <TreeItem value="src" branch>
       <TreeItemContent>
         {@render folder()}

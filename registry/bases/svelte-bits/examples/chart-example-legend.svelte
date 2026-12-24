@@ -98,7 +98,13 @@
 </script>
 
 <div sx={page.example}>
-  <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors, January to June" initialWidth={480} sx={styles.chart}>
+  <ChartContainer
+    config={chartConfig}
+    definition={chart}
+    ariaLabel="Desktop and mobile visitors, January to June"
+    initialWidth={480}
+    sx={styles.chart}
+  >
     {#snippet tooltip()}
       <ChartTooltipContent />
     {/snippet}

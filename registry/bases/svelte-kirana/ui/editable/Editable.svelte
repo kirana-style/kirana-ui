@@ -26,10 +26,14 @@
   }: {
     value?: string | undefined
     defaultValue?: string | undefined
-    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    onValueChange?:
+      | ((value: string, details: ChangeDetails) => void)
+      | undefined
     editing?: boolean | undefined
     defaultEditing?: boolean | undefined
-    onEditingChange?: ((editing: boolean, details: ChangeDetails) => void) | undefined
+    onEditingChange?:
+      | ((editing: boolean, details: ChangeDetails) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown

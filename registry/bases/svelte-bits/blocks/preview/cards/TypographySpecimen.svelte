@@ -95,7 +95,9 @@
 
   const bodyFont = useDesign("font")
   const fontHeading = useDesign("fontHeading")
-  const headingLabel = $derived.by(() => fontHeading.current !== "inherit" && fontHeading.current !== bodyFont.current
+  const headingLabel = $derived.by(() =>
+    fontHeading.current !== "inherit" &&
+    fontHeading.current !== bodyFont.current
       ? FONT_INFO[fontHeading.current].title
       : "Inherit"
   )
@@ -104,33 +106,35 @@
 
 <Card>
   <CardContent sx={styles.cardContent}>
-    <div sx={styles.div}>
-      {headingLabel} - {bodyLabel}
-    </div>
-    <p sx={styles.p}>
-      Designing with rhythm and hierarchy.
-    </p>
+    <div sx={styles.div}>{headingLabel} - {bodyLabel}</div>
+    <p sx={styles.p}>Designing with rhythm and hierarchy.</p>
     <p sx={styles.p2}>
-      A strong body style keeps long-form content readable and balances the visual weight of headings.
+      A strong body style keeps long-form content readable and balances the
+      visual weight of headings.
     </p>
     <p sx={styles.p3}>
-      Thoughtful spacing and cadence help paragraphs scan quickly without feeling dense.
+      Thoughtful spacing and cadence help paragraphs scan quickly without
+      feeling dense.
     </p>
   </CardContent>
   <CardFooter>
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.button}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.button}
+          >
             Share Feedback
           </Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Share Feedback
-          </DialogTitle>
+          <DialogTitle>Share Feedback</DialogTitle>
           <DialogDescription>
             Let us know how we can improve your experience.
           </DialogDescription>
@@ -138,67 +142,58 @@
         <FieldGroup>
           <div sx={styles.div2}>
             <Field>
-              <FieldLabel for="feedback-name">
-                Name
-              </FieldLabel>
+              <FieldLabel for="feedback-name">Name</FieldLabel>
               <Input id="feedback-name" placeholder="Your name" />
             </Field>
             <Field>
-              <FieldLabel for="feedback-email">
-                Email
-              </FieldLabel>
-              <Input id="feedback-email" type="email" placeholder="you@example.com" />
+              <FieldLabel for="feedback-email">Email</FieldLabel>
+              <Input
+                id="feedback-email"
+                type="email"
+                placeholder="you@example.com"
+              />
             </Field>
           </div>
           <Field>
-            <FieldLabel for="feedback-category">
-              Category
-            </FieldLabel>
-            <Select items={[
-                  { label: 'General', value: 'general' },
-                  { label: 'Bug Report', value: 'bug' },
-                  { label: 'Feature Request', value: 'feature' },
-                  { label: 'Improvement', value: 'improvement' },
-                ]} defaultValue="general">
+            <FieldLabel for="feedback-category">Category</FieldLabel>
+            <Select
+              items={[
+                { label: "General", value: "general" },
+                { label: "Bug Report", value: "bug" },
+                { label: "Feature Request", value: "feature" },
+                { label: "Improvement", value: "improvement" },
+              ]}
+              defaultValue="general"
+            >
               <SelectTrigger id="feedback-category" sx={styles.selectTrigger}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="general">
-                    General
-                  </SelectItem>
-                  <SelectItem value="bug">
-                    Bug Report
-                  </SelectItem>
-                  <SelectItem value="feature">
-                    Feature Request
-                  </SelectItem>
-                  <SelectItem value="improvement">
-                    Improvement
-                  </SelectItem>
+                  <SelectItem value="general">General</SelectItem>
+                  <SelectItem value="bug">Bug Report</SelectItem>
+                  <SelectItem value="feature">Feature Request</SelectItem>
+                  <SelectItem value="improvement">Improvement</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
           </Field>
           <Field>
-            <FieldLabel for="feedback-message">
-              Message
-            </FieldLabel>
-            <Textarea id="feedback-message" placeholder="Tell us what's on your mind..." sx={styles.textarea} />
+            <FieldLabel for="feedback-message">Message</FieldLabel>
+            <Textarea
+              id="feedback-message"
+              placeholder="Tell us what's on your mind..."
+              sx={styles.textarea}
+            />
           </Field>
         </FieldGroup>
         <DialogFooter>
           <DialogClose>
             {#snippet asChild(props)}
-              <Button {...props()} variant="outline">
-                Cancel
-              </Button>
+              <Button {...props()} variant="outline">Cancel</Button>
             {/snippet}
           </DialogClose>
-          <Button>
-            Submit
-          </Button>
+          <Button>Submit</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

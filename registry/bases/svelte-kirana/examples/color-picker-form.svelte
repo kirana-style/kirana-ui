@@ -2,7 +2,11 @@
   import { css } from "@kirana-style/core"
 
   import { Button } from "../ui/button"
-  import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from "../ui/color-picker"
+  import {
+    ColorPicker,
+    ColorPickerContent,
+    ColorPickerTrigger,
+  } from "../ui/color-picker"
   import { Field, FieldDescription, FieldLabel } from "../ui/field"
   import { containerSize, space } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"

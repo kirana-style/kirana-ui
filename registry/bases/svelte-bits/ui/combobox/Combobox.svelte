@@ -45,7 +45,9 @@
   } = $props()
 
   const isGroup = (item: unknown): item is { items: unknown[] } =>
-    typeof item === "object" && item !== null && Array.isArray((item as { items?: unknown }).items)
+    typeof item === "object" &&
+    item !== null &&
+    Array.isArray((item as { items?: unknown }).items)
   const label = (item: unknown) =>
     itemToStringLabel?.(item) ??
     (typeof item === "object" && item !== null && "label" in item
@@ -66,13 +68,18 @@
     return raw === "" ? EMPTY : raw
   }
 
-  const leaves = $derived(items.flatMap((item) => (isGroup(item) ? item.items : [item])))
+  const leaves = $derived(
+    items.flatMap((item) => (isGroup(item) ? item.items : [item]))
+  )
   // Bits resolves a chosen value's label (the input's text) from these.
-  const entries = $derived(leaves.map((item) => ({ value: value(item), label: label(item) })))
+  const entries = $derived(
+    leaves.map((item) => ({ value: value(item), label: label(item) }))
+  )
 
   // What is typed, while it is typed: an input showing the chosen item's label lists every item.
   let query = $state("")
-  const matches = (item: unknown) => label(item).toLowerCase().includes(query.trim().toLowerCase())
+  const matches = (item: unknown) =>
+    label(item).toLowerCase().includes(query.trim().toLowerCase())
   const filter = (pool: readonly unknown[]) => pool.filter(matches)
   const filtered = $derived(
     items.flatMap((item) => {
@@ -81,14 +88,17 @@
     })
   )
 
-  const list = (v: unknown) => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v])
+  const list = (v: unknown) =>
+    v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]
   // svelte-ignore state_referenced_locally
   let own = $state<unknown[]>(list(defaultValue))
   const selected = $derived(controlled === undefined ? own : list(controlled))
   // The input's text, passed to Bits one way (its prop is not bindable): the chosen item's label at
   // first, what is typed, or nothing once cleared.
   // svelte-ignore state_referenced_locally
-  let inputValue = $state(!multiple && own[0] !== undefined ? label(own[0]) : "")
+  let inputValue = $state(
+    !multiple && own[0] !== undefined ? label(own[0]) : ""
+  )
 
   function report(values: string[]) {
     const chosen = values
@@ -100,7 +110,8 @@
     if (multiple) inputValue = ""
     onValueChange?.({ value: multiple ? chosen : (chosen[0] ?? null) })
   }
-  const remove = (item: unknown) => report(selected.filter((s) => s !== item).map(value))
+  const remove = (item: unknown) =>
+    report(selected.filter((s) => s !== item).map(value))
   function clear() {
     report([])
     inputValue = ""

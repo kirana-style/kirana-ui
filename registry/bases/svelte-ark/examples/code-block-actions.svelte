@@ -47,18 +47,50 @@ apps/web/components/message-list.tsx
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle><IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />Terminal</CodeBlockTitle>
+        <CodeBlockTitle>
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />Terminal
+        </CodeBlockTitle>
         <CodeBlockActions>
-          <Button variant="ghost" size="icon-xs" aria-label="Wrap lines" aria-pressed={wrap} sx={styles.ariaPressedTextForegroun} onclick={() => (wrap = !wrap)}>
-            <IconPlaceholder lucide="WrapTextIcon" tabler="IconTextWrap" hugeicons="TextWrapIcon" phosphor="ArrowUDownLeftIcon" remixicon="RiTextWrap" />
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Wrap lines"
+            aria-pressed={wrap}
+            sx={styles.ariaPressedTextForegroun}
+            onclick={() => (wrap = !wrap)}
+          >
+            <IconPlaceholder
+              lucide="WrapTextIcon"
+              tabler="IconTextWrap"
+              hugeicons="TextWrapIcon"
+              phosphor="ArrowUDownLeftIcon"
+              remixicon="RiTextWrap"
+            />
           </Button>
-          <Button variant="ghost" size="icon-xs" aria-label="Download" onclick={() => download(output, 'lint.log')}>
-            <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="DownloadIcon" phosphor="DownloadIcon" remixicon="RiDownloadLine" />
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label="Download"
+            onclick={() => download(output, "lint.log")}
+          >
+            <IconPlaceholder
+              lucide="DownloadIcon"
+              tabler="IconDownload"
+              hugeicons="DownloadIcon"
+              phosphor="DownloadIcon"
+              remixicon="RiDownloadLine"
+            />
           </Button>
           <CodeBlockCopyButton value={output} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent wrap={wrap} code={output} />
+      <CodeBlockContent {wrap} code={output} />
     </CodeBlock>
   </div>
 </div>

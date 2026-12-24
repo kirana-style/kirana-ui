@@ -25,16 +25,30 @@
   }: {
     visible?: boolean | undefined
     defaultVisible?: boolean | undefined
-    onVisibleChange?: ((visible: boolean, details: ChangeDetails) => void) | undefined
-    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    onVisibleChange?:
+      | ((visible: boolean, details: ChangeDetails) => void)
+      | undefined
+    onValueChange?:
+      | ((value: string, details: ChangeDetails) => void)
+      | undefined
     disabled?: boolean | undefined
-    toggleLabels?: { show?: string | undefined; hide?: string | undefined } | undefined
+    toggleLabels?:
+      | { show?: string | undefined; hide?: string | undefined }
+      | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<PasswordInputRoot bind:visible {defaultVisible} {onVisibleChange} {onValueChange} {disabled} {toggleLabels} sx={className as Sx}>
+<PasswordInputRoot
+  bind:visible
+  {defaultVisible}
+  {onVisibleChange}
+  {onValueChange}
+  {disabled}
+  {toggleLabels}
+  sx={className as Sx}
+>
   <PasswordInputInput {...rest} />
   <PasswordInputToggle />
 </PasswordInputRoot>

@@ -28,8 +28,18 @@
 </script>
 
 <Tooltip.Portal>
-  <Tooltip.Positioner {side} {sideOffset} {align} {alignOffset} sx={tooltip.positioner}>
-    <Tooltip.Popup data-slot="tooltip-content" {...rest} sx={[popupMotion, tooltip.content, className as Sx]}>
+  <Tooltip.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    sx={tooltip.positioner}
+  >
+    <Tooltip.Popup
+      data-slot="tooltip-content"
+      {...rest}
+      sx={[popupMotion, tooltip.content, className as Sx]}
+    >
       {@render children?.()}
       <Tooltip.Arrow sx={tooltip.arrow} />
     </Tooltip.Popup>

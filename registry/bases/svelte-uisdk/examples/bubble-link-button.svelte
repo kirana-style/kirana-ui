@@ -20,15 +20,16 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Bubble variant="muted">
-      <BubbleContent>
-        How can I help you today?
-      </BubbleContent>
+      <BubbleContent>How can I help you today?</BubbleContent>
     </Bubble>
     <BubbleGroup>
       <Bubble variant="tinted" align="end">
         <BubbleContent>
           {#snippet asChild(props)}
-            <button {...props()} onclick={() => toast('You clicked forgot password')}>
+            <button
+              {...props()}
+              onclick={() => toast("You clicked forgot password")}
+            >
               I forgot my password
             </button>
           {/snippet}
@@ -37,7 +38,10 @@
       <Bubble variant="tinted" align="end">
         <BubbleContent>
           {#snippet asChild(props)}
-            <button {...props()} onclick={() => toast('You clicked help with subscription')}>
+            <button
+              {...props()}
+              onclick={() => toast("You clicked help with subscription")}
+            >
               I need help with my subscription
             </button>
           {/snippet}
@@ -46,9 +50,12 @@
       <Bubble variant="tinted" align="end">
         <BubbleContent>
           {#snippet asChild(props)}
-            <button {...props()} onclick={
-                () => toast('You clicked something else. Talk to a human.')
-              }>
+            <button
+              {...props()}
+              onclick={() =>
+                toast("You clicked something else. Talk to a human.")
+              }
+            >
               Something else. Talk to a human.
             </button>
           {/snippet}

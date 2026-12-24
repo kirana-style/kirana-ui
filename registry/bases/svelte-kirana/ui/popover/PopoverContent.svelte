@@ -28,8 +28,18 @@
 </script>
 
 <Popover.Portal>
-  <Popover.Positioner {side} {sideOffset} {align} {alignOffset} sx={popover.positioner}>
-    <Popover.Popup data-slot="popover-content" {...rest} sx={[popupMotion, popover.content, className as Sx]}>
+  <Popover.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    sx={popover.positioner}
+  >
+    <Popover.Popup
+      data-slot="popover-content"
+      {...rest}
+      sx={[popupMotion, popover.content, className as Sx]}
+    >
       {@render children?.()}
     </Popover.Popup>
   </Popover.Positioner>

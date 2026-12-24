@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<NavigationMenu.Item data-slot="navigation-menu-item" {...rest} sx={[navigationMenu.item, className as Sx]}>
+<NavigationMenu.Item
+  data-slot="navigation-menu-item"
+  {...rest}
+  sx={[navigationMenu.item, className as Sx]}
+>
   {@render children?.()}
 </NavigationMenu.Item>

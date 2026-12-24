@@ -93,29 +93,42 @@
     <CardContent>
       <ul sx={styles.ul}>
         <li sx={styles.li}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
-          <span>
-            Choose a schedule (daily, or weekly).
-          </span>
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={styles.icon}
+          />
+          <span>Choose a schedule (daily, or weekly).</span>
         </li>
         <li sx={styles.li2}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
-          <span>
-            Send to channels or specific teammates.
-          </span>
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={styles.icon2}
+          />
+          <span>Send to channels or specific teammates.</span>
         </li>
         <li sx={styles.li3}>
-          <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon3} />
-          <span>
-            Include charts, tables, and key metrics.
-          </span>
+          <IconPlaceholder
+            lucide="ChevronRightIcon"
+            tabler="IconChevronRight"
+            hugeicons="ArrowRight01Icon"
+            phosphor="CaretRightIcon"
+            remixicon="RiArrowRightSLine"
+            sx={styles.icon3}
+          />
+          <span>Include charts, tables, and key metrics.</span>
         </li>
       </ul>
     </CardContent>
     <CardFooter sx={styles.cardFooter}>
-      <Button size="sm" sx={styles.button}>
-        Set up scheduled reports
-      </Button>
+      <Button size="sm" sx={styles.button}>Set up scheduled reports</Button>
       <Button variant="outline" size="sm" sx={styles.button2}>
         See what's new
       </Button>

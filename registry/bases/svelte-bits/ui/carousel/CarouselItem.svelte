@@ -18,6 +18,15 @@
   const context = useCarousel()
 </script>
 
-<div role="group" aria-roledescription="slide" data-slot="carousel-item" {...rest} class={className} sx={context.orientation === 'horizontal' ? carousel.item : carousel.itemVertical}>
+<div
+  role="group"
+  aria-roledescription="slide"
+  data-slot="carousel-item"
+  {...rest}
+  class={className}
+  sx={
+    context.orientation === "horizontal" ? carousel.item : carousel.itemVertical
+  }
+>
   {@render children?.()}
 </div>

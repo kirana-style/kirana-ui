@@ -13,7 +13,11 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.w56}>
     <Field orientation="horizontal" data-disabled="true">
-      <Checkbox id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" disabled />
+      <Checkbox
+        id="toggle-checkbox-disabled"
+        name="toggle-checkbox-disabled"
+        disabled
+      />
       <FieldLabel for="toggle-checkbox-disabled">
         Enable notifications
       </FieldLabel>

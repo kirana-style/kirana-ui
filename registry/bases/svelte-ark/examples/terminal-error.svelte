@@ -41,26 +41,36 @@ components/chat.tsx
   <Trace sx={styles.trace}>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Ran pnpm install
-      </TraceTitle>
+      <TraceTitle>Ran pnpm install</TraceTitle>
     </TraceLine>
     <TraceCollapsible defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
           <TraceIcon>
-            <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            pnpm lint exited with code 1
-          </TraceTitle>
+          <TraceTitle>pnpm lint exited with code 1</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <CodeBlock size="sm">
-          <CodeBlockContent wrap sx={styles.codeBlockContent}>{LINT_OUTPUT}</CodeBlockContent>
+          <CodeBlockContent wrap sx={styles.codeBlockContent}>
+            {LINT_OUTPUT}
+          </CodeBlockContent>
         </CodeBlock>
       </TraceCollapsibleContent>
     </TraceCollapsible>

@@ -94,34 +94,20 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Invoice #INV-2847
-    </CardTitle>
-    <CardDescription>
-      Due March 30, 2026
-    </CardDescription>
+    <CardTitle>Invoice #INV-2847</CardTitle>
+    <CardDescription>Due March 30, 2026</CardDescription>
     <CardAction>
-      <Badge variant="secondary">
-        Pending
-      </Badge>
+      <Badge variant="secondary">Pending</Badge>
     </CardAction>
   </CardHeader>
   <CardContent>
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>
-            Item
-          </TableHead>
-          <TableHead sx={styles.tableHead}>
-            Qty
-          </TableHead>
-          <TableHead sx={styles.tableHead2}>
-            Rate
-          </TableHead>
-          <TableHead sx={styles.tableHead3}>
-            Amount
-          </TableHead>
+          <TableHead>Item</TableHead>
+          <TableHead sx={styles.tableHead}>Qty</TableHead>
+          <TableHead sx={styles.tableHead2}>Rate</TableHead>
+          <TableHead sx={styles.tableHead3}>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -142,25 +128,17 @@
           </TableRow>
         {/each}
         <TableRow>
-          <TableCell colspan={3} sx={styles.tableCell4}>
-            Subtotal
-          </TableCell>
+          <TableCell colspan={3} sx={styles.tableCell4}>Subtotal</TableCell>
           <TableCell sx={styles.tableCell5}>
             {formatCurrency(subtotal)}
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell colspan={3} sx={styles.tableCell6}>
-            Tax
-          </TableCell>
-          <TableCell sx={styles.tableCell7}>
-            $0.00
-          </TableCell>
+          <TableCell colspan={3} sx={styles.tableCell6}>Tax</TableCell>
+          <TableCell sx={styles.tableCell7}>$0.00</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell colspan={3} sx={styles.tableCell8}>
-            Total Due
-          </TableCell>
+          <TableCell colspan={3} sx={styles.tableCell8}>Total Due</TableCell>
           <TableCell sx={styles.tableCell9}>
             {formatCurrency(totalDue)}
           </TableCell>
@@ -169,11 +147,7 @@
     </Table>
   </CardContent>
   <CardFooter>
-    <Button variant="outline" size="sm">
-      Download PDF
-    </Button>
-    <Button size="sm" sx={styles.button}>
-      Pay Now
-    </Button>
+    <Button variant="outline" size="sm">Download PDF</Button>
+    <Button size="sm" sx={styles.button}>Pay Now</Button>
   </CardFooter>
 </Card>

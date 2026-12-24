@@ -48,7 +48,7 @@
 </script>
 
 <div sx={page.example}>
-  <Accordion sx={styles.frame} defaultValue={['billing']}>
+  <Accordion sx={styles.frame} defaultValue={["billing"]}>
     {#each items as item (item.value)}
       <AccordionItem value={item.value} sx={styles.item}>
         <AccordionTrigger>

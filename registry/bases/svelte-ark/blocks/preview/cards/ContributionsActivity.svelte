@@ -44,9 +44,7 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Contributions & Activity
-    </CardTitle>
+    <CardTitle>Contributions & Activity</CardTitle>
     <CardDescription>
       Manage your contributions and activity visibility.
     </CardDescription>
@@ -66,7 +64,9 @@
                   Make profile private and hide activity
                 </FieldLabel>
                 <FieldDescription>
-                  Enabling this will hide your contributions and activity from your GitHub profile and from social features like followers, stars, feeds, leaderboards and releases.
+                  Enabling this will hide your contributions and activity from
+                  your GitHub profile and from social features like followers,
+                  stars, feeds, leaderboards and releases.
                 </FieldDescription>
               </FieldContent>
             </Field>

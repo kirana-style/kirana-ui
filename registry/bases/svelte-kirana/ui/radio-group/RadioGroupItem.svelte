@@ -16,8 +16,16 @@
   } = $props()
 </script>
 
-<RadioGroup.Item data-slot="radio-group-item" {value} {...rest} sx={[radioGroup.item, className as Sx]}>
-  <RadioGroup.Indicator data-slot="radio-group-indicator" sx={radioGroup.indicator}>
+<RadioGroup.Item
+  data-slot="radio-group-item"
+  {value}
+  {...rest}
+  sx={[radioGroup.item, className as Sx]}
+>
+  <RadioGroup.Indicator
+    data-slot="radio-group-indicator"
+    sx={radioGroup.indicator}
+  >
     <span sx={radioGroup.dot}></span>
   </RadioGroup.Indicator>
 </RadioGroup.Item>

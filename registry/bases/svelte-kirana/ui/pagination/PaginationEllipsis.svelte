@@ -14,9 +14,19 @@
   } = $props()
 </script>
 
-<span aria-hidden="true" data-slot="pagination-ellipsis" {...rest} class={className} sx={pagination.ellipsis}>
-  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMoreLine" />
-  <span sx={visuallyHidden}>
-    More pages
-  </span>
+<span
+  aria-hidden="true"
+  data-slot="pagination-ellipsis"
+  {...rest}
+  class={className}
+  sx={pagination.ellipsis}
+>
+  <IconPlaceholder
+    lucide="MoreHorizontalIcon"
+    tabler="IconDots"
+    hugeicons="MoreHorizontalCircle01Icon"
+    phosphor="DotsThreeIcon"
+    remixicon="RiMoreLine"
+  />
+  <span sx={visuallyHidden}>More pages</span>
 </span>

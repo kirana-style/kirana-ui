@@ -22,7 +22,11 @@
   } = $props()
 </script>
 
-<Drawer.Description data-slot="drawer-description" {...rest} sx={[drawer.description, className as Sx]}>
+<Drawer.Description
+  data-slot="drawer-description"
+  {...rest}
+  sx={[drawer.description, className as Sx]}
+>
   {#snippet child({ props })}
     {#if asChild}
       {@render asChild(propsFn(props))}

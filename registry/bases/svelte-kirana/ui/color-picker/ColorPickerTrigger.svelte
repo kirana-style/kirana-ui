@@ -28,12 +28,19 @@
         {@render children()}
       {:else}
         <!-- The swatch drawn as a `span`, as it sits inside a button. -->
-        <ColorPicker.Swatch data-slot="color-picker-swatch" data-icon="inline-start" sx={[colorPicker.swatch, colorPicker.triggerSwatch]}>
+        <ColorPicker.Swatch
+          data-slot="color-picker-swatch"
+          data-icon="inline-start"
+          sx={[colorPicker.swatch, colorPicker.triggerSwatch]}
+        >
           {#snippet child({ props: swatch })}
             <span {...swatch}></span>
           {/snippet}
         </ColorPicker.Swatch>
-        <ColorPicker.ValueText data-slot="color-picker-value" sx={[buttonLabel, colorPicker.valueText]} />
+        <ColorPicker.ValueText
+          data-slot="color-picker-value"
+          sx={[buttonLabel, colorPicker.valueText]}
+        />
       {/if}
     </Button>
   {/snippet}

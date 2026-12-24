@@ -45,15 +45,13 @@
 <div sx={page.example}>
   <Card sx={styles.narrowSm}>
     <CardHeader>
-      <CardTitle>
-        Subscription & Billing
-      </CardTitle>
+      <CardTitle>Subscription & Billing</CardTitle>
       <CardDescription>
         Common questions about your account, plans, payments and cancellations.
       </CardDescription>
     </CardHeader>
     <CardContent>
-      <Accordion defaultValue={['plans']}>
+      <Accordion defaultValue={["plans"]}>
         {#each items as item (item.value)}
           <AccordionItem value={item.value}>
             <AccordionTrigger>

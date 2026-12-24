@@ -21,7 +21,11 @@
   } = $props()
 </script>
 
-<AlertDialog.Trigger data-slot="alert-dialog-trigger" {...rest} sx={className as Sx}>
+<AlertDialog.Trigger
+  data-slot="alert-dialog-trigger"
+  {...rest}
+  sx={className as Sx}
+>
   {#snippet child({ props })}
     {#if asChild}
       {@render asChild(propsFn({ type: "button", ...props }))}

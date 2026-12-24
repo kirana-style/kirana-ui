@@ -10,12 +10,15 @@
 </script>
 
 <div sx={page.example}>
-  <Button onclick={
-        () =>
-          toast('Event has been created', {
-            description: 'Monday, January 3rd at 6:00pm',
-          })
-      } variant="outline" sx={styles.fit}>
+  <Button
+    onclick={() =>
+      toast("Event has been created", {
+        description: "Monday, January 3rd at 6:00pm",
+      })
+    }
+    variant="outline"
+    sx={styles.fit}
+  >
     Show Toast
   </Button>
 </div>

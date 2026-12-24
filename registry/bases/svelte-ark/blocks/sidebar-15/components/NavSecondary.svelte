@@ -18,16 +18,16 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
-    badge?: unknown
+      title: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
+      badge?: unknown
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown

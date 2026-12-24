@@ -19,17 +19,33 @@
     children,
     ...rest
   }: {
-   value: string; inset?: boolean | undefined 
+    value: string
+    inset?: boolean | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={MenuRadioItem} slotName="dropdown-menu-radio-item" tag="div" closeOnSelect={false} value={value} data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuCheckableRowPadding, className as Sx]}>
+<UisdkPart
+  part={MenuRadioItem}
+  slotName="dropdown-menu-radio-item"
+  tag="div"
+  closeOnSelect={false}
+  {value}
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuRowBase, menuCheckableRowPadding, className as Sx]}
+>
   <span data-slot="dropdown-menu-radio-item-indicator" sx={menuIndicator}>
-    <MenuItemIndicator >
-      <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+    <MenuItemIndicator>
+      <IconPlaceholder
+        lucide="CheckIcon"
+        tabler="IconCheck"
+        hugeicons="Tick02Icon"
+        phosphor="CheckIcon"
+        remixicon="RiCheckLine"
+      />
     </MenuItemIndicator>
   </span>
   {@render children?.()}

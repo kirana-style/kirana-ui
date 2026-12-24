@@ -25,8 +25,16 @@
 </script>
 
 {#if children || messages.length}
-  <div role="alert" data-slot="field-error" {...rest} class={className} sx={field.error}>
-    {#if children}{@render children()}{:else}
+  <div
+    role="alert"
+    data-slot="field-error"
+    {...rest}
+    class={className}
+    sx={field.error}
+  >
+    {#if children}
+      {@render children()}
+    {:else}
       {#if messages.length === 1}
         {messages[0]}
       {:else}

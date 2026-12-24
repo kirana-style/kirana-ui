@@ -29,34 +29,30 @@
   <AlertDialog>
     <AlertDialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="destructive">
-          Delete Chat
-        </Button>
+        <Button {...props()} variant="destructive">Delete Chat</Button>
       {/snippet}
     </AlertDialogTrigger>
     <AlertDialogContent size="sm">
       <AlertDialogHeader>
         <AlertDialogMedia sx={styles.bgDestructive10TextDestr}>
-          <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+          <IconPlaceholder
+            lucide="Trash2Icon"
+            tabler="IconTrash"
+            hugeicons="Delete02Icon"
+            phosphor="TrashIcon"
+            remixicon="RiDeleteBinLine"
+          />
         </AlertDialogMedia>
-        <AlertDialogTitle>
-          Delete chat?
-        </AlertDialogTitle>
+        <AlertDialogTitle>Delete chat?</AlertDialogTitle>
         <AlertDialogDescription>
           This will permanently delete this chat conversation. View
-          <a href="#">
-            Settings
-          </a>
+          <a href="#">Settings</a>
           delete any memories saved during this chat.
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel variant="outline">
-          Cancel
-        </AlertDialogCancel>
-        <AlertDialogAction variant="destructive">
-          Delete
-        </AlertDialogAction>
+        <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+        <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

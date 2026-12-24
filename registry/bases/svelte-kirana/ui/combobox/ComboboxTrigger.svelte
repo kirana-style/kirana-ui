@@ -24,19 +24,40 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
-
 </script>
 
 {#snippet icon()}
-  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={combobox.triggerIcon} />
+  <IconPlaceholder
+    lucide="ChevronDownIcon"
+    tabler="IconChevronDown"
+    hugeicons="ArrowDown01Icon"
+    phosphor="CaretDownIcon"
+    remixicon="RiArrowDownSLine"
+    sx={combobox.triggerIcon}
+  />
 {/snippet}
 
 <Combobox.Trigger>
   {#snippet child({ props })}
     {#if asChild}
-      {@render asChild(propsFn({ type: "button", ...props, "data-slot": "combobox-trigger", ...rest }), icon)}
+      {@render asChild(
+        propsFn({
+          type: "button",
+          ...props,
+          "data-slot": "combobox-trigger",
+          ...rest,
+        }),
+        icon
+      )}
     {:else}
-      <button type="button" {...props} data-slot="combobox-trigger" {...rest} class={className} sx={combobox.triggerOwn}>
+      <button
+        type="button"
+        {...props}
+        data-slot="combobox-trigger"
+        {...rest}
+        class={className}
+        sx={combobox.triggerOwn}
+      >
         {@render children?.()}
         {@render icon()}
       </button>

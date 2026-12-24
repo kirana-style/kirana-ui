@@ -14,13 +14,9 @@
   <Field>
     <FieldLabel for="input-required">
       Required Field
-      <span sx={styles.textDestructive}>
-        *
-      </span>
+      <span sx={styles.textDestructive}>*</span>
     </FieldLabel>
     <Input id="input-required" placeholder="This field is required" required />
-    <FieldDescription>
-      This field must be filled out.
-    </FieldDescription>
+    <FieldDescription>This field must be filled out.</FieldDescription>
   </Field>
 </div>

@@ -138,7 +138,8 @@
             (containerRef?.getBoundingClientRect().width || 200) /
               (barWidth + barGap)
           )
-          const half = mode === "static" ? Math.floor(barCount / 2) : barCount / 2
+          const half =
+            mode === "static" ? Math.floor(barCount / 2) : barCount / 2
           for (let i = 0; i < barCount; i++) {
             const position = (i - half) / half
             const centerWeight = 1 - Math.abs(position) * 0.4
@@ -158,7 +159,8 @@
                   ? Math.min(i, lastActiveData.length - 1)
                   : Math.floor((i / barCount) * lastActiveData.length)
               const last = lastActiveData[lastIndex] || 0
-              final = last * (1 - transitionProgress) + value * transitionProgress
+              final =
+                last * (1 - transitionProgress) + value * transitionProgress
             }
             data.push(Math.max(0.05, Math.min(1, final)))
           }
@@ -361,13 +363,21 @@
   onDestroy(() => cancelAnimationFrame(rafId))
 </script>
 
-<div bind:this={containerRef} {...rest} class={className} sx={styles.root} style:height={typeof height === 'number' ? `${height}px` : height} aria-label={
-      active
-        ? 'Live audio waveform'
-        : processing
-          ? 'Processing audio'
-          : 'Audio waveform idle'
-    } role="img">
+<div
+  bind:this={containerRef}
+  {...rest}
+  class={className}
+  sx={styles.root}
+  style:height={typeof height === "number" ? `${height}px` : height}
+  aria-label={
+    active
+      ? "Live audio waveform"
+      : processing
+        ? "Processing audio"
+        : "Audio waveform idle"
+  }
+  role="img"
+>
   {#if !active && !processing}
     <div sx={styles.line}></div>
   {/if}

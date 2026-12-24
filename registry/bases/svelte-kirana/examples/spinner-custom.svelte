@@ -13,6 +13,15 @@
 <div sx={page.example}>
   <div sx={styles.row}>
     <!-- Spinner -->
-    <IconPlaceholder lucide="LoaderIcon" tabler="IconLoader" hugeicons="Loading03Icon" phosphor="SpinnerIcon" remixicon="RiLoader4Line" role="status" aria-label="Loading" sx={spinner} />
+    <IconPlaceholder
+      lucide="LoaderIcon"
+      tabler="IconLoader"
+      hugeicons="Loading03Icon"
+      phosphor="SpinnerIcon"
+      remixicon="RiLoader4Line"
+      role="status"
+      aria-label="Loading"
+      sx={spinner}
+    />
   </div>
 </div>

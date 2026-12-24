@@ -18,16 +18,10 @@
 
 <div sx={page.example}>
   <div sx={styles.div}>
-    <div>
-      Blog
-    </div>
+    <div>Blog</div>
     <Separator orientation="vertical" />
-    <div>
-      Docs
-    </div>
+    <div>Docs</div>
     <Separator orientation="vertical" />
-    <div>
-      Source
-    </div>
+    <div>Source</div>
   </div>
 </div>

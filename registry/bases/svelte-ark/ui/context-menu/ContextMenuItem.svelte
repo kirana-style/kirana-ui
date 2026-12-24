@@ -15,7 +15,8 @@
   let {
     value,
     inset = false,
-    variant = "default", asChild,
+    variant = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -34,6 +35,19 @@
   const id = $props.id()
 </script>
 
-<MenuItem {...(asChild === undefined ? {} : { asChild })} data-slot="context-menu-item" value={value ?? id} data-inset={inset || undefined} data-variant={variant} {...rest} sx={[menuRowBase, menuRowPadding, variant === 'destructive' && menuRowDestructive, className as Sx]}>
+<MenuItem
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="context-menu-item"
+  value={value ?? id}
+  data-inset={inset || undefined}
+  data-variant={variant}
+  {...rest}
+  sx={[
+    menuRowBase,
+    menuRowPadding,
+    variant === "destructive" && menuRowDestructive,
+    className as Sx,
+  ]}
+>
   {@render children?.()}
 </MenuItem>

@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<DrawerBackdrop {...(asChild === undefined ? {} : { asChild })} data-slot="drawer-overlay" {...rest} sx={[drawer.overlay, className as Sx]} />
+<DrawerBackdrop
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="drawer-overlay"
+  {...rest}
+  sx={[drawer.overlay, className as Sx]}
+/>

@@ -28,10 +28,22 @@
   let date = $state<Date | undefined>(new Date(new Date().getFullYear(), 1, 3))
 </script>
 
-<Example title="Week Numbers" sx={[styles.justifyCenter, className as Sx]} {...rest}>
+<Example
+  title="Week Numbers"
+  sx={[styles.justifyCenter, className as Sx]}
+  {...rest}
+>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="single" defaultMonth={date} selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} showWeekNumber />
+      <Calendar
+        mode="single"
+        defaultMonth={date}
+        selected={date}
+        onSelectedChange={(details: { selected: typeof date }) =>
+          (date = details.selected)
+        }
+        showWeekNumber
+      />
     </CardContent>
   </Card>
 </Example>

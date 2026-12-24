@@ -48,22 +48,39 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Bubble variant="muted">
-      <BubbleContent>
-        How can I help you today?
-      </BubbleContent>
+      <BubbleContent>How can I help you today?</BubbleContent>
     </Bubble>
     <Bubble variant="muted" align="end">
       <BubbleContent sx={styles.whitespacePreLine}>
-        <Collapsible open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+        <Collapsible
+          {open}
+          onOpenChange={(details: { open: typeof open }) =>
+            (open = details.open)
+          }
+        >
           <div>
             {open || !isLong ? text : preview}
           </div>
           {#if isLong}
             <CollapsibleTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} class={props().class} style={props().style} variant="link" sx={styles.gap1P0TextMutedForegroun}>
+                <Button
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  variant="link"
+                  sx={styles.gap1P0TextMutedForegroun}
+                >
                   {open ? "Show less" : "Show more"}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" data-icon="inline-end" sx={styles.groupDataPanelOpenButton} />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                    data-icon="inline-end"
+                    sx={styles.groupDataPanelOpenButton}
+                  />
                 </Button>
               {/snippet}
             </CollapsibleTrigger>

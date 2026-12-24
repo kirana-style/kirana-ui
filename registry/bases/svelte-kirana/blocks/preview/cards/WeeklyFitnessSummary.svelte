@@ -67,12 +67,8 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Weekly Fitness Summary
-    </CardTitle>
-    <CardDescription>
-      Calories and workout load by day
-    </CardDescription>
+    <CardTitle>Weekly Fitness Summary</CardTitle>
+    <CardDescription>Calories and workout load by day</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <div sx={styles.div}>
@@ -89,8 +85,6 @@
     </div>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      View details
-    </Button>
+    <Button sx={styles.button}>View details</Button>
   </CardFooter>
 </Card>

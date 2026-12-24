@@ -36,32 +36,40 @@
   <div sx={styles.flexWFullMaxWMdFlexColGa}>
     <Item variant="outline">
       <ItemContent>
-        <ItemTitle>
-          Basic Item
-        </ItemTitle>
+        <ItemTitle>Basic Item</ItemTitle>
         <ItemDescription>
           A simple item with title and description.
         </ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button variant="outline" size="sm">
-          Action
-        </Button>
+        <Button variant="outline" size="sm">Action</Button>
       </ItemActions>
     </Item>
     <Item variant="outline" size="sm">
       {#snippet asChild(props)}
         <a {...props()} href="#">
           <ItemMedia>
-            <IconPlaceholder lucide="BadgeCheckIcon" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadgeIcon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={styles.size5} />
+            <IconPlaceholder
+              lucide="BadgeCheckIcon"
+              tabler="IconRosetteDiscountCheck"
+              hugeicons="CheckmarkBadgeIcon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleLine"
+              sx={styles.size5}
+            />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>
-              Your profile has been verified.
-            </ItemTitle>
+            <ItemTitle>Your profile has been verified.</ItemTitle>
           </ItemContent>
           <ItemActions>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.size4} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.size4}
+            />
           </ItemActions>
         </a>
       {/snippet}

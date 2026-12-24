@@ -31,8 +31,14 @@
     [attribute: string]: unknown
   } = $props()
 
-  const list = (next: string | readonly string[] | null | undefined): string[] =>
-    next === null || next === undefined ? [] : typeof next === "string" ? [next] : [...next]
+  const list = (
+    next: string | readonly string[] | null | undefined
+  ): string[] =>
+    next === null || next === undefined
+      ? []
+      : typeof next === "string"
+        ? [next]
+        : [...next]
 
   // Without `items`, the items are read from the markup, as Base UI's are.
   let registered = $state<Entry[]>([])
@@ -69,7 +75,11 @@
     own = values
     value = report(values)
     // Undeclared, as on Ark UI: a caller's handler may take the one shape its select gives.
-    ;(onValueChange as ((details: { value: string | string[] | null }) => void) | undefined)?.({ value: report(values) })
+    ;(
+      onValueChange as
+        | ((details: { value: string | string[] | null }) => void)
+        | undefined
+    )?.({ value: report(values) })
   }
   const bitsItems = $derived(
     entries.map((entry) => ({

@@ -21,7 +21,19 @@
   } = $props()
 </script>
 
-<ContextMenu.SubmenuTrigger data-slot="context-menu-sub-trigger" data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuRowPadding, contextMenu.subTrigger, className as Sx]}>
+<ContextMenu.SubmenuTrigger
+  data-slot="context-menu-sub-trigger"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuRowBase, menuRowPadding, contextMenu.subTrigger, className as Sx]}
+>
   {@render children?.()}
-  <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={contextMenu.subTriggerIcon} />
+  <IconPlaceholder
+    lucide="ChevronRightIcon"
+    tabler="IconChevronRight"
+    hugeicons="ArrowRight01Icon"
+    phosphor="CaretRightIcon"
+    remixicon="RiArrowRightSLine"
+    sx={contextMenu.subTriggerIcon}
+  />
 </ContextMenu.SubmenuTrigger>

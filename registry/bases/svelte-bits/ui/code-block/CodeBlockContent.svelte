@@ -28,7 +28,9 @@
   } = $props()
 
   const lines = $derived(
-    lineNumbers && code !== undefined ? code.replace(/\n$/, "").split("\n") : undefined
+    lineNumbers && code !== undefined
+      ? code.replace(/\n$/, "").split("\n")
+      : undefined
   )
 </script>
 
@@ -40,7 +42,8 @@
   tabindex="0"
   style:counter-reset={`line ${startLine - 1}`}
   {...rest}
-  class={className} sx={[codeBlock.content, wrap && codeBlock.contentWrap]}
+  class={className}
+  sx={[codeBlock.content, wrap && codeBlock.contentWrap]}
 ><code data-slot="code-block-code" sx={codeBlock.code}>{#if lines}{#each lines as line, index (index)}<CodeBlockLine
         >{line || "\n"}</CodeBlockLine
       >{/each}{:else if code !== undefined}{code}{:else}{@render children?.()}{/if}</code

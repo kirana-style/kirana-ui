@@ -88,14 +88,31 @@ export function Chat() {
           <CodeBlockCopyButton value={code} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent id={id} lineNumbers sx={expanded ? undefined : [scrollFade, styles.codeBlockContent]}>
+      <CodeBlockContent
+        {id}
+        lineNumbers
+        sx={expanded ? undefined : [scrollFade, styles.codeBlockContent]}
+      >
         {#each lines as line, index (index)}
           <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
         {/each}
       </CodeBlockContent>
       <CodeBlockFooter sx={styles.codeBlockFooter}>
-        <Button variant="ghost" size="xs" aria-expanded={expanded} aria-controls={id} onclick={() => (expanded = !expanded)}>
-          <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={[styles.icon, expanded && styles.expanded]} />
+        <Button
+          variant="ghost"
+          size="xs"
+          aria-expanded={expanded}
+          aria-controls={id}
+          onclick={() => (expanded = !expanded)}
+        >
+          <IconPlaceholder
+            lucide="ChevronDownIcon"
+            tabler="IconChevronDown"
+            hugeicons="ArrowDown01Icon"
+            phosphor="CaretDownIcon"
+            remixicon="RiArrowDownSLine"
+            sx={[styles.icon, expanded && styles.expanded]}
+          />
           {expanded ? "Show less" : "Show more"}
         </Button>
       </CodeBlockFooter>

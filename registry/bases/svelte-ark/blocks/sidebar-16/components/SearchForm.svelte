@@ -56,10 +56,19 @@
 
 <form {...rest} class={className}>
   <div sx={styles.searchFormDiv}>
-    <Label for="search" sx={styles.searchFormLabel}>
-      Search
-    </Label>
-    <SidebarInput id="search" placeholder="Type to search..." sx={styles.sidebarInput} />
-    <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.icon} />
+    <Label for="search" sx={styles.searchFormLabel}>Search</Label>
+    <SidebarInput
+      id="search"
+      placeholder="Type to search..."
+      sx={styles.sidebarInput}
+    />
+    <IconPlaceholder
+      lucide="SearchIcon"
+      tabler="IconSearch"
+      hugeicons="SearchIcon"
+      phosphor="MagnifyingGlassIcon"
+      remixicon="RiSearchLine"
+      sx={styles.icon}
+    />
   </div>
 </form>

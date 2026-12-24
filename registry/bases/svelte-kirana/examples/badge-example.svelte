@@ -90,51 +90,81 @@
   <!-- BadgeVariants -->
   <Example title="Variants">
     <div sx={styles.flexFlexWrapGap2StyleSer}>
-      <Badge>
-        Default
-      </Badge>
-      <Badge variant="secondary">
-        Secondary
-      </Badge>
-      <Badge variant="destructive">
-        Destructive
-      </Badge>
-      <Badge variant="outline">
-        Outline
-      </Badge>
-      <Badge variant="ghost">
-        Ghost
-      </Badge>
-      <Badge variant="link">
-        Link
-      </Badge>
+      <Badge>Default</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="ghost">Ghost</Badge>
+      <Badge variant="link">Link</Badge>
     </div>
   </Example>
   <!-- BadgeWithIconLeft -->
   <Example title="Icon Left" sx={styles.maxWFit}>
     <div sx={styles.flexFlexWrapGap2StyleSer}>
       <Badge>
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Default
       </Badge>
       <Badge variant="secondary">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Secondary
       </Badge>
       <Badge variant="destructive">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Destructive
       </Badge>
       <Badge variant="outline">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Outline
       </Badge>
       <Badge variant="ghost">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Ghost
       </Badge>
       <Badge variant="link">
-        <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="BadgeCheck"
+          tabler="IconRosetteDiscountCheck"
+          hugeicons="CheckmarkBadge02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          data-icon="inline-start"
+        />
         Link
       </Badge>
     </div>
@@ -144,27 +174,69 @@
     <div sx={styles.flexFlexWrapGap2StyleSer}>
       <Badge>
         Default
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
       <Badge variant="secondary">
         Secondary
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
       <Badge variant="destructive">
         Destructive
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
       <Badge variant="outline">
         Outline
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
       <Badge variant="ghost">
         Ghost
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
       <Badge variant="link">
         Link
-        <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight02Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" data-icon="inline-end" />
+        <IconPlaceholder
+          lucide="ArrowRightIcon"
+          tabler="IconArrowRight"
+          hugeicons="ArrowRight02Icon"
+          phosphor="ArrowRightIcon"
+          remixicon="RiArrowRightLine"
+          data-icon="inline-end"
+        />
       </Badge>
     </div>
   </Example>
@@ -204,7 +276,14 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             Link
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ArrowUpRightIcon"
+              tabler="IconArrowUpRight"
+              hugeicons="ArrowUpRightIcon"
+              phosphor="ArrowUpRightIcon"
+              remixicon="RiArrowRightUpLine"
+              data-icon="inline-end"
+            />
           </a>
         {/snippet}
       </Badge>
@@ -212,7 +291,14 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             Link
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ArrowUpRightIcon"
+              tabler="IconArrowUpRight"
+              hugeicons="ArrowUpRightIcon"
+              phosphor="ArrowUpRightIcon"
+              remixicon="RiArrowRightUpLine"
+              data-icon="inline-end"
+            />
           </a>
         {/snippet}
       </Badge>
@@ -220,7 +306,14 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             Link
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ArrowUpRightIcon"
+              tabler="IconArrowUpRight"
+              hugeicons="ArrowUpRightIcon"
+              phosphor="ArrowUpRightIcon"
+              remixicon="RiArrowRightUpLine"
+              data-icon="inline-end"
+            />
           </a>
         {/snippet}
       </Badge>
@@ -228,7 +321,14 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             Link
-            <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowRight02Icon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" data-icon="inline-end" />
+            <IconPlaceholder
+              lucide="ArrowUpRightIcon"
+              tabler="IconArrowUpRight"
+              hugeicons="ArrowRight02Icon"
+              phosphor="ArrowUpRightIcon"
+              remixicon="RiArrowRightUpLine"
+              data-icon="inline-end"
+            />
           </a>
         {/snippet}
       </Badge>
@@ -245,33 +345,15 @@
   <!-- BadgeCustomColors -->
   <Example title="Custom Colors" sx={styles.maxWFit}>
     <div sx={styles.flexFlexWrapGap2StyleSer}>
-      <Badge sx={styles.bgBlue600TextBlue50DarkB}>
-        Blue
-      </Badge>
-      <Badge sx={styles.bgGreen600TextGreen50Dar}>
-        Green
-      </Badge>
-      <Badge sx={styles.bgSky600TextSky50DarkBgS}>
-        Sky
-      </Badge>
-      <Badge sx={styles.bgPurple600TextPurple50D}>
-        Purple
-      </Badge>
-      <Badge sx={styles.bgBlue50TextBlue700DarkB}>
-        Blue
-      </Badge>
-      <Badge sx={styles.bgGreen50TextGreen700Dar}>
-        Green
-      </Badge>
-      <Badge sx={styles.bgSky50TextSky700DarkBgS}>
-        Sky
-      </Badge>
-      <Badge sx={styles.bgPurple50TextPurple700D}>
-        Purple
-      </Badge>
-      <Badge sx={styles.bgRed50TextRed700DarkBgR}>
-        Red
-      </Badge>
+      <Badge sx={styles.bgBlue600TextBlue50DarkB}>Blue</Badge>
+      <Badge sx={styles.bgGreen600TextGreen50Dar}>Green</Badge>
+      <Badge sx={styles.bgSky600TextSky50DarkBgS}>Sky</Badge>
+      <Badge sx={styles.bgPurple600TextPurple50D}>Purple</Badge>
+      <Badge sx={styles.bgBlue50TextBlue700DarkB}>Blue</Badge>
+      <Badge sx={styles.bgGreen50TextGreen700Dar}>Green</Badge>
+      <Badge sx={styles.bgSky50TextSky700DarkBgS}>Sky</Badge>
+      <Badge sx={styles.bgPurple50TextPurple700D}>Purple</Badge>
+      <Badge sx={styles.bgRed50TextRed700DarkBgR}>Red</Badge>
     </div>
   </Example>
 </ExampleWrapper>

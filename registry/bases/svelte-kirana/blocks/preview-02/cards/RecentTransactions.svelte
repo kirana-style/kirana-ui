@@ -264,16 +264,10 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Recent Transactions
-    </CardTitle>
-    <CardDescription>
-      Your latest account activity.
-    </CardDescription>
+    <CardTitle>Recent Transactions</CardTitle>
+    <CardDescription>Your latest account activity.</CardDescription>
     <CardAction>
-      <Button variant="outline" size="sm">
-        View All
-      </Button>
+      <Button variant="outline" size="sm">View All</Button>
     </CardAction>
   </CardHeader>
   <CardContent>
@@ -282,50 +276,47 @@
         <TableRow>
           <TableCell sx={styles.tableCell}>
             <div sx={styles.div}>
-              <IconPlaceholder sx={styles.icon} lucide="CoffeeIcon" tabler="IconCoffee" hugeicons="CoffeeIcon" phosphor="CoffeeIcon" remixicon="RiCupLine" />
+              <IconPlaceholder
+                sx={styles.icon}
+                lucide="CoffeeIcon"
+                tabler="IconCoffee"
+                hugeicons="CoffeeIcon"
+                phosphor="CoffeeIcon"
+                remixicon="RiCupLine"
+              />
             </div>
           </TableCell>
           <TableCell>
             <div sx={styles.div2}>
-              <span sx={styles.span}>
-                Blue Bottle Coffee
-              </span>
-              <span sx={styles.span2}>
-                Food & Drink
-              </span>
+              <span sx={styles.span}>Blue Bottle Coffee</span>
+              <span sx={styles.span2}>Food & Drink</span>
             </div>
           </TableCell>
-          <TableCell sx={styles.tableCell2}>
-            Today, 10:24 AM
-          </TableCell>
+          <TableCell sx={styles.tableCell2}>Today, 10:24 AM</TableCell>
           <TableCell sx={styles.tableCell3}>
-            <span sx={styles.span3}>
-              -$6.50
-            </span>
+            <span sx={styles.span3}>-$6.50</span>
           </TableCell>
           <TableCell sx={styles.tableCell4}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMore2Line" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDotsVertical"
+                      hugeicons="MoreVerticalCircle01Icon"
+                      phosphor="DotsThreeIcon"
+                      remixicon="RiMore2Line"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  View details
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Add note
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Categorize
-                </DropdownMenuItem>
+                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>Add note</DropdownMenuItem>
+                <DropdownMenuItem>Categorize</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Dispute
-                </DropdownMenuItem>
+                <DropdownMenuItem>Dispute</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
@@ -333,50 +324,47 @@
         <TableRow>
           <TableCell sx={styles.tableCell5}>
             <div sx={styles.div3}>
-              <IconPlaceholder sx={styles.icon2} lucide="ShoppingCartIcon" tabler="IconShoppingCart" hugeicons="ShoppingCart01Icon" phosphor="ShoppingCartIcon" remixicon="RiShoppingCartLine" />
+              <IconPlaceholder
+                sx={styles.icon2}
+                lucide="ShoppingCartIcon"
+                tabler="IconShoppingCart"
+                hugeicons="ShoppingCart01Icon"
+                phosphor="ShoppingCartIcon"
+                remixicon="RiShoppingCartLine"
+              />
             </div>
           </TableCell>
           <TableCell>
             <div sx={styles.div4}>
-              <span sx={styles.span4}>
-                Whole Foods Market
-              </span>
-              <span sx={styles.span5}>
-                Groceries
-              </span>
+              <span sx={styles.span4}>Whole Foods Market</span>
+              <span sx={styles.span5}>Groceries</span>
             </div>
           </TableCell>
-          <TableCell sx={styles.tableCell6}>
-            Yesterday
-          </TableCell>
+          <TableCell sx={styles.tableCell6}>Yesterday</TableCell>
           <TableCell sx={styles.tableCell7}>
-            <span sx={styles.span6}>
-              -$142.30
-            </span>
+            <span sx={styles.span6}>-$142.30</span>
           </TableCell>
           <TableCell sx={styles.tableCell8}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMore2Line" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDotsVertical"
+                      hugeicons="MoreVerticalCircle01Icon"
+                      phosphor="DotsThreeIcon"
+                      remixicon="RiMore2Line"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  View details
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Add note
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Categorize
-                </DropdownMenuItem>
+                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>Add note</DropdownMenuItem>
+                <DropdownMenuItem>Categorize</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Dispute
-                </DropdownMenuItem>
+                <DropdownMenuItem>Dispute</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
@@ -384,50 +372,47 @@
         <TableRow>
           <TableCell sx={styles.tableCell9}>
             <div sx={styles.div5}>
-              <IconPlaceholder sx={styles.icon3} lucide="WalletIcon" tabler="IconWallet" hugeicons="Wallet01Icon" phosphor="WalletIcon" remixicon="RiWalletLine" />
+              <IconPlaceholder
+                sx={styles.icon3}
+                lucide="WalletIcon"
+                tabler="IconWallet"
+                hugeicons="Wallet01Icon"
+                phosphor="WalletIcon"
+                remixicon="RiWalletLine"
+              />
             </div>
           </TableCell>
           <TableCell>
             <div sx={styles.div6}>
-              <span sx={styles.span7}>
-                Stripe Payout
-              </span>
-              <span sx={styles.span8}>
-                Income
-              </span>
+              <span sx={styles.span7}>Stripe Payout</span>
+              <span sx={styles.span8}>Income</span>
             </div>
           </TableCell>
-          <TableCell sx={styles.tableCell10}>
-            Oct 12
-          </TableCell>
+          <TableCell sx={styles.tableCell10}>Oct 12</TableCell>
           <TableCell sx={styles.tableCell11}>
-            <span sx={styles.span9}>
-              +$4,200.00
-            </span>
+            <span sx={styles.span9}>+$4,200.00</span>
           </TableCell>
           <TableCell sx={styles.tableCell12}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMore2Line" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDotsVertical"
+                      hugeicons="MoreVerticalCircle01Icon"
+                      phosphor="DotsThreeIcon"
+                      remixicon="RiMore2Line"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  View details
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Add note
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Categorize
-                </DropdownMenuItem>
+                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>Add note</DropdownMenuItem>
+                <DropdownMenuItem>Categorize</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Dispute
-                </DropdownMenuItem>
+                <DropdownMenuItem>Dispute</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
@@ -435,50 +420,47 @@
         <TableRow>
           <TableCell sx={styles.tableCell13}>
             <div sx={styles.div7}>
-              <IconPlaceholder sx={styles.icon4} lucide="CarIcon" tabler="IconCar" hugeicons="Car01Icon" phosphor="CarIcon" remixicon="RiCarLine" />
+              <IconPlaceholder
+                sx={styles.icon4}
+                lucide="CarIcon"
+                tabler="IconCar"
+                hugeicons="Car01Icon"
+                phosphor="CarIcon"
+                remixicon="RiCarLine"
+              />
             </div>
           </TableCell>
           <TableCell>
             <div sx={styles.div8}>
-              <span sx={styles.span10}>
-                Uber Technologies
-              </span>
-              <span sx={styles.span11}>
-                Transport
-              </span>
+              <span sx={styles.span10}>Uber Technologies</span>
+              <span sx={styles.span11}>Transport</span>
             </div>
           </TableCell>
-          <TableCell sx={styles.tableCell14}>
-            Oct 11
-          </TableCell>
+          <TableCell sx={styles.tableCell14}>Oct 11</TableCell>
           <TableCell sx={styles.tableCell15}>
-            <span sx={styles.span12}>
-              -$24.10
-            </span>
+            <span sx={styles.span12}>-$24.10</span>
           </TableCell>
           <TableCell sx={styles.tableCell16}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMore2Line" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDotsVertical"
+                      hugeicons="MoreVerticalCircle01Icon"
+                      phosphor="DotsThreeIcon"
+                      remixicon="RiMore2Line"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  View details
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Add note
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Categorize
-                </DropdownMenuItem>
+                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>Add note</DropdownMenuItem>
+                <DropdownMenuItem>Categorize</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Dispute
-                </DropdownMenuItem>
+                <DropdownMenuItem>Dispute</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
@@ -486,50 +468,47 @@
         <TableRow>
           <TableCell sx={styles.tableCell17}>
             <div sx={styles.div9}>
-              <IconPlaceholder sx={styles.icon5} lucide="TvIcon" tabler="IconDeviceTv" hugeicons="Tv01Icon" phosphor="TelevisionIcon" remixicon="RiTvLine" />
+              <IconPlaceholder
+                sx={styles.icon5}
+                lucide="TvIcon"
+                tabler="IconDeviceTv"
+                hugeicons="Tv01Icon"
+                phosphor="TelevisionIcon"
+                remixicon="RiTvLine"
+              />
             </div>
           </TableCell>
           <TableCell>
             <div sx={styles.div10}>
-              <span sx={styles.span13}>
-                Netflix Subscription
-              </span>
-              <span sx={styles.span14}>
-                Entertainment
-              </span>
+              <span sx={styles.span13}>Netflix Subscription</span>
+              <span sx={styles.span14}>Entertainment</span>
             </div>
           </TableCell>
-          <TableCell sx={styles.tableCell18}>
-            Oct 10
-          </TableCell>
+          <TableCell sx={styles.tableCell18}>Oct 10</TableCell>
           <TableCell sx={styles.tableCell19}>
-            <span sx={styles.span15}>
-              -$19.99
-            </span>
+            <span sx={styles.span15}>-$19.99</span>
           </TableCell>
           <TableCell sx={styles.tableCell20}>
             <DropdownMenu>
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDotsVertical" hugeicons="MoreVerticalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMore2Line" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDotsVertical"
+                      hugeicons="MoreVerticalCircle01Icon"
+                      phosphor="DotsThreeIcon"
+                      remixicon="RiMore2Line"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>
-                  View details
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Add note
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Categorize
-                </DropdownMenuItem>
+                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>Add note</DropdownMenuItem>
+                <DropdownMenuItem>Categorize</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  Dispute
-                </DropdownMenuItem>
+                <DropdownMenuItem>Dispute</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>

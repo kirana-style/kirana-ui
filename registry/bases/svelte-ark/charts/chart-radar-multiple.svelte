@@ -82,7 +82,9 @@
     SERIES.map((series) => ({ month: row.month, series, value: row[series] }))
   )
 
-  const radius = niceTicks(chartData.flatMap((row) => [row.desktop, row.mobile]))
+  const radius = niceTicks(
+    chartData.flatMap((row) => [row.desktop, row.mobile])
+  )
 
   const scales = {
     angle: {
@@ -164,7 +166,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -172,15 +175,20 @@
 
 <Card>
   <CardHeader sx={styles.header}>
-    <CardTitle>
-      Radar Chart - Multiple
-    </CardTitle>
+    <CardTitle>Radar Chart - Multiple</CardTitle>
     <CardDescription>
       Showing total visitors for the last 6 months
     </CardDescription>
   </CardHeader>
   <CardContent sx={styles.content}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and Mobile visitors by month, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and Mobile visitors by month, January to June 2024"
+      initialWidth={250}
+      aspectRatio={1}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="line" />
       {/snippet}
@@ -189,10 +197,15 @@
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      January - June 2024
-    </div>
+    <div sx={styles.note}>January - June 2024</div>
   </CardFooter>
 </Card>

@@ -176,7 +176,15 @@
         {#if !isCurrentUser}
           <MessageHeader>{item.sender}</MessageHeader>
         {/if}
-        <Bubble variant={isCurrentUser ? "muted" : item.role === "assistant" ? "ghost" : "tinted"}>
+        <Bubble
+          variant={
+            isCurrentUser
+              ? "muted"
+              : item.role === "assistant"
+                ? "ghost"
+                : "tinted"
+          }
+        >
           <BubbleContent>{item.text}</BubbleContent>
         </Bubble>
       </MessageContent>
@@ -184,7 +192,10 @@
   </MessageScrollerItem>
 {/snippet}
 
-{#snippet groupChatMarker(item: Extract<GroupChatItem, { type: "event" }>, scrollAnchor = false)}
+{#snippet groupChatMarker(
+  item: Extract<GroupChatItem, { type: "event" }>,
+  scrollAnchor = false
+)}
   <MessageScrollerItem {scrollAnchor}>
     <Marker variant="separator">
       <MarkerContent>{item.text}</MarkerContent>
@@ -199,8 +210,8 @@
         <CardHeader sx={styles.gap1BorderB}>
           <CardTitle>Group Chat</CardTitle>
           <CardDescription>
-            A group chat with several participants and an assistant. The
-            Marker is marked as a turn.
+            A group chat with several participants and an assistant. The Marker
+            is marked as a turn.
           </CardDescription>
           <CardAction>
             <Tooltip>
@@ -218,7 +229,13 @@
                       demoKey += 1
                     }}
                   >
-                    <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                    <IconPlaceholder
+                      lucide="RotateCwIcon"
+                      tabler="IconRotateClockwise2"
+                      hugeicons="Rotate01Icon"
+                      phosphor="ArrowClockwiseIcon"
+                      remixicon="RiRefreshLine"
+                    />
                   </Button>
                 {/snippet}
               </TooltipTrigger>
@@ -268,8 +285,8 @@
         </CardFooter>
       </Card>
       <div sx={styles.mxAutoMaxWSmPx05TextCent}>
-        When a user joins, a marker is created. scrollAnchor on the marker
-        marks it as the next turn
+        When a user joins, a marker is created. scrollAnchor on the marker marks
+        it as the next turn
       </div>
     </div>
   </MessageScrollerProvider>

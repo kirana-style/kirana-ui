@@ -17,6 +17,11 @@
   } = $props()
 </script>
 
-<Command.Empty data-slot="command-empty" {...{ "cmdk-empty": "" }} {...rest} sx={[command.empty, className as Sx]}>
+<Command.Empty
+  data-slot="command-empty"
+  {...{ "cmdk-empty": "" }}
+  {...rest}
+  sx={[command.empty, className as Sx]}
+>
   {@render children?.()}
 </Command.Empty>

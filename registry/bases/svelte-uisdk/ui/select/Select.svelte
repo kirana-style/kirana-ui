@@ -42,16 +42,18 @@
         ...(item.disabled === undefined ? {} : { disabled: item.disabled }),
       }))
   )
-  const placeholder = $derived(items?.find((item) => item.value === null)?.label)
+  const placeholder = $derived(
+    items?.find((item) => item.value === null)?.label
+  )
 </script>
 
 <Select
   container={popupContainer()}
-  {...(list === undefined ? {} : { items: list })}
-  {...(placeholder === undefined ? {} : { placeholder })}
-  {...(value === undefined ? {} : { value })}
-  {...(defaultValue === undefined ? {} : { defaultValue })}
-  {...(multiple === undefined ? {} : { multiple })}
+  {...list === undefined ? {} : { items: list }}
+  {...placeholder === undefined ? {} : { placeholder }}
+  {...value === undefined ? {} : { value }}
+  {...defaultValue === undefined ? {} : { defaultValue }}
+  {...multiple === undefined ? {} : { multiple }}
   {...rest}
   onValueChange={(next: string | string[] | null) => {
     value = next

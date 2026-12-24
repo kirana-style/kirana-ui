@@ -22,27 +22,39 @@
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker>
       <MarkerIcon>
-        <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+        <IconPlaceholder
+          lucide="GitBranchIcon"
+          tabler="IconGitBranch"
+          hugeicons="GitBranchIcon"
+          phosphor="GitBranchIcon"
+          remixicon="RiGitBranchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Switched to a new branch
-      </MarkerContent>
+      <MarkerContent>Switched to a new branch</MarkerContent>
     </Marker>
     <Marker variant="separator">
       <MarkerIcon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Explored 4 files
-      </MarkerContent>
+      <MarkerContent>Explored 4 files</MarkerContent>
     </Marker>
     <Marker sx={styles.flexCol}>
       <MarkerIcon>
-        <IconPlaceholder lucide="BookOpenCheckIcon" tabler="IconBook" hugeicons="BookOpen01Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+        <IconPlaceholder
+          lucide="BookOpenCheckIcon"
+          tabler="IconBook"
+          hugeicons="BookOpen01Icon"
+          phosphor="BookOpenIcon"
+          remixicon="RiBookOpenLine"
+        />
       </MarkerIcon>
-      <MarkerContent>
-        Syncing completed
-      </MarkerContent>
+      <MarkerContent>Syncing completed</MarkerContent>
     </Marker>
   </div>
 </div>

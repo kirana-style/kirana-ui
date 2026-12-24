@@ -21,13 +21,21 @@
 </script>
 
 {#if asChild}
-  <HoverCard.Trigger data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
+  <HoverCard.Trigger
+    data-slot="hover-card-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {#snippet child({ props })}
       {@render asChild(propsFn(props))}
     {/snippet}
   </HoverCard.Trigger>
 {:else}
-  <HoverCard.Trigger data-slot="hover-card-trigger" {...rest} sx={className as Sx}>
+  <HoverCard.Trigger
+    data-slot="hover-card-trigger"
+    {...rest}
+    sx={className as Sx}
+  >
     {@render children?.()}
   </HoverCard.Trigger>
 {/if}

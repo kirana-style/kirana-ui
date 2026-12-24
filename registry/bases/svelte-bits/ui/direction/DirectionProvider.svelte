@@ -8,8 +8,10 @@
    * (`<DirectionProvider locale="ar">`, Base UI's `<DirectionProvider direction="rtl">`). Bits UI
    * has no provider of its own: its parts read this one (`useDirection`) for their `dir`.
    */
-  let { locale = "en-US", children }: { locale?: string | undefined; children?: Snippet | undefined } =
-    $props()
+  let {
+    locale = "en-US",
+    children,
+  }: { locale?: string | undefined; children?: Snippet | undefined } = $props()
 
   const direction = $derived(directionOf(locale))
   setDirection(() => direction)

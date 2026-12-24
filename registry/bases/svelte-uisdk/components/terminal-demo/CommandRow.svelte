@@ -16,7 +16,11 @@
   import { space } from "../../../../core/scales"
 
   let {
-    part, output, streaming, defaultOpen }: {
+    part,
+    output,
+    streaming,
+    defaultOpen,
+  }: {
     part: ToolPart
     output: string
     streaming: boolean
@@ -54,11 +58,20 @@
   )
 </script>
 
-<TraceCollapsible open={open ?? (running && output.length > 0)} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<TraceCollapsible
+  open={open ?? (running && output.length > 0)}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <TraceCollapsibleTrigger>
-    <TraceLine status={running ? 'running' : failed ? 'error' : undefined}>
+    <TraceLine status={running ? "running" : failed ? "error" : undefined}>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
       <TraceTitle>
         {getTitle(part, running)}
@@ -67,7 +80,9 @@
   </TraceCollapsibleTrigger>
   <TraceCollapsibleContent>
     <CodeBlock size="sm">
-      <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>{part.state === "output-error" ? part.errorText : output}</CodeBlockContent>
+      <CodeBlockContent wrap sx={styles.commandRowCodeBlockContent}>
+        {part.state === "output-error" ? part.errorText : output}
+      </CodeBlockContent>
     </CodeBlock>
   </TraceCollapsibleContent>
 </TraceCollapsible>

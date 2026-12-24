@@ -29,10 +29,10 @@
 
 <HoverCard
   container={popupContainer()}
-  {...(openDelay === undefined ? {} : { delay: openDelay })}
-  {...(closeDelay === undefined ? {} : { closeDelay })}
-  {...(open === undefined ? {} : { open })}
-  {...(defaultOpen === undefined ? {} : { defaultOpen })}
+  {...openDelay === undefined ? {} : { delay: openDelay }}
+  {...closeDelay === undefined ? {} : { closeDelay }}
+  {...open === undefined ? {} : { open }}
+  {...defaultOpen === undefined ? {} : { defaultOpen }}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

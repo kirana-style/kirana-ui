@@ -18,7 +18,11 @@
     part,
     result,
     streaming,
-  }: { part: ToolPart; result?: ToolResultPart | undefined; streaming: boolean } = $props()
+  }: {
+    part: ToolPart
+    result?: ToolResultPart | undefined
+    streaming: boolean
+  } = $props()
 
   const styles = {
     toolRowCodeBlockContent: css({
@@ -37,26 +41,38 @@
     <TraceCollapsibleTrigger>
       <TraceLine status={failed ? "error" : undefined}>
         <TraceIcon>
-          <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+          <IconPlaceholder
+            lucide="CommandIcon"
+            tabler="IconCommand"
+            hugeicons="CommandIcon"
+            phosphor="CommandIcon"
+            remixicon="RiCommandLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          {failed ? "Failed to run" : "Ran"} {command}
-        </TraceTitle>
+        <TraceTitle>{failed ? "Failed to run" : "Ran"} {command}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.toolRowCodeBlockContent}>{failed ? result?.error : (part.output as { stdout: string } | undefined)?.stdout}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.toolRowCodeBlockContent}>
+          {failed
+            ? result?.error
+            : (part.output as { stdout: string } | undefined)?.stdout}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
   <TraceLine status={streaming ? "running" : "error"}>
     <TraceIcon>
-      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+      <IconPlaceholder
+        lucide="CommandIcon"
+        tabler="IconCommand"
+        hugeicons="CommandIcon"
+        phosphor="CommandIcon"
+        remixicon="RiCommandLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      {streaming ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{streaming ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

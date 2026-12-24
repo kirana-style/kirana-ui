@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<caption data-slot="table-caption" {...rest} class={className} sx={table.caption}>
+<caption
+  data-slot="table-caption"
+  {...rest}
+  class={className}
+  sx={table.caption}
+>
   {@render children?.()}
 </caption>

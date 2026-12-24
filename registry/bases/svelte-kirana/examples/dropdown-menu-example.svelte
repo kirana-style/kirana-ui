@@ -86,36 +86,28 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            My Account
-          </DropdownMenuLabel>
-          <DropdownMenuItem>
-            Profile
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            Billing
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            Settings
-          </DropdownMenuItem>
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+          <DropdownMenuItem>Billing</DropdownMenuItem>
+          <DropdownMenuItem>Settings</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          GitHub
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Support
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled>
-          API
-        </DropdownMenuItem>
+        <DropdownMenuItem>GitHub</DropdownMenuItem>
+        <DropdownMenuItem>Support</DropdownMenuItem>
+        <DropdownMenuItem disabled>API</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   </Example>
@@ -124,49 +116,85 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Complex Menu
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent sx={styles.w56}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            My Account
-          </DropdownMenuLabel>
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+            <IconPlaceholder
+              lucide="UserIcon"
+              tabler="IconUser"
+              hugeicons="UserIcon"
+              phosphor="UserIcon"
+              remixicon="RiUserLine"
+            />
             Profile
-            <DropdownMenuShortcut>
-              ⇧⌘P
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+            <IconPlaceholder
+              lucide="CreditCardIcon"
+              tabler="IconCreditCard"
+              hugeicons="CreditCardIcon"
+              phosphor="CreditCardIcon"
+              remixicon="RiBankCardLine"
+            />
             Billing
-            <DropdownMenuShortcut>
-              ⌘B
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+            <IconPlaceholder
+              lucide="SettingsIcon"
+              tabler="IconSettings"
+              hugeicons="SettingsIcon"
+              phosphor="GearIcon"
+              remixicon="RiSettingsLine"
+            />
             Settings
-            <DropdownMenuShortcut>
-              ⌘S
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            View
-          </DropdownMenuLabel>
-          <DropdownMenuCheckboxItem checked={showSidebar} onCheckedChange={(details: { checked: typeof showSidebar }) => (showSidebar = details.checked)}>
-            <IconPlaceholder lucide="PanelLeftIcon" tabler="IconLayoutSidebar" hugeicons="LayoutLeftIcon" phosphor="SidebarIcon" remixicon="RiSideBarLine" />
+          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem
+            checked={showSidebar}
+            onCheckedChange={(details: { checked: typeof showSidebar }) =>
+              (showSidebar = details.checked)
+            }
+          >
+            <IconPlaceholder
+              lucide="PanelLeftIcon"
+              tabler="IconLayoutSidebar"
+              hugeicons="LayoutLeftIcon"
+              phosphor="SidebarIcon"
+              remixicon="RiSideBarLine"
+            />
             Sidebar
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={showStatusBar} onCheckedChange={(details: { checked: typeof showStatusBar }) => (showStatusBar = details.checked)}>
-            <IconPlaceholder lucide="LayoutIcon" tabler="IconLayout" hugeicons="LayoutIcon" phosphor="LayoutIcon" remixicon="RiLayoutLine" />
+          <DropdownMenuCheckboxItem
+            checked={showStatusBar}
+            onCheckedChange={(details: { checked: typeof showStatusBar }) =>
+              (showStatusBar = details.checked)
+            }
+          >
+            <IconPlaceholder
+              lucide="LayoutIcon"
+              tabler="IconLayout"
+              hugeicons="LayoutIcon"
+              phosphor="LayoutIcon"
+              remixicon="RiLayoutLine"
+            />
             Status Bar
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
@@ -174,25 +202,49 @@
         <DropdownMenuGroup>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
-              <IconPlaceholder lucide="UsersIcon" tabler="IconUsers" hugeicons="UserGroupIcon" phosphor="UsersIcon" remixicon="RiTeamLine" />
+              <IconPlaceholder
+                lucide="UsersIcon"
+                tabler="IconUsers"
+                hugeicons="UserGroupIcon"
+                phosphor="UsersIcon"
+                remixicon="RiTeamLine"
+              />
               Invite Users
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="MailIcon" tabler="IconMail" hugeicons="MailIcon" phosphor="EnvelopeIcon" remixicon="RiMailLine" />
+                    <IconPlaceholder
+                      lucide="MailIcon"
+                      tabler="IconMail"
+                      hugeicons="MailIcon"
+                      phosphor="EnvelopeIcon"
+                      remixicon="RiMailLine"
+                    />
                     Email
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="MessageSquareIcon" tabler="IconMessage" hugeicons="MessageIcon" phosphor="ChatCircleIcon" remixicon="RiChat1Line" />
+                    <IconPlaceholder
+                      lucide="MessageSquareIcon"
+                      tabler="IconMessage"
+                      hugeicons="MessageIcon"
+                      phosphor="ChatCircleIcon"
+                      remixicon="RiChat1Line"
+                    />
                     Message
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="PlusCircleIcon" tabler="IconCirclePlus" hugeicons="AddCircleIcon" phosphor="PlusCircleIcon" remixicon="RiAddCircleLine" />
+                    <IconPlaceholder
+                      lucide="PlusCircleIcon"
+                      tabler="IconCirclePlus"
+                      hugeicons="AddCircleIcon"
+                      phosphor="PlusCircleIcon"
+                      remixicon="RiAddCircleLine"
+                    />
                     More...
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -203,15 +255,25 @@
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="HelpCircleIcon" tabler="IconHelpCircle" hugeicons="HelpCircleIcon" phosphor="QuestionIcon" remixicon="RiQuestionLine" />
+            <IconPlaceholder
+              lucide="HelpCircleIcon"
+              tabler="IconHelpCircle"
+              hugeicons="HelpCircleIcon"
+              phosphor="QuestionIcon"
+              remixicon="RiQuestionLine"
+            />
             Support
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive">
-            <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+            <IconPlaceholder
+              lucide="LogOutIcon"
+              tabler="IconLogout"
+              hugeicons="LogoutIcon"
+              phosphor="SignOutIcon"
+              remixicon="RiLogoutBoxLine"
+            />
             Sign Out
-            <DropdownMenuShortcut>
-              ⇧⌘Q
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
@@ -220,33 +282,35 @@
   <!-- DropdownMenuSides -->
   <Example title="Sides" containerSx={styles.span}>
     <div sx={[styles.sides, example.row]}>
-      {#each [
-            'inline-start',
-            'left',
-            'top',
-            'bottom',
-            'right',
-            'inline-end',
-          ] as const as side (side)}
+      {#each
+        [
+          "inline-start",
+          "left",
+          "top",
+          "bottom",
+          "right",
+          "inline-end",
+        ] as const as side (side)
+      }
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fitCapitalize}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.fitCapitalize}
+              >
                 {side.replace("-", " ")}
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent side={side}>
+          <DropdownMenuContent {side}>
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                Profile
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Settings
-              </DropdownMenuItem>
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Billing</DropdownMenuItem>
+              <DropdownMenuItem>Settings</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -258,27 +322,57 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+          <IconPlaceholder
+            lucide="UserIcon"
+            tabler="IconUser"
+            hugeicons="UserIcon"
+            phosphor="UserIcon"
+            remixicon="RiUserLine"
+          />
           Profile
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+          <IconPlaceholder
+            lucide="CreditCardIcon"
+            tabler="IconCreditCard"
+            hugeicons="CreditCardIcon"
+            phosphor="CreditCardIcon"
+            remixicon="RiBankCardLine"
+          />
           Billing
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+          <IconPlaceholder
+            lucide="SettingsIcon"
+            tabler="IconSettings"
+            hugeicons="SettingsIcon"
+            phosphor="GearIcon"
+            remixicon="RiSettingsLine"
+          />
           Settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+          <IconPlaceholder
+            lucide="LogOutIcon"
+            tabler="IconLogout"
+            hugeicons="LogoutIcon"
+            phosphor="SignOutIcon"
+            remixicon="RiLogoutBoxLine"
+          />
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -289,47 +383,41 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            My Account
-          </DropdownMenuLabel>
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
           <DropdownMenuItem>
             Profile
-            <DropdownMenuShortcut>
-              ⇧⌘P
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             Billing
-            <DropdownMenuShortcut>
-              ⌘B
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             Settings
-            <DropdownMenuShortcut>
-              ⌘S
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             Keyboard shortcuts
-            <DropdownMenuShortcut>
-              ⌘K
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           Log out
-          <DropdownMenuShortcut>
-            ⇧⌘Q
-          </DropdownMenuShortcut>
+          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -339,40 +427,34 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuItem>
-            Team
-          </DropdownMenuItem>
+          <DropdownMenuItem>Team</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              Invite users
-            </DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
-                <DropdownMenuItem>
-                  Email
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Message
-                </DropdownMenuItem>
+                <DropdownMenuItem>Email</DropdownMenuItem>
+                <DropdownMenuItem>Message</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  More...
-                </DropdownMenuItem>
+                <DropdownMenuItem>More...</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
           </DropdownMenuSub>
           <DropdownMenuItem>
             New Team
-            <DropdownMenuShortcut>
-              ⌘+T
-            </DropdownMenuShortcut>
+            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
@@ -383,26 +465,64 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Checkboxes
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent sx={styles.minW40}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            Appearance
-          </DropdownMenuLabel>
-          <DropdownMenuCheckboxItem checked={checkboxesStatusBar} onCheckedChange={(details: { checked: typeof checkboxesStatusBar }) => (checkboxesStatusBar = details.checked)}>
-            <IconPlaceholder lucide="LayoutIcon" tabler="IconLayout" hugeicons="LayoutIcon" phosphor="LayoutIcon" remixicon="RiLayoutLine" />
+          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem
+            checked={checkboxesStatusBar}
+            onCheckedChange={(details: {
+              checked: typeof checkboxesStatusBar
+            }) => (checkboxesStatusBar = details.checked)}
+          >
+            <IconPlaceholder
+              lucide="LayoutIcon"
+              tabler="IconLayout"
+              hugeicons="LayoutIcon"
+              phosphor="LayoutIcon"
+              remixicon="RiLayoutLine"
+            />
             Status Bar
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={showActivityBar} onCheckedChange={(details: { checked: typeof showActivityBar }) => (showActivityBar = details.checked)} disabled>
-            <IconPlaceholder lucide="ActivityIcon" tabler="IconActivity" hugeicons="ActivityIcon" phosphor="ActivityIcon" remixicon="RiPulseLine" />
+          <DropdownMenuCheckboxItem
+            checked={showActivityBar}
+            onCheckedChange={(details: { checked: typeof showActivityBar }) =>
+              (showActivityBar = details.checked)
+            }
+            disabled
+          >
+            <IconPlaceholder
+              lucide="ActivityIcon"
+              tabler="IconActivity"
+              hugeicons="ActivityIcon"
+              phosphor="ActivityIcon"
+              remixicon="RiPulseLine"
+            />
             Activity Bar
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={showPanel} onCheckedChange={(details: { checked: typeof showPanel }) => (showPanel = details.checked)}>
-            <IconPlaceholder lucide="PanelLeftIcon" tabler="IconLayoutSidebar" hugeicons="LayoutLeftIcon" phosphor="SidebarIcon" remixicon="RiSideBarLine" />
+          <DropdownMenuCheckboxItem
+            checked={showPanel}
+            onCheckedChange={(details: { checked: typeof showPanel }) =>
+              (showPanel = details.checked)
+            }
+          >
+            <IconPlaceholder
+              lucide="PanelLeftIcon"
+              tabler="IconLayoutSidebar"
+              hugeicons="LayoutLeftIcon"
+              phosphor="SidebarIcon"
+              remixicon="RiSideBarLine"
+            />
             Panel
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
@@ -414,26 +534,63 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Notifications
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent sx={styles.minW56}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            Notification Preferences
-          </DropdownMenuLabel>
-          <DropdownMenuCheckboxItem checked={notifications.email} onCheckedChange={(details: { checked: typeof notifications.email }) => (notifications.email = details.checked)}>
-            <IconPlaceholder lucide="MailIcon" tabler="IconMail" hugeicons="MailIcon" phosphor="EnvelopeIcon" remixicon="RiMailLine" />
+          <DropdownMenuLabel>Notification Preferences</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem
+            checked={notifications.email}
+            onCheckedChange={(details: {
+              checked: typeof notifications.email
+            }) => (notifications.email = details.checked)}
+          >
+            <IconPlaceholder
+              lucide="MailIcon"
+              tabler="IconMail"
+              hugeicons="MailIcon"
+              phosphor="EnvelopeIcon"
+              remixicon="RiMailLine"
+            />
             Email notifications
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={notifications.sms} onCheckedChange={(details: { checked: typeof notifications.sms }) => (notifications.sms = details.checked)}>
-            <IconPlaceholder lucide="MessageSquareIcon" tabler="IconMessage" hugeicons="MessageIcon" phosphor="ChatCircleIcon" remixicon="RiChat1Line" />
+          <DropdownMenuCheckboxItem
+            checked={notifications.sms}
+            onCheckedChange={(details: { checked: typeof notifications.sms }) =>
+              (notifications.sms = details.checked)
+            }
+          >
+            <IconPlaceholder
+              lucide="MessageSquareIcon"
+              tabler="IconMessage"
+              hugeicons="MessageIcon"
+              phosphor="ChatCircleIcon"
+              remixicon="RiChat1Line"
+            />
             SMS notifications
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem checked={notifications.push} onCheckedChange={(details: { checked: typeof notifications.push }) => (notifications.push = details.checked)}>
-            <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="NotificationIcon" phosphor="BellIcon" remixicon="RiNotificationLine" />
+          <DropdownMenuCheckboxItem
+            checked={notifications.push}
+            onCheckedChange={(details: {
+              checked: typeof notifications.push
+            }) => (notifications.push = details.checked)}
+          >
+            <IconPlaceholder
+              lucide="BellIcon"
+              tabler="IconBell"
+              hugeicons="NotificationIcon"
+              phosphor="BellIcon"
+              remixicon="RiNotificationLine"
+            />
             Push notifications
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
@@ -445,27 +602,54 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Radio Group
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            Panel Position
-          </DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={position} onValueChange={(details: { value: typeof position }) => (position = details.value)}>
+          <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={position}
+            onValueChange={(details: { value: typeof position }) =>
+              (position = details.value)
+            }
+          >
             <DropdownMenuRadioItem value="top">
-              <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp01Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+              <IconPlaceholder
+                lucide="ArrowUpIcon"
+                tabler="IconArrowUp"
+                hugeicons="ArrowUp01Icon"
+                phosphor="ArrowUpIcon"
+                remixicon="RiArrowUpLine"
+              />
               Top
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="bottom">
-              <IconPlaceholder lucide="ArrowDownIcon" tabler="IconArrowDown" hugeicons="ArrowDown01Icon" phosphor="ArrowDownIcon" remixicon="RiArrowDownLine" />
+              <IconPlaceholder
+                lucide="ArrowDownIcon"
+                tabler="IconArrowDown"
+                hugeicons="ArrowDown01Icon"
+                phosphor="ArrowDownIcon"
+                remixicon="RiArrowDownLine"
+              />
               Bottom
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="right" disabled>
-              <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+              <IconPlaceholder
+                lucide="ArrowRightIcon"
+                tabler="IconArrowRight"
+                hugeicons="ArrowRight01Icon"
+                phosphor="ArrowRightIcon"
+                remixicon="RiArrowRightLine"
+              />
               Right
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
@@ -478,27 +662,54 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Payment Method
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent sx={styles.minW56}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            Select Payment Method
-          </DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={paymentMethod} onValueChange={(details: { value: typeof paymentMethod }) => (paymentMethod = details.value)}>
+          <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={paymentMethod}
+            onValueChange={(details: { value: typeof paymentMethod }) =>
+              (paymentMethod = details.value)
+            }
+          >
             <DropdownMenuRadioItem value="card">
-              <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+              <IconPlaceholder
+                lucide="CreditCardIcon"
+                tabler="IconCreditCard"
+                hugeicons="CreditCardIcon"
+                phosphor="CreditCardIcon"
+                remixicon="RiBankCardLine"
+              />
               Credit Card
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="paypal">
-              <IconPlaceholder lucide="WalletIcon" tabler="IconWallet" hugeicons="WalletIcon" phosphor="WalletIcon" remixicon="RiWalletLine" />
+              <IconPlaceholder
+                lucide="WalletIcon"
+                tabler="IconWallet"
+                hugeicons="WalletIcon"
+                phosphor="WalletIcon"
+                remixicon="RiWalletLine"
+              />
               PayPal
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="bank">
-              <IconPlaceholder lucide="Building2Icon" tabler="IconBuildingBank" hugeicons="BankIcon" phosphor="BankIcon" remixicon="RiBankLine" />
+              <IconPlaceholder
+                lucide="Building2Icon"
+                tabler="IconBuildingBank"
+                hugeicons="BankIcon"
+                phosphor="BankIcon"
+                remixicon="RiBankLine"
+              />
               Bank Transfer
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
@@ -511,27 +722,57 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Actions
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+          <IconPlaceholder
+            lucide="PencilIcon"
+            tabler="IconPencil"
+            hugeicons="EditIcon"
+            phosphor="PencilIcon"
+            remixicon="RiPencilLine"
+          />
           Edit
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <IconPlaceholder lucide="ShareIcon" tabler="IconShare" hugeicons="ShareIcon" phosphor="ShareIcon" remixicon="RiShareLine" />
+          <IconPlaceholder
+            lucide="ShareIcon"
+            tabler="IconShare"
+            hugeicons="ShareIcon"
+            phosphor="ShareIcon"
+            remixicon="RiShareLine"
+          />
           Share
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <IconPlaceholder lucide="ArchiveIcon" tabler="IconArchive" hugeicons="Archive02Icon" phosphor="ArchiveIcon" remixicon="RiArchiveLine" />
+          <IconPlaceholder
+            lucide="ArchiveIcon"
+            tabler="IconArchive"
+            hugeicons="Archive02Icon"
+            phosphor="ArchiveIcon"
+            remixicon="RiArchiveLine"
+          />
           Archive
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive">
-          <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+          <IconPlaceholder
+            lucide="TrashIcon"
+            tabler="IconTrash"
+            hugeicons="DeleteIcon"
+            phosphor="TrashIcon"
+            remixicon="RiDeleteBinLine"
+          />
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -542,16 +783,12 @@
     <Dialog>
       <DialogTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} variant="outline">
-            Open Dialog
-          </Button>
+          <Button {...props()} variant="outline">Open Dialog</Button>
         {/snippet}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Dropdown Menu Example
-          </DialogTitle>
+          <DialogTitle>Dropdown Menu Example</DialogTitle>
           <DialogDescription>
             Click the button below to see the dropdown menu.
           </DialogDescription>
@@ -559,50 +796,70 @@
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+              <Button
+                {...props()}
+                class={props().class}
+                style={props().style}
+                variant="outline"
+                sx={styles.fit}
+              >
                 Open Menu
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="CopyIcon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+              <IconPlaceholder
+                lucide="CopyIcon"
+                tabler="IconCopy"
+                hugeicons="CopyIcon"
+                phosphor="CopyIcon"
+                remixicon="RiFileCopyLine"
+              />
               Copy
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ScissorsIcon" tabler="IconCut" hugeicons="ScissorIcon" phosphor="ScissorsIcon" remixicon="RiScissorsLine" />
+              <IconPlaceholder
+                lucide="ScissorsIcon"
+                tabler="IconCut"
+                hugeicons="ScissorIcon"
+                phosphor="ScissorsIcon"
+                remixicon="RiScissorsLine"
+              />
               Cut
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconPlaceholder lucide="ClipboardPasteIcon" tabler="IconClipboard" hugeicons="ClipboardIcon" phosphor="ClipboardIcon" remixicon="RiClipboardLine" />
+              <IconPlaceholder
+                lucide="ClipboardPasteIcon"
+                tabler="IconClipboard"
+                hugeicons="ClipboardIcon"
+                phosphor="ClipboardIcon"
+                remixicon="RiClipboardLine"
+              />
               Paste
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>
-                More Options
-              </DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>More Options</DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>
-                  <DropdownMenuItem>
-                    Save Page...
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    Create Shortcut...
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    Name Window...
-                  </DropdownMenuItem>
+                  <DropdownMenuItem>Save Page...</DropdownMenuItem>
+                  <DropdownMenuItem>Create Shortcut...</DropdownMenuItem>
+                  <DropdownMenuItem>Name Window...</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    Developer Tools
-                  </DropdownMenuItem>
+                  <DropdownMenuItem>Developer Tools</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive">
-              <IconPlaceholder lucide="TrashIcon" tabler="IconTrash" hugeicons="DeleteIcon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" />
+              <IconPlaceholder
+                lucide="TrashIcon"
+                tabler="IconTrash"
+                hugeicons="DeleteIcon"
+                phosphor="TrashIcon"
+                remixicon="RiDeleteBinLine"
+              />
               Delete
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -615,46 +872,73 @@
     <DropdownMenu>
       <DropdownMenuTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" sx={styles.fit}>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            sx={styles.fit}
+          >
             Open
           </Button>
         {/snippet}
       </DropdownMenuTrigger>
       <DropdownMenuContent sx={styles.w44}>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            Actions
-          </DropdownMenuLabel>
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="CopyIcon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="CopyIcon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
             Copy
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <IconPlaceholder lucide="ScissorsIcon" tabler="IconCut" hugeicons="ScissorIcon" phosphor="ScissorsIcon" remixicon="RiScissorsLine" />
+            <IconPlaceholder
+              lucide="ScissorsIcon"
+              tabler="IconCut"
+              hugeicons="ScissorIcon"
+              phosphor="ScissorsIcon"
+              remixicon="RiScissorsLine"
+            />
             Cut
           </DropdownMenuItem>
-          <DropdownMenuItem inset>
-            Paste
-          </DropdownMenuItem>
+          <DropdownMenuItem inset>Paste</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel inset>
-            Appearance
-          </DropdownMenuLabel>
-          <DropdownMenuCheckboxItem inset checked={showBookmarks} onCheckedChange={(details: { checked: typeof showBookmarks }) => (showBookmarks = details.checked)}>
+          <DropdownMenuLabel inset>Appearance</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem
+            inset
+            checked={showBookmarks}
+            onCheckedChange={(details: { checked: typeof showBookmarks }) =>
+              (showBookmarks = details.checked)
+            }
+          >
             Bookmarks
           </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem inset checked={showUrls} onCheckedChange={(details: { checked: typeof showUrls }) => (showUrls = details.checked)}>
+          <DropdownMenuCheckboxItem
+            inset
+            checked={showUrls}
+            onCheckedChange={(details: { checked: typeof showUrls }) =>
+              (showUrls = details.checked)
+            }
+          >
             Full URLs
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel inset>
-            Theme
-          </DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={theme} onValueChange={(details: { value: typeof theme }) => (theme = details.value)}>
+          <DropdownMenuLabel inset>Theme</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={theme}
+            onValueChange={(details: { value: typeof theme }) =>
+              (theme = details.value)
+            }
+          >
             <DropdownMenuRadioItem inset value="light">
               Light
             </DropdownMenuRadioItem>
@@ -668,18 +952,12 @@
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger inset>
-            More Options
-          </DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger inset>More Options</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
               <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  Save Page...
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Create Shortcut...
-                </DropdownMenuItem>
+                <DropdownMenuItem>Save Page...</DropdownMenuItem>
+                <DropdownMenuItem>Create Shortcut...</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>

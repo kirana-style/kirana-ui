@@ -3,7 +3,11 @@
   import { useTranslation } from "../components/language-selector"
   import type { Translations } from "../components/language-selector"
   import { Button } from "../ui/button"
-  import { HoverCard, HoverCardContent, HoverCardTrigger } from "../ui/hover-card"
+  import {
+    HoverCard,
+    HoverCardContent,
+    HoverCardTrigger,
+  } from "../ui/hover-card"
   import { css } from "@kirana-style/core"
   import { theme } from "../../../core/tokens"
   import { fontSize, fontWeight, lineHeight, space } from "../../../core/scales"
@@ -121,7 +125,11 @@
                 </Button>
               {/snippet}
             </HoverCardTrigger>
-            <HoverCardContent side={side} sx={styles.hoverCardContent} dir={translation.dir}>
+            <HoverCardContent
+              {side}
+              sx={styles.hoverCardContent}
+              dir={translation.dir}
+            >
               <div sx={styles.div3}>
                 {translation.t.name}
               </div>
@@ -142,7 +150,11 @@
                 </Button>
               {/snippet}
             </HoverCardTrigger>
-            <HoverCardContent side={side} sx={styles.hoverCardContent2} dir={translation.dir}>
+            <HoverCardContent
+              {side}
+              sx={styles.hoverCardContent2}
+              dir={translation.dir}
+            >
               <div sx={styles.div6}>
                 {translation.t.name}
               </div>

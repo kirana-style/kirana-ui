@@ -29,7 +29,13 @@
   setContext<ProgressContext>(PROGRESS, () => ({ value: value ?? null, max }))
 </script>
 
-<Progress.Root data-slot="progress" value={value ?? null} {max} {...rest} sx={[progress.root, className as Sx]}>
+<Progress.Root
+  data-slot="progress"
+  value={value ?? null}
+  {max}
+  {...rest}
+  sx={[progress.root, className as Sx]}
+>
   {@render children?.()}
   <ProgressTrack>
     <ProgressIndicator />

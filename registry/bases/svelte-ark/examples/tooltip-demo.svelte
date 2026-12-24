@@ -8,15 +8,11 @@
   <Tooltip>
     <TooltipTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Hover
-        </Button>
+        <Button {...props()} variant="outline">Hover</Button>
       {/snippet}
     </TooltipTrigger>
     <TooltipContent>
-      <p>
-        Add to library
-      </p>
+      <p>Add to library</p>
     </TooltipContent>
   </Tooltip>
 </div>

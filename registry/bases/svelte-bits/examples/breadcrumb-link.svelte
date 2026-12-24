@@ -16,9 +16,7 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="#link-component">
-              Home
-            </a>
+            <a {...props()} href="#link-component">Home</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
@@ -26,17 +24,13 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="#link-component">
-              Components
-            </a>
+            <a {...props()} href="#link-component">Components</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbPage>
-          Breadcrumb
-        </BreadcrumbPage>
+        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

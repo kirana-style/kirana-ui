@@ -87,26 +87,47 @@
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
     <Command sx={styles.command} dir={translation.dir}>
-      <CommandInput placeholder={translation.t.placeholder} dir={translation.dir} />
+      <CommandInput
+        placeholder={translation.t.placeholder}
+        dir={translation.dir}
+      />
       <CommandList>
         <CommandEmpty>
           {translation.t.empty}
         </CommandEmpty>
         <CommandGroup heading={translation.t.suggestions}>
           <CommandItem>
-            <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarIcon" remixicon="RiCalendarLine" />
+            <IconPlaceholder
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarIcon"
+              remixicon="RiCalendarLine"
+            />
             <span>
               {translation.t.calendar}
             </span>
           </CommandItem>
           <CommandItem>
-            <IconPlaceholder lucide="SmileIcon" tabler="IconMoodSmile" hugeicons="SmileIcon" phosphor="SmileyIcon" remixicon="RiEmotionLine" />
+            <IconPlaceholder
+              lucide="SmileIcon"
+              tabler="IconMoodSmile"
+              hugeicons="SmileIcon"
+              phosphor="SmileyIcon"
+              remixicon="RiEmotionLine"
+            />
             <span>
               {translation.t.searchEmoji}
             </span>
           </CommandItem>
           <CommandItem disabled>
-            <IconPlaceholder lucide="CalculatorIcon" tabler="IconCalculator" hugeicons="CalculatorIcon" phosphor="CalculatorIcon" remixicon="RiCalculatorLine" />
+            <IconPlaceholder
+              lucide="CalculatorIcon"
+              tabler="IconCalculator"
+              hugeicons="CalculatorIcon"
+              phosphor="CalculatorIcon"
+              remixicon="RiCalculatorLine"
+            />
             <span>
               {translation.t.calculator}
             </span>
@@ -115,31 +136,43 @@
         <CommandSeparator />
         <CommandGroup heading={translation.t.settings}>
           <CommandItem>
-            <IconPlaceholder lucide="UserIcon" tabler="IconUser" hugeicons="UserIcon" phosphor="UserIcon" remixicon="RiUserLine" />
+            <IconPlaceholder
+              lucide="UserIcon"
+              tabler="IconUser"
+              hugeicons="UserIcon"
+              phosphor="UserIcon"
+              remixicon="RiUserLine"
+            />
             <span>
               {translation.t.profile}
             </span>
-            <CommandShortcut>
-              ⌘P
-            </CommandShortcut>
+            <CommandShortcut>⌘P</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+            <IconPlaceholder
+              lucide="CreditCardIcon"
+              tabler="IconCreditCard"
+              hugeicons="CreditCardIcon"
+              phosphor="CreditCardIcon"
+              remixicon="RiBankCardLine"
+            />
             <span>
               {translation.t.billing}
             </span>
-            <CommandShortcut>
-              ⌘B
-            </CommandShortcut>
+            <CommandShortcut>⌘B</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <IconPlaceholder lucide="SettingsIcon" tabler="IconSettings" hugeicons="SettingsIcon" phosphor="TerminalIcon" remixicon="RiSettingsLine" />
+            <IconPlaceholder
+              lucide="SettingsIcon"
+              tabler="IconSettings"
+              hugeicons="SettingsIcon"
+              phosphor="TerminalIcon"
+              remixicon="RiSettingsLine"
+            />
             <span>
               {translation.t.settings}
             </span>
-            <CommandShortcut>
-              ⌘S
-            </CommandShortcut>
+            <CommandShortcut>⌘S</CommandShortcut>
           </CommandItem>
         </CommandGroup>
       </CommandList>

@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Card,
     CardContent,
@@ -33,7 +32,6 @@
   import { axes } from "../../../../../core/axes"
   import { theme } from "../../../../../core/tokens"
   import { space } from "../../../../../core/scales"
-
 
   const styles = {
     cardContent: css({
@@ -137,7 +135,10 @@
     )
 
   const CHARTS = Object.fromEntries(
-    Object.entries(CHART_DATA).map(([ticker, data]) => [ticker, priceChart(data)])
+    Object.entries(CHART_DATA).map(([ticker, data]) => [
+      ticker,
+      priceChart(data),
+    ])
   )
 
   const DEFAULT_CHART = priceChart(DEFAULT_DATA)
@@ -148,25 +149,23 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Stock Performance
-    </CardTitle>
-    <CardDescription>
-      6-month price history.
-    </CardDescription>
+    <CardTitle>Stock Performance</CardTitle>
+    <CardDescription>6-month price history.</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
     <FieldGroup>
       <Field>
-        <FieldLabel for="ticker-select">
-          Ticker
-        </FieldLabel>
-        <Combobox items={TICKERS} value={ticker} onValueChange={(details: { value: unknown }) => { if (details.value !== null) ticker = String(details.value) }}>
+        <FieldLabel for="ticker-select">Ticker</FieldLabel>
+        <Combobox
+          items={TICKERS}
+          value={ticker}
+          onValueChange={(details: { value: unknown }) => {
+            if (details.value !== null) ticker = String(details.value)
+          }}
+        >
           <ComboboxInput id="ticker-select" placeholder="Search ticker..." />
           <ComboboxContent>
-            <ComboboxEmpty>
-              No tickers found.
-            </ComboboxEmpty>
+            <ComboboxEmpty>No tickers found.</ComboboxEmpty>
             <ComboboxList>
               {#snippet children({ item })}
                 <ComboboxItem value={item}>
@@ -179,7 +178,14 @@
       </Field>
     </FieldGroup>
     <Separator sx={styles.separator} />
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel={`${ticker}, price by month`} initialWidth={320} height={200} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel={`${ticker}, price by month`}
+      initialWidth={320}
+      height={200}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel />
       {/snippet}

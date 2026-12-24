@@ -3,8 +3,12 @@
   import type { ClassValue } from "svelte/elements"
   import { getContext } from "svelte"
   import type { Snippet } from "svelte"
-  import { Portal,SelectContent,SelectList,SelectPositioner } from "@ark-ui/svelte"
-
+  import {
+    Portal,
+    SelectContent,
+    SelectList,
+    SelectPositioner,
+  } from "@ark-ui/svelte"
 
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
@@ -22,7 +26,14 @@
     children,
     ...rest
   }: {
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -38,7 +49,8 @@
 
   const placement = getContext<PlacementState | undefined>(PLACEMENT)
   $effect(() => {
-    if (placement) Object.assign(placement, { side, sideOffset, align, alignOffset })
+    if (placement)
+      Object.assign(placement, { side, sideOffset, align, alignOffset })
   })
 
   // Whether the list can scroll up or down, for Base UI's scroll arrows (`SelectScrollButton`).
@@ -65,16 +77,20 @@
 
 <Portal>
   <SelectPositioner sx={menuPositioner}>
-    <SelectContent data-slot="select-content" {...rest} sx={[popupMotion, menuSurface, select.content, className as Sx]}>
+    <SelectContent
+      data-slot="select-content"
+      {...rest}
+      sx={[popupMotion, menuSurface, select.content, className as Sx]}
+    >
       {#if canUp}
-        <SelectScrollButton direction="up" list={list} />
+        <SelectScrollButton direction="up" {list} />
       {/if}
       <!-- Ark focuses the list, not an item: it draws no focus ring of its own. -->
       <SelectList bind:ref={list} sx={select.list} onscroll={measure}>
         {@render children?.()}
       </SelectList>
       {#if canDown}
-        <SelectScrollButton direction="down" list={list} />
+        <SelectScrollButton direction="down" {list} />
       {/if}
     </SelectContent>
   </SelectPositioner>

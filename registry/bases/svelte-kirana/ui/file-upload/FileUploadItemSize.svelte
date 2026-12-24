@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<FileUpload.ItemSize data-slot="file-upload-item-size" {...(children === undefined ? {} : { children })} {...rest} sx={[fileUpload.itemSize, className as Sx]} />
+<FileUpload.ItemSize
+  data-slot="file-upload-item-size"
+  {...children === undefined ? {} : { children }}
+  {...rest}
+  sx={[fileUpload.itemSize, className as Sx]}
+/>

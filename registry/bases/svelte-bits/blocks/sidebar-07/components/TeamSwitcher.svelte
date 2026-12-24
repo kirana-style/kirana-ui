@@ -29,18 +29,18 @@
   } from "../../../ui/sidebar"
 
   let {
-    teams
+    teams,
   }: {
     teams: {
-    name: string
-    logo: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
-    plan: string
+      name: string
+      logo: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
+      plan: string
     }[]
   } = $props()
 
@@ -121,7 +121,13 @@
       <DropdownMenu>
         <DropdownMenuTrigger>
           {#snippet asChild(props)}
-            <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.trigger}>
+            <SidebarMenuButton
+              {...props()}
+              class={props().class}
+              style={props().style}
+              size="lg"
+              sx={styles.trigger}
+            >
               <div sx={styles.logo}>
                 {#if activeTeam.logo}
                   <Sidebar07Icon icon={activeTeam.logo} />
@@ -135,26 +141,37 @@
                   {activeTeam.plan}
                 </span>
               </div>
-              <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.chevron} />
+              <IconPlaceholder
+                lucide="ChevronsUpDownIcon"
+                tabler="IconSelector"
+                hugeicons="UnfoldMoreIcon"
+                phosphor="CaretUpDownIcon"
+                remixicon="RiArrowUpDownLine"
+                sx={styles.chevron}
+              />
             </SidebarMenuButton>
           {/snippet}
         </DropdownMenuTrigger>
-        <DropdownMenuContent sx={styles.menu} align="start" side={ctx.isMobile ? 'bottom' : 'right'} sideOffset={4}>
+        <DropdownMenuContent
+          sx={styles.menu}
+          align="start"
+          side={ctx.isMobile ? "bottom" : "right"}
+          sideOffset={4}
+        >
           <DropdownMenuGroup>
-            <DropdownMenuLabel sx={styles.label}>
-              Teams
-            </DropdownMenuLabel>
+            <DropdownMenuLabel sx={styles.label}>Teams</DropdownMenuLabel>
             {#each teams as team, index (team.name)}
-              <DropdownMenuItem onclick={() => (activeTeam = team)} sx={styles.item}>
+              <DropdownMenuItem
+                onclick={() => (activeTeam = team)}
+                sx={styles.item}
+              >
                 <div sx={styles.badge}>
                   {#if team.logo}
                     <Sidebar07Icon icon={team.logo} />
                   {/if}
                 </div>
                 {team.name}
-                <DropdownMenuShortcut>
-                  ⌘{index + 1}
-                </DropdownMenuShortcut>
+                <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             {/each}
           </DropdownMenuGroup>
@@ -162,11 +179,16 @@
           <DropdownMenuGroup>
             <DropdownMenuItem sx={styles.item}>
               <div sx={[styles.badge, styles.plus]}>
-                <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.plusIcon} />
+                <IconPlaceholder
+                  lucide="PlusIcon"
+                  tabler="IconPlus"
+                  hugeicons="PlusSignIcon"
+                  phosphor="PlusIcon"
+                  remixicon="RiAddLine"
+                  sx={styles.plusIcon}
+                />
               </div>
-              <div sx={styles.add}>
-                Add team
-              </div>
+              <div sx={styles.add}>Add team</div>
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

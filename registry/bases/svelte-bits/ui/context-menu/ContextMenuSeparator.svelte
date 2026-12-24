@@ -14,4 +14,8 @@
   } = $props()
 </script>
 
-<ContextMenu.Separator data-slot="context-menu-separator" {...rest} sx={[menuSeparator, className as Sx]} />
+<ContextMenu.Separator
+  data-slot="context-menu-separator"
+  {...rest}
+  sx={[menuSeparator, className as Sx]}
+/>

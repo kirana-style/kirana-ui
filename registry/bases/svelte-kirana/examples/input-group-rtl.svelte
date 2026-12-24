@@ -90,7 +90,13 @@
     <InputGroup sx={styles.inputGroup}>
       <InputGroupInput placeholder={translation.t.placeholder} />
       <InputGroupAddon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
         {translation.t.results}
@@ -117,12 +123,19 @@
           {translation.t.textareaLabel}
         </FieldLabel>
         <InputGroup>
-          <InputGroupTextarea id="rtl-textarea" placeholder={translation.t.textareaPlaceholder} />
+          <InputGroupTextarea
+            id="rtl-textarea"
+            placeholder={translation.t.textareaPlaceholder}
+          />
           <InputGroupAddon align="block-end">
             <InputGroupText>
               {translation.t.characterCount}
             </InputGroupText>
-            <InputGroupButton variant="default" size="sm" sx={styles.inputGroupButton}>
+            <InputGroupButton
+              variant="default"
+              size="sm"
+              sx={styles.inputGroupButton}
+            >
               {translation.t.post}
             </InputGroupButton>
           </InputGroupAddon>

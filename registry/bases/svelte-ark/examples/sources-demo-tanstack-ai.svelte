@@ -83,7 +83,8 @@
     threadId: "sources-demo",
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   /** A `searchWeb` call: TanStack AI types a call by its tool's schemas, so this names them by hand. */
   type SearchPart = Omit<
@@ -116,7 +117,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">

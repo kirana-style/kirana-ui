@@ -33,13 +33,35 @@
 </script>
 
 {#if asChild}
-  <Menu.Item data-slot="dropdown-menu-item" data-inset={inset || undefined} data-variant={variant} {...rest} sx={[menuRowBase, menuRowPadding, variant === 'destructive' && menuRowDestructive, className as Sx]}>
+  <Menu.Item
+    data-slot="dropdown-menu-item"
+    data-inset={inset || undefined}
+    data-variant={variant}
+    {...rest}
+    sx={[
+      menuRowBase,
+      menuRowPadding,
+      variant === "destructive" && menuRowDestructive,
+      className as Sx,
+    ]}
+  >
     {#snippet child({ props })}
       {@render asChild(propsFn(props))}
     {/snippet}
   </Menu.Item>
 {:else}
-  <Menu.Item data-slot="dropdown-menu-item" data-inset={inset || undefined} data-variant={variant} {...rest} sx={[menuRowBase, menuRowPadding, variant === 'destructive' && menuRowDestructive, className as Sx]}>
+  <Menu.Item
+    data-slot="dropdown-menu-item"
+    data-inset={inset || undefined}
+    data-variant={variant}
+    {...rest}
+    sx={[
+      menuRowBase,
+      menuRowPadding,
+      variant === "destructive" && menuRowDestructive,
+      className as Sx,
+    ]}
+  >
     {@render children?.()}
   </Menu.Item>
 {/if}

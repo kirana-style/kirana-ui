@@ -14,4 +14,8 @@
   } = $props()
 </script>
 
-<Input data-slot="input-group-control" {...rest} sx={[inputGroup.input, className as Sx]} />
+<Input
+  data-slot="input-group-control"
+  {...rest}
+  sx={[inputGroup.input, className as Sx]}
+/>

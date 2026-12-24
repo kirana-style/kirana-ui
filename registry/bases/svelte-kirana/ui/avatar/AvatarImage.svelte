@@ -16,4 +16,9 @@
   } = $props()
 </script>
 
-<Avatar.Image data-slot="avatar-image" {src} {...rest} sx={[avatar.image, className as Sx]} />
+<Avatar.Image
+  data-slot="avatar-image"
+  {src}
+  {...rest}
+  sx={[avatar.image, className as Sx]}
+/>

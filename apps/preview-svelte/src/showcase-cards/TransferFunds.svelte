@@ -21,7 +21,10 @@
     InputGroupInput,
     InputGroupText,
   } from "@workspace/registry/bases/svelte-ark/ui/input-group/index.ts"
-  import { Item, ItemContent } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
+  import {
+    Item,
+    ItemContent,
+  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
   import {
     Select,
     SelectContent,
@@ -122,37 +125,40 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Transfer Funds
-    </CardTitle>
+    <CardTitle>Transfer Funds</CardTitle>
     <CardDescription>
       Move money between your connected accounts.
     </CardDescription>
     <CardAction>
-      <Button variant="ghost" size="icon-sm" sx={styles.button} aria-label="Dismiss transfer funds">
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        sx={styles.button}
+        aria-label="Dismiss transfer funds"
+      >
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="transfer-amount">
-          Amount to Transfer
-        </FieldLabel>
+        <FieldLabel for="transfer-amount">Amount to Transfer</FieldLabel>
         <InputGroup>
           <InputGroupAddon>
-            <InputGroupText>
-              $
-            </InputGroupText>
+            <InputGroupText>$</InputGroupText>
           </InputGroupAddon>
           <InputGroupInput id="transfer-amount" defaultValue="1,200.00" />
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel for="from-account">
-          From Account
-        </FieldLabel>
+        <FieldLabel for="from-account">From Account</FieldLabel>
         <Select items={FROM_ACCOUNTS} defaultValue="checking">
           <SelectTrigger id="from-account" sx={styles.selectTrigger}>
             <SelectValue />
@@ -169,9 +175,7 @@
         </Select>
       </Field>
       <Field>
-        <FieldLabel for="to-account">
-          To Account
-        </FieldLabel>
+        <FieldLabel for="to-account">To Account</FieldLabel>
         <Select items={TO_ACCOUNTS} defaultValue="savings">
           <SelectTrigger id="to-account" sx={styles.selectTrigger2}>
             <SelectValue />
@@ -190,38 +194,24 @@
       <Item variant="muted" sx={styles.item}>
         <ItemContent sx={styles.itemContent}>
           <div sx={styles.div}>
-            <span sx={styles.span}>
-              Estimated arrival
-            </span>
-            <span sx={styles.span2}>
-              Today, Apr 14
-            </span>
+            <span sx={styles.span}>Estimated arrival</span>
+            <span sx={styles.span2}>Today, Apr 14</span>
           </div>
           <Separator />
           <div sx={styles.div2}>
-            <span sx={styles.span3}>
-              Transaction fee
-            </span>
-            <span sx={styles.span4}>
-              $0.00
-            </span>
+            <span sx={styles.span3}>Transaction fee</span>
+            <span sx={styles.span4}>$0.00</span>
           </div>
           <Separator />
           <div sx={styles.div3}>
-            <span sx={styles.span5}>
-              Total amount
-            </span>
-            <span sx={styles.span6}>
-              $1,200.00
-            </span>
+            <span sx={styles.span5}>Total amount</span>
+            <span sx={styles.span6}>$1,200.00</span>
           </div>
         </ItemContent>
       </Item>
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button2}>
-      Confirm Transfer
-    </Button>
+    <Button sx={styles.button2}>Confirm Transfer</Button>
   </CardFooter>
 </Card>

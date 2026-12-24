@@ -30,28 +30,35 @@
   <Empty>
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <IconPlaceholder lucide="FolderCodeIcon" tabler="IconFolderCode" hugeicons="FolderCodeIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+        <IconPlaceholder
+          lucide="FolderCodeIcon"
+          tabler="IconFolderCode"
+          hugeicons="FolderCodeIcon"
+          phosphor="FolderIcon"
+          remixicon="RiFolderLine"
+        />
       </EmptyMedia>
-      <EmptyTitle>
-        No Projects Yet
-      </EmptyTitle>
+      <EmptyTitle>No Projects Yet</EmptyTitle>
       <EmptyDescription>
-        You haven't created any projects yet. Get started by creating your first project.
+        You haven't created any projects yet. Get started by creating your first
+        project.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent sx={styles.emptyContent}>
-      <Button>
-        Create Project
-      </Button>
-      <Button variant="outline">
-        Import Project
-      </Button>
+      <Button>Create Project</Button>
+      <Button variant="outline">Import Project</Button>
     </EmptyContent>
     <Button variant="link" sx={styles.button} size="sm">
       {#snippet asChild(props)}
         <a {...props()} href="#">
           Learn More
-          <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+          <IconPlaceholder
+            lucide="ArrowUpRightIcon"
+            tabler="IconArrowUpRight"
+            hugeicons="ArrowUpRightIcon"
+            phosphor="ArrowUpRightIcon"
+            remixicon="RiArrowRightUpLine"
+          />
         </a>
       {/snippet}
     </Button>

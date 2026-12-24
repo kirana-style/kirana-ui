@@ -74,34 +74,44 @@
         <Spinner />
       </AttachmentMedia>
       <AttachmentContent>
-        <AttachmentTitle>
-          sales-dashboard.pdf
-        </AttachmentTitle>
-        <AttachmentDescription>
-          Uploading · 64%
-        </AttachmentDescription>
+        <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+        <AttachmentDescription>Uploading · 64%</AttachmentDescription>
       </AttachmentContent>
       <AttachmentActions>
         <AttachmentAction aria-label="Cancel upload">
-          <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+          <IconPlaceholder
+            lucide="XIcon"
+            tabler="IconX"
+            hugeicons="Cancel01Icon"
+            phosphor="XIcon"
+            remixicon="RiCloseLine"
+          />
         </AttachmentAction>
       </AttachmentActions>
     </Attachment>
     <Attachment sx={styles.full}>
       <AttachmentMedia>
-        <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+        <IconPlaceholder
+          lucide="FileCodeIcon"
+          tabler="IconFileCode"
+          hugeicons="File01Icon"
+          phosphor="FileCodeIcon"
+          remixicon="RiFileCodeLine"
+        />
       </AttachmentMedia>
       <AttachmentContent>
-        <AttachmentTitle>
-          message-renderer.tsx
-        </AttachmentTitle>
-        <AttachmentDescription>
-          TypeScript · 12 KB
-        </AttachmentDescription>
+        <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
+        <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
       </AttachmentContent>
       <AttachmentActions>
         <AttachmentAction aria-label="Remove message-renderer.tsx">
-          <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+          <IconPlaceholder
+            lucide="XIcon"
+            tabler="IconX"
+            hugeicons="Cancel01Icon"
+            phosphor="XIcon"
+            remixicon="RiCloseLine"
+          />
         </AttachmentAction>
       </AttachmentActions>
     </Attachment>

@@ -14,27 +14,39 @@
   <Trace sx={styles.narrow}>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Searched for minimumReleaseAge
-      </TraceTitle>
+      <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
     </TraceLine>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+        <IconPlaceholder
+          lucide="FileTextIcon"
+          tabler="IconFileText"
+          hugeicons="FileIcon"
+          phosphor="FileTextIcon"
+          remixicon="RiFileTextLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Read pnpm-workspace.yaml
-      </TraceTitle>
+      <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
     </TraceLine>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Ran pnpm install
-      </TraceTitle>
+      <TraceTitle>Ran pnpm install</TraceTitle>
     </TraceLine>
   </Trace>
 </div>

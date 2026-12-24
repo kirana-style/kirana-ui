@@ -316,7 +316,8 @@
 
   let spacing = $state("4")
 
-  const selectedSpacing = $derived.by(() => spacingOptions.find((option) => option.value === spacing)
+  const selectedSpacing = $derived.by(() =>
+    spacingOptions.find((option) => option.value === spacing)
   )
 </script>
 
@@ -325,22 +326,19 @@
   <Example title="Default Size">
     <Card size="default" sx={styles.cardDefaultCard}>
       <CardHeader>
-        <CardTitle>
-          Default Card
-        </CardTitle>
+        <CardTitle>Default Card</CardTitle>
         <CardDescription>
           This card uses the default size variant.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <p>
-          The card component supports a size prop that defaults to "default" for standard spacing and sizing.
+          The card component supports a size prop that defaults to "default" for
+          standard spacing and sizing.
         </p>
       </CardContent>
       <CardFooter>
-        <Button variant="outline" sx={styles.cardDefaultButton}>
-          Action
-        </Button>
+        <Button variant="outline" sx={styles.cardDefaultButton}>Action</Button>
       </CardFooter>
     </Card>
   </Example>
@@ -348,16 +346,15 @@
   <Example title="Small Size">
     <Card size="sm" sx={styles.cardSmallCard}>
       <CardHeader>
-        <CardTitle>
-          Small Card
-        </CardTitle>
+        <CardTitle>Small Card</CardTitle>
         <CardDescription>
           This card uses the small size variant.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <p>
-          The card component supports a size prop that can be set to "sm" for a more compact appearance.
+          The card component supports a size prop that can be set to "sm" for a
+          more compact appearance.
         </p>
       </CardContent>
       <CardFooter>
@@ -371,9 +368,7 @@
   <Example title="Content Edge to Edge">
     <Card sx={styles.cardContentEdgeToEdgeCard}>
       <CardHeader>
-        <CardTitle>
-          Terms of Service
-        </CardTitle>
+        <CardTitle>Terms of Service</CardTitle>
         <CardDescription>
           Review the terms before accepting the agreement.
         </CardDescription>
@@ -381,33 +376,42 @@
       <CardContent sx={styles.cardContentEdgeToEdgeCardContent}>
         <div sx={styles.cardContentEdgeToEdgeDiv}>
           <p>
-            These terms govern your use of the workspace, including access to shared documents, project files, and collaboration tools.
+            These terms govern your use of the workspace, including access to
+            shared documents, project files, and collaboration tools.
           </p>
           <p>
-            You are responsible for the content you upload and for ensuring that your team has the appropriate permissions to view or edit it.
+            You are responsible for the content you upload and for ensuring that
+            your team has the appropriate permissions to view or edit it.
           </p>
           <p>
-            We may update features or limits as the service evolves. When those changes materially affect your workflow, we will notify your workspace administrators.
+            We may update features or limits as the service evolves. When those
+            changes materially affect your workflow, we will notify your
+            workspace administrators.
           </p>
           <p>
-            By continuing, you agree to keep your account credentials secure and to follow your organization's acceptable use policies.
+            By continuing, you agree to keep your account credentials secure and
+            to follow your organization's acceptable use policies.
           </p>
         </div>
       </CardContent>
       <CardFooter sx={styles.cardContentEdgeToEdgeCardFooter}>
-        <Button variant="outline">
-          Decline
-        </Button>
-        <Button>
-          Accept
-        </Button>
+        <Button variant="outline">Decline</Button>
+        <Button>Accept</Button>
       </CardFooter>
     </Card>
   </Example>
   <!-- CardCustomSpacing -->
   <Example title="Custom Spacing">
     <div sx={styles.cardCustomSpacingDiv}>
-      <ToggleGroup value={[spacing]} onValueChange={(details: { value: string[] }) => { if (details.value[0]) spacing = details.value[0] }} variant="outline" size="sm" sx={styles.cardCustomSpacingToggleGroup}>
+      <ToggleGroup
+        value={[spacing]}
+        onValueChange={(details: { value: string[] }) => {
+          if (details.value[0]) spacing = details.value[0]
+        }}
+        variant="outline"
+        size="sm"
+        sx={styles.cardCustomSpacingToggleGroup}
+      >
         {#each spacingOptions as option (option.value)}
           <ToggleGroupItem value={option.value}>
             {option.label}
@@ -416,9 +420,7 @@
       </ToggleGroup>
       <Card sx={selectedSpacing?.sx}>
         <CardHeader>
-          <CardTitle>
-            Release Health
-          </CardTitle>
+          <CardTitle>Release Health</CardTitle>
           <CardDescription>
             Track readiness across launch signals.
           </CardDescription>
@@ -426,20 +428,12 @@
         <CardContent>
           <div sx={styles.cardCustomSpacingDiv2}>
             <div sx={styles.cardCustomSpacingDiv3}>
-              <span sx={styles.cardCustomSpacingSpan}>
-                Checks passed
-              </span>
-              <span sx={styles.cardCustomSpacingSpan2}>
-                24 / 26
-              </span>
+              <span sx={styles.cardCustomSpacingSpan}>Checks passed</span>
+              <span sx={styles.cardCustomSpacingSpan2}>24 / 26</span>
             </div>
             <div sx={styles.cardCustomSpacingDiv4}>
-              <span sx={styles.cardCustomSpacingSpan3}>
-                Open blockers
-              </span>
-              <span sx={styles.cardCustomSpacingSpan4}>
-                2
-              </span>
+              <span sx={styles.cardCustomSpacingSpan3}>Open blockers</span>
+              <span sx={styles.cardCustomSpacingSpan4}>2</span>
             </div>
           </div>
         </CardContent>
@@ -450,16 +444,15 @@
   <Example title="Header with Border">
     <Card sx={styles.cardHeaderWithBorderCard}>
       <CardHeader sx={styles.cardHeaderWithBorderCardHeader}>
-        <CardTitle>
-          Header with Border
-        </CardTitle>
+        <CardTitle>Header with Border</CardTitle>
         <CardDescription>
           This is a card with a header that has a bottom border.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <p>
-          The header has a border-b class applied, creating a visual separation between the header and content sections.
+          The header has a border-b class applied, creating a visual separation
+          between the header and content sections.
         </p>
       </CardContent>
     </Card>
@@ -469,7 +462,8 @@
     <Card sx={styles.cardFooterWithBorderCard}>
       <CardContent>
         <p>
-          The footer has a border-t class applied, creating a visual separation between the content and footer sections.
+          The footer has a border-t class applied, creating a visual separation
+          between the content and footer sections.
         </p>
       </CardContent>
       <CardFooter sx={styles.cardFooterWithBorderCardFooter}>
@@ -483,16 +477,15 @@
   <Example title="Header with Border (Small)">
     <Card size="sm" sx={styles.cardHeaderWithBorderSmallCard}>
       <CardHeader sx={styles.cardHeaderWithBorderSmallCardHeader}>
-        <CardTitle>
-          Header with Border
-        </CardTitle>
+        <CardTitle>Header with Border</CardTitle>
         <CardDescription>
           This is a small card with a header that has a bottom border.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <p>
-          The header has a border-b class applied, creating a visual separation between the header and content sections.
+          The header has a border-b class applied, creating a visual separation
+          between the header and content sections.
         </p>
       </CardContent>
     </Card>
@@ -502,11 +495,16 @@
     <Card size="sm" sx={styles.cardFooterWithBorderSmallCard}>
       <CardContent>
         <p>
-          The footer has a border-t class applied, creating a visual separation between the content and footer sections.
+          The footer has a border-t class applied, creating a visual separation
+          between the content and footer sections.
         </p>
       </CardContent>
       <CardFooter sx={styles.cardFooterWithBorderSmallCardFooter}>
-        <Button variant="outline" size="sm" sx={styles.cardFooterWithBorderSmallButton}>
+        <Button
+          variant="outline"
+          size="sm"
+          sx={styles.cardFooterWithBorderSmallButton}
+        >
           Footer with Border
         </Button>
       </CardFooter>
@@ -516,18 +514,28 @@
   <Example title="With Image">
     <Card size="default" sx={styles.cardWithImageCard}>
       <div sx={styles.cardWithImageDiv}></div>
-      <img src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Photo by mymind on Unsplash" title="Photo by mymind on Unsplash" sx={styles.cardWithImageImg} />
+      <img
+        src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Photo by mymind on Unsplash"
+        title="Photo by mymind on Unsplash"
+        sx={styles.cardWithImageImg}
+      />
       <CardHeader>
-        <CardTitle>
-          Beautiful Landscape
-        </CardTitle>
+        <CardTitle>Beautiful Landscape</CardTitle>
         <CardDescription>
           A stunning view that captures the essence of natural beauty.
         </CardDescription>
       </CardHeader>
       <CardFooter>
         <Button sx={styles.cardWithImageButton}>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="Add01Icon" phosphor="PlusIcon" remixicon="RiAddLine" data-icon="inline-start" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="Add01Icon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+            data-icon="inline-start"
+          />
           Button
         </Button>
       </CardFooter>
@@ -537,18 +545,28 @@
   <Example title="With Image (Small)">
     <Card size="sm" sx={styles.cardWithImageSmallCard}>
       <div sx={styles.cardWithImageSmallDiv}></div>
-      <img src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Photo by mymind on Unsplash" title="Photo by mymind on Unsplash" sx={styles.cardWithImageSmallImg} />
+      <img
+        src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Photo by mymind on Unsplash"
+        title="Photo by mymind on Unsplash"
+        sx={styles.cardWithImageSmallImg}
+      />
       <CardHeader>
-        <CardTitle>
-          Beautiful Landscape
-        </CardTitle>
+        <CardTitle>Beautiful Landscape</CardTitle>
         <CardDescription>
           A stunning view that captures the essence of natural beauty.
         </CardDescription>
       </CardHeader>
       <CardFooter>
         <Button size="sm" sx={styles.cardWithImageSmallButton}>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="Add01Icon" phosphor="PlusIcon" remixicon="RiAddLine" data-icon="inline-start" />
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="Add01Icon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+            data-icon="inline-start"
+          />
           Button
         </Button>
       </CardFooter>
@@ -558,9 +576,7 @@
   <Example title="Login">
     <Card sx={styles.cardLoginCard}>
       <CardHeader>
-        <CardTitle>
-          Login to your account
-        </CardTitle>
+        <CardTitle>Login to your account</CardTitle>
         <CardDescription>
           Enter your email below to login to your account
         </CardDescription>
@@ -569,19 +585,18 @@
         <form>
           <FieldGroup>
             <Field>
-              <FieldLabel for="email">
-                Email
-              </FieldLabel>
-              <Input id="email" type="email" placeholder="m@example.com" required />
+              <FieldLabel for="email">Email</FieldLabel>
+              <Input
+                id="email"
+                type="email"
+                placeholder="m@example.com"
+                required
+              />
             </Field>
             <Field>
               <div sx={styles.cardLoginDiv}>
-                <FieldLabel for="password">
-                  Password
-                </FieldLabel>
-                <a href="#" sx={styles.cardLoginA}>
-                  Forgot your password?
-                </a>
+                <FieldLabel for="password">Password</FieldLabel>
+                <a href="#" sx={styles.cardLoginA}>Forgot your password?</a>
               </div>
               <Input id="password" type="password" required />
             </Field>
@@ -589,17 +604,13 @@
         </form>
       </CardContent>
       <CardFooter sx={styles.cardLoginCardFooter}>
-        <Button type="submit" sx={styles.cardLoginButton}>
-          Login
-        </Button>
+        <Button type="submit" sx={styles.cardLoginButton}>Login</Button>
         <Button variant="outline" sx={styles.cardLoginButton2}>
           Login with Google
         </Button>
         <div sx={styles.cardLoginDiv2}>
           Don't have an account?
-          <a href="#" sx={styles.cardLoginA2}>
-            Sign up
-          </a>
+          <a href="#" sx={styles.cardLoginA2}>Sign up</a>
         </div>
       </CardFooter>
     </Card>
@@ -608,64 +619,58 @@
   <Example title="Meeting Notes">
     <Card sx={styles.cardMeetingNotesCard}>
       <CardHeader>
-        <CardTitle>
-          Meeting Notes
-        </CardTitle>
+        <CardTitle>Meeting Notes</CardTitle>
         <CardDescription>
           Transcript from the meeting with the client.
         </CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            <IconPlaceholder lucide="CaptionsIcon" tabler="IconTextCaption" hugeicons="TextCheckIcon" phosphor="TextTIcon" remixicon="RiTextWrap" data-icon="inline-start" />
+            <IconPlaceholder
+              lucide="CaptionsIcon"
+              tabler="IconTextCaption"
+              hugeicons="TextCheckIcon"
+              phosphor="TextTIcon"
+              remixicon="RiTextWrap"
+              data-icon="inline-start"
+            />
             Transcribe
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
         <p>
-          Client requested dashboard redesign with focus on mobile responsiveness.
+          Client requested dashboard redesign with focus on mobile
+          responsiveness.
         </p>
         <ol sx={styles.cardMeetingNotesOl}>
-          <li>
-            New analytics widgets for daily/weekly metrics
-          </li>
-          <li>
-            Simplified navigation menu
-          </li>
-          <li>
-            Dark mode support
-          </li>
-          <li>
-            Timeline: 6 weeks
-          </li>
-          <li>
-            Follow-up meeting scheduled for next Tuesday
-          </li>
+          <li>New analytics widgets for daily/weekly metrics</li>
+          <li>Simplified navigation menu</li>
+          <li>Dark mode support</li>
+          <li>Timeline: 6 weeks</li>
+          <li>Follow-up meeting scheduled for next Tuesday</li>
         </ol>
       </CardContent>
       <CardFooter>
         <AvatarGroup>
           <Avatar>
             <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-            <AvatarFallback>
-              LR
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/maxleiter.png"
+              alt="@maxleiter"
+            />
+            <AvatarFallback>LR</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-            <AvatarFallback>
-              ER
-            </AvatarFallback>
+            <AvatarImage
+              src="https://github.com/evilrabbit.png"
+              alt="@evilrabbit"
+            />
+            <AvatarFallback>ER</AvatarFallback>
           </Avatar>
-          <AvatarGroupCount>
-            +8
-          </AvatarGroupCount>
+          <AvatarGroupCount>+8</AvatarGroupCount>
         </AvatarGroup>
       </CardFooter>
     </Card>

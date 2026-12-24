@@ -20,7 +20,12 @@
   } = $props()
 </script>
 
-<AccordionItemContent {...(asChild === undefined ? {} : { asChild })} data-slot="accordion-content" {...rest} sx={[accordion.content, accordion.contentArk]}>
+<AccordionItemContent
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="accordion-content"
+  {...rest}
+  sx={[accordion.content, accordion.contentArk]}
+>
   <div class={className} sx={accordion.contentInner}>
     {@render children?.()}
   </div>

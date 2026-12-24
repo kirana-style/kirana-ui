@@ -24,30 +24,22 @@
 
 <div sx={page.example}>
   <FieldSet sx={styles.narrowSm}>
-    <FieldLegend>
-      Address Information
-    </FieldLegend>
+    <FieldLegend>Address Information</FieldLegend>
     <FieldDescription>
       We need your address to deliver your order.
     </FieldDescription>
     <FieldGroup>
       <Field>
-        <FieldLabel for="street">
-          Street Address
-        </FieldLabel>
+        <FieldLabel for="street">Street Address</FieldLabel>
         <Input id="street" type="text" placeholder="123 Main St" />
       </Field>
       <div sx={styles.gridGridCols2Gap4}>
         <Field>
-          <FieldLabel for="city">
-            City
-          </FieldLabel>
+          <FieldLabel for="city">City</FieldLabel>
           <Input id="city" type="text" placeholder="New York" />
         </Field>
         <Field>
-          <FieldLabel for="zip">
-            Postal Code
-          </FieldLabel>
+          <FieldLabel for="zip">Postal Code</FieldLabel>
           <Input id="zip" type="text" placeholder="90502" />
         </Field>
       </div>

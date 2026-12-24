@@ -2,7 +2,12 @@
   import type { Sx } from "@kirana-style/core"
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
-  import { Dialog, DialogCloseTrigger, DialogContent, Portal } from "@ark-ui/svelte"
+  import {
+    Dialog,
+    DialogCloseTrigger,
+    DialogContent,
+    Portal,
+  } from "@ark-ui/svelte"
 
   // Ark's Svelte package exports these Dialog parts only as `Dialog.*`.
 
@@ -29,16 +34,31 @@
 <Portal>
   <DialogOverlay />
   <Dialog.Positioner>
-    <DialogContent data-slot="dialog-content" {...rest} sx={[modalMotion, dialog.content, className as Sx]}>
+    <DialogContent
+      data-slot="dialog-content"
+      {...rest}
+      sx={[modalMotion, dialog.content, className as Sx]}
+    >
       {@render children?.()}
       {#if showCloseButton}
         <DialogCloseTrigger data-slot="dialog-close">
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon-sm" sx={dialog.close}>
-              <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
-              <span sx={visuallyHidden}>
-                Close
-              </span>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="ghost"
+              size="icon-sm"
+              sx={dialog.close}
+            >
+              <IconPlaceholder
+                lucide="XIcon"
+                tabler="IconX"
+                hugeicons="Cancel01Icon"
+                phosphor="XIcon"
+                remixicon="RiCloseLine"
+              />
+              <span sx={visuallyHidden}>Close</span>
             </Button>
           {/snippet}
         </DialogCloseTrigger>

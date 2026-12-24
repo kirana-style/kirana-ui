@@ -31,8 +31,14 @@
     [attribute: string]: unknown
   } = $props()
 
-  const list = (next: string | readonly string[] | null | undefined): string[] =>
-    next === null || next === undefined ? [] : typeof next === "string" ? [next] : [...next]
+  const list = (
+    next: string | readonly string[] | null | undefined
+  ): string[] =>
+    next === null || next === undefined
+      ? []
+      : typeof next === "string"
+        ? [next]
+        : [...next]
 
   let own = $state(untrack(() => list(defaultValue)))
   const chosen = $derived(value === undefined ? own : list(value))
@@ -77,7 +83,9 @@
   <Select.Root
     items={labels}
     value={chosen[0] ?? null}
-    onValueChange={(next: unknown) => report(next == null ? [] : [next as string])}
+    onValueChange={(next: unknown) =>
+      report(next == null ? [] : [next as string])
+    }
     {...rest}
   >
     {@render children?.()}

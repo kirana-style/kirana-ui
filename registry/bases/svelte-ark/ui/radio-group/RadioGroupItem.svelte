@@ -13,11 +13,14 @@
   import { radioGroup } from "../../../../styles/radio-group.styles"
 
   let {
-    value, id, asChild,
+    value,
+    id,
+    asChild,
     class: className,
     ...rest
   }: {
-    value: string; id?: string | undefined
+    value: string
+    id?: string | undefined
     asChild?: RadioGroupItemProps["asChild"] | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -28,15 +31,28 @@
 
   // `aria-invalid`, as upstream's demos mark an invalid radio: Ark marks only a whole group invalid,
   // so the item marks its own radio as Ark would.
-  const invalid = $derived.by(() => [true, "true", ""].includes(rest["aria-invalid"] as never)
+  const invalid = $derived.by(() =>
+    [true, "true", ""].includes(rest["aria-invalid"] as never)
   )
 </script>
 
-<RadioGroupItem {...(asChild === undefined ? {} : { asChild })} value={value} {...rest} sx={radioGroup.itemWrapper}>
+<RadioGroupItem
+  {...asChild === undefined ? {} : { asChild }}
+  {value}
+  {...rest}
+  sx={radioGroup.itemWrapper}
+>
   <!-- A span, as Base UI's radio. -->
   <RadioGroupItemControl>
     {#snippet asChild(props)}
-      <span {...props()} class={props().class} style={props().style} data-slot="radio-group-item" data-invalid={invalid ? '' : undefined} sx={[radioGroup.item, className as Sx]}>
+      <span
+        {...props()}
+        class={props().class}
+        style={props().style}
+        data-slot="radio-group-item"
+        data-invalid={invalid ? "" : undefined}
+        sx={[radioGroup.item, className as Sx]}
+      >
         <RadioGroupItemContext>
           {#snippet render(item)}
             {#if item().checked}
@@ -49,5 +65,5 @@
       </span>
     {/snippet}
   </RadioGroupItemControl>
-  <RadioGroupItemHiddenInput id={id} />
+  <RadioGroupItemHiddenInput {id} />
 </RadioGroupItem>

@@ -27,13 +27,9 @@
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Message>
       <MessageContent>
-        <MessageHeader>
-          Olivia
-        </MessageHeader>
+        <MessageHeader>Olivia</MessageHeader>
         <Bubble variant="muted">
-          <BubbleContent>
-            I already checked the logs.
-          </BubbleContent>
+          <BubbleContent>I already checked the logs.</BubbleContent>
         </Bubble>
       </MessageContent>
     </Message>
@@ -47,9 +43,7 @@
         <MessageFooter>
           <div>
             Read
-            <span sx={styles.normal}>
-              Yesterday
-            </span>
+            <span sx={styles.normal}>Yesterday</span>
           </div>
         </MessageFooter>
       </MessageContent>

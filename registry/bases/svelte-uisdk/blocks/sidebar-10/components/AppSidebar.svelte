@@ -340,7 +340,10 @@
   <SidebarContent>
     <NavFavorites favorites={data.favorites} />
     <NavWorkspaces workspaces={data.workspaces} />
-    <NavSecondary items={data.navSecondary} sx={styles.appSidebarNavSecondary} />
+    <NavSecondary
+      items={data.navSecondary}
+      sx={styles.appSidebarNavSecondary}
+    />
   </SidebarContent>
   <SidebarRail />
 </Sidebar>

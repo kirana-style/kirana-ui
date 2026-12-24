@@ -14,4 +14,8 @@
   } = $props()
 </script>
 
-<Steps.Separator data-slot="steps-separator" {...rest} sx={[steps.separator, className as Sx]} />
+<Steps.Separator
+  data-slot="steps-separator"
+  {...rest}
+  sx={[steps.separator, className as Sx]}
+/>

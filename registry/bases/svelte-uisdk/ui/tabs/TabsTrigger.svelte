@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   value: string 
+    value: string
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={TabsTab} slotName="tabs-trigger" tag="button" value={value} {...rest} sx={[tabs.trigger, className as Sx]}>
+<UisdkPart
+  part={TabsTab}
+  slotName="tabs-trigger"
+  tag="button"
+  {value}
+  {...rest}
+  sx={[tabs.trigger, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

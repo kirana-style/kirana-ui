@@ -58,15 +58,45 @@
       <TimelineItem>
         <TimelineMarker>
           {#if index === 0}
-            <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+            <IconPlaceholder
+              lucide="GitBranchIcon"
+              tabler="IconGitBranch"
+              hugeicons="GitBranchIcon"
+              phosphor="GitBranchIcon"
+              remixicon="RiGitBranchLine"
+            />
           {:else if index === 1}
-            <IconPlaceholder lucide="GitCommitHorizontalIcon" tabler="IconGitCommit" hugeicons="GitCommitIcon" phosphor="GitCommitIcon" remixicon="RiGitCommitLine" />
+            <IconPlaceholder
+              lucide="GitCommitHorizontalIcon"
+              tabler="IconGitCommit"
+              hugeicons="GitCommitIcon"
+              phosphor="GitCommitIcon"
+              remixicon="RiGitCommitLine"
+            />
           {:else if index === 2}
-            <IconPlaceholder lucide="GitForkIcon" tabler="IconGitFork" hugeicons="GitForkIcon" phosphor="GitForkIcon" remixicon="RiGitForkLine" />
+            <IconPlaceholder
+              lucide="GitForkIcon"
+              tabler="IconGitFork"
+              hugeicons="GitForkIcon"
+              phosphor="GitForkIcon"
+              remixicon="RiGitForkLine"
+            />
           {:else if index === 3}
-            <IconPlaceholder lucide="TagIcon" tabler="IconTag" hugeicons="Tag01Icon" phosphor="TagIcon" remixicon="RiPriceTag3Line" />
+            <IconPlaceholder
+              lucide="TagIcon"
+              tabler="IconTag"
+              hugeicons="Tag01Icon"
+              phosphor="TagIcon"
+              remixicon="RiPriceTag3Line"
+            />
           {:else}
-            <IconPlaceholder lucide="ServerIcon" tabler="IconServer" hugeicons="ServerStackIcon" phosphor="HardDrivesIcon" remixicon="RiHardDriveLine" />
+            <IconPlaceholder
+              lucide="ServerIcon"
+              tabler="IconServer"
+              hugeicons="ServerStackIcon"
+              phosphor="HardDrivesIcon"
+              remixicon="RiHardDriveLine"
+            />
           {/if}
         </TimelineMarker>
         <TimelineContent>

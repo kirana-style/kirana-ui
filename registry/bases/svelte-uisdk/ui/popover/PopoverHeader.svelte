@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<div data-slot="popover-header" {...rest} sx={[popover.header, className as Sx]}>
+<div
+  data-slot="popover-header"
+  {...rest}
+  sx={[popover.header, className as Sx]}
+>
   {@render children?.()}
 </div>

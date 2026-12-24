@@ -22,11 +22,15 @@
 
 <div sx={page.example}>
   <div sx={styles.div}>
-    <Button sx={styles.button}>
-      Get Started
-    </Button>
+    <Button sx={styles.button}>Get Started</Button>
     <Button variant="outline" size="icon" sx={styles.button2}>
-      <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+      <IconPlaceholder
+        lucide="ArrowUpIcon"
+        tabler="IconArrowUp"
+        hugeicons="ArrowUp02Icon"
+        phosphor="ArrowUpIcon"
+        remixicon="RiArrowUpLine"
+      />
     </Button>
   </div>
 </div>

@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<div data-slot="alert-dialog-header" {...rest} class={className} sx={alertDialog.header}>
+<div
+  data-slot="alert-dialog-header"
+  {...rest}
+  class={className}
+  sx={alertDialog.header}
+>
   {@render children?.()}
 </div>

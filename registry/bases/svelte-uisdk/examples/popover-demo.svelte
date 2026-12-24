@@ -38,44 +38,32 @@
   <Popover>
     <PopoverTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open popover
-        </Button>
+        <Button {...props()} variant="outline">Open popover</Button>
       {/snippet}
     </PopoverTrigger>
     <PopoverContent sx={styles.w80}>
       <div sx={styles.gridGap4}>
         <div sx={styles.spaceY2}>
-          <h4 sx={styles.leadingNoneFontMedium}>
-            Dimensions
-          </h4>
+          <h4 sx={styles.leadingNoneFontMedium}>Dimensions</h4>
           <p sx={styles.textSmTextMutedForegroun}>
             Set the dimensions for the layer.
           </p>
         </div>
         <div sx={styles.gridGap2}>
           <div sx={styles.gridGridCols3ItemsCenter}>
-            <Label for="width">
-              Width
-            </Label>
+            <Label for="width">Width</Label>
             <Input id="width" value="100%" sx={styles.colSpan2H8} />
           </div>
           <div sx={styles.gridGridCols3ItemsCenter}>
-            <Label for="maxWidth">
-              Max. width
-            </Label>
+            <Label for="maxWidth">Max. width</Label>
             <Input id="maxWidth" value="300px" sx={styles.colSpan2H8} />
           </div>
           <div sx={styles.gridGridCols3ItemsCenter}>
-            <Label for="height">
-              Height
-            </Label>
+            <Label for="height">Height</Label>
             <Input id="height" value="25px" sx={styles.colSpan2H8} />
           </div>
           <div sx={styles.gridGridCols3ItemsCenter}>
-            <Label for="maxHeight">
-              Max. height
-            </Label>
+            <Label for="maxHeight">Max. height</Label>
             <Input id="maxHeight" value="none" sx={styles.colSpan2H8} />
           </div>
         </div>

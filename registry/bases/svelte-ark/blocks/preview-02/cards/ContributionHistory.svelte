@@ -143,15 +143,18 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Contribution History
-    </CardTitle>
-    <CardDescription>
-      Last 6 months of activity
-    </CardDescription>
+    <CardTitle>Contribution History</CardTitle>
+    <CardDescription>Last 6 months of activity</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={rounded.current ? charts.rounded : charts.square} ariaLabel="Contributions by month" initialWidth={320} height={200} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={rounded.current ? charts.rounded : charts.square}
+      ariaLabel="Contributions by month"
+      initialWidth={320}
+      height={200}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel sx={styles.chartTooltipContent} />
       {/snippet}
@@ -164,12 +167,8 @@
           <ItemDescription sx={styles.itemDescription}>
             Upcoming
           </ItemDescription>
-          <span sx={styles.span}>
-            May 25, 2024
-          </span>
-          <span sx={styles.span2}>
-            $1,000 scheduled
-          </span>
+          <span sx={styles.span}>May 25, 2024</span>
+          <span sx={styles.span2}>$1,000 scheduled</span>
         </ItemContent>
       </Item>
       <Item variant="muted" sx={styles.item2}>
@@ -177,19 +176,13 @@
           <ItemDescription sx={styles.itemDescription2}>
             Auto-Save Plan
           </ItemDescription>
-          <span sx={styles.span3}>
-            Accelerated
-          </span>
-          <span sx={styles.span4}>
-            Recurring weekly
-          </span>
+          <span sx={styles.span3}>Accelerated</span>
+          <span sx={styles.span4}>Recurring weekly</span>
         </ItemContent>
       </Item>
     </div>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      View Full Report
-    </Button>
+    <Button sx={styles.button}>View Full Report</Button>
   </CardFooter>
 </Card>

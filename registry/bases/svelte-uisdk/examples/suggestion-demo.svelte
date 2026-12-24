@@ -100,7 +100,8 @@
   function send(prompt: string) {
     turn = {
       prompt,
-      reply: replies[prompt] ?? "This demo only knows the suggestions. Pick one.",
+      reply:
+        replies[prompt] ?? "This demo only knows the suggestions. Pick one.",
     }
     text = ""
   }
@@ -147,20 +148,56 @@
     <div sx={styles.div3}>
       <div sx={[styles.div4, scrollFadeX]}>
         {#each suggestions as suggestion (suggestion)}
-          <Button variant="outline" size="sm" sx={styles.button} onclick={() => { send(suggestion) }}>
+          <Button
+            variant="outline"
+            size="sm"
+            sx={styles.button}
+            onclick={() => {
+              send(suggestion)
+            }}
+          >
             {suggestion}
           </Button>
         {/each}
       </div>
       <form bind:this={form} onsubmit={onSubmit}>
         <InputGroup>
-          <InputGroupTextarea bind:value={text} placeholder="Ask the agent to change your code..." onkeydown={onKeydown} sx={styles.inputGroupTextarea} />
+          <InputGroupTextarea
+            bind:value={text}
+            placeholder="Ask the agent to change your code..."
+            onkeydown={onKeydown}
+            sx={styles.inputGroupTextarea}
+          />
           <InputGroupAddon align="block-end">
-            <InputGroupButton size="icon-sm" variant="outline" sx={styles.inputGroupButton} aria-label="Attach files">
-              <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+            <InputGroupButton
+              size="icon-sm"
+              variant="outline"
+              sx={styles.inputGroupButton}
+              aria-label="Attach files"
+            >
+              <IconPlaceholder
+                lucide="PlusIcon"
+                tabler="IconPlus"
+                hugeicons="PlusSignIcon"
+                phosphor="PlusIcon"
+                remixicon="RiAddLine"
+              />
             </InputGroupButton>
-            <InputGroupButton type="submit" size="icon-sm" variant="default" sx={styles.inputGroupButton2} disabled={!canSend} aria-label="Send">
-              <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+            <InputGroupButton
+              type="submit"
+              size="icon-sm"
+              variant="default"
+              sx={styles.inputGroupButton2}
+              disabled={!canSend}
+              aria-label="Send"
+            >
+              <IconPlaceholder
+                lucide="ArrowUpIcon"
+                tabler="IconArrowUp"
+                hugeicons="ArrowUp02Icon"
+                phosphor="ArrowUpIcon"
+                remixicon="RiArrowUpLine"
+              />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

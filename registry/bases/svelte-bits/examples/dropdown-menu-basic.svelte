@@ -16,36 +16,20 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Open
-        </Button>
+        <Button {...props()} variant="outline">Open</Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent>
       <DropdownMenuGroup>
-        <DropdownMenuLabel>
-          My Account
-        </DropdownMenuLabel>
-        <DropdownMenuItem>
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Billing
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Settings
-        </DropdownMenuItem>
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+        <DropdownMenuItem>Settings</DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
-      <DropdownMenuItem>
-        GitHub
-      </DropdownMenuItem>
-      <DropdownMenuItem>
-        Support
-      </DropdownMenuItem>
-      <DropdownMenuItem disabled>
-        API
-      </DropdownMenuItem>
+      <DropdownMenuItem>GitHub</DropdownMenuItem>
+      <DropdownMenuItem>Support</DropdownMenuItem>
+      <DropdownMenuItem disabled>API</DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 </div>

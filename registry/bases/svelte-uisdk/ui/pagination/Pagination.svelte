@@ -15,6 +15,13 @@
   } = $props()
 </script>
 
-<nav role="navigation" aria-label="pagination" data-slot="pagination" {...rest} class={className} sx={pagination.root}>
+<nav
+  role="navigation"
+  aria-label="pagination"
+  data-slot="pagination"
+  {...rest}
+  class={className}
+  sx={pagination.root}
+>
   {@render children?.()}
 </nav>

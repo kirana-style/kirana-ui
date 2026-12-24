@@ -39,30 +39,50 @@
 
 <Example title="Date Picker Range" {...rest} sx={className as Sx}>
   <Field sx={styles.w72}>
-    <FieldLabel for="date-picker-range">
-      Date Picker Range
-    </FieldLabel>
+    <FieldLabel for="date-picker-range">Date Picker Range</FieldLabel>
     <Popover>
       <PopoverTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="outline" labelText={false} id="date-picker-range" sx={styles.justifyStartPx25FontNorm}>
-            <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarBlankIcon" remixicon="RiCalendarLine" data-icon="inline-start" />
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="outline"
+            labelText={false}
+            id="date-picker-range"
+            sx={styles.justifyStartPx25FontNorm}
+          >
+            <IconPlaceholder
+              lucide="CalendarIcon"
+              tabler="IconCalendar"
+              hugeicons="CalendarIcon"
+              phosphor="CalendarBlankIcon"
+              remixicon="RiCalendarLine"
+              data-icon="inline-start"
+            />
             {#if date?.from}
               {#if date.to}
-                {format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
+                {format(date.from, "LLL dd, y")} -
+                {format(date.to, "LLL dd, y")}
               {:else}
                 {format(date.from, "LLL dd, y")}
               {/if}
             {:else}
-              <span>
-                Pick a date
-              </span>
+              <span>Pick a date</span>
             {/if}
           </Button>
         {/snippet}
       </PopoverTrigger>
       <PopoverContent sx={styles.wAutoP0} align="start">
-        <Calendar mode="range" defaultMonth={date?.from} selected={date} onSelectedChange={(details: { selected: typeof date }) => (date = details.selected)} numberOfMonths={2} />
+        <Calendar
+          mode="range"
+          defaultMonth={date?.from}
+          selected={date}
+          onSelectedChange={(details: { selected: typeof date }) =>
+            (date = details.selected)
+          }
+          numberOfMonths={2}
+        />
       </PopoverContent>
     </Popover>
   </Field>

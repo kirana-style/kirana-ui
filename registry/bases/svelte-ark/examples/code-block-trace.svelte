@@ -37,11 +37,15 @@ Error: listen EADDRINUSE: address already in use :::3000
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+              <IconPlaceholder
+                lucide="CommandIcon"
+                tabler="IconCommand"
+                hugeicons="CommandIcon"
+                phosphor="CommandIcon"
+                remixicon="RiCommandLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Ran node --version
-            </TraceTitle>
+            <TraceTitle>Ran node --version</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -54,11 +58,15 @@ Error: listen EADDRINUSE: address already in use :::3000
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
             <TraceIcon>
-              <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+              <IconPlaceholder
+                lucide="CommandIcon"
+                tabler="IconCommand"
+                hugeicons="CommandIcon"
+                phosphor="CommandIcon"
+                remixicon="RiCommandLine"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Failed to run pnpm dev
-            </TraceTitle>
+            <TraceTitle>Failed to run pnpm dev</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

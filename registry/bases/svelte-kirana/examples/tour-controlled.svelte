@@ -56,9 +56,24 @@
 <div sx={page.example}>
   <div sx={styles.stack}>
     <div sx={styles.row}>
-      <Button {@attach (element: HTMLElement) => void (draft = element)} variant="outline">Draft</Button>
-      <Button {@attach (element: HTMLElement) => void (preview = element)} variant="outline">Preview</Button>
-      <Button {@attach (element: HTMLElement) => void (publish = element)} variant="outline">Publish</Button>
+      <Button
+        {@attach (element: HTMLElement) => void (draft = element)}
+        variant="outline"
+      >
+        Draft
+      </Button>
+      <Button
+        {@attach (element: HTMLElement) => void (preview = element)}
+        variant="outline"
+      >
+        Preview
+      </Button>
+      <Button
+        {@attach (element: HTMLElement) => void (publish = element)}
+        variant="outline"
+      >
+        Publish
+      </Button>
     </div>
     <div sx={styles.row}>
       <Button

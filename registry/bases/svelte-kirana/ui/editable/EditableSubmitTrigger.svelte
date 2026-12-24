@@ -26,13 +26,23 @@
 </script>
 
 <!-- Keeps the edit: a ghost icon button with a check unless given children. -->
-<Editable.SubmitTrigger data-slot="editable-submit-trigger" aria-label={children ? undefined : "Save"} {...rest}>
+<Editable.SubmitTrigger
+  data-slot="editable-submit-trigger"
+  aria-label={children ? undefined : "Save"}
+  {...rest}
+>
   {#snippet child({ props })}
     <Button {...props} {variant} {size} sx={[className as Sx]}>
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       {/if}
     </Button>
   {/snippet}

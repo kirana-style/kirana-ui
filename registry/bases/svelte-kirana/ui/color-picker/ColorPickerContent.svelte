@@ -27,7 +27,11 @@
   const picker = useColorPicker()
 </script>
 
-<PopoverContent data-slot="color-picker-content" aria-label={ariaLabel} {...rest}>
+<PopoverContent
+  data-slot="color-picker-content"
+  aria-label={ariaLabel}
+  {...rest}
+>
   {#if children}
     {@render children()}
   {:else}

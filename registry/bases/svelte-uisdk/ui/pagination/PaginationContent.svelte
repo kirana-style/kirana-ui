@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<ul data-slot="pagination-content" {...rest} class={className} sx={pagination.content}>
+<ul
+  data-slot="pagination-content"
+  {...rest}
+  class={className}
+  sx={pagination.content}
+>
   {@render children?.()}
 </ul>

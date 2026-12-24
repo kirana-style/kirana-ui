@@ -23,10 +23,8 @@
     <Message>
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/03.png'} alt="@avatar" />
-          <AvatarFallback>
-            R
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/03.png"} alt="@avatar" />
+          <AvatarFallback>R</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
@@ -40,39 +38,32 @@
     <Message align="end">
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/10.png'} alt="@avatar" />
-          <AvatarFallback>
-            R
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/10.png"} alt="@avatar" />
+          <AvatarFallback>R</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <Bubble>
-          <BubbleContent>
-            Can you share the exact error?
-          </BubbleContent>
+          <BubbleContent>Can you share the exact error?</BubbleContent>
         </Bubble>
       </MessageContent>
     </Message>
     <Message>
       <MessageAvatar>
         <Avatar>
-          <AvatarImage src={'/avatars/03.png'} alt="@avatar" />
-          <AvatarFallback>
-            R
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/03.png"} alt="@avatar" />
+          <AvatarFallback>R</AvatarFallback>
         </Avatar>
       </MessageAvatar>
       <MessageContent>
         <BubbleGroup>
           <Bubble variant="muted">
-            <BubbleContent>
-              Here's the error from the logs
-            </BubbleContent>
+            <BubbleContent>Here's the error from the logs</BubbleContent>
           </Bubble>
           <Bubble variant="muted">
             <BubbleContent>
-              Something went wrong with the build. The libraries are not installed correctly. Try running the build again.
+              Something went wrong with the build. The libraries are not
+              installed correctly. Try running the build again.
             </BubbleContent>
           </Bubble>
         </BubbleGroup>

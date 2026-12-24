@@ -16,4 +16,8 @@
   } = $props()
 </script>
 
-<Dialog.Overlay data-slot="drawer-overlay" {...rest} sx={[drawer.overlay, className as Sx]} />
+<Dialog.Overlay
+  data-slot="drawer-overlay"
+  {...rest}
+  sx={[drawer.overlay, className as Sx]}
+/>

@@ -100,11 +100,20 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Select items={allItems} value={selectedFruit} onValueChange={(details: { value: typeof selectedFruit }) => (selectedFruit = details.value)}>
+    <Select
+      items={allItems}
+      value={selectedFruit}
+      onValueChange={(details: { value: typeof selectedFruit }) =>
+        (selectedFruit = details.value)
+      }
+    >
       <SelectTrigger sx={styles.selectTrigger} dir={translation.dir}>
         <SelectValue />
       </SelectTrigger>
-      <SelectContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+      <SelectContent
+        dir={translation.dir}
+        data-lang={translation.dir === "rtl" ? translation.language : undefined}
+      >
         <SelectGroup>
           <SelectLabel>
             {translation.t.fruits}

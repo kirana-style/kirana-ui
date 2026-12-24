@@ -3,7 +3,11 @@
 
   import { createChat, getMessageText } from "../../../lib/ai"
   import Reply from "../components/json-render-demo/Reply.svelte"
-  import { PLANS, SIGNUP, patches } from "../components/json-render-demo/screens"
+  import {
+    PLANS,
+    SIGNUP,
+    patches,
+  } from "../components/json-render-demo/screens"
   import type { ChatMessage } from "../components/json-render-demo/screens"
   import { Bubble, BubbleContent } from "../ui/bubble"
   import { Button } from "../ui/button"

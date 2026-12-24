@@ -21,6 +21,11 @@
   } = $props()
 </script>
 
-<RadioGroupRoot {...(asChild === undefined ? {} : { asChild })} data-slot="radio-group" {...rest} sx={[radioGroup.root, className as Sx]}>
+<RadioGroupRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="radio-group"
+  {...rest}
+  sx={[radioGroup.root, className as Sx]}
+>
   {@render children?.()}
 </RadioGroupRoot>

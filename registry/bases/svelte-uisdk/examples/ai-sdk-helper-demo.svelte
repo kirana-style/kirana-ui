@@ -178,7 +178,8 @@
   })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
 
   let viewport = $state<HTMLElement>()
@@ -222,8 +223,21 @@
           <Tooltip>
             <TooltipTrigger>
               {#snippet asChild(props)}
-                <Button {...props()} variant="outline" size="icon" aria-label="Reset conversation" onclick={() => (conversation.messages = initialMessages)} disabled={busy}>
-                  <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                <Button
+                  {...props()}
+                  variant="outline"
+                  size="icon"
+                  aria-label="Reset conversation"
+                  onclick={() => (conversation.messages = initialMessages)}
+                  disabled={busy}
+                >
+                  <IconPlaceholder
+                    lucide="RotateCwIcon"
+                    tabler="IconRotateClockwise2"
+                    hugeicons="Rotate01Icon"
+                    phosphor="ArrowClockwiseIcon"
+                    remixicon="RiRefreshLine"
+                  />
                 </Button>
               {/snippet}
             </TooltipTrigger>
@@ -238,7 +252,13 @@
           <Empty sx={styles.empty}>
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                <IconPlaceholder
+                  lucide="MessageCircleDashedIcon"
+                  tabler="IconMessageCircle"
+                  hugeicons="BubbleChatIcon"
+                  phosphor="ChatCircleDotsIcon"
+                  remixicon="RiChat3Line"
+                />
               </EmptyMedia>
               <EmptyTitle>Morning, shadcn!</EmptyTitle>
               <EmptyDescription>
@@ -249,9 +269,15 @@
           </Empty>
         {:else}
           <div bind:this={viewport} {onscroll} sx={styles.viewport}>
-            <div bind:this={thread} role="log" aria-relevant="additions" aria-busy={busy} sx={styles.thread}>
+            <div
+              bind:this={thread}
+              role="log"
+              aria-relevant="additions"
+              aria-busy={busy}
+              sx={styles.thread}
+            >
               {#each conversation.messages as message (message.id)}
-                <MessageRow message={message} />
+                <MessageRow {message} />
               {/each}
             </div>
           </div>
@@ -260,38 +286,99 @@
       <CardFooter sx={styles.cardFooter}>
         <form onsubmit={send} sx={styles.form}>
           <InputGroup>
-            <InputGroupTextarea aria-label="Next predefined message" data-status={conversation.status} placeholder="No messages queued. Reset the conversation." value={nextMessage ? getMessageText(nextMessage) : ""} readonly sx={styles.textarea} />
+            <InputGroupTextarea
+              aria-label="Next predefined message"
+              data-status={conversation.status}
+              placeholder="No messages queued. Reset the conversation."
+              value={nextMessage ? getMessageText(nextMessage) : ""}
+              readonly
+              sx={styles.textarea}
+            />
             <InputGroupAddon align="block-end" sx={styles.inputGroupAddon}>
               <DropdownMenu>
                 <DropdownMenuTrigger>
                   {#snippet asChild(props)}
-                    <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add files" type="button" size="icon-sm" variant="outline">
-                      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                    <InputGroupButton
+                      {...props()}
+                      class={props().class}
+                      style={props().style}
+                      aria-label="Add files"
+                      type="button"
+                      size="icon-sm"
+                      variant="outline"
+                    >
+                      <IconPlaceholder
+                        lucide="PlusIcon"
+                        tabler="IconPlus"
+                        hugeicons="PlusSignIcon"
+                        phosphor="PlusIcon"
+                        remixicon="RiAddLine"
+                      />
                     </InputGroupButton>
                   {/snippet}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                <DropdownMenuContent
+                  align="start"
+                  side="top"
+                  sx={styles.dropdownMenuContent}
+                >
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                    <IconPlaceholder
+                      lucide="PaperclipIcon"
+                      tabler="IconPaperclip"
+                      hugeicons="AttachmentIcon"
+                      phosphor="PaperclipIcon"
+                      remixicon="RiAttachmentLine"
+                    />
                     Add Photos & Files
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="Image01Icon" phosphor="ImageIcon" remixicon="RiImageLine" />
+                    <IconPlaceholder
+                      lucide="ImageIcon"
+                      tabler="IconPhoto"
+                      hugeicons="Image01Icon"
+                      phosphor="ImageIcon"
+                      remixicon="RiImageLine"
+                    />
                     Create Image
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                    <IconPlaceholder
+                      lucide="TelescopeIcon"
+                      tabler="IconTelescope"
+                      hugeicons="Telescope01Icon"
+                      phosphor="BinocularsIcon"
+                      remixicon="RiSearchEyeLine"
+                    />
                     Deep Research
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="GlobeIcon" tabler="IconWorld" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobalLine" />
+                    <IconPlaceholder
+                      lucide="GlobeIcon"
+                      tabler="IconWorld"
+                      hugeicons="Globe02Icon"
+                      phosphor="GlobeIcon"
+                      remixicon="RiGlobalLine"
+                    />
                     Web Search
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || busy} sx={styles.inputGroupButton}>
-                <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUpIcon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+              <InputGroupButton
+                type="submit"
+                variant="default"
+                size="icon-sm"
+                disabled={!nextMessage || busy}
+                sx={styles.inputGroupButton}
+              >
+                <IconPlaceholder
+                  lucide="ArrowUpIcon"
+                  tabler="IconArrowUp"
+                  hugeicons="ArrowUpIcon"
+                  phosphor="ArrowUpIcon"
+                  remixicon="RiArrowUpLine"
+                />
                 <span sx={styles.srOnly}>Send</span>
               </InputGroupButton>
             </InputGroupAddon>
@@ -299,8 +386,6 @@
         </form>
       </CardFooter>
     </Card>
-    <div sx={styles.note}>
-      Demo is read only. Press send to send messages.
-    </div>
+    <div sx={styles.note}>Demo is read only. Press send to send messages.</div>
   </div>
 </div>

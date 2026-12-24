@@ -12,7 +12,10 @@
   import { page } from "../../../styles/page.styles"
 
   const styles = {
-    wFullMaxW48: css({ width: { "*": null, base: "100%" }, maxWidth: space[48] }),
+    wFullMaxW48: css({
+      width: { "*": null, base: "100%" },
+      maxWidth: space[48],
+    }),
   }
 
   const items = [
@@ -26,7 +29,7 @@
 </script>
 
 <div sx={page.example}>
-  <Select items={items} disabled>
+  <Select {items} disabled>
     <SelectTrigger sx={styles.wFullMaxW48}>
       <SelectValue />
     </SelectTrigger>

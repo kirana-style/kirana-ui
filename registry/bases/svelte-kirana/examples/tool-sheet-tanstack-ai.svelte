@@ -102,7 +102,8 @@
   })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -118,7 +119,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -132,19 +133,28 @@
         <Message>
           <MessageContent sx={styles.messageContent}>
             {#each message.parts as part, index (index)}
-              {#if part.type === 'text'}
+              {#if part.type === "text"}
                 <p>
                   {part.content}
                 </p>
               {:else if isReadFile(part)}
-                {#if part.state !== 'complete' || !part.output}
+                {#if part.state !== "complete" || !part.output}
                   <Trace>
-                    <TraceLine status={running(message, part) ? 'running' : 'error'}>
+                    <TraceLine
+                      status={running(message, part) ? "running" : "error"}
+                    >
                       <TraceIcon>
-                        <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                        <IconPlaceholder
+                          lucide="FileTextIcon"
+                          tabler="IconFileText"
+                          hugeicons="FileIcon"
+                          phosphor="FileTextIcon"
+                          remixicon="RiFileTextLine"
+                        />
                       </TraceIcon>
                       <TraceTitle>
-                        {running(message, part) ? "Reading" : "Failed to read"} {part.input?.path}
+                        {running(message, part) ? "Reading" : "Failed to read"}
+                        {part.input?.path}
                       </TraceTitle>
                     </TraceLine>
                   </Trace>
@@ -154,13 +164,23 @@
                       <SheetTrigger>
                         <TraceLine>
                           <TraceIcon>
-                            <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                            <IconPlaceholder
+                              lucide="FileTextIcon"
+                              tabler="IconFileText"
+                              hugeicons="FileIcon"
+                              phosphor="FileTextIcon"
+                              remixicon="RiFileTextLine"
+                            />
                           </TraceIcon>
-                          <TraceTitle>
-                            Read {part.output.path}
-                          </TraceTitle>
+                          <TraceTitle>Read {part.output.path}</TraceTitle>
                           <TraceIcon>
-                            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                            <IconPlaceholder
+                              lucide="ChevronRightIcon"
+                              tabler="IconChevronRight"
+                              hugeicons="ArrowRight01Icon"
+                              phosphor="CaretRightIcon"
+                              remixicon="RiArrowRightSLine"
+                            />
                           </TraceIcon>
                         </TraceLine>
                       </SheetTrigger>
@@ -174,7 +194,9 @@
                           </SheetDescription>
                         </SheetHeader>
                         <CodeBlock sx={styles.codeBlock}>
-                          <CodeBlockContent lineNumbers>{part.output.content}</CodeBlockContent>
+                          <CodeBlockContent lineNumbers>
+                            {part.output.content}
+                          </CodeBlockContent>
                         </CodeBlock>
                       </SheetContent>
                     </Sheet>

@@ -27,7 +27,12 @@
   } = $props()
 </script>
 
-<ScrollAreaRoot {...(asChild === undefined ? {} : { asChild })} data-slot="scroll-area" {...rest} sx={[scrollArea.root, className as Sx]}>
+<ScrollAreaRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="scroll-area"
+  {...rest}
+  sx={[scrollArea.root, className as Sx]}
+>
   <ScrollAreaViewport data-slot="scroll-area-viewport" sx={scrollArea.viewport}>
     <ScrollAreaContent>
       {@render children?.()}

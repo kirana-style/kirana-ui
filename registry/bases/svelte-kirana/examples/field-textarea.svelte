@@ -20,10 +20,12 @@
   <FieldSet sx={styles.narrow}>
     <FieldGroup>
       <Field>
-        <FieldLabel for="feedback">
-          Feedback
-        </FieldLabel>
-        <Textarea id="feedback" placeholder="Your feedback helps us improve..." rows={4} />
+        <FieldLabel for="feedback">Feedback</FieldLabel>
+        <Textarea
+          id="feedback"
+          placeholder="Your feedback helps us improve..."
+          rows={4}
+        />
         <FieldDescription>
           Share your thoughts about our service.
         </FieldDescription>

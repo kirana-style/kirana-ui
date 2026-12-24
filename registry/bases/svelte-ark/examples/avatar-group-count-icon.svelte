@@ -20,25 +20,25 @@
 <div sx={page.example}>
   <AvatarGroup sx={styles.exampleAvatarGroup}>
     <Avatar>
-      <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-      <AvatarFallback>
-        CN
-      </AvatarFallback>
+      <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+      <AvatarFallback>CN</AvatarFallback>
     </Avatar>
     <Avatar>
       <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-      <AvatarFallback>
-        LR
-      </AvatarFallback>
+      <AvatarFallback>LR</AvatarFallback>
     </Avatar>
     <Avatar>
       <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-      <AvatarFallback>
-        ER
-      </AvatarFallback>
+      <AvatarFallback>ER</AvatarFallback>
     </Avatar>
     <AvatarGroupCount>
-      <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+      <IconPlaceholder
+        lucide="PlusIcon"
+        tabler="IconPlus"
+        hugeicons="PlusSignIcon"
+        phosphor="PlusIcon"
+        remixicon="RiAddLine"
+      />
     </AvatarGroupCount>
   </AvatarGroup>
 </div>

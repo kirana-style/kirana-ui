@@ -24,18 +24,29 @@
   <Empty sx={styles.hFullBgMuted30}>
     <EmptyHeader>
       <EmptyMedia variant="icon">
-        <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="NotificationIcon" phosphor="BellIcon" remixicon="RiNotificationLine" />
+        <IconPlaceholder
+          lucide="BellIcon"
+          tabler="IconBell"
+          hugeicons="NotificationIcon"
+          phosphor="BellIcon"
+          remixicon="RiNotificationLine"
+        />
       </EmptyMedia>
-      <EmptyTitle>
-        No Notifications
-      </EmptyTitle>
+      <EmptyTitle>No Notifications</EmptyTitle>
       <EmptyDescription sx={styles.maxWXsTextPretty}>
         You're all caught up. New notifications will appear here.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent>
       <Button variant="outline">
-        <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" data-icon="inline-start" />
+        <IconPlaceholder
+          lucide="RefreshCcwIcon"
+          tabler="IconRefresh"
+          hugeicons="ReloadIcon"
+          phosphor="ArrowClockwiseIcon"
+          remixicon="RiRefreshLine"
+          data-icon="inline-start"
+        />
         Refresh
       </Button>
     </EmptyContent>

@@ -23,10 +23,17 @@
     const { value, max } = state()
     return value === null
       ? ""
-      : new Intl.NumberFormat(undefined, { style: "percent" }).format(value / max)
+      : new Intl.NumberFormat(undefined, { style: "percent" }).format(
+          value / max
+        )
   })
 </script>
 
-<span data-slot="progress-value" {...rest} class={className} sx={progress.value}>
+<span
+  data-slot="progress-value"
+  {...rest}
+  class={className}
+  sx={progress.value}
+>
   {#if children}{@render children()}{:else}{text}{/if}
 </span>

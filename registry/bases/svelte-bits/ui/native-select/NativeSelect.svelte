@@ -20,8 +20,19 @@
   } = $props()
 </script>
 
-<div data-slot="native-select-wrapper" data-size={size} class={className} sx={nativeSelect.wrapper}>
-  <select data-slot="native-select" data-size={size} bind:value {...rest} sx={nativeSelect.select}>
+<div
+  data-slot="native-select-wrapper"
+  data-size={size}
+  class={className}
+  sx={nativeSelect.wrapper}
+>
+  <select
+    data-slot="native-select"
+    data-size={size}
+    bind:value
+    {...rest}
+    sx={nativeSelect.select}
+  >
     {@render children?.()}
   </select>
   <IconPlaceholder

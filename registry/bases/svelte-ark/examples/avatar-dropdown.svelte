@@ -28,33 +28,30 @@
   <DropdownMenu>
     <DropdownMenuTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.button}>
+        <Button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          variant="ghost"
+          size="icon"
+          sx={styles.button}
+        >
           <Avatar>
-            <AvatarImage src={'/avatars/kirana.png'} alt="kirana" />
-            <AvatarFallback>
-              CN
-            </AvatarFallback>
+            <AvatarImage src={"/avatars/kirana.png"} alt="kirana" />
+            <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </Button>
       {/snippet}
     </DropdownMenuTrigger>
     <DropdownMenuContent sx={styles.dropdownMenuContent}>
       <DropdownMenuGroup>
-        <DropdownMenuItem>
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Billing
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          Settings
-        </DropdownMenuItem>
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+        <DropdownMenuItem>Settings</DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem variant="destructive">
-          Log out
-        </DropdownMenuItem>
+        <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>
   </DropdownMenu>

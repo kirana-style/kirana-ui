@@ -4,7 +4,13 @@
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-  import { Tree, TreeGroup, TreeItem, TreeItemContent, TreeItemText } from "../ui/tree"
+  import {
+    Tree,
+    TreeGroup,
+    TreeItem,
+    TreeItemContent,
+    TreeItemText,
+  } from "../ui/tree"
 
   const styles = {
     tree: css({ maxWidth: containerSize.xs }),
@@ -13,13 +19,24 @@
 
 {#snippet mailbox(label: string)}
   <TreeItemContent>
-    <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" />
+    <IconPlaceholder
+      lucide="FolderIcon"
+      tabler="IconFolder"
+      hugeicons="FolderIcon"
+      phosphor="FolderIcon"
+      remixicon="RiFolderLine"
+    />
     <TreeItemText>{label}</TreeItemText>
   </TreeItemContent>
 {/snippet}
 
 <div sx={page.example}>
-  <Tree aria-label="Mailboxes" defaultExpandedValue={["inbox"]} defaultSelectedValue={["inbox"]} sx={styles.tree}>
+  <Tree
+    aria-label="Mailboxes"
+    defaultExpandedValue={["inbox"]}
+    defaultSelectedValue={["inbox"]}
+    sx={styles.tree}
+  >
     <TreeItem value="inbox" branch>
       {@render mailbox("Inbox")}
       <TreeGroup>

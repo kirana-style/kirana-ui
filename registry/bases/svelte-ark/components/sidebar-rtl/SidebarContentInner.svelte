@@ -47,41 +47,50 @@
     space,
   } from "../../../../core/scales"
   import { collapsibleScope, OPEN } from "../../../../styles/collapsible.styles"
-  import { COLLAPSED, WRAPPER_COLLAPSED } from "../../../../styles/sidebar.styles"
+  import {
+    COLLAPSED,
+    WRAPPER_COLLAPSED,
+  } from "../../../../styles/sidebar.styles"
 
   let {
-    dir, t, navMain, projects, user
+    dir,
+    t,
+    navMain,
+    projects,
+    user,
   }: {
     dir: "ltr" | "rtl"
     t: typeof translations.ar.values
     navMain: Array<{
-    title: string
-    url: string
-    icon?: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    } | undefined
-    isActive?: boolean | undefined
-    items?: Array<{ title: string; url: string }> | undefined
+      title: string
+      url: string
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
+      isActive?: boolean | undefined
+      items?: Array<{ title: string; url: string }> | undefined
     }>
     projects: Array<{
-    name: string
-    url: string
-    icon: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    }
+      name: string
+      url: string
+      icon: {
+        lucide: string
+        tabler: string
+        hugeicons: string
+        phosphor: string
+        remixicon: string
+      }
     }>
     user: {
-    name: string
-    email: string
-    avatar: string
+      name: string
+      email: string
+      avatar: string
     }
   } = $props()
 
@@ -374,7 +383,12 @@
   const ctx = useSidebar()
 </script>
 
-<Sidebar collapsible="icon" dir={dir} side={dir === 'ltr' ? 'left' : 'right'} variant="floating">
+<Sidebar
+  collapsible="icon"
+  {dir}
+  side={dir === "ltr" ? "left" : "right"}
+  variant="floating"
+>
   <SidebarHeader>
     <SidebarMenu>
       <SidebarMenuItem>
@@ -382,7 +396,14 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.sidebarContentInnerDiv}>
-                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.sidebarContentInnerIconPlaceholder} />
+                <IconPlaceholder
+                  lucide="GalleryVerticalEndIcon"
+                  tabler="IconLayoutRows"
+                  hugeicons="LayoutBottomIcon"
+                  phosphor="RowsIcon"
+                  remixicon="RiGalleryLine"
+                  sx={styles.sidebarContentInnerIconPlaceholder}
+                />
               </div>
               <div sx={styles.sidebarContentInnerDiv2}>
                 <span sx={styles.sidebarContentInnerSpan}>
@@ -412,25 +433,74 @@
                   <SidebarMenuButton {...props()} tooltip={item.title}>
                     {#if item.icon}
                       {#if item.icon.lucide === "TerminalSquareIcon"}
-                        <IconPlaceholder lucide="TerminalSquareIcon" tabler="IconTerminal2" hugeicons="ComputerTerminalIcon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                        <IconPlaceholder
+                          lucide="TerminalSquareIcon"
+                          tabler="IconTerminal2"
+                          hugeicons="ComputerTerminalIcon"
+                          phosphor="TerminalIcon"
+                          remixicon="RiTerminalBoxLine"
+                        />
                       {:else if item.icon.lucide === "BotIcon"}
-                        <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+                        <IconPlaceholder
+                          lucide="BotIcon"
+                          tabler="IconRobot"
+                          hugeicons="RoboticIcon"
+                          phosphor="RobotIcon"
+                          remixicon="RiRobotLine"
+                        />
                       {:else if item.icon.lucide === "BookOpenIcon"}
-                        <IconPlaceholder lucide="BookOpenIcon" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                        <IconPlaceholder
+                          lucide="BookOpenIcon"
+                          tabler="IconBook"
+                          hugeicons="BookOpen02Icon"
+                          phosphor="BookOpenIcon"
+                          remixicon="RiBookOpenLine"
+                        />
                       {:else if item.icon.lucide === "Settings2Icon"}
-                        <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                        <IconPlaceholder
+                          lucide="Settings2Icon"
+                          tabler="IconSettings"
+                          hugeicons="Settings05Icon"
+                          phosphor="GearIcon"
+                          remixicon="RiSettingsLine"
+                        />
                       {:else if item.icon.lucide === "FrameIcon"}
-                        <IconPlaceholder lucide="FrameIcon" tabler="IconFrame" hugeicons="CropIcon" phosphor="CropIcon" remixicon="RiCropLine" />
+                        <IconPlaceholder
+                          lucide="FrameIcon"
+                          tabler="IconFrame"
+                          hugeicons="CropIcon"
+                          phosphor="CropIcon"
+                          remixicon="RiCropLine"
+                        />
                       {:else if item.icon.lucide === "PieChartIcon"}
-                        <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                        <IconPlaceholder
+                          lucide="PieChartIcon"
+                          tabler="IconChartPie"
+                          hugeicons="PieChartIcon"
+                          phosphor="ChartPieIcon"
+                          remixicon="RiPieChartLine"
+                        />
                       {:else if item.icon.lucide === "MapIcon"}
-                        <IconPlaceholder lucide="MapIcon" tabler="IconMap" hugeicons="MapsIcon" phosphor="MapTrifoldIcon" remixicon="RiMapLine" />
+                        <IconPlaceholder
+                          lucide="MapIcon"
+                          tabler="IconMap"
+                          hugeicons="MapsIcon"
+                          phosphor="MapTrifoldIcon"
+                          remixicon="RiMapLine"
+                        />
                       {/if}
                     {/if}
                     <span>
                       {item.title}
                     </span>
-                    <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.sidebarContentInnerIconPlaceholder2} />
+                    <IconPlaceholder
+                      lucide="ChevronRightIcon"
+                      tabler="IconChevronRight"
+                      hugeicons="ArrowRight01Icon"
+                      phosphor="CaretRightIcon"
+                      remixicon="RiArrowRightSLine"
+                      sx={styles.sidebarContentInnerIconPlaceholder2}
+                    />
                   </SidebarMenuButton>
                 {/snippet}
               </CollapsibleTrigger>
@@ -468,19 +538,61 @@
                 <a {...props()} href={item.url}>
                   {#if item.icon}
                     {#if item.icon.lucide === "TerminalSquareIcon"}
-                      <IconPlaceholder lucide="TerminalSquareIcon" tabler="IconTerminal2" hugeicons="ComputerTerminalIcon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                      <IconPlaceholder
+                        lucide="TerminalSquareIcon"
+                        tabler="IconTerminal2"
+                        hugeicons="ComputerTerminalIcon"
+                        phosphor="TerminalIcon"
+                        remixicon="RiTerminalBoxLine"
+                      />
                     {:else if item.icon.lucide === "BotIcon"}
-                      <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+                      <IconPlaceholder
+                        lucide="BotIcon"
+                        tabler="IconRobot"
+                        hugeicons="RoboticIcon"
+                        phosphor="RobotIcon"
+                        remixicon="RiRobotLine"
+                      />
                     {:else if item.icon.lucide === "BookOpenIcon"}
-                      <IconPlaceholder lucide="BookOpenIcon" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                      <IconPlaceholder
+                        lucide="BookOpenIcon"
+                        tabler="IconBook"
+                        hugeicons="BookOpen02Icon"
+                        phosphor="BookOpenIcon"
+                        remixicon="RiBookOpenLine"
+                      />
                     {:else if item.icon.lucide === "Settings2Icon"}
-                      <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                      <IconPlaceholder
+                        lucide="Settings2Icon"
+                        tabler="IconSettings"
+                        hugeicons="Settings05Icon"
+                        phosphor="GearIcon"
+                        remixicon="RiSettingsLine"
+                      />
                     {:else if item.icon.lucide === "FrameIcon"}
-                      <IconPlaceholder lucide="FrameIcon" tabler="IconFrame" hugeicons="CropIcon" phosphor="CropIcon" remixicon="RiCropLine" />
+                      <IconPlaceholder
+                        lucide="FrameIcon"
+                        tabler="IconFrame"
+                        hugeicons="CropIcon"
+                        phosphor="CropIcon"
+                        remixicon="RiCropLine"
+                      />
                     {:else if item.icon.lucide === "PieChartIcon"}
-                      <IconPlaceholder lucide="PieChartIcon" tabler="IconChartPie" hugeicons="PieChartIcon" phosphor="ChartPieIcon" remixicon="RiPieChartLine" />
+                      <IconPlaceholder
+                        lucide="PieChartIcon"
+                        tabler="IconChartPie"
+                        hugeicons="PieChartIcon"
+                        phosphor="ChartPieIcon"
+                        remixicon="RiPieChartLine"
+                      />
                     {:else if item.icon.lucide === "MapIcon"}
-                      <IconPlaceholder lucide="MapIcon" tabler="IconMap" hugeicons="MapsIcon" phosphor="MapTrifoldIcon" remixicon="RiMapLine" />
+                      <IconPlaceholder
+                        lucide="MapIcon"
+                        tabler="IconMap"
+                        hugeicons="MapsIcon"
+                        phosphor="MapTrifoldIcon"
+                        remixicon="RiMapLine"
+                      />
                     {/if}
                   {/if}
                   <span>
@@ -493,23 +605,48 @@
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <SidebarMenuAction {...props()} showOnHover>
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDots"
+                      hugeicons="MoreHorizontalCircle01Icon"
+                      phosphor="DotsThreeOutlineIcon"
+                      remixicon="RiMoreLine"
+                    />
                     <span sx={styles.sidebarContentInnerSpan2}>
                       {t.more}
                     </span>
                   </SidebarMenuAction>
                 {/snippet}
               </DropdownMenuTrigger>
-              <DropdownMenuContent sx={styles.sidebarContentInnerDropdownMenuContent} side={ctx.isMobile ? 'bottom' : 'inline-end'} align={ctx.isMobile ? 'end' : 'start'} dir={dir}>
+              <DropdownMenuContent
+                sx={styles.sidebarContentInnerDropdownMenuContent}
+                side={ctx.isMobile ? "bottom" : "inline-end"}
+                align={ctx.isMobile ? "end" : "start"}
+                {dir}
+              >
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="FolderIcon" tabler="IconFolder" hugeicons="FolderIcon" phosphor="FolderIcon" remixicon="RiFolderLine" sx={styles.sidebarContentInnerIconPlaceholder3} />
+                    <IconPlaceholder
+                      lucide="FolderIcon"
+                      tabler="IconFolder"
+                      hugeicons="FolderIcon"
+                      phosphor="FolderIcon"
+                      remixicon="RiFolderLine"
+                      sx={styles.sidebarContentInnerIconPlaceholder3}
+                    />
                     <span>
                       {t.viewProject}
                     </span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ForwardIcon" tabler="IconCornerUpRight" hugeicons="RedoIcon" phosphor="ArrowBendUpRightIcon" remixicon="RiCornerUpRightLine" sx={styles.sidebarContentInnerIconPlaceholder4} />
+                    <IconPlaceholder
+                      lucide="ForwardIcon"
+                      tabler="IconCornerUpRight"
+                      hugeicons="RedoIcon"
+                      phosphor="ArrowBendUpRightIcon"
+                      remixicon="RiCornerUpRightLine"
+                      sx={styles.sidebarContentInnerIconPlaceholder4}
+                    />
                     <span>
                       {t.shareProject}
                     </span>
@@ -518,7 +655,14 @@
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="Trash2Icon" tabler="IconTrash" hugeicons="Delete02Icon" phosphor="TrashIcon" remixicon="RiDeleteBinLine" sx={styles.sidebarContentInnerIconPlaceholder5} />
+                    <IconPlaceholder
+                      lucide="Trash2Icon"
+                      tabler="IconTrash"
+                      hugeicons="Delete02Icon"
+                      phosphor="TrashIcon"
+                      remixicon="RiDeleteBinLine"
+                      sx={styles.sidebarContentInnerIconPlaceholder5}
+                    />
                     <span>
                       {t.deleteProject}
                     </span>
@@ -530,7 +674,14 @@
         {/each}
         <SidebarMenuItem>
           <SidebarMenuButton sx={styles.sidebarContentInnerSidebarMenuButton}>
-            <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.sidebarContentInnerIconPlaceholder6} />
+            <IconPlaceholder
+              lucide="MoreHorizontalIcon"
+              tabler="IconDots"
+              hugeicons="MoreHorizontalCircle01Icon"
+              phosphor="DotsThreeOutlineIcon"
+              remixicon="RiMoreLine"
+              sx={styles.sidebarContentInnerIconPlaceholder6}
+            />
             <span>
               {t.more}
             </span>
@@ -545,7 +696,13 @@
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
-              <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarContentInnerSidebarMenuButton2}>
+              <SidebarMenuButton
+                {...props()}
+                class={props().class}
+                style={props().style}
+                size="lg"
+                sx={styles.sidebarContentInnerSidebarMenuButton2}
+              >
                 <Avatar sx={styles.sidebarContentInnerAvatar}>
                   <AvatarImage src={user.avatar} alt={user.name} />
                   <AvatarFallback sx={styles.sidebarContentInnerAvatarFallback}>
@@ -560,17 +717,34 @@
                     {user.email}
                   </span>
                 </div>
-                <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" sx={styles.sidebarContentInnerIconPlaceholder7} />
+                <IconPlaceholder
+                  lucide="ChevronsUpDownIcon"
+                  tabler="IconSelector"
+                  hugeicons="UnfoldMoreIcon"
+                  phosphor="CaretUpDownIcon"
+                  remixicon="RiArrowUpDownLine"
+                  sx={styles.sidebarContentInnerIconPlaceholder7}
+                />
               </SidebarMenuButton>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent sx={styles.sidebarContentInnerDropdownMenuContent2} side={ctx.isMobile ? 'bottom' : 'inline-end'} align="end" sideOffset={4} dir={dir}>
+          <DropdownMenuContent
+            sx={styles.sidebarContentInnerDropdownMenuContent2}
+            side={ctx.isMobile ? "bottom" : "inline-end"}
+            align="end"
+            sideOffset={4}
+            {dir}
+          >
             <DropdownMenuGroup>
-              <DropdownMenuLabel sx={styles.sidebarContentInnerDropdownMenuLabel}>
+              <DropdownMenuLabel
+                sx={styles.sidebarContentInnerDropdownMenuLabel}
+              >
                 <div sx={styles.sidebarContentInnerDiv4}>
                   <Avatar>
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback sx={styles.sidebarContentInnerAvatarFallback2}>
+                    <AvatarFallback
+                      sx={styles.sidebarContentInnerAvatarFallback2}
+                    >
                       CN
                     </AvatarFallback>
                   </Avatar>
@@ -588,29 +762,59 @@
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="SparklesIcon" tabler="IconSparkles" hugeicons="SparklesIcon" phosphor="SparkleIcon" remixicon="RiSparklingLine" />
+                <IconPlaceholder
+                  lucide="SparklesIcon"
+                  tabler="IconSparkles"
+                  hugeicons="SparklesIcon"
+                  phosphor="SparkleIcon"
+                  remixicon="RiSparklingLine"
+                />
                 {t.upgradeToPro}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="BadgeCheck" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadge02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" />
+                <IconPlaceholder
+                  lucide="BadgeCheck"
+                  tabler="IconRosetteDiscountCheck"
+                  hugeicons="CheckmarkBadge02Icon"
+                  phosphor="CheckCircleIcon"
+                  remixicon="RiCheckboxCircleLine"
+                />
                 {t.account}
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="CreditCardIcon" tabler="IconCreditCard" hugeicons="CreditCardIcon" phosphor="CreditCardIcon" remixicon="RiBankCardLine" />
+                <IconPlaceholder
+                  lucide="CreditCardIcon"
+                  tabler="IconCreditCard"
+                  hugeicons="CreditCardIcon"
+                  phosphor="CreditCardIcon"
+                  remixicon="RiBankCardLine"
+                />
                 {t.billing}
               </DropdownMenuItem>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="BellIcon" tabler="IconBell" hugeicons="NotificationIcon" phosphor="BellIcon" remixicon="RiNotificationLine" />
+                <IconPlaceholder
+                  lucide="BellIcon"
+                  tabler="IconBell"
+                  hugeicons="NotificationIcon"
+                  phosphor="BellIcon"
+                  remixicon="RiNotificationLine"
+                />
                 {t.notifications}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <IconPlaceholder lucide="LogOutIcon" tabler="IconLogout" hugeicons="LogoutIcon" phosphor="SignOutIcon" remixicon="RiLogoutBoxLine" />
+                <IconPlaceholder
+                  lucide="LogOutIcon"
+                  tabler="IconLogout"
+                  hugeicons="LogoutIcon"
+                  phosphor="SignOutIcon"
+                  remixicon="RiLogoutBoxLine"
+                />
                 {t.logOut}
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -622,7 +826,7 @@
   <SidebarRail />
 </Sidebar>
 <SidebarInset>
-  <header sx={styles.sidebarContentInnerHeader} dir={dir}>
+  <header sx={styles.sidebarContentInnerHeader} {dir}>
     <div sx={styles.sidebarContentInnerDiv6}>
       <SidebarTrigger sx={styles.sidebarContentInnerSidebarTrigger} />
     </div>

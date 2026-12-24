@@ -20,30 +20,28 @@
   <AlertDialog>
     <AlertDialogTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="outline">
-          Share Project
-        </Button>
+        <Button {...props()} variant="outline">Share Project</Button>
       {/snippet}
     </AlertDialogTrigger>
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogMedia>
-          <IconPlaceholder lucide="CircleFadingPlusIcon" tabler="IconCirclePlus" hugeicons="AddCircleHalfDotIcon" phosphor="PlusCircleIcon" remixicon="RiAddCircleLine" />
+          <IconPlaceholder
+            lucide="CircleFadingPlusIcon"
+            tabler="IconCirclePlus"
+            hugeicons="AddCircleHalfDotIcon"
+            phosphor="PlusCircleIcon"
+            remixicon="RiAddCircleLine"
+          />
         </AlertDialogMedia>
-        <AlertDialogTitle>
-          Share this project?
-        </AlertDialogTitle>
+        <AlertDialogTitle>Share this project?</AlertDialogTitle>
         <AlertDialogDescription>
           Anyone with the link will be able to view and edit this project.
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>
-          Cancel
-        </AlertDialogCancel>
-        <AlertDialogAction>
-          Share
-        </AlertDialogAction>
+        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogAction>Share</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

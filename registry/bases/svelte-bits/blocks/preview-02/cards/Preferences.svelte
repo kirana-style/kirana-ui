@@ -62,24 +62,26 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Preferences
-    </CardTitle>
+    <CardTitle>Preferences</CardTitle>
     <CardDescription>
       Manage your account settings and notifications.
     </CardDescription>
     <CardAction>
       <Button variant="ghost" size="icon-sm" sx={styles.button}>
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
   <CardContent>
     <FieldGroup>
       <Field>
-        <FieldLabel for="default-currency">
-          Default Currency
-        </FieldLabel>
+        <FieldLabel for="default-currency">Default Currency</FieldLabel>
         <Select items={CURRENCIES} defaultValue="usd">
           <SelectTrigger id="default-currency" sx={styles.selectTrigger}>
             <SelectValue />
@@ -98,9 +100,7 @@
       <FieldSeparator sx={styles.fieldSeparator} />
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel for="public-statistics">
-            Public Statistics
-          </FieldLabel>
+          <FieldLabel for="public-statistics">Public Statistics</FieldLabel>
           <FieldDescription>
             Allow others to see your total stream count and listening activity
           </FieldDescription>
@@ -110,9 +110,7 @@
       <FieldSeparator sx={styles.fieldSeparator2} />
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel for="email-notifications">
-            Email Notifications
-          </FieldLabel>
+          <FieldLabel for="email-notifications">Email Notifications</FieldLabel>
           <FieldDescription>
             Monthly royalty reports and distribution updates
           </FieldDescription>
@@ -122,11 +120,7 @@
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button variant="outline">
-      Reset
-    </Button>
-    <Button sx={styles.button2}>
-      Save Preferences
-    </Button>
+    <Button variant="outline">Reset</Button>
+    <Button sx={styles.button2}>Save Preferences</Button>
   </CardFooter>
 </Card>

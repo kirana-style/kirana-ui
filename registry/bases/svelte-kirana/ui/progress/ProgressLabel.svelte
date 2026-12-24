@@ -16,6 +16,11 @@
   } = $props()
 </script>
 
-<span data-slot="progress-label" {...rest} class={className} sx={progress.label}>
+<span
+  data-slot="progress-label"
+  {...rest}
+  class={className}
+  sx={progress.label}
+>
   {@render children?.()}
 </span>

@@ -27,6 +27,14 @@
   type ItemVariants = NonNullable<Parameters<typeof item.root>[0]>
 </script>
 
-<Element as="div" data-slot="item" data-variant={variant} data-size={size} {...rest} sx={[item.scope, item.root({ variant, size }), className as Sx]} {asChild}>
+<Element
+  as="div"
+  data-slot="item"
+  data-variant={variant}
+  data-size={size}
+  {...rest}
+  sx={[item.scope, item.root({ variant, size }), className as Sx]}
+  {asChild}
+>
   {@render children?.()}
 </Element>

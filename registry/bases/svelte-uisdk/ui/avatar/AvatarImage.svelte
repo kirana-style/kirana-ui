@@ -18,4 +18,10 @@
   } = $props()
 </script>
 
-<UisdkPart part={AvatarImage} slotName="avatar-image" tag="img" {...rest} sx={[avatar.image, className as Sx]} />
+<UisdkPart
+  part={AvatarImage}
+  slotName="avatar-image"
+  tag="img"
+  {...rest}
+  sx={[avatar.image, className as Sx]}
+/>

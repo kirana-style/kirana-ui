@@ -19,6 +19,12 @@
 </script>
 
 <!-- The arrow under the open trigger: ui-sdk's indicator, which follows it. -->
-<UisdkPart part={NavigationMenuIndicator} slotName="navigation-menu-indicator" tag="span" {...rest} sx={[navigationMenu.indicator, className as Sx]}>
+<UisdkPart
+  part={NavigationMenuIndicator}
+  slotName="navigation-menu-indicator"
+  tag="span"
+  {...rest}
+  sx={[navigationMenu.indicator, className as Sx]}
+>
   <div sx={navigationMenu.arrow}></div>
 </UisdkPart>

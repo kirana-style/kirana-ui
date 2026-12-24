@@ -53,42 +53,36 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
-        <ContextMenuLabel>
-          People
-        </ContextMenuLabel>
-        <ContextMenuRadioGroup value={user} onValueChange={(details: { value: typeof user }) => (user = details.value)}>
+        <ContextMenuLabel>People</ContextMenuLabel>
+        <ContextMenuRadioGroup
+          value={user}
+          onValueChange={(details: { value: typeof user }) =>
+            (user = details.value)
+          }
+        >
           <ContextMenuRadioItem value="pedro">
             Pedro Duarte
           </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">
-            Colm Tuite
-          </ContextMenuRadioItem>
+          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
         </ContextMenuRadioGroup>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
-        <ContextMenuLabel>
-          Theme
-        </ContextMenuLabel>
-        <ContextMenuRadioGroup value={colorTheme} onValueChange={(details: { value: typeof colorTheme }) => (colorTheme = details.value)}>
-          <ContextMenuRadioItem value="light">
-            Light
-          </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="dark">
-            Dark
-          </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="system">
-            System
-          </ContextMenuRadioItem>
+        <ContextMenuLabel>Theme</ContextMenuLabel>
+        <ContextMenuRadioGroup
+          value={colorTheme}
+          onValueChange={(details: { value: typeof colorTheme }) =>
+            (colorTheme = details.value)
+          }
+        >
+          <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
         </ContextMenuRadioGroup>
       </ContextMenuGroup>
     </ContextMenuContent>

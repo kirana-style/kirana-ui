@@ -32,9 +32,7 @@
     <TraceCollapsible defaultOpen>
       <TraceCollapsibleTrigger>
         <TraceLine status="error">
-          <TraceTitle>
-            Worked for 2m 4s, 1 command failed
-          </TraceTitle>
+          <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted sx={styles.flexFlexColGap2}>
@@ -43,55 +41,73 @@
             <TraceCollapsibleTrigger>
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" />
+                  <IconPlaceholder
+                    lucide="BrainIcon"
+                    tabler="IconBrain"
+                    hugeicons="AiBrainIcon"
+                    phosphor="BrainIcon"
+                    remixicon="RiBrainLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Thought
-                </TraceTitle>
-                <TraceDescription>
-                  12s
-                </TraceDescription>
+                <TraceTitle>Thought</TraceTitle>
+                <TraceDescription>12s</TraceDescription>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent sx={styles.whitespacePreWrap}>
-              I should check which package managers are installed before I scaffold anything.
+              {
+                "I should check which package managers are installed before I scaffold anything."
+              }
             </TraceCollapsibleContent>
           </TraceCollapsible>
           <TraceCollapsible defaultOpen>
             <TraceCollapsibleTrigger>
               <TraceLine status="error">
                 <TraceIcon>
-                  <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                  <IconPlaceholder
+                    lucide="CommandIcon"
+                    tabler="IconCommand"
+                    hugeicons="CommandIcon"
+                    phosphor="CommandIcon"
+                    remixicon="RiCommandLine"
+                  />
                 </TraceIcon>
-                <TraceTitle>
-                  Ran 2 commands, 1 failed
-                </TraceTitle>
+                <TraceTitle>Ran 2 commands, 1 failed</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent keepMounted>
               <Trace>
                 <TraceLine>
                   <TraceIcon>
-                    <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                    <IconPlaceholder
+                      lucide="CommandIcon"
+                      tabler="IconCommand"
+                      hugeicons="CommandIcon"
+                      phosphor="CommandIcon"
+                      remixicon="RiCommandLine"
+                    />
                   </TraceIcon>
-                  <TraceTitle>
-                    Ran node --version
-                  </TraceTitle>
+                  <TraceTitle>Ran node --version</TraceTitle>
                 </TraceLine>
                 <TraceCollapsible>
                   <TraceCollapsibleTrigger>
                     <TraceLine status="error">
                       <TraceIcon>
-                        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                        <IconPlaceholder
+                          lucide="CommandIcon"
+                          tabler="IconCommand"
+                          hugeicons="CommandIcon"
+                          phosphor="CommandIcon"
+                          remixicon="RiCommandLine"
+                        />
                       </TraceIcon>
-                      <TraceTitle>
-                        Failed to run pnpm --version
-                      </TraceTitle>
+                      <TraceTitle>Failed to run pnpm --version</TraceTitle>
                     </TraceLine>
                   </TraceCollapsibleTrigger>
                   <TraceCollapsibleContent>
                     <CodeBlock size="sm" variant="destructive">
-                      <CodeBlockContent wrap sx={styles.maxH64}>command not found: pnpm</CodeBlockContent>
+                      <CodeBlockContent wrap sx={styles.maxH64}>
+                        command not found: pnpm
+                      </CodeBlockContent>
                     </CodeBlock>
                   </TraceCollapsibleContent>
                 </TraceCollapsible>
@@ -99,20 +115,28 @@
             </TraceCollapsibleContent>
           </TraceCollapsible>
         </Trace>
-        <p>
-          Node is installed and pnpm is not. Reading the docs config.
-        </p>
+        <p>Node is installed and pnpm is not. Reading the docs config.</p>
         <Trace>
           <a href="#turn">
             <TraceLine>
               <TraceIcon>
-                <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                <IconPlaceholder
+                  lucide="FileTextIcon"
+                  tabler="IconFileText"
+                  hugeicons="FileIcon"
+                  phosphor="FileTextIcon"
+                  remixicon="RiFileTextLine"
+                />
               </TraceIcon>
-              <TraceTitle>
-                Read apps/v4/lib/docs.ts
-              </TraceTitle>
+              <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
               <TraceIcon>
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                />
               </TraceIcon>
             </TraceLine>
           </a>

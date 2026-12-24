@@ -22,7 +22,8 @@
 <Dialog
   {open}
   onOpenChange={(details: { open: boolean }) =>
-    store.set(props.openPath, details.open)}
+    store.set(props.openPath, details.open)
+  }
 >
   <DialogContent>
     <DialogHeader>

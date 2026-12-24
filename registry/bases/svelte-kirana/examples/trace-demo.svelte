@@ -93,7 +93,8 @@
     transport,
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
 
   type Source = Extract<Part, { type: "source-url" }>
@@ -129,7 +130,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -142,23 +143,37 @@
       {:else}
         <Message>
           <MessageContent sx={styles.messageContent}>
-            {#if 
-                reply(message).rows.length + reply(message).sources.length > 0
-              }
+            {#if reply(message).rows.length + reply(message).sources.length > 0}
               <Trace>
-                {#each reply(message).rows as part, index (part.type === 'tool-runCommand' ? part.toolCallId : index)}
-                  {#if part.type === 'reasoning'}
-                    <ThinkingRow text={part.text} running={
-                    reply(message).streaming && part.state === 'streaming'
-                  } />
-                  {:else if part.type === 'tool-runCommand'}
-                    <ToolRow part={part} streaming={reply(message).streaming} defaultOpen={index === 2} />
+                {#each
+                  reply(message).rows as part, index (part.type ===
+                  "tool-runCommand"
+                    ? part.toolCallId
+                    : index)
+                }
+                  {#if part.type === "reasoning"}
+                    <ThinkingRow
+                      text={part.text}
+                      running={
+                        reply(message).streaming && part.state === "streaming"
+                      }
+                    />
+                  {:else if part.type === "tool-runCommand"}
+                    <ToolRow
+                      {part}
+                      streaming={reply(message).streaming}
+                      defaultOpen={index === 2}
+                    />
                   {/if}
                 {/each}
                 {#if reply(message).sources.length > 0}
-                  <SourcesRow sources={reply(message).sources} running={
-                  reply(message).streaming && reply(message).text.length === 0
-                } />
+                  <SourcesRow
+                    sources={reply(message).sources}
+                    running={
+                      reply(message).streaming &&
+                      reply(message).text.length === 0
+                    }
+                  />
                 {/if}
               </Trace>
             {/if}

@@ -23,7 +23,10 @@
   {#snippet child({ props })}
     <div {...props} class={className} sx={command.group}>
       {#if heading}
-        <Command.GroupHeading {...{ "cmdk-group-heading": "" }} aria-hidden="true">
+        <Command.GroupHeading
+          {...{ "cmdk-group-heading": "" }}
+          aria-hidden="true"
+        >
           {heading}
         </Command.GroupHeading>
       {/if}

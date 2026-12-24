@@ -18,6 +18,10 @@
 </script>
 
 <!-- A div, as Base UI's trigger: a region, not a button. -->
-<ContextMenu.Trigger data-slot="context-menu-trigger" {...rest} sx={[contextMenu.trigger, className as Sx]}>
+<ContextMenu.Trigger
+  data-slot="context-menu-trigger"
+  {...rest}
+  sx={[contextMenu.trigger, className as Sx]}
+>
   {@render children?.()}
 </ContextMenu.Trigger>

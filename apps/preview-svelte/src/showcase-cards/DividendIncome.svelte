@@ -90,15 +90,24 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Q2 Dividend Income
-    </CardTitle>
+    <CardTitle>Q2 Dividend Income</CardTitle>
     <CardDescription>
       Quarterly dividend payouts across your portfolio holdings.
     </CardDescription>
     <CardAction>
-      <Button variant="ghost" size="icon-sm" sx={styles.button} aria-label="Dismiss dividend income">
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        sx={styles.button}
+        aria-label="Dismiss dividend income"
+      >
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       </Button>
     </CardAction>
   </CardHeader>
@@ -114,9 +123,16 @@
               {holding.shares}
             </ItemDescription>
           </ItemContent>
-          <div sx={styles.div} role="img" aria-label={`${holding.name} quarterly dividends`}>
+          <div
+            sx={styles.div}
+            role="img"
+            aria-label={`${holding.name} quarterly dividends`}
+          >
             {#each holding.data as item (item.q)}
-              <div sx={styles.div2} style:height={`${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`}></div>
+              <div
+                sx={styles.div2}
+                style:height={`${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`}
+              ></div>
             {/each}
           </div>
         </Item>

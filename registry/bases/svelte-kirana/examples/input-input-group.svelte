@@ -12,18 +12,20 @@
 
 <div sx={page.example}>
   <Field>
-    <FieldLabel for="input-group-url">
-      Website URL
-    </FieldLabel>
+    <FieldLabel for="input-group-url">Website URL</FieldLabel>
     <InputGroup>
       <InputGroupInput id="input-group-url" placeholder="example.com" />
       <InputGroupAddon>
-        <InputGroupText>
-          https://
-        </InputGroupText>
+        <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+        <IconPlaceholder
+          lucide="InfoIcon"
+          tabler="IconInfoCircle"
+          hugeicons="AlertCircleIcon"
+          phosphor="InfoIcon"
+          remixicon="RiInformationLine"
+        />
       </InputGroupAddon>
     </InputGroup>
   </Field>

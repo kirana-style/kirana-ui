@@ -13,7 +13,10 @@
   import { page } from "../../../styles/page.styles"
 
   const styles = {
-    wFullMaxW64: css({ width: { "*": null, base: "100%" }, maxWidth: space[64] }),
+    wFullMaxW64: css({
+      width: { "*": null, base: "100%" },
+      maxWidth: space[64],
+    }),
   }
 
   const northAmerica = [
@@ -69,15 +72,13 @@
 </script>
 
 <div sx={page.example}>
-  <Select items={items}>
+  <Select {items}>
     <SelectTrigger sx={styles.wFullMaxW64}>
       <SelectValue />
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>
-        <SelectLabel>
-          North America
-        </SelectLabel>
+        <SelectLabel>North America</SelectLabel>
         {#each northAmerica as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}
@@ -85,9 +86,7 @@
         {/each}
       </SelectGroup>
       <SelectGroup>
-        <SelectLabel>
-          Europe & Africa
-        </SelectLabel>
+        <SelectLabel>Europe & Africa</SelectLabel>
         {#each europeAfrica as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}
@@ -95,9 +94,7 @@
         {/each}
       </SelectGroup>
       <SelectGroup>
-        <SelectLabel>
-          Asia
-        </SelectLabel>
+        <SelectLabel>Asia</SelectLabel>
         {#each asia as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}
@@ -105,9 +102,7 @@
         {/each}
       </SelectGroup>
       <SelectGroup>
-        <SelectLabel>
-          Australia & Pacific
-        </SelectLabel>
+        <SelectLabel>Australia & Pacific</SelectLabel>
         {#each australiaPacific as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}
@@ -115,9 +110,7 @@
         {/each}
       </SelectGroup>
       <SelectGroup>
-        <SelectLabel>
-          South America
-        </SelectLabel>
+        <SelectLabel>South America</SelectLabel>
         {#each southAmerica as item (item.value)}
           <SelectItem value={item.value}>
             {item.label}

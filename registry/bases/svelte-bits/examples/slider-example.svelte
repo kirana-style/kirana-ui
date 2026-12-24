@@ -50,22 +50,41 @@
   <!-- SliderVertical -->
   <Example title="Vertical">
     <div sx={styles.flexItemsCenterGap6}>
-      <Slider defaultValue={[50]} max={100} step={1} orientation="vertical" sx={styles.h40} />
-      <Slider defaultValue={[25]} max={100} step={1} orientation="vertical" sx={styles.h40} />
+      <Slider
+        defaultValue={[50]}
+        max={100}
+        step={1}
+        orientation="vertical"
+        sx={styles.h40}
+      />
+      <Slider
+        defaultValue={[25]}
+        max={100}
+        step={1}
+        orientation="vertical"
+        sx={styles.h40}
+      />
     </div>
   </Example>
   <!-- SliderControlled -->
   <Example title="Controlled">
     <div sx={styles.gridWFullGap3}>
       <div sx={styles.flexItemsCenterJustifyBe}>
-        <Label for="slider-demo-temperature">
-          Temperature
-        </Label>
+        <Label for="slider-demo-temperature">Temperature</Label>
         <span sx={styles.textSmTextMutedForegroun}>
           {value.join(", ")}
         </span>
       </div>
-      <Slider id="slider-demo-temperature" value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)} min={0} max={1} step={0.1} />
+      <Slider
+        id="slider-demo-temperature"
+        {value}
+        onValueChange={(details: { value: typeof value }) =>
+          (value = details.value)
+        }
+        min={0}
+        max={1}
+        step={0.1}
+      />
     </div>
   </Example>
   <!-- SliderDisabled -->

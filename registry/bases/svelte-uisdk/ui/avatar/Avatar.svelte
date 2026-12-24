@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   size?: "default" | "sm" | "lg" | undefined 
+    size?: "default" | "sm" | "lg" | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={Avatar} slotName="avatar" tag="span" data-size={size} {...rest} sx={[avatar.root, className as Sx]}>
+<UisdkPart
+  part={Avatar}
+  slotName="avatar"
+  tag="span"
+  data-size={size}
+  {...rest}
+  sx={[avatar.root, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

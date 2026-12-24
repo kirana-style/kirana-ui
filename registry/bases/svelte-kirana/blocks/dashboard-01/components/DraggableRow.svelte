@@ -12,7 +12,8 @@
   import { ROW_HANDLE } from "./row-handle"
   import type { RowHandleContext } from "./row-handle"
 
-  let { row, index }: { row: Row<typeof features, Item>; index: number } = $props()
+  let { row, index }: { row: Row<typeof features, Item>; index: number } =
+    $props()
 
   const sortable = createSortable({
     get id() {

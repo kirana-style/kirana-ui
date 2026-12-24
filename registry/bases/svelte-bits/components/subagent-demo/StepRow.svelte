@@ -13,7 +13,10 @@
   import { space } from "../../../../core/scales"
   import type { SubagentPart } from "./types"
 
-  let { part, running }: {
+  let {
+    part,
+    running,
+  }: {
     part: Extract<SubagentPart, { type: "tool-runCommand" }>
     running: boolean
   } = $props()
@@ -35,35 +38,52 @@
   const command = $derived.by(() => part.input?.command)
 </script>
 
-{#if part.state === 'output-available'}
+{#if part.state === "output-available"}
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
       <TraceLine>
         <TraceIcon>
-          <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+          <IconPlaceholder
+            lucide="CircleCheckIcon"
+            tabler="IconCircleCheckFilled"
+            hugeicons="CheckmarkCircle01Icon"
+            phosphor="CheckCircleIcon"
+            remixicon="RiCheckboxCircleFill"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Ran {command}
-        </TraceTitle>
+        <TraceTitle>Ran {command}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
       <CodeBlock size="sm">
-        <CodeBlockContent wrap sx={styles.stepRowCodeBlockContent}>{part.output.stdout}</CodeBlockContent>
+        <CodeBlockContent wrap sx={styles.stepRowCodeBlockContent}>
+          {part.output.stdout}
+        </CodeBlockContent>
       </CodeBlock>
     </TraceCollapsibleContent>
   </TraceCollapsible>
 {:else}
-  <TraceLine status={running ? 'running' : 'error'}>
+  <TraceLine status={running ? "running" : "error"}>
     <TraceIcon>
       {#if running}
-        <IconPlaceholder lucide="LoaderCircleIcon" tabler="IconLoader2" hugeicons="Loading03Icon" phosphor="CircleNotchIcon" remixicon="RiLoader4Line" sx={styles.stepRowIconPlaceholder} />
+        <IconPlaceholder
+          lucide="LoaderCircleIcon"
+          tabler="IconLoader2"
+          hugeicons="Loading03Icon"
+          phosphor="CircleNotchIcon"
+          remixicon="RiLoader4Line"
+          sx={styles.stepRowIconPlaceholder}
+        />
       {:else}
-        <IconPlaceholder lucide="CircleAlertIcon" tabler="IconExclamationCircle" hugeicons="AlertCircleIcon" phosphor="WarningCircleIcon" remixicon="RiErrorWarningLine" />
+        <IconPlaceholder
+          lucide="CircleAlertIcon"
+          tabler="IconExclamationCircle"
+          hugeicons="AlertCircleIcon"
+          phosphor="WarningCircleIcon"
+          remixicon="RiErrorWarningLine"
+        />
       {/if}
     </TraceIcon>
-    <TraceTitle>
-      {running ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{running ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {/if}

@@ -54,9 +54,7 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Notifications
-    </CardTitle>
+    <CardTitle>Notifications</CardTitle>
     <CardDescription>
       Choose which email and push alerts you want to receive.
     </CardDescription>
@@ -79,8 +77,6 @@
     </FieldGroup>
   </CardContent>
   <CardFooter>
-    <Button sx={styles.button}>
-      Save Preferences
-    </Button>
+    <Button sx={styles.button}>Save Preferences</Button>
   </CardFooter>
 </Card>

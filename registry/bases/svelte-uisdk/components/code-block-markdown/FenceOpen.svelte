@@ -5,7 +5,8 @@
   import { FENCE_OPEN } from "./context"
   import type { FenceOpenContext } from "./context"
 
-  let { value, children }: { value: boolean; children?: Snippet | undefined } = $props()
+  let { value, children }: { value: boolean; children?: Snippet | undefined } =
+    $props()
 
   setContext<FenceOpenContext>(FENCE_OPEN, {
     get value() {

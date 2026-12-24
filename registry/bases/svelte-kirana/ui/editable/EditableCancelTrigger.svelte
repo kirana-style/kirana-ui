@@ -26,13 +26,23 @@
 </script>
 
 <!-- Drops the edit: a ghost icon button with a cross unless given children. -->
-<Editable.CancelTrigger data-slot="editable-cancel-trigger" aria-label={children ? undefined : "Cancel"} {...rest}>
+<Editable.CancelTrigger
+  data-slot="editable-cancel-trigger"
+  aria-label={children ? undefined : "Cancel"}
+  {...rest}
+>
   {#snippet child({ props })}
     <Button {...props} {variant} {size} sx={[className as Sx]}>
       {#if children}
         {@render children()}
       {:else}
-        <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+        <IconPlaceholder
+          lucide="XIcon"
+          tabler="IconX"
+          hugeicons="Cancel01Icon"
+          phosphor="XIcon"
+          remixicon="RiCloseLine"
+        />
       {/if}
     </Button>
   {/snippet}

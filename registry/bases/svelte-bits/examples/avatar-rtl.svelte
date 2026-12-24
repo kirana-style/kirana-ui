@@ -61,36 +61,39 @@
   <div sx={page.example}>
     <div sx={styles.div} dir={translation.dir}>
       <Avatar>
-        <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" sx={styles.avatarImage} />
-        <AvatarFallback>
-          CN
-        </AvatarFallback>
+        <AvatarImage
+          src={"/avatars/kirana.png"}
+          alt="@kirana"
+          sx={styles.avatarImage}
+        />
+        <AvatarFallback>CN</AvatarFallback>
       </Avatar>
       <Avatar>
-        <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-        <AvatarFallback>
-          ER
-        </AvatarFallback>
+        <AvatarImage
+          src="https://github.com/evilrabbit.png"
+          alt="@evilrabbit"
+        />
+        <AvatarFallback>ER</AvatarFallback>
         <AvatarBadge sx={styles.avatarBadge} />
       </Avatar>
       <AvatarGroup sx={styles.avatarGroup}>
         <Avatar>
-          <AvatarImage src={'/avatars/kirana.png'} alt="@kirana" />
-          <AvatarFallback>
-            CN
-          </AvatarFallback>
+          <AvatarImage src={"/avatars/kirana.png"} alt="@kirana" />
+          <AvatarFallback>CN</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />
-          <AvatarFallback>
-            LR
-          </AvatarFallback>
+          <AvatarImage
+            src="https://github.com/maxleiter.png"
+            alt="@maxleiter"
+          />
+          <AvatarFallback>LR</AvatarFallback>
         </Avatar>
         <Avatar>
-          <AvatarImage src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
-          <AvatarFallback>
-            ER
-          </AvatarFallback>
+          <AvatarImage
+            src="https://github.com/evilrabbit.png"
+            alt="@evilrabbit"
+          />
+          <AvatarFallback>ER</AvatarFallback>
         </Avatar>
         <AvatarGroupCount>
           {translation.t.moreUsers}

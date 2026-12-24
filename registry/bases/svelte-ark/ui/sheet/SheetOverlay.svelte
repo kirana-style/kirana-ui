@@ -18,4 +18,9 @@
   } = $props()
 </script>
 
-<DialogBackdrop {...(asChild === undefined ? {} : { asChild })} data-slot="sheet-overlay" {...rest} sx={[sheet.overlay, className as Sx]} />
+<DialogBackdrop
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="sheet-overlay"
+  {...rest}
+  sx={[sheet.overlay, className as Sx]}
+/>

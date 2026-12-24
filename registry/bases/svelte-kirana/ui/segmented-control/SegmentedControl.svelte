@@ -29,7 +29,9 @@
     size?: SegmentedControlSize | undefined
     value?: string | null | undefined
     defaultValue?: string | null | undefined
-    onValueChange?: ((value: string, details: ChangeDetails) => void) | undefined
+    onValueChange?:
+      | ((value: string, details: ChangeDetails) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -50,7 +52,8 @@
   {defaultValue}
   onValueChange={(next: string | null, details: ChangeDetails) =>
     // `null` only when a form's reset takes the control back to none.
-    onValueChange?.(next as string, details)}
+    onValueChange?.(next as string, details)
+  }
   sx={[tabs.list, tabs.listDefault, segmentedControl.root, className as Sx]}
 >
   <SegmentedControl.Indicator

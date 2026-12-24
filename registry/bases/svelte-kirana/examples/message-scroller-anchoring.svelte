@@ -157,8 +157,21 @@
           Choose which role settles near the top edge.
         </CardDescription>
         <CardAction>
-          <Button type="button" variant="outline" size="icon" aria-label="Reset anchored turns" disabled={messages.length === 0} onclick={reset}>
-            <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Reset anchored turns"
+            disabled={messages.length === 0}
+            onclick={reset}
+          >
+            <IconPlaceholder
+              lucide="RotateCwIcon"
+              tabler="IconRotateClockwise2"
+              hugeicons="Rotate01Icon"
+              phosphor="ArrowClockwiseIcon"
+              remixicon="RiRefreshLine"
+            />
           </Button>
         </CardAction>
       </CardHeader>
@@ -167,7 +180,13 @@
           <Empty sx={styles.empty}>
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                <IconPlaceholder
+                  lucide="MessageCircleDashedIcon"
+                  tabler="IconMessageCircle"
+                  hugeicons="BubbleChatIcon"
+                  phosphor="ChatCircleDotsIcon"
+                  remixicon="RiChat3Line"
+                />
               </EmptyMedia>
               <EmptyTitle>No anchored messages yet</EmptyTitle>
               <EmptyDescription>
@@ -181,7 +200,12 @@
               <MessageScrollerViewport>
                 <MessageScrollerContent sx={styles.messageScrollerContent}>
                   {#each messages as message (message.id)}
-                    <MessageAnimated {message} scrollAnchor={message.role === anchorRole} userVariant="muted" assistantVariant="ghost" />
+                    <MessageAnimated
+                      {message}
+                      scrollAnchor={message.role === anchorRole}
+                      userVariant="muted"
+                      assistantVariant="ghost"
+                    />
                   {/each}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -205,7 +229,10 @@
           <ToggleGroupItem value="user" aria-label="Anchor user messages">
             User
           </ToggleGroupItem>
-          <ToggleGroupItem value="assistant" aria-label="Anchor assistant messages">
+          <ToggleGroupItem
+            value="assistant"
+            aria-label="Anchor assistant messages"
+          >
             Assistant
           </ToggleGroupItem>
         </ToggleGroup>
@@ -222,14 +249,19 @@
             messageIndex += 1
           }}
         >
-          <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+          <IconPlaceholder
+            lucide="ArrowUpIcon"
+            tabler="IconArrowUp"
+            hugeicons="ArrowUp02Icon"
+            phosphor="ArrowUpIcon"
+            remixicon="RiArrowUpLine"
+          />
           <span sx={styles.span}>Send Message</span>
         </Button>
       </CardFooter>
     </Card>
     <div sx={styles.div2}>
-      Toggle the anchor role, then send messages to compare where turns
-      settle.
+      Toggle the anchor role, then send messages to compare where turns settle.
     </div>
   </div>
 </div>

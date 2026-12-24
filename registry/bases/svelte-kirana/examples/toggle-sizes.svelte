@@ -16,14 +16,10 @@
 
 <div sx={page.example}>
   <div sx={styles.flexFlexWrapItemsCenterG}>
-    <Toggle variant="outline" aria-label="Toggle small" size="sm">
-      Small
-    </Toggle>
+    <Toggle variant="outline" aria-label="Toggle small" size="sm">Small</Toggle>
     <Toggle variant="outline" aria-label="Toggle default" size="default">
       Default
     </Toggle>
-    <Toggle variant="outline" aria-label="Toggle large" size="lg">
-      Large
-    </Toggle>
+    <Toggle variant="outline" aria-label="Toggle large" size="lg">Large</Toggle>
   </div>
 </div>

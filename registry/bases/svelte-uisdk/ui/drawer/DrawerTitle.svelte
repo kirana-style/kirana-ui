@@ -21,6 +21,13 @@
   } = $props()
 </script>
 
-<UisdkPart part={DrawerTitle} slotName="drawer-title" tag="h2" {asChild} {...rest} sx={[drawer.title, className as Sx]}>
+<UisdkPart
+  part={DrawerTitle}
+  slotName="drawer-title"
+  tag="h2"
+  {asChild}
+  {...rest}
+  sx={[drawer.title, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

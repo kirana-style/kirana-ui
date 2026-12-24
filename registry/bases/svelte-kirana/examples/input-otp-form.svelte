@@ -63,25 +63,25 @@
 <div sx={page.example}>
   <Card sx={styles.mxAutoMaxWMd}>
     <CardHeader>
-      <CardTitle>
-        Verify your login
-      </CardTitle>
+      <CardTitle>Verify your login</CardTitle>
       <CardDescription>
         Enter the verification code we sent to your email address:
-        <span sx={styles.medium}>
-          m@example.com
-        </span>
+        <span sx={styles.medium}>m@example.com</span>
         .
       </CardDescription>
     </CardHeader>
     <CardContent>
       <Field>
         <div sx={styles.flexItemsCenterJustifyBe}>
-          <FieldLabel for="otp-verification">
-            Verification code
-          </FieldLabel>
+          <FieldLabel for="otp-verification">Verification code</FieldLabel>
           <Button variant="outline" size="xs">
-            <IconPlaceholder lucide="RefreshCwIcon" tabler="IconRefresh" hugeicons="RepeatIcon" phosphor="ArrowsClockwiseIcon" remixicon="RiRefreshLine" />
+            <IconPlaceholder
+              lucide="RefreshCwIcon"
+              tabler="IconRefresh"
+              hugeicons="RepeatIcon"
+              phosphor="ArrowsClockwiseIcon"
+              remixicon="RiRefreshLine"
+            />
             Resend Code
           </Button>
         </div>
@@ -99,22 +99,16 @@
           </InputOTPGroup>
         </InputOTP>
         <FieldDescription>
-          <a href="#">
-            I no longer have access to this email address.
-          </a>
+          <a href="#">I no longer have access to this email address.</a>
         </FieldDescription>
       </Field>
     </CardContent>
     <CardFooter>
       <Field>
-        <Button type="submit" sx={styles.full}>
-          Verify
-        </Button>
+        <Button type="submit" sx={styles.full}>Verify</Button>
         <div sx={styles.textSmTextMutedForegroun}>
           Having trouble signing in?
-          <a href="#" sx={styles.underlineUnderlineOffset}>
-            Contact support
-          </a>
+          <a href="#" sx={styles.underlineUnderlineOffset}>Contact support</a>
         </div>
       </Field>
     </CardFooter>

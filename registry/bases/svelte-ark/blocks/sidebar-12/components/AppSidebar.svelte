@@ -77,10 +77,14 @@
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton>
-          <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
-          <span>
-            New Calendar
-          </span>
+          <IconPlaceholder
+            lucide="PlusIcon"
+            tabler="IconPlus"
+            hugeicons="PlusSignIcon"
+            phosphor="PlusIcon"
+            remixicon="RiAddLine"
+          />
+          <span>New Calendar</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

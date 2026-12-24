@@ -29,20 +29,21 @@
 </script>
 
 <div sx={page.example}>
-  <ResizablePanelGroup panels={[{ id: 'a1' }, { id: 'a2' }]} defaultSize={[25, 75]} orientation="horizontal" sx={styles.tallNarrowFrame}>
+  <ResizablePanelGroup
+    panels={[{ id: "a1" }, { id: "a2" }]}
+    defaultSize={[25, 75]}
+    orientation="horizontal"
+    sx={styles.tallNarrowFrame}
+  >
     <ResizablePanel id="a1">
       <div sx={styles.pane}>
-        <span sx={styles.fontSemibold}>
-          Sidebar
-        </span>
+        <span sx={styles.fontSemibold}>Sidebar</span>
       </div>
     </ResizablePanel>
     <ResizableHandle id="a1:a2" withHandle />
     <ResizablePanel id="a2">
       <div sx={styles.pane}>
-        <span sx={styles.fontSemibold}>
-          Content
-        </span>
+        <span sx={styles.fontSemibold}>Content</span>
       </div>
     </ResizablePanel>
   </ResizablePanelGroup>

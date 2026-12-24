@@ -22,6 +22,13 @@
 </script>
 
 <!-- A closed panel leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-<AccordionRoot {...(asChild === undefined ? {} : { asChild })} data-slot="accordion" lazyMount unmountOnExit {...rest} sx={[accordion.root, className as Sx]}>
+<AccordionRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="accordion"
+  lazyMount
+  unmountOnExit
+  {...rest}
+  sx={[accordion.root, className as Sx]}
+>
   {@render children?.()}
 </AccordionRoot>

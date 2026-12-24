@@ -90,7 +90,10 @@
 
   const MONTHS = desktopData.map((row) => row.month)
 
-  const angles = { startAngle: Math.PI / 2, endAngle: Math.PI / 2 - Math.PI * 2 }
+  const angles = {
+    startAngle: Math.PI / 2,
+    endAngle: Math.PI / 2 - Math.PI * 2,
+  }
 
   const chart = defineChart(
     {
@@ -127,30 +130,42 @@
 
 <Card sx={styles.card}>
   <CardHeader sx={styles.header}>
-    <CardTitle>
-      Pie Chart - Stacked
-    </CardTitle>
-    <CardDescription>
-      January - June 2024
-    </CardDescription>
+    <CardTitle>Pie Chart - Stacked</CardTitle>
+    <CardDescription>January - June 2024</CardDescription>
   </CardHeader>
   <CardContent sx={styles.content}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors by month, January to May 2024" initialWidth={250} aspectRatio={1} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and mobile visitors by month, January to May 2024"
+      initialWidth={250}
+      aspectRatio={1}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
-        <ChartTooltipContent labelKey="visitors" nameKey="month" indicator="line" labelFormatter={
-              (_, points) =>
-                chartConfig[points[0]?.markId as 'desktop' | 'mobile']?.label
-            } />
+        <ChartTooltipContent
+          labelKey="visitors"
+          nameKey="month"
+          indicator="line"
+          labelFormatter={(_, points) =>
+            chartConfig[points[0]?.markId as "desktop" | "mobile"]?.label
+          }
+        />
       {/snippet}
     </ChartContainer>
   </CardContent>
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      Showing total visitors for the last 6 months
-    </div>
+    <div sx={styles.note}>Showing total visitors for the last 6 months</div>
   </CardFooter>
 </Card>

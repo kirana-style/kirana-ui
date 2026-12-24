@@ -26,7 +26,14 @@
     children,
     ...rest
   }: {
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -47,7 +54,8 @@
     const element = list
     if (!element) return
     canUp = element.scrollTop > 0
-    canDown = element.scrollTop + element.clientHeight < element.scrollHeight - 1
+    canDown =
+      element.scrollTop + element.clientHeight < element.scrollHeight - 1
   }
   $effect(() => {
     const element = list

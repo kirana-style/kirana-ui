@@ -10,7 +10,7 @@
     payload,
     hideLabel,
     hideIndicator,
-    class: className
+    class: className,
   }: {
     indicator?: "line" | "dot" | "dashed" | undefined
     label: string
@@ -43,20 +43,28 @@
     {/if}
     <div sx={chart.tooltipRows}>
       {#each payload as item (item.name)}
-        <div sx={[chart.tooltipRow, indicator === 'dot' && chart.tooltipRowDot]}>
+        <div
+          sx={[chart.tooltipRow, indicator === "dot" && chart.tooltipRowDot]}
+        >
           {#if !hideIndicator}
-            <div sx={[
-              chart.indicator,
-              indicator === 'dot' && chart.indicatorDot,
-              indicator === 'line' && chart.indicatorLine,
-              indicator === 'dashed' && chart.indicatorDashed,
-              nestLabel && indicator === 'dashed' && chart.indicatorNested,
-            ]} style:--color-bg={item.fill} style:--color-border={item.fill}></div>
+            <div
+              sx={[
+                chart.indicator,
+                indicator === "dot" && chart.indicatorDot,
+                indicator === "line" && chart.indicatorLine,
+                indicator === "dashed" && chart.indicatorDashed,
+                nestLabel && indicator === "dashed" && chart.indicatorNested,
+              ]}
+              style:--color-bg={item.fill}
+              style:--color-border={item.fill}
+            ></div>
           {/if}
-          <div sx={[
+          <div
+            sx={[
               chart.tooltipBody,
               nestLabel ? chart.tooltipBodyNested : chart.tooltipBodyFlat,
-            ]}>
+            ]}
+          >
             <div sx={chart.tooltipNames}>
               {#if nestLabel && !hideLabel}
                 <div sx={chart.tooltipLabel}>

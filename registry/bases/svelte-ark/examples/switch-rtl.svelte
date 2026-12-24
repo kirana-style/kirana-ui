@@ -2,7 +2,12 @@
   import { DirectionProvider } from "../ui/direction"
   import { useTranslation } from "../components/language-selector"
   import type { Translations } from "../components/language-selector"
-  import { Field, FieldContent, FieldDescription, FieldLabel } from "../ui/field"
+  import {
+    Field,
+    FieldContent,
+    FieldDescription,
+    FieldLabel,
+  } from "../ui/field"
   import { Switch } from "../ui/switch"
   import { css } from "@kirana-style/core"
   import { containerSize } from "../../../core/scales"

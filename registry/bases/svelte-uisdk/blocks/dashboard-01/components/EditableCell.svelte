@@ -18,9 +18,21 @@
   }
 </script>
 
-<form onsubmit={(event) => { event.preventDefault(); save() }}>
-  <Label for={`${item.id}-${field}`} sx={field === 'target' ? styles.label : styles.label2}>
+<form
+  onsubmit={(event) => {
+    event.preventDefault()
+    save()
+  }}
+>
+  <Label
+    for={`${item.id}-${field}`}
+    sx={field === "target" ? styles.label : styles.label2}
+  >
     {field === "target" ? "Target" : "Limit"}
   </Label>
-  <Input sx={field === 'target' ? styles.input : styles.input2} value={item[field]} id={`${item.id}-${field}`} />
+  <Input
+    sx={field === "target" ? styles.input : styles.input2}
+    value={item[field]}
+    id={`${item.id}-${field}`}
+  />
 </form>

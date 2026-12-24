@@ -23,15 +23,17 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon?: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    } | undefined
+      title: string
+      url: string
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -87,16 +89,24 @@
     <SidebarMenu>
       <SidebarMenuItem sx={styles.sidebarMenuItem}>
         <SidebarMenuButton tooltip="Quick Create" sx={styles.sidebarMenuButton}>
-          <IconPlaceholder lucide="CirclePlusIcon" tabler="IconCirclePlusFilled" hugeicons="PlusSignCircleIcon" phosphor="PlusCircleIcon" remixicon="RiAddCircleFill" />
-          <span>
-            Quick Create
-          </span>
+          <IconPlaceholder
+            lucide="CirclePlusIcon"
+            tabler="IconCirclePlusFilled"
+            hugeicons="PlusSignCircleIcon"
+            phosphor="PlusCircleIcon"
+            remixicon="RiAddCircleFill"
+          />
+          <span>Quick Create</span>
         </SidebarMenuButton>
         <Button size="icon" sx={styles.navMainButton} variant="outline">
-          <IconPlaceholder lucide="MailIcon" tabler="IconMail" hugeicons="Mail01Icon" phosphor="EnvelopeIcon" remixicon="RiMailLine" />
-          <span sx={styles.navMainSpan}>
-            Inbox
-          </span>
+          <IconPlaceholder
+            lucide="MailIcon"
+            tabler="IconMail"
+            hugeicons="Mail01Icon"
+            phosphor="EnvelopeIcon"
+            remixicon="RiMailLine"
+          />
+          <span sx={styles.navMainSpan}>Inbox</span>
         </Button>
       </SidebarMenuItem>
     </SidebarMenu>

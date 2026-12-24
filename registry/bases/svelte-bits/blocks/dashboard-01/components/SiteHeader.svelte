@@ -65,8 +65,6 @@
   <div sx={styles.siteHeaderDiv}>
     <SidebarTrigger sx={styles.sidebarTrigger} />
     <Separator orientation="vertical" sx={styles.siteHeaderSeparator} />
-    <h1 sx={styles.siteHeaderH1}>
-      Documents
-    </h1>
+    <h1 sx={styles.siteHeaderH1}>Documents</h1>
   </div>
 </header>

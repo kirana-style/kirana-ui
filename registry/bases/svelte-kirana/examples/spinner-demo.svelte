@@ -42,14 +42,10 @@
         <Spinner />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle sx={styles.lineClamp1}>
-          Processing payment...
-        </ItemTitle>
+        <ItemTitle sx={styles.lineClamp1}>Processing payment...</ItemTitle>
       </ItemContent>
       <ItemContent sx={styles.flexNoneJustifyEnd}>
-        <span sx={styles.textSmTabularNums}>
-          $100.00
-        </span>
+        <span sx={styles.textSmTabularNums}>$100.00</span>
       </ItemContent>
     </Item>
   </div>

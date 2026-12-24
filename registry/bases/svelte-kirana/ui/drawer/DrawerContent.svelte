@@ -24,7 +24,9 @@
   const options = getContext<DrawerOptions | undefined>(DRAWER)
   if (!options) throw new Error("DrawerContent must be used within a Drawer.")
   const swipeAxis = $derived(
-    options.swipeDirection === "down" || options.swipeDirection === "up" ? "y" : "x"
+    options.swipeDirection === "down" || options.swipeDirection === "up"
+      ? "y"
+      : "x"
   )
 </script>
 
@@ -34,7 +36,11 @@
   {/if}
   <!-- Base UI's viewport and content, which Kirana Primitives' drawer does not have: the boxes
        themselves, as React's Kirana Primitives drawer draws them. -->
-  <div data-slot="drawer-viewport" data-modal={String(options.modal)} sx={drawer.viewport}>
+  <div
+    data-slot="drawer-viewport"
+    data-modal={String(options.modal)}
+    sx={drawer.viewport}
+  >
     <Drawer.Popup
       data-slot="drawer-popup"
       data-swipe-axis={swipeAxis}

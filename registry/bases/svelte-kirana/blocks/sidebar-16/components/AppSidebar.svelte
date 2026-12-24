@@ -267,15 +267,18 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="CommandIcon"
+                  tabler="IconCommand"
+                  hugeicons="CommandIcon"
+                  phosphor="CommandIcon"
+                  remixicon="RiCommandLine"
+                  sx={styles.icon}
+                />
               </div>
               <div sx={styles.div2}>
-                <span sx={styles.appSidebarSpan}>
-                  Acme Inc
-                </span>
-                <span sx={styles.span2}>
-                  Enterprise
-                </span>
+                <span sx={styles.appSidebarSpan}>Acme Inc</span>
+                <span sx={styles.span2}>Enterprise</span>
               </div>
             </a>
           {/snippet}
@@ -286,7 +289,10 @@
   <SidebarContent>
     <NavMain items={data.navMain} />
     <NavProjects projects={data.projects} />
-    <NavSecondary items={data.navSecondary} sx={styles.appSidebarNavSecondary} />
+    <NavSecondary
+      items={data.navSecondary}
+      sx={styles.appSidebarNavSecondary}
+    />
   </SidebarContent>
   <SidebarFooter>
     <NavUser user={data.user} />

@@ -144,43 +144,47 @@
   <CardContent sx={styles.uIElementsCardContent}>
     <div sx={styles.uIElementsDiv}>
       <div sx={styles.uIElementsDiv2}>
-        <Button>
-          Button
-        </Button>
-        <Button variant="secondary">
-          Secondary
-        </Button>
-        <Button variant="outline">
-          Outline
-        </Button>
-        <Button variant="ghost">
-          Ghost
-        </Button>
+        <Button>Button</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
       </div>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>
-            Two-factor authentication
-          </ItemTitle>
+          <ItemTitle>Two-factor authentication</ItemTitle>
           <ItemDescription sx={styles.uIElementsItemDescription}>
             Verify via email or phone number.
           </ItemDescription>
         </ItemContent>
         <ItemActions sx={styles.uIElementsItemActions}>
-          <Button size="sm" variant="secondary">
-            Enable
-          </Button>
+          <Button size="sm" variant="secondary">Enable</Button>
         </ItemActions>
       </Item>
     </div>
-    <Slider value={sliderValue} onValueChange={(details: { value: typeof sliderValue }) => (sliderValue = details.value)} max={1000} min={0} step={10} sx={styles.uIElementsSlider} aria-label="Slider" />
+    <Slider
+      value={sliderValue}
+      onValueChange={(details: { value: typeof sliderValue }) =>
+        (sliderValue = details.value)
+      }
+      max={1000}
+      min={0}
+      step={10}
+      sx={styles.uIElementsSlider}
+      aria-label="Slider"
+    />
     <FieldGroup>
       <Field>
         <InputGroup>
           <InputGroupInput placeholder="Name" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>
-              <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="Search01Icon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+              <IconPlaceholder
+                lucide="SearchIcon"
+                tabler="IconSearch"
+                hugeicons="Search01Icon"
+                phosphor="MagnifyingGlassIcon"
+                remixicon="RiSearchLine"
+              />
             </InputGroupText>
           </InputGroupAddon>
         </InputGroup>
@@ -191,15 +195,9 @@
     </FieldGroup>
     <div sx={styles.uIElementsDiv3}>
       <div sx={styles.uIElementsDiv4}>
-        <Badge>
-          Badge
-        </Badge>
-        <Badge variant="secondary">
-          Secondary
-        </Badge>
-        <Badge variant="outline">
-          Outline
-        </Badge>
+        <Badge>Badge</Badge>
+        <Badge variant="secondary">Secondary</Badge>
+        <Badge variant="outline">Outline</Badge>
       </div>
       <RadioGroup defaultValue="apple" sx={styles.uIElementsRadioGroup}>
         <RadioGroupItem value="apple" />
@@ -215,80 +213,61 @@
         <AlertDialogTrigger>
           {#snippet asChild(props)}
             <Button {...props()} variant="outline">
-              <span sx={styles.uIElementsSpan}>
-                Alert Dialog
-              </span>
-              <span sx={styles.uIElementsSpan2}>
-                Dialog
-              </span>
+              <span sx={styles.uIElementsSpan}>Alert Dialog</span>
+              <span sx={styles.uIElementsSpan2}>Dialog</span>
             </Button>
           {/snippet}
         </AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Allow accessory to connect?
-            </AlertDialogTitle>
+            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
             <AlertDialogDescription>
-              Do you want to allow the USB accessory to connect to this device and your data?
+              Do you want to allow the USB accessory to connect to this device
+              and your data?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>
-              Don't allow
-            </AlertDialogCancel>
-            <AlertDialogAction>
-              Allow
-            </AlertDialogAction>
+            <AlertDialogCancel>Don't allow</AlertDialogCancel>
+            <AlertDialogAction>Allow</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <ButtonGroup>
         <Button variant="outline">
-          <span sx={styles.uIElementsSpan3}>
-            Button Group
-          </span>
-          <span sx={styles.uIElementsSpan4}>
-            Group
-          </span>
+          <span sx={styles.uIElementsSpan3}>Button Group</span>
+          <span sx={styles.uIElementsSpan4}>Group</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger>
             {#snippet asChild(props)}
               <Button {...props()} variant="outline" size="icon">
-                <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" />
+                <IconPlaceholder
+                  lucide="ChevronUpIcon"
+                  tabler="IconChevronUp"
+                  hugeicons="ArrowUp01Icon"
+                  phosphor="CaretUpIcon"
+                  remixicon="RiArrowUpSLine"
+                />
               </Button>
             {/snippet}
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" side="top" sx={styles.uIElementsDropdownMenuContent}>
+          <DropdownMenuContent
+            align="end"
+            side="top"
+            sx={styles.uIElementsDropdownMenuContent}
+          >
             <DropdownMenuGroup>
-              <DropdownMenuLabel>
-                Quick Actions
-              </DropdownMenuLabel>
-              <DropdownMenuItem>
-                Mute Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Mark as Read
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Block User
-              </DropdownMenuItem>
+              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+              <DropdownMenuItem>Mark as Read</DropdownMenuItem>
+              <DropdownMenuItem>Block User</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuLabel>
-                Conversation
-              </DropdownMenuLabel>
-              <DropdownMenuItem>
-                Share Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Copy Conversation
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Report Conversation
-              </DropdownMenuItem>
+              <DropdownMenuLabel>Conversation</DropdownMenuLabel>
+              <DropdownMenuItem>Share Conversation</DropdownMenuItem>
+              <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
+              <DropdownMenuItem>Report Conversation</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>

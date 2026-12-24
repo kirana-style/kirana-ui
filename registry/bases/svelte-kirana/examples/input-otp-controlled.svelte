@@ -20,7 +20,13 @@
 
 <div sx={page.example}>
   <div sx={styles.spaceY2}>
-    <InputOTP value={value} onValueChange={(details: { value: typeof value }) => (value = details.value)} maxLength={6}>
+    <InputOTP
+      {value}
+      onValueChange={(details: { value: typeof value }) =>
+        (value = details.value)
+      }
+      maxLength={6}
+    >
       <InputOTPGroup>
         <InputOTPSlot index={0} />
         <InputOTPSlot index={1} />
@@ -31,7 +37,7 @@
       </InputOTPGroup>
     </InputOTP>
     <div sx={styles.textCenterTextSm}>
-      {#if value === ''}
+      {#if value === ""}
         Enter your one-time password.
       {:else}
         You entered:

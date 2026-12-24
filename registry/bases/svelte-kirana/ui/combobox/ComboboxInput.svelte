@@ -6,7 +6,12 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { combobox } from "../../../../styles/combobox.styles"
-  import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../input-group"
+  import {
+    InputGroup,
+    InputGroupAddon,
+    InputGroupButton,
+    InputGroupInput,
+  } from "../input-group"
   import ComboboxClear from "./ComboboxClear.svelte"
 
   let {
@@ -37,8 +42,21 @@
     {#if showTrigger}
       <Combobox.Trigger {disabled}>
         {#snippet child({ props })}
-          <InputGroupButton {...props} data-slot="input-group-button" size="icon-xs" variant="ghost" sx={combobox.trigger}>
-            <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={combobox.triggerIcon} />
+          <InputGroupButton
+            {...props}
+            data-slot="input-group-button"
+            size="icon-xs"
+            variant="ghost"
+            sx={combobox.trigger}
+          >
+            <IconPlaceholder
+              lucide="ChevronDownIcon"
+              tabler="IconChevronDown"
+              hugeicons="ArrowDown01Icon"
+              phosphor="CaretDownIcon"
+              remixicon="RiArrowDownSLine"
+              sx={combobox.triggerIcon}
+            />
           </InputGroupButton>
         {/snippet}
       </Combobox.Trigger>

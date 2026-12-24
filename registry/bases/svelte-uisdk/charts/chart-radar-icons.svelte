@@ -40,7 +40,11 @@
     header: css({ alignItems: "center", paddingBottom: space[4] }),
     // `mx-auto aspect-square max-h-[250px]`.
     chart: css({ marginInline: "auto", aspectRatio: "1", maxHeight: "250px" }),
-    footer: css({ flexDirection: "column", gap: space[2], paddingTop: space[4] }),
+    footer: css({
+      flexDirection: "column",
+      gap: space[2],
+      paddingTop: space[4],
+    }),
     trend: css({
       display: "flex",
       alignItems: "center",
@@ -59,7 +63,10 @@
     // `className="mt-8"` on upstream's legend.
     // `mt-8` under Recharts' margins (top -40px, bottom -10px): the radar keeps the whole box and
     // the legend is drawn over its foot, 10px below it.
-    legend: css({ marginTop: `calc(${space[8]} - 50px)`, marginBottom: "-10px" }),
+    legend: css({
+      marginTop: `calc(${space[8]} - 50px)`,
+      marginBottom: "-10px",
+    }),
   }
 
   const chartData = [
@@ -70,7 +77,6 @@
     { month: "May", desktop: 209, mobile: 130 },
     { month: "June", desktop: 214, mobile: 140 },
   ]
-
 
   const chartConfig = {
     desktop: {
@@ -91,7 +97,9 @@
     SERIES.map((series) => ({ month: row.month, series, value: row[series] }))
   )
 
-  const radius = niceTicks(chartData.flatMap((row) => [row.desktop, row.mobile]))
+  const radius = niceTicks(
+    chartData.flatMap((row) => [row.desktop, row.mobile])
+  )
 
   const scales = {
     angle: {
@@ -173,7 +181,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -181,15 +190,20 @@
 
 <Card>
   <CardHeader sx={styles.header}>
-    <CardTitle>
-      Radar Chart - Icons
-    </CardTitle>
+    <CardTitle>Radar Chart - Icons</CardTitle>
     <CardDescription>
       Showing total visitors for the last 6 months
     </CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and Mobile visitors by month, January to June 2024" initialWidth={250} aspectRatio={1} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop and Mobile visitors by month, January to June 2024"
+      initialWidth={250}
+      aspectRatio={1}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent indicator="line" />
       {/snippet}
@@ -201,10 +215,15 @@
   <CardFooter sx={styles.footer}>
     <div sx={styles.trend}>
       Trending up by 5.2% this month
-      <IconPlaceholder lucide="TrendingUpIcon" tabler="IconTrendingUp" hugeicons="ChartUpIcon" phosphor="TrendUpIcon" remixicon="RiLineChartLine" sx={styles.icon} />
+      <IconPlaceholder
+        lucide="TrendingUpIcon"
+        tabler="IconTrendingUp"
+        hugeicons="ChartUpIcon"
+        phosphor="TrendUpIcon"
+        remixicon="RiLineChartLine"
+        sx={styles.icon}
+      />
     </div>
-    <div sx={styles.note}>
-      January - June 2024
-    </div>
+    <div sx={styles.note}>January - June 2024</div>
   </CardFooter>
 </Card>

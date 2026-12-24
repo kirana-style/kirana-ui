@@ -24,6 +24,12 @@
   setTreeBranch(() => branch)
 </script>
 
-<Tree.Item data-slot="tree-item" {value} {branch} {...rest} sx={[tree.item, className as Sx]}>
+<Tree.Item
+  data-slot="tree-item"
+  {value}
+  {branch}
+  {...rest}
+  sx={[tree.item, className as Sx]}
+>
   {@render children?.()}
 </Tree.Item>

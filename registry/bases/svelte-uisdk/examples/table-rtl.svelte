@@ -181,9 +181,7 @@
           <TableCell colspan={3}>
             {translation.t.total}
           </TableCell>
-          <TableCell sx={styles.tableCell3}>
-            $2,500.00
-          </TableCell>
+          <TableCell sx={styles.tableCell3}>$2,500.00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

@@ -288,16 +288,18 @@
 <Card sx={styles.card}>
   <CardHeader sx={styles.cardHeader}>
     <div sx={styles.title}>
-      <CardTitle>
-        Line Chart - Interactive
-      </CardTitle>
+      <CardTitle>Line Chart - Interactive</CardTitle>
       <CardDescription>
         Showing total visitors for the last 3 months
       </CardDescription>
     </div>
     <div sx={styles.figures}>
       {#each SERIES as series (series)}
-        <button data-active={activeChart === series} sx={styles.figure} onclick={() => (activeChart = series)}>
+        <button
+          data-active={activeChart === series}
+          sx={styles.figure}
+          onclick={() => (activeChart = series)}
+        >
           <span sx={styles.label}>
             {chartConfig[series].label}
           </span>
@@ -309,9 +311,20 @@
     </div>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel={`${chartConfig[activeChart].label} page views by day, April to June 2024`} initialWidth={960} height={250} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel={`${chartConfig[activeChart].label} page views by day, April to June 2024`}
+      initialWidth={960}
+      height={250}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
-        <ChartTooltipContent sx={styles.tooltip} nameKey="views" labelFormatter={(value) => day(String(value), 'numeric')} />
+        <ChartTooltipContent
+          sx={styles.tooltip}
+          nameKey="views"
+          labelFormatter={(value) => day(String(value), "numeric")}
+        />
       {/snippet}
     </ChartContainer>
   </CardContent>

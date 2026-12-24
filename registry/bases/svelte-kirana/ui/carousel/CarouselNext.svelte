@@ -11,7 +11,8 @@
   import { useCarousel } from "./context"
 
   let {
-    variant = "outline", size = "icon-sm",
+    variant = "outline",
+    size = "icon-sm",
     class: className,
     ...rest
   }: {
@@ -28,11 +29,27 @@
 
 <CarouselPrimitive.Next {...rest}>
   {#snippet child({ props })}
-    <Button {...props} data-slot="carousel-next" {variant} {size} sx={[context.orientation === "horizontal" ? carousel.next : carousel.nextVertical, className as Sx]}>
-      <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={carousel.flip} />
-      <span sx={visuallyHidden}>
-        Next slide
-      </span>
+    <Button
+      {...props}
+      data-slot="carousel-next"
+      {variant}
+      {size}
+      sx={[
+        context.orientation === "horizontal"
+          ? carousel.next
+          : carousel.nextVertical,
+        className as Sx,
+      ]}
+    >
+      <IconPlaceholder
+        lucide="ChevronRightIcon"
+        tabler="IconChevronRight"
+        hugeicons="ArrowRight01Icon"
+        phosphor="CaretRightIcon"
+        remixicon="RiArrowRightSLine"
+        sx={carousel.flip}
+      />
+      <span sx={visuallyHidden}>Next slide</span>
     </Button>
   {/snippet}
 </CarouselPrimitive.Next>

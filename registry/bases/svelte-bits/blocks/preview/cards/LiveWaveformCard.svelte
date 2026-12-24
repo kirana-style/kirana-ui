@@ -36,24 +36,46 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Live Audio Waveform
-    </CardTitle>
+    <CardTitle>Live Audio Waveform</CardTitle>
     <CardDescription>
       Real-time microphone input visualization with audio reactivity
     </CardDescription>
   </CardHeader>
   <CardContent>
-    <LiveWaveform active={active} processing={processing} height={80} barWidth={3} barGap={2} mode={mode} fadeEdges barColor="gray" historySize={120} />
+    <LiveWaveform
+      {active}
+      {processing}
+      height={80}
+      barWidth={3}
+      barGap={2}
+      {mode}
+      fadeEdges
+      barColor="gray"
+      historySize={120}
+    />
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
-    <Button size="sm" variant={active ? 'default' : 'outline'} onclick={toggleActive}>
+    <Button
+      size="sm"
+      variant={active ? "default" : "outline"}
+      onclick={toggleActive}
+    >
       {active ? "Stop" : "Start"} Listening
     </Button>
-    <Button size="sm" variant={processing ? 'default' : 'outline'} onclick={toggleProcessing}>
+    <Button
+      size="sm"
+      variant={processing ? "default" : "outline"}
+      onclick={toggleProcessing}
+    >
       {processing ? "Stop" : "Start"} Processing
     </Button>
-    <Button size="sm" variant="outline" onclick={() => { mode = mode === 'static' ? 'scrolling' : 'static' }}>
+    <Button
+      size="sm"
+      variant="outline"
+      onclick={() => {
+        mode = mode === "static" ? "scrolling" : "static"
+      }}
+    >
       {mode === "static" ? "Static" : "Scrolling"}
     </Button>
   </CardFooter>

@@ -12,7 +12,8 @@
   import { select } from "../../../../styles/select.styles"
 
   let {
-    direction, list,
+    direction,
+    list,
     class: className,
     ...rest
   }: {
@@ -35,14 +36,39 @@
   onDestroy(stop)
 </script>
 
-<div data-slot={
-      direction === 'up'
-        ? 'select-scroll-up-button'
-        : 'select-scroll-down-button'
-    } data-direction={direction} data-side={direction === 'up' ? 'top' : 'bottom'} data-visible="" aria-hidden="true" style="position: absolute" {...rest} class={className} sx={[select.scrollButton, direction === 'up' ? select.scrollUp : select.scrollDown]} onpointerenter={scroll} onpointerleave={stop}>
-  {#if direction === 'up'}
-    <IconPlaceholder lucide="ChevronUpIcon" tabler="IconChevronUp" hugeicons="ArrowUp01Icon" phosphor="CaretUpIcon" remixicon="RiArrowUpSLine" />
+<div
+  data-slot={
+    direction === "up" ? "select-scroll-up-button" : "select-scroll-down-button"
+  }
+  data-direction={direction}
+  data-side={direction === "up" ? "top" : "bottom"}
+  data-visible=""
+  aria-hidden="true"
+  style="position: absolute"
+  {...rest}
+  class={className}
+  sx={[
+    select.scrollButton,
+    direction === "up" ? select.scrollUp : select.scrollDown,
+  ]}
+  onpointerenter={scroll}
+  onpointerleave={stop}
+>
+  {#if direction === "up"}
+    <IconPlaceholder
+      lucide="ChevronUpIcon"
+      tabler="IconChevronUp"
+      hugeicons="ArrowUp01Icon"
+      phosphor="CaretUpIcon"
+      remixicon="RiArrowUpSLine"
+    />
   {:else}
-    <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+    <IconPlaceholder
+      lucide="ChevronDownIcon"
+      tabler="IconChevronDown"
+      hugeicons="ArrowDown01Icon"
+      phosphor="CaretDownIcon"
+      remixicon="RiArrowDownSLine"
+    />
   {/if}
 </div>

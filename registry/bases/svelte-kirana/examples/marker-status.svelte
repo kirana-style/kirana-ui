@@ -23,17 +23,13 @@
       <MarkerIcon>
         <Spinner />
       </MarkerIcon>
-      <MarkerContent>
-        Compacting conversation
-      </MarkerContent>
+      <MarkerContent>Compacting conversation</MarkerContent>
     </Marker>
     <Marker variant="separator" role="status">
       <MarkerIcon>
         <Spinner />
       </MarkerIcon>
-      <MarkerContent>
-        Running tests
-      </MarkerContent>
+      <MarkerContent>Running tests</MarkerContent>
     </Marker>
   </div>
 </div>

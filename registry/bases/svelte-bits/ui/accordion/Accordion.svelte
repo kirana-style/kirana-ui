@@ -41,11 +41,25 @@
 
 <!-- A closed panel leaves the page, as Base UI's does (`AccordionContent`). -->
 {#if multiple}
-  <Accordion.Root type="multiple" data-slot="accordion" {...rest} value={current} onValueChange={change} sx={[accordion.root, className as Sx]}>
+  <Accordion.Root
+    type="multiple"
+    data-slot="accordion"
+    {...rest}
+    value={current}
+    onValueChange={change}
+    sx={[accordion.root, className as Sx]}
+  >
     {@render children?.()}
   </Accordion.Root>
 {:else}
-  <Accordion.Root type="single" data-slot="accordion" {...rest} value={current[0] ?? ""} onValueChange={change} sx={[accordion.root, className as Sx]}>
+  <Accordion.Root
+    type="single"
+    data-slot="accordion"
+    {...rest}
+    value={current[0] ?? ""}
+    onValueChange={change}
+    sx={[accordion.root, className as Sx]}
+  >
     {@render children?.()}
   </Accordion.Root>
 {/if}

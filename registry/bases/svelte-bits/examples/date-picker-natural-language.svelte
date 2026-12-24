@@ -68,49 +68,76 @@
 
   let open = $state(false)
   let value = $state("In 2 days")
-  let date = $state<Date | undefined>(untrack(() => parseDate(value) || undefined))
+  let date = $state<Date | undefined>(
+    untrack(() => parseDate(value) || undefined)
+  )
 </script>
 
 <div sx={page.example}>
   <Field sx={styles.field}>
-    <FieldLabel for="date-optional">
-      Schedule Date
-    </FieldLabel>
+    <FieldLabel for="date-optional">Schedule Date</FieldLabel>
     <InputGroup>
-      <InputGroupInput id="date-optional" value={value} placeholder="Tomorrow or next week" oninput={
-            (e: Event) => {
-              value = (e.target as HTMLInputElement).value
-              const parsed = parseDate((e.target as HTMLInputElement).value)
-              if (parsed) {
-                date = parsed
-              }
-            }
-          } onkeydown={
-            (e: KeyboardEvent) => {
-              if (e.key === 'ArrowDown') {
-                e.preventDefault()
-                open = true
-              }
-            }
-          } />
+      <InputGroupInput
+        id="date-optional"
+        {value}
+        placeholder="Tomorrow or next week"
+        oninput={(e: Event) => {
+          value = (e.target as HTMLInputElement).value
+          const parsed = parseDate((e.target as HTMLInputElement).value)
+          if (parsed) {
+            date = parsed
+          }
+        }}
+        onkeydown={(e: KeyboardEvent) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault()
+            open = true
+          }
+        }}
+      />
       <InputGroupAddon align="inline-end">
-        <Popover open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)}>
+        <Popover
+          {open}
+          onOpenChange={(details: { open: typeof open }) =>
+            (open = details.open)
+          }
+        >
           <PopoverTrigger>
             {#snippet asChild(props)}
-              <InputGroupButton {...props()} id="date-picker" variant="ghost" size="icon-xs" aria-label="Select date">
-                <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="CalendarIcon" phosphor="CalendarIcon" remixicon="RiCalendarLine" />
-                <span sx={styles.span}>
-                  Select date
-                </span>
+              <InputGroupButton
+                {...props()}
+                id="date-picker"
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Select date"
+              >
+                <IconPlaceholder
+                  lucide="CalendarIcon"
+                  tabler="IconCalendar"
+                  hugeicons="CalendarIcon"
+                  phosphor="CalendarIcon"
+                  remixicon="RiCalendarLine"
+                />
+                <span sx={styles.span}>Select date</span>
               </InputGroupButton>
             {/snippet}
           </PopoverTrigger>
           <PopoverContent sx={styles.popoverContent} align="end" sideOffset={8}>
-            <Calendar mode="single" selected={date} captionLayout="dropdown" defaultMonth={date} onSelectedChange={({ selected }: { selected: Date | undefined }) => {
-                    date = selected
-                    value = formatDate(selected)
-                    open = false
-                  }} />
+            <Calendar
+              mode="single"
+              selected={date}
+              captionLayout="dropdown"
+              defaultMonth={date}
+              onSelectedChange={({
+                selected,
+              }: {
+                selected: Date | undefined
+              }) => {
+                date = selected
+                value = formatDate(selected)
+                open = false
+              }}
+            />
           </PopoverContent>
         </Popover>
       </InputGroupAddon>

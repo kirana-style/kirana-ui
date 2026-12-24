@@ -128,15 +128,18 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Power Usage
-    </CardTitle>
-    <CardDescription>
-      Whole Home
-    </CardDescription>
+    <CardTitle>Power Usage</CardTitle>
+    <CardDescription>Whole Home</CardDescription>
   </CardHeader>
   <CardContent sx={styles.cardContent}>
-    <ChartContainer config={chartConfig} definition={rounded.current ? charts.rounded : charts.square} ariaLabel="Power usage by hour" initialWidth={320} height={140} sx={styles.chartContainer}>
+    <ChartContainer
+      config={chartConfig}
+      definition={rounded.current ? charts.rounded : charts.square}
+      ariaLabel="Power usage by hour"
+      initialWidth={320}
+      height={140}
+      sx={styles.chartContainer}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel />
       {/snippet}
@@ -144,32 +147,20 @@
     <Separator />
     <div sx={styles.div}>
       <div sx={styles.div2}>
-        <span sx={styles.span}>
-          Currently Using
-        </span>
-        <span sx={styles.span2}>
-          3.4 kW
-        </span>
+        <span sx={styles.span}>Currently Using</span>
+        <span sx={styles.span2}>3.4 kW</span>
       </div>
       <div sx={styles.div3}>
-        <span sx={styles.span3}>
-          Solar Gen
-        </span>
-        <span sx={styles.span4}>
-          +1.2 kW
-        </span>
+        <span sx={styles.span3}>Solar Gen</span>
+        <span sx={styles.span4}>+1.2 kW</span>
       </div>
     </div>
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
-    <span sx={styles.span5}>
-      Battery Level
-    </span>
+    <span sx={styles.span5}>Battery Level</span>
     <div sx={styles.div4}>
       <Progress value={85} sx={styles.progress} />
-      <span sx={styles.span6}>
-        85%
-      </span>
+      <span sx={styles.span6}>85%</span>
     </div>
   </CardFooter>
 </Card>

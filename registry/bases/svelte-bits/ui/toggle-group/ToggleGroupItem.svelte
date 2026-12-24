@@ -52,7 +52,7 @@
   data-size={chosen.size}
   data-spacing={context?.spacing ?? 2}
   {...rest}
-  {...(asChild ? { child: bridge } : {})}
+  {...asChild ? { child: bridge } : {}}
   sx={[toggleScope.anchor, toggle(chosen), toggleGroup.item, className as Sx]}
 >
   {@render children?.()}

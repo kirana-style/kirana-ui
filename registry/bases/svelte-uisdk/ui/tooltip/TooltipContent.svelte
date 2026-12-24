@@ -19,7 +19,14 @@
   }: {
     // Declared here, not imported: Vue resolves an imported props type through TypeScript's
     // JavaScript API, which TypeScript 7 does not have.
-    side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | undefined
+    side?:
+      | "top"
+      | "right"
+      | "bottom"
+      | "left"
+      | "inline-start"
+      | "inline-end"
+      | undefined
     sideOffset?: number | undefined
     align?: "start" | "center" | "end" | undefined
     alignOffset?: number | undefined
@@ -29,7 +36,17 @@
   } = $props()
 </script>
 
-<UisdkPart part={TooltipContent} slotName="tooltip-content" tag="div" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} {...rest} sx={[tooltip.positioner, popupMotion, tooltip.content, className as Sx]}>
+<UisdkPart
+  part={TooltipContent}
+  slotName="tooltip-content"
+  tag="div"
+  {side}
+  {sideOffset}
+  {align}
+  {alignOffset}
+  {...rest}
+  sx={[tooltip.positioner, popupMotion, tooltip.content, className as Sx]}
+>
   {@render children?.()}
   <TooltipArrow sx={tooltip.arrow} />
 </UisdkPart>

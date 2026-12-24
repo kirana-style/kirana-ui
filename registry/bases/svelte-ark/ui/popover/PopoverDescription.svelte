@@ -20,7 +20,14 @@
 <!-- A paragraph, as Base UI's description. -->
 <PopoverDescription>
   {#snippet asChild(props)}
-    <p {...props()} class={props().class} style={props().style} data-slot="popover-description" {...rest} sx={[popover.description, className as Sx]}>
+    <p
+      {...props()}
+      class={props().class}
+      style={props().style}
+      data-slot="popover-description"
+      {...rest}
+      sx={[popover.description, className as Sx]}
+    >
       {@render children?.()}
     </p>
   {/snippet}

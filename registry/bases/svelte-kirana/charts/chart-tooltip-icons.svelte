@@ -30,7 +30,6 @@
     { date: "2024-07-20", running: 480, swimming: 400 },
   ]
 
-
   const chartConfig = {
     running: {
       label: "Running",
@@ -99,7 +98,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -107,15 +107,16 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Tooltip - Icons
-    </CardTitle>
-    <CardDescription>
-      Tooltip with icons.
-    </CardDescription>
+    <CardTitle>Tooltip - Icons</CardTitle>
+    <CardDescription>Tooltip with icons.</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Running and swimming by day, 15 to 20 July 2024" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Running and swimming by day, 15 to 20 July 2024"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel />
       {/snippet}

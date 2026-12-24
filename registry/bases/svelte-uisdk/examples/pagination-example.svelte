@@ -43,19 +43,13 @@
           <PaginationPrevious href="#" />
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">
-            1
-          </PaginationLink>
+          <PaginationLink href="#">1</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#" isActive>
-            2
-          </PaginationLink>
+          <PaginationLink href="#" isActive>2</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">
-            3
-          </PaginationLink>
+          <PaginationLink href="#">3</PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationEllipsis />
@@ -71,29 +65,19 @@
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationLink href="#">
-            1
-          </PaginationLink>
+          <PaginationLink href="#">1</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#" isActive>
-            2
-          </PaginationLink>
+          <PaginationLink href="#" isActive>2</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">
-            3
-          </PaginationLink>
+          <PaginationLink href="#">3</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">
-            4
-          </PaginationLink>
+          <PaginationLink href="#">4</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">
-            5
-          </PaginationLink>
+          <PaginationLink href="#">5</PaginationLink>
         </PaginationItem>
       </PaginationContent>
     </Pagination>
@@ -102,27 +86,17 @@
   <Example title="With Select">
     <div sx={styles.flexItemsCenterJustifyBe}>
       <Field orientation="horizontal" sx={styles.fit}>
-        <FieldLabel for="select-rows-per-page">
-          Rows per page
-        </FieldLabel>
+        <FieldLabel for="select-rows-per-page">Rows per page</FieldLabel>
         <Select defaultValue="25">
           <SelectTrigger sx={styles.w20} id="select-rows-per-page">
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="start">
             <SelectGroup>
-              <SelectItem value="10">
-                10
-              </SelectItem>
-              <SelectItem value="25">
-                25
-              </SelectItem>
-              <SelectItem value="50">
-                50
-              </SelectItem>
-              <SelectItem value="100">
-                100
-              </SelectItem>
+              <SelectItem value="10">10</SelectItem>
+              <SelectItem value="25">25</SelectItem>
+              <SelectItem value="50">50</SelectItem>
+              <SelectItem value="100">100</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>

@@ -29,8 +29,18 @@
 </script>
 
 <ContextMenu.Portal>
-  <ContextMenu.Positioner {side} {sideOffset} {align} {alignOffset} sx={menuPositioner}>
-    <ContextMenu.Popup data-slot="context-menu-content" {...rest} sx={[popupMotion, menuSurface, contextMenu.content, className as Sx]}>
+  <ContextMenu.Positioner
+    {side}
+    {sideOffset}
+    {align}
+    {alignOffset}
+    sx={menuPositioner}
+  >
+    <ContextMenu.Popup
+      data-slot="context-menu-content"
+      {...rest}
+      sx={[popupMotion, menuSurface, contextMenu.content, className as Sx]}
+    >
       {@render children?.()}
     </ContextMenu.Popup>
   </ContextMenu.Positioner>

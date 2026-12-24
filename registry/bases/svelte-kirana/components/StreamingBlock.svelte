@@ -20,7 +20,8 @@
   } from "../ui/code-block"
 
   let {
-    block, code,
+    block,
+    code,
     class: className,
     ...rest
   }: {
@@ -41,7 +42,8 @@
 
   const rows = $derived.by(() => code.split("\n"))
   // A diff row starts with +, - or a space. The marker is not part of the code.
-  const source = $derived.by(() => block.diff ? rows.map((row) => row.slice(1)).join("\n") : code
+  const source = $derived.by(() =>
+    block.diff ? rows.map((row) => row.slice(1)).join("\n") : code
   )
   const lines = $derived(useHighlightedCode(source, block.language))
 
@@ -63,9 +65,18 @@
     <CodeBlockHeader>
       <CodeBlockTitle>{block.title}</CodeBlockTitle>
       <CodeBlockActions>
-        <CodeBlockCopyButton value={source} disabled={code.length < block.code.length} />
+        <CodeBlockCopyButton
+          value={source}
+          disabled={code.length < block.code.length}
+        />
       </CodeBlockActions>
     </CodeBlockHeader>
   {/if}
-  <CodeBlockContent lineNumbers={block.lineNumbers}>{#each lines as line, index (index)}<CodeBlockLine variant={variant(index)}><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+  <CodeBlockContent lineNumbers={block.lineNumbers}>
+    {#each lines as line, index (index)}
+      <CodeBlockLine variant={variant(index)}>
+        <HighlightedLine tokens={line} />
+      </CodeBlockLine>
+    {/each}
+  </CodeBlockContent>
 </CodeBlock>

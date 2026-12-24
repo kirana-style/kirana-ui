@@ -21,36 +21,44 @@
   <Trace sx={styles.narrow}>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="FilePenIcon" tabler="IconFilePencil" hugeicons="FileEditIcon" phosphor="NotePencilIcon" remixicon="RiFileEditLine" />
+        <IconPlaceholder
+          lucide="FilePenIcon"
+          tabler="IconFilePencil"
+          hugeicons="FileEditIcon"
+          phosphor="NotePencilIcon"
+          remixicon="RiFileEditLine"
+        />
       </TraceIcon>
       <TraceTitle>
         Edited components/settings/notification-preferences-form.tsx
       </TraceTitle>
-      <TraceDescription sx={styles.fontMono}>
-        +48 −12
-      </TraceDescription>
+      <TraceDescription sx={styles.fontMono}>+48 −12</TraceDescription>
     </TraceLine>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+        <IconPlaceholder
+          lucide="CommandIcon"
+          tabler="IconCommand"
+          hugeicons="CommandIcon"
+          phosphor="CommandIcon"
+          remixicon="RiCommandLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Ran pnpm test
-      </TraceTitle>
-      <TraceDescription>
-        14s
-      </TraceDescription>
+      <TraceTitle>Ran pnpm test</TraceTitle>
+      <TraceDescription>14s</TraceDescription>
     </TraceLine>
     <TraceLine>
       <TraceIcon>
-        <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" />
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="SearchIcon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+        />
       </TraceIcon>
-      <TraceTitle>
-        Searched for useChat
-      </TraceTitle>
-      <TraceDescription>
-        8 results
-      </TraceDescription>
+      <TraceTitle>Searched for useChat</TraceTitle>
+      <TraceDescription>8 results</TraceDescription>
     </TraceLine>
   </Trace>
 </div>

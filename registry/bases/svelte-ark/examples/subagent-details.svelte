@@ -41,49 +41,53 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+            <IconPlaceholder
+              lucide="CircleCheckIcon"
+              tabler="IconCircleCheckFilled"
+              hugeicons="CheckmarkCircle01Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleFill"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Ran the research agent
-          </TraceTitle>
-          <TraceDescription>
-            48s
-          </TraceDescription>
+          <TraceTitle>Ran the research agent</TraceTitle>
+          <TraceDescription>48s</TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted sx={styles.traceCollapsibleContent}>
         <div sx={styles.div}>
-          <Badge variant="secondary">
-            anthropic/claude-sonnet-4.5
-          </Badge>
-          <Badge variant="outline" sx={styles.badge}>
-            runCommand
-          </Badge>
+          <Badge variant="secondary">anthropic/claude-sonnet-4.5</Badge>
+          <Badge variant="outline" sx={styles.badge}>runCommand</Badge>
         </div>
-        <p>
-          Find out why image optimization reruns on every deploy.
-        </p>
+        <p>Find out why image optimization reruns on every deploy.</p>
         <Trace>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+              <IconPlaceholder
+                lucide="CircleCheckIcon"
+                tabler="IconCircleCheckFilled"
+                hugeicons="CheckmarkCircle01Icon"
+                phosphor="CheckCircleIcon"
+                remixicon="RiCheckboxCircleFill"
+              />
             </TraceIcon>
-            <TraceTitle>
-              Ran grep -rn cacheKey scripts
-            </TraceTitle>
+            <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
           </TraceLine>
           <TraceLine>
             <TraceIcon>
-              <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle01Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleFill" />
+              <IconPlaceholder
+                lucide="CircleCheckIcon"
+                tabler="IconCircleCheckFilled"
+                hugeicons="CheckmarkCircle01Icon"
+                phosphor="CheckCircleIcon"
+                remixicon="RiCheckboxCircleFill"
+              />
             </TraceIcon>
             <TraceTitle>
               Ran sed -n 13,15p scripts/optimize-images.ts
             </TraceTitle>
           </TraceLine>
         </Trace>
-        <p>
-          The cache is keyed on the commit SHA.
-        </p>
+        <p>The cache is keyed on the commit SHA.</p>
       </TraceCollapsibleContent>
     </TraceCollapsible>
   </Trace>

@@ -77,12 +77,24 @@ pnpm dev`
       </p>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle><IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />{translation.t.title}</CodeBlockTitle>
+          <CodeBlockTitle>
+            <IconPlaceholder
+              lucide="CommandIcon"
+              tabler="IconCommand"
+              hugeicons="CommandIcon"
+              phosphor="CommandIcon"
+              remixicon="RiCommandLine"
+            />{translation.t.title}
+          </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={code} />
           </CodeBlockActions>
         </CodeBlockHeader>
-        <CodeBlockContent lineNumbers>{#each lines as line, index (index)}<CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>{/each}</CodeBlockContent>
+        <CodeBlockContent lineNumbers>
+          {#each lines as line, index (index)}
+            <CodeBlockLine><HighlightedLine tokens={line} /></CodeBlockLine>
+          {/each}
+        </CodeBlockContent>
       </CodeBlock>
     </div>
   </div>

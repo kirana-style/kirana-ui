@@ -62,26 +62,52 @@
 <div sx={page.example}>
   <div sx={styles.gridWFullMaxWMdGap4}>
     <InputGroup>
-      <InputGroupTextarea id="textarea-code-32" placeholder="console.log('Hello, world!');" sx={styles.minH200Px} />
+      <InputGroupTextarea
+        id="textarea-code-32"
+        placeholder="console.log('Hello, world!');"
+        sx={styles.minH200Px}
+      />
       <InputGroupAddon align="block-end" sx={styles.borderT}>
-        <InputGroupText>
-          Line 1, Column 1
-        </InputGroupText>
+        <InputGroupText>Line 1, Column 1</InputGroupText>
         <InputGroupButton size="sm" sx={styles.mlAuto} variant="default">
           Run
-          <IconPlaceholder lucide="CornerDownLeftIcon" tabler="IconCornerDownLeft" hugeicons="ArrowTurnBackwardIcon" phosphor="ArrowBendDownLeftIcon" remixicon="RiCornerDownLeftLine" />
+          <IconPlaceholder
+            lucide="CornerDownLeftIcon"
+            tabler="IconCornerDownLeft"
+            hugeicons="ArrowTurnBackwardIcon"
+            phosphor="ArrowBendDownLeftIcon"
+            remixicon="RiCornerDownLeftLine"
+          />
         </InputGroupButton>
       </InputGroupAddon>
       <InputGroupAddon align="block-start" sx={styles.borderB}>
         <InputGroupText sx={styles.fontMonoFontMedium}>
-          <IconPlaceholder lucide="CodeIcon" tabler="IconBrandJavascript" hugeicons="CodeIcon" phosphor="CodeIcon" remixicon="RiCodeLine" />
+          <IconPlaceholder
+            lucide="CodeIcon"
+            tabler="IconBrandJavascript"
+            hugeicons="CodeIcon"
+            phosphor="CodeIcon"
+            remixicon="RiCodeLine"
+          />
           script.js
         </InputGroupText>
         <InputGroupButton sx={styles.mlAuto} size="icon-xs">
-          <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+          <IconPlaceholder
+            lucide="RefreshCcwIcon"
+            tabler="IconRefresh"
+            hugeicons="ReloadIcon"
+            phosphor="ArrowClockwiseIcon"
+            remixicon="RiRefreshLine"
+          />
         </InputGroupButton>
         <InputGroupButton variant="ghost" size="icon-xs">
-          <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+          <IconPlaceholder
+            lucide="CopyIcon"
+            tabler="IconCopy"
+            hugeicons="Copy01Icon"
+            phosphor="CopyIcon"
+            remixicon="RiFileCopyLine"
+          />
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>

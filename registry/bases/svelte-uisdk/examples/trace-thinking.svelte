@@ -82,10 +82,12 @@
   })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const live = (message: UIMessage) =>
-    conversation.status === "streaming" && message === conversation.messages.at(-1)
+    conversation.status === "streaming" &&
+    message === conversation.messages.at(-1)
 
   function advance() {
     if (nextMessage) void conversation.sendMessage(nextMessage)
@@ -96,7 +98,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -113,14 +115,17 @@
               {#if run.trace}
                 <Trace>
                   {#each run.parts as part, index (index)}
-                    {#if part.type === 'reasoning'}
-                      <ThinkingTrace text={part.text} running={live(message) && part.state === 'streaming'} />
+                    {#if part.type === "reasoning"}
+                      <ThinkingTrace
+                        text={part.text}
+                        running={live(message) && part.state === "streaming"}
+                      />
                     {/if}
                   {/each}
                 </Trace>
               {:else}
                 {#each run.parts as part, index (`${runIndex}-${index}`)}
-                  {#if part.type === 'text'}
+                  {#if part.type === "text"}
                     <p>
                       {part.text}
                     </p>

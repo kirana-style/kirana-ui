@@ -93,7 +93,12 @@
             </Button>
           {/snippet}
         </AlertDialogTrigger>
-        <AlertDialogContent dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+        <AlertDialogContent
+          dir={translation.dir}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>
               {translation.t.title}
@@ -120,10 +125,22 @@
             </Button>
           {/snippet}
         </AlertDialogTrigger>
-        <AlertDialogContent size="sm" dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+        <AlertDialogContent
+          size="sm"
+          dir={translation.dir}
+          data-lang={
+            translation.dir === "rtl" ? translation.language : undefined
+          }
+        >
           <AlertDialogHeader>
             <AlertDialogMedia>
-              <IconPlaceholder lucide="BluetoothIcon" tabler="IconBluetooth" hugeicons="BluetoothIcon" phosphor="BluetoothIcon" remixicon="RiBluetoothLine" />
+              <IconPlaceholder
+                lucide="BluetoothIcon"
+                tabler="IconBluetooth"
+                hugeicons="BluetoothIcon"
+                phosphor="BluetoothIcon"
+                remixicon="RiBluetoothLine"
+              />
             </AlertDialogMedia>
             <AlertDialogTitle>
               {translation.t.smallTitle}

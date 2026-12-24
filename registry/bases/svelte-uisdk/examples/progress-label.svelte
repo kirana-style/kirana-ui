@@ -11,9 +11,7 @@
 
 <div sx={page.example}>
   <Progress value={56} sx={styles.narrowSm}>
-    <ProgressLabel>
-      Upload progress
-    </ProgressLabel>
+    <ProgressLabel>Upload progress</ProgressLabel>
     <ProgressValue />
   </Progress>
 </div>

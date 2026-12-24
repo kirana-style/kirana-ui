@@ -37,35 +37,30 @@
 <div sx={page.example}>
   <Card sx={styles.card}>
     <CardHeader>
-      <CardTitle>
-        Login to your account
-      </CardTitle>
+      <CardTitle>Login to your account</CardTitle>
       <CardDescription>
         Enter your email below to login to your account
       </CardDescription>
       <CardAction>
-        <Button variant="link">
-          Sign Up
-        </Button>
+        <Button variant="link">Sign Up</Button>
       </CardAction>
     </CardHeader>
     <CardContent>
       <form>
         <div sx={styles.fields}>
           <div sx={styles.field}>
-            <Label for="email">
-              Email
-            </Label>
-            <Input id="email" type="email" placeholder="m@example.com" required />
+            <Label for="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="m@example.com"
+              required
+            />
           </div>
           <div sx={styles.field}>
             <div sx={styles.labelRow}>
-              <Label for="password">
-                Password
-              </Label>
-              <a href="#" sx={styles.forgot}>
-                Forgot your password?
-              </a>
+              <Label for="password">Password</Label>
+              <a href="#" sx={styles.forgot}>Forgot your password?</a>
             </div>
             <Input id="password" type="password" required />
           </div>
@@ -73,12 +68,8 @@
       </form>
     </CardContent>
     <CardFooter sx={styles.footer}>
-      <Button type="submit" sx={styles.full}>
-        Login
-      </Button>
-      <Button variant="outline" sx={styles.full}>
-        Login with Google
-      </Button>
+      <Button type="submit" sx={styles.full}>Login</Button>
+      <Button variant="outline" sx={styles.full}>Login with Google</Button>
     </CardFooter>
   </Card>
 </div>

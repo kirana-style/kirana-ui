@@ -39,10 +39,14 @@
         <Spinner />
         Validating...
         <InputGroupButton sx={styles.mlAuto} variant="default">
-          <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
-          <span sx={visuallyHidden}>
-            Send
-          </span>
+          <IconPlaceholder
+            lucide="ArrowUpIcon"
+            tabler="IconArrowUp"
+            hugeicons="ArrowUp02Icon"
+            phosphor="ArrowUpIcon"
+            remixicon="RiArrowUpLine"
+          />
+          <span sx={visuallyHidden}>Send</span>
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>

@@ -13,11 +13,18 @@
     children: _children,
     ...rest
   }: {
-   index: number 
+    index: number
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={OTPInputSlot} slotName="input-otp-slot" tag="div" index={index} {...rest} sx={[inputOtp.slot, className as Sx]} />
+<UisdkPart
+  part={OTPInputSlot}
+  slotName="input-otp-slot"
+  tag="div"
+  {index}
+  {...rest}
+  sx={[inputOtp.slot, className as Sx]}
+/>

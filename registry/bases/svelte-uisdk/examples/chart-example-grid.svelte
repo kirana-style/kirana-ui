@@ -5,7 +5,12 @@
   import { scaleLinear } from "@tanstack/charts/scales/linear"
   import { page } from "../../../styles/page.styles"
   import type { ChartConfig } from "../ui/chart"
-  import { ChartContainer, chartTheme, hiddenAxis, niceTicks } from "../ui/chart"
+  import {
+    ChartContainer,
+    chartTheme,
+    hiddenAxis,
+    niceTicks,
+  } from "../ui/chart"
 
   const styles = {
     // `min-h-[200px] w-full`.
@@ -73,5 +78,11 @@
 </script>
 
 <div sx={page.example}>
-  <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop and mobile visitors, January to June" initialWidth={480} sx={styles.chart} />
+  <ChartContainer
+    config={chartConfig}
+    definition={chart}
+    ariaLabel="Desktop and mobile visitors, January to June"
+    initialWidth={480}
+    sx={styles.chart}
+  />
 </div>

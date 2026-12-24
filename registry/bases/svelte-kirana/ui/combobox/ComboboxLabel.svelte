@@ -18,6 +18,10 @@
   } = $props()
 </script>
 
-<Combobox.GroupLabel data-slot="combobox-label" {...rest} sx={[menuLabel, combobox.label, className as Sx]}>
+<Combobox.GroupLabel
+  data-slot="combobox-label"
+  {...rest}
+  sx={[menuLabel, combobox.label, className as Sx]}
+>
   {@render children?.()}
 </Combobox.GroupLabel>

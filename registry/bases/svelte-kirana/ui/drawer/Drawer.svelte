@@ -4,7 +4,11 @@
   import type { Snippet } from "svelte"
 
   import { DRAWER } from "./context.svelte"
-  import type { DrawerOptions, SnapPoint, SwipeDirection } from "./context.svelte"
+  import type {
+    DrawerOptions,
+    SnapPoint,
+    SwipeDirection,
+  } from "./context.svelte"
 
   /**
    * Base UI's drawer on Kirana Primitives'. Base UI's API:

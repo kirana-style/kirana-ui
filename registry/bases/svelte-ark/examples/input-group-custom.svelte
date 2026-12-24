@@ -51,9 +51,17 @@
   <div sx={styles.div}>
     <InputGroup>
       <!-- A textarea sized by its content (`field-sizing`), where React uses react-textarea-autosize. -->
-      <textarea data-slot="input-group-control" sx={styles.inputGroupControl} placeholder="Autoresize textarea..."></textarea>
+      <textarea
+        data-slot="input-group-control"
+        sx={styles.inputGroupControl}
+        placeholder="Autoresize textarea..."
+      ></textarea>
       <InputGroupAddon align="block-end">
-        <InputGroupButton sx={styles.inputGroupButton} size="sm" variant="default">
+        <InputGroupButton
+          sx={styles.inputGroupButton}
+          size="sm"
+          variant="default"
+        >
           Submit
         </InputGroupButton>
       </InputGroupAddon>

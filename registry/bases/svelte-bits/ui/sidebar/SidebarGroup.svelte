@@ -15,6 +15,12 @@
   } = $props()
 </script>
 
-<div data-slot="sidebar-group" data-sidebar="group" {...rest} class={className} sx={sidebar.group}>
+<div
+  data-slot="sidebar-group"
+  data-sidebar="group"
+  {...rest}
+  class={className}
+  sx={sidebar.group}
+>
   {@render children?.()}
 </div>

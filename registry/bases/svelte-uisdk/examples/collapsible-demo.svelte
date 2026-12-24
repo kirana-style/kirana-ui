@@ -56,46 +56,47 @@
 </script>
 
 <div sx={page.example}>
-  <Collapsible open={isOpen} onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)} sx={styles.root}>
+  <Collapsible
+    open={isOpen}
+    onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)}
+    sx={styles.root}
+  >
     <div sx={styles.header}>
-      <h4 sx={styles.title}>
-        Order #4189
-      </h4>
+      <h4 sx={styles.title}>Order #4189</h4>
       <CollapsibleTrigger>
         {#snippet asChild(props)}
-          <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.trigger}>
-            <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" />
-            <span sx={visuallyHidden}>
-              Toggle details
-            </span>
+          <Button
+            {...props()}
+            class={props().class}
+            style={props().style}
+            variant="ghost"
+            size="icon"
+            sx={styles.trigger}
+          >
+            <IconPlaceholder
+              lucide="ChevronsUpDownIcon"
+              tabler="IconSelector"
+              hugeicons="UnfoldMoreIcon"
+              phosphor="CaretUpDownIcon"
+              remixicon="RiArrowUpDownLine"
+            />
+            <span sx={visuallyHidden}>Toggle details</span>
           </Button>
         {/snippet}
       </CollapsibleTrigger>
     </div>
     <div sx={[styles.box, styles.status]}>
-      <span sx={styles.muted}>
-        Status
-      </span>
-      <span sx={styles.strong}>
-        Shipped
-      </span>
+      <span sx={styles.muted}>Status</span>
+      <span sx={styles.strong}>Shipped</span>
     </div>
     <CollapsibleContent sx={styles.content}>
       <div sx={styles.box}>
-        <p sx={styles.strong}>
-          Shipping address
-        </p>
-        <p sx={styles.muted}>
-          100 Market St, San Francisco
-        </p>
+        <p sx={styles.strong}>Shipping address</p>
+        <p sx={styles.muted}>100 Market St, San Francisco</p>
       </div>
       <div sx={styles.box}>
-        <p sx={styles.strong}>
-          Items
-        </p>
-        <p sx={styles.muted}>
-          2x Studio Headphones
-        </p>
+        <p sx={styles.strong}>Items</p>
+        <p sx={styles.muted}>2x Studio Headphones</p>
       </div>
     </CollapsibleContent>
   </Collapsible>

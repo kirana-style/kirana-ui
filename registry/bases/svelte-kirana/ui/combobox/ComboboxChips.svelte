@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Combobox.Chips data-slot="combobox-chips" {...rest} sx={[combobox.chips, className as Sx]}>
+<Combobox.Chips
+  data-slot="combobox-chips"
+  {...rest}
+  sx={[combobox.chips, className as Sx]}
+>
   {@render children?.()}
 </Combobox.Chips>

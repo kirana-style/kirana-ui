@@ -18,4 +18,10 @@
   } = $props()
 </script>
 
-<UisdkPart part={ComboboxInput} slotName="combobox-chip-input" tag="input" {...rest} sx={[combobox.chipInput, className as Sx]}></UisdkPart>
+<UisdkPart
+  part={ComboboxInput}
+  slotName="combobox-chip-input"
+  tag="input"
+  {...rest}
+  sx={[combobox.chipInput, className as Sx]}
+></UisdkPart>

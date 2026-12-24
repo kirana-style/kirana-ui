@@ -2,7 +2,10 @@
   import { css } from "@kirana-style/core"
 
   import { Field, FieldDescription, FieldLabel } from "../ui/field"
-  import { SegmentedControl, SegmentedControlItem } from "../ui/segmented-control"
+  import {
+    SegmentedControl,
+    SegmentedControlItem,
+  } from "../ui/segmented-control"
   import { fontSize, lineHeight, space } from "../../../core/scales"
   import { theme } from "../../../core/tokens"
   import { page } from "../../../styles/page.styles"
@@ -29,7 +32,10 @@
   <Field sx={page.narrow}>
     <FieldLabel id="segmented-control-form-label">Billing</FieldLabel>
     <div sx={styles.row}>
-      <SegmentedControl aria-labelledby="segmented-control-form-label" bind:value={billing}>
+      <SegmentedControl
+        aria-labelledby="segmented-control-form-label"
+        bind:value={billing}
+      >
         <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
       </SegmentedControl>

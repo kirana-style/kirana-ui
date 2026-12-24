@@ -153,34 +153,56 @@
           {translation.t.longPress}
         </span>
       </ContextMenuTrigger>
-      <ContextMenuContent sx={styles.contextMenuContent} dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+      <ContextMenuContent
+        sx={styles.contextMenuContent}
+        dir={translation.dir}
+        data-lang={translation.dir === "rtl" ? translation.language : undefined}
+      >
         <ContextMenuGroup>
           <ContextMenuSub>
             <ContextMenuSubTrigger>
               {translation.t.navigation}
             </ContextMenuSubTrigger>
-            <ContextMenuSubContent sx={styles.contextMenuSubContent} dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+            <ContextMenuSubContent
+              sx={styles.contextMenuSubContent}
+              dir={translation.dir}
+              data-lang={
+                translation.dir === "rtl" ? translation.language : undefined
+              }
+            >
               <ContextMenuGroup>
                 <ContextMenuItem>
-                  <IconPlaceholder lucide="ArrowLeftIcon" tabler="IconArrowLeft" hugeicons="ArrowLeft01Icon" phosphor="ArrowLeftIcon" remixicon="RiArrowLeftLine" />
+                  <IconPlaceholder
+                    lucide="ArrowLeftIcon"
+                    tabler="IconArrowLeft"
+                    hugeicons="ArrowLeft01Icon"
+                    phosphor="ArrowLeftIcon"
+                    remixicon="RiArrowLeftLine"
+                  />
                   {translation.t.back}
-                  <ContextMenuShortcut>
-                    ⌘[
-                  </ContextMenuShortcut>
+                  <ContextMenuShortcut>⌘[</ContextMenuShortcut>
                 </ContextMenuItem>
                 <ContextMenuItem disabled>
-                  <IconPlaceholder lucide="ArrowRightIcon" tabler="IconArrowRight" hugeicons="ArrowRight01Icon" phosphor="ArrowRightIcon" remixicon="RiArrowRightLine" />
+                  <IconPlaceholder
+                    lucide="ArrowRightIcon"
+                    tabler="IconArrowRight"
+                    hugeicons="ArrowRight01Icon"
+                    phosphor="ArrowRightIcon"
+                    remixicon="RiArrowRightLine"
+                  />
                   {translation.t.forward}
-                  <ContextMenuShortcut>
-                    ⌘]
-                  </ContextMenuShortcut>
+                  <ContextMenuShortcut>⌘]</ContextMenuShortcut>
                 </ContextMenuItem>
                 <ContextMenuItem>
-                  <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                  <IconPlaceholder
+                    lucide="RotateCwIcon"
+                    tabler="IconRotateClockwise2"
+                    hugeicons="Rotate01Icon"
+                    phosphor="ArrowClockwiseIcon"
+                    remixicon="RiRefreshLine"
+                  />
                   {translation.t.reload}
-                  <ContextMenuShortcut>
-                    ⌘R
-                  </ContextMenuShortcut>
+                  <ContextMenuShortcut>⌘R</ContextMenuShortcut>
                 </ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>
@@ -189,7 +211,13 @@
             <ContextMenuSubTrigger>
               {translation.t.moreTools}
             </ContextMenuSubTrigger>
-            <ContextMenuSubContent sx={styles.contextMenuSubContent2} dir={translation.dir} data-lang={translation.dir === 'rtl' ? translation.language : undefined}>
+            <ContextMenuSubContent
+              sx={styles.contextMenuSubContent2}
+              dir={translation.dir}
+              data-lang={
+                translation.dir === "rtl" ? translation.language : undefined
+              }
+            >
               <ContextMenuGroup>
                 <ContextMenuItem>
                   {translation.t.savePage}
@@ -227,7 +255,12 @@
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuRadioGroup value={people} onValueChange={(details: { value: typeof people }) => (people = details.value)}>
+          <ContextMenuRadioGroup
+            value={people}
+            onValueChange={(details: { value: typeof people }) =>
+              (people = details.value)
+            }
+          >
             <ContextMenuLabel>
               {translation.t.people}
             </ContextMenuLabel>

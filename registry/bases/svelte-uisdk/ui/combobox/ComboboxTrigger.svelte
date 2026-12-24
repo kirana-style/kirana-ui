@@ -52,7 +52,9 @@
   {#snippet render({ props }: { props: Record<PropertyKey, unknown> })}
     {#if asChild}
       {@render asChild(
-        propsFn(mergeProps(props, { "data-slot": "combobox-trigger" }, attached)),
+        propsFn(
+          mergeProps(props, { "data-slot": "combobox-trigger" }, attached)
+        ),
         icon
       )}
     {:else}

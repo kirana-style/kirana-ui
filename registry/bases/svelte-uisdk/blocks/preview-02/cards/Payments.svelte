@@ -78,9 +78,7 @@
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">
-            Home
-          </BreadcrumbLink>
+          <BreadcrumbLink href="#">Home</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
@@ -88,33 +86,29 @@
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
                 <Button {...props()} size="icon-sm" variant="ghost">
-                  <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeIcon" remixicon="RiMoreLine" />
-                  <span sx={styles.span}>
-                    Account options
-                  </span>
+                  <IconPlaceholder
+                    lucide="MoreHorizontalIcon"
+                    tabler="IconDots"
+                    hugeicons="MoreHorizontalCircle01Icon"
+                    phosphor="DotsThreeIcon"
+                    remixicon="RiMoreLine"
+                  />
+                  <span sx={styles.span}>Account options</span>
                 </Button>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Statements
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  Documents
-                </DropdownMenuItem>
+                <DropdownMenuItem>Profile</DropdownMenuItem>
+                <DropdownMenuItem>Statements</DropdownMenuItem>
+                <DropdownMenuItem>Documents</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>
-            Payments
-          </BreadcrumbPage>
+          <BreadcrumbPage>Payments</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -125,17 +119,28 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             <ItemMedia variant="icon">
-              <IconPlaceholder lucide="GaugeIcon" tabler="IconGauge" hugeicons="Settings01Icon" phosphor="GaugeIcon" remixicon="RiDashboardLine" />
+              <IconPlaceholder
+                lucide="GaugeIcon"
+                tabler="IconGauge"
+                hugeicons="Settings01Icon"
+                phosphor="GaugeIcon"
+                remixicon="RiDashboardLine"
+              />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>
-                Change transfer limit
-              </ItemTitle>
+              <ItemTitle>Change transfer limit</ItemTitle>
               <ItemDescription>
                 Adjust how much you can send from your balance.
               </ItemDescription>
             </ItemContent>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.icon}
+            />
           </a>
         {/snippet}
       </Item>
@@ -143,17 +148,28 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             <ItemMedia variant="icon">
-              <IconPlaceholder lucide="CalendarIcon" tabler="IconCalendar" hugeicons="Calendar03Icon" phosphor="CalendarIcon" remixicon="RiCalendarLine" />
+              <IconPlaceholder
+                lucide="CalendarIcon"
+                tabler="IconCalendar"
+                hugeicons="Calendar03Icon"
+                phosphor="CalendarIcon"
+                remixicon="RiCalendarLine"
+              />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>
-                Scheduled transfers
-              </ItemTitle>
+              <ItemTitle>Scheduled transfers</ItemTitle>
               <ItemDescription>
                 Set up a transfer to send at a later date.
               </ItemDescription>
             </ItemContent>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.icon2}
+            />
           </a>
         {/snippet}
       </Item>
@@ -161,17 +177,28 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             <ItemMedia variant="icon">
-              <IconPlaceholder lucide="RepeatIcon" tabler="IconRepeat" hugeicons="RepeatIcon" phosphor="RepeatIcon" remixicon="RiRepeatLine" />
+              <IconPlaceholder
+                lucide="RepeatIcon"
+                tabler="IconRepeat"
+                hugeicons="RepeatIcon"
+                phosphor="RepeatIcon"
+                remixicon="RiRepeatLine"
+              />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>
-                Direct Debits
-              </ItemTitle>
+              <ItemTitle>Direct Debits</ItemTitle>
               <ItemDescription>
                 Set up and manage regular payments.
               </ItemDescription>
             </ItemContent>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon3} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.icon3}
+            />
           </a>
         {/snippet}
       </Item>
@@ -179,17 +206,28 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             <ItemMedia variant="icon">
-              <IconPlaceholder lucide="RefreshCwIcon" tabler="IconRefresh" hugeicons="RepeatIcon" phosphor="ArrowsClockwiseIcon" remixicon="RiRefreshLine" />
+              <IconPlaceholder
+                lucide="RefreshCwIcon"
+                tabler="IconRefresh"
+                hugeicons="RepeatIcon"
+                phosphor="ArrowsClockwiseIcon"
+                remixicon="RiRefreshLine"
+              />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>
-                Recurring card payments
-              </ItemTitle>
+              <ItemTitle>Recurring card payments</ItemTitle>
               <ItemDescription>
                 Manage your repeated card transactions.
               </ItemDescription>
             </ItemContent>
-            <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon4} />
+            <IconPlaceholder
+              lucide="ChevronRightIcon"
+              tabler="IconChevronRight"
+              hugeicons="ArrowRight01Icon"
+              phosphor="CaretRightIcon"
+              remixicon="RiArrowRightSLine"
+              sx={styles.icon4}
+            />
           </a>
         {/snippet}
       </Item>

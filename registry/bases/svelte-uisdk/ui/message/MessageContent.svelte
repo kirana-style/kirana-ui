@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<div data-slot="message-content" {...rest} class={className} sx={message.content}>
+<div
+  data-slot="message-content"
+  {...rest}
+  class={className}
+  sx={message.content}
+>
   {@render children?.()}
 </div>

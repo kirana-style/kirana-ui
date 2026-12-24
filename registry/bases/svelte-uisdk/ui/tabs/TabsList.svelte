@@ -13,13 +13,24 @@
     children,
     ...rest
   }: {
-   variant?: "default" | "line" | undefined 
+    variant?: "default" | "line" | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={TabsList} slotName="tabs-list" tag="div" data-variant={variant} {...rest} sx={[tabs.list, variant === 'line' ? tabs.listLine : tabs.listDefault, className as Sx]}>
+<UisdkPart
+  part={TabsList}
+  slotName="tabs-list"
+  tag="div"
+  data-variant={variant}
+  {...rest}
+  sx={[
+    tabs.list,
+    variant === "line" ? tabs.listLine : tabs.listDefault,
+    className as Sx,
+  ]}
+>
   {@render children?.()}
 </UisdkPart>

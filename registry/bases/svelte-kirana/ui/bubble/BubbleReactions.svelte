@@ -5,7 +5,8 @@
   import { bubble } from "../../../../styles/bubble.styles"
 
   let {
-    side = "bottom", align = "end",
+    side = "bottom",
+    align = "end",
     class: className,
     children,
     ...rest
@@ -18,6 +19,13 @@
   } = $props()
 </script>
 
-<div data-slot="bubble-reactions" data-align={align} data-side={side} {...rest} class={className} sx={bubble.reactions}>
+<div
+  data-slot="bubble-reactions"
+  data-align={align}
+  data-side={side}
+  {...rest}
+  class={className}
+  sx={bubble.reactions}
+>
   {@render children?.()}
 </div>

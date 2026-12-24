@@ -25,13 +25,18 @@
   }: {
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
-    onCurrentItemChange?: ((value: string | null, details: ChangeDetails) => void) | undefined
-    onItemsInViewChange?: ((values: readonly string[], details: ChangeDetails) => void) | undefined
+    onCurrentItemChange?:
+      | ((value: string | null, details: ChangeDetails) => void)
+      | undefined
+    onItemsInViewChange?:
+      | ((values: readonly string[], details: ChangeDetails) => void)
+      | undefined
     [attribute: string]: unknown
   } = $props()
 
   const outer = readMessageScrollerContext()
-  const context = outer ?? provideMessageScrollerContext(createMessageScrollerContext())
+  const context =
+    outer ?? provideMessageScrollerContext(createMessageScrollerContext())
 
   // The root's `data-at-top` and `data-at-bottom` are what the scrollable hook reads.
   function observe(element: Element) {

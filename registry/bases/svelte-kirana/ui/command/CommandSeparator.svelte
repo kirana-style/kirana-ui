@@ -15,4 +15,9 @@
 </script>
 
 <!-- Hidden while something is typed, as cmdk's. -->
-<Command.Separator data-slot="command-separator" {...{ "cmdk-separator": "" }} {...rest} sx={[command.separator, className as Sx]} />
+<Command.Separator
+  data-slot="command-separator"
+  {...{ "cmdk-separator": "" }}
+  {...rest}
+  sx={[command.separator, className as Sx]}
+/>

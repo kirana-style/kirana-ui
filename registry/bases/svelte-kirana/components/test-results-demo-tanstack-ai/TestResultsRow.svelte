@@ -12,7 +12,10 @@
   import TestRow from "./TestRow.svelte"
   import type { Test, ToolPart } from "./types"
 
-  let { part, streaming }: {
+  let {
+    part,
+    streaming,
+  }: {
     part: ToolPart
     streaming: boolean
   } = $props()
@@ -41,31 +44,40 @@
 
   const command = $derived.by(() => part.input?.command)
   const running = $derived.by(() => streaming && part.state !== "error")
-  const summary = $derived.by(() => part.state === "complete" && part.output
+  const summary = $derived.by(() =>
+    part.state === "complete" && part.output
       ? countTests(part.output.suites.flatMap((suite) => suite.tests))
       : undefined
   )
 </script>
 
-{#if part.state !== 'complete' || !part.output}
-  <TraceLine status={running ? 'running' : 'error'}>
+{#if part.state !== "complete" || !part.output}
+  <TraceLine status={running ? "running" : "error"}>
     <TraceIcon>
-      <IconPlaceholder lucide="FlaskConicalIcon" tabler="IconFlask" hugeicons="TestTube01Icon" phosphor="FlaskIcon" remixicon="RiFlaskLine" />
+      <IconPlaceholder
+        lucide="FlaskConicalIcon"
+        tabler="IconFlask"
+        hugeicons="TestTube01Icon"
+        phosphor="FlaskIcon"
+        remixicon="RiFlaskLine"
+      />
     </TraceIcon>
-    <TraceTitle>
-      {running ? "Running" : "Failed to run"} {command}
-    </TraceTitle>
+    <TraceTitle>{running ? "Running" : "Failed to run"} {command}</TraceTitle>
   </TraceLine>
 {:else}
   <TraceCollapsible defaultOpen={summary!.failed > 0}>
     <TraceCollapsibleTrigger>
-      <TraceLine status={summary!.failed > 0 ? 'error' : undefined}>
+      <TraceLine status={summary!.failed > 0 ? "error" : undefined}>
         <TraceIcon>
-          <IconPlaceholder lucide="FlaskConicalIcon" tabler="IconFlask" hugeicons="TestTube01Icon" phosphor="FlaskIcon" remixicon="RiFlaskLine" />
+          <IconPlaceholder
+            lucide="FlaskConicalIcon"
+            tabler="IconFlask"
+            hugeicons="TestTube01Icon"
+            phosphor="FlaskIcon"
+            remixicon="RiFlaskLine"
+          />
         </TraceIcon>
-        <TraceTitle>
-          Ran {formatCounts(summary!)}
-        </TraceTitle>
+        <TraceTitle>Ran {formatCounts(summary!)}</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent keepMounted>
@@ -73,9 +85,19 @@
         {#each part.output.suites as suite (suite.name)}
           <TraceCollapsible defaultOpen={countTests(suite.tests).failed > 0}>
             <TraceCollapsibleTrigger>
-              <TraceLine status={countTests(suite.tests).failed > 0 ? 'error' : undefined}>
+              <TraceLine
+                status={
+                  countTests(suite.tests).failed > 0 ? "error" : undefined
+                }
+              >
                 <TraceIcon>
-                  <IconPlaceholder lucide="FileCodeIcon" tabler="IconFileCode" hugeicons="File01Icon" phosphor="FileCodeIcon" remixicon="RiFileCodeLine" />
+                  <IconPlaceholder
+                    lucide="FileCodeIcon"
+                    tabler="IconFileCode"
+                    hugeicons="File01Icon"
+                    phosphor="FileCodeIcon"
+                    remixicon="RiFileCodeLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {suite.name}, {formatCounts(countTests(suite.tests))}
@@ -85,7 +107,7 @@
             <TraceCollapsibleContent keepMounted>
               <Trace>
                 {#each suite.tests as test (test.name)}
-                  <TestRow test={test} />
+                  <TestRow {test} />
                 {/each}
               </Trace>
             </TraceCollapsibleContent>

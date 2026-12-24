@@ -78,9 +78,7 @@
   const isMobile = useIsMobile()
 
   function handleConfirm() {
-    const selected = deliveryTimes.find(
-      (time) => time.value === deliveryTime
-    )
+    const selected = deliveryTimes.find((time) => time.value === deliveryTime)
 
     if (!selected) {
       return
@@ -94,25 +92,32 @@
 </script>
 
 <div sx={page.example}>
-  <Drawer open={open} onOpenChange={(details: { open: typeof open }) => (open = details.open)} showSwipeHandle={isMobile.current} swipeDirection={isMobile.current ? 'down' : 'right'}>
+  <Drawer
+    {open}
+    onOpenChange={(details: { open: typeof open }) => (open = details.open)}
+    showSwipeHandle={isMobile.current}
+    swipeDirection={isMobile.current ? "down" : "right"}
+  >
     <DrawerTrigger>
       {#snippet asChild(props)}
-        <Button {...props()} variant="secondary">
-          Open Drawer
-        </Button>
+        <Button {...props()} variant="secondary">Open Drawer</Button>
       {/snippet}
     </DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
-        <DrawerTitle>
-          Pick a delivery time
-        </DrawerTitle>
+        <DrawerTitle>Pick a delivery time</DrawerTitle>
         <DrawerDescription>
           We'll prepare your order as soon as possible.
         </DrawerDescription>
       </DrawerHeader>
       <div sx={[scrollFade, styles.flex1ScrollFadeOverflowY]}>
-        <RadioGroup value={deliveryTime} onValueChange={(details: { value: typeof deliveryTime }) => (deliveryTime = details.value)} sx={styles.gap2}>
+        <RadioGroup
+          value={deliveryTime}
+          onValueChange={(details: { value: typeof deliveryTime }) =>
+            (deliveryTime = details.value)
+          }
+          sx={styles.gap2}
+        >
           {#each deliveryTimes as time (time.value)}
             <FieldLabel for={time.id}>
               <Field orientation="horizontal">
@@ -141,9 +146,7 @@
         </Button>
         <DrawerClose>
           {#snippet asChild(props)}
-            <Button {...props()} variant="outline">
-              Cancel
-            </Button>
+            <Button {...props()} variant="outline">Cancel</Button>
           {/snippet}
         </DrawerClose>
       </DrawerFooter>

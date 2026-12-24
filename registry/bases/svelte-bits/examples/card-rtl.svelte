@@ -136,7 +136,12 @@
               <Label for="email-rtl">
                 {translation.t.email}
               </Label>
-              <Input id="email-rtl" type="email" placeholder={translation.t.emailPlaceholder} required />
+              <Input
+                id="email-rtl"
+                type="email"
+                placeholder={translation.t.emailPlaceholder}
+                required
+              />
             </div>
             <div sx={styles.div3}>
               <div sx={styles.div4}>

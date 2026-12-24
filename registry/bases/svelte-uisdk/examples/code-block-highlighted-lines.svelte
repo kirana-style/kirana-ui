@@ -27,7 +27,15 @@
 <div sx={page.example}>
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
-      <CodeBlockContent lineNumbers>{#each code.split('\n') as line, index (index)}<CodeBlockLine variant={highlighted.includes(index) ? 'highlighted' : 'default'}>{line}</CodeBlockLine>{/each}</CodeBlockContent>
+      <CodeBlockContent lineNumbers>
+        {#each code.split("\n") as line, index (index)}
+          <CodeBlockLine
+            variant={highlighted.includes(index) ? "highlighted" : "default"}
+          >
+            {line}
+          </CodeBlockLine>
+        {/each}
+      </CodeBlockContent>
     </CodeBlock>
   </div>
 </div>

@@ -15,7 +15,6 @@
     children,
     ...rest
   }: {
-  
     asChild?: Snippet<[PropsFn<"button">]> | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -28,6 +27,13 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="button" data-slot="sidebar-group-action" data-sidebar="group-action" {...rest} sx={[sidebar.groupAction, className as Sx]} child={asChild && composed}>
+<Primitive
+  as="button"
+  data-slot="sidebar-group-action"
+  data-sidebar="group-action"
+  {...rest}
+  sx={[sidebar.groupAction, className as Sx]}
+  child={asChild && composed}
+>
   {@render children?.()}
 </Primitive>

@@ -28,8 +28,8 @@
 <Tooltip
   container={popupContainer()}
   delay={openDelay}
-  {...(open === undefined ? {} : { open })}
-  {...(defaultOpen === undefined ? {} : { defaultOpen })}
+  {...open === undefined ? {} : { open }}
+  {...defaultOpen === undefined ? {} : { defaultOpen }}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

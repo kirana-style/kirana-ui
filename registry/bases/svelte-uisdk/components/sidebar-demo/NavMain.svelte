@@ -28,20 +28,24 @@
     ...rest
   }: {
     items: {
-    title: string
-    url: string
-    icon?: {
-    lucide: string
-    tabler: string
-    hugeicons: string
-    phosphor: string
-    remixicon: string
-    } | undefined
-    isActive?: boolean | undefined
-    items?: {
-    title: string
-    url: string
-    }[] | undefined
+      title: string
+      url: string
+      icon?:
+        | {
+            lucide: string
+            tabler: string
+            hugeicons: string
+            phosphor: string
+            remixicon: string
+          }
+        | undefined
+      isActive?: boolean | undefined
+      items?:
+        | {
+            title: string
+            url: string
+          }[]
+        | undefined
     }[]
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
@@ -59,9 +63,7 @@
 </script>
 
 <SidebarGroup {...rest} sx={className as Sx}>
-  <SidebarGroupLabel>
-    Platform
-  </SidebarGroupLabel>
+  <SidebarGroupLabel>Platform</SidebarGroupLabel>
   <SidebarMenu>
     {#each items as item (item.title)}
       <Collapsible defaultOpen={item.isActive} sx={collapsibleScope.anchor}>
@@ -71,19 +73,50 @@
               <SidebarMenuButton {...props()} tooltip={item.title}>
                 {#if item.icon}
                   {#if item.icon.lucide === "TerminalSquareIcon"}
-                    <IconPlaceholder lucide="TerminalSquareIcon" tabler="IconTerminal2" hugeicons="ComputerTerminalIcon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" />
+                    <IconPlaceholder
+                      lucide="TerminalSquareIcon"
+                      tabler="IconTerminal2"
+                      hugeicons="ComputerTerminalIcon"
+                      phosphor="TerminalIcon"
+                      remixicon="RiTerminalBoxLine"
+                    />
                   {:else if item.icon.lucide === "BotIcon"}
-                    <IconPlaceholder lucide="BotIcon" tabler="IconRobot" hugeicons="RoboticIcon" phosphor="RobotIcon" remixicon="RiRobotLine" />
+                    <IconPlaceholder
+                      lucide="BotIcon"
+                      tabler="IconRobot"
+                      hugeicons="RoboticIcon"
+                      phosphor="RobotIcon"
+                      remixicon="RiRobotLine"
+                    />
                   {:else if item.icon.lucide === "BookOpenIcon"}
-                    <IconPlaceholder lucide="BookOpenIcon" tabler="IconBook" hugeicons="BookOpen02Icon" phosphor="BookOpenIcon" remixicon="RiBookOpenLine" />
+                    <IconPlaceholder
+                      lucide="BookOpenIcon"
+                      tabler="IconBook"
+                      hugeicons="BookOpen02Icon"
+                      phosphor="BookOpenIcon"
+                      remixicon="RiBookOpenLine"
+                    />
                   {:else if item.icon.lucide === "Settings2Icon"}
-                    <IconPlaceholder lucide="Settings2Icon" tabler="IconSettings" hugeicons="Settings05Icon" phosphor="GearIcon" remixicon="RiSettingsLine" />
+                    <IconPlaceholder
+                      lucide="Settings2Icon"
+                      tabler="IconSettings"
+                      hugeicons="Settings05Icon"
+                      phosphor="GearIcon"
+                      remixicon="RiSettingsLine"
+                    />
                   {/if}
                 {/if}
                 <span>
                   {item.title}
                 </span>
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.navMainIconPlaceholder} />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                  sx={styles.navMainIconPlaceholder}
+                />
               </SidebarMenuButton>
             {/snippet}
           </CollapsibleTrigger>

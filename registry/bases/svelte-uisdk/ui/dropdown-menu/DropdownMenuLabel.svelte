@@ -13,13 +13,20 @@
     children,
     ...rest
   }: {
-   inset?: boolean | undefined 
+    inset?: boolean | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
 </script>
 
-<UisdkPart part={MenuGroupLabel} slotName="dropdown-menu-label" tag="div" data-inset={inset || undefined} {...rest} sx={[menuLabel, menuLabelWeight, className as Sx]}>
+<UisdkPart
+  part={MenuGroupLabel}
+  slotName="dropdown-menu-label"
+  tag="div"
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[menuLabel, menuLabelWeight, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

@@ -25,12 +25,8 @@
     <p sx={styles.textSmTextMutedForegroun}>
       Use
       <KbdGroup>
-        <Kbd>
-          Ctrl + B
-        </Kbd>
-        <Kbd>
-          Ctrl + K
-        </Kbd>
+        <Kbd>Ctrl + B</Kbd>
+        <Kbd>Ctrl + K</Kbd>
       </KbdGroup>
       to open the command palette
     </p>

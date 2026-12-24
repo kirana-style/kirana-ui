@@ -66,9 +66,8 @@
 
   /** Whether the reader approved the last command, as its call's output says. */
   const approved = (messages: UIMessage[] = []) =>
-    messages
-      .flatMap((message) => message.parts.filter(isRunCommand))
-      .at(-1)?.output?.approved === true
+    messages.flatMap((message) => message.parts.filter(isRunCommand)).at(-1)
+      ?.output?.approved === true
 
   // A call with no result waits for the client, which answers it with the reader's decision
   // (`addToolResult`), and the run continues. TanStack AI's own approvals (`needsApproval`,
@@ -103,7 +102,8 @@
   })
   const nextMessage = $derived.by(() => chat.next(conversation.messages))
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -129,7 +129,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -143,33 +143,44 @@
         <Message>
           <MessageContent sx={styles.messageContent}>
             {#each message.parts as part, index (index)}
-              {#if part.type === 'text'}
+              {#if part.type === "text"}
                 <p>
                   {part.content}
                 </p>
-              {:else if part.type === 'thinking'}
+              {:else if part.type === "thinking"}
                 <Trace>
-                  <ReasoningLine text={part.content} running={
-                    streaming(message) && index === message.parts.length - 1
-                  } />
+                  <ReasoningLine
+                    text={part.content}
+                    running={
+                      streaming(message) && index === message.parts.length - 1
+                    }
+                  />
                 </Trace>
               {:else if isRunCommand(part)}
                 <!-- A pending approval is a prompt, not activity, so it sits outside Trace. -->
                 {#if waiting(part) && !streaming(message)}
                   <Item variant="outline" size="sm">
                     <ItemMedia variant="icon">
-                      <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                      <IconPlaceholder
+                        lucide="CommandIcon"
+                        tabler="IconCommand"
+                        hugeicons="CommandIcon"
+                        phosphor="CommandIcon"
+                        remixicon="RiCommandLine"
+                      />
                     </ItemMedia>
                     <ItemContent>
-                      <ItemTitle>
-                        Run {part.input?.command}?
-                      </ItemTitle>
+                      <ItemTitle>Run {part.input?.command}?</ItemTitle>
                       <ItemDescription>
                         The command runs in this project.
                       </ItemDescription>
                     </ItemContent>
                     <ItemActions>
-                      <Button size="sm" variant="outline" onclick={() => answer(part, false)}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onclick={() => answer(part, false)}
+                      >
                         Deny
                       </Button>
                       <Button size="sm" onclick={() => answer(part, true)}>
@@ -179,20 +190,29 @@
                   </Item>
                 {:else}
                   <Trace>
-                    <TraceLine status={
-                      !denied(part) && part.state !== 'complete'
-                        ? 'running'
-                        : undefined
-                    }>
+                    <TraceLine
+                      status={
+                        !denied(part) && part.state !== "complete"
+                          ? "running"
+                          : undefined
+                      }
+                    >
                       <TraceIcon>
-                        <IconPlaceholder lucide="CommandIcon" tabler="IconCommand" hugeicons="CommandIcon" phosphor="CommandIcon" remixicon="RiCommandLine" />
+                        <IconPlaceholder
+                          lucide="CommandIcon"
+                          tabler="IconCommand"
+                          hugeicons="CommandIcon"
+                          phosphor="CommandIcon"
+                          remixicon="RiCommandLine"
+                        />
                       </TraceIcon>
                       <TraceTitle>
                         {denied(part)
                           ? "Denied"
                           : part.state === "complete"
                             ? "Ran"
-                            : "Running"} {part.input?.command}
+                            : "Running"}
+                        {part.input?.command}
                       </TraceTitle>
                     </TraceLine>
                   </Trace>

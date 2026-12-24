@@ -8,7 +8,10 @@
     CardHeader,
     CardTitle,
   } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
-  import { Item, ItemContent } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
+  import {
+    Item,
+    ItemContent,
+  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
   import { Separator } from "@workspace/registry/bases/svelte-ark/ui/separator/index.ts"
   import { css } from "@kirana-style/core"
   import { axes } from "@workspace/registry/core/axes"
@@ -119,9 +122,7 @@
 
 <Card>
   <CardHeader>
-    <CardDescription>
-      Claimable Balance
-    </CardDescription>
+    <CardDescription>Claimable Balance</CardDescription>
     <CardTitle sx={styles.cardTitle}>
       ${formatCurrency(totalClaimable)}
     </CardTitle>
@@ -134,36 +135,25 @@
     <Item variant="muted" sx={styles.item}>
       <ItemContent sx={styles.itemContent}>
         <div sx={styles.div}>
-          <span sx={styles.span2}>
-            Net Royalties
-          </span>
-          <span sx={styles.span3}>
-            ${formatCurrency(netRoyalties)}
-          </span>
+          <span sx={styles.span2}>Net Royalties</span>
+          <span sx={styles.span3}>${formatCurrency(netRoyalties)}</span>
         </div>
         <div sx={styles.div2}>
-          <span sx={styles.span4}>
-            Processing Fee
-          </span>
-          <span sx={styles.span5}>
-            -${formatCurrency(processingFee)}
-          </span>
+          <span sx={styles.span4}>Processing Fee</span>
+          <span sx={styles.span5}>-${formatCurrency(processingFee)}</span>
         </div>
         <Separator />
         <div sx={styles.div3}>
-          <span sx={styles.span6}>
-            Total Ready to Claim
-          </span>
-          <span sx={styles.span7}>
-            ${formatCurrency(totalClaimable)} USD
-          </span>
+          <span sx={styles.span6}>Total Ready to Claim</span>
+          <span sx={styles.span7}>${formatCurrency(totalClaimable)} USD</span>
         </div>
       </ItemContent>
     </Item>
   </CardContent>
   <CardFooter>
     <CardDescription>
-      Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.
+      Once your bank is connected, balances over $10.00 are automatically
+      eligible for monthly distribution on the 15th of each month.
     </CardDescription>
   </CardFooter>
 </Card>

@@ -96,7 +96,7 @@
                 </Button>
               {/snippet}
             </PopoverTrigger>
-            <PopoverContent side={side} dir={translation.dir}>
+            <PopoverContent {side} dir={translation.dir}>
               <PopoverHeader>
                 <PopoverTitle>
                   {translation.t.title}
@@ -119,7 +119,7 @@
                 </Button>
               {/snippet}
             </PopoverTrigger>
-            <PopoverContent side={side} dir={translation.dir}>
+            <PopoverContent {side} dir={translation.dir}>
               <PopoverHeader>
                 <PopoverTitle>
                   {translation.t.title}

@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import {
     Trace,
     TraceCollapsible,
@@ -13,7 +12,9 @@
   import type { Status, TaskPart } from "./types"
 
   let {
-    task, streaming }: {
+    task,
+    streaming,
+  }: {
     task: TaskPart["data"]
     streaming: boolean
   } = $props()
@@ -30,12 +31,14 @@
   }
 
   let open = $state<boolean>()
-  const steps = $derived.by(() => task.steps.map((step) => ({
+  const steps = $derived.by(() =>
+    task.steps.map((step) => ({
       title: step.title,
       status: getStepStatus(step.status, streaming),
     }))
   )
-  const status = $derived.by<Status>(() => steps.some((step) => step.status === "error")
+  const status = $derived.by<Status>(() =>
+    steps.some((step) => step.status === "error")
       ? "error"
       : steps.some((step) => step.status === "running")
         ? "running"
@@ -43,11 +46,14 @@
   )
 </script>
 
-<TraceCollapsible open={open ?? status === 'running'} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+<TraceCollapsible
+  open={open ?? status === "running"}
+  onOpenChange={(details: { open: boolean }) => (open = details.open)}
+>
   <TraceCollapsibleTrigger>
-    <TraceLine status={status}>
+    <TraceLine {status}>
       <TraceIcon>
-        <StatusIcon status={status} />
+        <StatusIcon {status} />
       </TraceIcon>
       <TraceTitle>
         {task.title}

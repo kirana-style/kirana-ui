@@ -70,11 +70,23 @@
   const measure = (element: HTMLElement) => instance().measureElement(element)
 </script>
 
-<div bind:this={sizer} sx={styles.sizer} style:height={`${$virtualizer.getTotalSize()}px`}>
-  <div sx={styles.window} style:transform={`translateY(${(drawn[0]?.start ?? padding) - padding}px)`}>
+<div
+  bind:this={sizer}
+  sx={styles.sizer}
+  style:height={`${$virtualizer.getTotalSize()}px`}
+>
+  <div
+    sx={styles.window}
+    style:transform={`translateY(${(drawn[0]?.start ?? padding) - padding}px)`}
+  >
     {#each drawn as each (shown[each.index]?.value)}
       {const row = $derived(shown[each.index]!)}
-      <ComboboxItem {@attach measure} data-index={each.index} index={each.index} value={row}>
+      <ComboboxItem
+        {@attach measure}
+        data-index={each.index}
+        index={each.index}
+        value={row}
+      >
         {row.label}
       </ComboboxItem>
     {/each}

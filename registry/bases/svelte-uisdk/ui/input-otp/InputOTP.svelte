@@ -24,7 +24,9 @@
     defaultValue?: string | undefined
     value?: string | undefined
     type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
-    onValueChange?: ((details: { value: string; valueAsString: string }) => void) | undefined
+    onValueChange?:
+      | ((details: { value: string; valueAsString: string }) => void)
+      | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown

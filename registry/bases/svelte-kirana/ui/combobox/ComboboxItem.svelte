@@ -6,7 +6,11 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { combobox } from "../../../../styles/combobox.styles"
-  import { menuCheckableRowPadding, menuIndicator, menuRowBase } from "../../../../styles/menu.styles"
+  import {
+    menuCheckableRowPadding,
+    menuIndicator,
+    menuRowBase,
+  } from "../../../../styles/menu.styles"
   import { useCombobox } from "./context"
 
   let {
@@ -24,9 +28,21 @@
   const context = useCombobox()
 </script>
 
-<Combobox.Item data-slot="combobox-item" {value} label={context.label(value)} {...rest} sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}>
+<Combobox.Item
+  data-slot="combobox-item"
+  {value}
+  label={context.label(value)}
+  {...rest}
+  sx={[menuRowBase, menuCheckableRowPadding, combobox.item, className as Sx]}
+>
   {@render children?.()}
   <Combobox.ItemIndicator sx={[menuIndicator, combobox.indicator]}>
-    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+    <IconPlaceholder
+      lucide="CheckIcon"
+      tabler="IconCheck"
+      hugeicons="Tick02Icon"
+      phosphor="CheckIcon"
+      remixicon="RiCheckLine"
+    />
   </Combobox.ItemIndicator>
 </Combobox.Item>

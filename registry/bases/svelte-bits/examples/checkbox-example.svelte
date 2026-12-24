@@ -79,9 +79,7 @@
   <Example title="Basic">
     <Field orientation="horizontal">
       <Checkbox id="terms" />
-      <FieldLabel for="terms">
-        Accept terms and conditions
-      </FieldLabel>
+      <FieldLabel for="terms">Accept terms and conditions</FieldLabel>
     </Field>
   </Example>
   <!-- CheckboxWithDescription -->
@@ -89,9 +87,7 @@
     <Field orientation="horizontal">
       <Checkbox id="terms-2" defaultChecked />
       <FieldContent>
-        <FieldLabel for="terms-2">
-          Accept terms and conditions
-        </FieldLabel>
+        <FieldLabel for="terms-2">Accept terms and conditions</FieldLabel>
         <FieldDescription>
           By clicking this checkbox, you agree to the terms and conditions.
         </FieldDescription>
@@ -102,18 +98,14 @@
   <Example title="Invalid">
     <Field orientation="horizontal" data-invalid="true">
       <Checkbox id="terms-3" aria-invalid="true" />
-      <FieldLabel for="terms-3">
-        Accept terms and conditions
-      </FieldLabel>
+      <FieldLabel for="terms-3">Accept terms and conditions</FieldLabel>
     </Field>
   </Example>
   <!-- CheckboxDisabled -->
   <Example title="Disabled">
     <Field orientation="horizontal">
       <Checkbox id="toggle" disabled />
-      <FieldLabel for="toggle">
-        Enable notifications
-      </FieldLabel>
+      <FieldLabel for="toggle">Enable notifications</FieldLabel>
     </Field>
   </Example>
   <!-- CheckboxWithTitle -->
@@ -123,9 +115,7 @@
         <Field orientation="horizontal">
           <Checkbox id="toggle-2" defaultChecked />
           <FieldContent>
-            <FieldTitle>
-              Enable notifications
-            </FieldTitle>
+            <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>
               You can enable or disable notifications at any time.
             </FieldDescription>
@@ -136,9 +126,7 @@
         <Field orientation="horizontal" data-disabled="true">
           <Checkbox id="toggle-4" disabled />
           <FieldContent>
-            <FieldTitle>
-              Enable notifications
-            </FieldTitle>
+            <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>
               You can enable or disable notifications at any time.
             </FieldDescription>
@@ -153,27 +141,32 @@
       <TableHeader>
         <TableRow>
           <TableHead sx={styles.check}>
-            <Checkbox id="select-all" checked={selectAll} onCheckedChange={handleSelectAll} />
+            <Checkbox
+              id="select-all"
+              checked={selectAll}
+              onCheckedChange={handleSelectAll}
+            />
           </TableHead>
-          <TableHead>
-            Name
-          </TableHead>
-          <TableHead>
-            Email
-          </TableHead>
-          <TableHead>
-            Role
-          </TableHead>
+          <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
+          <TableHead>Role</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {#each tableData as row (row.id)}
-          <TableRow data-state={selectedRows.has(row.id) ? 'selected' : undefined}>
+          <TableRow
+            data-state={selectedRows.has(row.id) ? "selected" : undefined}
+          >
             <TableCell>
-              <Checkbox id={`row-${row.id}`} checked={selectedRows.has(row.id)} onCheckedChange={
-                  ({ checked }: { checked: boolean | 'indeterminate' }) =>
-                    handleSelectRow(row.id, checked === true)
-                } />
+              <Checkbox
+                id={`row-${row.id}`}
+                checked={selectedRows.has(row.id)}
+                onCheckedChange={({
+                  checked,
+                }: {
+                  checked: boolean | "indeterminate"
+                }) => handleSelectRow(row.id, checked === true)}
+              />
             </TableCell>
             <TableCell sx={styles.medium}>
               {row.name}
@@ -192,9 +185,7 @@
   <!-- CheckboxGroup -->
   <Example title="Group">
     <Field>
-      <FieldLabel>
-        Show these items on the desktop:
-      </FieldLabel>
+      <FieldLabel>Show these items on the desktop:</FieldLabel>
       <Field orientation="horizontal">
         <Checkbox id="finder-pref-9k2-hard-disks-ljj" />
         <FieldLabel for="finder-pref-9k2-hard-disks-ljj" sx={styles.normal}>
@@ -215,7 +206,10 @@
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="finder-pref-9k2-connected-servers-6l2" />
-        <FieldLabel for="finder-pref-9k2-connected-servers-6l2" sx={styles.normal}>
+        <FieldLabel
+          for="finder-pref-9k2-connected-servers-6l2"
+          sx={styles.normal}
+        >
           Connected servers
         </FieldLabel>
       </Field>

@@ -61,7 +61,8 @@
     transport,
   })
   const busy = $derived.by(
-    () => conversation.status === "submitted" || conversation.status === "streaming"
+    () =>
+      conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: UIMessage) =>
     busy && message === conversation.messages.at(-1)
@@ -77,7 +78,7 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     {#each conversation.messages as message (message.id)}
-      {#if message.role === 'user'}
+      {#if message.role === "user"}
         <Message align="end">
           <MessageContent>
             <Bubble align="end" variant="muted">
@@ -93,7 +94,11 @@
             {#if reasoningOf(message).length > 0}
               <Trace>
                 {#each reasoningOf(message) as part, index (index)}
-                  <ReasoningRow text={part.text} running={streaming(message) && part.state === 'streaming'} defaultOpen={busy ? undefined : true} />
+                  <ReasoningRow
+                    text={part.text}
+                    running={streaming(message) && part.state === "streaming"}
+                    defaultOpen={busy ? undefined : true}
+                  />
                 {/each}
               </Trace>
             {/if}

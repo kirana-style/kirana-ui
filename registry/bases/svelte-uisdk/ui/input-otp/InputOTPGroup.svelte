@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<div data-slot="input-otp-group" {...rest} sx={[inputOtp.group, className as Sx]}>
+<div
+  data-slot="input-otp-group"
+  {...rest}
+  sx={[inputOtp.group, className as Sx]}
+>
   {@render children?.()}
 </div>

@@ -67,14 +67,32 @@
   data-copied={clipboard.isCopied || undefined}
   {variant}
   {size}
-  aria-label={iconOnly ? (clipboard.isCopied ? copiedLabel : copyLabel) : undefined}
+  aria-label={
+    iconOnly ? (clipboard.isCopied ? copiedLabel : copyLabel) : undefined
+  }
   sx={[copyButton.root, className as Sx]}
   {...rest}
   onclick={copy}
 >
-  <span data-slot="copy-button-icon" data-icon={iconOnly ? undefined : "inline-start"} sx={copyButton.icon}>
-    <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
-    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+  <span
+    data-slot="copy-button-icon"
+    data-icon={iconOnly ? undefined : "inline-start"}
+    sx={copyButton.icon}
+  >
+    <IconPlaceholder
+      lucide="CopyIcon"
+      tabler="IconCopy"
+      hugeicons="Copy01Icon"
+      phosphor="CopyIcon"
+      remixicon="RiFileCopyLine"
+    />
+    <IconPlaceholder
+      lucide="CheckIcon"
+      tabler="IconCheck"
+      hugeicons="Tick02Icon"
+      phosphor="CheckIcon"
+      remixicon="RiCheckLine"
+    />
   </span>
   {@render children?.()}
 </Button>

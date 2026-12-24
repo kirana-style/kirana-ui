@@ -275,18 +275,26 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <SidebarMenuButton {...props()} class={props().class} style={props().style} size="lg" sx={styles.sidebarMenuButton}>
+                <SidebarMenuButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  size="lg"
+                  sx={styles.sidebarMenuButton}
+                >
                   <Item sx={styles.item} size="xs">
                     <ItemContent>
-                      <ItemTitle sx={styles.itemTitle}>
-                        Documentation
-                      </ItemTitle>
-                      <ItemDescription>
-                        v{selectedVersion}
-                      </ItemDescription>
+                      <ItemTitle sx={styles.itemTitle}>Documentation</ItemTitle>
+                      <ItemDescription>v{selectedVersion}</ItemDescription>
                     </ItemContent>
                     <ItemActions>
-                      <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" />
+                      <IconPlaceholder
+                        lucide="ChevronsUpDownIcon"
+                        tabler="IconSelector"
+                        hugeicons="UnfoldMoreIcon"
+                        phosphor="CaretUpDownIcon"
+                        remixicon="RiArrowUpDownLine"
+                      />
                     </ItemActions>
                   </Item>
                 </SidebarMenuButton>
@@ -297,7 +305,14 @@
                 <DropdownMenuItem onSelect={() => (selectedVersion = version)}>
                   v{version}
                   {#if version === selectedVersion}
-                    <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" sx={styles.icon} />
+                    <IconPlaceholder
+                      lucide="CheckIcon"
+                      tabler="IconCheck"
+                      hugeicons="Tick02Icon"
+                      phosphor="CheckIcon"
+                      remixicon="RiCheckLine"
+                      sx={styles.icon}
+                    />
                   {/if}
                 </DropdownMenuItem>
               {/each}
@@ -308,11 +323,20 @@
       <form>
         <SidebarGroup sx={styles.sidebarGroup}>
           <SidebarGroupContent sx={styles.sidebarGroupContent}>
-            <Label for="search" sx={styles.label}>
-              Search
-            </Label>
-            <SidebarInput id="search" placeholder="Search the docs..." sx={styles.sidebarInput} />
-            <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={styles.icon2} />
+            <Label for="search" sx={styles.label}>Search</Label>
+            <SidebarInput
+              id="search"
+              placeholder="Search the docs..."
+              sx={styles.sidebarInput}
+            />
+            <IconPlaceholder
+              lucide="SearchIcon"
+              tabler="IconSearch"
+              hugeicons="SearchIcon"
+              phosphor="MagnifyingGlassIcon"
+              remixicon="RiSearchLine"
+              sx={styles.icon2}
+            />
           </SidebarGroupContent>
         </SidebarGroup>
       </form>

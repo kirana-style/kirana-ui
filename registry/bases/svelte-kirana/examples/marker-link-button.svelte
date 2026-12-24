@@ -31,23 +31,38 @@
       {#snippet asChild(props)}
         <a {...props()} href="#links-and-buttons">
           <MarkerIcon>
-            <IconPlaceholder lucide="GitBranchIcon" tabler="IconGitBranch" hugeicons="GitBranchIcon" phosphor="GitBranchIcon" remixicon="RiGitBranchLine" />
+            <IconPlaceholder
+              lucide="GitBranchIcon"
+              tabler="IconGitBranch"
+              hugeicons="GitBranchIcon"
+              phosphor="GitBranchIcon"
+              remixicon="RiGitBranchLine"
+            />
           </MarkerIcon>
-          <MarkerContent>
-            View the pull request
-          </MarkerContent>
+          <MarkerContent>View the pull request</MarkerContent>
         </a>
       {/snippet}
     </Marker>
     <Marker>
       {#snippet asChild(props)}
-        <button {...props()} class={props().class} style={props().style} type="button" sx={styles.transitionColorsHoverTex} onclick={() => toast('You clicked the revert button')}>
+        <button
+          {...props()}
+          class={props().class}
+          style={props().style}
+          type="button"
+          sx={styles.transitionColorsHoverTex}
+          onclick={() => toast("You clicked the revert button")}
+        >
           <MarkerIcon>
-            <IconPlaceholder lucide="RotateCcwIcon" tabler="IconRotate" hugeicons="RotateLeft01Icon" phosphor="ArrowCounterClockwiseIcon" remixicon="RiArrowGoBackLine" />
+            <IconPlaceholder
+              lucide="RotateCcwIcon"
+              tabler="IconRotate"
+              hugeicons="RotateLeft01Icon"
+              phosphor="ArrowCounterClockwiseIcon"
+              remixicon="RiArrowGoBackLine"
+            />
           </MarkerIcon>
-          <MarkerContent>
-            Revert this change
-          </MarkerContent>
+          <MarkerContent>Revert this change</MarkerContent>
         </button>
       {/snippet}
     </Marker>

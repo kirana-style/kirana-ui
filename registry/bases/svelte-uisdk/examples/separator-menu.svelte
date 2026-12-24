@@ -67,30 +67,18 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     <div sx={styles.div2}>
-      <span sx={styles.span}>
-        Settings
-      </span>
-      <span sx={styles.span2}>
-        Manage preferences
-      </span>
+      <span sx={styles.span}>Settings</span>
+      <span sx={styles.span2}>Manage preferences</span>
     </div>
     <Separator orientation="vertical" />
     <div sx={styles.div3}>
-      <span sx={styles.span3}>
-        Account
-      </span>
-      <span sx={styles.span4}>
-        Profile & security
-      </span>
+      <span sx={styles.span3}>Account</span>
+      <span sx={styles.span4}>Profile & security</span>
     </div>
     <Separator orientation="vertical" sx={styles.separator} />
     <div sx={styles.div4}>
-      <span sx={styles.span5}>
-        Help
-      </span>
-      <span sx={styles.span6}>
-        Support & docs
-      </span>
+      <span sx={styles.span5}>Help</span>
+      <span sx={styles.span6}>Support & docs</span>
     </div>
   </div>
 </div>

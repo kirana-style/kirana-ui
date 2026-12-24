@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={AvatarFallback} slotName="avatar-fallback" tag="span" {...rest} sx={[avatar.fallback, className as Sx]}>
+<UisdkPart
+  part={AvatarFallback}
+  slotName="avatar-fallback"
+  tag="span"
+  {...rest}
+  sx={[avatar.fallback, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

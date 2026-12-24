@@ -36,7 +36,11 @@
 </script>
 
 <div sx={page.example}>
-  <Select items={rows} virtualized={collection} defaultValue={rows[3_999]!.value}>
+  <Select
+    items={rows}
+    virtualized={collection}
+    defaultValue={rows[3_999]!.value}
+  >
     <SelectTrigger sx={styles.trigger}>
       <SelectValue placeholder="Select an item" />
     </SelectTrigger>

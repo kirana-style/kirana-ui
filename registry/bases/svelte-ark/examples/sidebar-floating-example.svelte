@@ -269,12 +269,8 @@
               <a {...props()} href="#">
                 <Item sx={styles.item} size="xs">
                   <ItemContent>
-                    <ItemTitle sx={styles.itemTitle}>
-                      Documentation
-                    </ItemTitle>
-                    <ItemDescription>
-                      v1.0.0
-                    </ItemDescription>
+                    <ItemTitle sx={styles.itemTitle}>Documentation</ItemTitle>
+                    <ItemDescription>v1.0.0</ItemDescription>
                   </ItemContent>
                 </Item>
               </a>
@@ -291,9 +287,21 @@
               <SidebarMenuItem>
                 <DropdownMenuTrigger>
                   {#snippet asChild(props)}
-                    <SidebarMenuButton {...props()} class={props().class} style={props().style} sx={styles.sidebarMenuButton}>
+                    <SidebarMenuButton
+                      {...props()}
+                      class={props().class}
+                      style={props().style}
+                      sx={styles.sidebarMenuButton}
+                    >
                       {item.title}
-                      <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" sx={styles.icon} />
+                      <IconPlaceholder
+                        lucide="MoreHorizontalIcon"
+                        tabler="IconDots"
+                        hugeicons="MoreHorizontalCircle01Icon"
+                        phosphor="DotsThreeOutlineIcon"
+                        remixicon="RiMoreLine"
+                        sx={styles.icon}
+                      />
                     </SidebarMenuButton>
                   {/snippet}
                 </DropdownMenuTrigger>
@@ -333,9 +341,7 @@
             <form>
               <Field>
                 <SidebarInput type="email" placeholder="Email" />
-                <Button sx={styles.button} size="sm">
-                  Subscribe
-                </Button>
+                <Button sx={styles.button} size="sm">Subscribe</Button>
               </Field>
             </form>
           </CardContent>

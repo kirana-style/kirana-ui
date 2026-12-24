@@ -20,12 +20,20 @@
 </script>
 
 <!-- The show/hide button, in its addon at the field's inline end; it draws its indicator unless given children. -->
-<div data-slot="password-input-addon" data-align="inline-end" sx={inputGroup.addon({ align: "inline-end" })}>
+<div
+  data-slot="password-input-addon"
+  data-align="inline-end"
+  sx={inputGroup.addon({ align: "inline-end" })}
+>
   <PasswordInput.Toggle
     data-slot="password-input-toggle"
     data-size="icon-xs"
     {...rest}
-    sx={[button({ variant: "ghost" }), inputGroup.button({ size: "icon-xs" }), className as Sx]}
+    sx={[
+      button({ variant: "ghost" }),
+      inputGroup.button({ size: "icon-xs" }),
+      className as Sx,
+    ]}
   >
     {#if children}
       {@render children()}

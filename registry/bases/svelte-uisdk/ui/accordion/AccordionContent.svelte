@@ -18,8 +18,16 @@
   } = $props()
 </script>
 
-<UisdkPart part={AccordionPanel} slotName="accordion-content" tag="div" {...rest} sx={[accordion.content, accordion.contentBase]}>
-  <div sx={[accordion.contentInner, accordion.contentInnerBase, className as Sx]}>
+<UisdkPart
+  part={AccordionPanel}
+  slotName="accordion-content"
+  tag="div"
+  {...rest}
+  sx={[accordion.content, accordion.contentBase]}
+>
+  <div
+    sx={[accordion.contentInner, accordion.contentInnerBase, className as Sx]}
+  >
     {@render children?.()}
   </div>
 </UisdkPart>

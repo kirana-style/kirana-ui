@@ -32,13 +32,19 @@
     [attribute: string]: unknown
   } = $props()
 
-  let own = $state<number | number[]>(untrack(() => value ?? defaultValue ?? [min, max]))
+  let own = $state<number | number[]>(
+    untrack(() => value ?? defaultValue ?? [min, max])
+  )
   const current = $derived(value ?? own)
   const change = (next: number | number[]) => {
     own = next
     value = next
     // Undeclared, as on Ark UI: a caller's handler may take the one shape its slider gives.
-    ;(onValueChange as ((details: { value: number | number[] }) => void) | undefined)?.({ value: next })
+    ;(
+      onValueChange as
+        | ((details: { value: number | number[] }) => void)
+        | undefined
+    )?.({ value: next })
   }
   // The thumbs counted as React's: one per value of a list, and for one number upstream's
   // `[min, max]`, both drawing it.

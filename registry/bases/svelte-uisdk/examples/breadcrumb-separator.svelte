@@ -17,31 +17,37 @@
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="/">
-              Home
-            </a>
+            <a {...props()} href="/">Home</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
-        <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+        <IconPlaceholder
+          lucide="DotIcon"
+          tabler="IconPoint"
+          hugeicons="DotIcon"
+          phosphor="DotIcon"
+          remixicon="RiCheckboxBlankCircleFill"
+        />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
         <BreadcrumbLink>
           {#snippet asChild(props)}
-            <a {...props()} href="/components">
-              Components
-            </a>
+            <a {...props()} href="/components">Components</a>
           {/snippet}
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
-        <IconPlaceholder lucide="DotIcon" tabler="IconPoint" hugeicons="DotIcon" phosphor="DotIcon" remixicon="RiCheckboxBlankCircleFill" />
+        <IconPlaceholder
+          lucide="DotIcon"
+          tabler="IconPoint"
+          hugeicons="DotIcon"
+          phosphor="DotIcon"
+          remixicon="RiCheckboxBlankCircleFill"
+        />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
-        <BreadcrumbPage>
-          Breadcrumb
-        </BreadcrumbPage>
+        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

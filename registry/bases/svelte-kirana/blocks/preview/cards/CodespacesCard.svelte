@@ -195,29 +195,27 @@
   <CardContent>
     <Tabs defaultValue="codespaces">
       <TabsList sx={styles.tabsList}>
-        <TabsTrigger value="codespaces">
-          Codespaces
-        </TabsTrigger>
-        <TabsTrigger value="local">
-          Local
-        </TabsTrigger>
+        <TabsTrigger value="codespaces">Codespaces</TabsTrigger>
+        <TabsTrigger value="local">Local</TabsTrigger>
       </TabsList>
       <TabsContent value="codespaces">
         <Item size="sm" sx={styles.item}>
           <ItemContent>
-            <ItemTitle>
-              Codespaces
-            </ItemTitle>
-            <ItemDescription>
-              Your workspaces in the cloud
-            </ItemDescription>
+            <ItemTitle>Codespaces</ItemTitle>
+            <ItemDescription>Your workspaces in the cloud</ItemDescription>
           </ItemContent>
           <ItemActions>
             <Tooltip>
               <TooltipTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                    <IconPlaceholder
+                      lucide="PlusIcon"
+                      tabler="IconPlus"
+                      hugeicons="PlusSignIcon"
+                      phosphor="PlusIcon"
+                      remixicon="RiAddLine"
+                    />
                   </Button>
                 {/snippet}
               </TooltipTrigger>
@@ -229,37 +227,79 @@
               <DropdownMenuTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon-sm">
-                    <IconPlaceholder lucide="MoreHorizontalIcon" tabler="IconDots" hugeicons="MoreHorizontalCircle01Icon" phosphor="DotsThreeOutlineIcon" remixicon="RiMoreLine" />
+                    <IconPlaceholder
+                      lucide="MoreHorizontalIcon"
+                      tabler="IconDots"
+                      hugeicons="MoreHorizontalCircle01Icon"
+                      phosphor="DotsThreeOutlineIcon"
+                      remixicon="RiMoreLine"
+                    />
                   </Button>
                 {/snippet}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sx={styles.dropdownMenuContent}>
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                    <IconPlaceholder
+                      lucide="PlusIcon"
+                      tabler="IconPlus"
+                      hugeicons="PlusSignIcon"
+                      phosphor="PlusIcon"
+                      remixicon="RiAddLine"
+                    />
                     New with options...
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ContainerIcon" tabler="IconBox" hugeicons="CubeIcon" phosphor="CubeIcon" remixicon="RiBox1Line" />
+                    <IconPlaceholder
+                      lucide="ContainerIcon"
+                      tabler="IconBox"
+                      hugeicons="CubeIcon"
+                      phosphor="CubeIcon"
+                      remixicon="RiBox1Line"
+                    />
                     Configure container
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ZapIcon" tabler="IconBolt" hugeicons="ZapIcon" phosphor="LightningIcon" remixicon="RiFlashlightLine" />
+                    <IconPlaceholder
+                      lucide="ZapIcon"
+                      tabler="IconBolt"
+                      hugeicons="ZapIcon"
+                      phosphor="LightningIcon"
+                      remixicon="RiFlashlightLine"
+                    />
                     Set up prebuilds
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ServerIcon" tabler="IconServer" hugeicons="ServerStackIcon" phosphor="HardDrivesIcon" remixicon="RiHardDriveLine" />
+                    <IconPlaceholder
+                      lucide="ServerIcon"
+                      tabler="IconServer"
+                      hugeicons="ServerStackIcon"
+                      phosphor="HardDrivesIcon"
+                      remixicon="RiHardDriveLine"
+                    />
                     Manage codespaces
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="ShareIcon" tabler="IconShare2" hugeicons="Share03Icon" phosphor="ShareIcon" remixicon="RiShareLine" />
+                    <IconPlaceholder
+                      lucide="ShareIcon"
+                      tabler="IconShare2"
+                      hugeicons="Share03Icon"
+                      phosphor="ShareIcon"
+                      remixicon="RiShareLine"
+                    />
                     Share deep link
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+                    <IconPlaceholder
+                      lucide="InfoIcon"
+                      tabler="IconInfoCircle"
+                      hugeicons="AlertCircleIcon"
+                      phosphor="InfoIcon"
+                      remixicon="RiInformationLine"
+                    />
                     What are codespaces?
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -271,17 +311,25 @@
         <Empty sx={styles.empty}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <IconPlaceholder lucide="ServerIcon" tabler="IconServer" hugeicons="ServerStackIcon" phosphor="HardDrivesIcon" remixicon="RiHardDriveLine" />
+              <IconPlaceholder
+                lucide="ServerIcon"
+                tabler="IconServer"
+                hugeicons="ServerStackIcon"
+                phosphor="HardDrivesIcon"
+                remixicon="RiHardDriveLine"
+              />
             </EmptyMedia>
-            <EmptyTitle>
-              No codespaces
-            </EmptyTitle>
+            <EmptyTitle>No codespaces</EmptyTitle>
             <EmptyDescription>
               You don't have any codespaces with this repository checked out
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button size="sm" onclick={createCodespace} disabled={isCreatingCodespace}>
+            <Button
+              size="sm"
+              onclick={createCodespace}
+              disabled={isCreatingCodespace}
+            >
               {#if isCreatingCodespace}
                 <Spinner data-icon="inline-start" />
               {:else}
@@ -289,17 +337,13 @@
               {/if}
               Create Codespace
             </Button>
-            <a href="#learn-more" sx={styles.a}>
-              Learn more about codespaces
-            </a>
+            <a href="#learn-more" sx={styles.a}>Learn more about codespaces</a>
           </EmptyContent>
         </Empty>
         <Separator sx={styles.separator2} />
         <div sx={styles.div}>
           Codespace usage for this repository is paid for by
-          <span sx={styles.span}>
-            shadcn
-          </span>
+          <span sx={styles.span}>shadcn</span>
           .
         </div>
       </TabsContent>
@@ -307,7 +351,14 @@
         <Item size="sm" sx={styles.item2}>
           <ItemContent>
             <ItemTitle sx={styles.itemTitle}>
-              <IconPlaceholder lucide="TerminalIcon" tabler="IconTerminal" hugeicons="ComputerTerminal01Icon" phosphor="TerminalIcon" remixicon="RiTerminalBoxLine" sx={styles.icon} />
+              <IconPlaceholder
+                lucide="TerminalIcon"
+                tabler="IconTerminal"
+                hugeicons="ComputerTerminal01Icon"
+                phosphor="TerminalIcon"
+                remixicon="RiTerminalBoxLine"
+                sx={styles.icon}
+              />
               Clone
             </ItemTitle>
           </ItemContent>
@@ -316,7 +367,13 @@
               <TooltipTrigger>
                 {#snippet asChild(props)}
                   <Button {...props()} variant="ghost" size="icon">
-                    <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+                    <IconPlaceholder
+                      lucide="InfoIcon"
+                      tabler="IconInfoCircle"
+                      hugeicons="AlertCircleIcon"
+                      phosphor="InfoIcon"
+                      remixicon="RiInformationLine"
+                    />
                   </Button>
                 {/snippet}
               </TooltipTrigger>
@@ -328,15 +385,9 @@
         </Item>
         <Tabs defaultValue="https">
           <TabsList variant="line" sx={styles.tabsList2}>
-            <TabsTrigger value="https">
-              HTTPS
-            </TabsTrigger>
-            <TabsTrigger value="ssh">
-              SSH
-            </TabsTrigger>
-            <TabsTrigger value="cli">
-              GitHub CLI
-            </TabsTrigger>
+            <TabsTrigger value="https">HTTPS</TabsTrigger>
+            <TabsTrigger value="ssh">SSH</TabsTrigger>
+            <TabsTrigger value="cli">GitHub CLI</TabsTrigger>
           </TabsList>
           <div sx={styles.div2}>
             <TabsContent value="https">
@@ -347,14 +398,22 @@
                 <InputGroup>
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton variant="ghost" size="icon-xs">
-                      <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+                      <IconPlaceholder
+                        lucide="CopyIcon"
+                        tabler="IconCopy"
+                        hugeicons="Copy01Icon"
+                        phosphor="CopyIcon"
+                        remixicon="RiFileCopyLine"
+                      />
                     </InputGroupButton>
                   </InputGroupAddon>
-                  <InputGroupInput id="https-url" defaultValue="https://github.com/shadcn-ui/ui.git" readonly />
+                  <InputGroupInput
+                    id="https-url"
+                    defaultValue="https://github.com/shadcn-ui/ui.git"
+                    readonly
+                  />
                 </InputGroup>
-                <FieldDescription>
-                  Clone using the web URL.
-                </FieldDescription>
+                <FieldDescription>Clone using the web URL.</FieldDescription>
               </Field>
             </TabsContent>
             <TabsContent value="ssh">
@@ -365,10 +424,20 @@
                 <InputGroup>
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton variant="ghost" size="icon-xs">
-                      <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+                      <IconPlaceholder
+                        lucide="CopyIcon"
+                        tabler="IconCopy"
+                        hugeicons="Copy01Icon"
+                        phosphor="CopyIcon"
+                        remixicon="RiFileCopyLine"
+                      />
                     </InputGroupButton>
                   </InputGroupAddon>
-                  <InputGroupInput id="ssh-url" defaultValue="git@github.com:shadcn-ui/ui.git" readonly />
+                  <InputGroupInput
+                    id="ssh-url"
+                    defaultValue="git@github.com:shadcn-ui/ui.git"
+                    readonly
+                  />
                 </InputGroup>
                 <FieldDescription>
                   Use a password-protected SSH key.
@@ -383,16 +452,24 @@
                 <InputGroup>
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton variant="ghost" size="icon-xs">
-                      <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+                      <IconPlaceholder
+                        lucide="CopyIcon"
+                        tabler="IconCopy"
+                        hugeicons="Copy01Icon"
+                        phosphor="CopyIcon"
+                        remixicon="RiFileCopyLine"
+                      />
                     </InputGroupButton>
                   </InputGroupAddon>
-                  <InputGroupInput id="cli-command" defaultValue="gh repo clone shadcn-ui/ui" readonly />
+                  <InputGroupInput
+                    id="cli-command"
+                    defaultValue="gh repo clone shadcn-ui/ui"
+                    readonly
+                  />
                 </InputGroup>
                 <FieldDescription>
                   Work fast with our official CLI.
-                  <a href="#learn-more">
-                    Learn more
-                  </a>
+                  <a href="#learn-more">Learn more</a>
                 </FieldDescription>
               </Field>
             </TabsContent>
@@ -401,11 +478,25 @@
         <Separator sx={styles.separator3} />
         <div sx={styles.div3}>
           <Button variant="ghost" size="sm" sx={styles.button}>
-            <IconPlaceholder lucide="MonitorIcon" tabler="IconDeviceDesktop" hugeicons="ComputerIcon" phosphor="MonitorIcon" remixicon="RiComputerLine" data-icon="inline-start" />
+            <IconPlaceholder
+              lucide="MonitorIcon"
+              tabler="IconDeviceDesktop"
+              hugeicons="ComputerIcon"
+              phosphor="MonitorIcon"
+              remixicon="RiComputerLine"
+              data-icon="inline-start"
+            />
             Open with GitHub Desktop
           </Button>
           <Button variant="ghost" size="sm" sx={styles.button2}>
-            <IconPlaceholder lucide="DownloadIcon" tabler="IconDownload" hugeicons="DownloadIcon" phosphor="DownloadIcon" remixicon="RiDownloadLine" data-icon="inline-start" />
+            <IconPlaceholder
+              lucide="DownloadIcon"
+              tabler="IconDownload"
+              hugeicons="DownloadIcon"
+              phosphor="DownloadIcon"
+              remixicon="RiDownloadLine"
+              data-icon="inline-start"
+            />
             Download ZIP
           </Button>
         </div>

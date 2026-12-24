@@ -9,7 +9,8 @@
   import { accordion } from "../../../../styles/accordion.styles"
 
   let {
-    value, asChild,
+    value,
+    asChild,
     class: className,
     children,
     ...rest
@@ -24,6 +25,12 @@
   // Ark's required `value` is declared here and passed on, so a project's type checker sees it.
 </script>
 
-<AccordionItem {...(asChild === undefined ? {} : { asChild })} data-slot="accordion-item" value={value} {...rest} sx={[accordion.item, className as Sx]}>
+<AccordionItem
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="accordion-item"
+  {value}
+  {...rest}
+  sx={[accordion.item, className as Sx]}
+>
   {@render children?.()}
 </AccordionItem>

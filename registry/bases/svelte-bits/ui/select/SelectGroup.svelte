@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Select.Group data-slot="select-group" {...rest} sx={[select.group, className as Sx]}>
+<Select.Group
+  data-slot="select-group"
+  {...rest}
+  sx={[select.group, className as Sx]}
+>
   {@render children?.()}
 </Select.Group>

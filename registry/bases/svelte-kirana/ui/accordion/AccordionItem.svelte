@@ -20,6 +20,11 @@
   } = $props()
 </script>
 
-<Accordion.Item data-slot="accordion-item" {value} {...rest} sx={[accordion.item, className as Sx]}>
+<Accordion.Item
+  data-slot="accordion-item"
+  {value}
+  {...rest}
+  sx={[accordion.item, className as Sx]}
+>
   {@render children?.()}
 </Accordion.Item>

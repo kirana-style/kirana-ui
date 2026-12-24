@@ -196,8 +196,21 @@
             <Tooltip>
               <TooltipTrigger>
                 {#snippet asChild(props)}
-                  <Button {...props()} variant="outline" size="icon" aria-label="Reset conversation" onclick={() => (conversation.messages = initialMessages)} disabled={isBusy}>
-                    <IconPlaceholder lucide="RotateCwIcon" tabler="IconRotateClockwise2" hugeicons="Rotate01Icon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+                  <Button
+                    {...props()}
+                    variant="outline"
+                    size="icon"
+                    aria-label="Reset conversation"
+                    onclick={() => (conversation.messages = initialMessages)}
+                    disabled={isBusy}
+                  >
+                    <IconPlaceholder
+                      lucide="RotateCwIcon"
+                      tabler="IconRotateClockwise2"
+                      hugeicons="Rotate01Icon"
+                      phosphor="ArrowClockwiseIcon"
+                      remixicon="RiRefreshLine"
+                    />
                   </Button>
                 {/snippet}
               </TooltipTrigger>
@@ -212,7 +225,13 @@
             <Empty sx={styles.empty}>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <IconPlaceholder lucide="MessageCircleDashedIcon" tabler="IconMessageCircle" hugeicons="BubbleChatIcon" phosphor="ChatCircleDotsIcon" remixicon="RiChat3Line" />
+                  <IconPlaceholder
+                    lucide="MessageCircleDashedIcon"
+                    tabler="IconMessageCircle"
+                    hugeicons="BubbleChatIcon"
+                    phosphor="ChatCircleDotsIcon"
+                    remixicon="RiChat3Line"
+                  />
                 </EmptyMedia>
                 <EmptyTitle>Morning, kirana!</EmptyTitle>
                 <EmptyDescription>
@@ -224,9 +243,15 @@
           {:else}
             <MessageScroller>
               <MessageScrollerViewport>
-                <MessageScrollerContent aria-busy={isBusy} sx={styles.messageScrollerContent}>
+                <MessageScrollerContent
+                  aria-busy={isBusy}
+                  sx={styles.messageScrollerContent}
+                >
                   {#each conversation.messages as message (message.id)}
-                    <MessageAnimated {message} scrollAnchor={message.role === "user"} />
+                    <MessageAnimated
+                      {message}
+                      scrollAnchor={message.role === "user"}
+                    />
                   {/each}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
@@ -252,33 +277,87 @@
                 <DropdownMenu>
                   <DropdownMenuTrigger>
                     {#snippet asChild(props)}
-                      <InputGroupButton {...props()} class={props().class} style={props().style} aria-label="Add files" type="button" size="icon-sm" variant="outline">
-                        <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+                      <InputGroupButton
+                        {...props()}
+                        class={props().class}
+                        style={props().style}
+                        aria-label="Add files"
+                        type="button"
+                        size="icon-sm"
+                        variant="outline"
+                      >
+                        <IconPlaceholder
+                          lucide="PlusIcon"
+                          tabler="IconPlus"
+                          hugeicons="PlusSignIcon"
+                          phosphor="PlusIcon"
+                          remixicon="RiAddLine"
+                        />
                       </InputGroupButton>
                     {/snippet}
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" side="top" sx={styles.dropdownMenuContent}>
+                  <DropdownMenuContent
+                    align="start"
+                    side="top"
+                    sx={styles.dropdownMenuContent}
+                  >
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="PaperclipIcon" tabler="IconPaperclip" hugeicons="AttachmentIcon" phosphor="PaperclipIcon" remixicon="RiAttachmentLine" />
+                      <IconPlaceholder
+                        lucide="PaperclipIcon"
+                        tabler="IconPaperclip"
+                        hugeicons="AttachmentIcon"
+                        phosphor="PaperclipIcon"
+                        remixicon="RiAttachmentLine"
+                      />
                       Add Photos & Files
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="ImageIcon" tabler="IconPhoto" hugeicons="ImageIcon" phosphor="ImageIcon" remixicon="RiImageLine" />
+                      <IconPlaceholder
+                        lucide="ImageIcon"
+                        tabler="IconPhoto"
+                        hugeicons="ImageIcon"
+                        phosphor="ImageIcon"
+                        remixicon="RiImageLine"
+                      />
                       Create Image
                     </DropdownMenuItem>
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="TelescopeIcon" tabler="IconTelescope" hugeicons="Telescope01Icon" phosphor="BinocularsIcon" remixicon="RiSearchEyeLine" />
+                      <IconPlaceholder
+                        lucide="TelescopeIcon"
+                        tabler="IconTelescope"
+                        hugeicons="Telescope01Icon"
+                        phosphor="BinocularsIcon"
+                        remixicon="RiSearchEyeLine"
+                      />
                       Deep Research
                     </DropdownMenuItem>
                     <DropdownMenuItem>
-                      <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                      <IconPlaceholder
+                        lucide="GlobeIcon"
+                        tabler="IconGlobe"
+                        hugeicons="Globe02Icon"
+                        phosphor="GlobeIcon"
+                        remixicon="RiGlobeLine"
+                      />
                       Web Search
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!nextMessage || isBusy} sx={styles.inputGroupButton}>
-                  <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+                <InputGroupButton
+                  type="submit"
+                  variant="default"
+                  size="icon-sm"
+                  disabled={!nextMessage || isBusy}
+                  sx={styles.inputGroupButton}
+                >
+                  <IconPlaceholder
+                    lucide="ArrowUpIcon"
+                    tabler="IconArrowUp"
+                    hugeicons="ArrowUp02Icon"
+                    phosphor="ArrowUpIcon"
+                    remixicon="RiArrowUpLine"
+                  />
                   <span sx={styles.span3}>Send</span>
                 </InputGroupButton>
               </InputGroupAddon>

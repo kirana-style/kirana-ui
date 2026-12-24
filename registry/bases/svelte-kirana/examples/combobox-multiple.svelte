@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { css } from "@kirana-style/core"
   import {
     Combobox,
@@ -14,7 +13,6 @@
   } from "../ui/combobox"
   import { containerSize } from "../../../core/scales"
   import { page } from "../../../styles/page.styles"
-
 
   const styles = {
     wFullMaxWXs: css({
@@ -33,12 +31,17 @@
 </script>
 
 <div sx={page.example}>
-  <Combobox multiple autoHighlight items={frameworks} defaultValue={[frameworks[0]]}>
+  <Combobox
+    multiple
+    autoHighlight
+    items={frameworks}
+    defaultValue={[frameworks[0]]}
+  >
     <ComboboxChips sx={styles.wFullMaxWXs}>
       <ComboboxValue>
         {#snippet children(values)}
           {#each values as value (value)}
-            <ComboboxChip value={value}>
+            <ComboboxChip {value}>
               {value}
             </ComboboxChip>
           {/each}
@@ -47,9 +50,7 @@
       </ComboboxValue>
     </ComboboxChips>
     <ComboboxContent>
-      <ComboboxEmpty>
-        No items found.
-      </ComboboxEmpty>
+      <ComboboxEmpty>No items found.</ComboboxEmpty>
       <ComboboxList>
         {#snippet children({ item })}
           <ComboboxItem value={item}>

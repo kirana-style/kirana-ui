@@ -89,7 +89,14 @@
         {#snippet asChild(props)}
           <a {...props()} href="#">
             <ItemMedia>
-              <IconPlaceholder lucide="BadgeCheckIcon" tabler="IconRosetteDiscountCheck" hugeicons="CheckmarkBadgeIcon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={styles.icon} />
+              <IconPlaceholder
+                lucide="BadgeCheckIcon"
+                tabler="IconRosetteDiscountCheck"
+                hugeicons="CheckmarkBadgeIcon"
+                phosphor="CheckCircleIcon"
+                remixicon="RiCheckboxCircleLine"
+                sx={styles.icon}
+              />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>
@@ -97,7 +104,14 @@
               </ItemTitle>
             </ItemContent>
             <ItemActions>
-              <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon2} />
+              <IconPlaceholder
+                lucide="ChevronRightIcon"
+                tabler="IconChevronRight"
+                hugeicons="ArrowRight01Icon"
+                phosphor="CaretRightIcon"
+                remixicon="RiArrowRightSLine"
+                sx={styles.icon2}
+              />
             </ItemActions>
           </a>
         {/snippet}

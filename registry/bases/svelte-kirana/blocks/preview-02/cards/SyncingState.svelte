@@ -30,17 +30,14 @@
         <EmptyMedia variant="icon">
           <Spinner />
         </EmptyMedia>
-        <EmptyTitle>
-          Syncing your accounts
-        </EmptyTitle>
+        <EmptyTitle>Syncing your accounts</EmptyTitle>
         <EmptyDescription>
-          We're pulling in your latest transactions. This usually takes a few seconds.
+          We're pulling in your latest transactions. This usually takes a few
+          seconds.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline">
-          Cancel
-        </Button>
+        <Button variant="outline">Cancel</Button>
       </EmptyContent>
     </Empty>
   </CardContent>

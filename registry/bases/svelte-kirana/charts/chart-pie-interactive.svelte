@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { css } from "@kirana-style/core"
   import { defineChart } from "@tanstack/charts"
   import { decorative } from "@tanstack/charts/mark/decorative"
@@ -28,7 +27,6 @@
     SelectTrigger,
     SelectValue,
   } from "../ui/select"
-
 
   const styles = {
     card: css({ display: "flex", flexDirection: "column" }),
@@ -209,24 +207,27 @@
 <Card sx={styles.card}>
   <CardHeader sx={styles.header}>
     <div sx={styles.title}>
-      <CardTitle>
-        Pie Chart - Interactive
-      </CardTitle>
-      <CardDescription>
-        January - June 2024
-      </CardDescription>
+      <CardTitle>Pie Chart - Interactive</CardTitle>
+      <CardDescription>January - June 2024</CardDescription>
     </div>
-    <Select items={
-          months.map((month) => ({
-            value: month,
-            label: chartConfig[month].label,
-          }))
-        } value={activeMonth} onValueChange={(details: { value: typeof activeMonth }) => (activeMonth = details.value)}>
+    <Select
+      items={months.map((month) => ({
+        value: month,
+        label: chartConfig[month].label,
+      }))}
+      value={activeMonth}
+      onValueChange={(details: { value: typeof activeMonth }) =>
+        (activeMonth = details.value)
+      }
+    >
       <SelectTrigger sx={styles.trigger} aria-label="Select a value">
         <SelectValue placeholder="Select month">
           {#snippet children({ value })}
             <div sx={styles.option}>
-              <span sx={styles.swatch} style:background-color={chartConfig[value[0] as Month].color}></span>
+              <span
+                sx={styles.swatch}
+                style:background-color={chartConfig[value[0] as Month].color}
+              ></span>
               {chartConfig[value[0] as Month].label}
             </div>
           {/snippet}
@@ -236,7 +237,10 @@
         {#each months as month (month)}
           <SelectItem value={month} sx={styles.selectItem}>
             <div sx={styles.option}>
-              <span sx={styles.swatch} style:background-color={chartConfig[month].color}></span>
+              <span
+                sx={styles.swatch}
+                style:background-color={chartConfig[month].color}
+              ></span>
               {chartConfig[month].label}
             </div>
           </SelectItem>
@@ -245,7 +249,14 @@
     </Select>
   </CardHeader>
   <CardContent sx={styles.content}>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Desktop visitors by month, January to May 2024" initialWidth={300} aspectRatio={1} sx={styles.chart}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Desktop visitors by month, January to May 2024"
+      initialWidth={300}
+      aspectRatio={1}
+      sx={styles.chart}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel nameKey="month" />
       {/snippet}

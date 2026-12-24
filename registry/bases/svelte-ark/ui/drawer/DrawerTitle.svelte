@@ -21,6 +21,11 @@
   } = $props()
 </script>
 
-<DrawerTitle {...(asChild === undefined ? {} : { asChild })} data-slot="drawer-title" {...rest} sx={[drawer.title, className as Sx]}>
+<DrawerTitle
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="drawer-title"
+  {...rest}
+  sx={[drawer.title, className as Sx]}
+>
   {@render children?.()}
 </DrawerTitle>

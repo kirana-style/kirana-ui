@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import { useCopyToClipboard } from "../../../lib/svelte/use-copy-to-clipboard.svelte"
   import IconPlaceholder from "../../../icons/IconPlaceholder.svelte"
   import { css } from "@kirana-style/core"
@@ -59,11 +58,30 @@
     <InputGroup>
       <InputGroupInput placeholder="https://x.com/shadcn" readonly />
       <InputGroupAddon align="inline-end">
-        <InputGroupButton aria-label="Copy" title="Copy" size="icon-xs" onclick={() => { clipboard.copyToClipboard('https://x.com/shadcn') }}>
+        <InputGroupButton
+          aria-label="Copy"
+          title="Copy"
+          size="icon-xs"
+          onclick={() => {
+            clipboard.copyToClipboard("https://x.com/shadcn")
+          }}
+        >
           {#if clipboard.isCopied}
-            <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+            <IconPlaceholder
+              lucide="CheckIcon"
+              tabler="IconCheck"
+              hugeicons="Tick02Icon"
+              phosphor="CheckIcon"
+              remixicon="RiCheckLine"
+            />
           {:else}
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
           {/if}
         </InputGroupButton>
       </InputGroupAddon>
@@ -74,18 +92,20 @@
           {#snippet asChild(props)}
             <InputGroupAddon {...props()}>
               <InputGroupButton variant="secondary" size="icon-xs">
-                <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="AlertCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" />
+                <IconPlaceholder
+                  lucide="InfoIcon"
+                  tabler="IconInfoCircle"
+                  hugeicons="AlertCircleIcon"
+                  phosphor="InfoIcon"
+                  remixicon="RiInformationLine"
+                />
               </InputGroupButton>
             </InputGroupAddon>
           {/snippet}
         </PopoverTrigger>
         <PopoverContent align="start" sx={styles.flexFlexColGap1RoundedXl}>
-          <p sx={styles.medium}>
-            Your connection is not secure.
-          </p>
-          <p>
-            You should not enter any sensitive information on this site.
-          </p>
+          <p sx={styles.medium}>Your connection is not secure.</p>
+          <p>You should not enter any sensitive information on this site.</p>
         </PopoverContent>
       </Popover>
       <InputGroupAddon sx={styles.pl15TextMutedForeground}>
@@ -93,17 +113,28 @@
       </InputGroupAddon>
       <InputGroupInput id="input-secure-19" />
       <InputGroupAddon align="inline-end">
-        <InputGroupButton onclick={() => { isFavorite = !isFavorite }} size="icon-xs">
-          <IconPlaceholder lucide="StarIcon" tabler="IconStar" hugeicons="StarIcon" phosphor="StarIcon" remixicon="RiStarLine" data-favorite={isFavorite} sx={styles.dataFavoriteTrueFillBlue} />
+        <InputGroupButton
+          onclick={() => {
+            isFavorite = !isFavorite
+          }}
+          size="icon-xs"
+        >
+          <IconPlaceholder
+            lucide="StarIcon"
+            tabler="IconStar"
+            hugeicons="StarIcon"
+            phosphor="StarIcon"
+            remixicon="RiStarLine"
+            data-favorite={isFavorite}
+            sx={styles.dataFavoriteTrueFillBlue}
+          />
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
     <InputGroup>
       <InputGroupInput placeholder="Type to search..." />
       <InputGroupAddon align="inline-end">
-        <InputGroupButton variant="secondary">
-          Search
-        </InputGroupButton>
+        <InputGroupButton variant="secondary">Search</InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
   </div>

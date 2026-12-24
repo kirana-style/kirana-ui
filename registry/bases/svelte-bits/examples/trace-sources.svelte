@@ -40,11 +40,15 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+            <IconPlaceholder
+              lucide="GlobeIcon"
+              tabler="IconGlobe"
+              hugeicons="Globe02Icon"
+              phosphor="GlobeIcon"
+              remixicon="RiGlobeLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            Used {sources.length} sources
-          </TraceTitle>
+          <TraceTitle>Used {sources.length} sources</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
@@ -53,16 +57,26 @@
             <a href={source.href} target="_blank" rel="noreferrer">
               <TraceLine>
                 <TraceIcon>
-                  <IconPlaceholder lucide="GlobeIcon" tabler="IconGlobe" hugeicons="Globe02Icon" phosphor="GlobeIcon" remixicon="RiGlobeLine" />
+                  <IconPlaceholder
+                    lucide="GlobeIcon"
+                    tabler="IconGlobe"
+                    hugeicons="Globe02Icon"
+                    phosphor="GlobeIcon"
+                    remixicon="RiGlobeLine"
+                  />
                 </TraceIcon>
                 <TraceTitle>
                   {source.title}
-                  <span sx={visuallyHidden}>
-                    (opens in a new tab)
-                  </span>
+                  <span sx={visuallyHidden}>(opens in a new tab)</span>
                 </TraceTitle>
                 <TraceIcon>
-                  <IconPlaceholder lucide="ArrowUpRightIcon" tabler="IconArrowUpRight" hugeicons="ArrowUpRightIcon" phosphor="ArrowUpRightIcon" remixicon="RiArrowRightUpLine" />
+                  <IconPlaceholder
+                    lucide="ArrowUpRightIcon"
+                    tabler="IconArrowUpRight"
+                    hugeicons="ArrowUpRightIcon"
+                    phosphor="ArrowUpRightIcon"
+                    remixicon="RiArrowRightUpLine"
+                  />
                 </TraceIcon>
               </TraceLine>
             </a>

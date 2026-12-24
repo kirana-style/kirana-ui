@@ -26,7 +26,12 @@
 </script>
 
 <!-- ui-sdk's close, drawn as the registry's Button. -->
-<UisdkPart part={AlertDialogClose} slotName="alert-dialog-cancel" tag="button" {...rest}>
+<UisdkPart
+  part={AlertDialogClose}
+  slotName="alert-dialog-cancel"
+  tag="button"
+  {...rest}
+>
   {#snippet asChild(props)}
     <Button {...props()} {variant} {size} sx={className as Sx}>
       {@render children?.()}

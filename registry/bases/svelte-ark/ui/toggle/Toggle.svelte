@@ -9,7 +9,9 @@
   import { toggle, toggleScope } from "../../../../styles/toggle.styles"
 
   let {
-    variant = "default", size = "default", asChild,
+    variant = "default",
+    size = "default",
+    asChild,
     class: className,
     children,
     ...rest
@@ -25,6 +27,11 @@
   type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 </script>
 
-<ToggleRoot {...(asChild === undefined ? {} : { asChild })} data-slot="toggle" {...rest} sx={[toggleScope.anchor, toggle({ variant, size }), className as Sx]}>
+<ToggleRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="toggle"
+  {...rest}
+  sx={[toggleScope.anchor, toggle({ variant, size }), className as Sx]}
+>
   {@render children?.()}
 </ToggleRoot>

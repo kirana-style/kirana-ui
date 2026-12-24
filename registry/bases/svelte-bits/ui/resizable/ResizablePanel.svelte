@@ -22,7 +22,9 @@
   } = $props()
 
   const group = getContext<PanelsContext | undefined>(PANELS)
-  const index = $derived(group?.panels().findIndex((panel) => panel.id === id) ?? -1)
+  const index = $derived(
+    group?.panels().findIndex((panel) => panel.id === id) ?? -1
+  )
   const entry = $derived(group?.panels()[index])
   const defaultSize = $derived(group?.defaultSize()?.[index])
 </script>
@@ -31,9 +33,9 @@
   data-slot="resizable-panel"
   {id}
   order={index}
-  {...(defaultSize === undefined ? {} : { defaultSize })}
-  {...(entry?.minSize === undefined ? {} : { minSize: entry.minSize })}
-  {...(entry?.maxSize === undefined ? {} : { maxSize: entry.maxSize })}
+  {...defaultSize === undefined ? {} : { defaultSize }}
+  {...entry?.minSize === undefined ? {} : { minSize: entry.minSize }}
+  {...entry?.maxSize === undefined ? {} : { maxSize: entry.maxSize }}
   {...rest}
   sx={className as Sx}
 >

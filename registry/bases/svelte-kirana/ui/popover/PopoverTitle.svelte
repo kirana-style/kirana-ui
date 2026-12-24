@@ -27,6 +27,12 @@
   {@render asChild?.(propsFn(props))}
 {/snippet}
 
-<Primitive as="h2" child={asChild && composed} data-slot="popover-title" {...rest} sx={[popover.title, className as Sx]}>
+<Primitive
+  as="h2"
+  child={asChild && composed}
+  data-slot="popover-title"
+  {...rest}
+  sx={[popover.title, className as Sx]}
+>
   {@render children?.()}
 </Primitive>

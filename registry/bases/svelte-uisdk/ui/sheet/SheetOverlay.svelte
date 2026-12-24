@@ -18,6 +18,12 @@
   } = $props()
 </script>
 
-<UisdkPart part={DialogBackdrop} slotName="sheet-overlay" tag="div" {...rest} sx={[sheet.overlay, className as Sx]}>
+<UisdkPart
+  part={DialogBackdrop}
+  slotName="sheet-overlay"
+  tag="div"
+  {...rest}
+  sx={[sheet.overlay, className as Sx]}
+>
   {@render children?.()}
 </UisdkPart>

@@ -22,9 +22,26 @@
 
 <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
   <InputGroup sx={command.inputGroup}>
-    <UisdkPart part={CommandInput} slotName="command-input" tag="input" cmdk-input autocomplete="off" autocorrect="off" spellcheck="false" {...rest} sx={[command.input, className as Sx]} />
-    <InputGroupAddon >
-      <IconPlaceholder lucide="SearchIcon" tabler="IconSearch" hugeicons="SearchIcon" phosphor="MagnifyingGlassIcon" remixicon="RiSearchLine" sx={command.inputIcon} />
+    <UisdkPart
+      part={CommandInput}
+      slotName="command-input"
+      tag="input"
+      cmdk-input
+      autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+      {...rest}
+      sx={[command.input, className as Sx]}
+    />
+    <InputGroupAddon>
+      <IconPlaceholder
+        lucide="SearchIcon"
+        tabler="IconSearch"
+        hugeicons="SearchIcon"
+        phosphor="MagnifyingGlassIcon"
+        remixicon="RiSearchLine"
+        sx={command.inputIcon}
+      />
     </InputGroupAddon>
   </InputGroup>
 </div>

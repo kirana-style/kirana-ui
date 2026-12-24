@@ -23,7 +23,13 @@
 
 <div sx={page.example}>
   <div sx={styles.row}>
-    <Rating size="sm" allowHalf readOnly value={4.5} aria-label="Average rating" />
+    <Rating
+      size="sm"
+      allowHalf
+      readOnly
+      value={4.5}
+      aria-label="Average rating"
+    />
     <span sx={styles.score}>4.5</span>
     <span sx={styles.count}>(128 reviews)</span>
   </div>

@@ -24,7 +24,14 @@
     {#if !state().loaded}
       <AvatarFallback>
         {#snippet asChild(props)}
-          <span {...props()} class={props().class} style={props().style} data-slot="avatar-fallback" {...rest} sx={[avatar.fallback, className as Sx]}>
+          <span
+            {...props()}
+            class={props().class}
+            style={props().style}
+            data-slot="avatar-fallback"
+            {...rest}
+            sx={[avatar.fallback, className as Sx]}
+          >
             {@render children?.()}
           </span>
         {/snippet}

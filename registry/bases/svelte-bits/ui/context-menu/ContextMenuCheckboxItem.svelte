@@ -49,11 +49,29 @@
   }
 </script>
 
-<ContextMenu.CheckboxItem data-slot="context-menu-checkbox-item" bind:checked={get, set} {closeOnSelect} data-inset={inset || undefined} {...rest} sx={[menuRowBase, menuCheckableRowPadding, contextMenu.checkableRow, className as Sx]}>
+<ContextMenu.CheckboxItem
+  data-slot="context-menu-checkbox-item"
+  bind:checked={get, set}
+  {closeOnSelect}
+  data-inset={inset || undefined}
+  {...rest}
+  sx={[
+    menuRowBase,
+    menuCheckableRowPadding,
+    contextMenu.checkableRow,
+    className as Sx,
+  ]}
+>
   {#snippet children({ checked: on })}
     <span sx={contextMenu.indicator}>
       {#if on}
-        <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+        <IconPlaceholder
+          lucide="CheckIcon"
+          tabler="IconCheck"
+          hugeicons="Tick02Icon"
+          phosphor="CheckIcon"
+          remixicon="RiCheckLine"
+        />
       {/if}
     </span>
     {@render rowChildren?.()}

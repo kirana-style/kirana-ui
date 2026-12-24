@@ -17,6 +17,10 @@
   } = $props()
 </script>
 
-<Tree.ItemText data-slot="tree-item-text" {...rest} sx={[tree.text, className as Sx]}>
+<Tree.ItemText
+  data-slot="tree-item-text"
+  {...rest}
+  sx={[tree.text, className as Sx]}
+>
   {@render children?.()}
 </Tree.ItemText>

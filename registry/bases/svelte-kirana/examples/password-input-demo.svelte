@@ -7,6 +7,10 @@
 <div sx={page.example}>
   <Field sx={page.narrow}>
     <FieldLabel for="password-input-demo">Password</FieldLabel>
-    <PasswordInput id="password-input-demo" autocomplete="current-password" placeholder="Enter your password" />
+    <PasswordInput
+      id="password-input-demo"
+      autocomplete="current-password"
+      placeholder="Enter your password"
+    />
   </Field>
 </div>

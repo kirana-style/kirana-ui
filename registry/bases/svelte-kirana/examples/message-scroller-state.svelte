@@ -19,11 +19,7 @@
     MessageScrollerProvider,
     MessageScrollerViewport,
   } from "../ui/message-scroller"
-  import {
-    containerSize,
-    space,
-    spacing,
-  } from "../../../core/scales"
+  import { containerSize, space, spacing } from "../../../core/scales"
   import { theme } from "../../../core/tokens"
   import { cardCtx } from "../../../core/context"
   import { page } from "../../../styles/page.styles"
@@ -81,10 +77,15 @@
           <MessageScrollerViewport>
             <MessageScrollerContent sx={styles.gap4P4Pt12}>
               {#each messages as message (message.id)}
-                <MessageScrollerItem messageId={message.id} scrollAnchor={message.role === "user"}>
+                <MessageScrollerItem
+                  messageId={message.id}
+                  scrollAnchor={message.role === "user"}
+                >
                   <Message align={message.role === "user" ? "end" : "start"}>
                     <MessageContent>
-                      <Bubble variant={message.role === "user" ? "default" : "muted"}>
+                      <Bubble
+                        variant={message.role === "user" ? "default" : "muted"}
+                      >
                         <BubbleContent>{message.text}</BubbleContent>
                       </Bubble>
                     </MessageContent>

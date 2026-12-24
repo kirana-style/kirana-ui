@@ -50,30 +50,18 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     <dl sx={styles.dl}>
-      <dt>
-        Item 1
-      </dt>
-      <dd sx={styles.dd}>
-        Value 1
-      </dd>
+      <dt>Item 1</dt>
+      <dd sx={styles.dd}>Value 1</dd>
     </dl>
     <Separator />
     <dl sx={styles.dl2}>
-      <dt>
-        Item 2
-      </dt>
-      <dd sx={styles.dd2}>
-        Value 2
-      </dd>
+      <dt>Item 2</dt>
+      <dd sx={styles.dd2}>Value 2</dd>
     </dl>
     <Separator />
     <dl sx={styles.dl3}>
-      <dt>
-        Item 3
-      </dt>
-      <dd sx={styles.dd3}>
-        Value 3
-      </dd>
+      <dt>Item 3</dt>
+      <dd sx={styles.dd3}>Value 3</dd>
     </dl>
   </div>
 </div>

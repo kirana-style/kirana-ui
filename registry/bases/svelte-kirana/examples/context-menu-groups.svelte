@@ -49,83 +49,57 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
-        <ContextMenuLabel>
-          File
-        </ContextMenuLabel>
+        <ContextMenuLabel>File</ContextMenuLabel>
         <ContextMenuItem>
           New File
-          <ContextMenuShortcut>
-            ⌘N
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘N</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Open File
-          <ContextMenuShortcut>
-            ⌘O
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘O</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Save
-          <ContextMenuShortcut>
-            ⌘S
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘S</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
-        <ContextMenuLabel>
-          Edit
-        </ContextMenuLabel>
+        <ContextMenuLabel>Edit</ContextMenuLabel>
         <ContextMenuItem>
           Undo
-          <ContextMenuShortcut>
-            ⌘Z
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Redo
-          <ContextMenuShortcut>
-            ⇧⌘Z
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⇧⌘Z</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
         <ContextMenuItem>
           Cut
-          <ContextMenuShortcut>
-            ⌘X
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘X</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Copy
-          <ContextMenuShortcut>
-            ⌘C
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Paste
-          <ContextMenuShortcut>
-            ⌘V
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘V</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSeparator />
       <ContextMenuGroup>
         <ContextMenuItem variant="destructive">
           Delete
-          <ContextMenuShortcut>
-            ⌫
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌫</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
     </ContextMenuContent>

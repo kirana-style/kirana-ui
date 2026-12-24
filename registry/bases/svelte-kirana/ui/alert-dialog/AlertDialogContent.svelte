@@ -24,7 +24,12 @@
 <!-- The popup in the page's portal beside its backdrop, as Base UI's: no positioner around it. -->
 <AlertDialog.Portal>
   <AlertDialogOverlay />
-  <AlertDialog.Popup data-slot="alert-dialog-content" data-size={size} {...rest} sx={[modalMotion, alertDialog.content, className as Sx]}>
+  <AlertDialog.Popup
+    data-slot="alert-dialog-content"
+    data-size={size}
+    {...rest}
+    sx={[modalMotion, alertDialog.content, className as Sx]}
+  >
     {#snippet child({ props })}
       <div {...props}>
         {@render children?.()}

@@ -7,7 +7,11 @@
   let {
     node,
     "data-lang": language = "",
-  }: { node: MarkdownElement; "data-lang"?: string | undefined; [attribute: string]: unknown } = $props()
+  }: {
+    node: MarkdownElement
+    "data-lang"?: string | undefined
+    [attribute: string]: unknown
+  } = $props()
 
   // The fence's text, its `code` element's, as React's reads `children.props.children`.
   const code = $derived(textOf(node.children))

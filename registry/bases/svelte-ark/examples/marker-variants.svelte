@@ -19,19 +19,13 @@
 <div sx={page.example}>
   <div sx={styles.flexWFullMaxWSmFlexColGa}>
     <Marker>
-      <MarkerContent>
-        A default marker for inline notes.
-      </MarkerContent>
+      <MarkerContent>A default marker for inline notes.</MarkerContent>
     </Marker>
     <Marker variant="separator">
-      <MarkerContent>
-        A separator marker
-      </MarkerContent>
+      <MarkerContent>A separator marker</MarkerContent>
     </Marker>
     <Marker variant="border">
-      <MarkerContent>
-        A border marker for row boundaries.
-      </MarkerContent>
+      <MarkerContent>A border marker for row boundaries.</MarkerContent>
     </Marker>
   </div>
 </div>

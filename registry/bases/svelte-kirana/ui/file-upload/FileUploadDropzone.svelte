@@ -18,6 +18,10 @@
   } = $props()
 </script>
 
-<FileUpload.Dropzone data-slot="file-upload-dropzone" {...rest} sx={[empty.root, fileUpload.dropzone, className as Sx]}>
+<FileUpload.Dropzone
+  data-slot="file-upload-dropzone"
+  {...rest}
+  sx={[empty.root, fileUpload.dropzone, className as Sx]}
+>
   {@render children?.()}
 </FileUpload.Dropzone>

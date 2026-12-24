@@ -71,15 +71,28 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
       <MessageContent sx={styles.messageContent}>
         <Bubble align="end" variant="muted">
           <BubbleContent>
-            How do I add a settings dialog? It should open from the gear icon in the header.
+            How do I add a settings dialog? It should open from the gear icon in
+            the header.
           </BubbleContent>
         </Bubble>
         <MessageFooter>
           <MessageAction label="Copy">
-            <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+            <IconPlaceholder
+              lucide="CopyIcon"
+              tabler="IconCopy"
+              hugeicons="Copy01Icon"
+              phosphor="CopyIcon"
+              remixicon="RiFileCopyLine"
+            />
           </MessageAction>
           <MessageAction label="Edit">
-            <IconPlaceholder lucide="PencilIcon" tabler="IconPencil" hugeicons="EditIcon" phosphor="PencilIcon" remixicon="RiPencilLine" />
+            <IconPlaceholder
+              lucide="PencilIcon"
+              tabler="IconPencil"
+              hugeicons="EditIcon"
+              phosphor="PencilIcon"
+              remixicon="RiPencilLine"
+            />
           </MessageAction>
         </MessageFooter>
       </MessageContent>
@@ -88,23 +101,63 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
       <MessageContent sx={styles.messageContent2}>
         <Markdown source={reply} />
         <MessageFooter sx={styles.messageFooter}>
-          <MessageAction label={copied ? 'Copied' : 'Copy'} onclick={copy}>
+          <MessageAction label={copied ? "Copied" : "Copy"} onclick={copy}>
             {#if copied}
-              <IconPlaceholder lucide="CheckIcon" tabler="IconCheck" hugeicons="Tick02Icon" phosphor="CheckIcon" remixicon="RiCheckLine" />
+              <IconPlaceholder
+                lucide="CheckIcon"
+                tabler="IconCheck"
+                hugeicons="Tick02Icon"
+                phosphor="CheckIcon"
+                remixicon="RiCheckLine"
+              />
             {:else}
-              <IconPlaceholder lucide="CopyIcon" tabler="IconCopy" hugeicons="Copy01Icon" phosphor="CopyIcon" remixicon="RiFileCopyLine" />
+              <IconPlaceholder
+                lucide="CopyIcon"
+                tabler="IconCopy"
+                hugeicons="Copy01Icon"
+                phosphor="CopyIcon"
+                remixicon="RiFileCopyLine"
+              />
             {/if}
           </MessageAction>
-          <MessageAction label="Good response" aria-pressed={feedback === 'like'} onclick={() => (feedback = feedback === 'like' ? null : 'like')}>
-            <IconPlaceholder lucide="ThumbsUpIcon" tabler="IconThumbUp" hugeicons="ThumbsUpIcon" phosphor="ThumbsUpIcon" remixicon="RiThumbUpLine" sx={feedback === 'like' && styles.icon} />
+          <MessageAction
+            label="Good response"
+            aria-pressed={feedback === "like"}
+            onclick={() => (feedback = feedback === "like" ? null : "like")}
+          >
+            <IconPlaceholder
+              lucide="ThumbsUpIcon"
+              tabler="IconThumbUp"
+              hugeicons="ThumbsUpIcon"
+              phosphor="ThumbsUpIcon"
+              remixicon="RiThumbUpLine"
+              sx={feedback === "like" && styles.icon}
+            />
           </MessageAction>
-          <MessageAction label="Bad response" aria-pressed={feedback === 'dislike'} onclick={
-                () => (feedback = feedback === 'dislike' ? null : 'dislike')
-              }>
-            <IconPlaceholder lucide="ThumbsDownIcon" tabler="IconThumbDown" hugeicons="ThumbsDownIcon" phosphor="ThumbsDownIcon" remixicon="RiThumbDownLine" sx={feedback === 'dislike' && styles.icon2} />
+          <MessageAction
+            label="Bad response"
+            aria-pressed={feedback === "dislike"}
+            onclick={() =>
+              (feedback = feedback === "dislike" ? null : "dislike")
+            }
+          >
+            <IconPlaceholder
+              lucide="ThumbsDownIcon"
+              tabler="IconThumbDown"
+              hugeicons="ThumbsDownIcon"
+              phosphor="ThumbsDownIcon"
+              remixicon="RiThumbDownLine"
+              sx={feedback === "dislike" && styles.icon2}
+            />
           </MessageAction>
           <MessageAction label="Retry">
-            <IconPlaceholder lucide="RefreshCcwIcon" tabler="IconRefresh" hugeicons="ReloadIcon" phosphor="ArrowClockwiseIcon" remixicon="RiRefreshLine" />
+            <IconPlaceholder
+              lucide="RefreshCcwIcon"
+              tabler="IconRefresh"
+              hugeicons="ReloadIcon"
+              phosphor="ArrowClockwiseIcon"
+              remixicon="RiRefreshLine"
+            />
           </MessageAction>
         </MessageFooter>
       </MessageContent>

@@ -17,6 +17,13 @@
   } = $props()
 </script>
 
-<div data-slot="field" role="group" data-orientation={orientation} {...rest} class={className} sx={field.root}>
+<div
+  data-slot="field"
+  role="group"
+  data-orientation={orientation}
+  {...rest}
+  class={className}
+  sx={field.root}
+>
   {@render children?.()}
 </div>

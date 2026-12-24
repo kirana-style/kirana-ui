@@ -142,7 +142,8 @@
         ...chartTooltip,
         // Recharts lists the series in the order it draws them.
         sort: (left, right) =>
-          SERIES.indexOf(left.datum.series) - SERIES.indexOf(right.datum.series),
+          SERIES.indexOf(left.datum.series) -
+          SERIES.indexOf(right.datum.series),
       },
     }
   )
@@ -154,25 +155,27 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Tooltip - Advanced
-    </CardTitle>
-    <CardDescription>
-      Tooltip with custom formatter and total.
-    </CardDescription>
+    <CardTitle>Tooltip - Advanced</CardTitle>
+    <CardDescription>Tooltip with custom formatter and total.</CardDescription>
   </CardHeader>
   <CardContent>
-    <ChartContainer config={chartConfig} definition={chart} ariaLabel="Running and swimming by day, 15 to 20 July 2024" initialWidth={480}>
+    <ChartContainer
+      config={chartConfig}
+      definition={chart}
+      ariaLabel="Running and swimming by day, 15 to 20 July 2024"
+      initialWidth={480}
+    >
       {#snippet tooltip()}
         <ChartTooltipContent hideLabel sx={styles.tooltip}>
           {#snippet row({ value, name, index, datum })}
-            <div sx={styles.swatch} style:background-color={`var(--color-${name})`}></div>
+            <div
+              sx={styles.swatch}
+              style:background-color={`var(--color-${name})`}
+            ></div>
             {chartConfig[name as keyof typeof chartConfig]?.label || name}
             <div sx={styles.value}>
               {String(value)}
-              <span sx={styles.unit}>
-                kcal
-              </span>
+              <span sx={styles.unit}>kcal</span>
             </div>
             <!-- After the last row. -->
             {#if index === 1}
@@ -180,9 +183,7 @@
                 Total
                 <div sx={styles.value}>
                   {totalOn((datum as { date: string }).date)}
-                  <span sx={styles.unit}>
-                    kcal
-                  </span>
+                  <span sx={styles.unit}>kcal</span>
                 </div>
               </div>
             {/if}

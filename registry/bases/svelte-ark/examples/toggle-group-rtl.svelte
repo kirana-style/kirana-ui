@@ -37,7 +37,11 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <ToggleGroup variant="outline" defaultValue={['list']} dir={translation.dir}>
+    <ToggleGroup
+      variant="outline"
+      defaultValue={["list"]}
+      dir={translation.dir}
+    >
       <ToggleGroupItem value="list" aria-label={translation.t.list}>
         {translation.t.list}
       </ToggleGroupItem>

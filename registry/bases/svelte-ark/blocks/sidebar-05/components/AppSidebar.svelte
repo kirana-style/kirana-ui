@@ -222,15 +222,18 @@
           {#snippet asChild(props)}
             <a {...props()} href="#">
               <div sx={styles.appSidebarDiv}>
-                <IconPlaceholder lucide="GalleryVerticalEndIcon" tabler="IconLayoutRows" hugeicons="LayoutBottomIcon" phosphor="RowsIcon" remixicon="RiGalleryLine" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="GalleryVerticalEndIcon"
+                  tabler="IconLayoutRows"
+                  hugeicons="LayoutBottomIcon"
+                  phosphor="RowsIcon"
+                  remixicon="RiGalleryLine"
+                  sx={styles.icon}
+                />
               </div>
               <div sx={styles.div2}>
-                <span sx={styles.appSidebarSpan}>
-                  Documentation
-                </span>
-                <span>
-                  v1.0.0
-                </span>
+                <span sx={styles.appSidebarSpan}>Documentation</span>
+                <span>v1.0.0</span>
               </div>
             </a>
           {/snippet}
@@ -249,8 +252,22 @@
                 {#snippet asChild(props)}
                   <CollapsibleTrigger {...props()}>
                     {item.title}
-                    <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" sx={styles.icon2} />
-                    <IconPlaceholder lucide="MinusIcon" tabler="IconMinus" hugeicons="MinusSignIcon" phosphor="MinusIcon" remixicon="RiSubtractLine" sx={styles.icon3} />
+                    <IconPlaceholder
+                      lucide="PlusIcon"
+                      tabler="IconPlus"
+                      hugeicons="PlusSignIcon"
+                      phosphor="PlusIcon"
+                      remixicon="RiAddLine"
+                      sx={styles.icon2}
+                    />
+                    <IconPlaceholder
+                      lucide="MinusIcon"
+                      tabler="IconMinus"
+                      hugeicons="MinusSignIcon"
+                      phosphor="MinusIcon"
+                      remixicon="RiSubtractLine"
+                      sx={styles.icon3}
+                    />
                   </CollapsibleTrigger>
                 {/snippet}
               </SidebarMenuButton>

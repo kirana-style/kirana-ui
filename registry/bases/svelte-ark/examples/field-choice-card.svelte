@@ -22,9 +22,7 @@
 <div sx={page.example}>
   <FieldGroup sx={styles.narrow}>
     <FieldSet>
-      <FieldLegend variant="label">
-        Compute Environment
-      </FieldLegend>
+      <FieldLegend variant="label">Compute Environment</FieldLegend>
       <FieldDescription>
         Select the compute environment for your cluster.
       </FieldDescription>
@@ -32,9 +30,7 @@
         <FieldLabel for="kubernetes-r2h">
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>
-                Kubernetes
-              </FieldTitle>
+              <FieldTitle>Kubernetes</FieldTitle>
               <FieldDescription>
                 Run GPU workloads on a K8s cluster.
               </FieldDescription>
@@ -45,9 +41,7 @@
         <FieldLabel for="vm-z4k">
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>
-                Virtual Machine
-              </FieldTitle>
+              <FieldTitle>Virtual Machine</FieldTitle>
               <FieldDescription>
                 Access a cluster to run GPU workloads.
               </FieldDescription>

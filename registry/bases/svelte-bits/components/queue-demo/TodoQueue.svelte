@@ -1,5 +1,4 @@
 <script lang="ts">
-
   import type { Todo } from "./types"
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import {
@@ -15,9 +14,11 @@
 
   let { todos, streaming }: { todos: Todo[]; streaming: boolean } = $props()
 
-  const pending = $derived.by(() => todos.filter((todo) => todo.status !== "completed")
+  const pending = $derived.by(() =>
+    todos.filter((todo) => todo.status !== "completed")
   )
-  const completed = $derived.by(() => todos.filter((todo) => todo.status === "completed")
+  const completed = $derived.by(() =>
+    todos.filter((todo) => todo.status === "completed")
   )
 </script>
 
@@ -27,17 +28,21 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="ListTodoIcon" tabler="IconChecklist" hugeicons="TaskDone01Icon" phosphor="CheckSquareOffsetIcon" remixicon="RiTaskLine" />
+            <IconPlaceholder
+              lucide="ListTodoIcon"
+              tabler="IconChecklist"
+              hugeicons="TaskDone01Icon"
+              phosphor="CheckSquareOffsetIcon"
+              remixicon="RiTaskLine"
+            />
           </TraceIcon>
-          <TraceTitle>
-            {pending.length} to do
-          </TraceTitle>
+          <TraceTitle>{pending.length} to do</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <Trace>
           {#each pending as todo (todo.content)}
-            <TodoLine todo={todo} streaming={streaming} />
+            <TodoLine {todo} {streaming} />
           {/each}
         </Trace>
       </TraceCollapsibleContent>
@@ -48,17 +53,21 @@
       <TraceCollapsibleTrigger>
         <TraceLine>
           <TraceIcon>
-            <IconPlaceholder lucide="ListChecksIcon" tabler="IconListCheck" hugeicons="CheckListIcon" phosphor="ListChecksIcon" remixicon="RiListCheck3" />
+            <IconPlaceholder
+              lucide="ListChecksIcon"
+              tabler="IconListCheck"
+              hugeicons="CheckListIcon"
+              phosphor="ListChecksIcon"
+              remixicon="RiListCheck3"
+            />
           </TraceIcon>
-          <TraceTitle>
-            {completed.length} completed
-          </TraceTitle>
+          <TraceTitle>{completed.length} completed</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <Trace>
           {#each completed as todo (todo.content)}
-            <TodoLine todo={todo} streaming={streaming} />
+            <TodoLine {todo} {streaming} />
           {/each}
         </Trace>
       </TraceCollapsibleContent>

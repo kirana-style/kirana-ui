@@ -65,11 +65,13 @@
   {modal}
   snapPoints={snapPoints as never}
   side={SIDES[swipeDirection]}
-  {...(disablePointerDismissal === undefined
-    ? {}
-    : { closeOnOutsidePress: !disablePointerDismissal })}
-  {...(open === undefined ? {} : { open })}
-  {...(defaultOpen === undefined ? {} : { defaultOpen })}
+  {...
+    disablePointerDismissal === undefined
+      ? {}
+      : { closeOnOutsidePress: !disablePointerDismissal }
+  }
+  {...open === undefined ? {} : { open }}
+  {...defaultOpen === undefined ? {} : { defaultOpen }}
   {...rest}
   onOpenChange={(next: boolean) => {
     open = next

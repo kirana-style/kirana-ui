@@ -23,20 +23,60 @@
    */
 </script>
 
-<Sonner theme={mode} sx={[sonner.toaster, className as Sx]} style={`--normal-bg: ${theme.popover}; --normal-text: ${theme.popoverForeground}; --normal-border: ${theme.border}; --border-radius: ${'var(--sonner-radius)'}`} {...rest}>
+<Sonner
+  theme={mode}
+  sx={[sonner.toaster, className as Sx]}
+  style={`--normal-bg: ${theme.popover}; --normal-text: ${theme.popoverForeground}; --normal-border: ${theme.border}; --border-radius: ${"var(--sonner-radius)"}`}
+  {...rest}
+>
   {#snippet successIcon()}
-    <IconPlaceholder lucide="CircleCheckIcon" tabler="IconCircleCheck" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={sonner.icon} />
+    <IconPlaceholder
+      lucide="CircleCheckIcon"
+      tabler="IconCircleCheck"
+      hugeicons="CheckmarkCircle02Icon"
+      phosphor="CheckCircleIcon"
+      remixicon="RiCheckboxCircleLine"
+      sx={sonner.icon}
+    />
   {/snippet}
   {#snippet infoIcon()}
-    <IconPlaceholder lucide="InfoIcon" tabler="IconInfoCircle" hugeicons="InformationCircleIcon" phosphor="InfoIcon" remixicon="RiInformationLine" sx={sonner.icon} />
+    <IconPlaceholder
+      lucide="InfoIcon"
+      tabler="IconInfoCircle"
+      hugeicons="InformationCircleIcon"
+      phosphor="InfoIcon"
+      remixicon="RiInformationLine"
+      sx={sonner.icon}
+    />
   {/snippet}
   {#snippet warningIcon()}
-    <IconPlaceholder lucide="TriangleAlertIcon" tabler="IconAlertTriangle" hugeicons="Alert02Icon" phosphor="WarningIcon" remixicon="RiErrorWarningLine" sx={sonner.icon} />
+    <IconPlaceholder
+      lucide="TriangleAlertIcon"
+      tabler="IconAlertTriangle"
+      hugeicons="Alert02Icon"
+      phosphor="WarningIcon"
+      remixicon="RiErrorWarningLine"
+      sx={sonner.icon}
+    />
   {/snippet}
   {#snippet errorIcon()}
-    <IconPlaceholder lucide="OctagonXIcon" tabler="IconAlertOctagon" hugeicons="MultiplicationSignCircleIcon" phosphor="XCircleIcon" remixicon="RiCloseCircleLine" sx={sonner.icon} />
+    <IconPlaceholder
+      lucide="OctagonXIcon"
+      tabler="IconAlertOctagon"
+      hugeicons="MultiplicationSignCircleIcon"
+      phosphor="XCircleIcon"
+      remixicon="RiCloseCircleLine"
+      sx={sonner.icon}
+    />
   {/snippet}
   {#snippet loadingIcon()}
-    <IconPlaceholder lucide="Loader2Icon" tabler="IconLoader" hugeicons="Loading03Icon" phosphor="SpinnerIcon" remixicon="RiLoaderLine" sx={sonner.loading} />
+    <IconPlaceholder
+      lucide="Loader2Icon"
+      tabler="IconLoader"
+      hugeicons="Loading03Icon"
+      phosphor="SpinnerIcon"
+      remixicon="RiLoaderLine"
+      sx={sonner.loading}
+    />
   {/snippet}
 </Sonner>

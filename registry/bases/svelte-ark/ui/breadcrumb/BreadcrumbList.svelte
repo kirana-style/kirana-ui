@@ -15,6 +15,11 @@
   } = $props()
 </script>
 
-<ol data-slot="breadcrumb-list" {...rest} class={className} sx={breadcrumb.list}>
+<ol
+  data-slot="breadcrumb-list"
+  {...rest}
+  class={className}
+  sx={breadcrumb.list}
+>
   {@render children?.()}
 </ol>

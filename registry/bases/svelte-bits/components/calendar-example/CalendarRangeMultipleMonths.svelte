@@ -41,10 +41,25 @@
   })
 </script>
 
-<Example title="Range Multiple Months" containerSx={styles.fullRow} sx={[styles.p12, className as Sx]} {...rest}>
+<Example
+  title="Range Multiple Months"
+  containerSx={styles.fullRow}
+  sx={[styles.p12, className as Sx]}
+  {...rest}
+>
   <Card sx={styles.mxAutoWFitP0}>
     <CardContent sx={styles.p0}>
-      <Calendar mode="range" defaultMonth={range?.from} selected={range} onSelectedChange={(details: { selected: typeof range }) => (range = details.selected)} numberOfMonths={3} locale="es" fixedWeeks />
+      <Calendar
+        mode="range"
+        defaultMonth={range?.from}
+        selected={range}
+        onSelectedChange={(details: { selected: typeof range }) =>
+          (range = details.selected)
+        }
+        numberOfMonths={3}
+        locale="es"
+        fixedWeeks
+      />
     </CardContent>
   </Card>
 </Example>

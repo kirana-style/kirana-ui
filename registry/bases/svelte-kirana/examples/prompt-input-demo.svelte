@@ -162,14 +162,27 @@
 <div sx={page.example}>
   <div sx={styles.div}>
     <form bind:this={form} onsubmit={onSubmit}>
-      <input bind:this={input} type="file" multiple sx={styles.input} tabindex={-1} onchange={onAttach} />
+      <input
+        bind:this={input}
+        type="file"
+        multiple
+        sx={styles.input}
+        tabindex={-1}
+        onchange={onAttach}
+      />
       <InputGroup>
         {#if files.length > 0}
           <InputGroupAddon align="block-start" sx={styles.inputGroupAddon}>
             {#each files as file (file.id)}
               <Attachment size="sm">
                 <AttachmentMedia>
-                  <IconPlaceholder lucide="FileTextIcon" tabler="IconFileText" hugeicons="FileIcon" phosphor="FileTextIcon" remixicon="RiFileTextLine" />
+                  <IconPlaceholder
+                    lucide="FileTextIcon"
+                    tabler="IconFileText"
+                    hugeicons="FileIcon"
+                    phosphor="FileTextIcon"
+                    remixicon="RiFileTextLine"
+                  />
                 </AttachmentMedia>
                 <AttachmentContent>
                   <AttachmentTitle>
@@ -177,30 +190,79 @@
                   </AttachmentTitle>
                 </AttachmentContent>
                 <AttachmentActions>
-                  <AttachmentAction aria-label={`Remove ${file.name}`} onclick={() => { remove(file.id) }}>
-                    <IconPlaceholder lucide="XIcon" tabler="IconX" hugeicons="Cancel01Icon" phosphor="XIcon" remixicon="RiCloseLine" />
+                  <AttachmentAction
+                    aria-label={`Remove ${file.name}`}
+                    onclick={() => {
+                      remove(file.id)
+                    }}
+                  >
+                    <IconPlaceholder
+                      lucide="XIcon"
+                      tabler="IconX"
+                      hugeicons="Cancel01Icon"
+                      phosphor="XIcon"
+                      remixicon="RiCloseLine"
+                    />
                   </AttachmentAction>
                 </AttachmentActions>
               </Attachment>
             {/each}
           </InputGroupAddon>
         {/if}
-        <InputGroupTextarea bind:value={text} placeholder="Ask the agent to change your code..." onkeydown={onKeydown} sx={styles.inputGroupTextarea} />
+        <InputGroupTextarea
+          bind:value={text}
+          placeholder="Ask the agent to change your code..."
+          onkeydown={onKeydown}
+          sx={styles.inputGroupTextarea}
+        />
         <InputGroupAddon align="block-end">
-          <InputGroupButton size="icon-sm" variant="outline" sx={styles.inputGroupButton} aria-label="Attach files" onclick={() => { input?.click() }}>
-            <IconPlaceholder lucide="PlusIcon" tabler="IconPlus" hugeicons="PlusSignIcon" phosphor="PlusIcon" remixicon="RiAddLine" />
+          <InputGroupButton
+            size="icon-sm"
+            variant="outline"
+            sx={styles.inputGroupButton}
+            aria-label="Attach files"
+            onclick={() => {
+              input?.click()
+            }}
+          >
+            <IconPlaceholder
+              lucide="PlusIcon"
+              tabler="IconPlus"
+              hugeicons="PlusSignIcon"
+              phosphor="PlusIcon"
+              remixicon="RiAddLine"
+            />
           </InputGroupButton>
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <InputGroupButton {...props()} class={props().class} style={props().style} size="sm" variant="outline" aria-label={`Model: ${currentModel.name}`} sx={styles.inputGroupButton2}>
+                <InputGroupButton
+                  {...props()}
+                  class={props().class}
+                  style={props().style}
+                  size="sm"
+                  variant="outline"
+                  aria-label={`Model: ${currentModel.name}`}
+                  sx={styles.inputGroupButton2}
+                >
                   {currentModel.name}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                  />
                 </InputGroupButton>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" sx={styles.dropdownMenuContent}>
-              <DropdownMenuRadioGroup value={model} onValueChange={(details: { value: typeof model }) => (model = details.value)}>
+              <DropdownMenuRadioGroup
+                value={model}
+                onValueChange={(details: { value: typeof model }) =>
+                  (model = details.value)
+                }
+              >
                 {#each providers as provider, index (provider.name)}
                   {#if index > 0}
                     <DropdownMenuSeparator />
@@ -222,21 +284,33 @@
           <DropdownMenu>
             <DropdownMenuTrigger>
               {#snippet asChild(props)}
-                <InputGroupButton {...props()} size="sm" variant="outline" aria-label={`Effort: ${currentEffort.name}`}>
-                  <span sx={styles.span}>
-                    Effort
-                  </span>
+                <InputGroupButton
+                  {...props()}
+                  size="sm"
+                  variant="outline"
+                  aria-label={`Effort: ${currentEffort.name}`}
+                >
+                  <span sx={styles.span}>Effort</span>
                   {currentEffort.name}
-                  <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" />
+                  <IconPlaceholder
+                    lucide="ChevronDownIcon"
+                    tabler="IconChevronDown"
+                    hugeicons="ArrowDown01Icon"
+                    phosphor="CaretDownIcon"
+                    remixicon="RiArrowDownSLine"
+                  />
                 </InputGroupButton>
               {/snippet}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" sx={styles.dropdownMenuContent2}>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>
-                  Effort
-                </DropdownMenuLabel>
-                <DropdownMenuRadioGroup value={effort} onValueChange={(details: { value: typeof effort }) => (effort = details.value)}>
+                <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  value={effort}
+                  onValueChange={(details: { value: typeof effort }) =>
+                    (effort = details.value)
+                  }
+                >
                   {#each efforts as item (item.id)}
                     <DropdownMenuRadioItem value={item.id} closeOnSelect>
                       {item.name}
@@ -246,8 +320,21 @@
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <InputGroupButton type="submit" size="icon-sm" variant="default" sx={styles.inputGroupButton3} disabled={!canSend} aria-label="Send">
-            <IconPlaceholder lucide="ArrowUpIcon" tabler="IconArrowUp" hugeicons="ArrowUp02Icon" phosphor="ArrowUpIcon" remixicon="RiArrowUpLine" />
+          <InputGroupButton
+            type="submit"
+            size="icon-sm"
+            variant="default"
+            sx={styles.inputGroupButton3}
+            disabled={!canSend}
+            aria-label="Send"
+          >
+            <IconPlaceholder
+              lucide="ArrowUpIcon"
+              tabler="IconArrowUp"
+              hugeicons="ArrowUp02Icon"
+              phosphor="ArrowUpIcon"
+              remixicon="RiArrowUpLine"
+            />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

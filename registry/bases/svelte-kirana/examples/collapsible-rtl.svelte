@@ -152,18 +152,36 @@
 
 <DirectionProvider locale={translation.locale}>
   <div sx={page.example}>
-    <Collapsible open={isOpen} onOpenChange={(details: { open: typeof isOpen }) => (isOpen = details.open)} sx={styles.collapsible} dir={translation.dir}>
+    <Collapsible
+      open={isOpen}
+      onOpenChange={(details: { open: typeof isOpen }) =>
+        (isOpen = details.open)
+      }
+      sx={styles.collapsible}
+      dir={translation.dir}
+    >
       <div sx={styles.div}>
         <h4 sx={styles.h4}>
           {translation.t.orderNumber}
         </h4>
         <CollapsibleTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="ghost" size="icon" sx={styles.button}>
-              <IconPlaceholder lucide="ChevronsUpDownIcon" tabler="IconSelector" hugeicons="UnfoldMoreIcon" phosphor="CaretUpDownIcon" remixicon="RiArrowUpDownLine" />
-              <span sx={styles.span}>
-                Toggle details
-              </span>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="ghost"
+              size="icon"
+              sx={styles.button}
+            >
+              <IconPlaceholder
+                lucide="ChevronsUpDownIcon"
+                tabler="IconSelector"
+                hugeicons="UnfoldMoreIcon"
+                phosphor="CaretUpDownIcon"
+                remixicon="RiArrowUpDownLine"
+              />
+              <span sx={styles.span}>Toggle details</span>
             </Button>
           {/snippet}
         </CollapsibleTrigger>

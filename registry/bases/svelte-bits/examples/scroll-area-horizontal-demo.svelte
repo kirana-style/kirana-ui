@@ -20,7 +20,10 @@
       [select.child(":not(:last-child)")]: { marginInlineEnd: space[4] },
     }),
     shrink0: css({ flexShrink: 0 }),
-    overflowHiddenRoundedMd: css({ overflow: "hidden", borderRadius: radius.md }),
+    overflowHiddenRoundedMd: css({
+      overflow: "hidden",
+      borderRadius: radius.md,
+    }),
     aspect34HFitWFitObjectCo: css({
       aspectRatio: "3 / 4",
       height: "fit-content",
@@ -66,7 +69,13 @@
       {#each works as artwork (artwork.artist)}
         <figure sx={styles.shrink0}>
           <div sx={styles.overflowHiddenRoundedMd}>
-            <img src={artwork.art} alt={`Photo by ${artwork.artist}`} sx={styles.aspect34HFitWFitObjectCo} width={300} height={400} />
+            <img
+              src={artwork.art}
+              alt={`Photo by ${artwork.artist}`}
+              sx={styles.aspect34HFitWFitObjectCo}
+              width={300}
+              height={400}
+            />
           </div>
           <figcaption sx={styles.pt2TextXsTextMutedForegr}>
             Photo by

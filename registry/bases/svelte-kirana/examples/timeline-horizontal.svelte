@@ -50,7 +50,11 @@
 </script>
 
 <div sx={page.example}>
-  <Timeline orientation="horizontal" aria-label="Project plan" sx={styles.timeline}>
+  <Timeline
+    orientation="horizontal"
+    aria-label="Project plan"
+    sx={styles.timeline}
+  >
     {#each PHASES as phase (phase.title)}
       <TimelineItem>
         <TimelineMarker variant={phase.variant} />

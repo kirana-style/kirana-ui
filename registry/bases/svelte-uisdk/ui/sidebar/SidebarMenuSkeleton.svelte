@@ -18,9 +18,19 @@
   const width = `${Math.floor(Math.random() * 40) + 50}%`
 </script>
 
-<div data-slot="sidebar-menu-skeleton" data-sidebar="menu-skeleton" {...rest} class={className} sx={sidebar.menuSkeleton}>
+<div
+  data-slot="sidebar-menu-skeleton"
+  data-sidebar="menu-skeleton"
+  {...rest}
+  class={className}
+  sx={sidebar.menuSkeleton}
+>
   {#if showIcon}
     <Skeleton data-sidebar="menu-skeleton-icon" sx={sidebar.menuSkeletonIcon} />
   {/if}
-  <Skeleton data-sidebar="menu-skeleton-text" sx={sidebar.menuSkeletonText} style={`max-width: ${width}`} />
+  <Skeleton
+    data-sidebar="menu-skeleton-text"
+    sx={sidebar.menuSkeletonText}
+    style={`max-width: ${width}`}
+  />
 </div>

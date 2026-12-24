@@ -16,6 +16,10 @@
   } = $props()
 </script>
 
-<Avatar.Fallback data-slot="avatar-fallback" {...rest} sx={[avatar.fallback, className as Sx]}>
+<Avatar.Fallback
+  data-slot="avatar-fallback"
+  {...rest}
+  sx={[avatar.fallback, className as Sx]}
+>
   {@render children?.()}
 </Avatar.Fallback>

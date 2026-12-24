@@ -9,12 +9,12 @@
   import { navigationMenu } from "../../../../styles/navigation-menu.styles"
 
   let {
-    asChild, active = false,
+    asChild,
+    active = false,
     class: className,
     children,
     ...rest
   }: {
-  
     /** Base UI's: the current page's link. */
     active?: boolean | undefined
     asChild?: NavigationMenuLinkProps["asChild"] | undefined
@@ -24,6 +24,12 @@
   } = $props()
 </script>
 
-<NavigationMenuLink data-slot="navigation-menu-link" current={active} {...(asChild === undefined ? {} : { asChild })} {...rest} sx={[navigationMenu.link, className as Sx]}>
+<NavigationMenuLink
+  data-slot="navigation-menu-link"
+  current={active}
+  {...asChild === undefined ? {} : { asChild }}
+  {...rest}
+  sx={[navigationMenu.link, className as Sx]}
+>
   {@render children?.()}
 </NavigationMenuLink>

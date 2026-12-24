@@ -11,9 +11,7 @@
 
 <div sx={page.example}>
   <Field sx={styles.fit}>
-    <FieldLabel for="digits-only">
-      Digits Only
-    </FieldLabel>
+    <FieldLabel for="digits-only">Digits Only</FieldLabel>
     <InputOTP id="digits-only" maxLength={6} type="numeric">
       <InputOTPGroup>
         <InputOTPSlot index={0} />

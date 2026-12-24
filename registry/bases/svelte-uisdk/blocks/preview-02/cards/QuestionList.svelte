@@ -7,13 +7,13 @@
   } from "../../../ui/accordion"
 
   let {
-    questions
+    questions,
   }: {
     questions: { q: string; a: string }[]
   } = $props()
 </script>
 
-<Accordion defaultValue={['0']}>
+<Accordion defaultValue={["0"]}>
   {#each questions as item, index (index)}
     <AccordionItem value={String(index)}>
       <AccordionTrigger>

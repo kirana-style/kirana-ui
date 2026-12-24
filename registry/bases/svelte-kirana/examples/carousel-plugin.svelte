@@ -43,7 +43,10 @@
 <div sx={page.example}>
   <!-- It plays by itself and waits while the pointer is over it, as Embla's Autoplay plugin,
   stopped on entering and reset on leaving, does. -->
-  <Carousel autoplay={{ delay: 2000, stopOnInteraction: true }} sx={styles.frame10}>
+  <Carousel
+    autoplay={{ delay: 2000, stopOnInteraction: true }}
+    sx={styles.frame10}
+  >
     <CarouselContent>
       {#each Array.from({ length: 5 }) as _, index (index)}
         <CarouselItem>

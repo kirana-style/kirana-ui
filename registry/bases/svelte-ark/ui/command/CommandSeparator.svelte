@@ -17,5 +17,12 @@
 
 <!-- Hidden while something is typed, as cmdk's (`alwaysRender` aside). -->
 {#if !ctx.query}
-  <div data-slot="command-separator" {...{ "cmdk-separator": "" }} role="separator" {...rest} class={className} sx={command.separator}></div>
+  <div
+    data-slot="command-separator"
+    {...{ "cmdk-separator": "" }}
+    role="separator"
+    {...rest}
+    class={className}
+    sx={command.separator}
+  ></div>
 {/if}

@@ -103,18 +103,12 @@
 
 <Card>
   <CardHeader>
-    <CardTitle>
-      Ship faster & safer with Vercel Agent
-    </CardTitle>
+    <CardTitle>Ship faster & safer with Vercel Agent</CardTitle>
     <CardDescription>
       Your use is subject to Vercel's
-      <a href="#">
-        Public Beta Agreement
-      </a>
+      <a href="#">Public Beta Agreement</a>
       and
-      <a href="#">
-        AI Product Terms
-      </a>
+      <a href="#">AI Product Terms</a>
       .
     </CardDescription>
   </CardHeader>
@@ -123,7 +117,14 @@
       {#each agentFeatures as feature (feature.id)}
         <Item size="xs" sx={styles.item}>
           <ItemMedia variant="icon" sx={styles.itemMedia}>
-            <IconPlaceholder lucide="CheckCircle2Icon" tabler="IconCircleCheckFilled" hugeicons="CheckmarkCircle02Icon" phosphor="CheckCircleIcon" remixicon="RiCheckboxCircleLine" sx={styles.icon} />
+            <IconPlaceholder
+              lucide="CheckCircle2Icon"
+              tabler="IconCircleCheckFilled"
+              hugeicons="CheckmarkCircle02Icon"
+              phosphor="CheckCircleIcon"
+              remixicon="RiCheckboxCircleLine"
+              sx={styles.icon}
+            />
           </ItemMedia>
           <ItemContent>
             <ItemTitle sx={styles.itemTitle}>
@@ -148,16 +149,13 @@
     </ItemGroup>
     <Alert>
       <AlertDescription>
-        Pro teams get $100 in Vercel Agent trial credit for 2 weeks after activation.
+        Pro teams get $100 in Vercel Agent trial credit for 2 weeks after
+        activation.
       </AlertDescription>
     </Alert>
   </CardContent>
   <CardFooter sx={styles.cardFooter}>
-    <Button variant="outline" sx={styles.button}>
-      Cancel
-    </Button>
-    <Button sx={styles.button2}>
-      Enable with $100 credits
-    </Button>
+    <Button variant="outline" sx={styles.button}>Cancel</Button>
+    <Button sx={styles.button2}>Enable with $100 credits</Button>
   </CardFooter>
 </Card>

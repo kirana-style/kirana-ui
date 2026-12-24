@@ -22,6 +22,13 @@
 </script>
 
 <!-- A hidden panel leaves the page, as Base UI's does. -->
-<TabsRoot {...(asChild === undefined ? {} : { asChild })} data-slot="tabs" lazyMount unmountOnExit {...rest} sx={[tabs.root, className as Sx]}>
+<TabsRoot
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="tabs"
+  lazyMount
+  unmountOnExit
+  {...rest}
+  sx={[tabs.root, className as Sx]}
+>
   {@render children?.()}
 </TabsRoot>

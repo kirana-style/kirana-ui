@@ -210,7 +210,10 @@
 
 <Sidebar {...rest} sx={className as Sx}>
   <SidebarHeader>
-    <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]} />
+    <VersionSwitcher
+      versions={data.versions}
+      defaultVersion={data.versions[0]}
+    />
     <SearchForm />
   </SidebarHeader>
   <SidebarContent sx={styles.sidebarContent}>
@@ -222,7 +225,14 @@
             {#snippet asChild(props)}
               <CollapsibleTrigger {...props()}>
                 {item.title}
-                <IconPlaceholder lucide="ChevronRightIcon" tabler="IconChevronRight" hugeicons="ArrowRight01Icon" phosphor="CaretRightIcon" remixicon="RiArrowRightSLine" sx={styles.icon} />
+                <IconPlaceholder
+                  lucide="ChevronRightIcon"
+                  tabler="IconChevronRight"
+                  hugeicons="ArrowRight01Icon"
+                  phosphor="CaretRightIcon"
+                  remixicon="RiArrowRightSLine"
+                  sx={styles.icon}
+                />
               </CollapsibleTrigger>
             {/snippet}
           </SidebarGroupLabel>

@@ -54,19 +54,31 @@
       <Collapsible sx={styles.collapsible}>
         <CollapsibleTrigger>
           {#snippet asChild(props)}
-            <Button {...props()} class={props().class} style={props().style} variant="ghost" sx={styles.button}>
+            <Button
+              {...props()}
+              class={props().class}
+              style={props().style}
+              variant="ghost"
+              sx={styles.button}
+            >
               Product details
-              <IconPlaceholder lucide="ChevronDownIcon" tabler="IconChevronDown" hugeicons="ArrowDown01Icon" phosphor="CaretDownIcon" remixicon="RiArrowDownSLine" sx={styles.chevronDownIcon} />
+              <IconPlaceholder
+                lucide="ChevronDownIcon"
+                tabler="IconChevronDown"
+                hugeicons="ArrowDown01Icon"
+                phosphor="CaretDownIcon"
+                remixicon="RiArrowDownSLine"
+                sx={styles.chevronDownIcon}
+              />
             </Button>
           {/snippet}
         </CollapsibleTrigger>
         <CollapsibleContent sx={styles.collapsibleContent}>
           <div>
-            This panel can be expanded or collapsed to reveal additional content.
+            This panel can be expanded or collapsed to reveal additional
+            content.
           </div>
-          <Button size="xs">
-            Learn More
-          </Button>
+          <Button size="xs">Learn More</Button>
         </CollapsibleContent>
       </Collapsible>
     </CardContent>

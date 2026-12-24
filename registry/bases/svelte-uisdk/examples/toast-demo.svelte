@@ -18,7 +18,5 @@
 </script>
 
 <div sx={page.example}>
-  <Button variant="outline" onclick={showToast}>
-    Show Toast
-  </Button>
+  <Button variant="outline" onclick={showToast}>Show Toast</Button>
 </div>

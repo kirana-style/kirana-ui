@@ -19,6 +19,11 @@
   } = $props()
 </script>
 
-<DrawerCloseTrigger {...(asChild === undefined ? {} : { asChild })} data-slot="drawer-close" {...rest} sx={className as Sx}>
+<DrawerCloseTrigger
+  {...asChild === undefined ? {} : { asChild }}
+  data-slot="drawer-close"
+  {...rest}
+  sx={className as Sx}
+>
   {@render children?.()}
 </DrawerCloseTrigger>

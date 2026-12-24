@@ -1,6 +1,4 @@
 <script lang="ts">
-
-
   import {
     Trace,
     TraceCollapsible,
@@ -17,7 +15,11 @@
   import type { Status, StepPart } from "./types"
 
   let {
-    message, steps, streaming, answering }: {
+    message,
+    steps,
+    streaming,
+    answering,
+  }: {
     message: UIMessage
     steps: StepPart[]
     streaming: boolean
@@ -29,28 +31,32 @@
   const failed = $derived.by(
     () => steps.filter((part) => part.state === "error").length
   )
-  const status = $derived.by<Status>(() => running ? "running" : failed > 0 ? "error" : undefined
+  const status = $derived.by<Status>(() =>
+    running ? "running" : failed > 0 ? "error" : undefined
   )
 </script>
 
 <Trace>
-  <TraceCollapsible open={open ?? running} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+  <TraceCollapsible
+    open={open ?? running}
+    onOpenChange={(details: { open: boolean }) => (open = details.open)}
+  >
     <TraceCollapsibleTrigger>
-      <TraceLine status={status}>
+      <TraceLine {status}>
         <TraceIcon>
-          <StatusIcon status={status} />
+          <StatusIcon {status} />
         </TraceIcon>
         <TraceTitle>
           {running
-              ? "Researching"
-              : `Researched in ${steps.length} steps${failed > 0 ? `, ${failed} failed` : ""}`}
+            ? "Researching"
+            : `Researched in ${steps.length} steps${failed > 0 ? `, ${failed} failed` : ""}`}
         </TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent keepMounted>
       <Trace>
         {#each steps as part (part.id)}
-          <StepRow part={part} result={resultOf(message, part.id)} streaming={streaming} />
+          <StepRow {part} result={resultOf(message, part.id)} {streaming} />
         {/each}
       </Trace>
     </TraceCollapsibleContent>

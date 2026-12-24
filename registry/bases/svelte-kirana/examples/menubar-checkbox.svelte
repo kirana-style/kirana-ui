@@ -22,45 +22,27 @@
 <div sx={page.example}>
   <Menubar sx={styles.w72}>
     <MenubarMenu>
-      <MenubarTrigger>
-        View
-      </MenubarTrigger>
+      <MenubarTrigger>View</MenubarTrigger>
       <MenubarContent sx={styles.w64}>
-        <MenubarCheckboxItem>
-          Always Show Bookmarks Bar
-        </MenubarCheckboxItem>
-        <MenubarCheckboxItem checked>
-          Always Show Full URLs
-        </MenubarCheckboxItem>
+        <MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
+        <MenubarCheckboxItem checked>Always Show Full URLs</MenubarCheckboxItem>
         <MenubarSeparator />
         <MenubarItem inset>
           Reload
-          <MenubarShortcut>
-            ⌘R
-          </MenubarShortcut>
+          <MenubarShortcut>⌘R</MenubarShortcut>
         </MenubarItem>
         <MenubarItem disabled inset>
           Force Reload
-          <MenubarShortcut>
-            ⇧⌘R
-          </MenubarShortcut>
+          <MenubarShortcut>⇧⌘R</MenubarShortcut>
         </MenubarItem>
       </MenubarContent>
     </MenubarMenu>
     <MenubarMenu>
-      <MenubarTrigger>
-        Format
-      </MenubarTrigger>
+      <MenubarTrigger>Format</MenubarTrigger>
       <MenubarContent>
-        <MenubarCheckboxItem checked>
-          Strikethrough
-        </MenubarCheckboxItem>
-        <MenubarCheckboxItem>
-          Code
-        </MenubarCheckboxItem>
-        <MenubarCheckboxItem>
-          Superscript
-        </MenubarCheckboxItem>
+        <MenubarCheckboxItem checked>Strikethrough</MenubarCheckboxItem>
+        <MenubarCheckboxItem>Code</MenubarCheckboxItem>
+        <MenubarCheckboxItem>Superscript</MenubarCheckboxItem>
       </MenubarContent>
     </MenubarMenu>
   </Menubar>

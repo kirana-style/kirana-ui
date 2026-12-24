@@ -31,7 +31,7 @@
   <div sx={styles.wFullMaxWMd}>
     <CodeBlock>
       <CodeBlockHeader>
-        <CodeBlockTitle> Logs</CodeBlockTitle>
+        <CodeBlockTitle>Logs</CodeBlockTitle>
         <CodeBlockActions>
           <CodeBlockCopyButton value={logs} />
         </CodeBlockActions>

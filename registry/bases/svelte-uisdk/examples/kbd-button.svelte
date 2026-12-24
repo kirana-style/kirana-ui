@@ -13,8 +13,6 @@
 <div sx={page.example}>
   <Button variant="outline">
     Accept
-    <Kbd data-icon="inline-end" sx={styles.translateX05}>
-      ⏎
-    </Kbd>
+    <Kbd data-icon="inline-end" sx={styles.translateX05}>⏎</Kbd>
   </Button>
 </div>

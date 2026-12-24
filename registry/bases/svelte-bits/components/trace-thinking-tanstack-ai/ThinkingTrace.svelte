@@ -23,20 +23,35 @@
 </script>
 
 {#if text.length === 0}
-  <TraceLine status={running ? 'running' : undefined}>
+  <TraceLine status={running ? "running" : undefined}>
     <TraceIcon>
-      <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" />
+      <IconPlaceholder
+        lucide="BrainIcon"
+        tabler="IconBrain"
+        hugeicons="AiBrainIcon"
+        phosphor="BrainIcon"
+        remixicon="RiBrainLine"
+      />
     </TraceIcon>
     <TraceTitle>
       {running ? "Thinking" : "Thought"}
     </TraceTitle>
   </TraceLine>
 {:else}
-  <TraceCollapsible open={open ?? running} onOpenChange={(details: { open: boolean }) => (open = details.open)}>
+  <TraceCollapsible
+    open={open ?? running}
+    onOpenChange={(details: { open: boolean }) => (open = details.open)}
+  >
     <TraceCollapsibleTrigger>
-      <TraceLine status={running ? 'running' : undefined}>
+      <TraceLine status={running ? "running" : undefined}>
         <TraceIcon>
-          <IconPlaceholder lucide="BrainIcon" tabler="IconBrain" hugeicons="AiBrainIcon" phosphor="BrainIcon" remixicon="RiBrainLine" />
+          <IconPlaceholder
+            lucide="BrainIcon"
+            tabler="IconBrain"
+            hugeicons="AiBrainIcon"
+            phosphor="BrainIcon"
+            remixicon="RiBrainLine"
+          />
         </TraceIcon>
         <TraceTitle>
           {running ? "Thinking" : "Thought"}

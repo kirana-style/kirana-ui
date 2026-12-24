@@ -72,15 +72,19 @@
 <Sidebar {...rest} sx={className as Sx}>
   <SidebarContent>
     <SidebarGroup>
-      <SidebarGroupLabel>
-        Changes
-      </SidebarGroupLabel>
+      <SidebarGroupLabel>Changes</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {#each data.changes as item, index (index)}
             <SidebarMenuItem>
               <SidebarMenuButton>
-                <IconPlaceholder lucide="FileIcon" tabler="IconFile" hugeicons="FileIcon" phosphor="FileIcon" remixicon="RiFileLine" />
+                <IconPlaceholder
+                  lucide="FileIcon"
+                  tabler="IconFile"
+                  hugeicons="FileIcon"
+                  phosphor="FileIcon"
+                  remixicon="RiFileLine"
+                />
                 {item.file}
               </SidebarMenuButton>
               <SidebarMenuBadge>
@@ -92,13 +96,11 @@
       </SidebarGroupContent>
     </SidebarGroup>
     <SidebarGroup>
-      <SidebarGroupLabel>
-        Files
-      </SidebarGroupLabel>
+      <SidebarGroupLabel>Files</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {#each data.tree as item, index (index)}
-            <Tree item={item} />
+            <Tree {item} />
           {/each}
         </SidebarMenu>
       </SidebarGroupContent>

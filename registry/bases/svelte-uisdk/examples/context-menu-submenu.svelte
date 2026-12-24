@@ -51,55 +51,35 @@
 <div sx={page.example}>
   <ContextMenu>
     <ContextMenuTrigger sx={styles.flexAspectVideoWFullMaxW}>
-      <span sx={styles.hiddenPointerFineInlineB}>
-        Right click here
-      </span>
-      <span sx={styles.hiddenPointerCoarseInlin}>
-        Long press here
-      </span>
+      <span sx={styles.hiddenPointerFineInlineB}>Right click here</span>
+      <span sx={styles.hiddenPointerCoarseInlin}>Long press here</span>
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuGroup>
         <ContextMenuItem>
           Copy
-          <ContextMenuShortcut>
-            ⌘C
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
           Cut
-          <ContextMenuShortcut>
-            ⌘X
-          </ContextMenuShortcut>
+          <ContextMenuShortcut>⌘X</ContextMenuShortcut>
         </ContextMenuItem>
       </ContextMenuGroup>
       <ContextMenuSub>
-        <ContextMenuSubTrigger>
-          More Tools
-        </ContextMenuSubTrigger>
+        <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
         <ContextMenuSubContent>
           <ContextMenuGroup>
-            <ContextMenuItem>
-              Save Page...
-            </ContextMenuItem>
-            <ContextMenuItem>
-              Create Shortcut...
-            </ContextMenuItem>
-            <ContextMenuItem>
-              Name Window...
-            </ContextMenuItem>
+            <ContextMenuItem>Save Page...</ContextMenuItem>
+            <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+            <ContextMenuItem>Name Window...</ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuItem>
-              Developer Tools
-            </ContextMenuItem>
+            <ContextMenuItem>Developer Tools</ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuItem variant="destructive">
-              Delete
-            </ContextMenuItem>
+            <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenuSubContent>
       </ContextMenuSub>
