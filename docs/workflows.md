@@ -1435,16 +1435,20 @@ for the one you changed.
 | `licenses`                                  | The lockfile                                                                           |
 | `budgets`, `install`                        | Always run                                                                             |
 
-`vp run build` is the site first, whose Cloudflare plugin empties its Build
-Output (`apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), then the
+`vp run build` empties the site's Build Output first (`clean:site`:
+`apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), so a build restored
+from the task cache lands in an empty folder, never beside another build's chunks; then the
+site, then the
 previews side by side (a framework each, Solid 2's app and the primitives' demos among them), each writing its own `preview/<framework>/` into the Worker's static files (`v1/workers/default/assets` there; `packages/vite-config/site-output.js` names the folder for every script and task). The
 site's task runs after `content` and reads what it generated, so a change to the
 registry or the docs rebuilds the site only when the generated content differs. Its
 last step, `scripts/trim-worker.ts`, takes out of the Worker what only the prerender
 read: every docs page's document, a module that throws in its place (the Worker never
 draws a docs page, each being a static file), and the fonts and stylesheets no module
-names, emptied rather than removed so the task's cache replays the Worker as it
-deploys. It fails when a document is reached from anywhere but the documents' module.
+names, emptied rather than removed. The build and the trim are one command
+(`scripts/site-build.ts build`), so the task cache keeps them as one entry: joined with
+`&&`, Vite+ caches each command apart, and a hit of the trim alone after a build that
+missed put back the earlier build's pages. It fails when a document is reached from anywhere but the documents' module.
 `worker.size` in `budgets.json` holds the result (Cloudflare allows a Worker 64 MiB).
 `build` itself then runs `scripts/redirects.ts`, never cached: the React preview
 leaves out a page byte for byte the same as another base's and lists a rewrite for

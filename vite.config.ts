@@ -173,11 +173,11 @@ export default defineConfig({
       // `vp build` itself rather than the app's `build` script, whose `prebuild` would generate
       // the content again, which the `content` task has just written. Then the Worker loses what
       // only the prerender used (`scripts/trim-worker.ts`), so the cache keeps the Worker as it
-      // deploys.
+      // deploys. One command (`scripts/site-build.ts`), so one cache entry: joined with `&&`, each
+      // would be cached apart. After `clean:site`, so a hit restores one build into an empty folder.
       "build:site": {
-        command: "vp build && bun ../../scripts/trim-worker.ts",
-        cwd: "apps/site",
-        dependsOn: ["content"],
+        command: "bun scripts/site-build.ts build",
+        dependsOn: ["content", "clean:site"],
         cache: {
           input: SITE_INPUT,
           output: [
@@ -186,6 +186,12 @@ export default defineConfig({
             `!${SITE_STATIC}/r/**`,
           ],
         },
+      },
+      // The Build Output emptied before the site's build runs or is restored from the cache, which
+      // writes its files over whatever the folder holds. Every task writing into it comes after.
+      "clean:site": {
+        command: "bun scripts/site-build.ts clean",
+        cache: false,
       },
       ...Object.fromEntries(
         PREVIEWS.map((framework) => [
