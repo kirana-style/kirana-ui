@@ -166,8 +166,7 @@ const measured: Record<string, number> = {
     ) / 1024,
   "static.files": allFiles.length,
   "shadcn.files": shadcnFiles.length,
-  "demos.bytes":
-    demoFiles.reduce((total, path) => total + statSync(path).size, 0) / 1024,
+  "demos.bytes": demoFiles.reduce((total, path) => total + gzip(path), 0),
   ...Object.fromEntries(
     Object.entries(styleCost).map(([style, text]) => [
       `style.${style}`,

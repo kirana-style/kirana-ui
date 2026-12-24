@@ -120,10 +120,10 @@
     "measured": 2004.6
   },
   "demos.bytes": {
-    "budget": 21500,
+    "budget": 1940,
     "unit": "KB",
-    "why": "Each docs demo's code as a project writes it, the panels under the docs' previews (`r/demos`, the builder's `demos.ts`): one file per demo, its source per framework and base, and per icon library where it draws icons. The chat demos are the longest, their scripted conversations in the code. A total: a page loads the one file of a demo whose code is opened.",
-    "measured": 21332.1
+    "why": "Each docs demo's code as a project writes it, the panels under the docs' previews (`r/demos`, the builder's `demos.ts`): one file per demo, its source per framework and base, and per icon library where it draws icons. The chat demos are the longest, their scripted conversations in the code. A total, gzip as it is served (some 21 MB raw, the same code in every framework and base compressing well): a page loads the one file of a demo whose code is opened, the largest some 66 KB.",
+    "measured": 1848.4
   },
   "static.files": {
     "budget": 20000,
