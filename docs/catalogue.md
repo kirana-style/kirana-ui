@@ -648,10 +648,15 @@ TanStack Markdown in place of Streamdown, with Streamdown's element styles) and 
 turns with `@shadcn/helpers`' `createChat`.
 
 The Forms guides (`/docs/forms`, a section of the Docs tab) are upstream's React Hook Form,
-TanStack Form and Formisch pages, each per React base as a pattern is
+TanStack Form and Formisch pages, each per framework and base as a pattern is
 (`/docs/forms/react/base/react-hook-form`; `patternMarkup` checks their variants too). Upstream
 draws their 27 forms on Radix only (`new-york-v4`); here each is on React's four bases
-(`form-rhf-demo` …), with each control's own props: Base UI's select reads its labels from
+(`form-rhf-demo` …), and the TanStack Form and Formisch ones on every other framework's bases
+too, on that framework's adapter, each guide an override page per base (`tanstack-form/vue-ark.md`
+…); on Solid 2, whose TanStack Form adapter is Solid 1's, the demos build on `@tanstack/form-core`
+through a binding of their own (`components/tanstack-form.tsx`), and where Sonner's description
+takes a component (Vue, Svelte, Angular), the toast's values are a shared `SubmittedValues` part.
+React's controls keep their own props: Base UI's select reads its labels from
 `items`, React Aria's controls take `isSelected`, `onChange` and `isInvalid`, its select items
 an `id`. A sample built on a control is written once per base (`::only`), and a guide shows a
 finished form whole with `<!-- ::demo-source item="form-rhf-demo" title="form.tsx" -->`

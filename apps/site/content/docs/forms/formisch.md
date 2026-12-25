@@ -3,7 +3,27 @@ title: Formisch
 description: Build forms in React using Formisch and Valibot.
 section: forms
 order: 3
-variants: [react/kirana, react/base, react/aria, react/uisdk]
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
+    svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
+    solid/kirana,
+    solid/ark,
+    solid/uisdk,
+    angular/kirana,
+    angular/ng,
+    angular/uisdk,
+  ]
 keywords: [formisch, forms, valibot, validation, field]
 ---
 
