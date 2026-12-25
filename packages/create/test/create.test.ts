@@ -1,9 +1,12 @@
+import { posix } from "node:path"
+
 import { describe, expect, it } from "vite-plus/test"
 
 import { DEFAULT_DESIGN_SYSTEM } from "@workspace/registry/core/config"
 import { encodePreset } from "@workspace/registry/core/preset"
 
-import { FRAMEWORK_BASES, TEMPLATES } from "../src/catalog.ts"
+import { APPS } from "../src/apps/index.ts"
+import { FRAMEWORK_BASES, TEMPLATES, WORKSPACE } from "../src/catalog.ts"
 import {
   DEFAULT_CHOICES,
   basesFor,
@@ -387,6 +390,77 @@ describe("compose", () => {
     expect(workspace.get("apps/web/src/routes/__root.tsx")).toContain(
       '<html lang="en" data-mode={mode}>'
     )
+  })
+
+  it("gives every project a theme of its own in lib/brand.ts, on <body> by a relative import", () => {
+    // Where the project's own files are, in each template, under the app's folder.
+    const SOURCES: Record<string, string> = {
+      "next-turbopack": "",
+      "react-router": "app/",
+      "laravel-inertia": "resources/js/",
+      nuxt: "app/",
+    }
+    // `<body>` given the theme: `sx` in a document, Nuxt's `<Body>`, SvelteKit's hook on the
+    // static app.html, or a statement before the app mounts where `<body>` is static.
+    const ON_BODY =
+      /<body sx=\{brand\}>|<Body :sx="brand" \/>|"<body", `<body class="\$\{props\(brand\)\.className \?\? ""\}"`|document\.body\.(?:className = props\(brand\)\.(?:className|class) \?\? ""|classList\.add\(\s*\.\.\.\(props\(brand\)\.className)/
+    for (const skeleton of everySkeleton()) {
+      const id = skeletonId(skeleton)
+      const files = composeProject(skeleton, versions)
+      const workspace = skeleton.monorepo !== "none"
+      const app = workspace ? "apps/web/" : ""
+      const at = `${app}${SOURCES[skeleton.template] ?? "src/"}lib/brand.ts`
+      const brand = files.get(at)
+      expect(brand, id).toBeDefined()
+      // The project's own file: three themes of the design system's tokens, none of them set yet,
+      // read from where `init` puts the tokens (the components' package in a workspace).
+      expect(brand).toContain("export const brand = [colours, fonts, corners]")
+      expect(brand!.match(/defineTheme\(/g)).toHaveLength(3)
+      expect(brand).toContain(
+        workspace
+          ? `from "${WORKSPACE.ui}/lib/kirana/tokens"`
+          : 'from "@/lib/kirana/tokens"'
+      )
+      // Imported by a relative path, which a workspace's aliases leave in the app, where the file
+      // is: an alias would send it to the components' package.
+      const importers = [...files].filter(([, text]) => /\bbrand\b/.test(text))
+      for (const [path, text] of importers) {
+        expect(text, `${id} ${path}`).not.toMatch(
+          /["'](?:@\/|@workspace\/ui\/)lib\/brand["']/
+        )
+      }
+      const imports = importers.filter(([path, text]) =>
+        [...text.matchAll(/(?:from |import )"(\.\.?\/[^"]*\/?brand)"/g)].some(
+          (found) => `${posix.join(posix.dirname(path), found[1]!)}.ts` === at
+        )
+      )
+      const applied = imports.filter(([, text]) => ON_BODY.test(text))
+      expect(applied.length, id).toBe(1)
+      const [path, text] = applied[0]!
+      const { document } = APPS[skeleton.template]
+      // Where the document is markup a framework renders, the theme is there; where it is static
+      // HTML, a script or the server's hook writes it.
+      if (/\.(?:tsx|astro|vue)$/.test(document))
+        expect(path, id).toBe(`${app}${document}`)
+      else expect(files.get(`${app}${document}`), id).not.toMatch(/brand/)
+      // SvelteKit's hook gives `<html>` the design system's styles too, as `init` would write
+      // it, so `init` leaves the hook as it is.
+      if (skeleton.template === "sveltekit")
+        expect(text).toContain("props(htmlStyles).className")
+      // The Angular CLI's builders compile no entry: the statement is in a module it imports.
+      if (skeleton.template === "angular-cli") {
+        expect(path).toBe(`${app}src/body.ts`)
+        expect(files.get(`${app}src/main.ts`)).toMatch(/^import "\.\/body"$/m)
+      }
+    }
+    // SolidStart's document is the server's alone: the client's entry imports the theme too, so
+    // the client's stylesheet holds it.
+    expect(
+      composeProject(
+        { template: "solid-start", monorepo: "none", tooling: "eslint" },
+        versions
+      ).get("src/app.tsx")
+    ).toMatch(/^import "\.\/lib\/brand"$/m)
   })
 
   it("ships what an install needs to pass where a tool differs", () => {

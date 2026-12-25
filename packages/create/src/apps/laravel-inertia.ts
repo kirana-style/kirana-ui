@@ -18,9 +18,18 @@ export const laravelInertia: AppSkeleton = {
     ...reactStarter("resources/js"),
     "public/favicon.svg": FAVICON,
     "resources/js/app.tsx": `import "@kirana-style/core/stylesheet.css"
+import { props } from "@kirana-style/core"
 import { createInertiaApp } from "@inertiajs/react"
 import type { ComponentType } from "react"
 import { createRoot } from "react-dom/client"
+
+import { brand } from "./lib/brand"
+
+// The project's own theme (lib/brand.ts) on <body>, beside any class app.blade.php gives it,
+// before the page renders.
+document.body.classList.add(
+  ...(props(brand).className ?? "").split(" ").filter(Boolean)
+)
 
 const pages = import.meta.glob<{ default: ComponentType }>("./pages/**/*.tsx", {
   eager: true,

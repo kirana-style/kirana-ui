@@ -85,14 +85,15 @@ Then read the file it wrote for the parts and props it exports, imported from th
 5. **Composition follows the base.** "Render this as a link" is `render` on React (with
    `nativeButton={false}` on a Button; `LinkButton` on React Aria), `as-child` on Vue, an `asChild`
    snippet on Svelte, an `asChild` function on Solid.
-6. **Colours are tokens, themes are `defineTheme`.** Every colour is a `light-dark()` pair: never a
-   raw colour (`#3b82f6`, `rgb(…)`) where a token exists, never one colour for both modes. Dark
-   mode is `data-mode` on `<html>` (`light`, `dark`, or `system` or left out for the system's);
-   never a `dark:` variant or `prefers-color-scheme` in a component, nor Kirana's `mode` handles
-   beside it. **Asked for a light, dark and system switch, follow the site's guide and do not
-   write your own** (`/docs/design-system/dark-mode.md`). A project started from a template has
-   the cookie and the before-paint script already (`lib/theme.ts`): build on them, do not add a
-   second store.
+6. **Colours are tokens, themes are `defineTheme`; the project's own go in `lib/brand.ts`**, never
+   in `lib/kirana/`, which the registry rewrites (`references/design.md`). Every colour is a
+   `light-dark()` pair: never a raw colour (`#3b82f6`, `rgb(…)`) where a token exists, never one
+   colour for both modes. Dark mode is `data-mode` on `<html>` (`light`, `dark`, or `system` or
+   left out for the system's); never a `dark:` variant or `prefers-color-scheme` in a component,
+   nor Kirana's `mode` handles beside it. **Asked for a light, dark and system switch, follow the
+   site's guide and do not write your own** (`/docs/design-system/dark-mode.md`). A project started
+   from a template has the cookie and the before-paint script already (`lib/theme.ts`): build on
+   them, do not add a second store.
 7. **A component from a package does not read `sx`**: an icon from the project's icon library, a
    router's `Link`. On React spread `{...styleProps(styles.icon)}` (`props as styleProps` from
    `@kirana-style/core`); `check` reports `sx-on-external-component`. Import more icons from the

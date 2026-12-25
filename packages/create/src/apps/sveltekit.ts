@@ -25,9 +25,30 @@ export const sveltekit: AppSkeleton = {
   </body>
 </html>
 `,
+    // The static app.html's `<html>` and `<body>` given their classes as each page is rendered,
+    // so they are in the HTML the server sends: `<html>` the design system's styles, as `init`
+    // writes this hook where a project has none, and `<body>` the project's own theme.
+    "src/hooks.server.ts": `import { props } from "@kirana-style/core"
+import type { Handle } from "@sveltejs/kit/hooks"
+
+import { htmlStyles } from "@/lib/kirana/document"
+import { brand } from "./lib/brand"
+
+/**
+ * \`<html>\`'s classes from the design system's styles, and \`<body>\`'s from the project's own
+ * theme (\`lib/brand.ts\`), which outranks the design's values on \`<html>\`: \`src/app.html\` is
+ * static.
+ */
+export const handle: Handle = ({ event, resolve }) =>
+  resolve(event, {
+    transformPageChunk: ({ html }) =>
+      html
+        .replace("<html", \`<html class="\${props(htmlStyles).className ?? ""}"\`)
+        .replace("<body", \`<body class="\${props(brand).className ?? ""}"\`),
+  })
+`,
     // Where SvelteKit imports Kirana's stylesheet: `init` imports the design system's reset and
-    // the fonts here after it, and writes `src/hooks.server.ts`, which gives the static app.html's
-    // `<html>` the design system's styles.
+    // the fonts here after it.
     "src/routes/+layout.svelte": `<script lang="ts">
   import "@kirana-style/core/stylesheet.css"
 

@@ -21,6 +21,7 @@ export default defineConfig({ integrations: [kirana(), react()] })
     "src/layouts/Layout.astro": `---
 import "@kirana-style/core/stylesheet.css"
 
+import { brand } from "../lib/brand"
 import { MODE_SCRIPT } from "../lib/theme"
 
 /** The layout every page renders in: the root document, which \`kirana-style ui init\` sets up. */
@@ -36,7 +37,8 @@ const { title } = Astro.props
     <script is:inline set:html={MODE_SCRIPT} />
     <title>{title}</title>
   </head>
-  <body>
+  <!-- The project's own theme (lib/brand.ts), over the design's values on <html>. -->
+  <body sx={brand}>
     <slot />
   </body>
 </html>
