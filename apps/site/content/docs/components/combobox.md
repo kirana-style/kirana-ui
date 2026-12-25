@@ -1068,3 +1068,15 @@ Angular's is the registry's own, with Base UI's API: `<ng-container kuiCombobox 
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Combobox writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part            | Prop    | Default   | Labels key       |
+| --------------- | ------- | --------- | ---------------- |
+| `ComboboxClear` | `label` | `"Clear"` | `combobox.clear` |
+
+<!-- ::end:only -->

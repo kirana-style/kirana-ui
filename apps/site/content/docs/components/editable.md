@@ -176,3 +176,19 @@ Buttons that start an edit, keep it and drop it, drawn as the [Button](/docs/com
 | `size`     | Button's `size`    | `"icon-sm"` | The button's size.                   |
 | `children` | `ReactNode`        | an icon     | What the button shows.               |
 | `sx`       | `Sx`               | -           | Styles merged with the button's own. |
+
+<!-- ::start:only react/kirana -->
+
+### Labels
+
+The words Editable writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Prop    | Default    | Labels key        |
+| ----------------------- | ------- | ---------- | ----------------- |
+| `EditableEditTrigger`   | `label` | `"Edit"`   | `editable.edit`   |
+| `EditableSubmitTrigger` | `label` | `"Save"`   | `editable.save`   |
+| `EditableCancelTrigger` | `label` | `"Cancel"` | `editable.cancel` |
+
+Each trigger's `label` names it while it draws its icon; given children, they name it.
+
+<!-- ::end:only -->

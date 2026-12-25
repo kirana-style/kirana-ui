@@ -7,6 +7,7 @@ import type { Popover as PopoverPrimitive } from "@kirana-ui/react/popover"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { buttonLabel } from "../../../styles/button.styles"
 import { colorPicker } from "../../../styles/color-picker.styles"
@@ -17,10 +18,6 @@ import { Button } from "./button"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 
 type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
-
-type ColorPickerInputChannel = React.ComponentProps<
-  typeof ColorPickerPrimitive.ChannelInput
->["channel"]
 
 /** What the parts inside a picker read of its root: whether it chooses an alpha. */
 const ColorPickerContext = React.createContext<{ alpha: boolean }>({
@@ -107,15 +104,16 @@ function ColorPickerTrigger({
  * the eye dropper.
  */
 function ColorPickerContent({
-  "aria-label": ariaLabel = "Colour picker",
+  "aria-label": ariaLabel,
   children,
   ...props
 }: React.ComponentProps<typeof PopoverContent>) {
+  const labels = useLabels("colorPicker")
   const { alpha } = React.use(ColorPickerContext)
   return (
     <PopoverContent
       data-slot="color-picker-content"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels.content}
       {...props}
     >
       {children ?? (
@@ -152,13 +150,14 @@ function ColorPickerArea({
 
 function ColorPickerAreaThumb({
   sx,
-  "aria-label": ariaLabel = "Colour",
+  "aria-label": ariaLabel,
   ...props
 }: Props<React.ComponentProps<typeof ColorPickerPrimitive.AreaThumb>>) {
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.AreaThumb
       data-slot="color-picker-area-thumb"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels.area}
       {...props}
       {...styleProps(colorPicker.areaThumb, sx)}
     />
@@ -171,6 +170,7 @@ function ColorPickerSlider({
   children,
   ...props
 }: Props<React.ComponentProps<typeof ColorPickerPrimitive.ChannelSlider>>) {
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.ChannelSlider
       data-slot="color-picker-slider"
@@ -180,7 +180,7 @@ function ColorPickerSlider({
       {children ?? (
         <ColorPickerSliderTrack>
           <ColorPickerSliderThumb
-            aria-label={props.channel === "alpha" ? "Alpha" : "Hue"}
+            aria-label={props.channel === "alpha" ? labels.alpha : labels.hue}
           />
         </ColorPickerSliderTrack>
       )}
@@ -218,29 +218,19 @@ function ColorPickerSliderThumb({
   )
 }
 
-const CHANNEL_LABELS: Record<ColorPickerInputChannel, string> = {
-  hex: "Hex",
-  red: "Red",
-  green: "Green",
-  blue: "Blue",
-  hue: "Hue",
-  saturation: "Saturation",
-  lightness: "Lightness",
-  alpha: "Alpha",
-}
-
 /** A channel's input, with the Input's chrome, named for its channel unless given a label. */
 function ColorPickerInput({
   sx,
   channel,
-  "aria-label": ariaLabel = CHANNEL_LABELS[channel],
+  "aria-label": ariaLabel,
   ...props
 }: Props<React.ComponentProps<typeof ColorPickerPrimitive.ChannelInput>>) {
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.ChannelInput
       data-slot="color-picker-input"
       channel={channel}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels[channel]}
       {...props}
       {...styleProps(input, colorPicker.input, sx)}
     />
@@ -306,8 +296,15 @@ function ColorPickerSwatchTrigger({
 function ColorPickerEyeDropper({
   sx,
   children,
+  label,
   ...props
-}: Props<React.ComponentProps<typeof ColorPickerPrimitive.EyeDropperTrigger>>) {
+}: Props<
+  React.ComponentProps<typeof ColorPickerPrimitive.EyeDropperTrigger>
+> & {
+  /** Its hidden name while it draws its icon: "Pick a colour from the screen". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.EyeDropperTrigger
       data-slot="color-picker-eye-dropper"
@@ -323,7 +320,7 @@ function ColorPickerEyeDropper({
             phosphor="EyedropperIcon"
             remixicon="RiDropperLine"
           />
-          <span sx={visuallyHidden}>Pick a colour from the screen</span>
+          <span sx={visuallyHidden}>{label ?? labels.eyeDropper}</span>
         </>
       )}
     </ColorPickerPrimitive.EyeDropperTrigger>
@@ -334,8 +331,13 @@ function ColorPickerEyeDropper({
 function ColorPickerFormatTrigger({
   sx,
   children,
+  label,
   ...props
-}: Props<React.ComponentProps<typeof ColorPickerPrimitive.FormatTrigger>>) {
+}: Props<React.ComponentProps<typeof ColorPickerPrimitive.FormatTrigger>> & {
+  /** Its hidden name while it draws its icon: "Change the format". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.FormatTrigger
       data-slot="color-picker-format-trigger"
@@ -351,7 +353,7 @@ function ColorPickerFormatTrigger({
             phosphor="ArrowsLeftRightIcon"
             remixicon="RiArrowLeftRightLine"
           />
-          <span sx={visuallyHidden}>Change the format</span>
+          <span sx={visuallyHidden}>{label ?? labels.format}</span>
         </>
       )}
     </ColorPickerPrimitive.FormatTrigger>

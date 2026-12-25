@@ -1,9 +1,12 @@
+"use client"
+
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { breadcrumb } from "../../../styles/breadcrumb.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -13,9 +16,22 @@ type El<T extends "nav" | "ol" | "li" | "span"> = Omit<
   "className"
 > & { sx?: Sx | undefined }
 
-function Breadcrumb({ sx, ...props }: El<"nav">) {
+function Breadcrumb({
+  sx,
+  label,
+  ...props
+}: El<"nav"> & {
+  /** The navigation landmark's name, which a screen reader announces: "breadcrumb". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("breadcrumb")
   return (
-    <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} sx={sx} />
+    <nav
+      aria-label={label ?? labels.label}
+      data-slot="breadcrumb"
+      {...props}
+      sx={sx}
+    />
   )
 }
 
@@ -79,7 +95,15 @@ function BreadcrumbSeparator({ children, sx, ...props }: El<"li">) {
   )
 }
 
-function BreadcrumbEllipsis({ sx, ...props }: El<"span">) {
+function BreadcrumbEllipsis({
+  sx,
+  label,
+  ...props
+}: El<"span"> & {
+  /** The hidden text for the pages left out: "More". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("breadcrumb")
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -95,7 +119,7 @@ function BreadcrumbEllipsis({ sx, ...props }: El<"span">) {
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
       />
-      <span sx={visuallyHidden}>More</span>
+      <span sx={visuallyHidden}>{label ?? labels.more}</span>
     </span>
   )
 }

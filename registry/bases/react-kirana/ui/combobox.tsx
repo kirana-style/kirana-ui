@@ -5,6 +5,7 @@ import { Combobox as ComboboxPrimitive } from "@kirana-ui/react/combobox"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { combobox } from "../../../styles/combobox.styles"
 import {
@@ -228,16 +229,21 @@ function ComboboxTrigger({
 
 function ComboboxClear({
   sx,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof ComboboxPrimitive.Clear>,
   "className" | "render"
 > & {
   sx?: Sx | undefined
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
 }) {
+  const labels = useLabels("combobox")
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label={label ?? labels.clear}
       {...props}
       render={<InputGroupButton variant="ghost" size="icon-xs" sx={sx} />}
     >

@@ -11,6 +11,7 @@ import {
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { messageScroller } from "../../../styles/message-scroller.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -93,9 +94,14 @@ function MessageScrollerButton({
   render,
   variant = "secondary",
   size = "icon-sm",
+  label,
   ...props
 }: Own<typeof MessageScrollerPrimitive.Button> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
+    /** The button's hidden name, by its direction: "Scroll to end" or "Scroll to start". */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("messageScroller")
   return (
     <MessageScrollerPrimitive.Button
       data-slot="message-scroller-button"
@@ -124,7 +130,8 @@ function MessageScrollerButton({
             remixicon="RiArrowDownLine"
           />
           <span sx={visuallyHidden}>
-            {direction === "end" ? "Scroll to end" : "Scroll to start"}
+            {label ??
+              (direction === "end" ? labels.scrollToEnd : labels.scrollToStart)}
           </span>
         </>
       )}

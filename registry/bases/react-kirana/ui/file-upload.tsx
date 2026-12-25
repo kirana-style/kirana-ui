@@ -7,6 +7,7 @@ import { FileUpload as FileUploadPrimitive } from "@kirana-ui/react/file-upload"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { empty } from "../../../styles/empty.styles"
 import { fileUpload } from "../../../styles/file-upload.styles"
@@ -164,24 +165,29 @@ function FileUploadItemSize({
 }
 
 /**
- * A ghost icon Button that removes its file. Without children it draws a cross, named "Remove"
- * and the file's name.
+ * A ghost icon Button that removes its file. Without children it draws a cross, named `label`, or
+ * "Remove" and the file's name.
  */
 function FileUploadItemRemove({
   sx,
   variant = "ghost",
   size = "icon-xs",
   children,
+  label,
   ...props
 }: Props<React.ComponentProps<typeof FileUploadPrimitive.ItemRemove>> &
-  ButtonVariants) {
+  ButtonVariants & {
+    /** Its name while it draws its cross, which a screen reader announces: "Remove photo.png". */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("fileUpload")
   const entry = React.useContext(FileUploadEntryContext)
   return (
     <FileUploadPrimitive.ItemRemove
       data-slot="file-upload-item-remove"
       aria-label={
-        children === undefined && entry
-          ? `Remove ${entry.file.name}`
+        children === undefined
+          ? (label ?? (entry ? labels.remove(entry.file.name) : undefined))
           : undefined
       }
       render={<Button variant={variant} size={size} sx={sx} />}
@@ -205,12 +211,22 @@ function FileUploadClear({
   sx,
   variant = "ghost",
   size = "sm",
+  label,
   ...props
 }: Props<React.ComponentProps<typeof FileUploadPrimitive.Clear>> &
-  ButtonVariants) {
+  ButtonVariants & {
+    /**
+     * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
+     * English whatever it shows; this name, given over the primitive's, is the one a project
+     * translates.
+     */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("fileUpload")
   return (
     <FileUploadPrimitive.Clear
       data-slot="file-upload-clear"
+      aria-label={label ?? labels.clear}
       render={<Button variant={variant} size={size} sx={sx} />}
       {...props}
     />

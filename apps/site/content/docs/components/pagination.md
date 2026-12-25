@@ -290,3 +290,22 @@ current page (drawn `outline`, the others `ghost`) and Button's `size` (`icon` b
 `PaginationPrevious` and `PaginationNext` take `text` for their label, shown from `sm` up.
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Pagination writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                 | Prop    | Default                 | Labels key                 |
+| -------------------- | ------- | ----------------------- | -------------------------- |
+| `Pagination`         | `label` | `"pagination"`          | `pagination.label`         |
+| `PaginationPrevious` | `text`  | `"Previous"`            | `pagination.previous`      |
+| `PaginationPrevious` | `label` | `"Go to previous page"` | `pagination.previousLabel` |
+| `PaginationNext`     | `text`  | `"Next"`                | `pagination.next`          |
+| `PaginationNext`     | `label` | `"Go to next page"`     | `pagination.nextLabel`     |
+| `PaginationEllipsis` | `label` | `"More pages"`          | `pagination.more`          |
+
+`text` is the words a link shows, `label` the name a screen reader announces.
+
+<!-- ::end:only -->

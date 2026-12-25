@@ -243,6 +243,21 @@ function blockItem(name: string): Item {
   }
 }
 
+/**
+ * The labels provider's files for each framework, beside the English defaults they share: a
+ * framework whose provider is not written yet has no `labels` item, and its parts read no labels.
+ */
+const LABELS_PROVIDERS: Record<
+  Framework,
+  (combination: Combination) => string[] | undefined
+> = {
+  react: () => ["lib/labels-provider.tsx"],
+  vue: () => undefined,
+  svelte: () => undefined,
+  solid: () => undefined,
+  angular: () => undefined,
+}
+
 /** The icon placeholder's data: the map, and the libraries it loads when a design draws them. */
 const ICON_DATA = [
   "icons/data.ts",
@@ -481,6 +496,18 @@ const ALL_ITEMS: Item[] = [
       combination.framework === "angular"
         ? ["lib/angular/modal.ts"]
         : undefined,
+  },
+  {
+    name: "labels",
+    type: "registry:lib",
+    title: "Labels",
+    description:
+      "The words the components write themselves, in English, and the provider that translates them.",
+    // The English defaults every framework shares, then its provider (`LABELS_PROVIDERS`).
+    files: (combination) => {
+      const provider = LABELS_PROVIDERS[combination.framework](combination)
+      return provider && ["lib/labels.ts", ...provider]
+    },
   },
   {
     name: "use-mobile",

@@ -6,6 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 import { Editable as EditablePrimitive } from "@kirana-ui/react/editable"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { editable } from "../../../styles/editable.styles"
 import { input } from "../../../styles/input.styles"
@@ -67,16 +68,22 @@ function EditableEditTrigger({
   variant = "ghost",
   size = "icon-sm",
   children,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof EditablePrimitive.EditTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx | undefined }) {
+  ButtonVariants & {
+    sx?: Sx | undefined
+    /** Its name while it draws its icon, which a screen reader announces: "Edit". */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("editable")
   return (
     <EditablePrimitive.EditTrigger
       data-slot="editable-edit-trigger"
-      aria-label={children ? undefined : "Edit"}
+      aria-label={children ? undefined : (label ?? labels.edit)}
       {...props}
       render={<Button variant={variant} size={size} sx={sx} />}
     >
@@ -99,16 +106,22 @@ function EditableSubmitTrigger({
   variant = "ghost",
   size = "icon-sm",
   children,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof EditablePrimitive.SubmitTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx | undefined }) {
+  ButtonVariants & {
+    sx?: Sx | undefined
+    /** Its name while it draws its icon, which a screen reader announces: "Save". */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("editable")
   return (
     <EditablePrimitive.SubmitTrigger
       data-slot="editable-submit-trigger"
-      aria-label={children ? undefined : "Save"}
+      aria-label={children ? undefined : (label ?? labels.save)}
       {...props}
       render={<Button variant={variant} size={size} sx={sx} />}
     >
@@ -131,16 +144,22 @@ function EditableCancelTrigger({
   variant = "ghost",
   size = "icon-sm",
   children,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof EditablePrimitive.CancelTrigger>,
   "className"
 > &
-  ButtonVariants & { sx?: Sx | undefined }) {
+  ButtonVariants & {
+    sx?: Sx | undefined
+    /** Its name while it draws its icon, which a screen reader announces: "Cancel". */
+    label?: string | undefined
+  }) {
+  const labels = useLabels("editable")
   return (
     <EditablePrimitive.CancelTrigger
       data-slot="editable-cancel-trigger"
-      aria-label={children ? undefined : "Cancel"}
+      aria-label={children ? undefined : (label ?? labels.cancel)}
       {...props}
       render={<Button variant={variant} size={size} sx={sx} />}
     >

@@ -36,6 +36,7 @@ import type {
 } from "react-aria-components"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { combobox } from "../../../styles/combobox.styles"
 import {
@@ -88,8 +89,13 @@ function ComboboxTrigger({
 }
 
 function ComboboxClear({
+  label,
   ...props
-}: React.ComponentProps<typeof InputGroupButton>) {
+}: React.ComponentProps<typeof InputGroupButton> & {
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("combobox")
   const state = React.useContext(ComboBoxStateContext)
   if (state?.inputValue === "") {
     return null
@@ -100,7 +106,7 @@ function ComboboxClear({
       data-slot="combobox-clear"
       variant="ghost"
       size="icon-xs"
-      aria-label="Clear"
+      aria-label={label ?? labels.clear}
       onPress={() => {
         state?.setValue(null)
       }}

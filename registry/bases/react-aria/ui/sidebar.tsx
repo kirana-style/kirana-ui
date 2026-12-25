@@ -9,6 +9,7 @@ import {
 import type { ButtonProps, LinkProps } from "react-aria-components"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { useIsMobile } from "../../../lib/use-mobile"
 import { sidebar } from "../../../styles/sidebar.styles"
@@ -140,6 +141,8 @@ function Sidebar({
   side = "left",
   variant = "sidebar",
   collapsible = "offcanvas",
+  mobileTitle,
+  mobileDescription,
   sx,
   children,
   dir,
@@ -148,8 +151,13 @@ function Sidebar({
   side?: "left" | "right" | undefined
   variant?: "sidebar" | "floating" | "inset" | undefined
   collapsible?: "offcanvas" | "icon" | "none" | undefined
+  /** The hidden title of the sheet the sidebar is on a narrow screen: "Sidebar". */
+  mobileTitle?: string | undefined
+  /** That sheet's description: "Displays the mobile sidebar." */
+  mobileDescription?: string | undefined
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const labels = useLabels("sidebar")
   const padded = variant === "floating" || variant === "inset"
 
   if (collapsible === "none") {
@@ -178,8 +186,10 @@ function Sidebar({
         {...sheetProps}
       >
         <SheetHeader sx={visuallyHidden}>
-          <SheetTitle>Sidebar</SheetTitle>
-          <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+          <SheetTitle>{mobileTitle ?? labels.mobileTitle}</SheetTitle>
+          <SheetDescription>
+            {mobileDescription ?? labels.mobileDescription}
+          </SheetDescription>
         </SheetHeader>
         <div sx={sidebar.mobileInner}>{children}</div>
       </Sheet>
@@ -220,9 +230,14 @@ function Sidebar({
 
 function SidebarTrigger({
   onPress,
+  label,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  /** The trigger's name, which a screen reader announces: "Toggle Sidebar". */
+  label?: string | undefined
+}) {
   const { toggleSidebar } = useSidebar()
+  const labels = useLabels("sidebar")
 
   return (
     <Button
@@ -243,22 +258,30 @@ function SidebarTrigger({
         phosphor="SidebarIcon"
         remixicon="RiSideBarLine"
       />
-      <span sx={visuallyHidden}>Toggle Sidebar</span>
+      <span sx={visuallyHidden}>{label ?? labels.toggle}</span>
     </Button>
   )
 }
 
-function SidebarRail({ sx, ...props }: El<"button">) {
+function SidebarRail({
+  sx,
+  label,
+  ...props
+}: El<"button"> & {
+  /** The rail's name and tooltip: "Toggle Sidebar". */
+  label?: string | undefined
+}) {
   const { toggleSidebar } = useSidebar()
+  const labels = useLabels("sidebar")
 
   return (
     <button
       data-sidebar="rail"
       data-slot="sidebar-rail"
-      aria-label="Toggle Sidebar"
+      aria-label={label ?? labels.toggle}
       tabIndex={-1}
       onClick={toggleSidebar}
-      title="Toggle Sidebar"
+      title={label ?? labels.toggle}
       {...props}
       sx={[sidebar.rail, sx]}
     />

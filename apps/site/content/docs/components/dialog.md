@@ -390,3 +390,29 @@ See the [UI SDK Dialog](https://ui-sdk.dev/docs/angular/components/dialog) docum
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Dialog writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
+
+| Part            | Prop         | Default   | Labels key     |
+| --------------- | ------------ | --------- | -------------- |
+| `DialogContent` | `closeLabel` | `"Close"` | `dialog.close` |
+| `DialogFooter`  | `closeLabel` | `"Close"` | `dialog.close` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/aria -->
+
+| Part           | Prop         | Default   | Labels key     |
+| -------------- | ------------ | --------- | -------------- |
+| `Dialog`       | `closeLabel` | `"Close"` | `dialog.close` |
+| `DialogFooter` | `closeLabel` | `"Close"` | `dialog.close` |
+
+<!-- ::end:only -->

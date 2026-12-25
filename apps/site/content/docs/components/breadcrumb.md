@@ -400,3 +400,16 @@ The `BreadcrumbEllipsis` component displays an ellipsis indicator for collapsed 
 For more information, see the [React Aria documentation](https://react-aria.adobe.com/Breadcrumbs#api).
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Breadcrumb writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                 | Prop    | Default        | Labels key         |
+| -------------------- | ------- | -------------- | ------------------ |
+| `Breadcrumb`         | `label` | `"breadcrumb"` | `breadcrumb.label` |
+| `BreadcrumbEllipsis` | `label` | `"More"`       | `breadcrumb.more`  |
+
+<!-- ::end:only -->

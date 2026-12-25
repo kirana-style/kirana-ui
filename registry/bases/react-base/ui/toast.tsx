@@ -6,6 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { toast as styles } from "../../../styles/toast.styles"
 
@@ -109,13 +110,19 @@ function ToastClose({
   sx,
   children,
   render,
+  label,
   ...props
-}: Omit<ToastPrimitive.Close.Props, "className"> & { sx?: Sx | undefined }) {
+}: Omit<ToastPrimitive.Close.Props, "className"> & {
+  sx?: Sx | undefined
+  /** The button's name, which a screen reader announces: "Close toast". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("toast")
   // The part draws as a Button, which takes the part's style in its own `sx`.
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"
-      aria-label="Close toast"
+      aria-label={label ?? labels.close}
       render={
         render ?? (
           <Button variant="ghost" size="icon-sm" sx={[styles.close, sx]} />

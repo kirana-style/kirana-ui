@@ -229,3 +229,19 @@ Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` be
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::preview item="spinner-rtl" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+## API Reference
+
+### Spinner
+
+The spinner's name is a prop, read from the [labels provider](/docs/design-system/labels) when it is
+not given, and in English when there is none. Its other props are an `svg`'s.
+
+| Prop    | Type     | Default     | Labels key      |
+| ------- | -------- | ----------- | --------------- |
+| `label` | `string` | `"Loading"` | `spinner.label` |
+| `sx`    | `Sx`     | -           | -               |
+
+<!-- ::end:only -->

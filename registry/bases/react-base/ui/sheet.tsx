@@ -5,6 +5,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { sheet } from "../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -44,12 +45,16 @@ function SheetContent({
   children,
   side = "right",
   showCloseButton = true,
+  closeLabel,
   ...props
 }: Omit<SheetPrimitive.Popup.Props, "className"> & {
   side?: "top" | "right" | "bottom" | "left" | undefined
   showCloseButton?: boolean | undefined
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   sx?: Sx | undefined
 }) {
+  const labels = useLabels("sheet")
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -72,7 +77,7 @@ function SheetContent({
               phosphor="XIcon"
               remixicon="RiCloseLine"
             />
-            <span sx={visuallyHidden}>Close</span>
+            <span sx={visuallyHidden}>{closeLabel ?? labels.close}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>

@@ -15,6 +15,7 @@ import { DirectionProvider } from "@kirana-ui/react/direction"
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { button } from "../../../styles/button.styles"
 import { calendar } from "../../../styles/calendar.styles"
@@ -27,9 +28,10 @@ import { calendar } from "../../../styles/calendar.styles"
  * `numberOfMonths`, `captionLayout` (the month and year dropdowns are this file's own markup,
  * moving the month the calendar is given), `disabled` (dates, ranges, tests), `modifiers` with
  * their classes, `showOutsideDays`, `showWeekNumber` (counted here from each week's days),
- * `fixedWeeks`, a date-fns `locale` and `dir`, `formatters` and a `DayButton` component. Beside
- * them, `calendarSystem` lays the months out in another calendar (`new PersianCalendar()` from
- * `@internationalized/date`), which react-day-picker keeps in add-on packages.
+ * `fixedWeeks`, a date-fns `locale` and `dir`, `formatters`, the `labels` it writes and a
+ * `DayButton` component. Beside them, `calendarSystem` lays the months out in another calendar
+ * (`new PersianCalendar()` from `@internationalized/date`), which react-day-picker keeps in add-on
+ * packages.
  */
 
 /** A range of days, as react-day-picker's `DateRange`. */
@@ -165,6 +167,21 @@ type CalendarProps<Mode extends CalendarMode> = Omit<
         formatWeekdayName?: ((date: Date) => string) | undefined
         formatCaption?: ((date: Date) => string) | undefined
         formatDay?: ((date: Date) => string) | undefined
+      }
+    | undefined
+  /**
+   * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+   * over the labels provider's `calendar` strings.
+   */
+  labels?:
+    | {
+        labelNav?: (() => string) | undefined
+        labelPrevious?: ((month: Date | undefined) => string) | undefined
+        labelNext?: ((month: Date | undefined) => string) | undefined
+        labelMonthDropdown?: (() => string) | undefined
+        labelYearDropdown?: (() => string) | undefined
+        labelWeekNumberHeader?: (() => string) | undefined
+        labelWeekNumber?: ((weekNumber: number) => string) | undefined
       }
     | undefined
   components?:
@@ -308,9 +325,11 @@ function Calendar<Mode extends CalendarMode = "single">({
   calendarSystem,
   dir,
   formatters,
+  labels,
   components,
   ...props
 }: CalendarProps<Mode>) {
+  const words = useLabels("calendar")
   const tag = locale?.code ?? "en-US"
   const dropdown = captionLayout !== "label"
 
@@ -338,6 +357,14 @@ function Calendar<Mode extends CalendarMode = "single">({
     setOwnSelected(next)
     onSelect?.(next as Selected<Mode>)
   }
+
+  // The month Previous or Next goes to, as react-day-picker hands its labels.
+  const stepped = (direction: 1 | -1) =>
+    new Date(
+      shown.getFullYear(),
+      shown.getMonth() + direction * (pagedNavigation ? numberOfMonths : 1),
+      1
+    )
 
   const changeMonth = (next: Date) => {
     setOwnMonth(next)
@@ -430,7 +457,7 @@ function Calendar<Mode extends CalendarMode = "single">({
               <div sx={calendar.dropdowns}>
                 {captionLayout !== "dropdown-years" &&
                   renderDropdown(
-                    "Choose the Month",
+                    labels?.labelMonthDropdown?.() ?? words.monthDropdown,
                     date.getMonth(),
                     Array.from({ length: 12 }, (_, m) => ({
                       value: m,
@@ -443,7 +470,7 @@ function Calendar<Mode extends CalendarMode = "single">({
                   )}
                 {captionLayout !== "dropdown-months" &&
                   renderDropdown(
-                    "Choose the Year",
+                    labels?.labelYearDropdown?.() ?? words.yearDropdown,
                     year,
                     Array.from({ length: years + 1 }, (_, i) => {
                       const y = (first?.getFullYear() ?? year) + i
@@ -492,7 +519,9 @@ function Calendar<Mode extends CalendarMode = "single">({
             <tr sx={calendar.weekdays}>
               {showWeekNumber && (
                 <th
-                  aria-label="Week Number"
+                  aria-label={
+                    labels?.labelWeekNumberHeader?.() ?? words.weekNumberHeader
+                  }
                   scope="col"
                   sx={calendar.weekNumberHeader}
                 />
@@ -533,7 +562,10 @@ function Calendar<Mode extends CalendarMode = "single">({
                   <tr key={week[0].date} sx={calendar.week}>
                     {showWeekNumber && (
                       <td
-                        aria-label={`Week ${number}`}
+                        aria-label={
+                          labels?.labelWeekNumber?.(number) ??
+                          words.weekNumber(number)
+                        }
                         role="rowheader"
                         sx={calendar.weekNumber}
                       >
@@ -668,13 +700,18 @@ function Calendar<Mode extends CalendarMode = "single">({
       {...styleProps(calendar.root, sx)}
     >
       <div sx={calendar.months}>
-        <nav aria-label="Navigation bar" sx={calendar.nav}>
+        <nav
+          aria-label={labels?.labelNav?.() ?? words.navigation}
+          sx={calendar.nav}
+        >
           <CalendarPrimitive.Previous
             render={(navProps, state) => (
               <button
                 {...navProps}
                 type="button"
-                aria-label="Go to the Previous Month"
+                aria-label={
+                  labels?.labelPrevious?.(stepped(-1)) ?? words.previousMonth
+                }
                 aria-disabled={state.disabled ? "true" : undefined}
                 className={navButton}
               >
@@ -694,7 +731,7 @@ function Calendar<Mode extends CalendarMode = "single">({
               <button
                 {...navProps}
                 type="button"
-                aria-label="Go to the Next Month"
+                aria-label={labels?.labelNext?.(stepped(1)) ?? words.nextMonth}
                 aria-disabled={state.disabled ? "true" : undefined}
                 className={navButton}
               >

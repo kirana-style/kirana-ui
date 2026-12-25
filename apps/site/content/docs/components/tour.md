@@ -518,3 +518,21 @@ A ghost icon Button in the popup's corner that ends the tour, named "Close".
 | ---------- | ----------- | ------- | ------------------------------------ |
 | `children` | `ReactNode` | a cross | What the button draws.               |
 | `sx`       | `Sx`        | -       | Styles merged with the button's own. |
+
+<!-- ::start:only react/kirana -->
+
+### Labels
+
+The words Tour writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part           | Prop       | Default                        | Labels key      |
+| -------------- | ---------- | ------------------------------ | --------------- |
+| `TourPrevious` | `children` | `"Back"`                       | `tour.previous` |
+| `TourNext`     | `children` | `"Next"`                       | `tour.next`     |
+| `TourNext`     | `children` | `"Done"`, on the last step     | `tour.done`     |
+| `TourClose`    | `label`    | `"Close"`                      | `tour.close`    |
+| `TourProgress` | `children` | `` `${current} of ${total}` `` | `tour.progress` |
+
+`tour.progress` is a function, given the step and the number of steps: `` (current, total) => `${current} of ${total}` ``.
+
+<!-- ::end:only -->

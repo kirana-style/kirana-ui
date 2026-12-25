@@ -13,6 +13,7 @@ import type {
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { dialog } from "../../../styles/dialog.styles"
 import { backdropMotion, popupMotion } from "../../../styles/overlay.styles"
@@ -158,9 +159,10 @@ function TourProgress({
   ...props
 }: Props<React.ComponentProps<"span">>) {
   const shown = React.use(TourShownContext)
+  const labels = useLabels("tour")
   return (
     <span data-slot="tour-progress" {...props} sx={[tour.progress, sx]}>
-      {children ?? (shown ? `${shown.current} of ${shown.total}` : null)}
+      {children ?? (shown ? labels.progress(shown.current, shown.total) : null)}
     </span>
   )
 }
@@ -168,16 +170,17 @@ function TourProgress({
 /** An outline Button that goes back a step, "Back" unless given children. */
 function TourPrevious({
   sx,
-  children = "Back",
+  children,
   ...props
 }: Props<React.ComponentProps<typeof TourPrimitive.Previous>>) {
+  const labels = useLabels("tour")
   return (
     <TourPrimitive.Previous
       data-slot="tour-previous"
       render={<Button variant="outline" size="sm" sx={[tour.previous, sx]} />}
       {...props}
     >
-      {children}
+      {children ?? labels.previous}
     </TourPrimitive.Previous>
   )
 }
@@ -189,6 +192,7 @@ function TourNext({
   ...props
 }: Props<React.ComponentProps<typeof TourPrimitive.Next>>) {
   const shown = React.use(TourShownContext)
+  const labels = useLabels("tour")
   const last = shown != null && shown.current === shown.total
   return (
     <TourPrimitive.Next
@@ -196,7 +200,7 @@ function TourNext({
       render={<Button size="sm" sx={sx} />}
       {...props}
     >
-      {children ?? (last ? "Done" : "Next")}
+      {children ?? (last ? labels.done : labels.next)}
     </TourPrimitive.Next>
   )
 }
@@ -205,8 +209,13 @@ function TourNext({
 function TourClose({
   sx,
   children,
+  label,
   ...props
-}: Props<React.ComponentProps<typeof TourPrimitive.Close>>) {
+}: Props<React.ComponentProps<typeof TourPrimitive.Close>> & {
+  /** Its hidden name while it draws its cross, which a screen reader announces: "Close". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("tour")
   return (
     <TourPrimitive.Close
       data-slot="tour-close"
@@ -222,7 +231,7 @@ function TourClose({
             phosphor="XIcon"
             remixicon="RiCloseLine"
           />
-          <span sx={visuallyHidden}>Close</span>
+          <span sx={visuallyHidden}>{label ?? labels.close}</span>
         </>
       )}
     </TourPrimitive.Close>

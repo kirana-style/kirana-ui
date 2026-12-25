@@ -136,6 +136,8 @@ Read one when its topic comes up:
 - `references/pitfalls.md`: when something goes wrong, before working around it: popups and
   themes, labels, scrolling, links, forms, linting, formatting, type checks, command menus,
   comboboxes, colours, icons, Analog.
+- `references/labels.md`: when translating the components' own words ("Close", "Previous"): their
+  props and React's `LabelsProvider`, never an edit to the installed file.
 - `references/testing.md`: when writing tests: jsdom, a real browser, Vitest's reloads, the Kirana
   Primitives testing kit, what to assert.
 - `references/ai-elements.md`: when building an AI Elements chat: each runtime's packages, how

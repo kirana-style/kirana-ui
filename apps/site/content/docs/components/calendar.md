@@ -562,6 +562,36 @@ See the [React Aria](https://react-aria.adobe.com/Calendar) documentation for mo
 
 <!-- ::end:only -->
 
+<!-- ::start:only react/kirana -->
+
+### Labels
+
+The names `Calendar` writes itself for a screen reader are its `labels`, as react-day-picker's: each
+a function, read from the [labels provider](/docs/design-system/labels)'s `calendar` strings when
+it is not given, and in English when there is none.
+
+| Label                   | Default                      | Labels key                  |
+| ----------------------- | ---------------------------- | --------------------------- |
+| `labelNav`              | `"Navigation bar"`           | `calendar.navigation`       |
+| `labelPrevious`         | `"Go to the Previous Month"` | `calendar.previousMonth`    |
+| `labelNext`             | `"Go to the Next Month"`     | `calendar.nextMonth`        |
+| `labelMonthDropdown`    | `"Choose the Month"`         | `calendar.monthDropdown`    |
+| `labelYearDropdown`     | `"Choose the Year"`          | `calendar.yearDropdown`     |
+| `labelWeekNumberHeader` | `"Week Number"`              | `calendar.weekNumberHeader` |
+| `labelWeekNumber`       | `` `Week ${week}` ``         | `calendar.weekNumber`       |
+
+`labelPrevious` and `labelNext` are given the month the button goes to, `labelWeekNumber` the
+week's number.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/uisdk -->
+
+react-day-picker writes its own words: a `locale` from `react-day-picker/locale` carries them
+translated, and its `labels` change them one by one.
+
+<!-- ::end:only -->
+
 <!-- ::start:only vue/ark -->
 
 See the [Ark UI Date Picker](https://ark-ui.com/vue/docs/components/date-picker#api-reference) documentation.

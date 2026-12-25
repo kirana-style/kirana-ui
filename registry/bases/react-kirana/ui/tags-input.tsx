@@ -6,6 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 import { TagsInput as TagsInputPrimitive } from "@kirana-ui/react/tags-input"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { combobox } from "../../../styles/combobox.styles"
 import { tagsInput } from "../../../styles/tags-input.styles"
@@ -106,13 +107,22 @@ function TagsInputInput({
 function TagsInputClear({
   sx,
   children,
+  label,
   ...props
 }: Props<
   Omit<React.ComponentProps<typeof TagsInputPrimitive.Clear>, "render">
->) {
+> & {
+  /**
+   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
+   * English; this name, given over the primitive's, is the one a project translates.
+   */
+  label?: string | undefined
+}) {
+  const labels = useLabels("tagsInput")
   return (
     <TagsInputPrimitive.Clear
       data-slot="tags-input-clear"
+      aria-label={label ?? labels.clear}
       {...props}
       render={
         <Button variant="ghost" size="icon-xs" sx={[tagsInput.clear, sx]} />

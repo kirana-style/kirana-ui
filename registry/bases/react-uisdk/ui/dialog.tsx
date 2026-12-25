@@ -5,6 +5,7 @@ import * as DialogPrimitive from "@ui-sdk/react/dialog"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { popupContainer, slotRender, slotOf } from "../../../lib/uisdk-slot"
 import { dialog } from "../../../styles/dialog.styles"
@@ -81,6 +82,7 @@ function DialogContent({
   sx,
   children,
   showCloseButton = true,
+  closeLabel,
   ...props
 }: Omit<
   React.ComponentProps<typeof DialogPrimitive.DialogContent>,
@@ -88,8 +90,11 @@ function DialogContent({
 > & {
   children?: React.ReactNode | undefined
   showCloseButton?: boolean | undefined
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   sx?: Sx | undefined
 }) {
+  const labels = useLabels("dialog")
   return (
     <>
       <DialogOverlay />
@@ -118,7 +123,7 @@ function DialogContent({
               phosphor="XIcon"
               remixicon="RiCloseLine"
             />
-            <span sx={visuallyHidden}>Close</span>
+            <span sx={visuallyHidden}>{closeLabel ?? labels.close}</span>
           </DialogPrimitive.DialogClose>
         )}
       </DialogPrimitive.DialogContent>
@@ -137,15 +142,21 @@ function DialogHeader({ sx, ...props }: El) {
 function DialogFooter({
   sx,
   showCloseButton = false,
+  closeLabel,
   children,
   ...props
-}: El & { showCloseButton?: boolean | undefined }) {
+}: El & {
+  showCloseButton?: boolean | undefined
+  /** The close button's text: "Close". */
+  closeLabel?: string | undefined
+}) {
+  const labels = useLabels("dialog")
   return (
     <div data-slot="dialog-footer" {...props} sx={[dialog.footer, sx]}>
       {children}
       {showCloseButton && (
         <DialogPrimitive.DialogClose render={<Button variant="outline" />}>
-          Close
+          {closeLabel ?? labels.close}
         </DialogPrimitive.DialogClose>
       )}
     </div>
