@@ -8,16 +8,7 @@
 import { expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
-import { stylesSettled } from "@workspace/vite-config/browser-page"
-
-import { BASES, mountItem as mountNow } from "./page"
-
-/** Mounted once its module has loaded and the styles have settled: a list needs its height. */
-async function mountItem(base: keyof typeof BASES, item: string) {
-  await BASES[base][item]?.()
-  await stylesSettled()
-  return mountNow(base, item)
-}
+import { mountItem } from "./page"
 
 /** Whether the chosen row is inside the list's scrolled view. */
 function chosenInView() {

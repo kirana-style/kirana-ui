@@ -3,12 +3,12 @@
  * as its preview page mounts it and every trigger it has pressed: nothing may throw, and no press
  * may submit a form.
  */
-import { describe, expect, it } from "vite-plus/test"
+import { beforeAll, describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
 import { pressTriggers } from "@workspace/vite-config/browser-page"
 
-import { BASES, mountItem, settle } from "./page"
+import { BASES, loadItems, mountItem, settle } from "./page"
 
 /**
  * `base`'s example pages, chat demos and helper demos, each mounted and every trigger pressed. Each
@@ -25,6 +25,9 @@ export function testExamples(base: keyof typeof BASES) {
         item.endsWith("-tanstack-ai") ||
         item.endsWith("-helper-demo")
     )
+    // Every page loaded together first, so that Kirana's stylesheet settles once for them all
+    // rather than once per page. Its bound is a test's, since it compiles them all at once.
+    beforeAll(() => loadItems(base, examples), 60_000)
     it.each(examples)("%s renders and every trigger works", async (item) => {
       const { container, errors } = await mountItem(base, item)
       expect(errors, "on mount").toEqual([])

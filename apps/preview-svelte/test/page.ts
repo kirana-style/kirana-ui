@@ -5,7 +5,11 @@
 import { flushSync, mount, unmount } from "svelte"
 import { onTestFinished } from "vite-plus/test"
 
-import { frames, watchPage } from "@workspace/vite-config/browser-page"
+import {
+  frames,
+  stylesSettled,
+  watchPage,
+} from "@workspace/vite-config/browser-page"
 import { previews as arkPreviews } from "@workspace/registry/bases/svelte-ark/previews.ts"
 import { previews as bitsPreviews } from "@workspace/registry/bases/svelte-bits/previews.ts"
 import { previews as uisdkPreviews } from "@workspace/registry/bases/svelte-uisdk/previews.ts"
@@ -28,13 +32,43 @@ export async function settle() {
 }
 
 /**
+ * The items loaded so far whose styles Kirana's stylesheet holds: a module loaded again compiles
+ * nothing, so it is not waited for again.
+ */
+const settled = new Set<string>()
+
+/**
+ * `items` of `base` loaded together, and Kirana's stylesheet left to settle once for them all, so
+ * each then mounts at once. The stylesheet does not say when it holds a module's rules, so
+ * settling is waiting for it to stop changing, 300 ms at the least: a suite that mounts a hundred
+ * pages waits once, not a hundred times. An item that fails to load is left to fail where it is
+ * mounted.
+ */
+export async function loadItems(base: keyof typeof BASES, items: string[]) {
+  const loaded = await Promise.allSettled(
+    items.map((item) => BASES[base][item]?.())
+  )
+  await stylesSettled()
+  items.forEach((item, index) => {
+    if (loaded[index]?.status === "fulfilled") settled.add(`${base}/${item}`)
+  })
+}
+
+/**
  * The item `base/item` on the page, unmounted when the test ends. `errors` collects every error
- * the page raised meanwhile and every form a press submitted.
+ * the page raised meanwhile and every form a press submitted. Its module is loaded first and, the
+ * first time, Kirana's stylesheet left to settle, as React's tests mount every item: a stylesheet
+ * that changes after mounting restyles the page, so a title read before its styles arrive has none
+ * of them, and a list laid out before them has no height to end it.
  */
 export async function mountItem(base: keyof typeof BASES, item: string) {
   const load = BASES[base][item]
   if (!load) throw new Error(`no ${base}/${item}`)
   const { default: component } = await load()
+  if (!settled.has(`${base}/${item}`)) {
+    await stylesSettled()
+    settled.add(`${base}/${item}`)
+  }
   const watch = watchPage()
   const container = document.createElement("div")
   document.body.append(container)

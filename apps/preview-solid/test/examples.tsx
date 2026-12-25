@@ -4,12 +4,12 @@
  * pressed: nothing may throw, and no press may submit a form. A chat demo then replays or sends its
  * conversation once and streams a while.
  */
-import { describe, expect, it } from "vite-plus/test"
+import { beforeAll, describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
 import { pressTriggers } from "@workspace/vite-config/browser-page"
 
-import { BASES, mountItem, settle } from "./page"
+import { BASES, loadItems, mountItem, settle } from "./page"
 
 /** Whether `item` is a chat demo that streams: one on TanStack AI, or a helper demo. */
 const isChat = (item: string) =>
@@ -37,6 +37,9 @@ export function testExamples(base: keyof typeof BASES) {
     const examples = Object.keys(BASES[base]).filter(
       (item) => item.endsWith("-example") || isChat(item)
     )
+    // Every page loaded together first, so that Kirana's stylesheet settles once for them all
+    // rather than once per page. Its bound is a test's, since it compiles them all at once.
+    beforeAll(() => loadItems(base, examples), 60_000)
     it.each(examples)("%s renders and every trigger works", async (item) => {
       const { container, errors } = await mountItem(base, item)
       expect(errors, "on mount").toEqual([])

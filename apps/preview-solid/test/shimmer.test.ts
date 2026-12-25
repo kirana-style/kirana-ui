@@ -6,19 +6,7 @@
  */
 import { describe, expect, it } from "vite-plus/test"
 
-import { stylesSettled } from "@workspace/vite-config/browser-page"
-
-import { BASES, mountItem as mountNow } from "./page"
-
-/**
- * The item mounted once its module has loaded and Kirana's stylesheet has settled, as React's tests
- * mount every item: a title read before its styles arrive has none of them.
- */
-async function mountItem(base: keyof typeof BASES, item: string) {
-  await BASES[base][item]?.()
-  await stylesSettled()
-  return mountNow(base, item)
-}
+import { BASES, mountItem } from "./page"
 
 describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
   it.each([
