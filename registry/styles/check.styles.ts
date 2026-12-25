@@ -9,7 +9,7 @@
  * card draws the focus, so the control keeps its edge and only Vega's shadow.
  */
 import { checkCtx } from "../core/context"
-import { check, when, whenAt, whenNested } from "../core/states"
+import { check, when, whenNested } from "../core/states"
 import { alpha, surface, theme } from "../core/tokens"
 import { fieldLabelScope } from "./field-scope.styles"
 
@@ -21,9 +21,9 @@ const ring = (color: string) => `0 0 0 ${checkCtx.ringWidth} ${color}`
 export const checkControl = {
   [checkCtx.stateEdge]: {
     base: checkCtx.edge,
-    ...whenNested(check.focusVisible, (at) => ({
+    ...whenNested(check.focusVisible, (and) => ({
       base: theme.ring,
-      ...whenAt(at, check.invalid, surface.borderInvalid),
+      ...and(check.invalid, surface.borderInvalid),
       [IN_FOCUSED_CARD]: checkCtx.edge,
     })),
     ...when(check.invalid, surface.borderInvalid),
@@ -32,10 +32,9 @@ export const checkControl = {
   // dark scheme an invalid control keeps the destructive edge even when checked.
   borderColor: {
     base: checkCtx.stateEdge,
-    ...whenNested(check.checked, (at) => ({
+    ...whenNested(check.checked, (and) => ({
       base: checkCtx.checkedEdge,
-      ...whenAt(
-        at,
+      ...and(
         check.invalid,
         `light-dark(${checkCtx.checkedEdge}, ${alpha.destructive50})`
       ),
@@ -47,13 +46,9 @@ export const checkControl = {
   },
   // The rings, over the shadow under them (a control with one sets it at rest too).
   boxShadow: {
-    ...whenNested(check.focusVisible, (at) => ({
+    ...whenNested(check.focusVisible, (and) => ({
       base: `${ring(checkCtx.ringFocus)}, ${checkCtx.shadow}`,
-      ...whenAt(
-        at,
-        check.invalid,
-        `${ring(surface.ringInvalid)}, ${checkCtx.shadow}`
-      ),
+      ...and(check.invalid, `${ring(surface.ringInvalid)}, ${checkCtx.shadow}`),
       [IN_FOCUSED_CARD]: checkCtx.shadow,
     })),
     ...when(check.invalid, `${ring(surface.ringInvalid)}, ${checkCtx.shadow}`),

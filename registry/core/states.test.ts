@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test"
 
-import { when, whenAt, whenNested } from "./states"
+import { when, whenNested } from "./states"
 import type { StateKeys } from "./states"
 
 const focus: StateKeys = {
@@ -17,9 +17,9 @@ const invalid: StateKeys = {
 describe("whenNested", () => {
   it("pairs each base's key with the same base's", () => {
     expect(
-      whenNested(focus, (at) => ({
+      whenNested(focus, (and) => ({
         base: "ring",
-        ...whenAt(at, invalid, "red"),
+        ...and(invalid, "red"),
       }))
     ).toEqual({
       ":focus-visible": { base: "ring", '[aria-invalid="true"]': "red" },
@@ -43,7 +43,7 @@ describe("whenNested", () => {
       aria: "[data-focused]",
     }
     expect(
-      whenNested(open, (at) => ({ ...whenAt(at, highlighted, "accent") }))
+      whenNested(open, (and) => ({ ...and(highlighted, "accent") }))
     ).toEqual({
       "[data-open]": {
         "[data-highlighted]": "accent",
@@ -51,8 +51,8 @@ describe("whenNested", () => {
       },
     })
     expect(
-      whenNested({ kirana: "[data-shown]" }, (at) =>
-        whenAt(at, highlighted, "accent")
+      whenNested({ kirana: "[data-shown]" }, (and) =>
+        and(highlighted, "accent")
       )
     ).toEqual({
       "[data-shown]": {
@@ -64,9 +64,9 @@ describe("whenNested", () => {
 
   it("writes nothing under a base the inner state has no key for", () => {
     expect(
-      whenNested({ ark: "[data-state=open]" }, (at) => ({
+      whenNested({ ark: "[data-state=open]" }, (and) => ({
         base: "x",
-        ...whenAt(at, invalid, "red"),
+        ...and(invalid, "red"),
       }))
     ).toEqual({ "[data-state=open]": { base: "x" } })
   })
