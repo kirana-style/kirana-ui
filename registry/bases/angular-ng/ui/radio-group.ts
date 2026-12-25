@@ -7,7 +7,7 @@ import {
   injectRadioItemState,
 } from "ng-primitives/radio"
 
-import { keepAriaInvalid } from "../../../lib/angular/control"
+import { keepAriaInvalid, nameFromLabels } from "../../../lib/angular/control"
 import { radioGroup } from "../../../styles/radio-group.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
@@ -47,7 +47,7 @@ class RadioGroup {
  * which writes `role="radio"`, `aria-checked` and Base UI's `data-checked` and `data-disabled`. A
  * `span`, as Base UI's, its indicator there only while checked, as Base UI mounts it; a hidden radio
  * inside takes the `id`, so a `<label for>` reaches it (its click bubbles to the item, which selects
- * itself). It takes `aria-invalid` (`keepAriaInvalid`).
+ * itself) and names the item (`nameFromLabels`). It takes `aria-invalid` (`keepAriaInvalid`).
  */
 @Component({
   selector: "span[kuiRadioGroupItem]",
@@ -61,6 +61,9 @@ class RadioGroup {
   providers: [provideSxPart()],
   host: {
     "data-slot": "radio-group-item",
+    // The `id` is the hidden radio's, which a `<label for>` reaches: Angular would leave it on the
+    // item too, where the label would find it first.
+    "[attr.id]": "null",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -96,6 +99,7 @@ class RadioGroupItem {
 
   constructor() {
     keepAriaInvalid(this.ariaInvalid)
+    nameFromLabels()
   }
 }
 

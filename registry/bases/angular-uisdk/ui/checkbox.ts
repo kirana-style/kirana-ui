@@ -1,7 +1,7 @@
 import {
   Component,
   ElementRef,
-  afterRenderEffect,
+  afterEveryRender,
   computed,
   inject,
   input,
@@ -17,7 +17,11 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
-import { keepAriaInvalid } from "../../../lib/angular/control"
+import {
+  inputAfter,
+  keepAriaInvalid,
+  nameFromLabels,
+} from "../../../lib/angular/control"
 import { KeepSlot, keepSlot } from "../../../lib/angular/uisdk-slot"
 import { feedHostInput } from "../../../lib/angular/host-input"
 import { checkbox } from "../../../styles/checkbox.styles"
@@ -97,7 +101,9 @@ class Checkbox implements OnInit {
     })
     // The `id` goes to the hidden input ui-sdk draws right after the box.
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
-    afterRenderEffect(() => {
+    // After every render: ui-sdk draws the input once the box is attached, which in a popup's
+    // content is after the box's first render.
+    afterEveryRender(() => {
       const id = this.id()
       const field = host.nextElementSibling
       if (!(field instanceof HTMLInputElement)) return
@@ -107,6 +113,9 @@ class Checkbox implements OnInit {
     // ui-sdk writes `aria-invalid` only from its own Field; a bound `[aria-invalid]` is this
     // input, which Angular takes off the element, so the part writes it back.
     keepAriaInvalid(this.ariaInvalid)
+    // ui-sdk names the element from the labels once, as it binds, which in a popup's content is
+    // before the input has its `id`: read again here.
+    nameFromLabels(inputAfter)
   }
 
   ngOnInit() {

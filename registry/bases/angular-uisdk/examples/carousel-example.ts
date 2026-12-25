@@ -82,7 +82,7 @@ const styles = {
     <div kuiExampleWrapper [sx]="styles.lgGridCols1">
       <!-- CarouselBasic -->
       <div kuiExample title="Basic">
-        <div kuiCarousel [sx]="styles.frameXs">
+        <div kuiCarousel aria-label="Numbered slides" [sx]="styles.frameXs">
           <div kuiCarouselContent>
             @for (
               _ of Array.from({ length: 5 });
@@ -108,6 +108,7 @@ const styles = {
       <div kuiExample title="Multiple">
         <div
           kuiCarousel
+          aria-label="Numbered slides"
           [sx]="styles.frameXs"
           [opts]="{
             align: 'start',
@@ -136,7 +137,7 @@ const styles = {
       </div>
       <!-- CarouselWithGap -->
       <div kuiExample title="With Gap">
-        <div kuiCarousel [sx]="styles.frameXs">
+        <div kuiCarousel aria-label="Numbered slides" [sx]="styles.frameXs">
           <div kuiCarouselContent [sx]="styles.tight">
             @for (
               _ of Array.from({ length: 5 });

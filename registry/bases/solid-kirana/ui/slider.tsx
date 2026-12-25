@@ -41,15 +41,16 @@ function Slider<V extends Value = Value>(props: {
     "class",
     "sx"
   )
-  // The thumbs counted as React's: one per value of a list, and for one number (or none)
-  // upstream's `[min, max]`, both drawing it.
+  // A thumb per value of a list and one for one number, as React's; given neither, two, for
+  // `[min, max]`.
   const thumbs = createMemo(() => {
-    const values = Array.isArray(local.value)
-      ? local.value
-      : Array.isArray(local.defaultValue)
-        ? local.defaultValue
-        : [local.min, local.max]
-    return Array.from({ length: values.length }, (_, index) => index)
+    const given = local.value ?? local.defaultValue
+    const count = Array.isArray(given)
+      ? given.length
+      : given === undefined
+        ? 2
+        : 1
+    return Array.from({ length: count }, (_, index) => index)
   })
   return (
     <SliderPrimitive.Root

@@ -1,7 +1,7 @@
 import * as React from "react"
 import { props as styleProps } from "@kirana-style/core"
 
-import { LinkButton } from "./button"
+import { Button, LinkButton } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import type { Sx } from "../../../lib/sx"
 import { pagination } from "../../../styles/pagination.styles"
@@ -43,22 +43,28 @@ type PaginationLinkProps = {
   isActive?: boolean | undefined
 } & Omit<React.ComponentProps<typeof LinkButton>, "variant">
 
+/**
+ * A page's link: React Aria's link given an `href`, and without one its button, which goes nowhere
+ * and still takes focus, drawn the same. Its props are a link's either way.
+ */
 function PaginationLink({
   sx,
   isActive,
   size = "icon",
   ...props
 }: PaginationLinkProps) {
-  return (
-    <LinkButton
-      variant={isActive ? "outline" : "ghost"}
-      size={size}
-      sx={sx}
-      {...(isActive ? { "aria-current": "page" } : {})}
-      data-slot="pagination-link"
-      data-active={isActive}
-      {...props}
-    />
+  const own = {
+    variant: isActive ? ("outline" as const) : ("ghost" as const),
+    size,
+    sx,
+    ...(isActive ? { "aria-current": "page" as const } : {}),
+    "data-slot": "pagination-link",
+    "data-active": isActive,
+  }
+  return props.href === undefined ? (
+    <Button {...own} {...(props as React.ComponentProps<typeof Button>)} />
+  ) : (
+    <LinkButton {...own} {...props} />
   )
 }
 

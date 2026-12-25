@@ -60,6 +60,7 @@ const plugin = Autoplay({ delay: 2000, stopOnInteraction: true })
     <div [sx]="page.example">
       <div
         kuiCarousel
+        aria-label="Numbered slides"
         [plugins]="[plugin]"
         [sx]="styles.frame10"
         (mouseenter)="plugin.stop()"

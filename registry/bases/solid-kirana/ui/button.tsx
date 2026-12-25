@@ -29,6 +29,11 @@ type ButtonProps = Omit<
     labelText?: boolean | undefined
     /** Ark UI's, as every Solid base takes it: the one child element takes the button's props. */
     asChild?: AsChild<"button"> | undefined
+    /**
+     * Base UI's: whether the element is a `<button>`. It is unless `asChild` draws another, so a
+     * child that is a `<button>` itself passes `true`, and keeps the keys the browser gives it.
+     */
+    nativeButton?: boolean | undefined
   }
 
 /**
@@ -87,6 +92,7 @@ function Button(props: ButtonProps) {
     "sx",
     "asChild",
     "labelText",
+    "nativeButton",
     "ref"
   )
   const label = (element: HTMLElement) =>
@@ -105,7 +111,7 @@ function Button(props: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      nativeButton={local.asChild ? false : undefined}
+      nativeButton={local.nativeButton ?? (local.asChild ? false : undefined)}
       render={asRender(local.asChild)}
       {...rest}
       {...styleProps(

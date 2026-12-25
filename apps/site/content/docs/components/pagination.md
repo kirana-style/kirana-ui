@@ -237,6 +237,17 @@ export class Example {}
 
 <!-- ::end:only -->
 
+A page's link with an `href` is a link. Without one it goes nowhere, so it is a
+`<button type="button">`, drawn the same and still reached by the keyboard, for a pagination that
+moves between pages in the page's own state.
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+On Angular the element is yours: write `<button kuiPaginationLink>` (or `kuiPaginationPrevious`,
+`kuiPaginationNext`) for one that goes nowhere.
+
+<!-- ::end:only -->
+
 ## Composition
 
 Use the following composition to build a `Pagination`:

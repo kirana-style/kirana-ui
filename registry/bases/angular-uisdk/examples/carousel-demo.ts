@@ -54,7 +54,7 @@ const styles = {
   ],
   template: `
     <div [sx]="page.example">
-      <div kuiCarousel [sx]="styles.frame12">
+      <div kuiCarousel aria-label="Numbered slides" [sx]="styles.frame12">
         <div kuiCarouselContent>
           @for (
             _ of Array.from({ length: 5 });

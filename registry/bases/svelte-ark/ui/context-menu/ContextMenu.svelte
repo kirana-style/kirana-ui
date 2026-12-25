@@ -33,6 +33,6 @@
 </script>
 
 <!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-<MenuRoot lazyMount unmountOnExit positioning={resolved} {...rest}>
+<MenuRoot lazyMount unmountOnExit loopFocus positioning={resolved} {...rest}>
   {@render children?.()}
 </MenuRoot>

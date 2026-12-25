@@ -42,7 +42,7 @@ export default function CarouselDemo() {
 
   return (
     <div sx={page.example}>
-      <Carousel sx={styles.frame12}>
+      <Carousel aria-label="Numbered slides" sx={styles.frame12}>
         <CarouselContent>
           <For each={Array.from({ length: 5 })}>
             {(_, index) => (

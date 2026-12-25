@@ -14,11 +14,13 @@ function Slider({
   max = 100,
   ...props
 }: Omit<SliderPrimitive.Root.Props, "className"> & { sx?: Sx | undefined }) {
-  const values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max]
+  // A thumb per value of a list and one for one number; given neither, two, for `[min, max]`.
+  const given = value ?? defaultValue
+  const thumbs = Array.isArray(given)
+    ? given.length
+    : given === undefined
+      ? 2
+      : 1
 
   return (
     <SliderPrimitive.Root
@@ -41,7 +43,7 @@ function Slider({
             {...styleProps(slider.range)}
           />
         </SliderPrimitive.Track>
-        {Array.from({ length: values.length }, (_, index) => (
+        {Array.from({ length: thumbs }, (_, index) => (
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}

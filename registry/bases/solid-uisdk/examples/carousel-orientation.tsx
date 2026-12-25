@@ -43,6 +43,7 @@ export default function CarouselOrientation() {
   return (
     <div sx={page.example}>
       <Carousel
+        aria-label="Numbered slides"
         opts={{
           align: "start",
         }}

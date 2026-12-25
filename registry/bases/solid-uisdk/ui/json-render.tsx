@@ -33,7 +33,12 @@ import {
   useStateBinding,
 } from "../../../lib/solid2/json-render"
 import type { JSONUIProviderProps } from "../../../lib/solid2/json-render"
-import { components, initials, paginationRange } from "../../../lib/json-render"
+import {
+  carouselLabel,
+  components,
+  initials,
+  paginationRange,
+} from "../../../lib/json-render"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -427,7 +432,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Carousel: (ctx) => (
-      <Carousel>
+      <Carousel aria-label={carouselLabel}>
         <CarouselContent>
           <For each={ctx.props.items ?? []} keyed={false}>
             {(item) => (
@@ -853,10 +858,9 @@ export const { registry } = defineRegistry(catalog, {
               <span sx={jsonRender.muted}>{value()}</span>
             </div>
           </Show>
-          {/* A list of one: the slider draws a thumb per value, and takes a lone number as a range. */}
           <Slider
             aria-labelledby={ctx.props.label ? id : undefined}
-            value={[value()]}
+            value={value()}
             min={min()}
             max={ctx.props.max ?? 100}
             step={ctx.props.step ?? 1}
@@ -1017,8 +1021,7 @@ export const { registry } = defineRegistry(catalog, {
           entry === "ellipsis" ? `ellipsis-${index}` : entry
         )
       )
-      const go = (event: MouseEvent, next: number) => {
-        event.preventDefault()
+      const go = (next: number) => {
         if (next < 1 || next > total() || next === page()) return
         setPage(next)
         ctx.emit("change")
@@ -1028,9 +1031,8 @@ export const { registry } = defineRegistry(catalog, {
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                href="#"
                 aria-disabled={page() <= 1 || undefined}
-                onClick={(event: MouseEvent) => go(event, page() - 1)}
+                onClick={() => go(page() - 1)}
               />
             </PaginationItem>
             {/* Keyed as React's: a page by its number, a gap by its place. */}
@@ -1039,9 +1041,8 @@ export const { registry } = defineRegistry(catalog, {
                 <PaginationItem>
                   {typeof entry === "number" ? (
                     <PaginationLink
-                      href="#"
                       isActive={entry === page()}
-                      onClick={(event: MouseEvent) => go(event, entry)}
+                      onClick={() => go(entry)}
                     >
                       {entry}
                     </PaginationLink>
@@ -1053,9 +1054,8 @@ export const { registry } = defineRegistry(catalog, {
             </For>
             <PaginationItem>
               <PaginationNext
-                href="#"
                 aria-disabled={page() >= total() || undefined}
-                onClick={(event: MouseEvent) => go(event, page() + 1)}
+                onClick={() => go(page() + 1)}
               />
             </PaginationItem>
           </PaginationContent>

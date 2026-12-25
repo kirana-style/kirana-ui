@@ -89,7 +89,7 @@ export default function TestResultsDemo() {
       conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: ChatMessage) =>
-    busy() && message === conversation.messages.at(-1)
+    busy() && message.id === conversation.messages.at(-1)?.id
   const toolsOf = (message: ChatMessage) =>
     message.parts.filter((part) => part.type === "tool-runTests")
 

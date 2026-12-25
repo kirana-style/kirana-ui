@@ -32,6 +32,9 @@ import {
 import type { Popup } from "../../../lib/angular/popup"
 import { drawer } from "../../../styles/drawer.styles"
 
+/** How far a press moves before it is a swipe, in pixels: Base UI's and Kirana Primitives'. */
+const SLOP = 4
+
 type Direction = "up" | "down" | "left" | "right"
 /** A snap point: a share of the viewport (`0.5`, `1`) or a length (`"31rem"`, `"148px"`). */
 type SnapPoint = number | string
@@ -285,7 +288,12 @@ class DrawerContent {
     inject(DestroyRef).onDestroy(() => this.swiping.set(false))
   }
 
-  /** A swipe: the pointer moving it toward its edge, then letting go. */
+  /**
+   * A swipe: the pointer moving it toward its edge, then letting go. A press is a swipe only once
+   * the pointer has moved past `SLOP`, as Base UI's and Kirana Primitives' drawers start one: until
+   * then the press is the element's under it, so a control drawn on a `span` (a switch, a
+   * checkbox) is clicked, where capturing the pointer at once would hand the click to the popup.
+   */
   protected press(event: PointerEvent) {
     const target = event.target as HTMLElement
     if (
@@ -300,10 +308,16 @@ class DrawerContent {
         ? -1
         : 1
     const start = vertical ? event.clientY : event.clientX
-    const time = performance.now()
-    element.setPointerCapture(event.pointerId)
+    let time = performance.now()
+    let held = false
     const move = (next: PointerEvent) => {
       const delta = ((vertical ? next.clientY : next.clientX) - start) * sign
+      if (!held) {
+        if (Math.abs(delta) < SLOP) return
+        held = true
+        time = performance.now()
+        element.setPointerCapture(next.pointerId)
+      }
       this.swiping.set(true)
       // Toward its edge it follows the pointer; away from it, a quarter as far.
       this.#movement.set(delta >= 0 ? delta : delta / 4)
@@ -312,6 +326,8 @@ class DrawerContent {
       element.removeEventListener("pointermove", move)
       element.removeEventListener("pointerup", end)
       element.removeEventListener("pointercancel", end)
+      // A press that never moved past the slop was a click, which its element has had.
+      if (!held) return
       const delta = ((vertical ? last.clientY : last.clientX) - start) * sign
       const speed = delta / Math.max(1, performance.now() - time)
       const size = vertical ? element.offsetHeight : element.offsetWidth

@@ -45,25 +45,37 @@ type PaginationLinkProps = {
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   Omit<React.ComponentProps<"a">, "className">
 
+/**
+ * A page's link: an `<a>` given an `href`, and without one a `<button type="button">`, which goes
+ * nowhere and still takes focus, drawn the same. Its props are a link's either way.
+ */
 function PaginationLink({
   sx,
   isActive,
   size = "icon",
   ...props
 }: PaginationLinkProps) {
+  const own = {
+    "aria-current": isActive ? ("page" as const) : undefined,
+    "data-slot": "pagination-link",
+    "data-active": isActive,
+  }
   return (
     <Button
       variant={isActive ? "outline" : "ghost"}
       size={size}
       sx={sx}
-      nativeButton={false}
+      {...(props.href === undefined ? {} : { nativeButton: false })}
       render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
+        props.href === undefined ? (
+          <button
+            type="button"
+            {...own}
+            {...(props as React.ComponentProps<"button">)}
+          />
+        ) : (
+          <a {...own} {...props} />
+        )
       }
     />
   )

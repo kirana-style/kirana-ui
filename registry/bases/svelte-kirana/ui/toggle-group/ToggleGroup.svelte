@@ -13,10 +13,11 @@
   type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
   /**
-   * Bits UI's toggle group, taking Svelte's Ark UI part's props: `multiple`, and a value that is
-   * always a list (`defaultValue`, `value` or `bind:value`, `onValueChange` with `{ value }`). Bits'
-   * single group takes one value, so the list's first goes in and comes back out as a list. A
-   * caller's `dir` lands on the root, which Bits' roving focus reads.
+   * Kirana Primitives' toggle group, taking Svelte's Ark UI part's props: `multiple`, and a value
+   * that is always a list (`defaultValue`, `value` or `bind:value`, `onValueChange` with
+   * `{ value }`). Given `value`, the pressed items are its owner's: with `onValueChange`, a press
+   * shows once the owner gives the value back (a handler that keeps its value refuses it), and
+   * without one it is written to `bind:value`. A caller's `dir` lands on the root.
    */
   let {
     variant,
@@ -46,11 +47,11 @@
 
   let own = $state<string[]>(untrack(() => defaultValue ?? []))
   const current = $derived(value ?? own)
-  const change = (next: string | string[]) => {
-    const list = Array.isArray(next) ? next : next ? [next] : []
-    own = list
-    if (value !== undefined) value = list
+  const change = (next: unknown[]) => {
+    const list = next as string[]
+    if (value === undefined) own = list
     onValueChange?.({ value: list })
+    if (value !== undefined && onValueChange === undefined) value = list
   }
 
   setContext<ToggleGroupContext>(TOGGLE_GROUP, {
@@ -66,7 +67,8 @@
   })
 </script>
 
-<!-- The gap, in steps of 0.25rem, as upstream hands it down. -->
+<!-- The gap, in steps of 0.25rem, as upstream hands it down. Bound through `change`, so the root
+     shows the value this group gives it, never one it wrote itself. -->
 <ToggleGroup
   data-slot="toggle-group"
   data-variant={variant}
@@ -76,8 +78,7 @@
   {orientation}
   style={`--gap: ${spacing}`}
   {...rest}
-  value={current}
-  onValueChange={(next: unknown[]) => change(next as string[])}
+  bind:value={() => current, change}
   sx={[toggleGroup.root, className as Sx]}
 >
   {@render children?.()}

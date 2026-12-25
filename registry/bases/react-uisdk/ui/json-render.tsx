@@ -22,7 +22,12 @@ import { schema } from "@json-render/react/schema"
 import * as React from "react"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
-import { components, initials, paginationRange } from "../../../lib/json-render"
+import {
+  carouselLabel,
+  components,
+  initials,
+  paginationRange,
+} from "../../../lib/json-render"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -366,7 +371,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Carousel: ({ props }) => (
-      <Carousel>
+      <Carousel aria-label={carouselLabel}>
         <CarouselContent>
           {(props.items ?? []).map((item, index) => (
             <CarouselItem key={index} sx={jsonRender.carouselItem}>
@@ -734,10 +739,9 @@ export const { registry } = defineRegistry(catalog, {
               <span sx={jsonRender.muted}>{value}</span>
             </div>
           )}
-          {/* A list of one: the slider draws a thumb per value, and takes a lone number as a range. */}
           <Slider
             aria-labelledby={props.label ? id : undefined}
-            value={[value]}
+            value={value}
             min={min}
             max={props.max ?? 100}
             step={props.step ?? 1}
@@ -883,19 +887,13 @@ export const { registry } = defineRegistry(catalog, {
         setPage(next)
         emit("change")
       }
-      // ui-sdk's pagination links are links: each has `href="#"`, so it takes focus, and its
-      // press stays on the page.
       return (
         <Pagination>
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                href="#"
                 aria-disabled={page <= 1 || undefined}
-                onClick={(event) => {
-                  event.preventDefault()
-                  go(page - 1)
-                }}
+                onClick={() => go(page - 1)}
               />
             </PaginationItem>
             {paginationRange(page, total).map((entry, index) =>
@@ -906,12 +904,8 @@ export const { registry } = defineRegistry(catalog, {
               ) : (
                 <PaginationItem key={entry}>
                   <PaginationLink
-                    href="#"
                     isActive={entry === page}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      go(entry)
-                    }}
+                    onClick={() => go(entry)}
                   >
                     {entry}
                   </PaginationLink>
@@ -920,12 +914,8 @@ export const { registry } = defineRegistry(catalog, {
             )}
             <PaginationItem>
               <PaginationNext
-                href="#"
                 aria-disabled={page >= total || undefined}
-                onClick={(event) => {
-                  event.preventDefault()
-                  go(page + 1)
-                }}
+                onClick={() => go(page + 1)}
               />
             </PaginationItem>
           </PaginationContent>

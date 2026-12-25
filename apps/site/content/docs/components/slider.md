@@ -93,6 +93,9 @@ export class Example {}
 
 <!-- ::end:only -->
 
+A value is one number or a list: a list draws a thumb for each of its values, and one number one
+thumb, the same as a list of one.
+
 ## Range
 
 Use an array with two values for a range slider.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ComboboxControl, ComboboxInput, ComboboxTrigger } from "@ark-ui/vue"
 import { useSx } from "@kirana-style/core/vue"
-import { computed, inject, watchEffect } from "vue"
+import { computed, inject, useId, watchEffect } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
 import { combobox } from "../../../../styles/combobox.styles"
@@ -26,11 +26,16 @@ const {
   showClear?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
-// A caller's id goes to the root, which writes it on the input as Zag's own.
-const { inputId } = useCombobox()
+// A caller's id, or its own, goes to the root, which writes it on the input as Zag's own (and on
+// the control, which the input is too outside the popup).
+const { inputId, inputIsControl } = useCombobox()
 // In the popup ("Combobox in Popup"), the trigger outside it is the anchor, not this input.
 const inContent = inject(IN_CONTENT, false)
-watchEffect(() => (inputId.value = attrs.value.id as string | undefined))
+const own = useId()
+watchEffect(() => {
+  inputId.value = (attrs.value.id as string | undefined) ?? own
+  inputIsControl.value = !inContent
+})
 const rest = computed(() => {
   const { id: _id, ...others } = attrs.value
   return others

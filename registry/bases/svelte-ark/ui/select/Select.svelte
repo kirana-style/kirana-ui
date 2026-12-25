@@ -3,8 +3,9 @@
    * Ark's select is built from a collection: pass `items` as Base UI's select takes them (an entry
    * whose `value` is `null` is the placeholder), or a `collection` of your own
    * (`createListCollection`). Each `SelectItem` names its entry by `value`, or with `item`. A hidden
-   * native select carries the value in a form. `bind:value` is one value (`null` for none), or
-   * several in a `multiple` select, as Base UI's.
+   * native select carries the value in a form. `bind:value` (or `value` with `onValueChange`, which
+   * gets `{ value }`) is one value (`null` for none), or several in a `multiple` select, as Base
+   * UI's.
    */
   import {
     SelectHiddenSelect,
@@ -32,6 +33,7 @@
     collection: given,
     defaultValue,
     value = $bindable(),
+    onValueChange,
     children,
     ...rest
   }: {
@@ -42,6 +44,9 @@
     /** Base UI's: one value, or several in a `multiple` select. */
     defaultValue?: string | string[] | undefined
     value?: string | string[] | null | undefined
+    // `any`: a caller's handler takes the one shape its select gives.
+    // oxlint-disable-next-line no-explicit-any
+    onValueChange?: ((details: { value: any }) => void) | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
@@ -99,7 +104,10 @@
   ids={trigger.id ? { trigger: trigger.id } : undefined}
   sx={select.rootArk}
   {...rest}
-  onValueChange={(details) => (value = report(details.value))}
+  onValueChange={(details) => {
+    value = report(details.value)
+    onValueChange?.({ value: report(details.value) })
+  }}
 >
   {@render children?.()}
   <SelectHiddenSelect />

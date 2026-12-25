@@ -353,7 +353,8 @@ export default function ChatDemo() {
                                 message={message}
                                 streaming={
                                   busy() &&
-                                  message === conversation.messages.at(-1)
+                                  message.id ===
+                                    conversation.messages.at(-1)?.id
                                 }
                               />
                             }

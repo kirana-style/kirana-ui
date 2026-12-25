@@ -22,7 +22,12 @@ import { schema } from "@json-render/react/schema"
 import * as React from "react"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
-import { components, initials, paginationRange } from "../../../lib/json-render"
+import {
+  carouselLabel,
+  components,
+  initials,
+  paginationRange,
+} from "../../../lib/json-render"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -366,7 +371,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Carousel: ({ props }) => (
-      <Carousel>
+      <Carousel aria-label={carouselLabel}>
         <CarouselContent>
           {(props.items ?? []).map((item, index) => (
             <CarouselItem key={index} sx={jsonRender.carouselItem}>
@@ -734,10 +739,9 @@ export const { registry } = defineRegistry(catalog, {
               <span sx={jsonRender.muted}>{value}</span>
             </div>
           )}
-          {/* A list of one: the slider draws a thumb per value, and takes a lone number as a range. */}
           <Slider
             aria-labelledby={props.label ? id : undefined}
-            value={[value]}
+            value={value}
             min={min}
             max={props.max ?? 100}
             step={props.step ?? 1}
@@ -888,7 +892,6 @@ export const { registry } = defineRegistry(catalog, {
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                type="button"
                 aria-disabled={page <= 1 || undefined}
                 onClick={() => go(page - 1)}
               />
@@ -901,7 +904,6 @@ export const { registry } = defineRegistry(catalog, {
               ) : (
                 <PaginationItem key={entry}>
                   <PaginationLink
-                    type="button"
                     isActive={entry === page}
                     onClick={() => go(entry)}
                   >
@@ -912,7 +914,6 @@ export const { registry } = defineRegistry(catalog, {
             )}
             <PaginationItem>
               <PaginationNext
-                type="button"
                 aria-disabled={page >= total || undefined}
                 onClick={() => go(page + 1)}
               />

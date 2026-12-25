@@ -9,8 +9,8 @@
 
   /**
    * Base UI's props, as Svelte's Ark UI part takes them: `multiple`, and a value that is always a
-   * list (`defaultValue`, `value`, `onValueChange` with `{ value }`). Bits' single accordion takes
-   * one value, so the list's first goes in and comes back out as a list.
+   * list (`defaultValue`, `value`, `onValueChange` with `{ value }`). Given `value`, the open items
+   * are its owner's: a section opened or closed inside shows only once the owner gives it back.
    */
   let {
     multiple = false,
@@ -32,19 +32,20 @@
 
   let own = $state<string[]>(untrack(() => defaultValue ?? []))
   const current = $derived(value ?? own)
-  const change = (next: string | string[]) => {
-    const list = Array.isArray(next) ? next : next ? [next] : []
+  const change = (next: unknown[]) => {
+    const list = next as string[]
     own = list
     onValueChange?.({ value: list })
   }
 </script>
 
+<!-- Bound through `change`: the root writes the value it opens or closes to, and a value it is
+     only given stops following the owner's once it has written it. -->
 <Accordion.Root
   data-slot="accordion"
   {multiple}
   {...rest}
-  value={current}
-  onValueChange={(next: unknown[]) => change(next as string[])}
+  bind:value={() => current, change}
   sx={[accordion.root, className as Sx]}
 >
   {@render children?.()}

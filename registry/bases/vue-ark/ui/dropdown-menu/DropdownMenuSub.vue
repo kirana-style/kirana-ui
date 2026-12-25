@@ -28,7 +28,13 @@ const resolved = computed(() => ({
 
 <template>
   <!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-  <MenuRoot lazy-mount unmount-on-exit :positioning="resolved" v-bind="$attrs">
+  <MenuRoot
+    lazy-mount
+    unmount-on-exit
+    loop-focus
+    :positioning="resolved"
+    v-bind="$attrs"
+  >
     <slot />
   </MenuRoot>
 </template>

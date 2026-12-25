@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// Vue's pagination links are links: each has `href="#"`, so it takes focus, and its press stays on
-// the page.
 import { computed } from "vue"
 import { paginationRange } from "../../../../lib/json-render"
 import {
@@ -35,9 +33,8 @@ function go(next: number) {
     <PaginationContent>
       <PaginationItem>
         <PaginationPrevious
-          href="#"
           :aria-disabled="page.value.value <= 1 || undefined"
-          @click.prevent="go(page.value.value - 1)"
+          @click="go(page.value.value - 1)"
         />
       </PaginationItem>
       <PaginationItem
@@ -47,18 +44,16 @@ function go(next: number) {
         <PaginationEllipsis v-if="entry === 'ellipsis'" />
         <PaginationLink
           v-else
-          href="#"
           :is-active="entry === page.value.value"
-          @click.prevent="go(entry)"
+          @click="go(entry)"
         >
           {{ entry }}
         </PaginationLink>
       </PaginationItem>
       <PaginationItem>
         <PaginationNext
-          href="#"
           :aria-disabled="page.value.value >= total || undefined"
-          @click.prevent="go(page.value.value + 1)"
+          @click="go(page.value.value + 1)"
         />
       </PaginationItem>
     </PaginationContent>

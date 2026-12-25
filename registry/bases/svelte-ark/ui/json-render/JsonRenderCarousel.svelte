@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { carouselLabel } from "../../../../lib/json-render"
   import { jsonRender } from "../../../../styles/json-render.styles"
   import {
     Carousel,
@@ -12,7 +13,7 @@
   let { props }: ElementProps<"Carousel"> = $props()
 </script>
 
-<Carousel>
+<Carousel aria-label={carouselLabel}>
   <CarouselContent>
     {#each props.items ?? [] as item, index (index)}
       <CarouselItem sx={jsonRender.carouselItem}>

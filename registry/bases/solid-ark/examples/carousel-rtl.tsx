@@ -47,15 +47,15 @@ export default function CarouselRtl() {
   const translations: Translations = {
     en: {
       dir: "ltr",
-      values: {},
+      values: { label: "Numbered slides" },
     },
     ar: {
       dir: "rtl",
-      values: {},
+      values: { label: "شرائح مرقّمة" },
     },
     he: {
       dir: "rtl",
-      values: {},
+      values: { label: "שקופיות ממוספרות" },
     },
   }
 
@@ -81,6 +81,7 @@ export default function CarouselRtl() {
     <DirectionProvider locale={translation.locale}>
       <div sx={page.example}>
         <Carousel
+          aria-label={translation.t.label}
           dir={translation.dir}
           sx={styles.carousel}
           opts={{

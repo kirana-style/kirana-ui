@@ -416,6 +416,12 @@ export const components = {
   },
 }
 
+/**
+ * The name a Carousel's region is read by: json-render's catalog gives a carousel no title, and a
+ * region needs a name.
+ */
+export const carouselLabel = "Cards"
+
 /** The pages a pagination shows: the first, the last, the current and its neighbours, gaps elided. */
 export function paginationRange(
   current: number,

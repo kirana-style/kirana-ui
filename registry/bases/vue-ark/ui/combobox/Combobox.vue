@@ -105,6 +105,15 @@ const positioning = computed(() =>
 )
 
 const inputId = ref<string>()
+const inputIsControl = ref(false)
+const ids = computed(() =>
+  inputId.value === undefined
+    ? undefined
+    : {
+        input: inputId.value,
+        ...(inputIsControl.value ? { control: inputId.value } : {}),
+      }
+)
 provide(COMBOBOX, {
   filtered,
   filter,
@@ -115,6 +124,7 @@ provide(COMBOBOX, {
   chips: ref(false),
   placement,
   inputId,
+  inputIsControl,
 })
 </script>
 
@@ -136,7 +146,7 @@ provide(COMBOBOX, {
       ...(!multiple && selected[0] !== undefined
         ? { defaultInputValue: label(selected[0]) }
         : {}),
-      ...(inputId ? { ids: { input: inputId } } : {}),
+      ...(ids === undefined ? {} : { ids }),
       ...(highlighted === null ? {} : { highlightedValue: highlighted }),
       ...$attrs,
     }"

@@ -412,6 +412,7 @@ class ComboboxTrigger {
  * The input in its input group: `<div kuiComboboxInput placeholder="…" showClear>`, with the
  * chevron that opens the list (`showTrigger`, on by default) and a clear button. Inside the
  * content (after a `ComboboxTrigger`), it searches.
+ * Its `id` and `required` are the input's, so a `<label for>` names the input.
  */
 @Component({
   selector: "[kuiComboboxInput]",
@@ -421,6 +422,8 @@ class ComboboxTrigger {
     "data-slot": "input-group",
     role: "group",
     "[attr.aria-invalid]": "null",
+    // The `id` is the input's, which a `<label for>` reaches: Angular would leave it on the group.
+    "[attr.id]": "null",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -435,7 +438,8 @@ class ComboboxTrigger {
       role="combobox"
       aria-haspopup="listbox"
       aria-autocomplete="list"
-      [id]="state.inputId"
+      [id]="id() ?? state.inputId"
+      [required]="required()"
       [attr.aria-expanded]="state.popup.open()"
       [attr.aria-controls]="state.popup.open() ? state.listId : null"
       [attr.aria-activedescendant]="
@@ -496,6 +500,10 @@ class ComboboxTrigger {
   `,
 })
 class ComboboxInput {
+  /** The input's id, which a `<label for>` names it by. */
+  readonly id = input<string>()
+  /** Whether the input must be filled for its form to submit. */
+  readonly required = input(false, { transform: booleanAttribute })
   readonly placeholder = input<string>()
   readonly showTrigger = input(true, { transform: booleanAttribute })
   readonly showClear = input(false, { transform: booleanAttribute })
@@ -866,7 +874,7 @@ class ComboboxChip {
   protected readonly part = computed(() => partSx(combobox.chip, this.sx()))
 }
 
-/** The chips' input, which filters and opens the list. */
+/** The chips' input, which filters and opens the list: its `id`, the caller's, names it. */
 @Directive({
   selector: "input[kuiComboboxChipsInput]",
   providers: [provideSxPart()],
@@ -879,7 +887,7 @@ class ComboboxChip {
     role: "combobox",
     "aria-haspopup": "listbox",
     "aria-autocomplete": "list",
-    "[id]": "state.inputId",
+    "[id]": "id() ?? state.inputId",
     "[attr.aria-expanded]": "state.popup.open()",
     "[attr.aria-controls]": "state.popup.open() ? state.listId : null",
     "[attr.aria-activedescendant]":
@@ -894,6 +902,8 @@ class ComboboxChip {
   },
 })
 class ComboboxChipsInput {
+  /** The input's id, which a `<label for>` names it by; the combobox's own otherwise. */
+  readonly id = input<string>()
   readonly sx = input<SxInput>()
   protected readonly state = useCombobox()
   protected readonly part = computed(() =>

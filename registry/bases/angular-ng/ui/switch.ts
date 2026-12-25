@@ -7,7 +7,7 @@ import {
   injectSwitchState,
 } from "ng-primitives/switch"
 
-import { keepAriaInvalid } from "../../../lib/angular/control"
+import { keepAriaInvalid, nameFromLabels } from "../../../lib/angular/control"
 import { switchStyles } from "../../../styles/switch.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
@@ -15,7 +15,8 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
  * A switch: `<span kuiSwitch id="…" [(checked)]="on">`, on ng-primitives' `NgpSwitch`, which writes
  * `role="switch"`, `aria-checked` and Base UI's `data-checked` and `data-disabled`. A `span`, as Base
  * UI's root, with a hidden checkbox inside that takes the `id` and `name`, as Base UI's hidden input does: a
- * `<label for>` activates the checkbox, whose click bubbles to the switch, which toggles. It takes
+ * `<label for>` activates the checkbox, whose click bubbles to the switch, which toggles, and names
+ * the switch (`nameFromLabels`). It takes
  * ng-primitives' inputs under Base UI's names (`checked`, `defaultChecked`, `disabled`, `required`)
  * and `aria-invalid` (`keepAriaInvalid`).
  */
@@ -71,6 +72,7 @@ class Switch {
 
   constructor() {
     keepAriaInvalid(this.ariaInvalid)
+    nameFromLabels()
   }
 }
 
