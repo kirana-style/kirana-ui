@@ -228,8 +228,8 @@ Writing one:
   one `when()` inside another (`overlay.styles.ts`), which pairs every base's key
   with every other's, and Kirana leaves the pairs of two vocabularies out of the
   stylesheet. Where a state's keys include the platform's (`:focus-visible`,
-  `[aria-invalid="true"]`), nest it with `whenNested` and `whenAt`
-  (`check.styles.ts`), which pair each base's keys with its own: a `when()` there
+  `[aria-invalid="true"]`), nest it with `whenNested(outer, (and) => ({ …,
+  ...and(inner, value) }))` (`check.styles.ts`), which pairs each base's keys with its own: a `when()` there
   writes pairs no element carries, or an `unreachable-entry`, which fails
   `vp run styles`. Two bases' keys for one state are
   exclusive through `exclusiveAcross` in `kirana.ts`; a key written by hand,
