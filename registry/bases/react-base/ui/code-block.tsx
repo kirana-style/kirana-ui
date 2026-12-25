@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { codeBlock } from "../../../styles/code-block.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -60,8 +61,17 @@ function CodeBlockCopyButton({
   size = "icon-xs",
   sx,
   onClick,
+  copyLabel,
+  copiedLabel,
   ...props
-}: React.ComponentProps<typeof Button> & { value: string }) {
+}: React.ComponentProps<typeof Button> & {
+  value: string
+  /** The button's name, which a screen reader announces: "Copy". */
+  copyLabel?: string | undefined
+  /** Its name once the code is copied, also announced as it happens: "Copied". */
+  copiedLabel?: string | undefined
+}) {
+  const labels = useLabels("codeBlock")
   const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
@@ -80,7 +90,9 @@ function CodeBlockCopyButton({
         data-copied={copied || undefined}
         variant={variant}
         size={size}
-        aria-label={copied ? "Copied" : "Copy"}
+        aria-label={
+          copied ? (copiedLabel ?? labels.copied) : (copyLabel ?? labels.copy)
+        }
         sx={[codeBlock.copyButton, sx]}
         onClick={(event) => {
           onClick?.(event)
@@ -110,7 +122,7 @@ function CodeBlockCopyButton({
         )}
       </Button>
       <span aria-live="polite" sx={visuallyHidden}>
-        {copied ? "Copied" : ""}
+        {copied ? (copiedLabel ?? labels.copied) : ""}
       </span>
     </>
   )

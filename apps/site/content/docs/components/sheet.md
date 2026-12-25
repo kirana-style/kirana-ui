@@ -372,3 +372,15 @@ See the [UI SDK Dialog](https://ui-sdk.dev/docs/angular/components/dialog) docum
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Sheet writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part           | Prop         | Default   | Labels key    |
+| -------------- | ------------ | --------- | ------------- |
+| `SheetContent` | `closeLabel` | `"Close"` | `sheet.close` |
+
+<!-- ::end:only -->

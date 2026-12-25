@@ -311,6 +311,26 @@ The main `Sidebar` component used to render a collapsible sidebar.
 | `icon`      | A sidebar that collapses to icons.                           |
 | `none`      | A non-collapsible sidebar.                                   |
 
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words the sidebar writes itself are props, each read from the
+[labels provider](/docs/design-system/labels) when it is not given, and in English when there is
+none.
+
+| Part             | Prop                | Default                          | Labels key                  |
+| ---------------- | ------------------- | -------------------------------- | --------------------------- |
+| `Sidebar`        | `mobileTitle`       | `"Sidebar"`                      | `sidebar.mobileTitle`       |
+| `Sidebar`        | `mobileDescription` | `"Displays the mobile sidebar."` | `sidebar.mobileDescription` |
+| `SidebarTrigger` | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
+| `SidebarRail`    | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
+
+`mobileTitle` and `mobileDescription` name the sheet the sidebar is on a narrow screen, for a
+screen reader. `SidebarRail`'s `label` is its name and its tooltip.
+
+<!-- ::end:only -->
+
 > **Note:** If you use the `inset` variant, remember to wrap your main content in a `SidebarInset` component.
 
 ```tsx showLineNumbers

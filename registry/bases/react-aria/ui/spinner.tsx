@@ -1,13 +1,22 @@
+"use client"
+
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { spinner } from "../../../styles/spinner.styles"
 
 function Spinner({
   sx,
+  label,
   ...props
-}: Omit<React.ComponentProps<"svg">, "className"> & { sx?: Sx | undefined }) {
+}: Omit<React.ComponentProps<"svg">, "className"> & {
+  sx?: Sx | undefined
+  /** The spinner's name, which a screen reader announces: "Loading". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("spinner")
   return (
     <IconPlaceholder
       lucide="Loader2Icon"
@@ -17,7 +26,7 @@ function Spinner({
       remixicon="RiLoaderLine"
       data-slot="spinner"
       role="status"
-      aria-label="Loading"
+      aria-label={label ?? labels.label}
       {...props}
       {...styleProps(spinner, sx)}
     />

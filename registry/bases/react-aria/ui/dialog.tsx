@@ -16,6 +16,7 @@ import type {
 } from "react-aria-components"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { dialog } from "../../../styles/dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
@@ -66,6 +67,7 @@ function Dialog({
   sx,
   children,
   showCloseButton = true,
+  closeLabel,
   isDismissable = true,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> &
@@ -73,7 +75,10 @@ function Dialog({
     sx?: Sx | undefined
     children: React.ReactNode
     showCloseButton?: boolean | undefined
+    /** The close button's name, which a screen reader announces: "Close". */
+    closeLabel?: string | undefined
   }) {
+  const labels = useLabels("dialog")
   return (
     <DialogOverlay isDismissable={isDismissable} {...props}>
       <ModalPrimitive
@@ -91,7 +96,7 @@ function Dialog({
                 phosphor="XIcon"
                 remixicon="RiCloseLine"
               />
-              <span sx={visuallyHidden}>Close</span>
+              <span sx={visuallyHidden}>{closeLabel ?? labels.close}</span>
             </DialogClose>
           )}
         </DialogPrimitive>
@@ -111,13 +116,23 @@ function DialogHeader({ sx, ...props }: El) {
 function DialogFooter({
   sx,
   showCloseButton = false,
+  closeLabel,
   children,
   ...props
-}: El & { showCloseButton?: boolean | undefined }) {
+}: El & {
+  showCloseButton?: boolean | undefined
+  /** The close button's text: "Close". */
+  closeLabel?: string | undefined
+}) {
+  const labels = useLabels("dialog")
   return (
     <div data-slot="dialog-footer" {...props} sx={[dialog.footer, sx]}>
       {children}
-      {showCloseButton && <DialogClose variant="outline">Close</DialogClose>}
+      {showCloseButton && (
+        <DialogClose variant="outline">
+          {closeLabel ?? labels.close}
+        </DialogClose>
+      )}
     </div>
   )
 }

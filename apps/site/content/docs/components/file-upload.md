@@ -367,3 +367,18 @@ A [Button](/docs/components/button) that removes every file, hidden while there 
 | `variant` | The Button's `variant` | `"ghost"` | The Button's look.             |
 | `size`    | The Button's `size`    | `"sm"`    | The Button's size.             |
 | `sx`      | `Sx`                   | -         | Styles merged with the Button. |
+
+<!-- ::start:only react/kirana -->
+
+### Labels
+
+The words File Upload writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                   | Prop    | Default                | Labels key          |
+| ---------------------- | ------- | ---------------------- | ------------------- |
+| `FileUploadItemRemove` | `label` | `` `Remove ${file}` `` | `fileUpload.remove` |
+| `FileUploadClear`      | `label` | `"Remove all"`         | `fileUpload.clear`  |
+
+`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``.
+
+<!-- ::end:only -->

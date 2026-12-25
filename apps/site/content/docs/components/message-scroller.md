@@ -885,3 +885,18 @@ are Kirana Primitives' [Message Scroller](/docs/primitives/components/message-sc
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Message Scroller writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Prop    | Default             | Labels key                      |
+| ----------------------- | ------- | ------------------- | ------------------------------- |
+| `MessageScrollerButton` | `label` | `"Scroll to end"`   | `messageScroller.scrollToEnd`   |
+| `MessageScrollerButton` | `label` | `"Scroll to start"` | `messageScroller.scrollToStart` |
+
+The button reads the key for its `direction`.
+
+<!-- ::end:only -->

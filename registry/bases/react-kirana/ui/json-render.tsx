@@ -22,12 +22,8 @@ import { schema } from "@json-render/react/schema"
 import * as React from "react"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
-import {
-  carouselLabel,
-  components,
-  initials,
-  paginationRange,
-} from "../../../lib/json-render"
+import { components, initials, paginationRange } from "../../../lib/json-render"
+import { useLabels } from "../../../lib/labels-provider"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -370,26 +366,31 @@ export const { registry } = defineRegistry(catalog, {
         </Drawer>
       )
     },
-    Carousel: ({ props }) => (
-      <Carousel aria-label={carouselLabel}>
-        <CarouselContent>
-          {(props.items ?? []).map((item, index) => (
-            <CarouselItem key={index} sx={jsonRender.carouselItem}>
-              <div sx={jsonRender.carouselCard}>
-                {item.title && (
-                  <p sx={jsonRender.carouselTitle}>{item.title}</p>
-                )}
-                {item.description && (
-                  <p sx={jsonRender.carouselDescription}>{item.description}</p>
-                )}
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    ),
+    Carousel: ({ props }) => {
+      const labels = useLabels("jsonRender")
+      return (
+        <Carousel aria-label={labels.carousel}>
+          <CarouselContent>
+            {(props.items ?? []).map((item, index) => (
+              <CarouselItem key={index} sx={jsonRender.carouselItem}>
+                <div sx={jsonRender.carouselCard}>
+                  {item.title && (
+                    <p sx={jsonRender.carouselTitle}>{item.title}</p>
+                  )}
+                  {item.description && (
+                    <p sx={jsonRender.carouselDescription}>
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      )
+    },
 
     // Data display
     Table: ({ props }) => (
@@ -584,6 +585,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Select: ({ props, bindings, emit }) => {
+      const labels = useLabels("jsonRender")
       const id = React.useId()
       const options = (props.options ?? []).map(String)
       const [value, setValue] = useValue(props.value, bindings?.value, "")
@@ -607,7 +609,9 @@ export const { registry } = defineRegistry(catalog, {
             }}
           >
             <SelectTrigger id={id} aria-invalid={field.invalid || undefined}>
-              <SelectValue placeholder={props.placeholder ?? "Select…"} />
+              <SelectValue
+                placeholder={props.placeholder ?? labels.selectPlaceholder}
+              />
             </SelectTrigger>
             <SelectContent>
               {options.map((option) => (

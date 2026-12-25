@@ -16,6 +16,7 @@ import type {
 } from "react-aria-components"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { sheet } from "../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -67,6 +68,7 @@ function Sheet({
   children,
   side = "right",
   showCloseButton = true,
+  closeLabel,
   ...props
 }: Omit<ModalOverlayPrimitiveProps, "className" | "style" | "children"> &
   Pick<React.ComponentProps<typeof ModalPrimitive>, "isDismissable"> & {
@@ -74,7 +76,10 @@ function Sheet({
     children: React.ReactNode
     side?: "top" | "right" | "bottom" | "left" | undefined
     showCloseButton?: boolean | undefined
+    /** The close button's name, which a screen reader announces: "Close". */
+    closeLabel?: string | undefined
   }) {
+  const labels = useLabels("sheet")
   return (
     <SheetOverlay {...props}>
       <ModalPrimitive
@@ -93,7 +98,7 @@ function Sheet({
                 phosphor="XIcon"
                 remixicon="RiCloseLine"
               />
-              <span sx={visuallyHidden}>Close</span>
+              <span sx={visuallyHidden}>{closeLabel ?? labels.close}</span>
             </SheetClose>
           )}
         </SheetPrimitive>

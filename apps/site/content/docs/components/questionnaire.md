@@ -867,3 +867,18 @@ A choice's `change` bubbles from its input to the label, where `(change)` hears 
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Prop       | Default      | Labels key               |
+| ----------------------- | ---------- | ------------ | ------------------------ |
+| `QuestionnairePrevious` | `children` | `"Previous"` | `questionnaire.previous` |
+| `QuestionnaireSkip`     | `children` | `"Skip"`     | `questionnaire.skip`     |
+| `QuestionnaireNext`     | `children` | `"Next"`     | `questionnaire.next`     |
+| `QuestionnaireSubmit`   | `children` | `"Submit"`   | `questionnaire.submit`   |
+
+<!-- ::end:only -->

@@ -816,3 +816,16 @@ protected readonly lines = useHighlightedCode(() => this.code(), () => "ts")
 ```
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Code Block writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                  | Prop          | Default    | Labels key         |
+| --------------------- | ------------- | ---------- | ------------------ |
+| `CodeBlockCopyButton` | `copyLabel`   | `"Copy"`   | `codeBlock.copy`   |
+| `CodeBlockCopyButton` | `copiedLabel` | `"Copied"` | `codeBlock.copied` |
+
+<!-- ::end:only -->

@@ -5,6 +5,7 @@ import * as ComboboxPrimitive from "@ui-sdk/react/combobox"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import {
   popupContainer,
@@ -223,15 +224,20 @@ function ComboboxTrigger({
 
 function ComboboxClear({
   sx,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof ComboboxPrimitive.ComboboxClear>,
   "className" | "render"
 > & {
   sx?: Sx | undefined
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
 }) {
+  const labels = useLabels("combobox")
   return (
     <ComboboxPrimitive.ComboboxClear
+      aria-label={label ?? labels.clear}
       {...props}
       render={slotRender(
         "combobox-clear",

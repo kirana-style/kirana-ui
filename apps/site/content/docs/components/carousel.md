@@ -826,3 +826,18 @@ Every part takes Kirana's `sx` in place of `className`: a style, or an array of 
 Angular's is on Embla's core (`embla-carousel`), as React's is on its binding: `opts`, `plugins`, `orientation`, and `setApi`, which gives the Embla instance.
 
 <!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+
+### Labels
+
+The words Carousel writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part               | Prop                   | Default            | Labels key          |
+| ------------------ | ---------------------- | ------------------ | ------------------- |
+| `Carousel`         | `aria-roledescription` | `"carousel"`       | `carousel.carousel` |
+| `CarouselItem`     | `aria-roledescription` | `"slide"`          | `carousel.slide`    |
+| `CarouselPrevious` | `label`                | `"Previous slide"` | `carousel.previous` |
+| `CarouselNext`     | `label`                | `"Next slide"`     | `carousel.next`     |
+
+<!-- ::end:only -->

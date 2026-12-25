@@ -6,6 +6,7 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 
 import type { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { button } from "../../../styles/button.styles"
 import { input } from "../../../styles/input.styles"
@@ -201,6 +202,7 @@ function QuestionnairePrevious({
   ...props
 }: Own<typeof QuestionnairePrimitive.Previous> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const labels = useLabels("questionnaire")
   return (
     <QuestionnairePrimitive.Previous
       data-slot="questionnaire-previous"
@@ -209,7 +211,7 @@ function QuestionnairePrevious({
       {...props}
       {...styleProps(button({ size, variant }), questionnaire.previous, sx)}
     >
-      {children ?? "Previous"}
+      {children ?? labels.previous}
     </QuestionnairePrimitive.Previous>
   )
 }
@@ -222,6 +224,7 @@ function QuestionnaireSkip({
   ...props
 }: Own<typeof QuestionnairePrimitive.Skip> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const labels = useLabels("questionnaire")
   return (
     <QuestionnairePrimitive.Skip
       data-slot="questionnaire-skip"
@@ -230,7 +233,7 @@ function QuestionnaireSkip({
       {...props}
       {...styleProps(button({ size, variant }), questionnaire.skip, sx)}
     >
-      {children ?? "Skip"}
+      {children ?? labels.skip}
     </QuestionnairePrimitive.Skip>
   )
 }
@@ -243,6 +246,7 @@ function QuestionnaireNext({
   ...props
 }: Own<typeof QuestionnairePrimitive.Next> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const labels = useLabels("questionnaire")
   return (
     <QuestionnairePrimitive.Next
       data-slot="questionnaire-next"
@@ -251,7 +255,7 @@ function QuestionnaireNext({
       {...props}
       {...styleProps(button({ size, variant }), questionnaire.next, sx)}
     >
-      {children ?? "Next"}
+      {children ?? labels.next}
     </QuestionnairePrimitive.Next>
   )
 }
@@ -264,6 +268,7 @@ function QuestionnaireSubmit({
   ...props
 }: Own<typeof QuestionnairePrimitive.Submit> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const labels = useLabels("questionnaire")
   return (
     <QuestionnairePrimitive.Submit
       data-slot="questionnaire-submit"
@@ -272,7 +277,7 @@ function QuestionnaireSubmit({
       {...props}
       {...styleProps(button({ size, variant }), questionnaire.next, sx)}
     >
-      {children ?? "Submit"}
+      {children ?? labels.submit}
     </QuestionnairePrimitive.Submit>
   )
 }

@@ -152,6 +152,16 @@ Concretely, for a component that arrives as Tailwind:
    every link to it leads to the reader's framework, and the URL itself
    redirects to the default.
 
+7. **Its own words are props.** A string the component writes itself (hidden
+   text, an `aria-label`, a `title`, the words a button shows when given none)
+   is a prop of the part that writes it, read on React as
+   `prop ?? useLabels("<component>").<key>` (`lib/labels-provider.tsx`), its
+   English default added to `LABELS` in `lib/labels.ts` in upstream's words.
+   Name it by what it labels: `label` for the part's own name, `<control>Label`
+   for a control it draws (`closeLabel`), `text` for words it shows. Every
+   base's twin takes the same prop, and the component's page lists it under
+   **Labels** in its API Reference, as `/docs/design-system/labels` does.
+
 If the component needs a library that is not installed, install it — but check
 first whether it is really needed. Versions shared by more than one workspace
 live once, in the Bun catalog in the root `package.json`

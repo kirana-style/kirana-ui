@@ -7,6 +7,7 @@ import type { UseEmblaCarouselType } from "embla-carousel-react"
 
 import { Button } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { carousel } from "../../../styles/carousel.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -54,6 +55,7 @@ function Carousel({
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> &
   CarouselProps & { sx?: Sx | undefined }) {
+  const labels = useLabels("carousel")
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
@@ -128,7 +130,7 @@ function Carousel({
       <div
         onKeyDownCapture={handleKeyDown}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription={labels.carousel}
         data-slot="carousel"
         {...props}
         sx={[carousel.root, sx]}
@@ -164,12 +166,13 @@ function CarouselItem({
   sx,
   ...props
 }: Omit<React.ComponentProps<"div">, "className"> & { sx?: Sx | undefined }) {
+  const labels = useLabels("carousel")
   const { orientation } = useCarousel()
 
   return (
     <div
       role="group"
-      aria-roledescription="slide"
+      aria-roledescription={labels.slide}
       data-slot="carousel-item"
       {...props}
       sx={[
@@ -184,8 +187,13 @@ function CarouselPrevious({
   sx,
   variant = "outline",
   size = "icon-sm",
+  label,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  /** The button's name, which a screen reader announces: "Previous slide". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("carousel")
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -211,7 +219,7 @@ function CarouselPrevious({
         remixicon="RiArrowLeftSLine"
         {...styleProps(carousel.flip)}
       />
-      <span sx={visuallyHidden}>Previous slide</span>
+      <span sx={visuallyHidden}>{label ?? labels.previous}</span>
     </Button>
   )
 }
@@ -220,8 +228,13 @@ function CarouselNext({
   sx,
   variant = "outline",
   size = "icon-sm",
+  label,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  /** The button's name, which a screen reader announces: "Next slide". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("carousel")
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -245,7 +258,7 @@ function CarouselNext({
         remixicon="RiArrowRightSLine"
         {...styleProps(carousel.flip)}
       />
-      <span sx={visuallyHidden}>Next slide</span>
+      <span sx={visuallyHidden}>{label ?? labels.next}</span>
     </Button>
   )
 }

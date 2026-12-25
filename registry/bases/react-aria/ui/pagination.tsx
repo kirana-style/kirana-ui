@@ -1,20 +1,29 @@
+"use client"
+
 import * as React from "react"
 import { props as styleProps } from "@kirana-style/core"
 
 import { Button, LinkButton } from "./button"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { pagination } from "../../../styles/pagination.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
 function Pagination({
   sx,
+  label,
   ...props
-}: Omit<React.ComponentProps<"nav">, "className"> & { sx?: Sx | undefined }) {
+}: Omit<React.ComponentProps<"nav">, "className"> & {
+  sx?: Sx | undefined
+  /** The navigation landmark's name, which a screen reader announces: "pagination". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("pagination")
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label={label ?? labels.label}
       data-slot="pagination"
       {...props}
       sx={[pagination.root, sx]}
@@ -70,14 +79,19 @@ function PaginationLink({
 
 function PaginationPrevious({
   sx,
-  text = "Previous",
+  text,
+  label,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & {
+  /** The words the link shows: "Previous". */
   text?: string | undefined
+  /** The link's name, which a screen reader announces: "Go to previous page". */
+  label?: string | undefined
 }) {
+  const labels = useLabels("pagination")
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={label ?? labels.previousLabel}
       size="default"
       sx={[pagination.previous, sx]}
       {...props}
@@ -91,26 +105,31 @@ function PaginationPrevious({
         data-icon="inline-start"
         {...styleProps(pagination.flip)}
       />
-      <span sx={pagination.text}>{text}</span>
+      <span sx={pagination.text}>{text ?? labels.previous}</span>
     </PaginationLink>
   )
 }
 
 function PaginationNext({
   sx,
-  text = "Next",
+  text,
+  label,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & {
+  /** The words the link shows: "Next". */
   text?: string | undefined
+  /** The link's name, which a screen reader announces: "Go to next page". */
+  label?: string | undefined
 }) {
+  const labels = useLabels("pagination")
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={label ?? labels.nextLabel}
       size="default"
       sx={[pagination.next, sx]}
       {...props}
     >
-      <span sx={pagination.text}>{text}</span>
+      <span sx={pagination.text}>{text ?? labels.next}</span>
       <IconPlaceholder
         lucide="ChevronRightIcon"
         tabler="IconChevronRight"
@@ -126,8 +145,14 @@ function PaginationNext({
 
 function PaginationEllipsis({
   sx,
+  label,
   ...props
-}: Omit<React.ComponentProps<"span">, "className"> & { sx?: Sx | undefined }) {
+}: Omit<React.ComponentProps<"span">, "className"> & {
+  sx?: Sx | undefined
+  /** The hidden text for the pages left out: "More pages". */
+  label?: string | undefined
+}) {
+  const labels = useLabels("pagination")
   return (
     <span
       aria-hidden
@@ -142,7 +167,7 @@ function PaginationEllipsis({
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
       />
-      <span sx={visuallyHidden}>More pages</span>
+      <span sx={visuallyHidden}>{label ?? labels.more}</span>
     </span>
   )
 }

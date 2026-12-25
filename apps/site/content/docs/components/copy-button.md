@@ -129,3 +129,16 @@ In Angular it is `<button kuiCopyButton>`, and the children are its content.
 | `data-copied` | The button     | Present while it shows that it copied.  |
 | `data-slot`   | The button     | `copy-button`.                          |
 | `data-slot`   | The icon's box | `copy-button-icon`, holding both icons. |
+
+<!-- ::start:only react/kirana -->
+
+### Labels
+
+The words Copy Button writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part         | Prop          | Default    | Labels key          |
+| ------------ | ------------- | ---------- | ------------------- |
+| `CopyButton` | `copyLabel`   | `"Copy"`   | `copyButton.copy`   |
+| `CopyButton` | `copiedLabel` | `"Copied"` | `copyButton.copied` |
+
+<!-- ::end:only -->

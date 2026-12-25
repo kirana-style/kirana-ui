@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import { useCopyToClipboard } from "../../../lib/use-copy-to-clipboard"
 import { copyButton } from "../../../styles/copy-button.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -18,7 +19,7 @@ type CopyButtonProps = Omit<
   value: string
   /** How long it shows that it copied, in milliseconds; `0` keeps it shown. */
   timeout?: number | undefined
-  /** Its name at rest, and what a screen reader hears once it has copied. */
+  /** Its name at rest, and what a screen reader hears once it has copied: "Copy", "Copied". */
   copyLabel?: string | undefined
   copiedLabel?: string | undefined
   /** Called with the value once it is on the clipboard. */
@@ -35,8 +36,8 @@ type CopyButtonProps = Omit<
 function CopyButton({
   value,
   timeout = 2000,
-  copyLabel = "Copy",
-  copiedLabel = "Copied",
+  copyLabel,
+  copiedLabel,
   onCopy,
   onError,
   variant = "ghost",
@@ -46,6 +47,7 @@ function CopyButton({
   children,
   ...props
 }: CopyButtonProps) {
+  const labels = useLabels("copyButton")
   const { isCopied, copyToClipboard } = useCopyToClipboard({ timeout })
   const iconOnly = children === undefined || children === null
 
@@ -56,7 +58,13 @@ function CopyButton({
         data-copied={isCopied || undefined}
         variant={variant}
         size={size}
-        aria-label={iconOnly ? (isCopied ? copiedLabel : copyLabel) : undefined}
+        aria-label={
+          iconOnly
+            ? isCopied
+              ? (copiedLabel ?? labels.copied)
+              : (copyLabel ?? labels.copy)
+            : undefined
+        }
         sx={[copyButton.root, sx]}
         onClick={(event) => {
           onClick?.(event)
@@ -89,7 +97,7 @@ function CopyButton({
         {children}
       </Button>
       <span aria-live="polite" sx={visuallyHidden}>
-        {isCopied ? copiedLabel : ""}
+        {isCopied ? (copiedLabel ?? labels.copied) : ""}
       </span>
     </>
   )
