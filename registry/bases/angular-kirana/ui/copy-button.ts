@@ -18,6 +18,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { useCopyToClipboard } from "../../../lib/angular/use-copy-to-clipboard"
 import { button } from "../../../styles/button.styles"
 import { copyButton } from "../../../styles/copy-button.styles"
@@ -44,7 +45,7 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
     "data-slot": "copy-button",
     "[attr.data-copied]": "isCopied() || null",
     "[attr.aria-label]":
-      "iconOnly() ? (isCopied() ? copiedLabel() : copyLabel()) : null",
+      "iconOnly() ? (isCopied() ? copiedName() : copyName()) : null",
     "[class]": "part().class",
     "[style]": "part().style",
     "(click)": "copy()",
@@ -74,8 +75,9 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 class CopyButton implements OnInit {
   readonly value = input.required<string>()
   readonly timeout = input(2000, { transform: numberAttribute })
-  readonly copyLabel = input("Copy")
-  readonly copiedLabel = input("Copied")
+  /** Its name at rest, and what a screen reader hears once it has copied: "Copy", "Copied". */
+  readonly copyLabel = input<string | undefined>()
+  readonly copiedLabel = input<string | undefined>()
   readonly variant = input<ButtonVariants["variant"]>("ghost")
   readonly size = input<ButtonVariants["size"]>("icon-sm")
   readonly sx = input<SxInput>()
@@ -83,6 +85,13 @@ class CopyButton implements OnInit {
   readonly copyError = output<void>()
 
   protected readonly icon = copyButton.icon
+  protected readonly labels = injectLabels("copyButton")
+  protected readonly copyName = computed(
+    () => this.copyLabel() ?? this.labels().copy
+  )
+  protected readonly copiedName = computed(
+    () => this.copiedLabel() ?? this.labels().copied
+  )
   protected readonly part = computed(() =>
     partSx(
       [button({ variant: this.variant(), size: this.size() }), copyButton.root],
@@ -115,7 +124,7 @@ class CopyButton implements OnInit {
         )
       )
     })
-    effect(() => (live.textContent = this.isCopied() ? this.copiedLabel() : ""))
+    effect(() => (live.textContent = this.isCopied() ? this.copiedName() : ""))
     inject(DestroyRef).onDestroy(() => live.remove())
   }
 

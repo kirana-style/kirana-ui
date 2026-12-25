@@ -9,8 +9,8 @@
    * `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`, `captionLayout` (the month and
    * year dropdowns are this file's own markup, moving the month the calendar is given), `disabled`
    * (dates, ranges or a test), `modifiers` with their classes, `showOutsideDays`, `showWeekNumber`
-   * (counted here from each week's days) and `fixedWeeks`. A `day` snippet draws a day's button
-   * content.
+   * (counted here from each week's days), `fixedWeeks` and the `labels` it writes. A `day` snippet
+   * draws a day's button content.
    */
   import { Calendar as CalendarPrimitive } from "@kirana-ui/svelte/calendar"
   import type { CalendarMonth, IsoDate } from "@kirana-ui/svelte"
@@ -36,6 +36,7 @@
     toValue,
     weekNumber,
   } from "./matcher"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
@@ -62,6 +63,7 @@
     createCalendar,
     dir,
     formatters,
+    labels,
     day,
     class: className,
     ...rest
@@ -122,6 +124,21 @@
           formatWeekdayName?: ((date: Date) => string) | undefined
         }
       | undefined
+    /**
+     * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+     * over the labels provider's `calendar` strings.
+     */
+    labels?:
+      | {
+          labelNav?: (() => string) | undefined
+          labelPrevious?: ((month: Date | undefined) => string) | undefined
+          labelNext?: ((month: Date | undefined) => string) | undefined
+          labelMonthDropdown?: (() => string) | undefined
+          labelYearDropdown?: (() => string) | undefined
+          labelWeekNumberHeader?: (() => string) | undefined
+          labelWeekNumber?: ((weekNumber: number) => string) | undefined
+        }
+      | undefined
     /** A day's button content, given its date. */
     day?:
       | Snippet<[{ date: Date; value: IsoDate; outside: boolean }]>
@@ -154,10 +171,19 @@
     onSelectedChange?.({ selected: next as Selected<Mode> })
   }
 
+  const words = useLabels("calendar")
+
   // The month is the caller's while it gives one; otherwise the calendar's own, from today's.
   // svelte-ignore state_referenced_locally
   let ownMonth = $state<Date>(defaultMonth ?? month ?? new Date())
   const shown = $derived(month ?? ownMonth)
+  /** The month Previous or Next goes to, as react-day-picker hands its labels. */
+  const stepped = (direction: 1 | -1) =>
+    new Date(
+      shown.getFullYear(),
+      shown.getMonth() + direction * (pagedNavigation ? numberOfMonths : 1),
+      1
+    )
   function changeMonth(next: Date) {
     ownMonth = next
     onMonthChange?.({ month: next })
@@ -259,7 +285,10 @@
       sx={[calendar.root, className as Sx]}
     >
       <div sx={calendar.months}>
-        <nav aria-label="Navigation bar" sx={calendar.nav}>
+        <nav
+          aria-label={labels?.labelNav?.() ?? words().navigation}
+          sx={calendar.nav}
+        >
           <CalendarPrimitive.Previous>
             {#snippet child({ props, state })}
               <button
@@ -267,7 +296,9 @@
                 class={props.class as string}
                 style={props.style as string}
                 type="button"
-                aria-label="Go to the Previous Month"
+                aria-label={
+                  labels?.labelPrevious?.(stepped(-1)) ?? words().previousMonth
+                }
                 aria-disabled={state.disabled ? "true" : undefined}
                 sx={[button({ variant: buttonVariant }), calendar.navButton]}
               >
@@ -289,7 +320,9 @@
                 class={props.class as string}
                 style={props.style as string}
                 type="button"
-                aria-label="Go to the Next Month"
+                aria-label={
+                  labels?.labelNext?.(stepped(1)) ?? words().nextMonth
+                }
                 aria-disabled={state.disabled ? "true" : undefined}
                 sx={[button({ variant: buttonVariant }), calendar.navButton]}
               >
@@ -315,7 +348,10 @@
                     {#if captionLayout !== "dropdown-years"}
                       <span data-disabled="false" sx={calendar.dropdownRoot}>
                         <select
-                          aria-label="Choose the Month"
+                          aria-label={
+                            labels?.labelMonthDropdown?.() ??
+                            words().monthDropdown
+                          }
                           value={date.getMonth()}
                           sx={calendar.dropdown}
                           onchange={(event) =>
@@ -352,7 +388,10 @@
                     {#if captionLayout !== "dropdown-months"}
                       <span data-disabled="false" sx={calendar.dropdownRoot}>
                         <select
-                          aria-label="Choose the Year"
+                          aria-label={
+                            labels?.labelYearDropdown?.() ??
+                            words().yearDropdown
+                          }
                           value={date.getFullYear()}
                           sx={calendar.dropdown}
                           onchange={(event) =>
@@ -427,7 +466,10 @@
                       <tr sx={calendar.weekdays}>
                         {#if showWeekNumber}
                           <th
-                            aria-label="Week Number"
+                            aria-label={
+                              labels?.labelWeekNumberHeader?.() ??
+                              words().weekNumberHeader
+                            }
                             scope="col"
                             sx={calendar.weekNumberHeader}
                           ></th>
@@ -460,7 +502,10 @@
                           <tr sx={calendar.week}>
                             {#if showWeekNumber}
                               <td
-                                aria-label={`Week ${number}`}
+                                aria-label={
+                                  labels?.labelWeekNumber?.(number) ??
+                                  words().weekNumber(number)
+                                }
                                 role="rowheader"
                                 sx={calendar.weekNumber}
                               >

@@ -21,6 +21,7 @@ import { KpTooltip, KpTooltipTrigger, hostInputs } from "@kirana-ui/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
 // The registry's own: Kirana Primitives has no media-query helper (React's `useIsMobile`).
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { useIsMobile } from "../../../lib/angular/use-mobile"
 import { button } from "../../../styles/button.styles"
 import { input as inputStyle } from "../../../styles/input.styles"
@@ -227,8 +228,10 @@ const scopeMarker = css(sidebarScope.anchor)
             [showCloseButton]="false"
           >
             <div kuiSheetHeader [sx]="styles.hidden">
-              <h2 kuiSheetTitle>Sidebar</h2>
-              <p kuiSheetDescription>Displays the mobile sidebar.</p>
+              <h2 kuiSheetTitle>{{ mobileTitle() ?? labels().mobileTitle }}</h2>
+              <p kuiSheetDescription>
+                {{ mobileDescription() ?? labels().mobileDescription }}
+              </p>
             </div>
             <div [sx]="styles.mobileInner">
               <ng-container [ngTemplateOutlet]="content" />
@@ -262,8 +265,13 @@ class Sidebar {
   readonly variant = input<"sidebar" | "floating" | "inset">("sidebar")
   readonly collapsible = input<"offcanvas" | "icon" | "none">("offcanvas")
   readonly dir = input<"ltr" | "rtl">()
+  /** The hidden title of the sheet the sidebar is on a narrow screen: "Sidebar". */
+  readonly mobileTitle = input<string | undefined>()
+  /** That sheet's description: "Displays the mobile sidebar." */
+  readonly mobileDescription = input<string | undefined>()
   readonly sx = input<SxInput>()
   protected readonly context = useSidebar()
+  protected readonly labels = injectLabels("sidebar")
   protected readonly styles = {
     mobile: sidebar.mobile,
     mobileInner: sidebar.mobileInner,
@@ -351,12 +359,15 @@ class Sidebar {
       phosphor="SidebarIcon"
       remixicon="RiSideBarLine"
     ></svg>
-    <span [sx]="hidden">Toggle Sidebar</span>
+    <span [sx]="hidden">{{ label() ?? labels().toggle }}</span>
   `,
 })
 class SidebarTrigger {
   readonly sx = input<SxInput>()
+  /** The trigger's name, which a screen reader announces: "Toggle Sidebar". */
+  readonly label = input<string | undefined>()
   protected readonly context = useSidebar()
+  protected readonly labels = injectLabels("sidebar")
   protected readonly hidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(button({ variant: "ghost", size: "icon-sm" }), this.sx())
@@ -371,9 +382,9 @@ class SidebarTrigger {
     type: "button",
     "data-sidebar": "rail",
     "data-slot": "sidebar-rail",
-    "aria-label": "Toggle Sidebar",
+    "[attr.aria-label]": "label() ?? labels().toggle",
     tabindex: "-1",
-    title: "Toggle Sidebar",
+    "[attr.title]": "label() ?? labels().toggle",
     "[class]": "part().class",
     "[style]": "part().style",
     "(click)": "context.toggleSidebar()",
@@ -381,7 +392,10 @@ class SidebarTrigger {
 })
 class SidebarRail {
   readonly sx = input<SxInput>()
+  /** The rail's name and tooltip: "Toggle Sidebar". */
+  readonly label = input<string | undefined>()
   protected readonly context = useSidebar()
+  protected readonly labels = injectLabels("sidebar")
   protected readonly part = computed(() => partSx(sidebar.rail, this.sx()))
 }
 

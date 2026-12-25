@@ -9,6 +9,7 @@ import { tagsInput } from "../../../styles/tags-input.styles"
 import { Button } from "./button"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /**
  * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
@@ -113,15 +114,22 @@ function TagsInputInput(props: {
 
 /** Takes every tag away: a ghost `icon-xs` Button, hidden by the primitive while there is none. */
 function TagsInputClear(props: {
+  /**
+   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
+   * English; this name, given over the primitive's, is the one a project translates.
+   */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "sx", "children")
+  const rest = omit(props, "label", "sx", "children")
+  const labels = useLabels("tagsInput")
   return (
     <TagsInputPrimitive.Clear
       data-slot="tags-input-clear"
+      aria-label={props.label ?? labels().clear}
       {...rest}
       render={(clearProps) => (
         <Button

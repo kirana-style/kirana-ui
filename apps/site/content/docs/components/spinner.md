@@ -230,9 +230,9 @@ To set the direction, see [Right to left](/docs/design-system/rtl).
 
 <!-- ::preview item="spinner-rtl" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
-
 ## API Reference
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 ### Spinner
 
@@ -240,6 +240,20 @@ The spinner's name is a prop, read from the [labels provider](/docs/design-syste
 not given, and in English when there is none. Its other props are an `svg`'s.
 
 | Prop    | Type     | Default     | Labels key      |
+| ------- | -------- | ----------- | --------------- |
+| `label` | `string` | `"Loading"` | `spinner.label` |
+| `sx`    | `Sx`     | -           | -               |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+### kuiSpinner
+
+The spinner's name is an input, read from the [labels provider](/docs/design-system/labels) when it
+is not given, and in English when there is none. It goes on an `svg`: `<svg kuiSpinner></svg>`.
+
+| Input   | Type     | Default     | Labels key      |
 | ------- | -------- | ----------- | --------------- |
 | `label` | `string` | `"Loading"` | `spinner.label` |
 | `sx`    | `Sx`     | -           | -               |

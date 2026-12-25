@@ -817,9 +817,13 @@ protected readonly lines = useHighlightedCode(() => this.code(), () => "ts")
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Code Block writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -827,5 +831,16 @@ The words Code Block writes itself are props, each read from the [labels provide
 | --------------------- | ------------- | ---------- | ------------------ |
 | `CodeBlockCopyButton` | `copyLabel`   | `"Copy"`   | `codeBlock.copy`   |
 | `CodeBlockCopyButton` | `copiedLabel` | `"Copied"` | `codeBlock.copied` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Code Block writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                     | Input         | Default    | Labels key         |
+| ------------------------ | ------------- | ---------- | ------------------ |
+| `kuiCodeBlockCopyButton` | `copyLabel`   | `"Copy"`   | `codeBlock.copy`   |
+| `kuiCodeBlockCopyButton` | `copiedLabel` | `"Copied"` | `codeBlock.copied` |
 
 <!-- ::end:only -->

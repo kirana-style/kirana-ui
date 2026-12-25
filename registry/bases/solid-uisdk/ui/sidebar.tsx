@@ -30,8 +30,13 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 function Sidebar(props: {
+  /** The hidden title of the sheet the sidebar is on a narrow screen: "Sidebar". */
+  mobileTitle?: string | undefined
+  /** That sheet's description: "Displays the mobile sidebar." */
+  mobileDescription?: string | undefined
   side?: "left" | "right" | undefined
   variant?: "sidebar" | "floating" | "inset" | undefined
   collapsible?: "offcanvas" | "icon" | "none" | undefined
@@ -47,6 +52,8 @@ function Sidebar(props: {
   )
   const rest = omit(
     local,
+    "mobileTitle",
+    "mobileDescription",
     "side",
     "variant",
     "collapsible",
@@ -55,6 +62,7 @@ function Sidebar(props: {
     "sx",
     "children"
   )
+  const labels = useLabels("sidebar")
   const ctx = useSidebar()
   return (
     <>
@@ -86,9 +94,11 @@ function Sidebar(props: {
                 showCloseButton={false}
               >
                 <SheetHeader sx={visuallyHidden}>
-                  <SheetTitle>Sidebar</SheetTitle>
+                  <SheetTitle>
+                    {local.mobileTitle ?? labels().mobileTitle}
+                  </SheetTitle>
                   <SheetDescription>
-                    Displays the mobile sidebar.
+                    {local.mobileDescription ?? labels().mobileDescription}
                   </SheetDescription>
                 </SheetHeader>
                 <div sx={sidebar.mobileInner}>{local.children}</div>
@@ -741,20 +751,23 @@ function SidebarProvider(props: {
 }
 
 function SidebarRail(props: {
+  /** The rail's name and tooltip: "Toggle Sidebar". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "label", "class", "sx")
+  const labels = useLabels("sidebar")
   const ctx = useSidebar()
   return (
     <button
       data-sidebar="rail"
       data-slot="sidebar-rail"
-      aria-label="Toggle Sidebar"
+      aria-label={local.label ?? labels().toggle}
       tabindex="-1"
-      title="Toggle Sidebar"
+      title={local.label ?? labels().toggle}
       {...rest}
       {...styleProps(local.class, sidebar.rail, local.sx)}
       onClick={ctx.toggleSidebar}
@@ -781,12 +794,15 @@ function SidebarSeparator(props: {
 }
 
 function SidebarTrigger(props: {
+  /** The trigger's name, which a screen reader announces: "Toggle Sidebar". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "label", "class", "sx")
+  const labels = useLabels("sidebar")
   const ctx = useSidebar()
   return (
     <Button
@@ -806,7 +822,7 @@ function SidebarTrigger(props: {
         phosphor="SidebarIcon"
         remixicon="RiSideBarLine"
       />
-      <span sx={visuallyHidden}>Toggle Sidebar</span>
+      <span sx={visuallyHidden}>{local.label ?? labels().toggle}</span>
     </Button>
   )
 }

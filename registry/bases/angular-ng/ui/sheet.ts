@@ -12,6 +12,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   MODAL_LABELS,
   ModalLabels,
@@ -119,10 +120,11 @@ class SheetClose {
       phosphor="XIcon"
       remixicon="RiCloseLine"
     ></svg>
-    <span [sx]="hidden">Close</span>
+    <span [sx]="hidden">{{ label() }}</span>
   `,
 })
 class SheetCornerClose {
+  readonly label = input.required<string>()
   protected readonly popup = inject(POPUP)
   protected readonly hidden = visuallyHidden
   protected readonly part = partSx(
@@ -148,13 +150,19 @@ class SheetCornerClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button kuiSheetCornerClose></button>
+      <button
+        kuiSheetCornerClose
+        [label]="closeLabel() ?? labels().close"
+      ></button>
     }
   `,
 })
 class SheetContent {
   readonly side = input<"top" | "right" | "bottom" | "left">("right")
   readonly showCloseButton = input(true, { transform: booleanAttribute })
+  /** The close button's name, which a screen reader announces: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("sheet")
   readonly sx = input<SxInput>()
   protected readonly part = computed(() =>
     partSx([sheet.content, sheet.side[this.side()]], this.sx())

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSx } from "@kirana-style/core/vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { sidebar } from "../../../../styles/sidebar.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
 import {
@@ -19,14 +20,21 @@ const {
   variant = "sidebar",
   collapsible = "offcanvas",
   dir,
+  mobileTitle,
+  mobileDescription,
 } = defineProps<{
   side?: "left" | "right" | undefined
   variant?: "sidebar" | "floating" | "inset" | undefined
   collapsible?: "offcanvas" | "icon" | "none" | undefined
   dir?: "ltr" | "rtl" | undefined
+  /** The hidden title of the sheet the sidebar is on a narrow screen: "Sidebar". */
+  mobileTitle?: string | undefined
+  /** That sheet's description: "Displays the mobile sidebar." */
+  mobileDescription?: string | undefined
 }>()
 const { sx, attrs } = useSx()
 const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+const labels = useLabels("sidebar")
 </script>
 
 <template>
@@ -54,8 +62,10 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
       :show-close-button="false"
     >
       <SheetHeader :sx="visuallyHidden">
-        <SheetTitle>Sidebar</SheetTitle>
-        <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+        <SheetTitle>{{ mobileTitle ?? labels.mobileTitle }}</SheetTitle>
+        <SheetDescription>
+          {{ mobileDescription ?? labels.mobileDescription }}
+        </SheetDescription>
       </SheetHeader>
       <div :sx="sidebar.mobileInner"><slot /></div>
     </SheetContent>

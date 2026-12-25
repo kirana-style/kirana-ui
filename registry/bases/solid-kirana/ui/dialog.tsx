@@ -10,6 +10,7 @@ import { Button } from "./button"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /**
  * Kirana Primitives' dialog, taking the Ark UI parts' props: `open`, `defaultOpen`, `onOpenChange` (given
@@ -68,13 +69,23 @@ function DialogClose(props: {
 
 /** The popup in the page's portal beside its backdrop: the design places it, no positioner. */
 function DialogContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
+  const labels = useLabels("dialog")
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -101,7 +112,9 @@ function DialogContent(props: {
                   phosphor="XIcon"
                   remixicon="RiCloseLine"
                 />
-                <span sx={visuallyHidden}>Close</span>
+                <span sx={visuallyHidden}>
+                  {props.closeLabel ?? labels().close}
+                </span>
               </Button>
             )}
           />
@@ -130,13 +143,23 @@ function DialogDescription(props: {
 }
 
 function DialogFooter(props: {
+  /** The close button's text: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
+  const labels = useLabels("dialog")
   return (
     <div
       data-slot="dialog-footer"
@@ -148,7 +171,7 @@ function DialogFooter(props: {
         <DialogPrimitive.Close
           render={(closeProps) => (
             <Button {...closeProps()} variant="outline">
-              Close
+              {props.closeLabel ?? labels().close}
             </Button>
           )}
         />

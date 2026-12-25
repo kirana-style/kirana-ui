@@ -4,9 +4,9 @@
  * is React's. It takes the Ark UI part's API: `Date`s, `mode`, `selected` (with `onSelectedChange`
  * called with `{ selected }`), `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`,
  * `captionLayout`, `disabled` (dates, ranges or a test), `modifiers` with their classes,
- * `showOutsideDays`, `showWeekNumber` and `fixedWeeks`. A `day` function draws a day's button
- * content. ui-sdk counts Gregorian ISO dates alone, so `createCalendar` (a Persian calendar) is not
- * taken.
+ * `showOutsideDays`, `showWeekNumber`, `fixedWeeks` and the `labels` it writes. A `day` function
+ * draws a day's button content. ui-sdk counts Gregorian ISO dates alone, so `createCalendar` (a
+ * Persian calendar) is not taken.
  */
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
@@ -26,6 +26,7 @@ import { calendar } from "../../../styles/calendar.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /** A range of days, as react-day-picker's `DateRange`. */
 export type DateRange = { from: Date | undefined; to?: Date | undefined }
@@ -141,6 +142,20 @@ function Calendar<
         formatWeekdayName?: ((date: Date) => string) | undefined
       }
     | undefined
+  /**
+   * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+   * over the labels provider's `calendar` strings.
+   */
+  labels?:
+    | {
+        labelNav?: (() => string) | undefined
+        labelPrevious?: ((month: Date | undefined) => string) | undefined
+        labelNext?: ((month: Date | undefined) => string) | undefined
+        labelMonthDropdown?: (() => string) | undefined
+        labelYearDropdown?: (() => string) | undefined
+        labelWeekNumberHeader?: (() => string) | undefined
+      }
+    | undefined
   /** A day's button content, given its date. */
   day?: ((...args: [CalendarCell]) => JSX.Element) | undefined
   class?: string | undefined
@@ -181,10 +196,12 @@ function Calendar<
     "createCalendar",
     "dir",
     "formatters",
+    "labels",
     "day",
     "class",
     "sx"
   )
+  const words = useLabels("calendar")
 
   /** The selection as ui-sdk's: an ISO date, a list, or a `[start, end]` range. */
   const value = createMemo(() => {
@@ -336,7 +353,9 @@ function Calendar<
     <div sx={calendar.dropdowns}>
       <span data-disabled="false" sx={calendar.dropdownRoot}>
         <select
-          aria-label="Choose the Month"
+          aria-label={
+            local.labels?.labelMonthDropdown?.() ?? words().monthDropdown
+          }
           value={monthAt(0).getMonth()}
           sx={calendar.dropdown}
           onChange={(event) =>
@@ -356,7 +375,9 @@ function Calendar<
       </span>
       <span data-disabled="false" sx={calendar.dropdownRoot}>
         <select
-          aria-label="Choose the Year"
+          aria-label={
+            local.labels?.labelYearDropdown?.() ?? words().yearDropdown
+          }
           value={monthAt(0).getFullYear()}
           sx={calendar.dropdown}
           onChange={(event) =>
@@ -394,7 +415,13 @@ function Calendar<
           <thead aria-hidden="true">
             <tr sx={calendar.weekdays}>
               <Show when={local.showWeekNumber}>
-                <th aria-label="Week Number" sx={calendar.weekNumberHeader} />
+                <th
+                  aria-label={
+                    local.labels?.labelWeekNumberHeader?.() ??
+                    words().weekNumberHeader
+                  }
+                  sx={calendar.weekNumberHeader}
+                />
               </Show>
               <For each={state.weeks[0] ?? []}>
                 {(cell) => (
@@ -484,10 +511,19 @@ function Calendar<
           )}
         >
           <div sx={calendar.months}>
-            <nav aria-label="Navigation bar" sx={calendar.nav}>
+            <nav
+              aria-label={local.labels?.labelNav?.() ?? words().navigation}
+              sx={calendar.nav}
+            >
               <CalendarPrevious
                 render={(stepProps: Record<string, unknown>) => (
-                  <button {...step(stepProps, "Go to the Previous Month")}>
+                  <button
+                    {...step(
+                      stepProps,
+                      local.labels?.labelPrevious?.(monthAt(-1)) ??
+                        words().previousMonth
+                    )}
+                  >
                     <IconPlaceholder
                       lucide="ChevronLeftIcon"
                       tabler="IconChevronLeft"
@@ -501,7 +537,12 @@ function Calendar<
               />
               <CalendarNext
                 render={(stepProps: Record<string, unknown>) => (
-                  <button {...step(stepProps, "Go to the Next Month")}>
+                  <button
+                    {...step(
+                      stepProps,
+                      local.labels?.labelNext?.(monthAt(1)) ?? words().nextMonth
+                    )}
+                  >
                     <IconPlaceholder
                       lucide="ChevronRightIcon"
                       tabler="IconChevronRight"

@@ -6,17 +6,27 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { InputGroupButton } from "../input-group"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   let {
+    label,
     class: className,
     ...rest
   }: {
+    /** The button's name, which a screen reader announces: "Clear". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("combobox")
 </script>
 
-<ComboboxClearTrigger data-slot="combobox-clear" {...rest}>
+<ComboboxClearTrigger
+  data-slot="combobox-clear"
+  aria-label={label ?? labels().clear}
+  {...rest}
+>
   {#snippet asChild(props)}
     <InputGroupButton
       {...props()}

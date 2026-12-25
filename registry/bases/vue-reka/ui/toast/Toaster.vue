@@ -7,6 +7,10 @@ import { toaster } from "./toast"
 
 defineOptions({ inheritAttrs: false })
 
+const { closeLabel } = defineProps<{
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
+}>()
 const { sx, attrs } = useSx()
 </script>
 
@@ -18,6 +22,6 @@ const { sx, attrs } = useSx()
     :duration="5000"
     v-bind="attrs"
   >
-    <ToastList :sx="sx" />
+    <ToastList :sx="sx" :close-label="closeLabel" />
   </ToastProvider>
 </template>

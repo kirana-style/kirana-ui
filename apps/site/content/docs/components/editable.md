@@ -177,9 +177,13 @@ Buttons that start an edit, keep it and drop it, drawn as the [Button](/docs/com
 | `children` | `ReactNode`        | an icon     | What the button shows.               |
 | `sx`       | `Sx`               | -           | Styles merged with the button's own. |
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana -->
 
 The words Editable writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -190,5 +194,19 @@ The words Editable writes itself are props, each read from the [labels provider]
 | `EditableCancelTrigger` | `label` | `"Cancel"` | `editable.cancel` |
 
 Each trigger's `label` names it while it draws its icon; given children, they name it.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The words Editable writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                       | Input   | Default    | Labels key        |
+| -------------------------- | ------- | ---------- | ----------------- |
+| `kuiEditableEditTrigger`   | `label` | `"Edit"`   | `editable.edit`   |
+| `kuiEditableSubmitTrigger` | `label` | `"Save"`   | `editable.save`   |
+| `kuiEditableCancelTrigger` | `label` | `"Cancel"` | `editable.cancel` |
+
+Each trigger's `label` names it while it draws its icon; given content, the content names it.
 
 <!-- ::end:only -->

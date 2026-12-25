@@ -8,6 +8,7 @@ import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 function CodeBlock(props: {
   variant?: "default" | "destructive" | undefined
@@ -121,6 +122,10 @@ function CodeBlockContent(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function CodeBlockCopyButton(props: {
+  /** The button's name, which a screen reader announces: "Copy". */
+  copyLabel?: string | undefined
+  /** Its name once the code is copied, also announced as it happens: "Copied". */
+  copiedLabel?: string | undefined
   value: string
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
@@ -132,7 +137,16 @@ function CodeBlockCopyButton(props: {
     { variant: "ghost", size: "icon-xs" } as const,
     props
   )
-  const rest = omit(local, "value", "variant", "size", "class", "sx")
+  const rest = omit(
+    local,
+    "copyLabel",
+    "copiedLabel",
+    "value",
+    "variant",
+    "size",
+    "class",
+    "sx"
+  )
   const [copied, setCopied] = createSignal(false)
   let timeout: ReturnType<typeof setTimeout> | undefined
   onCleanup(() => clearTimeout(timeout))
@@ -147,6 +161,7 @@ function CodeBlockCopyButton(props: {
       })
       .catch(() => {})
   }
+  const labels = useLabels("codeBlock")
   return (
     <>
       <Button
@@ -154,7 +169,11 @@ function CodeBlockCopyButton(props: {
         data-copied={copied() || undefined}
         variant={local.variant}
         size={local.size}
-        aria-label={copied() ? "Copied" : "Copy"}
+        aria-label={
+          copied()
+            ? (local.copiedLabel ?? labels().copied)
+            : (local.copyLabel ?? labels().copy)
+        }
         class={local.class}
         sx={[codeBlock.copyButton, local.sx]}
         {...rest}
@@ -179,7 +198,7 @@ function CodeBlockCopyButton(props: {
         )}
       </Button>
       <span aria-live="polite" sx={visuallyHidden}>
-        {copied() ? "Copied" : ""}
+        {copied() ? (local.copiedLabel ?? labels().copied) : ""}
       </span>
     </>
   )

@@ -61,6 +61,7 @@ import type {
   ComboboxItemProps,
   ComboboxListProps,
 } from "@ark-ui/solid"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 /** What a Combobox hands its parts: getters, so they follow it. */
 type ComboboxContextValue = {
@@ -388,14 +389,18 @@ function ComboboxChipsInput(props: {
 }
 
 function ComboboxClear(props: {
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(props, ["class", "sx"])
+  const [local, rest] = splitProps(props, ["label", "class", "sx"])
+  const labels = useLabels("combobox")
   return (
     <ComboboxClearTrigger
       data-slot="combobox-clear"
+      aria-label={local.label ?? labels().clear}
       {...rest}
       asChild={(childProps) => (
         <InputGroupButton

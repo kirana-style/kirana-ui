@@ -16,6 +16,7 @@ import { input } from "../../../styles/input.styles"
 import { Button } from "./button"
 import type { ButtonProps } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type Styled<P> = Omit<P, "class"> & {
   class?: string | undefined
@@ -59,14 +60,27 @@ function EditableInput(props: Styled<InputProps>) {
 
 /** Starts an edit: a ghost icon button with a pencil unless given children. */
 function EditableEditTrigger(
-  props: Styled<Omit<EditTriggerProps, "render">> & ButtonVariants
+  props: Styled<Omit<EditTriggerProps, "render">> &
+    ButtonVariants & {
+      /** Its name while it draws its icon, which a screen reader announces: "Edit". */
+      label?: string | undefined
+    }
 ) {
-  const rest = omit(props, "class", "sx", "variant", "size", "children")
+  const rest = omit(
+    props,
+    "label",
+    "class",
+    "sx",
+    "variant",
+    "size",
+    "children"
+  )
+  const labels = useLabels("editable")
   const own = "children" in props
   return (
     <EditablePrimitive.EditTrigger
       data-slot="editable-edit-trigger"
-      aria-label={own ? undefined : "Edit"}
+      aria-label={own ? undefined : (props.label ?? labels().edit)}
       {...rest}
       render={(triggerProps) => (
         <Button
@@ -95,14 +109,27 @@ function EditableEditTrigger(
 
 /** Keeps the edit: a ghost icon button with a check unless given children. */
 function EditableSubmitTrigger(
-  props: Styled<Omit<SubmitTriggerProps, "render">> & ButtonVariants
+  props: Styled<Omit<SubmitTriggerProps, "render">> &
+    ButtonVariants & {
+      /** Its name while it draws its icon, which a screen reader announces: "Save". */
+      label?: string | undefined
+    }
 ) {
-  const rest = omit(props, "class", "sx", "variant", "size", "children")
+  const rest = omit(
+    props,
+    "label",
+    "class",
+    "sx",
+    "variant",
+    "size",
+    "children"
+  )
+  const labels = useLabels("editable")
   const own = "children" in props
   return (
     <EditablePrimitive.SubmitTrigger
       data-slot="editable-submit-trigger"
-      aria-label={own ? undefined : "Save"}
+      aria-label={own ? undefined : (props.label ?? labels().save)}
       {...rest}
       render={(triggerProps) => (
         <Button
@@ -131,14 +158,27 @@ function EditableSubmitTrigger(
 
 /** Drops the edit: a ghost icon button with a cross unless given children. */
 function EditableCancelTrigger(
-  props: Styled<Omit<CancelTriggerProps, "render">> & ButtonVariants
+  props: Styled<Omit<CancelTriggerProps, "render">> &
+    ButtonVariants & {
+      /** Its name while it draws its icon, which a screen reader announces: "Cancel". */
+      label?: string | undefined
+    }
 ) {
-  const rest = omit(props, "class", "sx", "variant", "size", "children")
+  const rest = omit(
+    props,
+    "label",
+    "class",
+    "sx",
+    "variant",
+    "size",
+    "children"
+  )
+  const labels = useLabels("editable")
   const own = "children" in props
   return (
     <EditablePrimitive.CancelTrigger
       data-slot="editable-cancel-trigger"
-      aria-label={own ? undefined : "Cancel"}
+      aria-label={own ? undefined : (props.label ?? labels().cancel)}
       {...rest}
       render={(triggerProps) => (
         <Button

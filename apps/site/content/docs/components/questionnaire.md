@@ -868,9 +868,13 @@ A choice's `change` bubbles from its input to the label, where `(change)` hears 
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -880,5 +884,31 @@ The words Questionnaire writes itself are props, each read from the [labels prov
 | `QuestionnaireSkip`     | `children` | `"Skip"`     | `questionnaire.skip`     |
 | `QuestionnaireNext`     | `children` | `"Next"`     | `questionnaire.next`     |
 | `QuestionnaireSubmit`   | `children` | `"Submit"`   | `questionnaire.submit`   |
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Prop             | Default      | Labels key               |
+| ----------------------- | ---------------- | ------------ | ------------------------ |
+| `QuestionnairePrevious` | its default slot | `"Previous"` | `questionnaire.previous` |
+| `QuestionnaireSkip`     | its default slot | `"Skip"`     | `questionnaire.skip`     |
+| `QuestionnaireNext`     | its default slot | `"Next"`     | `questionnaire.next`     |
+| `QuestionnaireSubmit`   | its default slot | `"Submit"`   | `questionnaire.submit`   |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Questionnaire writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                       | Input       | Default      | Labels key               |
+| -------------------------- | ----------- | ------------ | ------------------------ |
+| `kuiQuestionnairePrevious` | its content | `"Previous"` | `questionnaire.previous` |
+| `kuiQuestionnaireSkip`     | its content | `"Skip"`     | `questionnaire.skip`     |
+| `kuiQuestionnaireNext`     | its content | `"Next"`     | `questionnaire.next`     |
+| `kuiQuestionnaireSubmit`   | its content | `"Submit"`   | `questionnaire.submit`   |
 
 <!-- ::end:only -->

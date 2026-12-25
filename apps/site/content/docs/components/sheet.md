@@ -373,14 +373,28 @@ See the [UI SDK Dialog](https://ui-sdk.dev/docs/angular/components/dialog) docum
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Sheet writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part           | Prop         | Default   | Labels key    |
 | -------------- | ------------ | --------- | ------------- |
 | `SheetContent` | `closeLabel` | `"Close"` | `sheet.close` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Sheet writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part              | Input        | Default   | Labels key    |
+| ----------------- | ------------ | --------- | ------------- |
+| `kuiSheetContent` | `closeLabel` | `"Close"` | `sheet.close` |
 
 <!-- ::end:only -->

@@ -2,6 +2,7 @@
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import type { button } from "../../../../styles/button.styles"
 import { carousel } from "../../../../styles/carousel.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
@@ -12,11 +13,18 @@ defineOptions({ inheritAttrs: false })
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
-const { variant = "outline", size = "icon-sm" } = defineProps<{
+const {
+  variant = "outline",
+  size = "icon-sm",
+  label,
+} = defineProps<{
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
+  /** The button's name, which a screen reader announces: "Previous slide". */
+  label?: string | undefined
 }>()
 const { sx, attrs } = useSx()
+const labels = useLabels("carousel")
 const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 </script>
 
@@ -43,6 +51,6 @@ const { orientation, scrollPrev, canScrollPrev } = useCarousel()
       remixicon="RiArrowLeftSLine"
       :sx="carousel.flip"
     />
-    <span :sx="visuallyHidden">Previous slide</span>
+    <span :sx="visuallyHidden">{{ label ?? labels.previous }}</span>
   </Button>
 </template>

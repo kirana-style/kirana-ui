@@ -29,6 +29,7 @@ import type { SxInput } from "@kirana-style/angular"
 import type { Sx } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { messageScroller } from "../../../styles/message-scroller.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -406,7 +407,8 @@ class MessageScrollerItem {
         remixicon="RiArrowDownLine"
       ></svg>
       <span [sx]="hidden">{{
-        direction() === "end" ? "Scroll to end" : "Scroll to start"
+        label() ??
+        (direction() === "end" ? labels().scrollToEnd : labels().scrollToStart)
       }}</span>
     </ng-content>
   `,
@@ -418,6 +420,9 @@ class MessageScrollerButton {
   /** How it gets there, the primitive's `behavior`. */
   readonly behavior = input<ScrollBehavior>()
   readonly sx = input<SxInput>()
+  /** The button's hidden name, by its direction: "Scroll to end" or "Scroll to start". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("messageScroller")
   protected readonly hidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(

@@ -3,6 +3,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 
 import { breadcrumb } from "../../../styles/breadcrumb.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -12,13 +13,16 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
   providers: [provideSxPart()],
   host: {
     "data-slot": "breadcrumb",
-    "aria-label": "breadcrumb",
+    "[attr.aria-label]": "label() ?? labels().label",
     "[class]": "part().class",
     "[style]": "part().style",
   },
 })
 class Breadcrumb {
   readonly sx = input<SxInput>()
+  /** The navigation landmark's name, which a screen reader announces: "breadcrumb". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("breadcrumb")
   protected readonly part = computed(() => partSx(this.sx(), this.sx()))
 }
 
@@ -42,11 +46,14 @@ class Breadcrumb {
       phosphor="DotsThreeIcon"
       remixicon="RiMoreLine"
     ></svg>
-    <span [sx]="visuallyHidden">More</span>
+    <span [sx]="visuallyHidden">{{ label() ?? labels().more }}</span>
   `,
 })
 class BreadcrumbEllipsis {
   readonly sx = input<SxInput>()
+  /** The hidden text for the pages left out: "More". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("breadcrumb")
   protected readonly visuallyHidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(breadcrumb.ellipsis, this.sx())

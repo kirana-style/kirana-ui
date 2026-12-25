@@ -19,6 +19,7 @@ import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /**
  * ui-sdk's dialog, taking Ark UI's root's props: `open` is given with `onOpenChange` called with
@@ -83,13 +84,23 @@ function DialogClose(props: {
 }
 
 function DialogContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
+  const labels = useLabels("dialog")
   return (
     <>
       <DialogOverlay />
@@ -120,7 +131,9 @@ function DialogContent(props: {
                   phosphor="XIcon"
                   remixicon="RiCloseLine"
                 />
-                <span sx={visuallyHidden}>Close</span>
+                <span sx={visuallyHidden}>
+                  {props.closeLabel ?? labels().close}
+                </span>
               </Button>
             )}
           />
@@ -151,13 +164,23 @@ function DialogDescription(props: {
 }
 
 function DialogFooter(props: {
+  /** The close button's text: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
+  const labels = useLabels("dialog")
   return (
     <div
       data-slot="dialog-footer"
@@ -172,7 +195,7 @@ function DialogFooter(props: {
           tag="button"
           asChild={(childProps) => (
             <Button {...childProps()} variant="outline">
-              Close
+              {props.closeLabel ?? labels().close}
             </Button>
           )}
         />

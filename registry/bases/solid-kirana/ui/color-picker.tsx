@@ -19,6 +19,7 @@ import { Button } from "./button"
 import { PopoverContent, PopoverTrigger } from "./popover"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type El = {
   class?: string | undefined
@@ -133,11 +134,12 @@ function ColorPickerContent(
 ) {
   const context = useContext(ColorPickerContext)
   const rest = omit(props, "aria-label", "children")
+  const labels = useLabels("colorPicker")
   return (
     <PopoverContent
       data-slot="color-picker-content"
       aria-label={
-        (props["aria-label"] as string | undefined) ?? "Colour picker"
+        (props["aria-label"] as string | undefined) ?? labels().content
       }
       {...rest}
     >
@@ -174,10 +176,11 @@ function ColorPickerArea(props: El) {
 
 function ColorPickerAreaThumb(props: El) {
   const rest = omit(props, "aria-label", "class", "sx")
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.AreaThumb
       data-slot="color-picker-area-thumb"
-      aria-label={(props["aria-label"] as string | undefined) ?? "Colour"}
+      aria-label={(props["aria-label"] as string | undefined) ?? labels().area}
       {...rest}
       {...styleProps(props.class, colorPicker.areaThumb, props.sx)}
     />
@@ -192,6 +195,7 @@ function ColorPickerSlider(
   }
 ) {
   const rest = omit(props, "class", "sx", "children")
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.ChannelSlider
       data-slot="color-picker-slider"
@@ -201,7 +205,9 @@ function ColorPickerSlider(
       {props.children ?? (
         <ColorPickerSliderTrack>
           <ColorPickerSliderThumb
-            aria-label={props.channel === "alpha" ? "Alpha" : "Hue"}
+            aria-label={
+              props.channel === "alpha" ? labels().alpha : labels().hue
+            }
           />
         </ColorPickerSliderTrack>
       )}
@@ -231,26 +237,15 @@ function ColorPickerSliderThumb(props: El) {
   )
 }
 
-const CHANNEL_LABELS: Record<ColorPickerInputChannel, string> = {
-  hex: "Hex",
-  red: "Red",
-  green: "Green",
-  blue: "Blue",
-  hue: "Hue",
-  saturation: "Saturation",
-  lightness: "Lightness",
-  alpha: "Alpha",
-}
-
 /** A channel's input, with the Input's chrome, named for its channel unless given a label. */
 function ColorPickerInput(props: El & { channel: ColorPickerInputChannel }) {
   const rest = omit(props, "aria-label", "class", "sx")
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.ChannelInput
       data-slot="color-picker-input"
       aria-label={
-        (props["aria-label"] as string | undefined) ??
-        CHANNEL_LABELS[props.channel]
+        (props["aria-label"] as string | undefined) ?? labels()[props.channel]
       }
       {...rest}
       {...styleProps(props.class, input, colorPicker.input, props.sx)}
@@ -304,8 +299,14 @@ function ColorPickerSwatchTrigger(props: El & { value: string }) {
 }
 
 /** A ghost icon Button that picks a colour from the screen; hidden where the browser has no eye dropper. */
-function ColorPickerEyeDropper(props: El) {
-  const rest = omit(props, "sx", "children")
+function ColorPickerEyeDropper(
+  props: El & {
+    /** Its hidden name while it draws its icon: "Pick a colour from the screen". */
+    label?: string | undefined
+  }
+) {
+  const rest = omit(props, "label", "sx", "children")
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.EyeDropperTrigger
       data-slot="color-picker-eye-dropper"
@@ -323,7 +324,7 @@ function ColorPickerEyeDropper(props: El) {
             phosphor="EyedropperIcon"
             remixicon="RiDropperLine"
           />
-          <span sx={visuallyHidden}>Pick a colour from the screen</span>
+          <span sx={visuallyHidden}>{props.label ?? labels().eyeDropper}</span>
         </>
       )}
     </ColorPickerPrimitive.EyeDropperTrigger>
@@ -331,8 +332,14 @@ function ColorPickerEyeDropper(props: El) {
 }
 
 /** A ghost icon Button that writes the colour in the next format: hex, then rgb, then hsl. */
-function ColorPickerFormatTrigger(props: El) {
-  const rest = omit(props, "sx", "children")
+function ColorPickerFormatTrigger(
+  props: El & {
+    /** Its hidden name while it draws its icon: "Change the format". */
+    label?: string | undefined
+  }
+) {
+  const rest = omit(props, "label", "sx", "children")
+  const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.FormatTrigger
       data-slot="color-picker-format-trigger"
@@ -350,7 +357,7 @@ function ColorPickerFormatTrigger(props: El) {
             phosphor="ArrowsLeftRightIcon"
             remixicon="RiArrowLeftRightLine"
           />
-          <span sx={visuallyHidden}>Change the format</span>
+          <span sx={visuallyHidden}>{props.label ?? labels().format}</span>
         </>
       )}
     </ColorPickerPrimitive.FormatTrigger>

@@ -53,6 +53,7 @@ import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
 import { feedHostInput } from "../../../lib/angular/host-input"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   KeepSlot,
   keepSlot,
@@ -397,7 +398,7 @@ const FORM_FIELDS =
           type="button"
           tabindex="-1"
           data-size="icon-xs"
-          aria-label="Clear selection"
+          [attr.aria-label]="clearLabel() ?? labels().clear"
           [sx]="clearLook"
         >
           <svg
@@ -422,6 +423,9 @@ class ComboboxInput {
   readonly placeholder = input<string>()
   readonly showTrigger = input(true, { transform: booleanAttribute })
   readonly showClear = input(false, { transform: booleanAttribute })
+  /** The clear button's name, which a screen reader announces: "Clear". */
+  readonly clearLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("combobox")
   readonly disabled = input(false, { transform: booleanAttribute })
   readonly ariaInvalid = input<string | boolean | undefined>(undefined, {
     alias: "aria-invalid",

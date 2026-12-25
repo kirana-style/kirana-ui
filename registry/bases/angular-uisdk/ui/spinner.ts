@@ -3,6 +3,7 @@ import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { spinner } from "../../../styles/spinner.styles"
 
 /**
@@ -18,7 +19,7 @@ import { spinner } from "../../../styles/spinner.styles"
   host: {
     "data-slot": "spinner",
     role: "status",
-    "aria-label": "Loading",
+    "[attr.aria-label]": "label() ?? labels().label",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -38,6 +39,9 @@ import { spinner } from "../../../styles/spinner.styles"
 })
 class Spinner {
   readonly sx = input<SxInput>()
+  /** The spinner's name, which a screen reader announces: "Loading". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("spinner")
   protected readonly part = computed(() => partSx(spinner, this.sx()))
 }
 

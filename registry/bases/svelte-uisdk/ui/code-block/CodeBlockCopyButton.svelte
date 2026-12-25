@@ -7,23 +7,32 @@
   import type { button } from "../../../../styles/button.styles"
   import { codeBlock } from "../../../../styles/code-block.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
 
   let {
     value,
     variant = "ghost",
     size = "icon-xs",
+    copyLabel,
+    copiedLabel,
     class: className,
     ...rest
   }: {
     value: string
     variant?: ButtonVariants["variant"] | undefined
     size?: ButtonVariants["size"] | undefined
+    /** The button's name, which a screen reader announces: "Copy". */
+    copyLabel?: string | undefined
+    /** Its name once the code is copied, also announced as it happens: "Copied". */
+    copiedLabel?: string | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
+
+  const labels = useLabels("codeBlock")
 
   let copied = $state(false)
   let timeout: ReturnType<typeof setTimeout> | undefined
@@ -46,7 +55,9 @@
   data-copied={copied || undefined}
   {variant}
   {size}
-  aria-label={copied ? "Copied" : "Copy"}
+  aria-label={
+    copied ? (copiedLabel ?? labels().copied) : (copyLabel ?? labels().copy)
+  }
   sx={[codeBlock.copyButton, className as Sx]}
   {...rest}
   onclick={copy}
@@ -70,5 +81,5 @@
   {/if}
 </Button>
 <span aria-live="polite" sx={visuallyHidden}>
-  {copied ? "Copied" : ""}
+  {copied ? (copiedLabel ?? labels().copied) : ""}
 </span>

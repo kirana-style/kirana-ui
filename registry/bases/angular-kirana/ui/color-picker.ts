@@ -28,11 +28,12 @@ import {
   KpPopoverTrigger,
   hostInputs,
 } from "@kirana-ui/angular"
-import type { Align, ColorPickerInputChannel, Side } from "@kirana-ui/angular"
+import type { Align, Side } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button, buttonLabel } from "../../../styles/button.styles"
 import { colorPicker } from "../../../styles/color-picker.styles"
 import { input as inputStyle } from "../../../styles/input.styles"
@@ -85,13 +86,17 @@ class ColorPickerValue {
   providers: [provideSxPart()],
   host: {
     "data-slot": "color-picker-area-thumb",
-    "[attr.aria-label]": "ariaLabel()",
+    "[attr.aria-label]": "ariaLabel() ?? labels().area",
     "[class]": "part().class",
     "[style]": "part().style",
   },
 })
 class ColorPickerAreaThumb {
-  readonly ariaLabel = input("Colour", { alias: "aria-label" })
+  /** The thumb's name, which a screen reader announces: "Colour". */
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: "aria-label",
+  })
+  protected readonly labels = injectLabels("colorPicker")
   readonly sx = input<SxInput>()
   protected readonly part = computed(() =>
     partSx(colorPicker.areaThumb, this.sx())
@@ -183,23 +188,13 @@ class ColorPickerSliderThumb {
 class ColorPickerSlider {
   readonly sx = input<SxInput>()
   private readonly slider = inject(KpColorPickerChannelSlider)
+  protected readonly labels = injectLabels("colorPicker")
   protected readonly thumbLabel = computed(() =>
-    this.slider.channel() === "alpha" ? "Alpha" : "Hue"
+    this.slider.channel() === "alpha" ? this.labels().alpha : this.labels().hue
   )
   protected readonly part = computed(() =>
     partSx(colorPicker.slider, this.sx())
   )
-}
-
-const CHANNEL_LABELS: Record<ColorPickerInputChannel, string> = {
-  hex: "Hex",
-  red: "Red",
-  green: "Green",
-  blue: "Blue",
-  hue: "Hue",
-  saturation: "Saturation",
-  lightness: "Lightness",
-  alpha: "Alpha",
 }
 
 /**
@@ -225,8 +220,9 @@ class ColorPickerInput {
   })
   readonly sx = input<SxInput>()
   private readonly channel = inject(KpColorPickerChannelInput).channel
+  protected readonly labels = injectLabels("colorPicker")
   protected readonly label = computed(
-    () => this.ariaLabel() ?? CHANNEL_LABELS[this.channel()]
+    () => this.ariaLabel() ?? this.labels()[this.channel()]
   )
   protected readonly part = computed(() =>
     partSx([inputStyle, colorPicker.input], this.sx())
@@ -313,12 +309,15 @@ class ColorPickerSwatches {
         phosphor="EyedropperIcon"
         remixicon="RiDropperLine"
       ></svg>
-      <span [sx]="hidden">Pick a colour from the screen</span>
+      <span [sx]="hidden">{{ label() ?? labels().eyeDropper }}</span>
     </ng-content>
   `,
 })
 class ColorPickerEyeDropper {
   readonly sx = input<SxInput>()
+  /** Its hidden name while it draws its icon: "Pick a colour from the screen". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("colorPicker")
   protected readonly hidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(button({ variant: "ghost", size: "icon" }), this.sx())
@@ -353,12 +352,15 @@ class ColorPickerEyeDropper {
         phosphor="ArrowsLeftRightIcon"
         remixicon="RiArrowLeftRightLine"
       ></svg>
-      <span [sx]="hidden">Change the format</span>
+      <span [sx]="hidden">{{ label() ?? labels().format }}</span>
     </ng-content>
   `,
 })
 class ColorPickerFormatTrigger {
   readonly sx = input<SxInput>()
+  /** Its hidden name while it draws its icon: "Change the format". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("colorPicker")
   protected readonly hidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(button({ variant: "ghost", size: "icon" }), this.sx())
@@ -472,7 +474,7 @@ class ColorPickerTrigger {
         <div
           kpPopoverPopup
           data-slot="color-picker-content"
-          [attr.aria-label]="ariaLabel()"
+          [attr.aria-label]="ariaLabel() ?? labels().content"
           [attr.dir]="host.getAttribute('dir')"
           [class]="part().class"
           [style]="part().style"
@@ -498,7 +500,11 @@ class ColorPickerContent {
   readonly align = input<Align>("center")
   readonly sideOffset = input(4, { transform: numberAttribute })
   readonly alignOffset = input(0, { transform: numberAttribute })
-  readonly ariaLabel = input("Colour picker", { alias: "aria-label" })
+  /** The popup's name, which a screen reader announces: "Colour picker". */
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: "aria-label",
+  })
+  protected readonly labels = injectLabels("colorPicker")
   readonly sx = input<SxInput>()
   private readonly picker = inject(ColorPicker, { optional: true })
   /** Whether the picker around it chooses an alpha. */

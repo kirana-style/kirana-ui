@@ -25,12 +25,8 @@ import type { SxInput } from "@kirana-style/angular"
 import type { z } from "zod"
 
 import { IconPlaceholder } from "../../../icons/angular"
-import {
-  carouselLabel,
-  components,
-  initials,
-  paginationRange,
-} from "../../../lib/json-render"
+import { injectLabels } from "../../../lib/angular/labels-provider"
+import { components, initials, paginationRange } from "../../../lib/json-render"
 import {
   JsonRenderChildren,
   JsonRenderer,
@@ -444,7 +440,7 @@ class JsonRenderDrawer {
   ],
   host: HOST,
   template: `
-    <div kuiCarousel [attr.aria-label]="label">
+    <div kuiCarousel [attr.aria-label]="labels().carousel">
       <div kuiCarouselContent>
         @for (slide of element.props().items; track $index) {
           <div kuiCarouselItem [sx]="styles.carouselItem">
@@ -467,7 +463,7 @@ class JsonRenderDrawer {
   `,
 })
 class JsonRenderCarousel {
-  protected readonly label = carouselLabel
+  protected readonly labels = injectLabels("jsonRender")
   protected readonly element = element<"Carousel">()
   protected readonly styles = jsonRender
 }
@@ -921,7 +917,7 @@ class JsonRenderTextarea {
         >
           <span
             kuiSelectValue
-            [placeholder]="p.placeholder ?? 'Select…'"
+            [placeholder]="p.placeholder ?? labels().selectPlaceholder"
           ></span>
         </button>
         <div kuiSelectContent>
@@ -937,6 +933,7 @@ class JsonRenderTextarea {
   `,
 })
 class JsonRenderSelect {
+  protected readonly labels = injectLabels("jsonRender")
   protected readonly element = element<"Select">()
   protected readonly id = uniqueId()
   protected readonly options = computed(() =>

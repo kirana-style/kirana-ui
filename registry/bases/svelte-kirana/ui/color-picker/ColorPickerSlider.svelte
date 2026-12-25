@@ -6,6 +6,7 @@
   import { ColorPicker } from "@kirana-ui/svelte/color-picker"
 
   import { colorPicker } from "../../../../styles/color-picker.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import ColorPickerSliderThumb from "./ColorPickerSliderThumb.svelte"
   import ColorPickerSliderTrack from "./ColorPickerSliderTrack.svelte"
 
@@ -21,6 +22,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("colorPicker")
 </script>
 
 <ColorPicker.ChannelSlider
@@ -34,7 +37,7 @@
   {:else}
     <ColorPickerSliderTrack>
       <ColorPickerSliderThumb
-        aria-label={channel === "alpha" ? "Alpha" : "Hue"}
+        aria-label={channel === "alpha" ? labels().alpha : labels().hue}
       />
     </ColorPickerSliderTrack>
   {/if}

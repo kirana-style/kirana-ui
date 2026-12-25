@@ -562,13 +562,29 @@ See the [React Aria](https://react-aria.adobe.com/Calendar) documentation for mo
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The names `Calendar` writes itself for a screen reader are its `labels`, as react-day-picker's: each
 a function, read from the [labels provider](/docs/design-system/labels)'s `calendar` strings when
 it is not given, and in English when there is none.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The names `kuiCalendar` writes itself for a screen reader are its `labels` input, as
+react-day-picker's: each a function, read from the [labels provider](/docs/design-system/labels)'s
+`calendar` strings when it is not given, and in English when there is none.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 | Label                   | Default                      | Labels key                  |
 | ----------------------- | ---------------------------- | --------------------------- |
@@ -582,6 +598,12 @@ it is not given, and in English when there is none.
 
 `labelPrevious` and `labelNext` are given the month the button goes to, `labelWeekNumber` the
 week's number.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark,vue/reka,vue/uisdk,svelte/ark,svelte/bits,svelte/uisdk,solid/ark,solid/uisdk -->
+
+A week's number is not named on this base, so `labelWeekNumber` is not read.
 
 <!-- ::end:only -->
 

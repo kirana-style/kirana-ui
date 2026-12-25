@@ -24,6 +24,7 @@ import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
 import { feedHostInput } from "../../../lib/angular/host-input"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   holdAttributes,
   keepSlot,
@@ -97,7 +98,7 @@ const INTERACTIONS = new Set([
   providers: [provideSxPart()],
   host: {
     role: "region",
-    "aria-roledescription": "carousel",
+    "[attr.aria-roledescription]": "roleDescription() ?? labels().carousel",
     "[attr.dir]": "opts()?.direction",
     "[class]": "part().class",
     "[style]": "part().style",
@@ -112,6 +113,11 @@ class Carousel implements OnInit {
     boolean | number | CarouselAutoplay | "" | undefined
   >(undefined, { transform: (value) => (value === "" ? true : value) })
   readonly sx = input<SxInput>()
+  /** What the region is called, which a screen reader announces: "carousel". */
+  readonly roleDescription = input<string | undefined>(undefined, {
+    alias: "aria-roledescription",
+  })
+  protected readonly labels = injectLabels("carousel")
   readonly setApi = output<CarouselApi>()
   protected readonly part = computed(() => partSx(carousel.root, this.sx()))
   private readonly root = inject(UiCarousel, { self: true })
@@ -280,7 +286,7 @@ class CarouselContent {
   providers: [provideSxPart()],
   host: {
     role: "group",
-    "aria-roledescription": "slide",
+    "[attr.aria-roledescription]": "roleDescription() ?? labels().slide",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -289,6 +295,11 @@ class CarouselItem {
   /** The slide's place, from 0, which ui-sdk reads from the page. */
   readonly index = input<number>()
   readonly sx = input<SxInput>()
+  /** What each item is called, which a screen reader announces: "slide". */
+  readonly roleDescription = input<string | undefined>(undefined, {
+    alias: "aria-roledescription",
+  })
+  protected readonly labels = injectLabels("carousel")
   private readonly root = inject(Carousel)
   protected readonly part = computed(() =>
     partSx(
@@ -340,13 +351,16 @@ function holdDisabled() {
       remixicon="RiArrowLeftSLine"
       [sx]="flip"
     ></svg>
-    <span [sx]="hidden">Previous slide</span>
+    <span [sx]="hidden">{{ label() ?? labels().previous }}</span>
   `,
 })
 class CarouselPrevious {
   readonly variant = input<ButtonVariants["variant"]>("outline")
   readonly size = input<ButtonVariants["size"]>("icon-sm")
   readonly sx = input<SxInput>()
+  /** The button's name, which a screen reader announces: "Previous slide". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("carousel")
   protected readonly root = inject(Carousel)
   protected readonly flip = carousel.flip
   protected readonly hidden = visuallyHidden
@@ -389,13 +403,16 @@ class CarouselPrevious {
       remixicon="RiArrowRightSLine"
       [sx]="flip"
     ></svg>
-    <span [sx]="hidden">Next slide</span>
+    <span [sx]="hidden">{{ label() ?? labels().next }}</span>
   `,
 })
 class CarouselNext {
   readonly variant = input<ButtonVariants["variant"]>("outline")
   readonly size = input<ButtonVariants["size"]>("icon-sm")
   readonly sx = input<SxInput>()
+  /** The button's name, which a screen reader announces: "Next slide". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("carousel")
   protected readonly root = inject(Carousel)
   protected readonly flip = carousel.flip
   protected readonly hidden = visuallyHidden

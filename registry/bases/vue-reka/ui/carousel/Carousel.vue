@@ -3,6 +3,7 @@ import { useSx } from "@kirana-style/core/vue"
 import emblaCarouselVue from "embla-carousel-vue"
 import { computed, onUnmounted, provide, ref, watch } from "vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { carousel } from "../../../../styles/carousel.styles"
 import { CAROUSEL } from "./context"
 import type { CarouselApi } from "./context"
@@ -30,6 +31,7 @@ const props = withDefaults(
   { orientation: "horizontal" }
 )
 const { sx, attrs } = useSx()
+const labels = useLabels("carousel")
 
 const [carouselRef, api] = emblaCarouselVue(
   computed(() => ({
@@ -86,7 +88,7 @@ provide(CAROUSEL, {
 <template>
   <div
     role="region"
-    aria-roledescription="carousel"
+    :aria-roledescription="labels.carousel"
     data-slot="carousel"
     v-bind="attrs"
     :sx="[carousel.root, sx]"

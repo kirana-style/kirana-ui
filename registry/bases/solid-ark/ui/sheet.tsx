@@ -22,6 +22,7 @@ import type {
   DialogCloseTriggerProps,
   DialogTriggerProps,
 } from "@ark-ui/solid"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 function Sheet(props: {
   children?: JSX.Element | undefined
@@ -63,6 +64,8 @@ function SheetClose(props: {
 }
 
 function SheetContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   side?: "top" | "right" | "bottom" | "left" | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
@@ -72,8 +75,9 @@ function SheetContent(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ side: "right", showCloseButton: true } as const, props),
-    ["side", "showCloseButton", "class", "sx", "children"]
+    ["closeLabel", "side", "showCloseButton", "class", "sx", "children"]
   )
+  const labels = useLabels("sheet")
   return (
     <Portal>
       <SheetOverlay />
@@ -108,7 +112,9 @@ function SheetContent(props: {
                       phosphor="XIcon"
                       remixicon="RiCloseLine"
                     />
-                    <span sx={visuallyHidden}>Close</span>
+                    <span sx={visuallyHidden}>
+                      {local.closeLabel ?? labels().close}
+                    </span>
                   </Button>
                 )}
               />

@@ -23,6 +23,7 @@ import { useSx } from "@kirana-style/core/vue"
 import { computed, ref } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { button } from "../../../../styles/button.styles"
 import { calendar } from "../../../../styles/calendar.styles"
 import CalendarDay from "./CalendarDay.vue"
@@ -95,6 +96,21 @@ const props = withDefaults(
           formatWeekdayName?: ((date: Date) => string) | undefined
         }
       | undefined
+    /**
+     * The names a screen reader announces, as react-day-picker's `labels`: each one given here
+     * wins over the labels provider's `calendar` strings.
+     */
+    labels?:
+      | {
+          labelNav?: (() => string) | undefined
+          labelPrevious?: ((month: Date | undefined) => string) | undefined
+          labelNext?: ((month: Date | undefined) => string) | undefined
+          labelMonthDropdown?: (() => string) | undefined
+          labelYearDropdown?: (() => string) | undefined
+          labelWeekNumberHeader?: (() => string) | undefined
+          labelWeekNumber?: ((weekNumber: number) => string) | undefined
+        }
+      | undefined
   }>(),
   {
     mode: "single" as never,
@@ -117,6 +133,7 @@ const props = withDefaults(
     createCalendar: undefined,
     dir: undefined,
     formatters: undefined,
+    labels: undefined,
   }
 )
 const emit = defineEmits<{
@@ -124,6 +141,7 @@ const emit = defineEmits<{
   "update:month": [month: Date]
 }>()
 const { sx, attrs } = useSx()
+const words = useLabels("calendar")
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 /** The locale's tag, its week starting on `weekStartsOn` when that is given. */
@@ -159,6 +177,14 @@ function changeMonth(next: Date) {
   ownMonth.value = next
   emit("update:month", next)
 }
+/** The month Previous or Next goes to, which `labels` is handed. */
+const stepped = (direction: 1 | -1) =>
+  new Date(
+    shown.value.getFullYear(),
+    shown.value.getMonth() +
+      direction * (props.pagedNavigation ? props.numberOfMonths : 1),
+    1
+  )
 
 /** The dropdowns' years, the hundred before this one, as react-day-picker's. */
 const thisYear = new Date().getFullYear()
@@ -254,11 +280,17 @@ const focused = ref<IsoDate | null>(null)
       :sx="[calendar.root, sx]"
     >
       <div :sx="calendar.months">
-        <nav aria-label="Navigation bar" :sx="calendar.nav">
+        <nav
+          :aria-label="props.labels?.labelNav?.() ?? words.navigation"
+          :sx="calendar.nav"
+        >
           <CalendarPrimitive.Previous as-child v-slot="{ state }">
             <button
               type="button"
-              aria-label="Go to the Previous Month"
+              :aria-label="
+                props.labels?.labelPrevious?.(stepped(-1)) ??
+                words.previousMonth
+              "
               :aria-disabled="state.disabled ? 'true' : undefined"
               :sx="[button({ variant: buttonVariant }), calendar.navButton]"
             >
@@ -275,7 +307,9 @@ const focused = ref<IsoDate | null>(null)
           <CalendarPrimitive.Next as-child v-slot="{ state }">
             <button
               type="button"
-              aria-label="Go to the Next Month"
+              :aria-label="
+                props.labels?.labelNext?.(stepped(1)) ?? words.nextMonth
+              "
               :aria-disabled="state.disabled ? 'true' : undefined"
               :sx="[button({ variant: buttonVariant }), calendar.navButton]"
             >
@@ -303,7 +337,10 @@ const focused = ref<IsoDate | null>(null)
                   :sx="calendar.dropdownRoot"
                 >
                   <select
-                    aria-label="Choose the Month"
+                    :aria-label="
+                      props.labels?.labelMonthDropdown?.() ??
+                      words.monthDropdown
+                    "
                     :value="fromIso(month.month).getMonth()"
                     :sx="calendar.dropdown"
                     @change="
@@ -337,7 +374,9 @@ const focused = ref<IsoDate | null>(null)
                   :sx="calendar.dropdownRoot"
                 >
                   <select
-                    aria-label="Choose the Year"
+                    :aria-label="
+                      props.labels?.labelYearDropdown?.() ?? words.yearDropdown
+                    "
                     :value="fromIso(month.month).getFullYear()"
                     :sx="calendar.dropdown"
                     @change="
@@ -402,7 +441,10 @@ const focused = ref<IsoDate | null>(null)
                   <tr :sx="calendar.weekdays">
                     <th
                       v-if="showWeekNumber"
-                      aria-label="Week Number"
+                      :aria-label="
+                        props.labels?.labelWeekNumberHeader?.() ??
+                        words.weekNumberHeader
+                      "
                       scope="col"
                       :sx="calendar.weekNumberHeader"
                     ></th>
@@ -428,7 +470,12 @@ const focused = ref<IsoDate | null>(null)
                     <tr :key="week[0].date" :sx="calendar.week">
                       <td
                         v-if="showWeekNumber"
-                        :aria-label="`Week ${weekNumber(fromIso(week[0].date))}`"
+                        :aria-label="
+                          props.labels?.labelWeekNumber?.(
+                            weekNumber(fromIso(week[0].date))
+                          ) ??
+                          words.weekNumber(weekNumber(fromIso(week[0].date)))
+                        "
                         role="rowheader"
                         :sx="calendar.weekNumber"
                       >

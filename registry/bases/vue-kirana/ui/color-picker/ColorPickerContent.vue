@@ -2,6 +2,7 @@
 import { useSx } from "@kirana-style/core/vue"
 import { inject } from "vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { PopoverContent } from "../popover"
 import { COLOR_PICKER_ALPHA } from "./context"
 import ColorPickerArea from "./ColorPickerArea.vue"
@@ -19,12 +20,13 @@ defineOptions({ inheritAttrs: false })
  */
 const { sx, attrs } = useSx()
 const alpha = inject(COLOR_PICKER_ALPHA, () => false)
+const labels = useLabels("colorPicker")
 </script>
 
 <template>
   <PopoverContent
     data-slot="color-picker-content"
-    aria-label="Colour picker"
+    :aria-label="labels.content"
     v-bind="attrs"
     :sx="sx"
   >

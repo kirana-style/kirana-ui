@@ -17,6 +17,7 @@ import { IconPlaceholder } from "./icon-placeholder"
 import { Button } from "./button"
 import { button } from "../../../styles/button.styles"
 import { calendar } from "../../../styles/calendar.styles"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /** A range of days, as react-day-picker's `DateRange`. */
 export type DateRange = { from: Date | undefined; to?: Date | undefined }
@@ -153,8 +154,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`, `captionLayout` (the month and
  * year dropdowns are this file's own markup, moving the month the calendar is given), `disabled`
  * (dates, ranges or a test), `modifiers` with their classes, `showOutsideDays`, `showWeekNumber`
- * (counted here from each week's days) and `fixedWeeks`. A `day` function draws a day's button
- * content.
+ * (counted here from each week's days), `fixedWeeks` and the `labels` it writes. A `day` function
+ * draws a day's button content.
  */
 function Calendar<Mode extends CalendarMode = "single">(props: {
   mode?: Mode | undefined
@@ -211,6 +212,21 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
     | {
         formatMonthDropdown?: ((date: Date) => string) | undefined
         formatWeekdayName?: ((date: Date) => string) | undefined
+      }
+    | undefined
+  /**
+   * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+   * over the labels provider's `calendar` strings.
+   */
+  labels?:
+    | {
+        labelNav?: (() => string) | undefined
+        labelPrevious?: ((month: Date | undefined) => string) | undefined
+        labelNext?: ((month: Date | undefined) => string) | undefined
+        labelMonthDropdown?: (() => string) | undefined
+        labelYearDropdown?: (() => string) | undefined
+        labelWeekNumberHeader?: (() => string) | undefined
+        labelWeekNumber?: ((weekNumber: number) => string) | undefined
       }
     | undefined
   /** A day's button content, given its date. */
@@ -270,10 +286,12 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
     "createCalendar",
     "dir",
     "formatters",
+    "labels",
     "day",
     "class",
     "sx"
   )
+  const words = useLabels("calendar")
   const mode = () => local.mode ?? "single"
 
   /** The locale's tag, its week starting on `weekStartsOn` when that is given. */
@@ -307,6 +325,12 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
   function changeMonth(next: Date) {
     setOwnMonth(next)
     local.onMonthChange?.({ month: next })
+  }
+  /** The month Previous or Next goes to, as react-day-picker hands its labels. */
+  const stepped = (direction: 1 | -1) => {
+    const from = shown()
+    const by = local.pagedNavigation ? local.numberOfMonths : 1
+    return new Date(from.getFullYear(), from.getMonth() + direction * by, 1)
   }
 
   /** The dropdowns' years, the hundred before this one, as react-day-picker's. */
@@ -372,14 +396,14 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
       .class
 
   const dropdownRoot = (
-    label: string,
+    label: () => string,
     value: number,
     options: { value: number; label: string }[],
     onChange: (value: number) => void
   ) => (
     <span data-disabled="false" sx={calendar.dropdownRoot}>
       <select
-        aria-label={label}
+        aria-label={label()}
         value={value}
         sx={calendar.dropdown}
         onChange={(event) => onChange(Number(event.currentTarget.value))}
@@ -464,7 +488,9 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
             <div sx={calendar.dropdowns}>
               <Show when={local.captionLayout !== "dropdown-years"}>
                 {dropdownRoot(
-                  "Choose the Month",
+                  () =>
+                    local.labels?.labelMonthDropdown?.() ??
+                    words().monthDropdown,
                   date.getMonth(),
                   Array.from({ length: 12 }, (_, m) => ({
                     value: m,
@@ -475,7 +501,8 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
               </Show>
               <Show when={local.captionLayout !== "dropdown-months"}>
                 {dropdownRoot(
-                  "Choose the Year",
+                  () =>
+                    local.labels?.labelYearDropdown?.() ?? words().yearDropdown,
                   date.getFullYear(),
                   years.map((y) => ({ value: y, label: String(y) })),
                   (y) => changeMonth(new Date(y, date.getMonth(), 1))
@@ -508,7 +535,10 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
                 <tr sx={calendar.weekdays}>
                   <Show when={local.showWeekNumber}>
                     <th
-                      aria-label="Week Number"
+                      aria-label={
+                        local.labels?.labelWeekNumberHeader?.() ??
+                        words().weekNumberHeader
+                      }
                       scope="col"
                       sx={calendar.weekNumberHeader}
                     />
@@ -543,7 +573,10 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
                       <tr sx={calendar.week}>
                         <Show when={local.showWeekNumber}>
                           <td
-                            aria-label={`Week ${number()}`}
+                            aria-label={
+                              local.labels?.labelWeekNumber?.(number()) ??
+                              words().weekNumber(number())
+                            }
                             role="rowheader"
                             sx={calendar.weekNumber}
                           >
@@ -604,13 +637,19 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
           )}
         >
           <div sx={calendar.months}>
-            <nav aria-label="Navigation bar" sx={calendar.nav}>
+            <nav
+              aria-label={local.labels?.labelNav?.() ?? words().navigation}
+              sx={calendar.nav}
+            >
               <CalendarPrimitive.Previous
                 render={(navProps, state) => (
                   <button
                     {...navProps()}
                     type="button"
-                    aria-label="Go to the Previous Month"
+                    aria-label={
+                      local.labels?.labelPrevious?.(stepped(-1)) ??
+                      words().previousMonth
+                    }
                     aria-disabled={state().disabled ? "true" : undefined}
                     class={navButton()}
                   >
@@ -630,7 +669,9 @@ function Calendar<Mode extends CalendarMode = "single">(props: {
                   <button
                     {...navProps()}
                     type="button"
-                    aria-label="Go to the Next Month"
+                    aria-label={
+                      local.labels?.labelNext?.(stepped(1)) ?? words().nextMonth
+                    }
                     aria-disabled={state().disabled ? "true" : undefined}
                     class={navButton()}
                   >

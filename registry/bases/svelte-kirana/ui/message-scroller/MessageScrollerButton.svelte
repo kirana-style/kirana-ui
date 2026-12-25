@@ -8,6 +8,7 @@
   import type { button } from "../../../../styles/button.styles"
   import { messageScroller } from "../../../../styles/message-scroller.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
   import type { MessageScrollerButtonDirection } from "./context"
 
@@ -23,6 +24,7 @@
     direction = "end",
     variant = "secondary",
     size = "icon-sm",
+    label,
     class: className,
     children,
     ...rest
@@ -31,10 +33,14 @@
     variant?: ButtonVariants["variant"] | undefined
     size?: ButtonVariants["size"] | undefined
     behavior?: ScrollBehavior | undefined
+    /** The button's hidden name, by its direction: "Scroll to end" or "Scroll to start". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("messageScroller")
 </script>
 
 <MessageScroller.Button
@@ -64,7 +70,10 @@
           remixicon="RiArrowDownLine"
         />
         <span sx={visuallyHidden}>
-          {direction === "end" ? "Scroll to end" : "Scroll to start"}
+          {label ??
+            (direction === "end"
+              ? labels().scrollToEnd
+              : labels().scrollToStart)}
         </span>
       {/if}
     </Button>

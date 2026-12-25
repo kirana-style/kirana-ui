@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from "vue"
+
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { Field, FieldError, FieldLabel } from "../field"
 import {
   Select,
@@ -11,6 +13,7 @@ import {
 import { elementProps, useChecks, useValue } from "./context"
 
 const context = defineProps(elementProps<"Select">())
+const labels = useLabels("jsonRender")
 const id = useId()
 const options = computed(() => context.props.options.map(String))
 const items = computed(() =>
@@ -48,7 +51,9 @@ function choose(next: string | string[] | null | undefined) {
         :id="id"
         :aria-invalid="field.error.value ? true : undefined"
       >
-        <SelectValue :placeholder="props.placeholder ?? 'Select…'" />
+        <SelectValue
+          :placeholder="props.placeholder ?? labels.selectPlaceholder"
+        />
       </SelectTrigger>
       <SelectContent>
         <SelectItem v-for="option in options" :key="option" :value="option">

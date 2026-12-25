@@ -291,9 +291,13 @@ current page (drawn `outline`, the others `ghost`) and Button's `size` (`icon` b
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Pagination writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -305,6 +309,23 @@ The words Pagination writes itself are props, each read from the [labels provide
 | `PaginationNext`     | `text`  | `"Next"`                | `pagination.next`          |
 | `PaginationNext`     | `label` | `"Go to next page"`     | `pagination.nextLabel`     |
 | `PaginationEllipsis` | `label` | `"More pages"`          | `pagination.more`          |
+
+`text` is the words a link shows, `label` the name a screen reader announces.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Pagination writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Input   | Default                 | Labels key                 |
+| ----------------------- | ------- | ----------------------- | -------------------------- |
+| `kuiPagination`         | `label` | `"pagination"`          | `pagination.label`         |
+| `kuiPaginationPrevious` | `text`  | `"Previous"`            | `pagination.previous`      |
+| `kuiPaginationPrevious` | `label` | `"Go to previous page"` | `pagination.previousLabel` |
+| `kuiPaginationNext`     | `text`  | `"Next"`                | `pagination.next`          |
+| `kuiPaginationNext`     | `label` | `"Go to next page"`     | `pagination.nextLabel`     |
+| `kuiPaginationEllipsis` | `label` | `"More pages"`          | `pagination.more`          |
 
 `text` is the words a link shows, `label` the name a screen reader announces.
 

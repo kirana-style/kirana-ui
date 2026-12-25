@@ -14,6 +14,7 @@ import { Button } from "./button"
 import type { JSX } from "solid-js"
 import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 function CodeBlock(props: {
   variant?: "default" | "destructive" | undefined
@@ -118,6 +119,10 @@ function CodeBlockContent(props: {
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
 function CodeBlockCopyButton(props: {
+  /** The button's name, which a screen reader announces: "Copy". */
+  copyLabel?: string | undefined
+  /** Its name once the code is copied, also announced as it happens: "Copied". */
+  copiedLabel?: string | undefined
   value: string
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
@@ -127,7 +132,7 @@ function CodeBlockCopyButton(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ variant: "ghost", size: "icon-xs" } as const, props),
-    ["value", "variant", "size", "class", "sx"]
+    ["copyLabel", "copiedLabel", "value", "variant", "size", "class", "sx"]
   )
   const [copied, setCopied] = createSignal(false)
   let timeout: ReturnType<typeof setTimeout> | undefined
@@ -143,6 +148,7 @@ function CodeBlockCopyButton(props: {
       })
       .catch(() => {})
   }
+  const labels = useLabels("codeBlock")
   return (
     <>
       <Button
@@ -150,7 +156,11 @@ function CodeBlockCopyButton(props: {
         data-copied={copied() || undefined}
         variant={local.variant}
         size={local.size}
-        aria-label={copied() ? "Copied" : "Copy"}
+        aria-label={
+          copied()
+            ? (local.copiedLabel ?? labels().copied)
+            : (local.copyLabel ?? labels().copy)
+        }
         class={local.class}
         sx={[codeBlock.copyButton, local.sx]}
         {...rest}
@@ -175,7 +185,7 @@ function CodeBlockCopyButton(props: {
         )}
       </Button>
       <span aria-live="polite" sx={visuallyHidden}>
-        {copied() ? "Copied" : ""}
+        {copied() ? (local.copiedLabel ?? labels().copied) : ""}
       </span>
     </>
   )

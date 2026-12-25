@@ -8,6 +8,7 @@
   import type { button } from "../../../../styles/button.styles"
   import { copyButton } from "../../../../styles/copy-button.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
@@ -22,8 +23,8 @@
   let {
     value,
     timeout = 2000,
-    copyLabel = "Copy",
-    copiedLabel = "Copied",
+    copyLabel,
+    copiedLabel,
     onCopy,
     onError,
     variant = "ghost",
@@ -35,6 +36,7 @@
   }: {
     value: string
     timeout?: number | undefined
+    /** Its name at rest, and what a screen reader hears once it has copied: "Copy", "Copied". */
     copyLabel?: string | undefined
     copiedLabel?: string | undefined
     onCopy?: ((value: string) => void) | undefined
@@ -46,6 +48,9 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("copyButton")
+  const copied = $derived(copiedLabel ?? labels().copied)
 
   // The timeout is read once, as the button is set up.
   const clipboard = useCopyToClipboard({
@@ -68,7 +73,11 @@
   {variant}
   {size}
   aria-label={
-    iconOnly ? (clipboard.isCopied ? copiedLabel : copyLabel) : undefined
+    iconOnly
+      ? clipboard.isCopied
+        ? copied
+        : (copyLabel ?? labels().copy)
+      : undefined
   }
   sx={[copyButton.root, className as Sx]}
   {...rest}
@@ -97,5 +106,5 @@
   {@render children?.()}
 </Button>
 <span aria-live="polite" sx={visuallyHidden}>
-  {clipboard.isCopied ? copiedLabel : ""}
+  {clipboard.isCopied ? copied : ""}
 </span>

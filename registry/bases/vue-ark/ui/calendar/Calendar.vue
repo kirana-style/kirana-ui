@@ -34,6 +34,7 @@ import { useSx } from "@kirana-style/core/vue"
 import { computed } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { button } from "../../../../styles/button.styles"
 import { calendar } from "../../../../styles/calendar.styles"
 import CalendarDay from "./CalendarDay.vue"
@@ -91,6 +92,21 @@ const props = withDefaults(
           formatWeekdayName?: ((date: Date) => string) | undefined
         }
       | undefined
+    /**
+     * The names a screen reader announces, as react-day-picker's `labels`: each one given here
+     * wins over the labels provider's `calendar` strings.
+     */
+    labels?:
+      | {
+          labelNav?: (() => string) | undefined
+          labelPrevious?: ((month: Date | undefined) => string) | undefined
+          labelNext?: ((month: Date | undefined) => string) | undefined
+          labelMonthDropdown?: (() => string) | undefined
+          labelYearDropdown?: (() => string) | undefined
+          labelWeekNumberHeader?: (() => string) | undefined
+          labelWeekNumber?: ((weekNumber: number) => string) | undefined
+        }
+      | undefined
   }>(),
   {
     mode: "single" as never,
@@ -111,6 +127,7 @@ const props = withDefaults(
     createCalendar: undefined,
     dir: undefined,
     formatters: undefined,
+    labels: undefined,
   }
 )
 const emit = defineEmits<{
@@ -118,10 +135,14 @@ const emit = defineEmits<{
   "update:month": [month: Date]
 }>()
 const { sx, attrs } = useSx()
+const words = useLabels("calendar")
 
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 const toDate = (value: DateValue) => value.toDate(timeZone)
 const toValue = (date: Date) => parseDate(date)
+/** The month Previous or Next goes to, a page of months away, which `labels` is handed. */
+const stepped = (start: DateValue, direction: 1 | -1) =>
+  start.add({ months: direction * props.numberOfMonths }).toDate(timeZone)
 
 /** The selection as Ark's list of values. */
 const value = computed<DateValue[] | undefined>(() => {
@@ -232,11 +253,18 @@ const monthName = (month: number) => {
         <DatePickerContent as-child>
           <div :sx="calendar.months">
             <DatePickerContext v-slot="api">
-              <nav aria-label="Navigation bar" :sx="calendar.nav">
+              <nav
+                :aria-label="props.labels?.labelNav?.() ?? words.navigation"
+                :sx="calendar.nav"
+              >
                 <DatePickerPrevTrigger as-child>
                   <button
                     type="button"
-                    aria-label="Go to the Previous Month"
+                    :aria-label="
+                      props.labels?.labelPrevious?.(
+                        stepped(api.visibleRange.start, -1)
+                      ) ?? words.previousMonth
+                    "
                     :sx="[
                       button({ variant: buttonVariant }),
                       calendar.navButton,
@@ -255,7 +283,11 @@ const monthName = (month: number) => {
                 <DatePickerNextTrigger as-child>
                   <button
                     type="button"
-                    aria-label="Go to the Next Month"
+                    :aria-label="
+                      props.labels?.labelNext?.(
+                        stepped(api.visibleRange.start, 1)
+                      ) ?? words.nextMonth
+                    "
                     :sx="[
                       button({ variant: buttonVariant }),
                       calendar.navButton,
@@ -292,7 +324,10 @@ const monthName = (month: number) => {
                     >
                       <span data-disabled="false" :sx="calendar.dropdownRoot">
                         <select
-                          aria-label="Choose the Month"
+                          :aria-label="
+                            props.labels?.labelMonthDropdown?.() ??
+                            words.monthDropdown
+                          "
                           :value="api.focusedValue.month - 1"
                           :sx="calendar.dropdown"
                           @change="
@@ -320,7 +355,10 @@ const monthName = (month: number) => {
                       </span>
                       <span data-disabled="false" :sx="calendar.dropdownRoot">
                         <select
-                          aria-label="Choose the Year"
+                          :aria-label="
+                            props.labels?.labelYearDropdown?.() ??
+                            words.yearDropdown
+                          "
                           :value="api.focusedValue.year"
                           :sx="calendar.dropdown"
                           @change="
@@ -367,7 +405,10 @@ const monthName = (month: number) => {
                           <tr :sx="calendar.weekdays">
                             <th
                               v-if="showWeekNumber"
-                              aria-label="Week Number"
+                              :aria-label="
+                                props.labels?.labelWeekNumberHeader?.() ??
+                                words.weekNumberHeader
+                              "
                               :sx="calendar.weekNumberHeader"
                             ></th>
                             <th

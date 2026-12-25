@@ -23,6 +23,7 @@ import { toast as styles } from "../../../styles/toast.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
@@ -203,13 +204,16 @@ function ToastIcon(props: { type: string }) {
 
 /** ui-sdk's region is Base UI's viewport, at the bottom's end; each toast Base UI's content inside it. */
 function Toaster(props: {
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
   limit?: number | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = withDefaults({ limit: 3 }, props)
-  const rest = omit(local, "limit", "class", "sx")
+  const rest = omit(local, "closeLabel", "limit", "class", "sx")
+  const labels = useLabels("toast")
   const root = () => styleProps(styles.root)
   return (
     <UisdkPart
@@ -279,7 +283,7 @@ function Toaster(props: {
                 part={ToastClose}
                 slotName="toast-close"
                 tag="button"
-                aria-label="Close toast"
+                aria-label={local.closeLabel ?? labels().close}
                 asChild={(childProps) => (
                   <Button
                     {...childProps()}

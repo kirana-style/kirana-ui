@@ -26,6 +26,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { empty } from "../../../styles/empty.styles"
 import { fileUpload } from "../../../styles/file-upload.styles"
@@ -176,8 +177,8 @@ class FileUploadItemSize {
 }
 
 /**
- * A ghost icon Button that removes its file. Without content it draws a cross, named "Remove" and
- * the file's name (its item's entry), unless the caller gives an `aria-label`.
+ * A ghost icon Button that removes its file. Without content it draws a cross, named `label`, or
+ * "Remove" and the file's name (its item's entry), unless the caller gives an `aria-label`.
  */
 @Component({
   selector: "button[kuiFileUploadItemRemove]",
@@ -186,7 +187,7 @@ class FileUploadItemSize {
   providers: [provideSxPart()],
   host: {
     "data-slot": "file-upload-item-remove",
-    "[attr.aria-label]": "label()",
+    "[attr.aria-label]": "name()",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -209,15 +210,19 @@ class FileUploadItemRemove {
     alias: "aria-label",
   })
   readonly sx = input<SxInput>()
+  /** Its name while it draws its cross, which a screen reader announces: "Remove photo.png". */
+  readonly label = input<string | undefined>()
   private readonly entry = inject(KpFileUploadItem, { optional: true })?.entry
   private readonly fallback = viewChild<ElementRef>("fallback")
   /** Whether it draws its own cross: known once it is drawn. */
   private readonly bare = signal(false)
-  protected readonly label = computed(() => {
+  protected readonly labels = injectLabels("fileUpload")
+  protected readonly name = computed(() => {
     const entry = this.entry?.()
+    if (this.ariaLabel() !== undefined) return this.ariaLabel()
+    if (!this.bare()) return null
     return (
-      this.ariaLabel() ??
-      (this.bare() && entry ? `Remove ${entry.file.name}` : null)
+      this.label() ?? (entry ? this.labels().remove(entry.file.name) : null)
     )
   })
   protected readonly part = computed(() =>
@@ -309,6 +314,7 @@ class FileUploadList {
   providers: [provideSxPart()],
   host: {
     "data-slot": "file-upload-clear",
+    "[attr.aria-label]": "label() ?? labels().clear",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -317,6 +323,13 @@ class FileUploadClear {
   readonly variant = input<ButtonVariants["variant"]>("ghost")
   readonly size = input<ButtonVariants["size"]>("sm")
   readonly sx = input<SxInput>()
+  /**
+   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
+   * English whatever it shows; this name, given over the primitive's, is the one a project
+   * translates.
+   */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("fileUpload")
   protected readonly part = computed(() =>
     partSx(button({ variant: this.variant(), size: this.size() }), this.sx())
   )

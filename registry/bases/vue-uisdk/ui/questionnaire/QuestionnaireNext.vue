@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSx } from "@kirana-style/core/vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { useQuestionnaire } from "../../../../lib/vue/questionnaire"
 import { button } from "../../../../styles/button.styles"
 import { questionnaire } from "../../../../styles/questionnaire.styles"
@@ -21,6 +22,7 @@ const props = withDefaults(
   { size: "default", variant: "default", disabled: false, type: "button" }
 )
 const { sx, attrs } = useSx()
+const labels = useLabels("questionnaire")
 
 const { questionnaire: logic, read } = useQuestionnaire("QuestionnaireNext")
 const attributes = read(() =>
@@ -51,6 +53,6 @@ function onClick(event: MouseEvent) {
     ]"
     @click="onClick"
   >
-    <slot>Next</slot>
+    <slot>{{ labels.next }}</slot>
   </button>
 </template>

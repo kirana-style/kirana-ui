@@ -3,6 +3,7 @@ import { MessageScroller } from "@kirana-ui/vue/message-scroller"
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import type { button } from "../../../../styles/button.styles"
 import { messageScroller } from "../../../../styles/message-scroller.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
@@ -25,14 +26,18 @@ const {
   variant = "secondary",
   size = "icon-sm",
   behavior,
+  label,
 } = defineProps<{
   direction?: MessageScrollerButtonDirection | undefined
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
   /** How it gets there, the primitive's own: `auto` (the default), `instant` or `smooth`. */
   behavior?: ScrollBehavior | undefined
+  /** The button's hidden name, by its direction: "Scroll to end" or "Scroll to start". */
+  label?: string | undefined
 }>()
 const { sx, attrs } = useSx()
+const labels = useLabels("messageScroller")
 </script>
 
 <template>
@@ -55,7 +60,8 @@ const { sx, attrs } = useSx()
           remixicon="RiArrowDownLine"
         />
         <span :sx="visuallyHidden">{{
-          direction === "end" ? "Scroll to end" : "Scroll to start"
+          label ??
+          (direction === "end" ? labels.scrollToEnd : labels.scrollToStart)
         }}</span>
       </slot>
     </Button>

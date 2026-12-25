@@ -3,6 +3,7 @@ import { useSx } from "@kirana-style/core/vue"
 import { computed, useSlots } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { useCopyToClipboard } from "../../../../lib/vue/use-copy-to-clipboard"
 import type { button } from "../../../../styles/button.styles"
 import { copyButton } from "../../../../styles/copy-button.styles"
@@ -22,13 +23,14 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 const {
   value,
   timeout = 2000,
-  copyLabel = "Copy",
-  copiedLabel = "Copied",
+  copyLabel,
+  copiedLabel,
   variant = "ghost",
   size = "icon-sm",
 } = defineProps<{
   value: string
   timeout?: number | undefined
+  /** Its name at rest, and what a screen reader hears once it has copied: "Copy", "Copied". */
   copyLabel?: string | undefined
   copiedLabel?: string | undefined
   variant?: ButtonVariants["variant"] | undefined
@@ -37,6 +39,7 @@ const {
 const emit = defineEmits<{ copy: [value: string]; error: [] }>()
 const { sx, attrs } = useSx()
 const slots = useSlots()
+const labels = useLabels("copyButton")
 
 // The timeout is read once, as the button is set up.
 const { isCopied, copyToClipboard } = useCopyToClipboard({ timeout })
@@ -54,7 +57,13 @@ async function copy() {
     :data-copied="isCopied || undefined"
     :variant="variant"
     :size="size"
-    :aria-label="iconOnly ? (isCopied ? copiedLabel : copyLabel) : undefined"
+    :aria-label="
+      iconOnly
+        ? isCopied
+          ? (copiedLabel ?? labels.copied)
+          : (copyLabel ?? labels.copy)
+        : undefined
+    "
     :sx="[copyButton.root, sx]"
     v-bind="attrs"
     @click="copy"
@@ -82,6 +91,6 @@ async function copy() {
     <slot />
   </Button>
   <span aria-live="polite" :sx="visuallyHidden">{{
-    isCopied ? copiedLabel : ""
+    isCopied ? (copiedLabel ?? labels.copied) : ""
   }}</span>
 </template>

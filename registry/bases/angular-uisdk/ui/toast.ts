@@ -6,7 +6,7 @@
  * or focused and takes the focus on F6. Three at most, as Base UI's provider holds them; ui-sdk
  * keeps the next waiting, its timer stopped, until there is room.
  */
-import { Component, Directive } from "@angular/core"
+import { Component, Directive, input } from "@angular/core"
 import {
   Toast as UiToast,
   ToastAction as UiToastAction,
@@ -23,6 +23,7 @@ import type {
 import { SxDirective, partSx } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   holdAttributes,
   KeepSlot,
@@ -338,7 +339,7 @@ class ToastViewportInBody {
               kuiSlot="toast-close"
               variant="ghost"
               size="icon-sm"
-              aria-label="Close toast"
+              [attr.aria-label]="closeLabel() ?? labels().close"
               [sx]="styles.close"
             >
               <svg
@@ -358,6 +359,9 @@ class ToastViewportInBody {
   `,
 })
 class Toaster {
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("toast")
   protected readonly toaster = toaster
   protected readonly styles = styles
   protected readonly container = popupContainer()

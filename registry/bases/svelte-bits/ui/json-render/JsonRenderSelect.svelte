@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Field, FieldError, FieldLabel } from "../field"
   import {
     Select,
@@ -11,6 +12,7 @@
   import type { ElementProps } from "./context.svelte"
 
   let { props, bindings, emit }: ElementProps<"Select"> = $props()
+  const labels = useLabels("jsonRender")
   const id = $props.id()
   const options = $derived((props.options ?? []).map(String))
   const items = $derived(
@@ -43,7 +45,9 @@
     bind:value={() => choice.value || null, choose}
   >
     <SelectTrigger {id} aria-invalid={field.error ? true : undefined}>
-      <SelectValue placeholder={props.placeholder ?? "Select…"} />
+      <SelectValue
+        placeholder={props.placeholder ?? labels().selectPlaceholder}
+      />
     </SelectTrigger>
     <SelectContent>
       {#each options as option (option)}

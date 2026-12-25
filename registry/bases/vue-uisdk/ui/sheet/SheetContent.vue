@@ -3,6 +3,7 @@ import { DialogContent, DialogClose } from "@ui-sdk/vue/dialog"
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { sheet } from "../../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
@@ -11,11 +12,18 @@ import SheetOverlay from "./SheetOverlay.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const { side = "right", showCloseButton = true } = defineProps<{
+const {
+  side = "right",
+  showCloseButton = true,
+  closeLabel,
+} = defineProps<{
   side?: "top" | "right" | "bottom" | "left" | undefined
   showCloseButton?: boolean | undefined
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
 }>()
 const { sx, attrs } = useSx()
+const labels = useLabels("sheet")
 </script>
 
 <template>
@@ -44,7 +52,7 @@ const { sx, attrs } = useSx()
           phosphor="XIcon"
           remixicon="RiCloseLine"
         />
-        <span :sx="visuallyHidden">Close</span>
+        <span :sx="visuallyHidden">{{ closeLabel ?? labels.close }}</span>
       </Button>
     </UisdkPart>
   </UisdkPart>

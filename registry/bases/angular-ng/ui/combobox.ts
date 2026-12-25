@@ -32,6 +32,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { POPUP, popupSurface, providePopup } from "../../../lib/angular/popup"
 import type { Align, Side, Popup } from "../../../lib/angular/popup"
 import { button } from "../../../styles/button.styles"
@@ -480,7 +481,7 @@ class ComboboxTrigger {
           tabindex="-1"
           data-slot="combobox-clear"
           data-size="icon-xs"
-          aria-label="Clear selection"
+          [attr.aria-label]="clearLabel() ?? labels().clear"
           [disabled]="isDisabled()"
           [sx]="clearLook"
           (click)="state.clear(); field.focus()"
@@ -507,6 +508,9 @@ class ComboboxInput {
   readonly placeholder = input<string>()
   readonly showTrigger = input(true, { transform: booleanAttribute })
   readonly showClear = input(false, { transform: booleanAttribute })
+  /** The clear button's name, which a screen reader announces: "Clear". */
+  readonly clearLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("combobox")
   readonly disabled = input(false, { transform: booleanAttribute })
   readonly ariaInvalid = input<string | boolean | undefined>(undefined, {
     alias: "aria-invalid",

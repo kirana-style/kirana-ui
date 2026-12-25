@@ -11,10 +11,16 @@ import type { ToastObject } from "reka-ui"
 import { computed, onMounted, ref } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { toast as styles } from "../../../../styles/toast.styles"
 import { Button } from "../button"
 
-const { item, index } = defineProps<{ item: ToastObject; index: number }>()
+const { item, index, closeLabel } = defineProps<{
+  item: ToastObject
+  index: number
+  closeLabel?: string | undefined
+}>()
+const labels = useLabels("toast")
 
 /** The types that draw an icon, as React's `ToastIcon`. */
 const TYPES = ["success", "info", "warning", "error", "loading"]
@@ -135,7 +141,11 @@ const bridge = {
           {{ item.actionProps.label }}
         </Button>
       </ToastAction>
-      <ToastClose data-slot="toast-close" aria-label="Close toast" as-child>
+      <ToastClose
+        data-slot="toast-close"
+        :aria-label="closeLabel ?? labels.close"
+        as-child
+      >
         <Button variant="ghost" size="icon-sm" :sx="styles.close">
           <IconPlaceholder
             lucide="XIcon"

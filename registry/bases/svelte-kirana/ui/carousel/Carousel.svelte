@@ -11,6 +11,7 @@
   import type { ClassValue } from "svelte/elements"
 
   import { carousel } from "../../../../styles/carousel.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { CAROUSEL, createCarouselApi } from "./context"
   import type {
     CarouselApi,
@@ -52,6 +53,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("carousel")
 
   const actions: { current: CarouselActions | null } = { current: null }
   const loop = $derived(opts?.loop ?? false)
@@ -137,7 +140,7 @@
   {autoplay}
   actionsRef={actions}
   role="region"
-  aria-roledescription="carousel"
+  aria-roledescription={labels().carousel}
   data-slot="carousel"
   dir={opts?.direction}
   {...rest}

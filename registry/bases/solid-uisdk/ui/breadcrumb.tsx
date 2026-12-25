@@ -3,23 +3,27 @@ import { props as styleProps } from "@kirana-style/core"
 import { breadcrumb } from "../../../styles/breadcrumb.styles"
 import { IconPlaceholder } from "./icon-placeholder"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 import { Element } from "../../../lib/solid2/element"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
 
 function Breadcrumb(props: {
+  /** The navigation landmark's name, which a screen reader announces: "breadcrumb". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
   const local = props
-  const rest = omit(props, "class", "sx", "children")
+  const rest = omit(props, "label", "class", "sx", "children")
+  const labels = useLabels("breadcrumb")
   return (
     <nav
       data-slot="breadcrumb"
-      aria-label="breadcrumb"
+      aria-label={local.label ?? labels().label}
       {...rest}
       {...styleProps(local.class, local.sx)}
     >
@@ -29,12 +33,15 @@ function Breadcrumb(props: {
 }
 
 function BreadcrumbEllipsis(props: {
+  /** The hidden text for the pages left out: "More". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const local = props
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "label", "class", "sx")
+  const labels = useLabels("breadcrumb")
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -50,7 +57,7 @@ function BreadcrumbEllipsis(props: {
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
       />
-      <span sx={visuallyHidden}>More</span>
+      <span sx={visuallyHidden}>{local.label ?? labels().more}</span>
     </span>
   )
 }

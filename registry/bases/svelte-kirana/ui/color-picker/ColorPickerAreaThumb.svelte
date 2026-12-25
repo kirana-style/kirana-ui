@@ -4,9 +4,10 @@
   import { ColorPicker } from "@kirana-ui/svelte/color-picker"
 
   import { colorPicker } from "../../../../styles/color-picker.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   let {
-    "aria-label": ariaLabel = "Colour",
+    "aria-label": ariaLabel,
     class: className,
     ...rest
   }: {
@@ -14,11 +15,13 @@
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("colorPicker")
 </script>
 
 <ColorPicker.AreaThumb
   data-slot="color-picker-area-thumb"
-  aria-label={ariaLabel}
+  aria-label={ariaLabel ?? labels().area}
   {...rest}
   sx={[colorPicker.areaThumb, className as Sx]}
 />

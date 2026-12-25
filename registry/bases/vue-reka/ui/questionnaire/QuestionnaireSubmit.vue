@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSx } from "@kirana-style/core/vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { useQuestionnaire } from "../../../../lib/vue/questionnaire"
 import { button } from "../../../../styles/button.styles"
 import { questionnaire } from "../../../../styles/questionnaire.styles"
@@ -21,6 +22,7 @@ const props = withDefaults(
   { size: "default", variant: "default", disabled: false, type: "submit" }
 )
 const { sx, attrs } = useSx()
+const labels = useLabels("questionnaire")
 
 const { questionnaire: logic, read } = useQuestionnaire("QuestionnaireSubmit")
 const attributes = read(() =>
@@ -47,6 +49,6 @@ const attributes = read(() =>
       sx,
     ]"
   >
-    <slot>Submit</slot>
+    <slot>{{ labels.submit }}</slot>
   </button>
 </template>

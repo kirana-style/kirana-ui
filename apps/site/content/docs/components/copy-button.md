@@ -130,9 +130,13 @@ In Angular it is `<button kuiCopyButton>`, and the children are its content.
 | `data-slot`   | The button     | `copy-button`.                          |
 | `data-slot`   | The icon's box | `copy-button-icon`, holding both icons. |
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana -->
 
 The words Copy Button writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -140,5 +144,16 @@ The words Copy Button writes itself are props, each read from the [labels provid
 | ------------ | ------------- | ---------- | ------------------- |
 | `CopyButton` | `copyLabel`   | `"Copy"`   | `copyButton.copy`   |
 | `CopyButton` | `copiedLabel` | `"Copied"` | `copyButton.copied` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The words Copy Button writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part            | Input         | Default    | Labels key          |
+| --------------- | ------------- | ---------- | ------------------- |
+| `kuiCopyButton` | `copyLabel`   | `"Copy"`   | `copyButton.copy`   |
+| `kuiCopyButton` | `copiedLabel` | `"Copied"` | `copyButton.copied` |
 
 <!-- ::end:only -->

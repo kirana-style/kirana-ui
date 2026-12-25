@@ -6,7 +6,7 @@
  * them away, holds them while hovered or focused and takes the focus on F6. Three at most, as Base
  * UI's provider holds them.
  */
-import { Component } from "@angular/core"
+import { Component, input } from "@angular/core"
 import {
   KpToastAction,
   KpToastClose,
@@ -26,6 +26,7 @@ import type {
 import { SxDirective } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { toast as styles } from "../../../styles/toast.styles"
 import { Button } from "./button"
 
@@ -179,6 +180,7 @@ export const toast = {
       kpToastViewport
       data-slot="toast-viewport"
       [toaster]="toaster"
+      [label]="label() ?? labels().label"
       [sx]="styles.viewport"
     >
       <div
@@ -285,7 +287,7 @@ export const toast = {
             variant="ghost"
             size="icon-sm"
             [attr.data-slot]="'toast-close'"
-            aria-label="Close toast"
+            [attr.aria-label]="closeLabel() ?? labels().close"
             [sx]="styles.close"
           >
             <svg
@@ -304,6 +306,11 @@ export const toast = {
   `,
 })
 class Toaster {
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  readonly closeLabel = input<string | undefined>()
+  /** The toasts' region's name, which a screen reader announces: "Notifications". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("toast")
   protected readonly toaster = toaster
   protected readonly styles = styles
   /** The types that draw an icon, as React's `ToastIcon`. */

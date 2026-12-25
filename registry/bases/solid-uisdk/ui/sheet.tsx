@@ -18,6 +18,7 @@ import { sheet } from "../../../styles/sheet.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /**
  * ui-sdk's dialog, drawn as a sheet at an edge, taking Ark UI's root's props: `open` is given with `onOpenChange` called with
@@ -82,6 +83,8 @@ function SheetClose(props: {
 }
 
 function SheetContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   side?: "top" | "right" | "bottom" | "left" | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
@@ -89,8 +92,17 @@ function SheetContent(props: {
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "side", "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "side",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
   const side = () => props.side ?? "right"
+  const labels = useLabels("sheet")
   return (
     <>
       <SheetOverlay />
@@ -127,7 +139,9 @@ function SheetContent(props: {
                   phosphor="XIcon"
                   remixicon="RiCloseLine"
                 />
-                <span sx={visuallyHidden}>Close</span>
+                <span sx={visuallyHidden}>
+                  {props.closeLabel ?? labels().close}
+                </span>
               </Button>
             )}
           />

@@ -11,6 +11,7 @@ import * as ariaDialog from "@workspace/registry/bases/react-aria/ui/dialog"
 import * as baseDialog from "@workspace/registry/bases/react-base/ui/dialog"
 import * as kiranaDialog from "@workspace/registry/bases/react-kirana/ui/dialog"
 import * as uisdkDialog from "@workspace/registry/bases/react-uisdk/ui/dialog"
+import { Toaster as KiranaToaster } from "@workspace/registry/bases/react-kirana/ui/toast"
 import { LabelsProvider } from "@workspace/registry/lib/labels-provider"
 
 import { act, settle } from "./page"
@@ -103,5 +104,37 @@ describe.each(["base", "aria", "uisdk", "kirana"] as const)("%s", (base) => {
       </LabelsProvider>
     )
     expect(closeName()).toBe("Fermer")
+  })
+})
+
+/** The toasts' region's name, which Kirana Primitives' toaster gives its viewport. */
+function regionName() {
+  const viewport = document.querySelector('[data-slot="toast-viewport"]')
+  expect(viewport).not.toBeNull()
+  return viewport?.getAttribute("aria-label")
+}
+
+describe("kirana's toaster", () => {
+  it("names the toasts' region in English without a provider", async () => {
+    await draw(<KiranaToaster />)
+    expect(regionName()).toBe("Notifications")
+  })
+
+  it("names it from the provider", async () => {
+    await draw(
+      <LabelsProvider labels={{ toast: { label: "Benachrichtigungen" } }}>
+        <KiranaToaster />
+      </LabelsProvider>
+    )
+    expect(regionName()).toBe("Benachrichtigungen")
+  })
+
+  it("names it from its own label over the provider's", async () => {
+    await draw(
+      <LabelsProvider labels={{ toast: { label: "Benachrichtigungen" } }}>
+        <KiranaToaster label="Notifications du site" />
+      </LabelsProvider>
+    )
+    expect(regionName()).toBe("Notifications du site")
   })
 })

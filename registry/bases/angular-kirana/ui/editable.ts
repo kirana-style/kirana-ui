@@ -12,6 +12,7 @@ import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { editable } from "../../../styles/editable.styles"
 import { input as inputStyle } from "../../../styles/input.styles"
@@ -110,12 +111,16 @@ class EditableInput {
 
 /**
  * What the three triggers share: drawn as a Button (`ghost`, `icon-sm` by default), named by
- * `label` while it shows its own icon (a caller's `aria-label` wins), and its text trimmed as a
- * Button's.
+ * `label` while it shows its own icon ("Edit", "Save" or "Cancel" unless given; a caller's
+ * `aria-label` wins), and its text trimmed as a Button's.
  */
 @Directive()
 abstract class EditableTrigger {
-  protected abstract readonly label: string
+  /** Which of the labels provider's `editable` strings names it. */
+  protected abstract readonly word: "edit" | "save" | "cancel"
+  /** Its name while it draws its icon, which a screen reader announces. */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("editable")
   readonly variant = input<ButtonVariants["variant"]>("ghost")
   readonly size = input<ButtonVariants["size"]>("icon-sm")
   readonly ariaLabel = input<string>(undefined, { alias: "aria-label" })
@@ -123,7 +128,9 @@ abstract class EditableTrigger {
   /** The icon it draws when given no content, which `<ng-content>`'s fallback holds. */
   protected readonly icon = viewChild<ElementRef<SVGElement>>("icon")
   protected readonly name = computed(
-    () => this.ariaLabel() ?? (this.icon() ? this.label : null)
+    () =>
+      this.ariaLabel() ??
+      (this.icon() ? (this.label() ?? this.labels()[this.word]) : null)
   )
   protected readonly part = computed(() =>
     partSx(button({ variant: this.variant(), size: this.size() }), this.sx())
@@ -160,7 +167,7 @@ const TRIGGER_HOST = {
   ></ng-content>`,
 })
 class EditableEditTrigger extends EditableTrigger {
-  protected readonly label = "Edit"
+  protected readonly word = "edit"
 }
 
 /** Keeps the edit: `<button kuiEditableSubmitTrigger>`, a ghost icon button with a check unless given content. */
@@ -183,7 +190,7 @@ class EditableEditTrigger extends EditableTrigger {
   ></ng-content>`,
 })
 class EditableSubmitTrigger extends EditableTrigger {
-  protected readonly label = "Save"
+  protected readonly word = "save"
 }
 
 /** Drops the edit: `<button kuiEditableCancelTrigger>`, a ghost icon button with a cross unless given content. */
@@ -206,7 +213,7 @@ class EditableSubmitTrigger extends EditableTrigger {
   ></ng-content>`,
 })
 class EditableCancelTrigger extends EditableTrigger {
-  protected readonly label = "Cancel"
+  protected readonly word = "cancel"
 }
 
 export {
