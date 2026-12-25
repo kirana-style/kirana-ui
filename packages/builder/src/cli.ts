@@ -10,11 +10,12 @@
  * - for shadcn/ui's CLI, every combination flattened, checked against the live styles with Kirana
  *   (one session, `session.ts`), each handle and each composition of handles in the markup
  *   (`compose.ts`), and validated against shadcn/ui's schema; written for React's combinations
- *   alone, which its CLI installs (the other frameworks install with `kirana-style ui`, and a
- *   Worker serves at most 20,000 static files): `<shadcn-out>/<combination>/<item>.json`,
- *   `<shadcn-out>/<combination>/registry.json` and `<shadcn-out>/index.json`, which the
- *   `ui-shadcn` Worker serves at the site's `/r/shadcn/`; its design system the files Kirana's
- *   `kirana` item installs on the combination's base without a preset;
+ *   alone, on every base, which its CLI installs (the other frameworks install with
+ *   `kirana-style ui`, and a Worker serves at most 20,000 static files):
+ *   `<shadcn-out>/<combination>/<item>.json`, `<shadcn-out>/<combination>/registry.json` and
+ *   `<shadcn-out>/index.json`, which the `ui-shadcn` Worker serves at the site's `/r/shadcn/`; its
+ *   design system the files Kirana's `kirana` item installs on the combination's base without a
+ *   preset;
  * - for A2UI, the components an agent may compose a screen from (`registry/a2ui/manifest.ts`):
  *   `<out>/a2ui/manifest.json` and the A2UI v1.0 catalog `<out>/a2ui/catalog.json` (`a2ui.ts`).
  */
@@ -55,7 +56,6 @@ import { generate } from "./generate"
 import { keepsHandle, perBaseRead } from "./handles"
 import { unreadRelations, unresolvedImports } from "./relations"
 import type { Relations } from "./relations"
-import { UNEXPORTED_BASES } from "../../../registry/core/config"
 import { shadcnStatic, siteStatic } from "../../vite-config/site-output.js"
 import { COMBINATIONS, FRAMEWORK_BASES, ITEMS } from "./items"
 import { importsFrom, withoutStates } from "./design-system"
@@ -397,10 +397,9 @@ for (const combination of COMBINATIONS) {
           `${combination.id}: an installed file imports ${name} from config.ts, which the design system's config.ts leaves out`
         )
   itemCount += built.items.length
-  // Built and checked for every combination; written for React's, which shadcn/ui's CLI installs,
-  // but for the bases it leaves out (`UNEXPORTED_BASES`).
+  // Built and checked for every combination; written for React's, on every base, which shadcn/ui's
+  // CLI installs.
   if (combination.framework !== "react") continue
-  if (UNEXPORTED_BASES.includes(combination.bases)) continue
   const folder = join(shadcnOut, combination.id)
   mkdirSync(folder, { recursive: true })
   for (const item of built.items) {
@@ -490,5 +489,5 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `registry: ${own.items.length} Kirana items, checked with @kirana-style/registry; ${demoCount} demos' code; an A2UI catalog of ${a2uiComponents} components; for shadcn/ui, ${COMBINATIONS.length} combinations and ${itemCount} items checked, React's ${COMBINATIONS.filter((combination) => combination.framework === "react" && !UNEXPORTED_BASES.includes(combination.bases)).length} written; Kirana agreed on ${roundTrips} round trips and ${winnerChecks} flattened properties, ${compositionCount} compositions included (${session?.queries.count ?? 0} traces, one session); ${seconds}s`
+  `registry: ${own.items.length} Kirana items, checked with @kirana-style/registry; ${demoCount} demos' code; an A2UI catalog of ${a2uiComponents} components; for shadcn/ui, ${COMBINATIONS.length} combinations and ${itemCount} items checked, React's ${COMBINATIONS.filter((combination) => combination.framework === "react").length} written; Kirana agreed on ${roundTrips} round trips and ${winnerChecks} flattened properties, ${compositionCount} compositions included (${session?.queries.count ?? 0} traces, one session); ${seconds}s`
 )

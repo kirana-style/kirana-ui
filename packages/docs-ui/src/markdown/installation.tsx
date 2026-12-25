@@ -34,7 +34,6 @@ import { installedFiles } from "./component-code.tsx"
 import type { RegistryItem } from "./component-code.tsx"
 import { InstallTabs } from "./install-tabs.tsx"
 import { CombinationPicker } from "./preview.tsx"
-import { UNEXPORTED_BASES } from "@workspace/registry/core/config"
 import { runtimePackages, RUNTIMES, useRuntime } from "../runtime.ts"
 import type { Runtime } from "../runtime.ts"
 
@@ -188,10 +187,8 @@ export function Installation({
   }, [tab, loaded, name, registryItem])
 
   if (!name) return null
-  // shadcn/ui's CLI installs React, from an export some bases do not have (`UNEXPORTED_BASES`).
-  const react =
-    (current?.id.startsWith("react/") ?? true) &&
-    !UNEXPORTED_BASES.includes(current?.id.replace("/", "-") ?? "")
+  // shadcn/ui's CLI installs React, on every base, from the registry's export.
+  const react = current?.id.startsWith("react/") ?? true
   const names = name.split(/\s+/).filter(Boolean)
 
   return (
