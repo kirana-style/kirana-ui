@@ -53,8 +53,18 @@ import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
 
-/** The items a preview can show, per framework and base. */
-const PREVIEWS: Record<string, readonly string[]> = previewNames
+/**
+ * The items a preview can show, per framework and base, as upstream's `/create` offers them: every
+ * item but `component-example`, the page of every component's examples at once, which its list
+ * leaves out.
+ */
+const EXCLUDED_ITEMS: readonly string[] = ["component-example"]
+const PREVIEWS: Record<string, readonly string[]> = Object.fromEntries(
+  Object.entries(previewNames).map(([combination, items]) => [
+    combination,
+    items.filter((item) => !EXCLUDED_ITEMS.includes(item)),
+  ])
+)
 
 /** Upstream's two previews, in its switcher's order: the second is the first shown. */
 const PREVIEW_PAGES = [
