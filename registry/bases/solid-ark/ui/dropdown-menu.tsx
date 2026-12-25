@@ -5,6 +5,7 @@ import {
   createSignal,
   createUniqueId,
   mergeProps,
+  onCleanup,
   splitProps,
   useContext,
 } from "solid-js"
@@ -24,6 +25,7 @@ import {
   MenuTrigger,
   MenuTriggerItem,
   useLocaleContext,
+  useMenuContext,
 } from "@ark-ui/solid"
 import { positioning as place } from "../../../lib/placement"
 import { IconPlaceholder } from "./icon-placeholder"
@@ -517,15 +519,13 @@ function DropdownMenuSub(props: {
     ...place(placement(), { rtl: locale?.()?.dir === "rtl" }),
     ...local.positioning,
   }))
+  // A submenu's content is mounted with its menu's, not when it first opens, so it is there when
+  // the submenu opens from the keyboard: Ark UI's menu then highlights the first item at once,
+  // where for a content not yet mounted it waits for the next animation frame, which an engine can
+  // run late.
   return (
     <PlacementContext.Provider value={setPlacement}>
-      <MenuRoot
-        lazyMount
-        unmountOnExit
-        loopFocus
-        positioning={resolved()}
-        {...rest}
-      >
+      <MenuRoot loopFocus positioning={resolved()} {...rest}>
         {local.children}
       </MenuRoot>
     </PlacementContext.Provider>
@@ -574,12 +574,36 @@ function DropdownMenuSubContent(props: {
       alignOffset: local.alignOffset,
     })
   })
+  // Ark UI's menu focuses a submenu's content on the next animation frame after it opens: until
+  // then the keys go to the menu around it, and an engine that runs that frame late leaves the
+  // submenu open with the focus outside it. So the content takes the focus as Ark shows it,
+  // when its `hidden` goes, which is a few tasks after the menu opens.
+  const menu = useMenuContext()
+  let shown: MutationObserver | undefined
+  onCleanup(() => shown?.disconnect())
   return (
     <Portal>
       <MenuPositioner {...styleProps(menuPositioner)}>
         <MenuContent
           data-slot="dropdown-menu-sub-content"
           {...rest}
+          ref={(element: HTMLDivElement) => {
+            shown = new MutationObserver(() => {
+              if (
+                !element.hidden &&
+                menu().open &&
+                !element.contains(document.activeElement)
+              )
+                element.focus({ preventScroll: true })
+            })
+            shown.observe(element, {
+              attributes: true,
+              attributeFilter: ["hidden"],
+            })
+            ;(rest.ref as ((element: HTMLDivElement) => void) | undefined)?.(
+              element
+            )
+          }}
           {...styleProps(
             local.class,
             popupMotion,

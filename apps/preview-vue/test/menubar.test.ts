@@ -49,6 +49,15 @@ function rows(slot: string) {
   ].map((row) => `${row.textContent?.trim()}: ${row.ariaChecked}`)
 }
 
+/**
+ * The submenu that is still open, if any. A closed one stays on the page while its exit animation
+ * runs, as long as the engine takes to run it, so the test asks whether it is closed, not gone.
+ */
+const openSubmenu = () =>
+  document.querySelector(
+    '[data-slot="menubar-sub-content"]:not([data-state="closed"], [data-closed], [data-ending-style], [hidden])'
+  )
+
 describe.each(BASES)("%s", (base) => {
   it("moves along the bar, into a submenu and to the next menu", async () => {
     const { container, errors } = await mountItem(base, "menubar-submenu")
@@ -66,9 +75,7 @@ describe.each(BASES)("%s", (base) => {
     expect(expanded()).toEqual(["File"])
     await userEvent.keyboard("{ArrowLeft}")
     await expect.poll(focused).toBe("menubar-sub-trigger: Share")
-    await expect
-      .poll(() => document.querySelector('[data-slot="menubar-sub-content"]'))
-      .toBeNull()
+    await expect.poll(openSubmenu).toBeNull()
 
     await userEvent.keyboard("{ArrowDown}")
     await expect.poll(focused).toMatch(/^menubar-item: Print/)
