@@ -6,10 +6,10 @@
  * same choices and versions give the same files.
  */
 import type { AppSkeleton, Dependency, ViteConfig } from "./app.ts"
-import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
+import { agentsGuide, readme, starterCommands, substituted } from "./guide.ts"
 import { APPS } from "./apps/index.ts"
 import { declaredOptions, templateOptions } from "./options.ts"
-import { STARTER_ITEMS } from "./starter.ts"
+import { STARTER_CONTENT, STARTER_ITEMS } from "./starter.ts"
 import { PROJECT, WORKSPACE } from "./catalog.ts"
 import type { Monorepo, Tooling } from "./catalog.ts"
 import { skeletonId } from "./choices.ts"
@@ -132,8 +132,17 @@ function appFiles(
     : { files: {}, scripts: {}, devDependencies: [] }
   const vitePlus = skeleton.tooling === "vite-plus"
   const files = new Map<string, string>()
-  for (const [path, content] of Object.entries(app.files))
-    files.set(prefix + path, alone ? content : workspaceAliases(content))
+  const project = {
+    app,
+    monorepo: skeleton.monorepo,
+    tooling: skeleton.tooling,
+  }
+  for (const [path, content] of Object.entries(app.files)) {
+    const text = STARTER_CONTENT.test(path)
+      ? starterCommands(content, project)
+      : content
+    files.set(prefix + path, alone ? text : workspaceAliases(text))
+  }
   for (const [path, content] of Object.entries(tooling.files))
     files.set(prefix + path, content)
   // The alias every installed file imports by, and Vite told to read it; a framework that maps it
@@ -161,11 +170,6 @@ function appFiles(
     )
   if (alone) files.set(`${prefix}.gitignore`, gitignore(app))
   if (alone) {
-    const project = {
-      app,
-      monorepo: skeleton.monorepo,
-      tooling: skeleton.tooling,
-    }
     files.set(
       "README.md",
       readme(
@@ -224,7 +228,7 @@ function appFiles(
     ...(alone
       ? {
           "kirana-template": {
-            substitute: SUBSTITUTED,
+            substitute: substituted(app),
             items: STARTER_ITEMS,
             ...declaredOptions(skeleton.tooling),
           },

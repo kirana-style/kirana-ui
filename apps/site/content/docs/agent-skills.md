@@ -126,6 +126,13 @@ assistants read their servers from a file in the project, such as Claude Code's 
 
 It installs nothing by itself: the assistant runs the command `get_add_command` gives.
 
+In a workspace (Get Code's Turborepo and Vite+ monorepo), the project is the app, `apps/web`:
+started at the root, the server finds no framework or base. Start it in the app. On Vite+ that is
+one command from the root, `vp -C apps/web exec kirana-style ui mcp`, which `.mcp.json` takes as
+`"command": "vp"` with the rest as its `args`. The add command the server gives is the app's, to
+run in `apps/web`; from the root, use the one in the project's `AGENTS.md`, which gives the
+server's command for its layout too.
+
 ## With llms.txt
 
 The skills and the [plain-text docs](/llms.txt) do different jobs. A skill is instructions an

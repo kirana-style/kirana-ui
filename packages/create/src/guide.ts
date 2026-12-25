@@ -12,9 +12,21 @@ import { PROJECT, SITE, WORKSPACE } from "./catalog.ts"
 import type { Monorepo, Tooling } from "./catalog.ts"
 import { commandLines } from "./commands.ts"
 import { SKILLS } from "./prompt.ts"
+import { STARTER_COMMANDS, STARTER_CONTENT } from "./starter.ts"
 
 /** The files of a project whose text names the package manager's commands. */
 export const SUBSTITUTED = ["README.md", "AGENTS.md"]
+
+/**
+ * What `init` writes the package manager's commands into, from the project's root: `SUBSTITUTED`
+ * and the starter page's words, at `prefix` (the app's folder in a workspace).
+ */
+export function substituted(app: AppSkeleton, prefix = ""): string[] {
+  const content = Object.keys(app.files).find((path) =>
+    STARTER_CONTENT.test(path)
+  )
+  return [...SUBSTITUTED, ...(content ? [prefix + content] : [])]
+}
 
 /**
  * The checks, as the project's scripts name them, in the one order every text gives them (this
@@ -105,6 +117,20 @@ function places({ app, monorepo }: Project) {
     starter: `${workspace ? `apps/${PROJECT.app}/` : ""}${app.source === null ? "app/" : source}`,
     page: STARTER_PAGES[app.framework],
   }
+}
+
+/**
+ * The starter page's words with its commands written as the README writes them, from the project's
+ * root: in a workspace, `vp -C` into the app on Vite+'s and `cd` into it on a Turborepo; the
+ * package manager's own command (`{exec}`) is `init`'s to write, the file being in `SUBSTITUTED`'s
+ * company (`starterSubstituted`).
+ */
+export function starterCommands(content: string, project: Project): string {
+  const { exec, enter } = runner(project)
+  const from = (command: string) => [...enter, exec(command)].join(" && ")
+  return content
+    .replace(STARTER_COMMANDS.add, from("kirana-style ui add card"))
+    .replace(STARTER_COMMANDS.preset, from("kirana-style ui preset <code>"))
 }
 
 /** The README of a single app; a workspace's root has its own, with these sections after it. */
@@ -203,6 +229,21 @@ ${block(SKILLS.map(({ source, skill }) => dlx(`skills add ${source} --skill ${sk
 Read \`kirana-ui\` (the components) and \`kirana\` (the styles) first. When the project's base is
 Kirana Primitives (\`base: "kirana"\` in \`${at.settings}kirana.config.ts\`), add \`kirana-ui-primitives\` from
 \`kirana-style/kirana-ui\` the same way.
+
+## Kirana UI's MCP server
+
+\`kirana-style ui mcp\` gives an assistant the project's registries as tools: search, an item's
+files and what installing it brings. It reads the project from the folder it starts in${
+    at.workspace ? `, which is \`${at.app}\`, not the root` : ""
+  }:
+
+${block([...enter, exec("kirana-style ui mcp")])}
+
+An assistant's server list (Claude Code's \`.mcp.json\`) takes ${
+    enter.length
+      ? `that command, started in \`${at.app}\``
+      : "that line as its command and arguments"
+  }. Add components with the command under Rules${at.workspace && !enter.length ? ", from the root" : ""}.
 
 ## Where things are
 

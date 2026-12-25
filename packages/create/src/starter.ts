@@ -22,6 +22,17 @@ import { KIRANA_SITE, SITE } from "./site.ts"
 /** The registry items the page's files import, which `init --template` adds (`kirana-template.items`). */
 export const STARTER_ITEMS = ["button"] as const
 
+/**
+ * The starter page's words (`components/home.content.ts`), whose two commands are written for the
+ * project's layout and runner when it is composed (`starterCommands`): the markers stand in for
+ * them here, the same on every framework.
+ */
+export const STARTER_CONTENT = /(?:^|\/)components\/home\.content\.ts$/
+export const STARTER_COMMANDS = {
+  add: "__ADD_COMMAND__",
+  preset: "__PRESET_COMMAND__",
+} as const
+
 /** `lib/theme.ts`: the guide's step 2, and the script its step 5 puts in a static document. */
 export const THEME = `/** The three colour modes: \`system\` follows the operating system, \`light\` and \`dark\` pin it. */
 export const MODES = ["light", "dark", "system"] as const
@@ -630,14 +641,14 @@ export const STEPS: {
     title: "Add a component",
     href: \`\${SITE}/docs/components\`,
     text: "It arrives as source in this project, yours to edit.",
-    code: "npx kirana-style ui add card",
+    code: "__ADD_COMMAND__",
   },
   {
     icon: "palette",
     title: "Change the design",
     href: \`\${SITE}/create\`,
     text: "One code moves every colour, radius and font at once.",
-    code: "npx kirana-style ui preset <code>",
+    code: "__PRESET_COMMAND__",
   },
   {
     icon: "editor",

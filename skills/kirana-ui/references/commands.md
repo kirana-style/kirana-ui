@@ -24,7 +24,8 @@ wrote; only to see the files, then check them), `--no-format` (skip the project'
 `init`, `add`, `update` and `preset` run on what they wrote).
 
 To give an assistant the registry, register `npx kirana-style ui mcp` with it as a stdio server that
-runs in the project's folder.
+runs in the project's folder. In a workspace that is the app's, `apps/web`, not the root:
+`vp -C apps/web exec kirana-style ui mcp` on Vite+. The project's `AGENTS.md` gives the line.
 
 ## A new project
 
