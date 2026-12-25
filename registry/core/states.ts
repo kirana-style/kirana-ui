@@ -62,62 +62,111 @@ export function when<Value>(state: StateKeys, value: Value) {
   }
 }
 
-/** Where `whenNested` hands its value: one of the outer state's keys, and the state. */
-export type NestedAt = { readonly state: StateKeys; readonly key: string }
-
 /**
- * A state inside another, each base's key with its own: `value(at)` under every base's key for
- * `state`, where `whenAt(at, inner, v)` is `v` under the keys `inner` has for the same base.
+ * A state inside another, each base's key with its own: `value(and)` under every base's key for
+ * `state`, where `and(inner, v)` is `v` under the keys `inner` has for the same base.
  *
  * `when()` inside `when()` pairs every base's key with every other base's. Where both keys are a
  * library's attributes, Kirana leaves the pairs across bases out of the stylesheet itself
  * (`exclusiveAcross`, in `kirana.ts`); where one is the platform's (`:focus-visible`,
  * `[aria-invalid="true"]`), the pair is written, or reported as an entry nothing can reach. So a
  * state whose keys include the platform's is nested with this:
- * `whenNested(check.focusVisible, (at) => ({ base: ring, ...whenAt(at, check.invalid, red) }))`.
- *
- * `at` is data rather than a function the value calls: Kirana folds a function written in place
- * only when it reads nothing of the function it is written in.
+ * `whenNested(check.focusVisible, (and) => ({ base: ring, ...and(check.invalid, red) }))`.
  */
+/** What `whenNested` hands its value: `and(inner, v)`, `v` under the inner state's keys. */
+export type And = <Inner>(
+  inner: StateKeys,
+  value: Inner
+) => Record<string, Inner>
+
+// Each key is defined where it is used (the condition beside it says so), and is written
+// `as string` rather than with `!`: Kirana folds the arrow only without a non-null assertion.
 export function whenNested<Value>(
   state: StateKeys,
-  value: (at: NestedAt) => Value
+  value: (and: And) => Value
 ) {
   return {
-    ...(state.base ? { [state.base]: value({ state, key: state.base }) } : {}),
-    ...(state.aria ? { [state.aria]: value({ state, key: state.aria }) } : {}),
-    ...(state.ark ? { [state.ark]: value({ state, key: state.ark }) } : {}),
-    ...(state.ng ? { [state.ng]: value({ state, key: state.ng }) } : {}),
-    ...(state.reka ? { [state.reka]: value({ state, key: state.reka }) } : {}),
-    ...(state.bits ? { [state.bits]: value({ state, key: state.bits }) } : {}),
+    ...(state.base
+      ? {
+          [state.base]: value((inner, v) =>
+            pairs(state, state.base as string, inner, v)
+          ),
+        }
+      : {}),
+    ...(state.aria
+      ? {
+          [state.aria]: value((inner, v) =>
+            pairs(state, state.aria as string, inner, v)
+          ),
+        }
+      : {}),
+    ...(state.ark
+      ? {
+          [state.ark]: value((inner, v) =>
+            pairs(state, state.ark as string, inner, v)
+          ),
+        }
+      : {}),
+    ...(state.ng
+      ? {
+          [state.ng]: value((inner, v) =>
+            pairs(state, state.ng as string, inner, v)
+          ),
+        }
+      : {}),
+    ...(state.reka
+      ? {
+          [state.reka]: value((inner, v) =>
+            pairs(state, state.reka as string, inner, v)
+          ),
+        }
+      : {}),
+    ...(state.bits
+      ? {
+          [state.bits]: value((inner, v) =>
+            pairs(state, state.bits as string, inner, v)
+          ),
+        }
+      : {}),
     ...(state.uisdk
-      ? { [state.uisdk]: value({ state, key: state.uisdk }) }
+      ? {
+          [state.uisdk]: value((inner, v) =>
+            pairs(state, state.uisdk as string, inner, v)
+          ),
+        }
       : {}),
     ...(state.kirana
-      ? { [state.kirana]: value({ state, key: state.kirana }) }
+      ? {
+          [state.kirana]: value((inner, v) =>
+            pairs(state, state.kirana as string, inner, v)
+          ),
+        }
       : {}),
   }
 }
 
 /**
- * `value` under the keys `inner` has for the bases whose key for the outer state is `at.key`: each
- * base's own, and Base UI's with Kirana Primitives', whose vocabulary the primitives write. These
- * are the pairs a flattened build keeps, so an installed component is the same either way.
+ * `value` under the keys `inner` has for the bases whose key for `state` is `key`: each base's own,
+ * and Base UI's with Kirana Primitives', whose vocabulary the primitives write. These are the pairs
+ * a flattened build keeps, so an installed component is the same either way.
  */
-export function whenAt<Value>(at: NestedAt, inner: StateKeys, value: Value) {
+function pairs<Value>(
+  state: StateKeys,
+  key: string,
+  inner: StateKeys,
+  value: Value
+) {
   return {
-    ...(inner.base && (at.state.base === at.key || at.state.kirana === at.key)
+    ...(inner.base && (state.base === key || state.kirana === key)
       ? { [inner.base]: value }
       : {}),
-    ...(inner.aria && at.state.aria === at.key ? { [inner.aria]: value } : {}),
-    ...(inner.ark && at.state.ark === at.key ? { [inner.ark]: value } : {}),
-    ...(inner.ng && at.state.ng === at.key ? { [inner.ng]: value } : {}),
-    ...(inner.reka && at.state.reka === at.key ? { [inner.reka]: value } : {}),
-    ...(inner.bits && at.state.bits === at.key ? { [inner.bits]: value } : {}),
-    ...(inner.uisdk && at.state.uisdk === at.key
-      ? { [inner.uisdk]: value }
-      : {}),
-    ...(inner.kirana && (at.state.kirana === at.key || at.state.base === at.key)
+    ...(inner.aria && state.aria === key ? { [inner.aria]: value } : {}),
+    ...(inner.ark && state.ark === key ? { [inner.ark]: value } : {}),
+    ...(inner.ng && state.ng === key ? { [inner.ng]: value } : {}),
+    ...(inner.reka && state.reka === key ? { [inner.reka]: value } : {}),
+    ...(inner.bits && state.bits === key ? { [inner.bits]: value } : {}),
+    ...(inner.uisdk && state.uisdk === key ? { [inner.uisdk]: value } : {}),
+    ...(inner.kirana && (state.kirana === key || state.base === key)
       ? { [inner.kirana]: value }
       : {}),
   }
