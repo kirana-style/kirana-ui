@@ -8,8 +8,16 @@ variants:
     react/base,
     react/uisdk,
     vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
     svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
     solid/kirana,
+    solid/ark,
+    solid/uisdk,
     angular/kirana,
     angular/ng,
     angular/uisdk,
@@ -22,6 +30,9 @@ keywords:
     commands,
     component,
     base,
+    ark,
+    reka,
+    bits,
     vue,
     svelte,
     solid,
@@ -31,11 +42,11 @@ keywords:
 
 # Menubar
 
-<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-demo" height="492" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Installation
 
-<!-- ::installation name="menubar" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::installation name="menubar" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Usage
 
@@ -77,7 +88,7 @@ import {
 
 <!-- ::end:only -->
 
-<!-- ::start:only vue/kirana -->
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
 
 ```vue
 <script setup lang="ts">
@@ -117,7 +128,7 @@ import {
 
 <!-- ::end:only -->
 
-<!-- ::start:only svelte/kirana -->
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
 
 ```svelte
 <script lang="ts">
@@ -153,7 +164,7 @@ import {
 
 <!-- ::end:only -->
 
-<!-- ::start:only solid/kirana -->
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
 
 ```tsx
 import {
@@ -284,35 +295,105 @@ Menubar
 
 Use `MenubarCheckboxItem` for toggleable options.
 
-<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-checkbox" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Radio
 
 Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.
 
-<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-radio" height="436" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Submenu
 
 Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.
 
-<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-submenu" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## With Icons
 
-<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="menubar-icons" height="360" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## RTL
 
 To set the direction, see [Right to left](/docs/design-system/rtl).
 
-<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,vue/kirana,svelte/kirana,solid/kirana,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
+<!-- ::preview item="menubar-rtl" height="532" combinations="react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->
 
 ## API Reference
 
 <!-- ::start:only react/base -->
 
 See the [Base UI Menubar](https://base-ui.com/react/components/menubar#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
+
+See the primitives' [Menubar](/docs/primitives/components/menubar) page.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark,svelte/ark,solid/ark -->
+
+Ark UI has no menubar, so the bar is the registry's own around Ark UI's menus, and behaves as Base
+UI's: the triggers are one tab stop, the arrow keys moving between them (round the ends unless
+`loopFocus` is off); once a menu is open, the pointer on another trigger opens that one, and the
+left and right arrows in an open menu move to the menu beside. Each menu is Dropdown Menu's and
+takes that part's props.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/ark -->
+
+See the [Ark UI Menu](https://ark-ui.com/vue/docs/components/menu#api-reference) documentation for the menus.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/ark -->
+
+See the [Ark UI Menu](https://ark-ui.com/svelte/docs/components/menu#api-reference) documentation for the menus.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+See the [Ark UI Menu](https://ark-ui.com/solid/docs/components/menu#api-reference) documentation for the menus.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/reka -->
+
+The bar is Reka UI's: `v-model` on `Menubar` is the open menu's `value`, which `MenubarMenu` takes, and a menu's open state is the bar's, so a menu takes no `v-model:open`. The arrow keys go round from the last menu to the first, as Base UI's do (`:loop="false"` stops them). The other parts take their Dropdown Menu counterparts' props. See the [Reka UI Menubar](https://reka-ui.com/docs/components/menubar#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/bits -->
+
+The bar is Bits UI's: `bind:value` on `Menubar` is the open menu's `value`, which `MenubarMenu` takes, and a menu's open state is the bar's, so a menu takes no `open`. The other parts take their Dropdown Menu counterparts' props. See the [Bits UI Menubar](https://bits-ui.com/docs/components/menubar#api-reference) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/uisdk -->
+
+See the [UI SDK Menubar](https://ui-sdk.dev/docs/react/components/menubar) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/uisdk -->
+
+Each menu is Dropdown Menu's and joins the bar around it, taking that part's props. See the [UI SDK Menubar](https://ui-sdk.dev/docs/vue/components/menubar) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/uisdk -->
+
+Each menu is Dropdown Menu's and joins the bar around it, taking that part's props. See the [UI SDK Menubar](https://ui-sdk.dev/docs/svelte/components/menubar) documentation.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/uisdk -->
+
+Each menu is Dropdown Menu's and joins the bar around it, taking that part's props. See the [UI SDK Menubar](https://ui-sdk.dev/docs/solid/components/menubar) documentation.
 
 <!-- ::end:only -->
 

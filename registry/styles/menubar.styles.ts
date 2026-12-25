@@ -131,7 +131,8 @@ export const menubar = {
     },
     boxShadow: { [maia]: ringAndShadow(alpha.foreground5, shadow["2xl"]) },
   }),
-  subContent: css({ minWidth: space[32] }),
+  // In every style, over the per-style widths of DropdownMenu's submenu, as upstream's later rule.
+  subContent: css({ minWidth: { "*": null, base: space[32] } }),
 
   // cn-menubar-item: Sera's is `text-sm`, over its dropdown row's `text-xs` (still in capitals).
   item: css({
