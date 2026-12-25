@@ -1061,15 +1061,16 @@ const ALL_ITEMS: Item[] = [
     "Displays a message in a conversation, with optional avatar, header, footer, and alignment.",
     ["react", "vue"]
   ),
-  // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana Primitives), and on the other
-  // frameworks' Kirana Primitives bases alone: Ark UI, Reka UI, Bits UI, ui-sdk and ng-primitives have no
-  // message scroller.
+  // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana Primitives), and on every
+  // other framework's base over Kirana Primitives' adapter, whichever the base: Ark UI, Reka UI,
+  // Bits UI, ui-sdk and ng-primitives have no message scroller. Solid on Ark UI is Solid 1's, which
+  // Kirana Primitives has no adapter for.
   ((item) => ({
     ...item,
     files: (combination: Combination) =>
-      react(combination) || combination.base === "kirana"
-        ? item.files(combination)
-        : undefined,
+      combination.framework === "solid" && !solid2(combination)
+        ? undefined
+        : item.files(combination),
   }))(
     component(
       "message-scroller",
@@ -1078,11 +1079,30 @@ const ALL_ITEMS: Item[] = [
       ALL
     )
   ),
-  component(
-    "questionnaire",
-    "Questionnaire",
-    "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
-    ["react"]
+  // React's parts draw on shadcn/ui's own package (`@shadcn/react/questionnaire`); every other
+  // framework's on the same logic written once (`lib/questionnaire.ts`), through its binding.
+  ((item) => ({
+    ...item,
+    files: (combination: Combination) => {
+      const files = item.files(combination)
+      if (!files || react(combination)) return files
+      const binding =
+        combination.framework === "vue"
+          ? "lib/vue/questionnaire.ts"
+          : combination.framework === "svelte"
+            ? "lib/svelte/questionnaire.svelte.ts"
+            : combination.framework === "solid"
+              ? `${solidLib(combination)}/questionnaire.ts`
+              : "lib/angular/questionnaire.ts"
+      return [...files, "lib/questionnaire.ts", binding]
+    },
+  }))(
+    component(
+      "questionnaire",
+      "Questionnaire",
+      "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+      ALL
+    )
   ),
   component(
     "code-block",

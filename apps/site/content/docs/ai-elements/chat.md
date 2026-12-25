@@ -9,9 +9,18 @@ variants:
     react/aria,
     react/uisdk,
     vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
     svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
     solid/kirana,
+    solid/uisdk,
     angular/kirana,
+    angular/ng,
+    angular/uisdk,
   ]
 keywords: [chat, ai elements, agent, chat, vue, svelte, solid, angular]
 ---

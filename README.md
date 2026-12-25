@@ -33,17 +33,16 @@ against shadcn/ui's own site, computed style by computed style. The other framew
 follow React's pages, checked against them the same way. Every base has the 27 blocks and
 the 70 charts, and every component it has comes with its demos and example pages:
 
-| Framework          | Base                                 | shadcn/ui's components                            |
-| ------------------ | ------------------------------------ | ------------------------------------------------- |
-| React              | Base UI, UI SDK, Kirana Primitives   | 64                                                |
-| React              | React Aria                           | 61: no Menubar, Navigation Menu or Toast          |
-| Vue                | Ark UI, Reka UI, UI SDK              | 61: no Menubar, Message Scroller or Questionnaire |
-| Svelte             | Ark UI, UI SDK                       | 61, as Vue's                                      |
-| Svelte             | Bits UI                              | 60: Vue's but the Toast                           |
-| Solid              | Ark UI (Solid 1), UI SDK (Solid 2)   | 61, as Vue's                                      |
-| Vue, Svelte, Solid | Kirana Primitives (Solid 2 on Solid) | 63: Vue's, Menubar and Message Scroller           |
-| Angular            | ng-primitives, UI SDK                | 62: Vue's and Menubar                             |
-| Angular            | Kirana Primitives                    | 63: Vue's, Menubar and Message Scroller           |
+| Framework          | Base                                         | shadcn/ui's components                   |
+| ------------------ | -------------------------------------------- | ---------------------------------------- |
+| React              | Base UI, UI SDK, Kirana Primitives           | 64                                       |
+| React              | React Aria                                   | 61: no Menubar, Navigation Menu or Toast |
+| Vue, Svelte        | Ark UI                                       | 64                                       |
+| Solid              | Ark UI (Solid 1)                             | 63: no Message Scroller                  |
+| Vue, Svelte, Solid | UI SDK, Kirana Primitives (Solid 2 on Solid) | 64                                       |
+| Vue                | Reka UI                                      | 64                                       |
+| Svelte             | Bits UI                                      | 63: no Toast                             |
+| Angular            | ng-primitives, UI SDK, Kirana Primitives     | 64                                       |
 
 The five Kirana Primitives bases also have fifteen components of the registry's own, in
 shadcn/ui's language: Password Input, Time Field, Rating, Editable, Steps, Tags Input, File
