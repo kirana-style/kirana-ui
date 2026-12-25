@@ -1,6 +1,5 @@
 import AccountAccess from "./showcase-cards/account-access"
 import AnalyticsCard from "./showcase-cards/analytics-card"
-import ChatCard from "./showcase-cards/chat-card"
 import ClaimableBalance from "./showcase-cards/claimable-balance"
 import ContributionHistory from "./showcase-cards/contribution-history"
 import DividendIncome from "./showcase-cards/dividend-income"
@@ -15,6 +14,7 @@ import SavingsTargets from "./showcase-cards/savings-targets"
 import SidebarNav from "./showcase-cards/sidebar-nav"
 import TransferFunds from "./showcase-cards/transfer-funds"
 import UIElements from "./showcase-cards/ui-elements"
+import MessageScrollerDemo from "@workspace/registry/bases/solid-ark/examples/message-scroller-demo.tsx"
 import { css, select } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
@@ -23,7 +23,8 @@ export function Showcase() {
   /**
    * The home page's showcase in Solid (`/preview/solid/ark/showcase`), React's `showcase.tsx`
    * card for card (converted from Svelte's): upstream's home (`CardsDemo`), its cards
-   * (`showcase-cards/`) and its chat (`chat-card.tsx`, React's Message Scroller demo), in the same
+   * (`showcase-cards/`) and its chat, the base's own Message Scroller demo
+   * (`message-scroller-demo.tsx`), in the same
    * columns, each shown from the width upstream's is, with the same cards dimmed in the rails beside
    * the grid.
    */
@@ -171,7 +172,9 @@ export function Showcase() {
         </div>
         <div sx={[styles.column, styles.fromMd]}>
           <QrConnect />
-          <ChatCard />
+          {/* Upstream hides the demo's caption (`**:[.text-center.text-xs]:hidden`), which no
+              one compound selector reaches here; it stays. */}
+          <MessageScrollerDemo />
           <Payments />
         </div>
         <div sx={[styles.column, styles.from1900]}>

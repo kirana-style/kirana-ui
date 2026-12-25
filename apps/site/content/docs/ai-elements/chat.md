@@ -17,6 +17,7 @@ variants:
     svelte/bits,
     svelte/uisdk,
     solid/kirana,
+    solid/ark,
     solid/uisdk,
     angular/kirana,
     angular/ng,

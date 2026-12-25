@@ -145,6 +145,7 @@
       "@tanstack/react-virtual": "^3.15.4",
       "@tanstack/solid-form": "^1.33.6",
       "@tanstack/solid-table": "^9.3.7",
+      "@tanstack/solid-virtual": "^3.14.4",
       "@tanstack/svelte-form": "^1.33.6",
       "@tanstack/svelte-table": "^9.3.7",
       "@tanstack/svelte-virtual": "^3.14.4",

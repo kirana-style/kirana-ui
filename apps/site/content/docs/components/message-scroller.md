@@ -17,6 +17,7 @@ variants:
     svelte/bits,
     svelte/uisdk,
     solid/kirana,
+    solid/ark,
     solid/uisdk,
     angular/kirana,
     angular/ng,
@@ -28,7 +29,7 @@ keywords:
 
 # Message Scroller
 
-<!-- ::preview item="message-scroller-demo" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-demo" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 ## What Makes a Great Streaming Chat Experience
 
@@ -82,7 +83,7 @@ markdown.
 
 ## Installation
 
-<!-- ::installation name="message-scroller" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::installation name="message-scroller" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Usage
 
@@ -208,7 +209,7 @@ import {
 
 <!-- ::end:only -->
 
-<!-- ::start:only solid/kirana,solid/uisdk -->
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
 
 ```tsx
 import { For } from "solid-js"
@@ -358,7 +359,7 @@ viewport.
 
 In the following example, the user's message is anchored. When you send a new message, the viewport anchors it near the top and appends the assistant reply below it. Toggle the anchor to the assistant's message to see the difference.
 
-<!-- ::preview item="message-scroller-anchoring" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-anchoring" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
 
 ### Group Chat
 
@@ -377,7 +378,7 @@ a message.
 </MessageScrollerItem>
 ```
 
-<!-- ::preview item="message-scroller-group-chat" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-group-chat" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
 
 ### Keeping Context Visible
 
@@ -395,7 +396,7 @@ conversation restarted on a blank page.
 
 Adjust the peek amount in the example below to see how it affects the conversation.
 
-<!-- ::preview item="message-scroller-previous-context" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-previous-context" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 ### Following the Live Edge
 
@@ -416,7 +417,7 @@ follow-output takes over from the anchor.
 </MessageScrollerProvider>
 ```
 
-<!-- ::preview item="message-scroller-streaming" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-streaming" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Calling `scrollToEnd`, or pressing `MessageScrollerButton`, re-engages
 follow-output when `autoScroll` is enabled, so a reader who scrolled away can
@@ -441,7 +442,7 @@ the conversation from the bottom edge.
 </MessageScrollerProvider>
 ```
 
-<!-- ::preview item="message-scroller-opening-position" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" -->
+<!-- ::preview item="message-scroller-opening-position" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" -->
 
 `"last-anchor"` is keyed on `scrollAnchor`, not message role. If no anchor
 exists, or the last anchored turn already fits in the viewport, it falls back to
@@ -504,7 +505,7 @@ same place while history loads above them.
 
 This is enabled by default through `preserveScrollOnPrepend`.
 
-<!-- ::preview item="message-scroller-load-history" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-load-history" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Use stable `messageId` values for message rows. That gives the scroller a
 specific row to preserve instead of guessing from whichever pixel happens to sit
@@ -524,7 +525,7 @@ its final position so it feels like it rises from the live edge of the viewport.
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 ```
 
-<!-- ::preview item="message-scroller-animation" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-animation" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" runtimes="ai-sdk,tanstack-ai" -->
 
 Avoid animating height, margin, or padding for row entrances; those changes can
 fight the scroller's positioning work. If the reader prefers reduced motion,
@@ -542,7 +543,7 @@ in any component inside the provider, including controls rendered outside the
 import { useMessageScroller } from "@/components/ui/message-scroller"
 ```
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 ```ts
 const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
@@ -560,7 +561,7 @@ protected readonly scroller = useMessageScroller()
 
 <!-- ::end:only -->
 
-<!-- ::preview item="message-scroller-commands" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-commands" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
 `scrollToMessage` targets the `messageId` on `MessageScrollerItem`, so rows that
 need to be addressable should have stable ids. `scrollToMessage` returns `false`
@@ -589,7 +590,7 @@ const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()
 
 <!-- ::end:only -->
 
-<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk -->
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 ```ts
 const visibility = useMessageScrollerVisibility()
@@ -607,7 +608,7 @@ protected readonly visibility = useMessageScrollerVisibility()
 
 <!-- ::end:only -->
 
-<!-- ::preview item="message-scroller-visibility" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
+<!-- ::preview item="message-scroller-visibility" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" code="false" runtimes="ai-sdk,tanstack-ai" -->
 
 `currentAnchorId` answers "where am I" by reporting the current anchored turn,
 and it stays set after that anchor scrolls above the viewport. `visibleMessageIds`
@@ -637,7 +638,7 @@ const { start, end } = useMessageScrollerScrollable()
 
 <!-- ::end:only -->
 
-<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk -->
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 ```ts
 const scrollable = useMessageScrollerScrollable()
@@ -655,7 +656,7 @@ protected readonly scrollable = useMessageScrollerScrollable()
 
 <!-- ::end:only -->
 
-<!-- ::preview item="message-scroller-scrollable" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
+<!-- ::preview item="message-scroller-scrollable" height="688" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" surface="true" -->
 
 ## Performance
 
@@ -690,7 +691,7 @@ When a transcript is large enough to need virtualization, use
 `MessageScrollerViewport` as the scroll element and let the virtualizer own the
 rows.
 
-<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 This transcript holds 10,000 messages and draws the few in view with
 [TanStack Virtual](https://tanstack.com/virtual). Its `anchorTo: "end"` keeps the reader's place
@@ -698,7 +699,7 @@ as the rows above are measured, and `followOnAppend` follows a message added whi
 the end. The content has no padding below the last message, so the virtualizer's end is the
 viewport's.
 
-<!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+<!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 <!-- ::end:only -->
 
@@ -807,12 +808,28 @@ Message Scroller under @shadcn/react.
 
 <!-- ::end:only -->
 
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
 <!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 On Kirana Primitives, and on every base of Vue, Svelte, Solid and Angular, the behavior comes
 from Kirana Primitives' [Message Scroller](/docs/primitives/components/message-scroller)
 (`@kirana-ui/<framework>/message-scroller`), which installs with the component whichever the
 base. The parts keep the props and hooks written on this page, and hand them to the primitive:
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/ark -->
+
+On every base of Solid, the behaviour comes from Kirana Primitives'
+[Message Scroller](/docs/primitives/components/message-scroller). Its Solid adapter is written
+for Solid 2 and the Ark UI base is on Solid 1, so here the parts draw their own elements and put
+the primitive's framework-free controller on them (`createMessageScroller` from
+`@kirana-ui/core/message-scroller`), through `lib/kirana/solid/message-scroller.ts`, which
+installs with the component. The parts keep the props and hooks written on this page, and hand
+them to the primitive:
+
+<!-- ::end:only -->
 
 | The part's prop                                                                | The primitive's                                                     |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
@@ -860,7 +877,7 @@ They are identical for the styled component and the unstyled parts.
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+<!-- ::start:only react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 The props, data attributes and hooks are those above. The parts they are built on
 are Kirana Primitives' [Message Scroller](/docs/primitives/components/message-scroller).
