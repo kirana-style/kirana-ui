@@ -57,6 +57,21 @@ const styles = {
   pickerList: css({ minWidth: { "*": null, base: "0" } }),
 }
 
+/**
+ * The caption's format as React Aria's heading and year picker take it: each of the fields they
+ * read only when it is set. `Intl.DateTimeFormatOptions` may hold a field as `undefined`, which
+ * they read as absent, where their types take a field set or absent.
+ */
+function captionFormat(format: Intl.DateTimeFormatOptions | undefined) {
+  const { day, month, year, era } = format ?? {}
+  return {
+    ...(day === undefined ? {} : { day }),
+    ...(month === undefined ? {} : { month }),
+    ...(year === undefined ? {} : { year }),
+    ...(era === undefined ? {} : { era }),
+  }
+}
+
 /** A cell's style from its state, as upstream's `cellVariants`. */
 function cellSx(renderProps: CalendarCellRenderProps): Sx {
   return [
@@ -162,7 +177,7 @@ function CalendarInner({
             ) : (
               <CalendarHeading
                 offset={{ months: i }}
-                format={headerFormat}
+                format={captionFormat(headerFormat)}
                 {...styleProps(calendar.caption)}
               />
             )}
@@ -255,7 +270,7 @@ function YearDropdown({
   format?: Intl.DateTimeFormatOptions | undefined
 }) {
   return (
-    <CalendarYearPicker format={format}>
+    <CalendarYearPicker format={captionFormat(format)}>
       {(props) => (
         <Select {...props} sx={styles.picker}>
           <SelectTrigger>

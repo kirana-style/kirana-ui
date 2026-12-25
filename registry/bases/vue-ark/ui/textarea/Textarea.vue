@@ -6,7 +6,7 @@ import { textarea } from "../../../../styles/textarea.styles"
 defineOptions({ inheritAttrs: false })
 
 // `v-model`, as on a native one; the value is bound only when the caller keeps one.
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 const { sx, attrs } = useSx()
 </script>
 

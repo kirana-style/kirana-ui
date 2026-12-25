@@ -182,10 +182,10 @@ if (command === "accept") {
   type Change = {
     item: string
     unit: string
-    removed?: string[]
-    added?: string[]
-    draft?: string | null
-    place?: string
+    removed?: string[] | undefined
+    added?: string[] | undefined
+    draft?: string | null | undefined
+    place?: string | undefined
   }
   const changed: Change[] = []
   const unstamped: string[] = []

@@ -3,6 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "isolatedModules": true,

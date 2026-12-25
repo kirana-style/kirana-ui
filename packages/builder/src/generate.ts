@@ -110,22 +110,22 @@ export function generate(
      * Whether a string member of an exported object is written: a constant of conditions, one per
      * base (`OPEN.aria`), keeps the target's alone. Every member is written when it is not given.
      */
-    keep?: (value: string) => boolean
+    keep?: ((value: string) => boolean) | undefined
     /**
      * Whether an entry of an exported plain object is written, by its key: an object of conditions
      * spread into handles (`checkControl`) keeps the target base's and style's state keys alone, as
      * a handle's styles do. Every entry is written when it is not given.
      */
-    keepKey?: (key: string) => boolean
+    keepKey?: ((key: string) => boolean) | undefined
     /**
      * Whether a `css()` handle is written, by its path (`combobox.contentArk`): one written for
      * another base's markup is left out (`handles.ts`). Every handle is written when it is not given.
      */
-    keepHandle?: (path: string) => boolean
+    keepHandle?: ((path: string) => boolean) | undefined
     imports: (module: CoreModule) => string
     header: string
     /** The style module being written (`field.styles.ts`); its relations are its own to declare. */
-    module?: string
+    module?: string | undefined
     /**
      * Where a relation another module declares is imported from. Kirana allows one declaration of
      * a name in a project, so a module never declares another's. When `own` is true the module's
@@ -137,10 +137,12 @@ export function generate(
      * left out, and so is the declaration of each in `declarations` that the module no longer names.
      * Every anchor and declaration is written when it is not given.
      */
-    unread?: {
-      relations: ReadonlySet<string>
-      declarations: ReadonlySet<string>
-    }
+    unread?:
+      | {
+          relations: ReadonlySet<string>
+          declarations: ReadonlySet<string>
+        }
+      | undefined
   }
 ): Generated {
   const used = {

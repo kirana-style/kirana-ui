@@ -273,7 +273,7 @@ function HeadingAnchor({
   id,
   children,
 }: {
-  id?: string
+  id?: string | undefined
   children: React.ReactNode
 }) {
   if (!id) return children

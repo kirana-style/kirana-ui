@@ -67,12 +67,12 @@ export function BrandIcon({
   sx,
 }: {
   icon: SvglIcon
-  size?: string
+  size?: string | undefined
   /** Name it for assistive tech; without one the logo is decorative. */
-  label?: string
+  label?: string | undefined
   /** The variant for a surface whose scheme is fixed (a dark editor bar), whatever the page's. */
-  scheme?: "light" | "dark"
-  sx?: Sx
+  scheme?: "light" | "dark" | undefined
+  sx?: Sx | undefined
 }) {
   const image = (src: string, variant: Sx) => (
     <img

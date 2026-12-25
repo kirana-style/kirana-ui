@@ -122,9 +122,9 @@ export function DemoCode({
   /** `framework/base`, the reader's. */
   combination: string
   /** A right-to-left demo, whose code says why it sets its own direction. */
-  rtl?: boolean
+  rtl?: boolean | undefined
   /** The framed page's address, opened alone in a new tab. */
-  open?: string
+  open?: string | undefined
 }) {
   const { demoCode, iconLibrary, rtlGuide } = useDocs()
   const [sources, setSources] = useState<DemoSources | null>(null)

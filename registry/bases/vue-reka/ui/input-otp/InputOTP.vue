@@ -17,7 +17,7 @@ const { defaultValue, value, type } = defineProps<{
   value?: string | undefined
   type?: "numeric" | "alphabetic" | "alphanumeric" | undefined
 }>()
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 const { sx, attrs } = useSx()
 </script>
 

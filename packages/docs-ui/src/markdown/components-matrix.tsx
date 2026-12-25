@@ -58,7 +58,7 @@ type Row = {
   /** The one library every page of it is on, when there is only one. */
   only?: string
   /** That library's id, which names its mark. */
-  onlyMark?: string
+  onlyMark?: string | undefined
 }
 
 const styles = {

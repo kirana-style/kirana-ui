@@ -230,9 +230,9 @@ export function MobileNav({
   extra,
   sx,
 }: {
-  extra?: readonly NavLinkItem[]
+  extra?: readonly NavLinkItem[] | undefined
   /** Where the trigger shows, when not below `lg` (the docs bar's, between `lg` and `xl`). */
-  sx?: Sx
+  sx?: Sx | undefined
 }) {
   const [open, setOpen] = useState(false)
   return (

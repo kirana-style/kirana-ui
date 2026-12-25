@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ContextMenu } from "@kirana-ui/vue/context-menu"
 
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 </script>
 
 <template>

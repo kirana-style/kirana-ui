@@ -1280,7 +1280,13 @@ undefined`) does not compile. So an optional property in the registry's types is
 one side of an either-or `?: undefined` rather than `?: never`. Without the option the two are the
 same type. Vue reads a `defineProps` type for its runtime props: `undefined` beside `Boolean`
 leaves a boolean prop's default `false`, and elsewhere only the development-time type check is
-skipped.
+skipped. A `defineModel<T>()` without a default is written `defineModel<T | undefined>()`.
+
+Every type check here runs with the option on (`vp run check`, each Vue base's `vue-tsc`, each
+Svelte base's `svelte-check`, Angular's `ngc`), so the items compile with it. Most libraries type
+their optional props without `| undefined`, though they read an `undefined` one as left out: a
+value that may be `undefined` goes to one only when it is set, never through a cast:
+`{...(x === undefined ? {} : { x })}`.
 
 ### The design system files
 

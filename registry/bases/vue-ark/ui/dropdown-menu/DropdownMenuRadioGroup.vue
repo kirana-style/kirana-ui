@@ -4,7 +4,7 @@ import { provide } from "vue"
 
 import { RADIO_GROUP } from "./radio-group"
 
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 provide(RADIO_GROUP, model)
 </script>
 

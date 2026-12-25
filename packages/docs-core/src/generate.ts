@@ -401,7 +401,9 @@ export async function generate(config: DocsConfig): Promise<void> {
         section,
         ...(parent ? { parent } : {}),
         order: typeof front.order === "number" ? front.order : 100,
-        ...(front.status ? { status: front.status as PageMeta["status"] } : {}),
+        ...(front.status
+          ? { status: front.status as NonNullable<PageMeta["status"]> }
+          : {}),
         ...(typeof front.kind === "string" ? { kind: front.kind } : {}),
         ...(front.new === true ? { new: true } : {}),
         ...(variant ? { variant } : {}),

@@ -14,6 +14,8 @@
    */
   let {
     value = $bindable(""),
+    onValueChange,
+    loop,
     class: className,
     children,
     ...rest
@@ -34,6 +36,8 @@
   data-slot="menubar"
   bind:value
   {dir}
+  {...onValueChange === undefined ? {} : { onValueChange }}
+  {...loop === undefined ? {} : { loop }}
   {...rest}
   sx={[menubar.root, className as Sx]}
 >

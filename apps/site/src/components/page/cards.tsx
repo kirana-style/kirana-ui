@@ -117,10 +117,10 @@ export function Card({
   href,
   children,
 }: {
-  icon?: IconProps["icon"]
+  icon?: IconProps["icon"] | undefined
   title: React.ReactNode
   meta?: React.ReactNode
-  href?: string
+  href?: string | undefined
   children?: React.ReactNode
 }) {
   const name = typeof title === "string" ? title : ""

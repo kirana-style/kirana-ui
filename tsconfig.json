@@ -5,6 +5,7 @@
     "moduleResolution": "bundler",
     "skipLibCheck": true,
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "paths": {
       "@workspace/registry/*": ["./registry/*"],
       "@workspace/docs-core/*": ["./packages/docs-core/src/*"],

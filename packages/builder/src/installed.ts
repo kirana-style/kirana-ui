@@ -55,9 +55,11 @@ const report = await checkInstalled(
   {
     root: join(ROOT, "registry"),
     namespace: "@kirana",
-    requires: index.requires,
-    items: values.item,
-    combinations: values.on,
+    // Kirana types these options set or left out, never `undefined`, though its check reads an
+    // `undefined` one as left out: each is passed only when it is set.
+    ...(index.requires === undefined ? {} : { requires: index.requires }),
+    ...(values.item === undefined ? {} : { items: values.item }),
+    ...(values.on === undefined ? {} : { combinations: values.on }),
   }
 )
 for (const problem of report.problems) console.error(installedLine(problem))

@@ -14,7 +14,7 @@ const { maxLength, defaultValue } = defineProps<{
   /** Upstream's, one string: Ark's is a character per slot. */
   defaultValue?: string | undefined
 }>()
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 const { sx, attrs } = useSx()
 </script>
 

@@ -154,7 +154,10 @@ const PREFER: Record<string, string> = { Field: "fd1" }
 const kebab = (name: string) =>
   name.replace(/[A-Z]/g, (letter, at) => (at ? "-" : "") + letter.toLowerCase())
 
-const anatomy: Record<string, Partial<Record<Framework, string>>> = {}
+const anatomy: Record<
+  string,
+  Partial<Record<Framework, string | undefined>>
+> = {}
 const missing: string[] = []
 for (const { name, first } of components()) {
   const tag = first ?? name
@@ -165,7 +168,7 @@ for (const { name, first } of components()) {
   ]
   const directive = (suffix: string) =>
     new RegExp(`\\skp${name}${suffix}(?=[\\s=>\\]/])`)
-  const entry: Partial<Record<Framework, string>> = {
+  const entry: Partial<Record<Framework, string | undefined>> = {
     react: find("react", jsx),
     vue: find("vue", jsx),
     svelte: find("svelte", jsx),

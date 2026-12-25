@@ -70,7 +70,7 @@ class AvatarImage {
   host: { style: "display: contents; border-radius: inherit" },
   template: `
     <span
-      *uiAvatarFallback="{ delay: delay() }"
+      *uiAvatarFallback="options()"
       kuiSlot="avatar-fallback"
       [class]="part().class"
       [style]="part().style"
@@ -83,6 +83,11 @@ class AvatarFallback {
   readonly delay = input<number>()
   readonly sx = input<SxInput>()
   protected readonly part = computed(() => partSx(avatar.fallback, this.sx()))
+  /** ui-sdk's options: the delay only when one is given. */
+  protected readonly options = computed(() => {
+    const delay = this.delay()
+    return delay === undefined ? {} : { delay }
+  })
 }
 
 /** A dot at its corner (a status). */

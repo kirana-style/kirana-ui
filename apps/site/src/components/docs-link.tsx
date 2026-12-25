@@ -54,6 +54,7 @@ export function DocsLink({
   sx,
   className,
   children,
+  target,
   ...rest
 }: {
   href: string
@@ -63,6 +64,9 @@ export function DocsLink({
   // `props()` takes class strings too, so a `className` handed down by a
   // component that renders this one (Button's `render`) is merged, not dropped.
   const styled = styleProps(sx, className)
+  // TanStack Router's `target` is a string or left out, never `undefined`, though its link writes
+  // an `undefined` one as no attribute: it is passed on only when it is set.
+  const opens = target === undefined ? {} : { target }
 
   // The fragment is the router's `hash`, not part of the path: inside the splat
   // it would be encoded (`editor%23hover`) and the page would not be found.
@@ -71,7 +75,7 @@ export function DocsLink({
   // A file the Worker serves (`/llms.txt`, a page's `.md`, `/r/<item>.json`) is not a route.
   if (path.startsWith("/") && /\.\w+$/.test(path)) {
     return (
-      <a {...rest} {...styled} href={href}>
+      <a {...rest} {...opens} {...styled} href={href}>
         {children}
       </a>
     )
@@ -81,6 +85,7 @@ export function DocsLink({
     return (
       <Link
         {...rest}
+        {...opens}
         {...styled}
         to="/docs/$"
         params={{ _splat: splat }}
@@ -95,6 +100,7 @@ export function DocsLink({
     return (
       <Link
         {...rest}
+        {...opens}
         {...styled}
         to={path}
         hash={hash}

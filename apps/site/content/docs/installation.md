@@ -260,7 +260,8 @@ unused):
 | Vite+             | `vp check`: Oxlint with the plugin, Oxfmt and TypeScript in one |          |
 
 The type check is each package's own `typecheck` script (`tsc`, `vue-tsc`, `svelte-check`,
-`nuxt typecheck`), which the root runs in a workspace. Vite+, as a tooling or a monorepo,
+`nuxt typecheck`), which the root runs in a workspace. The installed components compile with
+TypeScript's `strict` and `exactOptionalPropertyTypes` on, so a project may turn on either. Vite+, as a tooling or a monorepo,
 goes with Vite's build: not with Next.js's, React Router's, Nuxt's, Astro's or the Angular
 CLI's, each with a command of its own over Vite or none. SvelteKit takes Vite+ as a monorepo
 only: `svelte-check` reads the app's Vite config for the Svelte plugin and cannot load Vite+'s,

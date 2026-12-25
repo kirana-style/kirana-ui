@@ -161,11 +161,11 @@ export function IllustratedCard({
   row,
 }: {
   /** The colourway of the field the scene stands on. */
-  way?: Colourway
+  way?: Colourway | undefined
   /** The scene, on a pane in front of the field. */
   art: React.ReactNode
   /** Its place in the row: "01". */
-  number?: string
+  number?: string | undefined
   title: React.ReactNode
   /** A quiet mono note at the title's end: a count, a status. */
   note?: React.ReactNode

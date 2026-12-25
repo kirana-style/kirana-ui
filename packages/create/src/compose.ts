@@ -252,7 +252,7 @@ function appFiles(
 export function composeProject(
   skeleton: Skeleton,
   versions: Versions,
-  options: { manager?: PackedManager } = {}
+  options: { manager?: PackedManager | undefined } = {}
 ): Map<string, string> {
   const app = APPS[skeleton.template]
   const prefix = skeleton.monorepo === "none" ? "" : `apps/${PROJECT.app}/`

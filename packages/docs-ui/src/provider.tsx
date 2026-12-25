@@ -121,8 +121,8 @@ export type DocsConfig = {
 export type DocsCombination = {
   id: string
   label: string
-  framework?: { id: string; label: string }
-  base?: string
+  framework?: { id: string; label: string } | undefined
+  base?: string | undefined
 }
 
 const Context = createContext<DocsConfig | null>(null)

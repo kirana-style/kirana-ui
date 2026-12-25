@@ -137,8 +137,8 @@ export function Stage({
   children,
 }: {
   /** The field's colourway. */
-  way?: Colourway
-  sx?: Sx
+  way?: Colourway | undefined
+  sx?: Sx | undefined
   children: React.ReactNode
 }) {
   return (
@@ -189,7 +189,7 @@ export function PieceRow({
   name,
   value,
 }: {
-  on?: boolean
+  on?: boolean | undefined
   name: string
   value: string
 }) {
@@ -208,7 +208,7 @@ export function Chip({
   on,
   children,
 }: {
-  on?: boolean
+  on?: boolean | undefined
   children: React.ReactNode
 }) {
   return <span sx={[styles.chip, on ? styles.chipOn : null]}>{children}</span>

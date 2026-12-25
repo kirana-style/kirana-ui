@@ -79,7 +79,7 @@ const dateFnsLocales = {
             [attr.dir]="dir()"
           >
             @if (date(); as chosen) {
-              {{ format(chosen, "PPP", { locale: dateFnsLocale() }) }}
+              {{ format(chosen, "PPP", formatOptions()) }}
             } @else {
               <span>{{ t().placeholder }}</span>
             }
@@ -126,6 +126,11 @@ export default class DatePickerRtl {
       ? dateFnsLocales[this.language() as keyof typeof dateFnsLocales]
       : undefined
   )
+  /** date-fns' options: the locale only when the language has one. */
+  protected readonly formatOptions = computed(() => {
+    const locale = this.dateFnsLocale()
+    return locale === undefined ? {} : { locale }
+  })
 
   protected readonly date = signal<Date | undefined>(undefined)
   protected readonly styles = styles
