@@ -764,7 +764,11 @@ the reset and its wiring, which `kirana-style ui init` follows: `installConfig`
 (`core/kirana.ts`, `registryConfig` with the reset layer) spread into the project's
 configuration, `reset.css` imported after Kirana's stylesheet, and `htmlStyles`
 (`core/document.ts`: the colour scheme, page colours and font, the root tokens and
-the axes' anchor) on `<html>`.
+the axes' anchor) on `<html>`, which also draws `<body>`'s background, text and font
+from the tokens there. A project's own theme is its template's `lib/brand.ts`
+(`packages/create/src/starter.ts`), never installed, put on `<body>`: a theme on
+`<html>` loses to `root.ts`'s per-axis reassignments, atoms that outrank
+`kirana.themes` on the same element.
 
 `control-styles` and the `font-<name>` items exist in Kirana's format alone: the
 first is the helper several style modules import, which flattening inlines into

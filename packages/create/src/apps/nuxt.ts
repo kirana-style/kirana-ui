@@ -8,7 +8,7 @@ export const nuxt: AppSkeleton = {
   // Nuxt maps `@/*` and `~/*` to `app/` itself, in the tsconfigs `nuxt prepare` writes.
   source: null,
   // Nuxt renders `<html>` from the `<Html>` app.vue renders, where `init` sets the design
-  // system's attributes and `:sx`.
+  // system's attributes and `:sx`; and `<body>` from its `<Body>`, which takes the project's theme.
   document: "app/app.vue",
   output: ".output/public",
   files: {
@@ -33,10 +33,13 @@ export default defineNuxtConfig({
 `,
     "app/app.vue": `<script setup lang="ts">
 import Home from "./components/Home.vue"
+import { brand } from "./lib/brand"
 </script>
 
 <template>
   <Html lang="en" />
+  <!-- The project's own theme (lib/brand.ts), over the design's values on <html>. -->
+  <Body :sx="brand" />
   <Home />
 </template>
 `,

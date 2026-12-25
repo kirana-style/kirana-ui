@@ -26,9 +26,14 @@ export const viteSvelte: AppSkeleton = {
 </html>
 `,
     "src/main.ts": `import "@kirana-style/core/stylesheet.css"
+import { props } from "@kirana-style/core"
 import { mount } from "svelte"
 
 import App from "./App.svelte"
+import { brand } from "./lib/brand"
+
+// The project's own theme (lib/brand.ts) on <body>, before the app mounts in it.
+document.body.className = props(brand).className ?? ""
 
 mount(App, { target: document.getElementById("app")! })
 `,

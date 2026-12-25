@@ -27,10 +27,15 @@ export const analogAngular: AppSkeleton = {
 </html>
 `,
     "src/main.ts": `import "@kirana-style/core/stylesheet.css"
+import { props } from "@kirana-style/core"
 import { bootstrapApplication } from "@angular/platform-browser"
 import { provideFileRouter } from "@analogjs/router"
 
 import { App } from "./app/app"
+import { brand } from "./lib/brand"
+
+// The project's own theme (lib/brand.ts) on <body>, before the app boots in it.
+document.body.className = props(brand).className ?? ""
 
 bootstrapApplication(App, { providers: [provideFileRouter()] })
 `,

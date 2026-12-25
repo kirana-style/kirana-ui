@@ -24,6 +24,7 @@ export default { plugins: { "@kirana-style/postcss": {} } }
 `,
     "app/layout.tsx": `import type { Metadata } from "next"
 
+import { brand } from "../lib/brand"
 import { MODE_SCRIPT } from "../lib/theme"
 import "./globals.css"
 
@@ -38,7 +39,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      {/* The project's own theme (lib/brand.ts), over the design's values on <html>. */}
+      <body sx={brand}>{children}</body>
     </html>
   )
 }

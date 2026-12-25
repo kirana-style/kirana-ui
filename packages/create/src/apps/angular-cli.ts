@@ -71,11 +71,21 @@ export const angularCli: AppSkeleton = {
 `,
     // No stylesheet import: Kirana's builders list `.kirana/kirana.css` in angular.json's
     // `styles`, where `init` lists the design system's stylesheets and fonts after it.
-    "src/main.ts": `import { bootstrapApplication } from "@angular/platform-browser"
+    "src/main.ts": `import "./body"
+import { bootstrapApplication } from "@angular/platform-browser"
 
 import { App } from "./app/app"
 
 bootstrapApplication(App)
+`,
+    // Beside the entry, as `init` writes `document.ts` for `<html>`: Kirana's builders compile
+    // the modules the entry imports, not the entry, so a call to `props()` goes there.
+    "src/body.ts": `import { props } from "@kirana-style/core"
+
+import { brand } from "./lib/brand"
+
+/** \`<body>\`'s classes from the project's own theme (\`lib/brand.ts\`), before the app boots. */
+document.body.className = props(brand).className ?? ""
 `,
     "src/app/app.ts": `import { Component } from "@angular/core"
 

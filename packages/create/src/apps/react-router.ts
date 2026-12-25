@@ -14,6 +14,7 @@ export const reactRouter: AppSkeleton = {
     "app/root.tsx": `import "@kirana-style/core/stylesheet.css"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
+import { brand } from "./lib/brand"
 import { MODE_SCRIPT } from "./lib/theme"
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -29,7 +30,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      {/* The project's own theme (lib/brand.ts), over the design's values on <html>. */}
+      <body sx={brand}>
         {children}
         <ScrollRestoration />
         <Scripts />

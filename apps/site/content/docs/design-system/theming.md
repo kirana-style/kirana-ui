@@ -79,16 +79,48 @@ sets the attributes on `<html>` (`data-base-color`, `data-theme`,
 It records `ui.allDesigns` in `kirana.config.ts`: every style's modules and every
 colour stay as written, and the stylesheet carries them all.
 
-For colours of your own rather than Kirana UI's, override the tokens with
-Kirana's `defineTheme` and apply it where they hold:
+### Your theme
 
-```ts
+Colours, fonts or corners of your own go in `lib/brand.ts`, which every template
+starts with. It is the project's file, not an installed one: `ui add`,
+`ui update` and `ui preset` never write it, so a change there never conflicts
+with the next component you add. The files in `lib/kirana/` are the registry's,
+and it rewrites them.
+
+```ts title="lib/brand.ts"
 import { defineTheme } from "@kirana-style/core"
 
-import { theme } from "@/lib/kirana/tokens"
+import { font, radiusBase, theme } from "@/lib/kirana/tokens"
 
-export const brand = defineTheme(theme, {
+const colours = defineTheme(theme, {
   primary: { light: "oklch(0.55 0.2 260)", dark: "oklch(0.72 0.15 260)" },
   primaryForeground: "oklch(0.985 0 0)",
 })
+
+const fonts = defineTheme(font, {
+  sans: '"Source Sans 3 Variable", sans-serif',
+  heading: '"Source Sans 3 Variable", sans-serif',
+})
+
+const corners = defineTheme(radiusBase, { value: "0.75rem" })
+
+export const brand = [colours, fonts, corners]
 ```
+
+Each is a Kirana theme of the design system's tokens: give a token a value to
+change it, a colour as a light and dark pair. The shades mixed from a colour and
+the corners derived from the radius follow it. Give `heading` with `sans`:
+headings take the design's family from `<html>` otherwise. A family of your own
+needs its font loaded too.
+
+The template puts `brand` on `<body>`, not `<html>`. The design your preset chose
+sets its values on `<html>`, by rules that outrank a theme on that same element,
+so a theme there would hold only where the design keeps the tokens' own values.
+On `<body>` it holds for the whole page, and for the popups drawn at the end of
+it. `<html>`'s styles draw the body's background, text and font from the tokens
+as they are there.
+
+A project that did not start from a template adds the file and gives `<body>`
+the theme: `<body sx={brand}>` in a document written in JSX, or
+`document.body.className = props(...brand).className ?? ""` in the entry of an
+app whose `<body>` is static HTML.

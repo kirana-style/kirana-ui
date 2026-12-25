@@ -26,9 +26,14 @@ export const viteVue: AppSkeleton = {
 </html>
 `,
     "src/main.ts": `import "@kirana-style/core/stylesheet.css"
+import { props } from "@kirana-style/core"
 import { createApp } from "vue"
 
 import App from "./App.vue"
+import { brand } from "./lib/brand"
+
+// The project's own theme (lib/brand.ts) on <body>, before the app mounts in it.
+document.body.className = props(brand).className ?? ""
 
 createApp(App).mount("#app")
 `,

@@ -37,10 +37,15 @@ export const viteReact: AppSkeleton = {
 </html>
 `,
     "src/main.tsx": `import "@kirana-style/core/stylesheet.css"
+import { props } from "@kirana-style/core"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
 import { App } from "./App"
+import { brand } from "./lib/brand"
+
+// The project's own theme (lib/brand.ts) on <body>, before the app renders into it.
+document.body.className = props(brand).className ?? ""
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
