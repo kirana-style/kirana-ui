@@ -47,15 +47,15 @@ const styles = {
 const translations: Translations = {
   en: {
     dir: "ltr",
-    values: {},
+    values: { label: "Numbered slides" },
   },
   ar: {
     dir: "rtl",
-    values: {},
+    values: { label: "شرائح مرقّمة" },
   },
   he: {
     dir: "rtl",
-    values: {},
+    values: { label: "שקופיות ממוספרות" },
   },
 }
 
@@ -86,6 +86,7 @@ function toArabicNumerals(num: number): string {
       <div [sx]="page.example">
         <div
           kuiCarousel
+          [attr.aria-label]="i18n.t().label"
           [attr.dir]="dir()"
           [sx]="styles.carousel"
           [opts]="{

@@ -106,7 +106,8 @@ export default function TraceDemo() {
         conversation.messages.map((message) => [
           message.id,
           {
-            streaming: busy() && message === conversation.messages.at(-1),
+            streaming:
+              busy() && message.id === conversation.messages.at(-1)?.id,
             rows: message.parts.filter(
               (part) =>
                 part.type === "reasoning" || part.type === "tool-runCommand"

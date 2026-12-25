@@ -4,6 +4,7 @@ import { pagination } from "../../../styles/pagination.styles"
 import { IconPlaceholder } from "./icon-placeholder"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
+import { Dynamic } from "@solidjs/web"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
@@ -106,23 +107,29 @@ function PaginationLink(props: {
 }) {
   const local = withDefaults({ isActive: false, size: "icon" } as const, props)
   const rest = omit(local, "isActive", "size", "class", "sx", "children")
+  // A page's link is an `<a>` given an `href`, and without one a button, which goes nowhere and
+  // still takes focus, drawn the same.
+  const tag = () => (props.href === undefined ? "button" : "a")
   return (
     <Button
       variant={local.isActive ? "outline" : "ghost"}
       size={local.size}
       labelText={false}
+      nativeButton={tag() === "button"}
       class={local.class}
       sx={[local.sx]}
       asChild={(childProps) => (
-        <a
+        <Dynamic
+          component={tag()}
           {...childProps()}
+          type={tag() === "button" ? "button" : undefined}
           aria-current={local.isActive ? "page" : undefined}
           data-slot="pagination-link"
           data-active={local.isActive || undefined}
           {...rest}
         >
           {local.children}
-        </a>
+        </Dynamic>
       )}
     />
   )

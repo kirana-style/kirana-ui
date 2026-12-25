@@ -8,9 +8,8 @@ import { slider } from "../../../../styles/slider.styles"
 defineOptions({ inheritAttrs: false })
 
 /**
- * Kirana Primitives' slider, with Vue's Ark UI parts' `v-model` and `default-value` (a number or a list),
- * its thumbs counted as React's: one per value of a list, and for one number upstream's
- * `[min, max]`, both drawing it.
+ * Kirana Primitives' slider, with Vue's Ark UI parts' `v-model` and `default-value` (a number or a list):
+ * a thumb per value of a list, one for one number, and given neither, two, for `[min, max]`.
  */
 const {
   defaultValue,
@@ -23,13 +22,10 @@ const {
 }>()
 const model = defineModel<number | number[] | undefined>({ default: undefined })
 const { sx, attrs } = useSx()
-const thumbs = computed(() =>
-  Array.isArray(model.value)
-    ? model.value.length
-    : Array.isArray(defaultValue)
-      ? defaultValue.length
-      : 2
-)
+const thumbs = computed(() => {
+  const shape = model.value ?? defaultValue
+  return Array.isArray(shape) ? shape.length : shape === undefined ? 2 : 1
+})
 </script>
 
 <template>

@@ -27,10 +27,9 @@
       <span sx={jsonRender.muted}>{amount.value}</span>
     </div>
   {/if}
-  <!-- A list of one: the slider draws a thumb per value, and takes a lone number as a range. -->
   <Slider
     aria-labelledby={props.label ? id : undefined}
-    bind:value={() => [amount.value], slide}
+    bind:value={() => amount.value, slide}
     {min}
     max={props.max ?? 100}
     step={props.step ?? 1}

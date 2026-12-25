@@ -116,6 +116,7 @@
     place(placement, { rtl: locale?.()?.dir === "rtl" })
   )
   let inputId = $state<string>()
+  let inputIsControl = $state(false)
   let chips = $state(false)
 
   setContext<ComboboxContext>(COMBOBOX, {
@@ -147,6 +148,12 @@
     set inputId(next) {
       inputId = next
     },
+    get inputIsControl() {
+      return inputIsControl
+    },
+    set inputIsControl(next) {
+      inputIsControl = next
+    },
   })
 </script>
 
@@ -164,7 +171,11 @@
   inputBehavior={autoHighlight ? "autohighlight" : "none"}
   selectionBehavior={multiple ? "clear" : "replace"}
   {positioning}
-  ids={inputId ? { input: inputId } : undefined}
+  ids={
+    inputId === undefined
+      ? undefined
+      : { input: inputId, ...(inputIsControl ? { control: inputId } : {}) }
+  }
   openOnClick
   highlightedValue={highlighted ?? undefined}
   sx={combobox.rootArk}

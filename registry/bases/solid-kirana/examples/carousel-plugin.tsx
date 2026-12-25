@@ -45,6 +45,7 @@ export default function CarouselPlugin() {
   return (
     <div sx={page.example}>
       <Carousel
+        aria-label="Numbered slides"
         autoplay={{ delay: 2000, stopOnInteraction: true }}
         sx={styles.frame10}
       >

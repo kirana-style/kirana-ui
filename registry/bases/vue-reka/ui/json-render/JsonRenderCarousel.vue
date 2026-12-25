@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { carouselLabel } from "../../../../lib/json-render"
 import { jsonRender } from "../../../../styles/json-render.styles"
 import {
   Carousel,
@@ -13,7 +14,7 @@ defineProps(elementProps<"Carousel">())
 </script>
 
 <template>
-  <Carousel>
+  <Carousel :aria-label="carouselLabel">
     <CarouselContent>
       <CarouselItem
         v-for="(item, index) in props.items"

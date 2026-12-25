@@ -4,7 +4,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { NgpCheckbox, injectCheckboxState } from "ng-primitives/checkbox"
 
 import { IconPlaceholder } from "../../../icons/angular"
-import { keepAriaInvalid } from "../../../lib/angular/control"
+import { keepAriaInvalid, nameFromLabels } from "../../../lib/angular/control"
 import { checkbox } from "../../../styles/checkbox.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
@@ -13,7 +13,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
  * writes `role="checkbox"`, `aria-checked` and Base UI's `data-checked` and `data-indeterminate`. A
  * `span`, as Base UI's box, its indicator there only while checked or indeterminate, as Base UI
  * mounts it; a hidden checkbox inside takes the `id` and `name`, so a `<label for>` reaches it (its click
- * bubbles to the box). It takes ng-primitives' inputs under Base UI's names and `aria-invalid`
+ * bubbles to the box) and names the box (`nameFromLabels`). It takes ng-primitives' inputs under Base UI's names and `aria-invalid`
  * (`keepAriaInvalid`).
  */
 @Component({
@@ -86,6 +86,7 @@ class Checkbox {
 
   constructor() {
     keepAriaInvalid(this.ariaInvalid)
+    nameFromLabels()
   }
 }
 

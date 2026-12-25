@@ -46,7 +46,6 @@ provide(
 <template>
   <!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
   <DrawerRoot
-    data-slot="drawer"
     :modal="modal"
     v-bind="snapPoints === undefined ? {} : { snapPoints }"
     :swipe-direction="logicalDirection"

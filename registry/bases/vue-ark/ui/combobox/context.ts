@@ -21,10 +21,15 @@ export type ComboboxContext = {
   chips: Ref<boolean>
   placement: Ref<PlacementProps>
   /**
-   * The input's id, a caller's (`<ComboboxInput id>`), which the root hands Zag as its own: Zag
-   * finds its input by the id it gave it.
+   * The input's id, a caller's (`<ComboboxInput id>`) or its own, which the root hands Zag as its
+   * own: Zag finds its input by the id it gave it, and a `<label for>` reaches it.
    */
   inputId: Ref<string | undefined>
+  /**
+   * Whether the input is Zag's control too (not inside the popup), so the control's id is the
+   * input's: one element is both, and Ark writes the control's id on it over the input's.
+   */
+  inputIsControl: Ref<boolean>
 }
 
 export const COMBOBOX: InjectionKey<ComboboxContext> = Symbol("combobox")

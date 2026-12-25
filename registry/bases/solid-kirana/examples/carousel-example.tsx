@@ -67,7 +67,7 @@ export default function CarouselExample() {
   return (
     <ExampleWrapper sx={styles.lgGridCols1}>
       <Example title="Basic">
-        <Carousel sx={styles.frameXs}>
+        <Carousel aria-label="Numbered slides" sx={styles.frameXs}>
           <CarouselContent>
             <For each={Array.from({ length: 5 })}>
               {(_, index) => (
@@ -89,6 +89,7 @@ export default function CarouselExample() {
       </Example>
       <Example title="Multiple">
         <Carousel
+          aria-label="Numbered slides"
           sx={styles.frameXs}
           opts={{
             align: "start",
@@ -114,7 +115,7 @@ export default function CarouselExample() {
         </Carousel>
       </Example>
       <Example title="With Gap">
-        <Carousel sx={styles.frameXs}>
+        <Carousel aria-label="Numbered slides" sx={styles.frameXs}>
           <CarouselContent sx={styles.tight}>
             <For each={Array.from({ length: 5 })}>
               {(_, index) => (

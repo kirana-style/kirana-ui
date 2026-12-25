@@ -37,12 +37,15 @@
     [attribute: string]: unknown
   } = $props()
 
-  // A caller's id goes to the root, which writes it on the input as Zag's own.
+  // A caller's id, or its own, goes to the root, which writes it on the input as Zag's own (and
+  // on the control, which the input is too outside the popup).
   const ctx = useCombobox()
   // In the popup ("Combobox in Popup"), the trigger outside it is the anchor, not this input.
   const inContent = getContext<boolean | undefined>(IN_CONTENT) ?? false
+  const own = $props.id()
   $effect(() => {
-    ctx.inputId = rest.id as string | undefined
+    ctx.inputId = (rest.id as string | undefined) ?? own
+    ctx.inputIsControl = !inContent
   })
   const others = $derived.by(() => {
     const { id: _id, ...remaining } = rest

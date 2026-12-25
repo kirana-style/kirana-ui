@@ -10,11 +10,7 @@ import { popupContainer } from "../../../../lib/vue/uisdk-slot"
 </script>
 
 <template>
-  <AlertDialog
-    data-slot="alert-dialog"
-    :container="popupContainer()"
-    v-bind="$attrs"
-  >
+  <AlertDialog :container="popupContainer()" v-bind="$attrs">
     <slot />
   </AlertDialog>
 </template>

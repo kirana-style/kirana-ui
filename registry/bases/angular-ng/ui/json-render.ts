@@ -25,7 +25,12 @@ import type { SxInput } from "@kirana-style/angular"
 import type { z } from "zod"
 
 import { IconPlaceholder } from "../../../icons/angular"
-import { components, initials, paginationRange } from "../../../lib/json-render"
+import {
+  carouselLabel,
+  components,
+  initials,
+  paginationRange,
+} from "../../../lib/json-render"
 import {
   JsonRenderChildren,
   JsonRenderer,
@@ -439,7 +444,7 @@ class JsonRenderDrawer {
   ],
   host: HOST,
   template: `
-    <div kuiCarousel>
+    <div kuiCarousel [attr.aria-label]="label">
       <div kuiCarouselContent>
         @for (slide of element.props().items; track $index) {
           <div kuiCarouselItem [sx]="styles.carouselItem">
@@ -462,6 +467,7 @@ class JsonRenderDrawer {
   `,
 })
 class JsonRenderCarousel {
+  protected readonly label = carouselLabel
   protected readonly element = element<"Carousel">()
   protected readonly styles = jsonRender
 }
@@ -1112,7 +1118,6 @@ class JsonRenderSwitch {
   }
 }
 
-// The slider takes its value as a list of one, its one thumb's.
 @Component({
   selector: "kui-json-render-slider",
   imports: [Field, FieldLabel, Slider, SxDirective],
@@ -1129,7 +1134,7 @@ class JsonRenderSwitch {
       <div
         kuiSlider
         [attr.aria-labelledby]="p.label ? id : null"
-        [value]="[amount.value()]"
+        [value]="amount.value()"
         [min]="min()"
         [max]="p.max ?? 100"
         [step]="p.step ?? 1"
@@ -1378,36 +1383,33 @@ class JsonRenderButtonGroup {
     <nav kuiPagination>
       <ul kuiPaginationContent>
         <li kuiPaginationItem>
-          <a
+          <button
             kuiPaginationPrevious
-            href="#"
             [attr.aria-disabled]="current <= 1 ? 'true' : null"
-            (click)="go($event, current - 1)"
-          ></a>
+            (click)="go(current - 1)"
+          ></button>
         </li>
         @for (entry of pages(); track $index) {
           <li kuiPaginationItem>
             @if (entry === "ellipsis") {
               <span kuiPaginationEllipsis></span>
             } @else {
-              <a
+              <button
                 kuiPaginationLink
-                href="#"
                 [isActive]="entry === current"
-                (click)="go($event, entry)"
+                (click)="go(entry)"
               >
                 {{ entry }}
-              </a>
+              </button>
             }
           </li>
         }
         <li kuiPaginationItem>
-          <a
+          <button
             kuiPaginationNext
-            href="#"
             [attr.aria-disabled]="current >= total() ? 'true' : null"
-            (click)="go($event, current + 1)"
-          ></a>
+            (click)="go(current + 1)"
+          ></button>
         </li>
       </ul>
     </nav>
@@ -1427,8 +1429,7 @@ class JsonRenderPagination {
     paginationRange(this.page.value(), this.total())
   )
 
-  protected go(event: Event, next: number) {
-    event.preventDefault()
+  protected go(next: number) {
     if (next < 1 || next > this.total() || next === this.page.value()) return
     this.page.set(next)
     this.element.emit("change")

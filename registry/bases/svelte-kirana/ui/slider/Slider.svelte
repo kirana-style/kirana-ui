@@ -8,8 +8,9 @@
 
   /**
    * A value is one number or several, as Base UI's (and Svelte's Ark UI part's `bind:value` and
-   * `onValueChange` with `{ value }`): Bits takes one number as its single slider and a list as
-   * its multiple one. Bits' default `thumbPositioning="contain"` is Base UI's `edge`.
+   * `onValueChange` with `{ value }`): a list draws a thumb per value, and one number one thumb.
+   * Given `value`, the thumbs are where its owner puts them: with `onValueChange`, a move shows once
+   * the owner gives the value back, and without one it is written to `bind:value`.
    */
   let {
     defaultValue,
@@ -37,24 +38,25 @@
   )
   const current = $derived(value ?? own)
   const change = (next: number | number[]) => {
-    own = next
-    value = next
+    if (value === undefined) own = next
     // Undeclared, as on Ark UI: a caller's handler may take the one shape its slider gives.
     ;(
       onValueChange as
         | ((details: { value: number | number[] }) => void)
         | undefined
     )?.({ value: next })
+    if (value !== undefined && onValueChange === undefined) value = next
   }
-  // The thumbs counted as React's: one per value of a list, and for one number upstream's
-  // `[min, max]`, both drawing it.
-  const thumbs = $derived(Array.isArray(current) ? current.length : 2)
+  // A thumb per value of a list, and one for one number. Given neither, the slider holds
+  // `[min, max]`, two.
+  const thumbs = $derived(Array.isArray(current) ? current.length : 1)
 </script>
 
+<!-- Bound through `change`, so the root shows the value this slider gives it, never one it wrote
+     itself. -->
 <Slider.Root
   data-slot="slider"
-  value={current}
-  onValueChange={(next: number | number[]) => change(next)}
+  bind:value={() => current, change}
   {min}
   {max}
   {orientation}

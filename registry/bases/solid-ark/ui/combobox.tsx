@@ -5,6 +5,7 @@ import {
   createEffect,
   createMemo,
   createSignal,
+  createUniqueId,
   mergeProps,
   onMount,
   splitProps,
@@ -77,10 +78,15 @@ type ComboboxContextValue = {
   setChips: (chips: boolean) => void
   setPlacement: (placement: PlacementProps) => void
   /**
-   * The input's id, a caller's (`<ComboboxInput id>`), which the root hands Zag as its own: Zag
-   * finds its input by the id it gave it.
+   * The input's id, a caller's (`<ComboboxInput id>`) or its own, which the root hands Zag as its
+   * own: Zag finds its input by the id it gave it, and a `<label for>` reaches it.
    */
   setInputId: (id: string | undefined) => void
+  /**
+   * Whether the input is Zag's control too (not inside the popup), so the control's id is the
+   * input's: one element is both, and Ark writes the control's id on it over the input's.
+   */
+  setInputIsControl: (control: boolean) => void
 }
 
 const ComboboxContext = createContext<ComboboxContextValue>()
@@ -221,6 +227,7 @@ function Combobox(props: {
     place(placement(), { rtl: locale?.()?.dir === "rtl" })
   )
   const [inputId, setInputId] = createSignal<string>()
+  const [inputIsControl, setInputIsControl] = createSignal(false)
   const [chips, setChips] = createSignal(false)
 
   const context: ComboboxContextValue = {
@@ -240,6 +247,7 @@ function Combobox(props: {
     setChips,
     setPlacement,
     setInputId,
+    setInputIsControl,
   }
   return (
     <ComboboxContext.Provider value={context}>
@@ -259,7 +267,14 @@ function Combobox(props: {
         inputBehavior={local.autoHighlight ? "autohighlight" : "none"}
         selectionBehavior={local.multiple ? "clear" : "replace"}
         positioning={positioning()}
-        ids={inputId() ? { input: inputId() } : undefined}
+        ids={
+          inputId() === undefined
+            ? undefined
+            : {
+                input: inputId(),
+                ...(inputIsControl() ? { control: inputId() } : {}),
+              }
+        }
         openOnClick
         highlightedValue={highlighted() ?? undefined}
         {...styleProps(combobox.rootArk)}
@@ -556,12 +571,17 @@ function ComboboxInput(props: {
     ),
     ["disabled", "showTrigger", "showClear", "class", "sx", "children"]
   )
-  // A caller's id goes to the root, which writes it on the input as Zag's own.
+  // A caller's id, or its own, goes to the root, which writes it on the input as Zag's own (and
+  // on the control, which the input is too outside the popup).
   const ctx = useCombobox()
   const [, others] = splitProps(rest, ["id"])
-  createEffect(() => ctx.setInputId(rest.id as string | undefined))
   // In the popup ("Combobox in Popup"), the trigger outside it is the anchor, not this input.
   const inContent = useContext(InContentContext)
+  const own = createUniqueId()
+  createEffect(() => {
+    ctx.setInputId((rest.id as string | undefined) ?? own)
+    ctx.setInputIsControl(!inContent)
+  })
   return (
     <InputGroup class={local.class} sx={[combobox.input, local.sx]}>
       {inContent ? (

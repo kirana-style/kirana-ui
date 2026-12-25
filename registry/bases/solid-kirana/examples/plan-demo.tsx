@@ -88,7 +88,7 @@ export default function PlanDemo() {
       conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: ChatMessage) =>
-    busy() && message === conversation.messages.at(-1)
+    busy() && message.id === conversation.messages.at(-1)?.id
   const planOf = (message: ChatMessage) =>
     message.parts.find((part) => part.type === "data-plan")
 

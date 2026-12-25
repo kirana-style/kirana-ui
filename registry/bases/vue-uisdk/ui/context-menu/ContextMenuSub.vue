@@ -3,7 +3,7 @@ import { MenuSub } from "@ui-sdk/vue/menu"
 </script>
 
 <template>
-  <MenuSub data-slot="context-menu-sub" v-bind="$attrs">
+  <MenuSub v-bind="$attrs">
     <slot />
   </MenuSub>
 </template>

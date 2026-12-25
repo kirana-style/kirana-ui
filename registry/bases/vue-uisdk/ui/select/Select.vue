@@ -49,7 +49,6 @@ const selection = computed<Record<string, unknown>>(() => ({
 
 <template>
   <Select
-    data-slot="select"
     :container="popupContainer()"
     v-bind="{
       ...(list === undefined ? {} : { items: list }),

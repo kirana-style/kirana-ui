@@ -9,7 +9,6 @@ const open = defineModel<boolean | undefined>("open", { default: undefined })
 
 <template>
   <Menu
-    data-slot="context-menu"
     :container="popupContainer()"
     v-bind="{ ...(open === undefined ? {} : { open }), ...$attrs }"
     @update:open="(value: boolean) => (open = value)"

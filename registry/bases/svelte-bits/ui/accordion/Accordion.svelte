@@ -39,14 +39,14 @@
   }
 </script>
 
-<!-- A closed panel leaves the page, as Base UI's does (`AccordionContent`). -->
+<!-- A closed panel leaves the page, as Base UI's does (`AccordionContent`). Bound through
+     `change`, so Bits shows the value this accordion gives it, never one it wrote itself. -->
 {#if multiple}
   <Accordion.Root
     type="multiple"
     data-slot="accordion"
     {...rest}
-    value={current}
-    onValueChange={change}
+    bind:value={() => current, change}
     sx={[accordion.root, className as Sx]}
   >
     {@render children?.()}
@@ -56,8 +56,7 @@
     type="single"
     data-slot="accordion"
     {...rest}
-    value={current[0] ?? ""}
-    onValueChange={change}
+    bind:value={() => current[0] ?? "", change}
     sx={[accordion.root, className as Sx]}
   >
     {@render children?.()}

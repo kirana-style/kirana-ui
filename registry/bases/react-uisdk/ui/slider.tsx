@@ -19,11 +19,13 @@ function Slider({
 }: Omit<ComponentProps<typeof SliderPrimitive.Slider>, "className"> & {
   sx?: Sx | undefined
 }) {
-  const values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max]
+  // A thumb per value of a list and one for one number; given neither, two, for `[min, max]`.
+  const given = value ?? defaultValue
+  const thumbs = Array.isArray(given)
+    ? given.length
+    : given === undefined
+      ? 2
+      : 1
 
   return (
     <SliderPrimitive.Slider
@@ -46,7 +48,7 @@ function Slider({
             render={slotRender("slider-range", "div")}
           />
         </SliderPrimitive.SliderTrack>
-        {Array.from({ length: values.length }, (_, index) => (
+        {Array.from({ length: thumbs }, (_, index) => (
           <SliderPrimitive.SliderThumb
             key={index}
             // The value it moves: ui-sdk's thumbs do not take it from their order, as Base UI's do.

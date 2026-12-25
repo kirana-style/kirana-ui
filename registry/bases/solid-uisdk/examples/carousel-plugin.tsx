@@ -47,6 +47,7 @@ export default function CarouselPlugin() {
   return (
     <div sx={page.example}>
       <Carousel
+        aria-label="Numbered slides"
         plugins={[plugin]}
         sx={styles.frame10}
         onMouseEnter={() => {

@@ -156,11 +156,6 @@
       "reason": "Ark UI's range runs to the values' share of the track, Base UI's to the thumbs' travel inside it (`edge`): at most half a thumb apart at an end"
     },
     {
-      "element": "div[data-slot=\"slider-thumb\"]",
-      "property": "(element)",
-      "reason": "upstream's Slider draws a thumb for each of `[min, max]` when its value is one number (its `_values` default), Base UI two; Ark one for the one value"
-    },
-    {
       "element": "div[data-slot=\"resizable-panel\"]",
       "property": "display",
       "reason": "Ark UI's Splitter and react-resizable-panels write their own inline layout on a panel (display, overflow, limits); the panels' boxes are the same"

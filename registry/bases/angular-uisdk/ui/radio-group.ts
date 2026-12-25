@@ -2,7 +2,7 @@ import {
   Component,
   Directive,
   ElementRef,
-  afterRenderEffect,
+  afterEveryRender,
   computed,
   inject,
   input,
@@ -15,7 +15,11 @@ import {
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
-import { keepAriaInvalid } from "../../../lib/angular/control"
+import {
+  inputAfter,
+  keepAriaInvalid,
+  nameFromLabels,
+} from "../../../lib/angular/control"
 import { KeepSlot, keepSlot } from "../../../lib/angular/uisdk-slot"
 import { radioGroup } from "../../../styles/radio-group.styles"
 
@@ -87,7 +91,9 @@ class RadioGroupItem {
     // The `id` goes to the hidden radio ui-sdk draws right after the item.
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
     let pressed: HTMLInputElement | undefined
-    afterRenderEffect(() => {
+    // After every render: ui-sdk draws the input once the box is attached, which in a popup's
+    // content is after the box's first render.
+    afterEveryRender(() => {
       const id = this.id()
       const field = host.nextElementSibling
       if (!(field instanceof HTMLInputElement)) return
@@ -105,6 +111,9 @@ class RadioGroupItem {
     // ui-sdk writes `aria-invalid` only from its own Field; a bound `[aria-invalid]` is this
     // input, which Angular takes off the element, so the part writes it back.
     keepAriaInvalid(this.ariaInvalid)
+    // ui-sdk names the element from the labels once, as it binds, which in a popup's content is
+    // before the input has its `id`: read again here.
+    nameFromLabels(inputAfter)
   }
 }
 

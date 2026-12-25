@@ -21,6 +21,10 @@
   } = $props()
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
+
+  // A page's link is an `<a>` given an `href`, and without one a button, which goes nowhere and
+  // still takes focus, drawn the same.
+  const tag = $derived(rest.href === undefined ? "button" : "a")
 </script>
 
 <Button
@@ -30,14 +34,16 @@
   sx={className as Sx}
 >
   {#snippet asChild(props)}
-    <a
+    <svelte:element
+      this={tag}
       {...props()}
+      type={tag === "button" ? "button" : undefined}
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive || undefined}
       {...rest}
     >
       {@render children?.()}
-    </a>
+    </svelte:element>
   {/snippet}
 </Button>

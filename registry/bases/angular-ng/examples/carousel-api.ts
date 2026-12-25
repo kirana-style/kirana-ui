@@ -65,7 +65,12 @@ const styles = {
   template: `
     <div [sx]="page.example">
       <div [sx]="styles.narrow">
-        <div kuiCarousel (setApi)="setApi($event)" [sx]="styles.narrow2">
+        <div
+          kuiCarousel
+          aria-label="Numbered slides"
+          (setApi)="setApi($event)"
+          [sx]="styles.narrow2"
+        >
           <div kuiCarouselContent>
             @for (
               _ of Array.from({ length: 5 });

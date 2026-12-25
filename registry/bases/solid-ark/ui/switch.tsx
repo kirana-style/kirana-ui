@@ -49,7 +49,9 @@ function Switch(props: {
           {...styleProps(switchStyles.thumb)}
         />
       </SwitchControl>
-      <SwitchHiddenInput />
+      {/* The element a reader's focus lands on: Ark UI hides its control and leaves the input a
+          checkbox, so the switch role is written here. */}
+      <SwitchHiddenInput role="switch" />
     </SwitchRoot>
   )
 }

@@ -47,6 +47,7 @@ export default function CarouselMultiple() {
   return (
     <div sx={page.example}>
       <Carousel
+        aria-label="Numbered slides"
         sx={styles.frameXs}
         opts={{
           align: "start",

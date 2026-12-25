@@ -101,12 +101,16 @@ class Slider {
     () => this.defaultValue() ?? [this.min(), this.max()]
   )
   /**
-   * A thumb per value of a list, as React's Slider draws them; two for one number, as upstream's
-   * draws a thumb for each of its `[min, max]` default.
+   * A thumb per value of a list and one for one number, as React's Slider draws them; given
+   * neither, two, for `[min, max]`.
    */
   protected readonly thumbs = computed(() => {
     const given = this.value() ?? this.defaultValue()
-    const count = Array.isArray(given) ? given.length : 2
+    const count = Array.isArray(given)
+      ? given.length
+      : given === undefined
+        ? 2
+        : 1
     return Array.from({ length: count }, (_, index) => index)
   })
 }

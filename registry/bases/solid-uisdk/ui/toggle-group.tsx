@@ -25,8 +25,8 @@ const ToggleGroupContext = createContext<ToggleGroupContext | null>(null)
 
 /**
  * ui-sdk's toggle group, taking Solid's Ark UI parts' props: `value` and `defaultValue` as a list,
- * `multiple`, and `onValueChange` called with `{ value }`. Its items read the variant, size and
- * gap from it.
+ * `multiple`, and `onValueChange` called with `{ value }`; ui-sdk's own `deselectable` passes on.
+ * Its items read the variant, size and gap from it.
  */
 function ToggleGroup(props: {
   variant?: ToggleVariants["variant"] | undefined
@@ -34,6 +34,8 @@ function ToggleGroup(props: {
   spacing?: number | undefined
   orientation?: "horizontal" | "vertical" | undefined
   multiple?: boolean | undefined
+  /** Whether the one pressed item can be let go of, when only one may be pressed: ui-sdk's. */
+  deselectable?: boolean | undefined
   defaultValue?: string[] | undefined
   value?: string[] | undefined
   onValueChange?: ((details: { value: string[] }) => void) | undefined

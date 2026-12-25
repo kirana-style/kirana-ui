@@ -51,7 +51,7 @@ export default function CarouselSpacing() {
 
   return (
     <div sx={page.example}>
-      <Carousel sx={styles.frame12Md}>
+      <Carousel aria-label="Numbered slides" sx={styles.frame12Md}>
         <CarouselContent sx={styles.tight}>
           <For each={Array.from({ length: 5 })}>
             {(_, index) => (

@@ -342,6 +342,7 @@ const FORM_FIELDS =
  * `ComboboxTrigger`), it searches, and takes focus as the list opens (`autofocus`, which the
  * browser follows in a popup it shows; ui-sdk's combobox leaves focus on the trigger). Its
  * `disabled`, which ui-sdk's input takes from the root, disables the combobox.
+ * Its `id` and `required` are the input's, so a `<label for>` names the input.
  */
 @Component({
   selector: "[kuiComboboxInput]",
@@ -359,6 +360,8 @@ const FORM_FIELDS =
     "data-slot": "input-group",
     role: "group",
     "[attr.aria-invalid]": "null",
+    // The `id` is the input's, which a `<label for>` reaches: Angular would leave it on the group.
+    "[attr.id]": "null",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -366,6 +369,8 @@ const FORM_FIELDS =
     <input
       uiComboboxInput
       kuiSlot="input-group-control"
+      [attr.id]="id() ?? null"
+      [required]="required()"
       [attr.autofocus]="inContent ? '' : null"
       [attr.placeholder]="placeholder() ?? null"
       [attr.aria-invalid]="ariaInvalid() ?? null"
@@ -410,6 +415,10 @@ const FORM_FIELDS =
   `,
 })
 class ComboboxInput {
+  /** The input's id, which a `<label for>` names it by. */
+  readonly id = input<string>()
+  /** Whether the input must be filled for its form to submit. */
+  readonly required = input(false, { transform: booleanAttribute })
   readonly placeholder = input<string>()
   readonly showTrigger = input(true, { transform: booleanAttribute })
   readonly showClear = input(false, { transform: booleanAttribute })

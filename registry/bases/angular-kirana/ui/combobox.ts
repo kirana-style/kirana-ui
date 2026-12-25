@@ -306,6 +306,7 @@ class ComboboxTrigger {
  * input with the chevron that opens the list (`showTrigger`, on by default) and a clear button,
  * in the page while there is something to clear. Inside the content (after a `ComboboxTrigger`), it
  * searches.
+ * Its `id` and `required` are the input's, so a `<label for>` names the input.
  */
 @Component({
   selector: "[kuiComboboxInput]",
@@ -322,6 +323,8 @@ class ComboboxTrigger {
     "data-slot": "input-group",
     role: "group",
     "[attr.aria-invalid]": "null",
+    // The `id` is the input's, which a `<label for>` reaches: Angular would leave it on the group.
+    "[attr.id]": "null",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -329,6 +332,8 @@ class ComboboxTrigger {
     <input
       kpComboboxInput
       data-slot="input-group-control"
+      [attr.id]="id() ?? null"
+      [required]="required()"
       [attr.placeholder]="placeholder() ?? null"
       [attr.aria-invalid]="ariaInvalid() ?? null"
       [disabled]="isDisabled()"
@@ -375,6 +380,10 @@ class ComboboxTrigger {
   `,
 })
 class ComboboxInput {
+  /** The input's id, which a `<label for>` names it by. */
+  readonly id = input<string>()
+  /** Whether the input must be filled for its form to submit. */
+  readonly required = input(false, { transform: booleanAttribute })
   readonly placeholder = input<string>()
   readonly showTrigger = input(true, { transform: booleanAttribute })
   readonly showClear = input(false, { transform: booleanAttribute })

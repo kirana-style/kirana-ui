@@ -1,8 +1,10 @@
 import {
   Component,
   Directive,
+  ElementRef,
   booleanAttribute,
   computed,
+  inject,
   input,
 } from "@angular/core"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
@@ -14,6 +16,15 @@ import { pagination } from "../../../styles/pagination.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
+
+/**
+ * `"button"` where a page's link is drawn on a `<button>`, one that goes nowhere: never a submit.
+ * An `<a>` keeps no `type`.
+ */
+function buttonType() {
+  const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+  return element.localName === "button" ? "button" : null
+}
 
 @Directive({
   selector: "[kuiPagination]",
@@ -93,14 +104,16 @@ class PaginationItem {
 }
 
 /**
- * A page's link, drawn as a Button: `<a kuiPaginationLink href="#" [isActive]="true">2</a>`. Its
- * text stays bare, as React's, whose Button renders the link and passes its children on.
+ * A page's link, drawn as a Button: `<a kuiPaginationLink href="#" [isActive]="true">2</a>`, or
+ * `<button kuiPaginationLink>` for one without an address, which still takes focus. Its text stays
+ * bare, as React's, whose Button renders the link and passes its children on.
  */
 @Directive({
-  selector: "a[kuiPaginationLink]",
+  selector: "a[kuiPaginationLink], button[kuiPaginationLink]",
   providers: [provideSxPart()],
   host: {
     "data-slot": "pagination-link",
+    "[attr.type]": "type",
     "[attr.aria-current]": "isActive() ? 'page' : null",
     "[attr.data-active]": "isActive() ? 'true' : null",
     "[class]": "part().class",
@@ -108,6 +121,7 @@ class PaginationItem {
   },
 })
 class PaginationLink {
+  protected readonly type = buttonType()
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly size = input<ButtonVariants["size"]>("icon")
   readonly sx = input<SxInput>()
@@ -124,11 +138,12 @@ class PaginationLink {
 
 /** The link to the page before, with its chevron and `text` ("Previous"). */
 @Component({
-  selector: "a[kuiPaginationPrevious]",
+  selector: "a[kuiPaginationPrevious], button[kuiPaginationPrevious]",
   imports: [IconPlaceholder, SxDirective],
   providers: [provideSxPart()],
   host: {
     "data-slot": "pagination-link",
+    "[attr.type]": "type",
     "aria-label": "Go to previous page",
     "[attr.aria-current]": "isActive() ? 'page' : null",
     "[attr.data-active]": "isActive() ? 'true' : null",
@@ -150,6 +165,7 @@ class PaginationLink {
   `,
 })
 class PaginationPrevious {
+  protected readonly type = buttonType()
   readonly text = input("Previous")
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly sx = input<SxInput>()
@@ -170,11 +186,12 @@ class PaginationPrevious {
 
 /** The link to the page after, with `text` ("Next") and its chevron. */
 @Component({
-  selector: "a[kuiPaginationNext]",
+  selector: "a[kuiPaginationNext], button[kuiPaginationNext]",
   imports: [IconPlaceholder, SxDirective],
   providers: [provideSxPart()],
   host: {
     "data-slot": "pagination-link",
+    "[attr.type]": "type",
     "aria-label": "Go to next page",
     "[attr.aria-current]": "isActive() ? 'page' : null",
     "[attr.data-active]": "isActive() ? 'true' : null",
@@ -196,6 +213,7 @@ class PaginationPrevious {
   `,
 })
 class PaginationNext {
+  protected readonly type = buttonType()
   readonly text = input("Next")
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly sx = input<SxInput>()

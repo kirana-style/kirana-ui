@@ -10,22 +10,12 @@
     () => bindings?.value,
     () => (multiple ? "" : (props.items?.[0]?.value ?? ""))
   )
-  // A refused press counts here, so the group is given its value again: each base's group has
-  // already unpressed the item itself, and takes a value from its parent only once that write is
-  // done, so the count moves a microtask later.
-  let refused = $state(0)
-  const pressed = $derived.by(() => {
-    void refused
-    return choice.value.split(",").filter(Boolean)
-  })
+  const pressed = $derived(choice.value.split(",").filter(Boolean))
 
   function change(next: string[] | undefined) {
-    // A single group's value keeps one item, as json-render's own does: a press that would leave
-    // none is not written.
-    if (!next || (!multiple && next.length === 0)) {
-      queueMicrotask(() => (refused += 1))
-      return
-    }
+    // One stays pressed in a single group, as json-render's own does: the group shows the value it
+    // is given, so a press that would leave none is refused by not writing it.
+    if (!next || (!multiple && next.length === 0)) return
     choice.set(next.join(","))
     emit("change")
   }

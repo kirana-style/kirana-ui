@@ -37,23 +37,24 @@
   )
   const current = $derived(value ?? own)
   const change = (next: number | number[]) => {
-    own = next
-    value = next
+    if (value === undefined) own = next
     // Undeclared, as on Ark UI: a caller's handler may take the one shape its slider gives.
     ;(
       onValueChange as
         | ((details: { value: number | number[] }) => void)
         | undefined
     )?.({ value: next })
+    if (value !== undefined && onValueChange === undefined) value = next
   }
 </script>
 
+<!-- Bound through `change`, so Bits shows the value this slider gives it, never one it wrote
+     itself. -->
 {#if typeof current === "number"}
   <Slider.Root
     type="single"
     data-slot="slider"
-    value={current}
-    onValueChange={change}
+    bind:value={() => current as number, change}
     {min}
     {max}
     {orientation}
@@ -71,8 +72,7 @@
   <Slider.Root
     type="multiple"
     data-slot="slider"
-    value={current}
-    onValueChange={change}
+    bind:value={() => current as number[], change}
     {min}
     {max}
     {orientation}

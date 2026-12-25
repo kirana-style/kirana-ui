@@ -50,6 +50,7 @@ export default function CarouselSize() {
   return (
     <div sx={page.example}>
       <Carousel
+        aria-label="Numbered slides"
         opts={{
           align: "start",
         }}

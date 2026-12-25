@@ -22,7 +22,12 @@ import { schema } from "@json-render/react/schema"
 import * as React from "react"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
-import { components, initials, paginationRange } from "../../../lib/json-render"
+import {
+  carouselLabel,
+  components,
+  initials,
+  paginationRange,
+} from "../../../lib/json-render"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -356,7 +361,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Carousel: ({ props }) => (
-      <Carousel>
+      <Carousel aria-label={carouselLabel}>
         <CarouselContent>
           {(props.items ?? []).map((item, index) => (
             <CarouselItem key={index} sx={jsonRender.carouselItem}>

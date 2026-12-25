@@ -86,7 +86,13 @@ function DropdownMenu(props: {
   }))
   return (
     <PlacementContext.Provider value={setPlacement}>
-      <MenuRoot lazyMount unmountOnExit positioning={resolved()} {...rest}>
+      <MenuRoot
+        lazyMount
+        unmountOnExit
+        loopFocus
+        positioning={resolved()}
+        {...rest}
+      >
         {local.children}
       </MenuRoot>
     </PlacementContext.Provider>
@@ -513,7 +519,13 @@ function DropdownMenuSub(props: {
   }))
   return (
     <PlacementContext.Provider value={setPlacement}>
-      <MenuRoot lazyMount unmountOnExit positioning={resolved()} {...rest}>
+      <MenuRoot
+        lazyMount
+        unmountOnExit
+        loopFocus
+        positioning={resolved()}
+        {...rest}
+      >
         {local.children}
       </MenuRoot>
     </PlacementContext.Provider>

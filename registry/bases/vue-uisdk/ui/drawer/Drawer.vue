@@ -43,7 +43,6 @@ const change = (value: boolean) => {
 
 <template>
   <Drawer
-    data-slot="drawer"
     :container="popupContainer()"
     :modal="modal"
     :snap-points="snapPoints as never"

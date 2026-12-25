@@ -26,11 +26,26 @@ export type AsChild<T extends Tag = "div"> = (
   props: (userProps?: JSX.IntrinsicElements[T]) => AsChildProps
 ) => JSX.Element
 
-/** Ark UI's `asChild` as a part's `render`, which gets the part's props as an accessor. */
+type Render = (props: () => Record<string, unknown>) => JSX.Element
+
+/** Each `asChild` function's `render`, made once. */
+const renders = new WeakMap<AsChild<any>, Render>()
+
+/**
+ * Ark UI's `asChild` as a part's `render`, which gets the part's props as an accessor. The same
+ * function for the same `asChild`: a part draws its element afresh when its `render` changes, and
+ * a part reads it again whenever its props do, so one made on each read would replace the element
+ * (and lose its focus) on every change of the caller's props.
+ */
 export function asRender<T extends Tag>(asChild: AsChild<T> | undefined) {
   if (!asChild) return undefined
-  return (props: () => Record<string, unknown>) =>
-    asChild((userProps) => merge(userProps ?? {}, props()) as AsChildProps)
+  let render = renders.get(asChild)
+  if (!render) {
+    render = (props) =>
+      asChild((userProps) => merge(userProps ?? {}, props()) as AsChildProps)
+    renders.set(asChild, render)
+  }
+  return render
 }
 
 /** `as` with the props it is given, or the caller's own element through `asChild`. */

@@ -116,7 +116,7 @@ Pass the debounced value to your fetch instead of the raw input.`
                       <FenceOpen
                         value={
                           busy() &&
-                          message === conversation.messages.at(-1) &&
+                          message.id === conversation.messages.at(-1)?.id &&
                           fenceOpen(getMessageText(message))
                         }
                       >

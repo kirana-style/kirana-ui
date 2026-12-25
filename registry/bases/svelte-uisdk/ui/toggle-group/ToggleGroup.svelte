@@ -14,8 +14,11 @@
   type ToggleVariants = NonNullable<Parameters<typeof toggle>[0]>
 
   /**
-   * ui-sdk's toggle group, taking Svelte's Ark UI parts' props: `value` and `defaultValue` as a
-   * list, `multiple`, and `onValueChange` called with `{ value }`. Its items read the variant,
+   * ui-sdk's toggle group, taking Svelte's Ark UI parts' props: `value` (or `bind:value`) and
+   * `defaultValue` as a list, `multiple`, and `onValueChange` called with `{ value }`; ui-sdk's
+   * own `deselectable` passes on. Given `value`, the pressed items are its owner's: with
+   * `onValueChange`, a press shows once the owner gives the value back (a handler that keeps its
+   * value refuses it), and without one it is written to `bind:value`. Its items read the variant,
    * size and gap from it.
    */
   let {
@@ -23,6 +26,7 @@
     size,
     spacing = 2,
     orientation = "horizontal",
+    value = $bindable(),
     onValueChange,
     class: className,
     children,
@@ -33,6 +37,7 @@
     spacing?: number | undefined
     orientation?: "horizontal" | "vertical" | undefined
     multiple?: boolean | undefined
+    deselectable?: boolean | undefined
     defaultValue?: string[] | undefined
     value?: string[] | undefined
     onValueChange?: ((details: { value: string[] }) => void) | undefined
@@ -40,6 +45,16 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  // ui-sdk writes the value it is only given once the callback has not changed it, which would
+  // show a press the owner refused: given `value`, the change is cancelled there, and the group
+  // follows `value` alone.
+  const change = (next: string[], details: { cancel: () => void }) => {
+    onValueChange?.({ value: next })
+    if (value === undefined) return
+    if (onValueChange === undefined) value = next
+    details.cancel()
+  }
 
   setContext<ToggleGroupContext>(TOGGLE_GROUP, {
     get variant() {
@@ -65,7 +80,8 @@
   {orientation}
   style={`--gap: ${spacing}`}
   {...rest}
-  onValueChange={(value: string[]) => onValueChange?.({ value })}
+  {value}
+  onValueChange={change}
   sx={[toggleGroup.root, className as Sx]}
 >
   {@render children?.()}

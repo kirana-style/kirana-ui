@@ -127,7 +127,7 @@ export default function SubagentDemo() {
       conversation.status === "submitted" || conversation.status === "streaming"
   )
   const streaming = (message: ChatMessage) =>
-    busy() && message === conversation.messages.at(-1)
+    busy() && message.id === conversation.messages.at(-1)?.id
   const agentsOf = (message: ChatMessage) =>
     message.parts.filter((part) => part.type === "tool-researchAgent")
 

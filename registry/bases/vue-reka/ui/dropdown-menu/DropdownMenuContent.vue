@@ -16,6 +16,7 @@ const {
   sideOffset = 4,
   align = "start",
   alignOffset = 0,
+  loop = true,
 } = defineProps<{
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
@@ -30,6 +31,8 @@ const {
   sideOffset?: number | undefined
   align?: "start" | "center" | "end" | undefined
   alignOffset?: number | undefined
+  /** Whether the arrow keys go round from the last item to the first, as Base UI's menus do. */
+  loop?: boolean | undefined
 }>()
 const direction = useDirection()
 const physical = computed(() => physicalSide(side, direction.value === "rtl"))
@@ -39,6 +42,7 @@ const { sx, attrs } = useSx()
 <template>
   <DropdownMenuPortal>
     <DropdownMenuContent
+      :loop="loop"
       data-slot="dropdown-menu-content"
       :side="physical"
       :side-offset="sideOffset"

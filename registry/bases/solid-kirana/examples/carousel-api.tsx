@@ -65,7 +65,11 @@ export default function CarouselApiExample() {
   return (
     <div sx={page.example}>
       <div sx={styles.narrow}>
-        <Carousel setApi={setApi} sx={styles.narrow2}>
+        <Carousel
+          aria-label="Numbered slides"
+          setApi={setApi}
+          sx={styles.narrow2}
+        >
           <CarouselContent>
             <For each={Array.from({ length: 5 })}>
               {(_, index) => (

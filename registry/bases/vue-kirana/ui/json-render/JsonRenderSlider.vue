@@ -26,10 +26,9 @@ function slide(next: number | number[] | undefined) {
       <FieldLabel :id="id">{{ props.label }}</FieldLabel>
       <span :sx="jsonRender.muted">{{ amount.value.value }}</span>
     </div>
-    <!-- A list of one: the slider draws a thumb per value, and takes a lone number as a range. -->
     <Slider
       :aria-labelledby="props.label ? id : undefined"
-      :model-value="[amount.value.value]"
+      :model-value="amount.value.value"
       :min="min"
       :max="props.max ?? 100"
       :step="props.step ?? 1"

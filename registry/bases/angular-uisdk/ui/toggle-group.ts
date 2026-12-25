@@ -30,18 +30,27 @@ const TOGGLE_GROUP = new InjectionToken<GroupContext>("kui toggle group")
 /**
  * Toggles that work as one: `<div kuiToggleGroup [defaultValue]="['bold']" multiple>`, on ui-sdk's
  * toggle group (`uiToggleGroup`), Base UI's API: its value is the pressed items' values, one at a
- * time unless `multiple`; its `value`, `defaultValue`, `multiple`, `disabled` and `orientation`
- * are ui-sdk's, and so is `valueChange`, the values as a list of strings, told what the user
- * changed. ui-sdk writes `data-orientation` on the group and its items. `variant`, `size` and
- * `spacing` (steps of 0.25rem between the items, 0 joining them) reach the items.
+ * time unless `multiple`; its `value`, `defaultValue`, `multiple`, `deselectable` (whether the one
+ * pressed item can be let go of), `disabled` and `orientation` are ui-sdk's, and so are
+ * `valueChange`, the values as a list of strings, told what the user changed, and
+ * `beforeValueChange`, told first, whose `cancel()` keeps the value. ui-sdk writes
+ * `data-orientation` on the group and its items. `variant`, `size` and `spacing` (steps of 0.25rem
+ * between the items, 0 joining them) reach the items.
  */
 @Directive({
   selector: "[kuiToggleGroup]",
   hostDirectives: [
     {
       directive: UiToggleGroup,
-      inputs: ["value", "defaultValue", "multiple", "disabled", "orientation"],
-      outputs: ["valueChange"],
+      inputs: [
+        "value",
+        "defaultValue",
+        "multiple",
+        "deselectable",
+        "disabled",
+        "orientation",
+      ],
+      outputs: ["valueChange", "beforeValueChange"],
     },
   ],
   providers: [

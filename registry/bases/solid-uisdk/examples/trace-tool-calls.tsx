@@ -101,7 +101,7 @@ export default function TraceToolCalls() {
   )
   const live = (message: UIMessage) =>
     conversation.status === "streaming" &&
-    message === conversation.messages.at(-1)
+    message.id === conversation.messages.at(-1)?.id
 
   function advance() {
     const next = nextMessage()

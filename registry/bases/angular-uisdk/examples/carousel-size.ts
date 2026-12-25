@@ -63,6 +63,7 @@ const styles = {
     <div [sx]="page.example">
       <div
         kuiCarousel
+        aria-label="Numbered slides"
         [opts]="{
           align: 'start',
         }"
