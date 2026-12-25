@@ -3,12 +3,33 @@ title: Scroll Fade
 description: Styles for adding a fade effect to the edges of a scroll container.
 section: utils
 order: 1
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
+    svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
+    solid/kirana,
+    solid/ark,
+    solid/uisdk,
+    angular/kirana,
+    angular/ng,
+    angular/uisdk,
+  ]
 keywords: [scroll fade, scroll, mask, fade, overflow, utility]
 ---
 
 # Scroll Fade
 
-<!-- ::preview item="scroll-fade-demo" height="370" -->
+<!-- ::preview item="scroll-fade-demo" height="370" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Installation
 
@@ -34,7 +55,11 @@ The scroll fade styles are one file, `scroll-fade.styles.ts`. The components tha
 | `scrollFadeCtx.topSize` … `scrollFadeCtx.endSize` | The fade's depth on one edge: `top`, `bottom`, `start` or `end`.                           |
 | `scrollFadeCtx.reveal`                            | How far the container scrolls while a fade eases in, `6rem` by default.                    |
 
-Add `scrollFade` or `scrollFadeY` to the scroll container, the element that has `overflowY: "auto"`.
+Add `scrollFade` or `scrollFadeY` to the scroll container, the element that has `overflowY: "auto"`. The styles are the same on every framework; only the markup that binds them differs.
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Base UI, React Aria, UI SDK
 
 ```tsx showLineNumbers
 import { scrollFade } from "@/components/ui/scroll-fade.styles"
@@ -45,6 +70,73 @@ const styles = {
 
 <div sx={[scrollFade, styles.list]}>{/* ... */}</div>
 ```
+
+### Vue · Kirana Primitives, Vue · Ark UI, Vue · Reka UI, Vue · UI SDK
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { scrollFade } from "@/components/ui/scroll-fade.styles"
+
+const styles = {
+  list: css({ height: space[72], overflowY: "auto" }),
+}
+</script>
+
+<template>
+  <div :sx="[scrollFade, styles.list]"><!-- ... --></div>
+</template>
+```
+
+### Svelte · Kirana Primitives, Svelte · Ark UI, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte showLineNumbers
+<script lang="ts">
+  import { scrollFade } from "@/components/ui/scroll-fade.styles"
+
+  const styles = {
+    list: css({ height: space[72], overflowY: "auto" }),
+  }
+</script>
+
+<div sx={[scrollFade, styles.list]}><!-- ... --></div>
+```
+
+### Solid · Kirana Primitives, Solid · Ark UI, Solid · UI SDK
+
+```tsx showLineNumbers
+import { scrollFade } from "@/components/ui/scroll-fade.styles"
+
+const styles = {
+  list: css({ height: space[72], overflowY: "auto" }),
+}
+
+<div sx={[scrollFade, styles.list]}>{/* ... */}</div>
+```
+
+### Angular · Kirana Primitives, Angular · NG Primitives, Angular · UI SDK
+
+```ts showLineNumbers
+import { Component } from "@angular/core"
+import { SxDirective } from "@kirana-style/angular"
+
+import { scrollFade } from "@/components/ui/scroll-fade.styles"
+
+const styles = {
+  list: css({ height: space[72], overflowY: "auto" }),
+}
+
+@Component({
+  selector: "app-list",
+  imports: [SxDirective],
+  template: `<div [sx]="[scrollFade, styles.list]"><!-- ... --></div>`,
+})
+export class List {
+  protected readonly scrollFade = scrollFade
+  protected readonly styles = styles
+}
+```
+
+<!-- ::end:tabs -->
 
 The fade is scroll-aware and tracks the scroll position:
 
@@ -62,13 +154,13 @@ The [Code Block](/docs/components/code-block) and [Message Scroller](/docs/compo
 
 If the content does not overflow, no fade is shown. You can apply `scrollFade` to any list without checking whether it scrolls.
 
-<!-- ::preview item="scroll-fade-overflow" height="226" -->
+<!-- ::preview item="scroll-fade-overflow" height="226" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Horizontal Scrolling
 
 Use `scrollFadeX` on containers that scroll horizontally, the element that has `overflowX: "auto"`.
 
-<!-- ::preview item="scroll-fade-horizontal" height="256" -->
+<!-- ::preview item="scroll-fade-horizontal" height="256" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -84,7 +176,7 @@ The horizontal fade is direction-aware. In RTL layouts, the crisp edge and the f
 
 Use the edge styles when only one edge should track the scroll position.
 
-<!-- ::preview item="scroll-fade-edge" height="664" -->
+<!-- ::preview item="scroll-fade-edge" height="664" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 <div sx={[scrollFadeB, styles.list]}>{/* ... */}</div>
@@ -96,7 +188,7 @@ The edge styles are scroll-aware. Start edges fade in after you scroll away from
 
 The fade depth defaults to `12%` of the container, capped at `2.5rem` so tall scrollers stay subtle. Set `scrollFadeCtx.size` to a fixed size on the spacing scale instead.
 
-<!-- ::preview item="scroll-fade-size" height="548" -->
+<!-- ::preview item="scroll-fade-size" height="548" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 import { scrollFadeCtx } from "@/lib/kirana/context"
@@ -149,7 +241,7 @@ const styles = {
 <div sx={[scrollFade, styles.list, styles.plainFromMd]}>{/* ... */}</div>
 ```
 
-<!-- ::preview item="scroll-fade-none" height="548" -->
+<!-- ::preview item="scroll-fade-none" height="548" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Fallback
 
@@ -163,4 +255,4 @@ To enable RTL support, see the [RTL guide](/docs/design-system/rtl).
 
 `scrollFadeX` follows the reading direction. At rest, the start edge is crisp and the end edge fades. In RTL layouts that means a crisp right edge and a fade on the left, mirrored from LTR. `scrollFadeS` and `scrollFadeE` mirror the same way.
 
-<!-- ::preview item="scroll-fade-rtl" height="288" direction="rtl" -->
+<!-- ::preview item="scroll-fade-rtl" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" direction="rtl" -->

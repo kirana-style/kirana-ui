@@ -40,10 +40,17 @@ const BUILT_ON: Record<string, string> = {
 }
 
 /**
+ * Pages of demos alone, as upstream's Typography: no item of their own, so they go where every demo
+ * they preview is, as a pattern does.
+ */
+const DEMOS_ONLY = new Set(["typography"])
+
+/**
  * The variants a component's markup exists in, by the registry's items: a page documents exactly
  * those (`checkVariants`).
  */
 function markupOf(name: string): string[] | undefined {
+  if (DEMOS_ONLY.has(name)) return patternMarkup("components", name)
   const item = ITEMS.find((entry) => entry.name === (BUILT_ON[name] ?? name))
   if (!item) return undefined
   return FRAMEWORK_BASES.filter(
@@ -208,7 +215,7 @@ await generate({
   defaultVariant: defaultOf,
   // A component's shared samples and its props, as each framework writes them.
   rewrite: (page, variant, href) => {
-    const item = /^\/docs\/components\/([^/]+)$/.exec(href)?.[1]
+    const item = /^\/docs\/(?:components|utils)\/([^/]+)$/.exec(href)?.[1]
     return item
       ? inFramework(
           page,
@@ -219,7 +226,7 @@ await generate({
   },
   checkVariants: (href, variants) => {
     const component = /^\/docs\/components\/([^/]+)$/.exec(href)?.[1]
-    const pattern = /^\/docs\/(ai-elements|forms)\/([^/]+)$/.exec(href)
+    const pattern = /^\/docs\/(ai-elements|forms|utils)\/([^/]+)$/.exec(href)
     const markup = component
       ? markupOf(component)
       : pattern
