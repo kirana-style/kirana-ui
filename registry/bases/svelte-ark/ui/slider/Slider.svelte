@@ -9,16 +9,20 @@
     SliderThumb,
     SliderTrack,
   } from "@ark-ui/svelte"
+  import { untrack } from "svelte"
 
   import { slider } from "../../../../styles/slider.styles"
 
   /**
    * A value is one number or several, as Base UI's: Ark's are always a list, so a single number
-   * goes in as one and comes back out as one (`bind:value`).
+   * goes in as one and comes back out as one (`bind:value`, `onValueChange` with `{ value }`).
+   * Given `value`, the thumbs are where its owner puts them: with `onValueChange`, a move shows
+   * once the owner gives the value back, and without one it is written to `bind:value`.
    */
   let {
     defaultValue,
     value = $bindable(),
+    onValueChange,
     min = 0,
     max = 100,
     class: className,
@@ -32,11 +36,23 @@
     [attribute: string]: unknown
   } = $props()
 
-  const list = (next: number | number[] | undefined) =>
+  const list = (next: number | number[]) =>
     typeof next === "number" ? [next] : next
-  const single = $derived(
-    typeof value === "number" || typeof defaultValue === "number"
+  let own = $state<number | number[]>(
+    untrack(() => value ?? defaultValue ?? [min, max])
   )
+  const current = $derived(value ?? own)
+  const change = (values: number[]) => {
+    const next = typeof current === "number" ? (values[0] ?? min) : values
+    if (value === undefined) own = next
+    // Undeclared, as on the other bases: a caller's handler may take the one shape its slider gives.
+    ;(
+      onValueChange as
+        | ((details: { value: number | number[] }) => void)
+        | undefined
+    )?.({ value: next })
+    if (value !== undefined && onValueChange === undefined) value = next
+  }
 
   /**
    * The thumbs' size, which Ark's `contain` needs to keep them inside the track (Base UI's `edge`)
@@ -56,26 +72,21 @@
   })
 
   /** A thumb per value, or two over the whole range when none is given. */
-  const thumbs = $derived(
-    (list(value) ?? list(defaultValue) ?? [min, max]).length
-  )
+  const thumbs = $derived(list(current).length)
 </script>
 
-<!-- `thumbAlignment="contain"`, Base UI's `edge`: the thumbs stay inside the track. -->
+<!-- `thumbAlignment="contain"`, Base UI's `edge`: the thumbs stay inside the track. Bound through
+     `change`, so Ark UI shows the value this slider gives it, never one it wrote itself. -->
 <SliderRoot
   bind:ref={root}
   data-slot="slider"
-  defaultValue={list(defaultValue)}
-  value={list(value)}
   {min}
   {max}
   thumbAlignment="contain"
   {thumbSize}
   {...rest}
+  bind:value={() => list(current), change}
   sx={[slider.root, className as Sx]}
-  onValueChange={(details) =>
-    (value = single ? (details.value[0] ?? min) : details.value)
-  }
 >
   <SliderControl sx={slider.control}>
     <SliderTrack data-slot="slider-track" sx={slider.track}>

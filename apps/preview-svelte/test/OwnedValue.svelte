@@ -31,33 +31,29 @@
   Press B
 </button>
 
-{#if ui.Accordion}
-  <ui.Accordion
-    value={open}
-    onValueChange={(details: { value: string[] }) => {
-      if (accept("accordion", details.value)) open = details.value
-    }}
-  >
-    <ui.AccordionItem value="one">
-      <ui.AccordionTrigger>One</ui.AccordionTrigger>
-      <ui.AccordionContent>The first</ui.AccordionContent>
-    </ui.AccordionItem>
-  </ui.Accordion>
-  <button type="button" data-testid="open-one" onclick={() => (open = ["one"])}>
-    Open one
-  </button>
-{/if}
+<ui.Accordion
+  value={open}
+  onValueChange={(details: { value: string[] }) => {
+    if (accept("accordion", details.value)) open = details.value
+  }}
+>
+  <ui.AccordionItem value="one">
+    <ui.AccordionTrigger>One</ui.AccordionTrigger>
+    <ui.AccordionContent>The first</ui.AccordionContent>
+  </ui.AccordionItem>
+</ui.Accordion>
+<button type="button" data-testid="open-one" onclick={() => (open = ["one"])}>
+  Open one
+</button>
 
-{#if ui.Slider}
-  <ui.Slider
-    aria-label="Amount"
-    value={amount}
-    onValueChange={(details: { value: number }) => {
-      if (accept("slider", details.value)) amount = details.value
-    }}
-  />
-  <button type="button" data-testid="set-amount" onclick={() => (amount = 70)}>
-    Seventy
-  </button>
-  <output data-testid="amount">{amount}</output>
-{/if}
+<ui.Slider
+  aria-label="Volume"
+  value={amount}
+  onValueChange={(details: { value: number }) => {
+    if (accept("slider", details.value)) amount = details.value
+  }}
+/>
+<button type="button" data-testid="set-amount" onclick={() => (amount = 70)}>
+  Seventy
+</button>
+<output data-testid="amount">{amount}</output>

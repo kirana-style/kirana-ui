@@ -30,16 +30,10 @@ const modules = {
 
 type Base = keyof typeof modules
 
-/** The bases whose accordion and slider hold the value they give their library. */
-const WRAPPED: Base[] = ["bits", "kirana"]
-
-/** One base's parts for the fixture: every base's toggle group, and the others where wrapped. */
+/** One base's parts for the fixture: its toggle group, accordion and slider. */
 async function partsOf(base: Base) {
-  const parts = WRAPPED.includes(base)
-    ? ["toggle-group", "accordion", "slider"]
-    : ["toggle-group"]
   const loaded = await Promise.all(
-    parts.map((part) =>
+    ["toggle-group", "accordion", "slider"].map((part) =>
       modules[base][
         `../../../registry/bases/svelte-${base}/ui/${part}/index.ts`
       ]!()
@@ -76,6 +70,10 @@ function item(name: string) {
   return found
 }
 
+/** A slider's value, as its thumb says it: its `aria-valuenow`, or a native range's own value. */
+const valueOf = (thumb: Element) =>
+  thumb.getAttribute("aria-valuenow") ?? (thumb as HTMLInputElement).value
+
 /** Whether the item is pressed, as its attributes say. */
 const pressed = (name: string) =>
   item(name).getAttribute("aria-pressed") ??
@@ -110,9 +108,7 @@ describe.each(Object.keys(modules) as Base[])("%s", (base) => {
     expect(pressed("B")).toBe("true")
     expect(errors).toEqual([])
   })
-})
 
-describe.each(WRAPPED)("%s", (base) => {
   it("an accordion closed from inside opens again from outside", async () => {
     const { errors } = await draw(base, () => true)
     const trigger = page.getByRole("button", { name: "One" })
@@ -143,9 +139,20 @@ describe.each(WRAPPED)("%s", (base) => {
     await userEvent.keyboard("{ArrowRight}")
     await settle()
     await expect.element(page.getByTestId("amount")).toHaveTextContent("41")
-    await expect.element(thumb).toHaveAttribute("aria-valuenow", "41")
+    await expect.poll(() => valueOf(thumb.element())).toBe("41")
     await userEvent.click(page.getByTestId("set-amount"))
-    await expect.element(thumb).toHaveAttribute("aria-valuenow", "70")
+    await expect.poll(() => valueOf(thumb.element())).toBe("70")
+    expect(errors).toEqual([])
+  })
+
+  it("a slider stays where its owner keeps it", async () => {
+    const { errors } = await draw(base, (control) => control !== "slider")
+    const thumb = page.getByRole("slider")
+    thumb.element().focus()
+    await userEvent.keyboard("{ArrowRight}")
+    await settle()
+    await expect.element(page.getByTestId("amount")).toHaveTextContent("40")
+    expect(valueOf(thumb.element())).toBe("40")
     expect(errors).toEqual([])
   })
 })

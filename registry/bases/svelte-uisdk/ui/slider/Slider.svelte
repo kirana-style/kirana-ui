@@ -15,7 +15,9 @@
   /**
    * ui-sdk's slider, taking Svelte's Ark UI parts' props: `value` (bound, or with `onValueChange`
    * called with `{ value }`) and `defaultValue`, a number or a list, one thumb per value; each thumb
-   * is told which value it moves, which ui-sdk does not take from their order.
+   * is told which value it moves, which ui-sdk does not take from their order. Given `value`, the
+   * thumbs are where its owner puts them: with `onValueChange`, a move shows once the owner gives
+   * the value back, and without one it is written to `bind:value`.
    */
   let {
     value = $bindable(),
@@ -38,6 +40,16 @@
     [attribute: string]: unknown
   } = $props()
 
+  // ui-sdk writes the value it is only given once the callback has not changed it, which would
+  // show a move the owner refused: given `value`, the change is cancelled there, and the slider
+  // follows `value` alone.
+  const change = (next: number | number[], details: { cancel: () => void }) => {
+    onValueChange?.({ value: next })
+    if (value === undefined) return
+    if (onValueChange === undefined) value = next
+    details.cancel()
+  }
+
   const thumbs = $derived.by(() => {
     const shape = value ?? defaultValue
     return Array.isArray(shape) ? shape.length : shape === undefined ? 2 : 1
@@ -53,10 +65,7 @@
   {max}
   thumbAlignment="edge"
   {...rest}
-  onValueChange={(next: number | number[]) => {
-    value = next
-    onValueChange?.({ value: next })
-  }}
+  onValueChange={change}
   sx={[slider.root, className as Sx]}
 >
   <SliderControl sx={slider.control}>
