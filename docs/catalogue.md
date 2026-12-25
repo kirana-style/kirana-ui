@@ -747,12 +747,11 @@ static files and not the site's.
     installation rewrites to the project's alias for the type.
 - **shadcn/ui's**, for its CLI: `r/shadcn/<combination>/<item>.json`,
   `<combination>/registry.json` and `r/shadcn/index.json`, for React's
-  combinations (`react-base`, `react-aria` and `react-uisdk`, each with the eight
-  styles), each style module flattened. Every combination of every framework and
-  base is built and checked, but only those are written: shadcn/ui's CLI installs
-  React, the other frameworks install with `kirana-style ui`. React on Kirana
-  Primitives is left out of the export (`UNEXPORTED_BASES` in
-  `registry/core/config.ts`). A combination is checked on
+  combinations (`react-kirana`, `react-base`, `react-aria` and `react-uisdk`,
+  each with the eight styles), each style module flattened. Every combination of
+  every framework and base is built and checked, but only React's are written,
+  on every base: shadcn/ui's CLI installs React, the other frameworks install
+  with `kirana-style ui`. A combination is checked on
   the style modules its items install, and a composition on the bases whose
   markup writes it.
 

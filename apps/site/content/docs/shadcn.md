@@ -1,6 +1,6 @@
 ---
 title: shadcn/ui's CLI
-description: Kirana UI's registry also serves an export for shadcn/ui's own CLI, for the React components on Base UI, React Aria and UI SDK.
+description: Kirana UI's registry also serves an export for shadcn/ui's own CLI, for the React components on every base.
 section: start
 order: 4
 keywords: [shadcn, shadcn add, components.json, export, registry]
@@ -9,11 +9,11 @@ keywords: [shadcn, shadcn add, components.json, export, registry]
 # shadcn/ui's CLI
 
 The same registry is also written in shadcn/ui's format, for its CLI. Each item is
-there once for every React combination but those on Kirana Primitives: Base UI, React
-Aria or UI SDK, in each of the eight styles, its style modules flattened for that style.
+there once for every React combination: Kirana Primitives, Base UI, React Aria or UI
+SDK, in each of the eight styles, its style modules flattened for that style.
 
 ```text
-/r/shadcn/<base>-<style>/<item>.json      react-base-nova, react-aria-lyra …
+/r/shadcn/<base>-<style>/<item>.json      react-kirana-nova, react-base-nova, react-aria-lyra …
 /r/shadcn/<base>-<style>/registry.json
 /r/shadcn/index.json
 ```

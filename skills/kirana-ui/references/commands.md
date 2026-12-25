@@ -42,7 +42,7 @@ needs Solid 2: its template is `vite-solid2`.
 
 ## With shadcn/ui's CLI
 
-React's combinations, except those on Kirana Primitives, are also exported in shadcn/ui's format
+React's combinations, on every base, are also exported in shadcn/ui's format
 (`/r/shadcn/`). `shadcn add
 @kirana/button` copies the files but does not set Kirana up: run `kirana-style ui init` first.
 Prefer `kirana-style ui`: it installs every framework, checks what it writes, and records hashes.

@@ -757,8 +757,8 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   `vue-ark/`'s). An example uses a part only when that part exists on the
   base; the builder lists a component for a base being ported once its markup
   is written (`PORTING_BASES` in `registry/core/config.ts`), and shadcn/ui's
-  export leaves out the bases being ported and React on Kirana Primitives
-  (`UNEXPORTED_BASES`).
+  export carries every React base, one being ported with the components it
+  has so far.
 - **Reka UI's own keys** (`reka:` in `core/states.ts`, from
   `@kirana-style/states/reka-ui`). Reka writes Radix's attributes: often Ark
   UI's strings (`data-state="open"`, `data-highlighted`), sometimes its own (a
@@ -1042,10 +1042,9 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   entry; PreviewCard is HoverCard, Radio is RadioGroup's item), Base UI's
   `useRender` and `mergeProps` are `@kirana-ui/react/use-render`'s, and a plain
   part's props are `PartComponentProps<"span", State>` from
-  `@kirana-ui/react/runtime`. It installs with `kirana-style ui`, and has no
-  shadcn/ui export (`UNEXPORTED_BASES` in `registry/core/config.ts`; its
-  component pages show Kirana's command alone): a React base's export is about
-  1,400 files. It writes no state keys of its own: the builder's
+  `@kirana-ui/react/runtime`. It installs with `kirana-style ui`, and with
+  shadcn/ui's CLI from the export (`react-kirana-<style>`), as every React
+  base does. It writes no state keys of its own: the builder's
   flattening keeps a `base:` key for the `kirana` target (`writes` in `packages/builder/src/flatten.ts`), and a `kirana:` key in
   `core/states.ts` is only for an attribute that differs. What differs from
   Base UI, each by the registry's choice:
