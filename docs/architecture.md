@@ -397,12 +397,14 @@ component takes: a style is spread on it as `{...props(…)}`, never given as `s
 which an icon library would not read.
 
 **Vue, Svelte and Solid share one base, Ark UI, and it carries all 64 of shadcn/ui's
-items** (63 on Solid): on its components, as plain markup, or on a package each
+items**: on its components, as plain markup, or on a package each
 framework has (Embla for the carousel, TanStack Charts, Sonner's ports). Ark UI has
 no menubar: the bar is the registry's own around Ark UI's menus, as on ng-primitives. The message scroller's and the questionnaire's logic is upstream's own
 React package: every framework but React draws the message scroller on Kirana
-Primitives' (`@kirana-ui/<framework>/message-scroller`), whichever its base, but
-Solid 1, which Kirana Primitives has no adapter for; and the questionnaire on that
+Primitives' (`@kirana-ui/<framework>/message-scroller`), whichever its base, and
+Solid 1, which Kirana Primitives has no adapter for, on its framework-free core
+(`@kirana-ui/core/message-scroller`) through a binding of its own
+(`registry/lib/solid/message-scroller.ts`); and the questionnaire on that
 logic written once without a framework (`registry/lib/questionnaire.ts`), through
 a binding of its own (`lib/<framework>/questionnaire.ts`), on every base. React Aria also carries 61, lacking the menubar, navigation menu
 and toast. Every headless library here has its state vocabulary in

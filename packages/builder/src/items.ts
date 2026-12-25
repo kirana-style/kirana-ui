@@ -1052,15 +1052,18 @@ const ALL_ITEMS: Item[] = [
     ["react", "vue"]
   ),
   // On every React base (shadcn/ui's library, Kirana Primitives' on Kirana Primitives), and on every
-  // other framework's base over Kirana Primitives' adapter, whichever the base: Ark UI, Reka UI,
-  // Bits UI, ui-sdk and ng-primitives have no message scroller. Solid on Ark UI is Solid 1's, which
-  // Kirana Primitives has no adapter for.
+  // other framework's base over Kirana Primitives, whichever the base: Ark UI, Reka UI, Bits UI,
+  // ui-sdk and ng-primitives have no message scroller. Solid on Ark UI is Solid 1's, which the
+  // primitives' Solid adapter does not run on: its parts put the primitives' framework-free
+  // controller on their own elements, through a binding of their own (`lib/solid/message-scroller.ts`).
   ((item) => ({
     ...item,
-    files: (combination: Combination) =>
-      combination.framework === "solid" && !solid2(combination)
-        ? undefined
-        : item.files(combination),
+    files: (combination: Combination) => {
+      const files = item.files(combination)
+      return files && combination.framework === "solid" && !solid2(combination)
+        ? [...files, "lib/solid/message-scroller.ts"]
+        : files
+    },
   }))(
     component(
       "message-scroller",

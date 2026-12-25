@@ -37,8 +37,7 @@ the 70 charts, and every component it has comes with its demos and example pages
 | ------------------ | -------------------------------------------- | ---------------------------------------- |
 | React              | Base UI, UI SDK, Kirana Primitives           | 64                                       |
 | React              | React Aria                                   | 61: no Menubar, Navigation Menu or Toast |
-| Vue, Svelte        | Ark UI                                       | 64                                       |
-| Solid              | Ark UI (Solid 1)                             | 63: no Message Scroller                  |
+| Vue, Svelte, Solid | Ark UI (Solid 1 on Solid)                    | 64                                       |
 | Vue, Svelte, Solid | UI SDK, Kirana Primitives (Solid 2 on Solid) | 64                                       |
 | Vue                | Reka UI                                      | 64                                       |
 | Svelte             | Bits UI                                      | 63: no Toast                             |
