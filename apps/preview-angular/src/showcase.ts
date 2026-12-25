@@ -3,9 +3,9 @@ import { SxDirective } from "@kirana-style/angular"
 import { css, select } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
+import MessageScrollerDemo from "@workspace/registry/bases/angular-ng/examples/message-scroller-demo"
 import { AccountAccess } from "./showcase-cards/account-access"
 import { AnalyticsCard } from "./showcase-cards/analytics-card"
-import { ChatCard } from "./showcase-cards/chat-card"
 import { ClaimableBalance } from "./showcase-cards/claimable-balance"
 import { ContributionHistory } from "./showcase-cards/contribution-history"
 import { DividendIncome } from "./showcase-cards/dividend-income"
@@ -24,8 +24,9 @@ import { UIElements } from "./showcase-cards/ui-elements"
 /**
  * The home page's showcase in Angular (`/preview/angular/ng/showcase`), React's `showcase.tsx` card for
  * card: upstream's home (`CardsDemo`), its cards (`showcase-cards/`, converted from Vue's) and
- * its chat (`chat-card.ts`, React's Message Scroller demo), in the same columns, each shown from
- * the width upstream's is, with the same cards dimmed in the rails beside the grid.
+ * its chat by Message Scroller's demo on NG Primitives, as React's is Base UI's, in the same
+ * columns, each shown from the width upstream's is, with the same cards dimmed in the rails beside
+ * the grid.
  */
 
 /** Upstream's `--gap`: 1.5rem from `lg`, 2.5rem from 1900px. */
@@ -114,6 +115,9 @@ const styles = {
     right: `calc(50% - 950px - (${RAIL_COLUMN} * 2 + ${space[10]}) - ${space[10]})`,
   }),
   railColumn: css({ display: "flex", flexDirection: "column", gap: space[10] }),
+  // The demo's own element stays out of the column's layout, as each card's does, so the demo's
+  // page is the column's item, as in React's.
+  chat: css({ display: "contents" }),
 }
 
 @Component({
@@ -121,7 +125,6 @@ const styles = {
   imports: [
     AccountAccess,
     AnalyticsCard,
-    ChatCard,
     ClaimableBalance,
     ContributionHistory,
     DividendIncome,
@@ -136,6 +139,7 @@ const styles = {
     SidebarNav,
     TransferFunds,
     UIElements,
+    MessageScrollerDemo,
     SxDirective,
   ],
   host: { style: "display: contents" },
@@ -190,7 +194,7 @@ const styles = {
         </div>
         <div [sx]="[styles.column, styles.fromMd]">
           <kui-qr-connect />
-          <kui-chat-card />
+          <message-scroller-demo [sx]="styles.chat" />
           <kui-payments />
         </div>
         <div [sx]="[styles.column, styles.from1900]">
