@@ -22,13 +22,11 @@ import type {
 export { FRAMEWORK_BASES }
 
 /**
- * A framework's bases in the order the dialog shows them: Kirana Primitives first, then the others in the
- * registry's order (whose first stays the framework's default).
+ * A framework's bases in the order the dialog shows them, the registry's: Kirana Primitives first,
+ * the default.
  */
-export const shownBases = (framework: Framework): readonly Base[] => [
-  ...FRAMEWORK_BASES[framework].filter((base) => base === "kirana"),
-  ...FRAMEWORK_BASES[framework].filter((base) => base !== "kirana"),
-]
+export const shownBases = (framework: Framework): readonly Base[] =>
+  FRAMEWORK_BASES[framework]
 export type { Base, Framework }
 
 export const FRAMEWORKS = [

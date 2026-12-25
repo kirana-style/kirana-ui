@@ -3,7 +3,8 @@
  * `preview-02` and `preview`: the registry's charts on one canvas as those blocks lay out their
  * cards, a column per type in the charts pages' order, so a design's chart colours, radius and
  * type show on every chart at once. The interactive charts, which span the charts pages' grid, are
- * left out. Site code, not an item. Its twin on Base UI is `charts-base.tsx`.
+ * left out. Site code, not an item. Its twins on the other bases are `charts-base.tsx`,
+ * `charts-kirana.tsx` and `charts-uisdk.tsx`.
  */
 import ChartAreaDefault from "@workspace/registry/bases/react-aria/charts/chart-area-default"
 import ChartAreaLinear from "@workspace/registry/bases/react-aria/charts/chart-area-linear"

@@ -13,13 +13,14 @@ the theme, the chart colours, the fonts, the radius, the icon library, the menus
 and the framework and base. Nothing is stored anywhere; the code holds it.
 
 ```text
-k0          the default: Nova, Neutral, Inter, Lucide, Base UI on React
+k17w5DhWVc  the default: Nova, Neutral, Inter, Lucide, Kirana Primitives on React
+k0          the same on Base UI
 klmNKQS     Lyra on Stone, the blue theme, square corners
 ```
 
 Kirana UI writes `k` codes. It also reads shadcn/ui's own `a` and `b` codes, so a
-preset made on shadcn/ui's site opens here as it looks there, with React on Base UI
-for the framework and base those codes do not hold.
+preset made on shadcn/ui's site opens here as it looks there, with React on Kirana
+Primitives, the default, for the framework and base those codes do not hold.
 
 ## Where a code comes from
 
@@ -37,11 +38,13 @@ component's installed code shows it.
 - **A project you have:** `npx kirana-style ui preset klmNKQS` changes its design and
   places every installed component again.
 - **A preview:** any preview page takes `?preset=`, as
-  `/preview/react/base/button-demo?preset=klmNKQS`; the axes also go one by one,
+  `/preview/react/kirana/button-demo?preset=klmNKQS`; the axes also go one by one,
   as shadcn/ui's do: `?style=lyra&theme=blue`.
 
 ## Codes stay readable
 
 A value is only ever added at the end of its axis's list, each axis's default is
 its first value, and a new axis comes after the last. So a code made today means
-the same design after any release.
+the same design after any release. The base is the one axis whose default is not
+its first value: Kirana Primitives came after the other bases, so the default
+design's code is `k17w5DhWVc`, and `k0` stays React on Base UI.

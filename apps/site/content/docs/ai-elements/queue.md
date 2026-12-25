@@ -234,7 +234,7 @@ Migrate components/ai-elements/queue.tsx from AI SDK Elements to Kirana UI's Tra
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/queue.md and build Queue the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/queue.md and build Queue the same way.
 3. Rebuild each part:
    - Queue renders a Trace.
    - QueueSection, QueueSectionTrigger and QueueSectionContent render TraceCollapsible, TraceCollapsibleTrigger and TraceCollapsibleContent.

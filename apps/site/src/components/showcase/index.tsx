@@ -31,6 +31,7 @@ import { theme } from "@workspace/registry/core/tokens"
 import { tab, when } from "@workspace/registry/core/states"
 
 import { frameQuery } from "@/lib/page-design"
+import { FRAMEWORKS, defaultOf, frameworkOf } from "@/lib/variants"
 import { pill } from "@workspace/docs-ui/kit/bloom.ts"
 
 const subscribeNever = () => () => {}
@@ -127,11 +128,12 @@ const styles = {
 }
 
 export function Showcase() {
-  // React Aria's choice reads as React here: the grid is drawn on Base UI.
+  // Any of a framework's bases reads as that framework here: its grid is drawn on one of them.
   const saved = useSavedCombination()
   const framework =
-    SHOWCASE_FRAMEWORKS.find((entry) => entry.combination === saved) ??
-    SHOWCASE_FRAMEWORKS[0]!
+    SHOWCASE_FRAMEWORKS.find(
+      (entry) => entry.id === frameworkOf(saved ?? "")
+    ) ?? SHOWCASE_FRAMEWORKS[0]!
   const hydrated = useSyncExternalStore(subscribeNever, isClient, isServer)
   const query = hydrated ? frameQuery() : ""
   return (
@@ -140,8 +142,13 @@ export function Showcase() {
         <Tabs
           value={framework.id}
           onValueChange={(value) => {
-            const next = SHOWCASE_FRAMEWORKS.find((entry) => entry.id === value)
-            if (next) chooseCombination(next.combination)
+            // The docs follow to the framework's default variant, its Kirana Primitives, as
+            // the docs' own framework menu sends a reader.
+            const variants = FRAMEWORKS.find(
+              (entry) => entry.id === value
+            )?.variants.map(({ id }) => id)
+            const next = variants && defaultOf(variants)
+            if (next) chooseCombination(next)
           }}
           sx={styles.tabs}
         >

@@ -24,6 +24,9 @@ import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
 
 import { FRAMEWORK_BASES, ITEMS } from "../../../packages/builder/src/items.ts"
 
+/** The variant an embed that names no combination is shown on: the one a reader who has chosen nothing is. */
+const DEFAULT_VARIANT = defaultOf(VARIANTS.map(({ id }) => id))!
+
 /** Whether shadcn/ui's export has the variant: React's, on every base. */
 const shadcnExport = (variant: string) => variant.startsWith("react/")
 
@@ -299,11 +302,11 @@ await generate({
         : `[${title ?? item}](${SITE}/r/demos/${item}.json)`,
     // A language model reads the preview as a link to the page that draws the item.
     preview: ({ item, combinations }) =>
-      `[Preview: ${item}](${SITE}/preview/${combinations?.split(",")[0] ?? "react/base"}/${item})`,
+      `[Preview: ${item}](${SITE}/preview/${combinations?.split(",")[0] ?? DEFAULT_VARIANT}/${item})`,
     // The Installation section: the command, then where the manual steps' files are. A pattern
     // names the components it is built from, the first its own.
     installation: ({ name = "", combinations, runtimes }) => {
-      const variant = combinations?.split(",")[0] ?? "react/base"
+      const variant = combinations?.split(",")[0] ?? DEFAULT_VARIANT
       const names = name.split(/\s+/).filter(Boolean)
       const first = names[0] ?? name
       return [
@@ -342,7 +345,7 @@ await generate({
     // The code panel reads the item's registry document in the browser; the twin links to it, and
     // to the flattened file shadcn/ui's CLI installs, which a model can read whole.
     "component-code": ({ name, combinations }) => {
-      const variant = combinations?.split(",")[0] ?? "react/base"
+      const variant = combinations?.split(",")[0] ?? DEFAULT_VARIANT
       return [
         `- Every framework and base, every style: [${name}.json](/r/${name}.json)`,
         // shadcn/ui's CLI installs React only.

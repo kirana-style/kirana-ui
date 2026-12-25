@@ -19,8 +19,8 @@ import { docsCard, pageHead } from "@/lib/page-head"
  * A docs page, from the content the generator parsed (`content/docs`). A component is a page per
  * framework and base (`lib/variants.ts`); the URL its variants share redirects to the reader's
  * framework and base when the component has it (`readerCombination`), else to the default one,
- * as shadcn/ui's `/docs/components/<name>` does to its Base UI page. Temporarily: where it leads
- * depends on the reader.
+ * React's Kirana Primitives, as shadcn/ui's `/docs/components/<name>` does to its default page.
+ * Temporarily: where it leads depends on the reader.
  */
 type Pages = typeof PageLookups
 

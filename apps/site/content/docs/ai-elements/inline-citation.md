@@ -141,7 +141,7 @@ Migrate components/ai-elements/inline-citation.tsx from AI SDK Elements to Kiran
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add hover-card button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/inline-citation.md and build Inline Citation the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/inline-citation.md and build Inline Citation the same way.
 3. Rebuild each part:
    - InlineCitationCard renders a HoverCard.
    - InlineCitationCardTrigger renders a HoverCardTrigger with render={<Button variant="secondary" size="xs" />} instead of a Badge, so it can take keyboard focus. Set delay and closeDelay on the trigger.

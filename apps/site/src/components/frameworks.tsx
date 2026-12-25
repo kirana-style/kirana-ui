@@ -65,7 +65,7 @@ function frameworkTarget(
 function useFrameworks() {
   const path = useRouterState({ select: (state) => state.location.pathname })
   const saved = useSavedCombination()
-  const current = frameworkOf(variantOfPath(path) ?? saved ?? "react/base")
+  const current = frameworkOf(variantOfPath(path) ?? saved ?? "react/kirana")
   return { path, saved, current }
 }
 

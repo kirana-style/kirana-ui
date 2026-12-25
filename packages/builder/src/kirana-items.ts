@@ -24,6 +24,7 @@ import {
   FONTS,
   FONT_INFO,
   FRAMEWORK_BASES,
+  defaultBaseOn,
 } from "../../../registry/core/config"
 import { LAYOUTS } from "../../../registry/core/preset"
 import {
@@ -654,12 +655,13 @@ export function buildKiranaRegistry(
     $schema: KIRANA_INDEX,
     name: "Kirana UI",
     homepage: "https://ui.kirana.style",
-    // Each framework's first base (`FRAMEWORK_BASES`), the one the site, Get Code and a preset with
-    // no base take: the registry's choice, which `kirana-style ui` reads from here.
+    // Each framework's default base on its own major (`defaultBaseOn`), which `kirana-style ui`
+    // takes for a project that names none: Kirana Primitives, as on the site and in Get Code, but
+    // on Solid, whose default major is Solid 1, where Kirana Primitives cannot run, Ark UI.
     defaultBase: Object.fromEntries(
-      Object.entries(FRAMEWORK_BASES).map(([framework, bases]) => [
+      Object.keys(FRAMEWORK_BASES).map((framework) => [
         framework,
-        bases[0],
+        defaultBaseOn(framework as Framework),
       ])
     ),
     // A project on the framework's other major is refused such a base, and told which fit.

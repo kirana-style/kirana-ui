@@ -144,7 +144,7 @@ Migrate components/ai-elements/suggestion.tsx from AI SDK Elements to Kirana UI'
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Button: npx kirana-style ui add button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/suggestion.md and build Suggestion the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/suggestion.md and build Suggestion the same way.
 3. Rebuild each part:
    - Suggestions renders a div with sx={[styles.suggestions, scrollFadeX]}, instead of a ScrollArea: css({ display: "flex", gap: space[2], overflowX: "auto", overscrollBehaviorX: "contain", scrollbarWidth: "none" }), and scrollFadeX from the scroll-fade styles. Change SuggestionsProps to ComponentProps<"div">.
    - Suggestion renders a Button with variant="outline", size="sm" and sx={styles.suggestion}, css({ flexShrink: 0 }). Keep onClick, called with the suggestion.

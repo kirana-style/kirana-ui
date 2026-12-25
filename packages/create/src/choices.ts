@@ -139,7 +139,7 @@ export function runnersFor(
 export const DEFAULT_CHOICES: ProjectChoices = {
   framework: "react",
   template: "vite-react",
-  base: "base",
+  base: "kirana",
   monorepo: "none",
   tooling: "eslint",
   pointer: false,

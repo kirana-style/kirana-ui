@@ -48,9 +48,9 @@ A trigger drawn as your own component spreads the props it is handed onto its el
 | UI SDK (`uisdk`)             | React, Vue, Svelte, Solid (Solid 2), Angular | `[data-open]`, `[data-selected]` on a tab                            | UI SDK writes its own `data-slot`; the parts render under the registry's (on Angular, they put it back) |
 | NG Primitives (`ng`)         | Angular                                      | Base UI's names                                                      |                                                                                                         |
 
-Each framework's default base is the registry index's `defaultBase`: Base UI on React, Ark UI on
-Vue, Svelte and Solid, NG Primitives on Angular. The project's base is in `kirana.config.*`'s `ui`
-settings. Never mix two bases' components in one project.
+Each framework's default base is Kirana Primitives, but on Solid 1, whose default is Ark UI, since
+Kirana Primitives on Solid needs Solid 2: the registry index's `defaultBase`, which `kirana-style ui`
+takes when a project names no base. The project's base is in `kirana.config.*`'s `ui` settings. Never mix two bases' components in one project.
 
 ## Framework notes
 

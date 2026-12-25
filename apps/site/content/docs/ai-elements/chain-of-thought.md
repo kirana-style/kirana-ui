@@ -309,7 +309,7 @@ Migrate components/ai-elements/chain-of-thought.tsx from AI SDK Elements to Kira
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add trace badge
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/chain-of-thought.md and build Chain of Thought the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/chain-of-thought.md and build Chain of Thought the same way.
 3. Rebuild each part:
    - ChainOfThought renders a Trace with a TraceCollapsible. Pass open, defaultOpen and onOpenChange to the TraceCollapsible.
    - ChainOfThoughtHeader renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle, like "Researched in 3 steps".

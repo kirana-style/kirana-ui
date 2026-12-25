@@ -105,7 +105,7 @@ Open a pattern above and copy its code into your project. Each page lists any ot
 Or ask your coding agent to do it:
 
 ```txt title="Prompt" prompt
-Add the Reasoning pattern from https://ui.kirana.style/docs/ai-elements/react/base/reasoning.md to my chat.
+Add the Reasoning pattern from https://ui.kirana.style/docs/ai-elements/react/kirana/reasoning.md to my chat.
 ```
 
 <!-- ::end:steps -->

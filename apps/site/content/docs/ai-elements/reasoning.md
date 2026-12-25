@@ -256,7 +256,7 @@ Migrate components/ai-elements/reasoning.tsx from AI SDK Elements to Kirana UI's
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/reasoning.md and build Reasoning the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/reasoning.md and build Reasoning the same way.
 3. Rebuild each part:
    - Reasoning renders a Trace with a TraceCollapsible. Keep isStreaming, open, defaultOpen, onOpenChange and duration, and the useReasoning context.
    - ReasoningTrigger renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle. Set status="running" while isStreaming is true, instead of the Shimmer. The title reads "Thinking" while it streams, then the duration, like "Thought for 5s".

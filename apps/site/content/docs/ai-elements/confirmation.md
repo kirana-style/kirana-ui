@@ -216,7 +216,7 @@ Migrate components/ai-elements/confirmation.tsx from AI SDK Elements to Kirana U
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add item button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/confirmation.md and build Confirmation the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/confirmation.md and build Confirmation the same way.
 3. Rebuild each part:
    - Confirmation renders an Item with variant="outline" and size="sm", instead of an Alert. Keep the approval and state props and the context they feed.
    - ConfirmationTitle renders an ItemContent with an ItemTitle.

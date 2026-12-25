@@ -363,7 +363,7 @@ export function MarkdownPreview({
         {code === "false" || isBlock ? null : (
           <DemoCode
             item={item}
-            combination={current?.id ?? "react/base"}
+            combination={current?.id ?? "react/kirana"}
             rtl={rtl}
             open={hydrated ? src : undefined}
           />

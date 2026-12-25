@@ -164,7 +164,7 @@ Migrate components/ai-elements/checkpoint.tsx from AI SDK Elements to Kirana UI'
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add marker button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/checkpoint.md and build Checkpoint the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/checkpoint.md and build Checkpoint the same way.
 3. Rebuild each part:
    - Checkpoint renders a Marker with variant="separator" and a MarkerContent, instead of a Separator.
    - CheckpointIcon renders a MarkerIcon.

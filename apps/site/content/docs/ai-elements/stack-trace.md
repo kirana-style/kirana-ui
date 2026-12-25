@@ -183,7 +183,7 @@ Migrate components/ai-elements/stack-trace.tsx from AI SDK Elements to Kirana UI
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/stack-trace.md and build Stack Trace the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/stack-trace.md and build Stack Trace the same way.
 3. Rebuild each part:
    - StackTrace renders a Trace with a TraceCollapsible. Keep trace, open, defaultOpen, onOpenChange and onFilePathClick, and the parsing.
    - StackTraceHeader renders a TraceCollapsibleTrigger with a TraceLine with status="error" and a TraceIcon.

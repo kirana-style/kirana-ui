@@ -165,7 +165,7 @@ Migrate components/ai-elements/sources.tsx from AI SDK Elements to Kirana UI's T
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/sources.md and build Sources the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/sources.md and build Sources the same way.
 3. Rebuild each part:
    - Sources renders a Trace with a TraceCollapsible.
    - SourcesTrigger renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle that uses count, like "Used 3 sources".

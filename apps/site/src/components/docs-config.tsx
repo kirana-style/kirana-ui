@@ -119,6 +119,9 @@ const COMBINATIONS = VARIANTS.map(({ id, label, base }) => {
   }
 })
 
+/** The combination a preview names none for: the variants' default. */
+const DEFAULT_COMBINATION = defaultOf(VARIANTS.map(({ id }) => id))!
+
 /** The docs' manifest: their sections and every page. */
 export type DocsManifest = {
   nav: readonly NavGroup[]
@@ -177,14 +180,15 @@ export function SiteDocsProvider({
     },
     siteUrl: SITE,
     siteName: "Kirana UI",
-    // An item's preview page for a combination, Base UI's by default; it reads the reader's design
-    // from the cookie, and takes a change from the customizer by message.
     // The reader's framework, where pages differ by it: Components and AI
     // Elements; Docs, Kirana and Registry are the same for every framework, and the headless
     // pages (Primitives, AI) have no framework menu.
     sidebarHeader: (tab) =>
       tab === "components" || tab === "ai-elements" ? <FrameworkMenu /> : null,
-    previewSrc: (item, combination = "react/base") =>
+    // An item's preview page for a combination, by default the one a reader who has chosen nothing
+    // is shown (React's Kirana Primitives); it reads the reader's design from the cookie, and takes
+    // a change from the customizer by message.
+    previewSrc: (item, combination = DEFAULT_COMBINATION) =>
       `/preview/${combination}/${item}`,
     frameQuery,
     combinations: COMBINATIONS,

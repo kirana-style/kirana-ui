@@ -58,7 +58,7 @@ you chose (its preset code), then add components:
 
 ```bash
 npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-app \
-  --framework react --base base --preset k0
+  --framework react --base kirana --preset k17w5DhWVc
 cd my-app && npx kirana-style ui add button dialog sidebar-07
 ```
 

@@ -42,12 +42,14 @@ export default defineConfig({
       base: "uisdk",
       extension: ".tsx",
       app: "solid2",
+      extra: ["charts"],
     }),
     previewPages({
       framework: "solid",
       base: "kirana",
       extension: ".tsx",
       app: "solid2",
+      extra: ["charts"],
     }),
   ]),
   resolve: {

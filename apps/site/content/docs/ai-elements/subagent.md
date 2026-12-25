@@ -179,7 +179,7 @@ Migrate components/ai-elements/agent.tsx from AI SDK Elements to the shadcn/ui T
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add trace code-block badge
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/subagent.md and build Subagent the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/subagent.md and build Subagent the same way.
 3. Rebuild each part:
    - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
    - Agent renders a Trace with a TraceCollapsible.

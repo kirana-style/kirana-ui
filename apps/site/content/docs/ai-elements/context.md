@@ -148,7 +148,7 @@ Migrate components/ai-elements/context.tsx from AI SDK Elements to Kirana UI's H
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add hover-card progress button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/context.md and build Context the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/context.md and build Context the same way.
 3. Rebuild each part:
    - Context renders a HoverCard. Keep usedTokens, maxTokens, usage and modelId in its context.
    - ContextTrigger renders a HoverCardTrigger with render={<Button variant="outline" size="sm" />}, showing the percent used. Set delay and closeDelay on the trigger.

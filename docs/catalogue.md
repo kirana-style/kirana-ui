@@ -470,8 +470,8 @@ dark glass panel beside the preview, its Menu (from `md`) holding the actions an
 (Navigate Ctrl+P, `O`, `R`, `D`, Ctrl+Z, Ctrl+Shift+Z, `⇧R`), then every axis, then the footer:
 the preset's code; Open, Shuffle, Reset; Get Code. The base is the project's, chosen in Get Code.
 The preview opens on upstream's second dashboard (`preview-02`), with its switcher (01, 02, and 03
-for the registry's charts, a page of each preview app's own: `apps/preview-react/src/charts-base.tsx`,
-`apps/preview-vue/src/Charts.vue`) over them, on React and Vue alike; on any other item, the item's name sits there and opens Navigate (`create-navigate.tsx`,
+for the registry's charts, a page of each preview app's own on every base: `apps/preview-react/src/charts-<base>.tsx`,
+`apps/preview-vue/src/Charts.vue`, `apps/preview-solid2/src/charts.tsx`) over them, on every framework alike; on any other item, the item's name sits there and opens Navigate (`create-navigate.tsx`,
 its own chunk, loaded when first opened): upstream's action menu on Command, the blocks then the
 components, each by its title (the docs page's), filtered as you type. Get Code has New Project (cards from `packages/create`'s catalog: the framework, its
 templates (Vite, TanStack Start, React Router, Next.js, Astro, Laravel; Vite, Nuxt; Vite, SvelteKit;
@@ -567,7 +567,7 @@ colours pages open with it too), the categories that have a block (Featured, the
 Preview or Code, its description, the framework and base (docs-ui's shared choice), the frame's
 width (desktop, tablet, phone, or dragged by its handle), open in a new tab, reload, and
 `kirana-style ui add`. The frame is the block's preview page, `/preview/<framework>/<base>/<name>`,
-the block alone at one combination (a block the chosen framework doesn't have shows on React's Base UI), so the blocks page needs no `/view` route of its own; the code
+the block alone at one combination (a block the chosen framework doesn't have shows on React's Kirana Primitives), so the blocks page needs no `/view` route of its own; the code
 is the block's registry document in the docs' code frame (the muted frame, its caption row with the path and copy, the inset panel holding the tree, folders first, beside the code); `/blocks` loads `docs.css`, which carries the code colours. The code panels read `/r`,
 which `vp run registry` writes into the build; in development the site's dev server serves the same
 folder (`registryInDev` in `apps/site/vite.config.ts`), writing it on the first request when it is
@@ -623,9 +623,9 @@ the browser. Under the title, `::frameworks`: the page's other variants as tabs,
 (prerendered from them). Its `<title>` names the framework (`Button for Vue · Kirana Primitives`) and it
 has a canonical link to itself. The sidebar, search, the pager and `llms.txt` list a component once,
 by the URL its variants share, `/docs/components/<item>`, which `DocsLink` sends to the reader's
-framework (the page's, else their choice, else React with Base UI; it reads each one's variants from
+framework (the page's, else their choice, else React with Kirana Primitives; it reads each one's variants from
 `links.gen.ts`, not from the docs' manifest) and which answers with a 302 to the same page (React
-with Base UI for a reader who has chosen nothing), as shadcn/ui's does to its Base UI page. Each variant has its markdown twin,
+with Kirana Primitives for a reader who has chosen nothing), as shadcn/ui's does to its default page. Each variant has its markdown twin,
 whose header names the framework and links the others, and the shared URL has the default
 variant's. A component without an upstream demo the registry can draw shows
 another item's (Label the Card's, Field the Input's, Sidebar `sidebar-07`). A demo's frame

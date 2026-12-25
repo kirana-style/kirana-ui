@@ -205,7 +205,7 @@ Migrate components/ai-elements/task.tsx from AI SDK Elements to Kirana UI's Trac
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/task.md and build Task the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/task.md and build Task the same way.
 3. Rebuild each part:
    - Task renders a Trace with a TraceCollapsible.
    - TaskTrigger renders a TraceCollapsibleTrigger with a TraceLine and a TraceTitle with title.
