@@ -39,6 +39,6 @@ Every base has a `direction` item for it:
 
 A popup that slides in from a logical side slides from the other way when the text
 runs right to left, as shadcn/ui's do. Every preview takes `?rtl=true`, as
-`/preview/react/base/select-example?rtl=true`, and a right-to-left demo takes the
+`/preview/react/kirana/select-example?rtl=true`, and a right-to-left demo takes the
 language it is read in, `?lang=ar`, `he` or `en`, as
-`/preview/react/base/card-rtl?lang=he`.
+`/preview/react/kirana/card-rtl?lang=he`.

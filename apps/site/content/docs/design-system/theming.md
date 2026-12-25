@@ -74,7 +74,7 @@ To let your readers switch between Kirana UI's designs, a picker of your own tha
 sets the attributes on `<html>` (`data-base-color`, `data-theme`,
 `data-chart-color`, `data-style` …), keep every design installed:
 
-<!-- ::install run="@kirana-style/registry init --preset k0 --all-designs" -->
+<!-- ::install run="@kirana-style/registry init --preset k17w5DhWVc --all-designs" -->
 
 It records `ui.allDesigns` in `kirana.config.ts`: every style's modules and every
 colour stay as written, and the stylesheet carries them all.

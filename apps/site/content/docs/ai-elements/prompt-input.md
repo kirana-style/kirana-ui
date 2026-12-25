@@ -186,7 +186,7 @@ Migrate components/ai-elements/prompt-input.tsx from AI SDK Elements to Kirana U
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add input-group attachment
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/prompt-input.md and build Prompt Input the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/prompt-input.md and build Prompt Input the same way.
 3. Rebuild each part:
    - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
    - PromptInputTextarea renders an InputGroupTextarea with sx={styles.textarea}, css({ padding: { "*": null, base: space[3] } }).

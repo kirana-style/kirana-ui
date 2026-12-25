@@ -35,10 +35,14 @@ const versions = {
 
 describe("choices", () => {
   it("keeps the rules between them", () => {
-    // A template follows its framework, the base too.
+    // A template follows its framework, the base too: its default, Kirana Primitives.
     expect(
       resolveChoices({ framework: "vue", template: "vite-react" })
-    ).toMatchObject({ template: "vite-vue", base: "ark" })
+    ).toMatchObject({ template: "vite-vue", base: "kirana" })
+    expect(resolveChoices({ framework: "solid" })).toMatchObject({
+      base: "kirana",
+      template: "vite-solid2",
+    })
     // Vite+'s monorepo is checked by Vite+ alone, and goes with Vite's build.
     expect(
       resolveChoices({ monorepo: "vite-plus", tooling: "biome" }).tooling
@@ -982,7 +986,7 @@ describe("commands", () => {
     )
     expect(switches).toContain("--none--biome")
     expect(switches).toContain("--pointer --rtl")
-    expect(switches).toContain("Base UI's DirectionProvider")
+    expect(switches).toContain("Kirana Primitives' DirectionProvider")
     expect(prompt).not.toContain("right to left")
   })
 

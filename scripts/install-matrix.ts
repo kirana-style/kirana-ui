@@ -20,7 +20,6 @@ import { join } from "node:path"
 
 import {
   FRAMEWORKS,
-  FRAMEWORK_BASES,
   TEMPLATES,
   TEMPLATE_LABELS,
 } from "../packages/create/src/catalog"
@@ -126,7 +125,7 @@ export function matrix(): Entry[] {
     for (const icons of ICON_LIBRARIES) {
       const entry = {
         framework,
-        base: FRAMEWORK_BASES[framework][0]!,
+        base: basesFor(framework, template)[0]!,
         style: "nova",
         skeleton,
         template,

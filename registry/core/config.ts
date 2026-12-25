@@ -3,8 +3,9 @@
  * between axes. The site's customizer, the preview routes, the preset codes and the registry's
  * `/init` all read it from here.
  *
- * Every list is in preset-code order (`preset.ts`): index 0 is the default, and a list only ever
- * grows at its end. Reordering or removing a value changes what every saved code means. The lists
+ * Every list is in preset-code order (`preset.ts`): index 0 is the default, but for the base, whose
+ * default is Kirana Primitives (`DEFAULT_DESIGN_SYSTEM`), and a list only ever grows at its end.
+ * Reordering or removing a value changes what every saved code means. The lists
  * start as shadcn/ui's (`apps/v4/registry/config.ts` and `packages/registry/src/preset/preset.ts`,
  * MIT); a value shadcn/ui adds later is appended here too, after any of this project's own.
  */
@@ -37,13 +38,16 @@ export const BASES = [
 ] as const
 export type Base = (typeof BASES)[number]
 
-/** Which bases each framework offers; the first is its default. */
+/**
+ * Which bases each framework offers, in the order they are offered: Kirana Primitives first, the
+ * default, then the others in the order they were added. No preset code indexes these lists.
+ */
 export const FRAMEWORK_BASES: Record<Framework, readonly Base[]> = {
-  react: ["base", "aria", "uisdk", "kirana"],
-  vue: ["ark", "reka", "uisdk", "kirana"],
-  svelte: ["ark", "bits", "uisdk", "kirana"],
-  solid: ["ark", "kirana", "uisdk"],
-  angular: ["ng", "kirana", "uisdk"],
+  react: ["kirana", "base", "aria", "uisdk"],
+  vue: ["kirana", "ark", "reka", "uisdk"],
+  svelte: ["kirana", "ark", "bits", "uisdk"],
+  solid: ["kirana", "ark", "uisdk"],
+  angular: ["kirana", "ng", "uisdk"],
 }
 
 /**
@@ -54,6 +58,19 @@ export const FRAMEWORK_BASES: Record<Framework, readonly Base[]> = {
 export const BASE_RUNTIMES = {
   solid: { uisdk: "solid2", kirana: "solid2" },
 } as const satisfies Partial<Record<Framework, Partial<Record<Base, string>>>>
+
+/**
+ * A framework's default base on a runtime, `undefined` for the framework's own major: the first of
+ * its bases that runs there. Kirana Primitives everywhere but on Solid 1, where Ark UI is, since
+ * Kirana Primitives' Solid adapter needs Solid 2.
+ */
+export function defaultBaseOn(framework: Framework, runtime?: string): Base {
+  const runtimes: Partial<Record<Base, string>> =
+    (
+      BASE_RUNTIMES as Partial<Record<Framework, Partial<Record<Base, string>>>>
+    )[framework] ?? {}
+  return FRAMEWORK_BASES[framework].find((base) => runtimes[base] === runtime)!
+}
 
 /**
  * The bases being ported, as `<framework>-<base>` (their folder in `bases/`): each component
@@ -401,10 +418,13 @@ export const AXES = {
 
 export type Axis = keyof DesignSystem
 
-/** Every axis at its first value: Nova, Neutral, Inter, Lucide, Base UI on React. */
+/**
+ * Every axis at its first value, Nova, Neutral, Inter and Lucide on React, but the base: Kirana
+ * Primitives, the family's own, which was added last.
+ */
 export const DEFAULT_DESIGN_SYSTEM = Object.freeze({
   framework: "react",
-  base: "base",
+  base: "kirana",
   style: "nova",
   baseColor: "neutral",
   theme: "neutral",
@@ -437,7 +457,7 @@ function isValue<Name extends Axis>(
  * parameters): unknown values fall back to the axis's default and are listed in `unknown`, then the
  * rules between axes apply, as shadcn/ui's customizer applies them:
  *
- * - the base must be one the framework offers, else the framework's first;
+ * - the base must be one the framework offers, else the framework's first, Kirana Primitives;
  * - the theme and the chart colour must be the base colour or a hue, else the base colour;
  * - a heading font that is the body font is `inherit`, so it follows a later change of font;
  * - the bold menu accent is subtle on a translucent menu.

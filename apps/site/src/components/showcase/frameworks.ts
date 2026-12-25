@@ -1,7 +1,8 @@
 /**
- * The frameworks the showcase switches between, each with the combination it shows (the docs'
- * shared choice, `react/base` …) and its mark. Each is its preview app's showcase page,
- * `/preview/<framework>/<base>/showcase`.
+ * The frameworks the showcase switches between, each with the combination its grid is drawn on
+ * (`react/base` …) and its mark. Each is its preview app's showcase page,
+ * `/preview/<framework>/<base>/showcase`; choosing one saves the framework's default variant, its
+ * Kirana Primitives, as the docs' shared choice.
  */
 import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
 import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
@@ -14,7 +15,7 @@ import vueLogo from "@workspace/docs-ui/brands/vue.svg?url"
 export type ShowcaseFramework = {
   id: string
   label: string
-  /** The combination it shows, as the docs name them. */
+  /** The combination its showcase page is drawn on, as the docs name them. */
   combination: string
   icon: SvglIcon
   /** Upstream's whole home, its rails beside the grid: framed across the band, as React's. */

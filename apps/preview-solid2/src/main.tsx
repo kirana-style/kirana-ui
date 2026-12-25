@@ -17,6 +17,7 @@ import { render } from "@solidjs/web"
 import { For, Loading, lazy } from "solid-js"
 import type { Component } from "solid-js"
 
+import { Charts } from "./charts"
 import { design, followDesign } from "./design"
 
 // The design system lives on `<html>`: its tokens (`root`), the anchor the styles read the visual
@@ -37,8 +38,8 @@ const list = css({
 /**
  * Solid's bases on Solid 2: ui-sdk's, whose Solid adapter needs it, and Kirana Primitives', whose
  * adapter does too. Ark UI's is Solid 1's, in its own app (`apps/preview-solid`). One page per item,
- * as `/preview/solid/<base>/<item>` (the site's `_redirects` serves this app's page there); anything
- * else lists them.
+ * as `/preview/solid/<base>/<item>` (the site's `_redirects` serves this app's page there), and
+ * `/create`'s charts on each base; anything else lists them.
  */
 const route = location.pathname.match(
   /\/(uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/
@@ -80,12 +81,15 @@ const Language = base === "kirana" ? KiranaLanguageContext : LanguageContext
 void BASES[base]().then(({ previews }) => {
   const load = item ? previews[item] : undefined
   const Current = load ? lazy(load) : undefined
+  const charts = item === "charts"
   render(
     () => (
       <Icons value={() => design().system.iconLibrary}>
         {/* A right-to-left demo's language, from `?lang=` and the docs page's selector. */}
         <Language value={() => design().options.language}>
-          {Current ? (
+          {charts ? (
+            <Charts previews={previews} />
+          ) : Current ? (
             // Solid 2 reads a lazy component's module as an async value, which needs a boundary.
             <Loading>
               <Current />
@@ -94,7 +98,7 @@ void BASES[base]().then(({ previews }) => {
             </Loading>
           ) : (
             <nav sx={list}>
-              <For each={Object.keys(previews)}>
+              <For each={[...Object.keys(previews), "charts"]}>
                 {(name) => (
                   <a href={`/preview/solid/${base}/${name}`}>{name}</a>
                 )}

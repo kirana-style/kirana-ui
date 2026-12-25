@@ -36,9 +36,13 @@ describe("k codes", () => {
     )
   })
 
-  it("write the default design system as k0", () => {
-    expect(encodePreset(DEFAULT_DESIGN_SYSTEM)).toBe("k0")
-    expect(decodePreset("k0")).toEqual(DEFAULT_DESIGN_SYSTEM)
+  it("write the default design system, and keep k0 as React on Base UI", () => {
+    expect(encodePreset(DEFAULT_DESIGN_SYSTEM)).toBe("k17w5DhWVc")
+    expect(decodePreset("k17w5DhWVc")).toEqual(DEFAULT_DESIGN_SYSTEM)
+    expect(decodePreset("k0")).toEqual({
+      ...DEFAULT_DESIGN_SYSTEM,
+      base: "base",
+    })
   })
 
   it("round-trip every value of every axis", () => {
@@ -224,8 +228,8 @@ describe("readDesignSystem", () => {
       style: "lyra",
       theme: "rose",
       framework: "vue",
-      // Vue has only Ark UI.
-      base: "ark",
+      // shadcn/ui's codes name no base: the default, Kirana Primitives.
+      base: "kirana",
       // The radius as the URL asks: Lyra draws it square in the stylesheet.
       radius: "large",
     })

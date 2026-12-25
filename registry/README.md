@@ -60,8 +60,9 @@ written at runtime, because every rule is already in Kirana's stylesheet.
 
 ## Preset codes
 
-A code is a version letter and a base-62 number holding one index per axis. `k0` is the default
-design system; any shadcn/ui code (`b0`, `b6ZjlcKFk`) is read as shadcn/ui reads it, with the
+A code is a version letter and a base-62 number holding one index per axis. `k17w5DhWVc` is the
+default design system, on React with Kirana Primitives (the base's default is the one not at index
+0, since Kirana Primitives came last; `k0` is React on Base UI); any shadcn/ui code (`b0`, `b6ZjlcKFk`) is read as shadcn/ui reads it, with the
 framework and base taken from the URL. `readDesignSystem(new URLSearchParams(location.search))`
 gives the design system a URL asks for. The value lists in `config.ts` only ever grow at their end,
 so a code saved today keeps its meaning.

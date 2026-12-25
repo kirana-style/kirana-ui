@@ -203,7 +203,7 @@ Migrate components/ai-elements/plan.tsx from AI SDK Elements to Kirana UI's Trac
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx kirana-style ui add trace
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/plan.md and build Plan the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/plan.md and build Plan the same way.
 3. Rebuild each part:
    - Plan renders a Trace with a TraceCollapsible, instead of a Card. Pass isStreaming down in a context.
    - PlanHeader renders a TraceCollapsibleTrigger with a TraceLine. Set status="running" on the TraceLine while isStreaming is true, instead of the Shimmer.

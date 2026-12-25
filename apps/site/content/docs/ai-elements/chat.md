@@ -134,7 +134,7 @@ Migrate components/ai-elements/conversation.tsx from AI SDK Elements to Kirana U
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Message Scroller: npx kirana-style ui add message-scroller
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/chat.md and build Chat the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/chat.md and build Chat the same way.
 3. Rebuild each part:
    - Conversation renders a MessageScrollerProvider with autoScroll and a MessageScroller, instead of StickToBottom.
    - ConversationContent renders a MessageScrollerViewport and a MessageScrollerContent.

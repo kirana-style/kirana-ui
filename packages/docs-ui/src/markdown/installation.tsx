@@ -233,7 +233,7 @@ export function Installation({
       {runtimes ? (
         <RuntimeStep
           runtime={runtime}
-          combination={current?.id ?? "react/base"}
+          combination={current?.id ?? "react/kirana"}
         />
       ) : null}
     </div>

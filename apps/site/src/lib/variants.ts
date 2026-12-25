@@ -6,7 +6,7 @@
  * the content generator, with an override beside it where a variant differs throughout
  * (`<name>/<framework>-<base>.md`). React's are labelled by their base; a framework with one is
  * labelled by the framework, and the others, with more, by both. Each framework's
- * Kirana Primitives comes first; what a reader with no choice is shown is `DEFAULT_VARIANTS`' order.
+ * Kirana Primitives comes first, and is what a reader who has chosen nothing is shown.
  */
 export const VARIANTS = [
   {
@@ -120,28 +120,12 @@ export const VARIANTS = [
 ] as const
 
 /**
- * What a reader who has chosen nothing is shown, in order: a framework's base before Kirana Primitives,
- * React's Base UI first, as shadcn/ui's own links land on its Base UI page.
+ * Of `ids`, the one a reader who has chosen nothing is shown: the first of them in the variants'
+ * order, where each framework's Kirana Primitives comes before its other bases and React before
+ * the other frameworks.
  */
-export const DEFAULT_VARIANTS = [
-  "react/base",
-  "react/aria",
-  "react/uisdk",
-  "vue/ark",
-  "vue/reka",
-  "vue/uisdk",
-  "svelte/ark",
-  "svelte/bits",
-  "svelte/uisdk",
-  "solid/ark",
-  "solid/uisdk",
-  "angular/ng",
-  "angular/uisdk",
-] as const
-
-/** Of `ids`, the one a reader who has chosen nothing is shown: `DEFAULT_VARIANTS`' first, else the first. */
 export const defaultOf = (ids: readonly string[]): string | undefined =>
-  DEFAULT_VARIANTS.find((id) => ids.includes(id)) ?? ids[0]
+  VARIANTS.find((variant) => ids.includes(variant.id))?.id ?? ids[0]
 
 /**
  * The frameworks, in the variants' order, each with its variants: the sidebar's framework

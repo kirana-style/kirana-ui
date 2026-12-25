@@ -189,7 +189,7 @@ Migrate components/ai-elements/file-tree.tsx from AI SDK Elements to Kirana UI's
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add collapsible button
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/file-tree.md and build File Tree the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/file-tree.md and build File Tree the same way.
 3. Rebuild each part:
    - FileTreeFolder renders a Collapsible. Its trigger is a CollapsibleTrigger with render={<Button variant="ghost" size="sm" sx={[styles.row, styles.folder]} />}, and its children go in a CollapsibleContent. styles.row is css({ width: "100%", justifyContent: "flex-start" }); styles.folder turns the chevron while the folder is open, as the page shows.
    - FileTreeFile renders a Button with variant="ghost" and size="sm" that calls onSelect with its path. If a file has FileTreeActions, render them next to the Button, not inside it.

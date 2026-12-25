@@ -12,14 +12,30 @@ import {
   RADIUS_VALUES,
   STYLES,
   STYLE_INFO,
+  defaultBaseOn,
   resolveDesignSystem,
   themesFor,
 } from "./config"
 
 describe("the axes", () => {
-  it("default to each list's first value", () => {
+  it("default to each list's first value, and the base to Kirana Primitives", () => {
     for (const [axis, values] of Object.entries(AXES))
-      expect(DEFAULT_DESIGN_SYSTEM[axis as keyof typeof AXES]).toBe(values[0])
+      if (axis !== "base")
+        expect(DEFAULT_DESIGN_SYSTEM[axis as keyof typeof AXES]).toBe(values[0])
+    expect(DEFAULT_DESIGN_SYSTEM.base).toBe("kirana")
+  })
+
+  it("offer Kirana Primitives first on every framework", () => {
+    for (const bases of Object.values(FRAMEWORK_BASES))
+      expect(bases[0]).toBe("kirana")
+  })
+
+  it("default each runtime to the first base that runs on it", () => {
+    for (const framework of FRAMEWORKS)
+      expect(defaultBaseOn(framework)).toBe(
+        framework === "solid" ? "ark" : "kirana"
+      )
+    expect(defaultBaseOn("solid", "solid2")).toBe("kirana")
   })
 
   it("describe every value they list", () => {
@@ -71,10 +87,13 @@ describe("resolveDesignSystem", () => {
   it("gives a framework one of its own bases", () => {
     expect(
       resolveDesignSystem({ framework: "solid", base: "base" }).system.base
-    ).toBe("ark")
+    ).toBe("kirana")
     expect(
       resolveDesignSystem({ framework: "react", base: "ark" }).system.base
-    ).toBe("base")
+    ).toBe("kirana")
+    expect(
+      resolveDesignSystem({ framework: "vue", base: "reka" }).system.base
+    ).toBe("reka")
     expect(
       resolveDesignSystem({ framework: "react", base: "aria" }).system.base
     ).toBe("aria")

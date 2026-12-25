@@ -9,6 +9,8 @@
  *
  * Rules that keep every saved code meaning the same (shadcn/ui's): a value list only grows at its
  * end (`config.ts`), each axis's default is its index 0, and a new axis is added after the last.
+ * The base is the one exception to the second: its default, Kirana Primitives, came last, so the
+ * default design is `k17w5DhWVc` and `k0` stays React on Base UI.
  */
 import {
   BASES,

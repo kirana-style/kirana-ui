@@ -60,7 +60,7 @@ Turborepo or a Vite+ monorepo, what lints, formats and type-checks it, and the f
 created in. One command, for npm, pnpm,
 Yarn, Bun, Deno (except in a Turborepo) or Vite+'s `vp`:
 
-<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base base --preset k0" -->
+<!-- ::install run="@kirana-style/registry init --template @kirana/vite-react--none--eslint my-app --framework react --base kirana --preset k17w5DhWVc" -->
 
 `init --template` fetches the skeleton from this registry's templates, installs it with the
 package manager you ran it with, and installs the design system in your design, wired in. The
@@ -76,7 +76,7 @@ empty: the project is then named after that folder. A new clone counts as empty,
 and the folders editors and coding agents keep (`.vscode`, `.zed`, `.claude`, `.agents` and
 the like) are left alone.
 
-`k0` is the default design. A [preset code](/docs/presets) holds every axis of a design in
+`k17w5DhWVc` is the default design, on React with Kirana Primitives. A [preset code](/docs/presets) holds every axis of a design in
 a few characters. `--pointer` gives the buttons a pointer cursor and `--rtl` sets the page
 right to left: each writes its attribute on `<html>`
 ([Button](/docs/components/button#cursor), [Right to left](/docs/design-system/rtl)). The
@@ -96,7 +96,7 @@ its name: `<template>--<monorepo>--<tooling>`. `init --template <example>` still
 from one of [Kirana's examples](https://github.com/kirana-style/kirana/tree/main/packages/kirana/examples)
 as they are, with their `build` script alone:
 
-<!-- ::install run="@kirana-style/registry init --template vite-react my-app --preset k0" -->
+<!-- ::install run="@kirana-style/registry init --template vite-react my-app --preset k17w5DhWVc" -->
 
 ## A project you have
 

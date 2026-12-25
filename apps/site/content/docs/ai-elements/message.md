@@ -285,7 +285,7 @@ Migrate components/ai-elements/message.tsx from AI SDK Elements to the shadcn/ui
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx kirana-style ui add message bubble tooltip
-2. Read https://ui.kirana.style/docs/ai-elements/react/base/message.md and build Message the same way.
+2. Read https://ui.kirana.style/docs/ai-elements/react/kirana/message.md and build Message the same way.
 3. Rebuild each part:
    - This file exports Message and MessageContent too, so import the shadcn/ui parts under other names, like MessageRoot and MessageBody.
    - Message renders the shadcn/ui Message, with align="end" when from is "user". Pass from down in a context.
