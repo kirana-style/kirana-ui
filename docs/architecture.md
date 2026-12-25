@@ -340,7 +340,7 @@ base's key with every other base's; Kirana leaves the pairs of two vocabularies
 out of the stylesheet (`exclusiveAcross`), so only each base's own are written.
 A platform key (`:focus-visible`, `[aria-invalid="true"]`), which several bases
 share and no vocabulary names, is not told apart so: a state whose keys include
-one is nested with `whenNested(outer, (at) => ({ …, ...whenAt(at, inner, value) }))`
+one is nested with `whenNested(outer, (and) => ({ …, ...and(inner, value) }))`
 (`check.styles.ts`), which pairs each base's keys with its own, as a build
 flattened for one base does. It replaces shadcn/ui's `cn-*` class per part and its copy of each rule in
 every style's stylesheet. Popups move with transitions, which reverse mid-flight;
