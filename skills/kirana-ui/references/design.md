@@ -1,0 +1,46 @@
+# Tokens, dark mode and icons
+
+## Tokens and scales
+
+`npx kirana-style export` gives the design system's real tokens, themes and recipes, by their
+names. They are imported from the files `init` wrote: `theme` and `radius` from
+`@/lib/kirana/tokens` (`theme.primary`, `radius.md`), the scales from `@/lib/kirana/scales`
+(`spacing(4)`, a function). Use those names; never hard-code a colour or a size the tokens have.
+
+An installed style module is written for the project's one design, so its sizes are written out
+(`"0.875rem"`): that is the installer's output, not the way to write a style of your own.
+
+Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
+
+## Colours and dark mode
+
+Colours are tokens, themes are `defineTheme`, and every colour is a `light-dark()` pair. Dark mode
+is `data-mode` on `<html>` (`light`, `dark`, or `system` or left out for the system's), which the
+installed `lib/kirana/document.ts` reads; never a `dark:` variant or `prefers-color-scheme` in a
+component. Kirana's own docs also show `mode` handles from `@kirana-style/core`: a Kirana UI
+project uses `data-mode`, not both.
+
+## A light, dark and system switch
+
+Asked for one, follow the site's guide and do not write your own:
+`/docs/design-system/dark-mode.md`, at `https://ui.kirana.style`. Its steps 2 and 3 are the cookie
+and the switch, built from the registry's Dropdown Menu; on a framework with a server, its step 6
+reads the cookie there, so the page arrives in the reader's mode with no script and no hydration
+warning.
+
+A project started from a template has the cookie and the before-paint script already
+(`lib/theme.ts`, used by the starter page's plain menu, `components/home.menu.ts`): build on them,
+do not add a second store.
+
+## Icons
+
+Icons are the project's icon library, imported from its package. The registry names each icon once
+per library; installing writes your library's own component (`ui.iconLibrary` in
+`kirana.config.ts`: `lucide-react` for Lucide on React, `@lucide/vue` on Vue). Import more from the
+same package.
+
+An icon is a component from a package, so it does not read `sx`: on React spread
+`{...styleProps(styles.icon)}` (`props as styleProps` from `@kirana-style/core`), as the installed
+files do. The same holds for any other package's component (a router's `Link`): `check` reports
+`sx-on-external-component` for it. An icon's size comes from the component it sits in; do not size
+it yourself.

@@ -39,7 +39,7 @@ component is written in:
 
 | Skill                  | When the agent loads it                                                                                        | What it carries                                                                                                                                                       |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kirana-ui`            | the project has `kirana-style.lock.json` or the registry's components, or asks to add, theme or fix one        | reading the project first, the `kirana-style ui` commands, the rules, each framework's and base's spelling, the pitfalls, testing, AI Elements                        |
+| `kirana-ui`            | the project has `kirana-style.lock.json` or the registry's components, or asks to add, theme or fix one        | reading the project first, the `kirana-style ui` commands, the rules, each framework's and base's spelling, tokens and dark mode, the pitfalls, testing, AI Elements  |
 | `kirana-ui-agent`      | asked to let an AI agent read and use the page, or to add agent tools                                          | the [agent bridge](#the-agent-bridge), its policy and a person's confirmation, what to mark hidden or secret                                                          |
 | `kirana-ui-primitives` | the project is on the Kirana Primitives base, or uses a headless primitive directly (`@kirana-ui/<framework>`) | the primitives' own skill, as their package ships it; the installed package has the same skill and its full reference, `node_modules/@kirana-ui/<framework>/llms.txt` |
 | `kirana` (Kirana's)    | writing any style                                                                                              | `css()`, `sx`, tokens, the rules that cause real bugs, every diagnostic                                                                                               |
@@ -49,7 +49,10 @@ with the project's own paths and scripts, which an agent reads before the skills
 Copy Prompt installs `kirana-ui-primitives` too when the base is Kirana Primitives.
 
 Each skill is short and keeps its detail in reference files the agent reads only when it needs
-them: the commands, each framework, the known pitfalls, testing, the chat runtimes.
+them. `kirana-ui`'s `SKILL.md` holds only what an agent needs before its first edit: the rules
+that cause real bugs when broken, the commands to run first, and a line per reference saying when
+to read it (the commands, each framework, tokens and dark mode, the known pitfalls, testing, the
+chat runtimes).
 
 ## The loop it follows
 
