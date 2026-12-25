@@ -9,7 +9,7 @@
  */
 import { declaredOptions } from "./options.ts"
 import { STARTER_ITEMS } from "./starter.ts"
-import { SUBSTITUTED, agentsGuide, readme } from "./guide.ts"
+import { agentsGuide, readme, substituted } from "./guide.ts"
 import type { AppSkeleton, Dependency } from "./app.ts"
 import type { Framework, Monorepo, Runtime, Tooling } from "./catalog.ts"
 import { PROJECT, TEMPLATE_RUNTIMES, WORKSPACE } from "./catalog.ts"
@@ -330,7 +330,7 @@ export function workspaceLayer(
   const template = {
     "kirana-template": {
       project: `apps/${PROJECT.app}`,
-      substitute: SUBSTITUTED,
+      substitute: substituted(app, `apps/${PROJECT.app}/`),
       items: STARTER_ITEMS,
       ...declaredOptions(tooling),
     },

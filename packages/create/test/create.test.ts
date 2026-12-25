@@ -537,7 +537,11 @@ describe("compose", () => {
     expect(root.packageManager).toBe("{packageManager}")
     expect(root["kirana-template"]).toEqual({
       project: "apps/web",
-      substitute: ["README.md", "AGENTS.md"],
+      substitute: [
+        "README.md",
+        "AGENTS.md",
+        "apps/web/src/components/home.content.ts",
+      ],
       // What the starter page imports, added by `init` with the design system.
       items: ["button"],
     })
@@ -695,11 +699,30 @@ describe("compose", () => {
     for (const skeleton of everySkeleton()) {
       const files = composeProject(skeleton, versions)
       const root = JSON.parse(files.get("package.json")!)
-      // `init` fills the placeholders in both.
-      expect(root["kirana-template"].substitute).toEqual([
-        "README.md",
-        "AGENTS.md",
-      ])
+      // `init` fills the placeholders in both, and in the starter page's words.
+      const listed: string[] = root["kirana-template"].substitute
+      expect(listed.slice(0, 2)).toEqual(["README.md", "AGENTS.md"])
+      expect(listed).toHaveLength(3)
+      expect(listed[2]).toMatch(/components\/home\.content\.ts$/)
+      const words = files.get(listed[2]!)!
+      // The starter page's commands are the README's, from the project's root.
+      const add = words.match(/code: "(.*kirana-style ui add card)"/)?.[1]
+      const preset = words.match(
+        /code: "(.*kirana-style ui preset <code>)"/
+      )?.[1]
+      const expected =
+        skeleton.tooling === "vite-plus"
+          ? skeleton.monorepo === "none"
+            ? "vpx"
+            : "vp -C apps/web exec"
+          : skeleton.monorepo === "none"
+            ? "{exec}"
+            : "cd apps/web && {exec}"
+      expect(add, skeletonId(skeleton)).toBe(
+        `${expected} kirana-style ui add card`
+      )
+      expect(preset).toBe(`${expected} kirana-style ui preset <code>`)
+      expect(words).not.toMatch(/__\w+_COMMAND__|\bnpx\b/)
       for (const name of ["README.md", "AGENTS.md"]) {
         const text = files.get(name)!
         expect(text, `${skeletonId(skeleton)} ${name}`).toBeDefined()
