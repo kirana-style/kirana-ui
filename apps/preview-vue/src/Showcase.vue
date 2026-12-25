@@ -2,16 +2,16 @@
 /**
  * The home page's showcase in Vue (`/preview/vue/ark/showcase`), React's `showcase.tsx` card for
  * card: upstream's home (`CardsDemo`), its cards (`showcase-cards/`, converted from React's) and
- * its chat (`ChatCard.vue`, React's Message Scroller demo), in the same columns, each shown from
- * the width upstream's is, with the same cards dimmed in the rails beside the grid.
+ * its chat by Message Scroller's demo on Ark UI, as React's is Base UI's, in the same columns, each
+ * shown from the width upstream's is, with the same cards dimmed in the rails beside the grid.
  */
 import { css, select } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
+import MessageScrollerDemo from "@workspace/registry/bases/vue-ark/examples/message-scroller-demo.vue"
 
 import AccountAccess from "./showcase-cards/AccountAccess.vue"
 import AnalyticsCard from "./showcase-cards/AnalyticsCard.vue"
-import ChatCard from "./showcase-cards/ChatCard.vue"
 import ClaimableBalance from "./showcase-cards/ClaimableBalance.vue"
 import ContributionHistory from "./showcase-cards/ContributionHistory.vue"
 import DividendIncome from "./showcase-cards/DividendIncome.vue"
@@ -167,7 +167,7 @@ const styles = {
       </div>
       <div :sx="[styles.column, styles.fromMd]">
         <QrConnect />
-        <ChatCard />
+        <MessageScrollerDemo />
         <Payments />
       </div>
       <div :sx="[styles.column, styles.from1900]">

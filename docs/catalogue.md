@@ -552,8 +552,7 @@ a drawn Analytics trend) on Base UI, and Message Scroller's demo, in upstream's 
 from 1900 px), and from 2200 px, where upstream's skeleton rails go on to the page's edges, the
 same cards themselves at half strength, out of reach. Vue's is the same, card for card
 (`apps/preview-vue/src/Showcase.vue`, its cards converted into `apps/preview-vue/src/showcase-cards/`),
-the chat Message Scroller's demo on Vue (`ChatCard.vue`, drawn with Ark UI's parts: its messages sit in a list that keeps to its
-bottom, not in a Message Scroller). Svelte's and Solid's are the same again,
+the chat Ark UI's Message Scroller demo itself (`message-scroller-demo`), as React's is Base UI's. Svelte's and Solid's are the same again,
 Svelte's converted from Vue's (`apps/preview-svelte/src/Showcase.svelte`, `showcase-cards/`, the chat
 on `@ai-sdk/svelte`) and Solid's from Svelte's (`apps/preview-solid/src/showcase.tsx`,
 `showcase-cards/`, the chat on `lib/solid/chat.ts`), and Angular's from Vue's

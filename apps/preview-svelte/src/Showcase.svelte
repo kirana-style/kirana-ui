@@ -2,17 +2,17 @@
   /**
    * The home page's showcase in Svelte (`/preview/svelte/ark/showcase`), React's `showcase.tsx`
    * card for card (converted from Vue's): upstream's home (`CardsDemo`), its cards
-   * (`showcase-cards/`) and its chat (`ChatCard.svelte`, React's Message Scroller demo), in the same
-   * columns, each shown from the width upstream's is, with the same cards dimmed in the rails beside
-   * the grid.
+   * (`showcase-cards/`) and its chat by Message Scroller's demo on Ark UI, as React's is Base UI's,
+   * in the same columns, each shown from the width upstream's is, with the same cards dimmed in the
+   * rails beside the grid.
    */
   import { css, select } from "@kirana-style/core"
   import { breakpoint, space } from "@workspace/registry/core/scales"
   import { theme } from "@workspace/registry/core/tokens"
+  import MessageScrollerDemo from "@workspace/registry/bases/svelte-ark/examples/message-scroller-demo.svelte"
 
   import AccountAccess from "./showcase-cards/AccountAccess.svelte"
   import AnalyticsCard from "./showcase-cards/AnalyticsCard.svelte"
-  import ChatCard from "./showcase-cards/ChatCard.svelte"
   import ClaimableBalance from "./showcase-cards/ClaimableBalance.svelte"
   import ContributionHistory from "./showcase-cards/ContributionHistory.svelte"
   import DividendIncome from "./showcase-cards/DividendIncome.svelte"
@@ -171,7 +171,7 @@
     </div>
     <div sx={[styles.column, styles.fromMd]}>
       <QrConnect />
-      <ChatCard />
+      <MessageScrollerDemo />
       <Payments />
     </div>
     <div sx={[styles.column, styles.from1900]}>
