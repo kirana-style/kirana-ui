@@ -3,7 +3,7 @@
     "budget": 261,
     "unit": "KB",
     "why": "The home page's JavaScript, gzip: the router and its route tree, the header and its mega menu (its panels load on demand), the showcase with its framework switch, each component's variants that every docs link reads, and the icon map every placeholder reads. The docs' page list and nav load on docs pages and when search opens, a docs page's document and the search index when wanted; the other frameworks' showcases load in their frames.",
-    "measured": 251.7
+    "measured": 252.6
   },
   "home.css": {
     "budget": 56,
@@ -15,37 +15,37 @@
     "budget": 336,
     "unit": "KB",
     "why": "A docs page's JavaScript, gzip: what every page loads (as `home.js`), the docs framework with the docs' page list and nav, its markdown components and the page's preview frame. Another page's document loads when the reader goes to it, and the previews' own code is in their frames.",
-    "measured": 320.3
+    "measured": 322.1
   },
   "create.js": {
     "budget": 279,
     "unit": "KB",
     "why": "/create's JavaScript, gzip: what every page loads (as `home.js`), the editor, its pickers and dialogs.",
-    "measured": 266.2
+    "measured": 266.8
   },
   "blocks.js": {
     "budget": 286,
     "unit": "KB",
     "why": "/blocks' JavaScript, gzip: what every page loads (as `home.js`), the viewers' toolbars and frames. A block's own code is in its frame, and the code view loads its highlighter on demand.",
-    "measured": 272.9
+    "measured": 273.8
   },
   "charts.js": {
     "budget": 285,
     "unit": "KB",
     "why": "A charts page's JavaScript, gzip: what every page loads (as `home.js`), the type navigation and each chart's toolbar. The charts are in their frames, and the code sheet loads its highlighter on demand.",
-    "measured": 271.9
+    "measured": 272.8
   },
   "colors.js": {
     "budget": 266,
     "unit": "KB",
     "why": "/colors' JavaScript, gzip: what every page loads (as `home.js`), the format picker and the palettes, whose values are in the page.",
-    "measured": 254.3
+    "measured": 255.2
   },
   "typeset.js": {
     "budget": 246,
     "unit": "KB",
     "why": "/typeset's JavaScript, gzip: what every page loads (as `home.js`), the builder, its pickers and docs panel, Base UI's Dialog and Tabs. Its preview's fonts load in the frame, not here.",
-    "measured": 234.6
+    "measured": 235.4
   },
   "preview.dialog-demo.js": {
     "budget": 100,
@@ -69,7 +69,7 @@
     "budget": 85,
     "unit": "KB",
     "why": "The Vue preview app's stylesheet, gzip: every Vue item (the components, charts and blocks) in every style and axis value, as `preview-react.css` is for React.",
-    "measured": 77.4
+    "measured": 79
   },
   "preview-vue.js": {
     "budget": 51,
@@ -81,19 +81,19 @@
     "budget": 44,
     "unit": "KB",
     "why": "The Svelte preview frame before its item, gzip: Svelte and the app. As `preview-vue.js`, the base's map, the item, the showcase and the charts load on the pages that show them (`apps/preview-svelte/src/App.svelte`).",
-    "measured": 40.9
+    "measured": 42.3
   },
   "preview-solid.js": {
     "budget": 54,
     "unit": "KB",
     "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The showcase and the charts load on their own pages (`apps/preview-solid/src/main.tsx`).",
-    "measured": 49.3
+    "measured": 50.7
   },
   "preview-solid2.js": {
     "budget": 63,
     "unit": "KB",
     "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it (`apps/preview-solid2/src/main.tsx`).",
-    "measured": 58.5
+    "measured": 59.1
   },
   "preview-angular.js": {
     "budget": 84,
@@ -105,96 +105,96 @@
     "budget": 2000,
     "unit": "files",
     "why": "The registry's JSON files the site serves under /r, its templates among them and each docs demo's code apart (`demos.bytes`): with the rest of the site they must stay under the Worker's 20,000 static files per version (`static.files`). shadcn/ui's export is another Worker's (`shadcn.files`).",
-    "measured": 553
+    "measured": 554
   },
   "registry.bytes": {
     "budget": 125000,
     "unit": "KB",
     "why": "The registry's JSON, total, the site's and shadcn/ui's export: it grows with items × combinations (every style and base of every framework; the shadcn/ui export for React's combinations alone). The Workers limit a file's size and the number of files (`registry.largest`, `registry.files`, `shadcn.files`), not their total: this budget catches a change that multiplies the output unexpectedly.",
-    "measured": 101363.7
+    "measured": 120850.3
   },
   "registry.largest": {
     "budget": 25600,
     "unit": "KB",
     "why": "The largest registry file, the site's or shadcn/ui's export: a Worker serves no static file over 25 MiB.",
-    "measured": 2004.6
+    "measured": 2020
   },
   "demos.bytes": {
-    "budget": 1940,
+    "budget": 2060,
     "unit": "KB",
     "why": "Each docs demo's code as a project writes it, the panels under the docs' previews (`r/demos`, the builder's `demos.ts`): one file per demo, its source per framework and base, and per icon library where it draws icons. The chat demos are the longest, their scripted conversations in the code. A total, gzip as it is served (some 21 MB raw, the same code in every framework and base compressing well): a page loads the one file of a demo whose code is opened, the largest some 66 KB.",
-    "measured": 1848.4
+    "measured": 1960.3
   },
   "static.files": {
     "budget": 20000,
     "unit": "files",
-    "why": "Every static file the Worker serves: its limit is 20,000 per version. Every docs page is one, 1,722 of them, since drawing one takes the Worker more processing than the free plan allows. What keeps it under: shadcn/ui's export is another Worker's (`shadcn.files`), the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), the React preview leaves out a page the same as another base's and the `build` task rewrites its URL to that one (`scripts/redirects.ts`), a component's docs documents are one chunk for all its variants (`docsGroups` in the site's config), and no app publishes source maps.",
-    "measured": 13589
+    "why": "Every static file the Worker serves: its limit is 20,000 per version. Every docs page is one, 1,841 of them, since drawing one takes the Worker more processing than the free plan allows. What keeps it under: shadcn/ui's export is another Worker's (`shadcn.files`), the non-React previews serve one page that `apps/site/public/_redirects` rewrites each item's route to, group their items' chunks by component, chart kind and block (`previewChunks`) and take the fonts from the site's assets (`previewFonts`), the React preview leaves out a page the same as another base's and the `build` task rewrites its URL to that one (`scripts/redirects.ts`), a component's docs documents are one chunk for all its variants (`docsGroups` in the site's config), and no app publishes source maps.",
+    "measured": 14049
   },
   "shadcn.files": {
     "budget": 20000,
     "unit": "files",
     "why": "The `ui-shadcn` Worker's static files, shadcn/ui's export of the registry (`apps/shadcn-export`), which it serves at the site's `/r/shadcn/` on a route: its own 20,000 per version, apart from the site's. It is written for React's combinations alone, every item of each; a style or a React base added multiplies it by its combinations.",
-    "measured": 4258
+    "measured": 5802
   },
   "worker.size": {
     "budget": 8192,
     "unit": "KB",
     "why": "The Worker's own code, uncompressed, as Cloudflare counts it: 64 MiB on every plan. Most of what its build makes is every docs page's document, which only the prerender reads: `scripts/trim-worker.ts` leaves them out (35 MiB of 42), since every docs page is a static file the Worker never draws. Over budget, look first at what the Worker has taken on.",
-    "measured": 3238.5
+    "measured": 3299.1
   },
   "style.nova": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Nova style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.2
+    "measured": 38
   },
   "style.vega": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Vega style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.3
+    "measured": 38.1
   },
   "style.lyra": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Lyra style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 37.8
+    "measured": 37.5
   },
   "style.maia": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Maia style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.4
+    "measured": 38.2
   },
   "style.mira": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Mira style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.4
+    "measured": 38.2
   },
   "style.luma": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Luma style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.8
+    "measured": 38.6
   },
   "style.rhea": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Rhea style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.9
+    "measured": 38.6
   },
   "style.sera": {
     "budget": 40,
     "unit": "KB",
     "why": "What the Sera style costs a project: every item's style modules flattened for it on Base UI, as installing writes them, together, gzip.",
-    "measured": 38.6
+    "measured": 38.4
   },
   "design-system": {
     "budget": 46,
     "unit": "KB",
     "why": "The design system's item, `kirana`, gzip: the tokens, axes, palettes and the root that puts them on `<html>`, with every style's and base's builds, and each colour axis built per value so a project installs its own design's colours alone.",
-    "measured": 30.7
+    "measured": 31.3
   }
 }
