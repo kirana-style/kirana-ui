@@ -6,7 +6,11 @@ import type { Component } from "vue"
 import { computed, createApp, nextTick } from "vue"
 import { onTestFinished } from "vite-plus/test"
 
-import { frames, watchPage } from "@workspace/vite-config/browser-page"
+import {
+  frames,
+  stylesSettled,
+  watchPage,
+} from "@workspace/vite-config/browser-page"
 import { previews as arkPreviews } from "@workspace/registry/bases/vue-ark/previews.ts"
 import { previews as rekaPreviews } from "@workspace/registry/bases/vue-reka/previews.ts"
 import { previews as uisdkPreviews } from "@workspace/registry/bases/vue-uisdk/previews.ts"
@@ -56,10 +60,42 @@ export async function mountComponent(
   return { container, errors: watch.errors }
 }
 
-/** The item `base/item` on the page, as its preview page holds it. */
+/**
+ * The items loaded so far whose styles Kirana's stylesheet holds: a module loaded again compiles
+ * nothing, so it is not waited for again.
+ */
+const settled = new Set<string>()
+
+/**
+ * `items` of `base` loaded together, and Kirana's stylesheet left to settle once for them all, so
+ * each then mounts at once. The stylesheet does not say when it holds a module's rules, so
+ * settling is waiting for it to stop changing, 300 ms at the least: a suite that mounts a hundred
+ * pages waits once, not a hundred times. An item that fails to load is left to fail where it is
+ * mounted.
+ */
+export async function loadItems(base: keyof typeof BASES, items: string[]) {
+  const loaded = await Promise.allSettled(
+    items.map((item) => BASES[base][item]?.())
+  )
+  await stylesSettled()
+  items.forEach((item, index) => {
+    if (loaded[index]?.status === "fulfilled") settled.add(`${base}/${item}`)
+  })
+}
+
+/**
+ * The item `base/item` on the page, as its preview page holds it. Its module is loaded first and,
+ * the first time, Kirana's stylesheet left to settle, as React's tests mount every item: a
+ * stylesheet that changes after mounting restyles the page, so a title read before its styles
+ * arrive has none of them, and a list laid out before them has no height to end it.
+ */
 export async function mountItem(base: keyof typeof BASES, item: string) {
   const load = BASES[base][item]
   if (!load) throw new Error(`no ${base}/${item}`)
   const { default: component } = await load()
+  if (!settled.has(`${base}/${item}`)) {
+    await stylesSettled()
+    settled.add(`${base}/${item}`)
+  }
   return mountComponent(Host, { base, item: component })
 }
