@@ -218,13 +218,9 @@ Place message-level actions in `MessageFooter`, such as copy, retry, or feedback
 
 <!-- ::preview item="message-actions" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
-
 ## Attachment
 
-<!-- ::preview item="message-attachment" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk" -->
-
-<!-- ::end:only -->
+<!-- ::preview item="message-attachment" height="400" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Accessibility
 
