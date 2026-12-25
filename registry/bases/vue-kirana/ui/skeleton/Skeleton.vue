@@ -9,5 +9,5 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <div v-bind="attrs" :sx="[skeleton, sx]" data-slot="skeleton" />
+  <div data-slot="skeleton" v-bind="attrs" :sx="[skeleton, sx]" />
 </template>

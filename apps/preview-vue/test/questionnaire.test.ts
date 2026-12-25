@@ -1,6 +1,7 @@
 /**
  * The questionnaire's demo answered with the keyboard on every base: a letter picks an answer,
- * Enter moves to the next item, and the form holds each answer under its item's name.
+ * Enter moves to the next item, and the form holds each answer under its item's name. A title or a
+ * description drawn as a card's is named the questionnaire's part, as React's page names it.
  */
 import { describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser"
@@ -39,6 +40,19 @@ describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
       signals: ["progress"],
       timing: ["now"],
     })
+    expect(errors).toEqual([])
+  })
+
+  it("questionnaire-card's titles and descriptions are the questionnaire's", async () => {
+    const { container, errors } = await mountItem(base, "questionnaire-card")
+    const count = (slot: string) =>
+      container.querySelectorAll(`[data-slot="${slot}"]`).length
+    expect(count("questionnaire-title")).toBeGreaterThan(0)
+    expect(count("questionnaire-description")).toBe(
+      count("questionnaire-title")
+    )
+    expect(count("card-title")).toBe(0)
+    expect(count("card-description")).toBe(0)
     expect(errors).toEqual([])
   })
 })
