@@ -5,7 +5,8 @@
  *
  * The engines are `BROWSERS` (`chromium,firefox,webkit`, default `chromium`): CI runs each in a job
  * of its own. Chromium runs without the GPU: headless, it can stop drawing frames, and an animation
- * then never ends. Firefox keeps to one import map per page (`FIREFOX_PREFS`).
+ * then never ends. It runs without a display too (`chromiumEnv`). Firefox keeps to one import map
+ * per page (`FIREFOX_PREFS`).
  */
 
 /**
@@ -23,6 +24,23 @@
  */
 const FIREFOX_PREFS = {
   "dom.multiple_import_maps.enabled": false,
+}
+
+/**
+ * Chromium's environment: this process's, without a display. Headless, Chromium draws to none,
+ * but about two minutes after it starts, its GPU process looks for WebGPU adapters to report
+ * whether WebGPU is supported, and that opens the X display `DISPLAY` names. Where the display
+ * takes the connection and never answers (WSLg's X server when it hangs; WSL's mirrored
+ * networking leaves the fallback to TCP port 6000 unanswered too), the GPU process's main thread
+ * waits there for minutes, and once a page needs new tiles, no page in the browser draws a frame
+ * until it is done: every test waiting for one times out, in every file at once. CI's runners
+ * have no display, so there this is the environment Chromium already has.
+ */
+function chromiumEnv() {
+  const env = { ...process.env }
+  delete env.DISPLAY
+  delete env.WAYLAND_DISPLAY
+  return env
 }
 
 /** The engines `BROWSERS` names. */
@@ -59,6 +77,7 @@ export function browserTest(
               provider: playwright({
                 launchOptions: {
                   args: ["--disable-gpu", "--disable-software-rasterizer"],
+                  env: chromiumEnv(),
                 },
               }),
             }
