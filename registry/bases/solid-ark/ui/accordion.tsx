@@ -29,12 +29,14 @@ function Accordion(props: {
     "sx",
     "children",
   ])
+  // An open item closes again when pressed, as Base UI's does (Ark's `collapsible`).
   return (
     <AccordionRoot
       {...(local.asChild === undefined ? {} : { asChild: local.asChild })}
       data-slot="accordion"
       lazyMount
       unmountOnExit
+      collapsible
       {...rest}
       {...styleProps(local.class, accordion.root, local.sx)}
     >
