@@ -49,6 +49,80 @@ function rows(slot: string) {
   ].map((row) => `${row.textContent?.trim()}: ${row.ariaChecked}`)
 }
 
+/**
+ * What the page does from now until the returned function is called: each focus move, key, menu
+ * opening or closing and window focus change, with the time it came, then the menus' state, for a
+ * failure's message. Only CI's WebKit has failed the step this wraps, and its log says no more
+ * than where the focus ended.
+ */
+function record() {
+  const log: string[] = []
+  const start = performance.now()
+  const at = () => `${Math.round(performance.now() - start)}ms`
+  const name = (node: unknown) =>
+    node instanceof HTMLElement
+      ? `${node.dataset.slot ?? node.tagName.toLowerCase()}${node.textContent ? ` "${node.textContent.trim().slice(0, 16)}"` : ""}`
+      : String(node)
+  const onFocus = (event: FocusEvent) =>
+    log.push(`${at()} focusin ${name(event.target)}`)
+  const onKey = (event: KeyboardEvent) =>
+    log.push(`${at()} keydown ${event.key} at ${name(event.target)}`)
+  const onKeyHandled = (event: KeyboardEvent) =>
+    log.push(
+      `${at()} keydown ${event.key} reached the window, prevented: ${event.defaultPrevented}`
+    )
+  const onWindow = (event: Event) => log.push(`${at()} window ${event.type}`)
+  document.addEventListener("focusin", onFocus, true)
+  document.addEventListener("keydown", onKey, true)
+  window.addEventListener("keydown", onKeyHandled)
+  window.addEventListener("focus", onWindow)
+  window.addEventListener("blur", onWindow)
+  const observer = new MutationObserver((records) => {
+    for (const change of records) {
+      for (const node of change.addedNodes)
+        if (node instanceof HTMLElement && node.querySelector('[role="menu"]'))
+          log.push(`${at()} added ${name(node.querySelector('[role="menu"]'))}`)
+      for (const node of change.removedNodes)
+        if (node instanceof HTMLElement && node.querySelector('[role="menu"]'))
+          log.push(
+            `${at()} removed ${name(node.querySelector('[role="menu"]'))}`
+          )
+      if (
+        change.type === "attributes" &&
+        change.target instanceof HTMLElement &&
+        change.target.getAttribute("role") === "menu"
+      )
+        log.push(
+          `${at()} ${name(change.target)} ${change.attributeName}=${change.target.getAttribute(change.attributeName!)}`
+        )
+    }
+  })
+  observer.observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["data-state", "hidden", "aria-activedescendant"],
+  })
+  return () => {
+    document.removeEventListener("focusin", onFocus, true)
+    document.removeEventListener("keydown", onKey, true)
+    window.removeEventListener("keydown", onKeyHandled)
+    window.removeEventListener("focus", onWindow)
+    window.removeEventListener("blur", onWindow)
+    observer.disconnect()
+    const menus = [...document.querySelectorAll<HTMLElement>('[role="menu"]')]
+      .map(
+        (menu) =>
+          `${name(menu)} state=${menu.dataset.state} hidden=${menu.hidden} active=${menu.getAttribute("aria-activedescendant")}`
+      )
+      .join("; ")
+    return [
+      ...log,
+      `${at()} focus at ${name(document.activeElement)}, the page has focus: ${document.hasFocus()}; menus: ${menus}`,
+    ].join("\n")
+  }
+}
+
 describe.each(BASES)("%s", (base) => {
   it("moves along the bar, into a submenu and to the next menu", async () => {
     const { container, errors } = await mountItem(base, "menubar-submenu")
@@ -61,8 +135,15 @@ describe.each(BASES)("%s", (base) => {
     await userEvent.keyboard("{ArrowDown}")
     await expect.poll(expanded).toEqual(["File"])
     await expect.poll(focused).toBe("menubar-sub-trigger: Share")
+    const stop = record()
     await userEvent.keyboard("{ArrowRight}")
-    await expect.poll(focused).toBe("menubar-item: Email link")
+    await expect
+      .poll(focused)
+      .toBe("menubar-item: Email link")
+      .catch((error: Error) => {
+        throw new Error(`${error.message}\n${stop()}`)
+      })
+    stop()
     expect(expanded()).toEqual(["File"])
     await userEvent.keyboard("{ArrowLeft}")
     await expect.poll(focused).toBe("menubar-sub-trigger: Share")
