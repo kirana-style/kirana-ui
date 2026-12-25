@@ -2,12 +2,15 @@
  * What a part draws for what it is given, on every base: a page's link with an `href` is a link and
  * without one a button, drawn the same and reached by the keyboard; a slider draws a thumb for each
  * value of a list and one for one number; a switch is read as a switch; a menu's arrow keys go round
- * from its first item to its last, as Base UI's do. And a root that renders no
- * element of its own is given no attribute it would have to drop: neither Vue nor ui-sdk warns of
- * one.
+ * from its first item to its last, as Base UI's do; a card's parts, a skeleton and an avatar take
+ * the slot their caller names, as React's do (ui-sdk's avatar writes its own, which the registry's
+ * part replaces with the caller's). And a root that renders no element of its own is given no
+ * attribute it would have to drop: neither Vue nor ui-sdk warns of one.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
+import { h } from "vue"
+import type { Component } from "vue"
 
 import Parts from "./Parts.vue"
 import { mountComponent, mountItem } from "./page"
@@ -40,16 +43,29 @@ function unlabelled(container: HTMLElement) {
     .map((label) => label.htmlFor)
 }
 
-/** One base's parts for the fixture, by their export names. */
-async function partsOf(base: Base) {
+/** One base's parts for the fixture (or of the components named), by their export names. */
+async function partsOf(base: Base, components = PARTS) {
   const loaded = await Promise.all(
-    PARTS.map((part) =>
+    components.map((part) =>
       modules[base][
         `../../../registry/bases/vue-${base}/ui/${part}/index.ts`
       ]!()
     )
   )
   return Object.assign({}, ...loaded) as Record<string, unknown>
+}
+
+/** A card's parts, the skeleton and the avatar, by their export names, with the slot each names. */
+const SLOTS: Record<string, string> = {
+  Card: "card",
+  CardHeader: "card-header",
+  CardTitle: "card-title",
+  CardDescription: "card-description",
+  CardAction: "card-action",
+  CardContent: "card-content",
+  CardFooter: "card-footer",
+  Skeleton: "skeleton",
+  Avatar: "avatar",
 }
 
 /** The pages whose roots render no element: a dialog's, a drawer's, a menu's, a select's. */
@@ -98,6 +114,28 @@ describe.each(Object.keys(modules) as Base[])("%s", (base) => {
       ).length
     expect(thumbs("one-number")).toBe(1)
     expect(thumbs("a-list")).toBe(2)
+    expect(errors).toEqual([])
+  })
+
+  it("a card's parts, a skeleton and an avatar take the slot their caller names", async () => {
+    const ui = (await partsOf(base, ["card", "skeleton", "avatar"])) as Record<
+      string,
+      Component
+    >
+    const names = Object.keys(SLOTS)
+    const { container, errors } = await mountComponent({
+      render: () =>
+        names.flatMap((name) => [
+          h(ui[name]!, null, () => name),
+          h(ui[name]!, { "data-slot": `named-${SLOTS[name]}` }, () => name),
+        ]),
+    })
+    const slots = [...container.querySelectorAll("[data-slot]")].map(
+      (element) => element.getAttribute("data-slot")
+    )
+    expect(slots).toEqual(
+      names.flatMap((name) => [SLOTS[name], `named-${SLOTS[name]}`])
+    )
     expect(errors).toEqual([])
   })
 

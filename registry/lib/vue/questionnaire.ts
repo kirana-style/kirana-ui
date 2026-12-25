@@ -137,21 +137,14 @@ function firstElement(nodes: VNode[]): VNode | undefined {
   return undefined
 }
 
-/** A component's element: its root, or the first element after a fragment's anchor. */
-function elementOf(node: unknown): Element | null {
-  let current = node as Node | null
-  while (current && current.nodeType !== 1) current = current.nextSibling
-  return current as Element | null
-}
-
 /**
  * A part's element (`as`), or with `asChild` the first element of its slot in its place, given the
  * part's attributes: the child's own win, its classes and listeners are added to the part's, as a
  * React part merges its props into a `render` element. A component given as the child (a card's
  * title) draws its own look, as the registry's components do under a React part, so it takes the
  * part's attributes but not its classes: its caller names the questionnaire's look on it
- * (`:sx="questionnaire.title"`) where React's page does. The part's `data-slot` is written on the
- * component's element once drawn, as React's `render` names it there, over the component's own.
+ * (`:sx="questionnaire.title"`) where React's page does. The part's `data-slot` is one of those
+ * attributes, and names the component's element over its own, as React's `render` names it there.
  */
 export const QuestionnairePart = defineComponent({
   name: "QuestionnairePart",
@@ -173,13 +166,6 @@ export const QuestionnairePart = defineComponent({
         if (name === "class" && !element) continue
         if (name in own && name !== "class" && name !== "style") continue
         extra[name] = value
-      }
-      const slot = attrs["data-slot"]
-      if (!element && typeof slot === "string") {
-        const name = (vnode: VNode) =>
-          elementOf(vnode.el)?.setAttribute("data-slot", slot)
-        extra.onVnodeMounted = name
-        extra.onVnodeUpdated = name
       }
       return cloneVNode(child, extra, true)
     }

@@ -16,7 +16,7 @@ const { sx, attrs } = useSx()
     <template #render="{ props: own, state, children }">
       <div
         v-if="state.empty"
-        v-bind="{ ...own, ...attrs, 'data-slot': 'command-empty' }"
+        v-bind="{ ...own, 'data-slot': 'command-empty', ...attrs }"
         cmdk-empty
         :sx="[command.empty, sx]"
       >

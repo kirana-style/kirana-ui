@@ -9,7 +9,7 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
-  <div v-bind="attrs" :sx="[card.action, sx]" data-slot="card-action">
+  <div data-slot="card-action" v-bind="attrs" :sx="[card.action, sx]">
     <slot />
   </div>
 </template>

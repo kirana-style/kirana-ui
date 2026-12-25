@@ -257,8 +257,7 @@ function weekNumber(week: { date: string }[]) {
   >
     <template #render="{ props: own }">
       <div
-        v-bind="{ ...own, ...attrs }"
-        data-slot="calendar"
+        v-bind="{ ...own, 'data-slot': 'calendar', ...attrs }"
         :data-mode="mode"
         :data-multiple-months="numberOfMonths > 1 ? 'true' : undefined"
         :dir="dir"
