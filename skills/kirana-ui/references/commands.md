@@ -23,9 +23,23 @@ project changed; run `diff` first), `--no-check` (skip the `kirana-style check` 
 wrote; only to see the files, then check them), `--no-format` (skip the project's formatter, which
 `init`, `add`, `update` and `preset` run on what they wrote).
 
+Every command that writes files runs the project's formatter on them, and a file that differs only
+in formatting counts as unchanged to `ui add`, `ui update` and `ui preset`.
+
 To give an assistant the registry, register `npx kirana-style ui mcp` with it as a stdio server that
 runs in the project's folder. In a workspace that is the app's, `apps/web`, not the root:
 `vp -C apps/web exec kirana-style ui mcp` on Vite+. The project's `AGENTS.md` gives the line.
+
+## What `add` writes
+
+Files land at the project's aliases, each recorded with its hash in `kirana-style.lock.json`:
+`@/components/ui/dialog.tsx` on React and Solid, `dialog.ts` on Angular (its parts are
+directives: `Button`, used as `<button kuiButton>`), a folder with an `index.ts` on Vue and
+Svelte (`@/components/ui/dialog/Dialog.vue`). Either way a part is imported from the item's name:
+`import { Button } from "@/components/ui/button"`. Read the file `add` wrote for the parts and
+props it exports. Packages install with the project's package manager.
+
+`add` runs `kirana-style check` on what it wrote. A failure there is a real problem: read it.
 
 ## A new project
 
@@ -37,9 +51,27 @@ npx @kirana-style/registry init --template @kirana/vite-react--none--eslint my-a
   --framework react --base kirana --preset k17w5DhWVc
 ```
 
+Its shape is `init --template @kirana/<template> my-app --framework <f> --base <b> --preset <code>`.
+`my-app` is the new folder; `.` creates the project in the current folder, which must be empty.
+
 A template's name is `<template>--<monorepo>--<tooling>`; every one is in
 `r/templates/index.json`. Solid on Kirana Primitives and on UI SDK
 needs Solid 2: its template is `vite-solid2`.
+
+## Another base
+
+Move a project to another base with `npx kirana-style ui init --base <base>`, never by editing
+`ui.base` and adding each item again. It places every installed item on the new base, installs its
+packages and names the ones only the old base needed. A file the project changed stops it, as it
+stops `preset`: look at `--dry-run` first.
+
+## Keeping up with the registry
+
+`ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
+project changed and stops where both changed. An item's version is made from its content
+(`0.0.0-r8a782887`): it changes whenever the item does and says nothing of which is newer. One that
+`outdated` names with no `file(s) changed` needs a package or an item the project lacks; those that
+changed on another framework or base alone are counted in one line, and are not behind.
 
 ## With shadcn/ui's CLI
 
@@ -54,3 +86,14 @@ Prefer `kirana-style ui`: it installs every framework, checks what it writes, an
 - `npx kirana-style trace <file>:<line> <property>`: which rule wins on an element, and why.
 - `npx kirana-style export`: the design system's tokens, themes and recipes, by their names.
 - `npx kirana-style doctor`: whether the engine, the packages and the wiring are right.
+
+## The checks on Vite+ and in a workspace
+
+The project's `styles` script is `kirana-style check`. It reads typed state keys and tokens; it
+cannot tell a misspelt attribute string from a real one. In a workspace run it from the root: it
+checks each package under its own `kirana.config.ts`, and says so when it compiled nothing.
+
+A project Vite+ checks runs its scripts as `vpr <script>` (`vp dev` at a monorepo's root is
+Vite+'s own dev server, not the script), has `styles`, `check`, `typecheck` and `build` as one
+task, `vpr prepush`, which its push hook runs too, and reaches the app's binaries from the root
+with `vp -C apps/web exec kirana-style …`, no `cd`.

@@ -52,6 +52,22 @@ Each framework's default base is Kirana Primitives, but on Solid 1, whose defaul
 Kirana Primitives on Solid needs Solid 2: the registry index's `defaultBase`, which `kirana-style ui`
 takes when a project names no base. The project's base is in `kirana.config.*`'s `ui` settings. Never mix two bases' components in one project.
 
+## A state's key, per base
+
+In a style of your own, a state is a typed key from `@kirana-style/states`: import it from the
+entry for the project's base, by the name that base gives the state.
+
+| Base (`kirana.config.ts`) | Import from                          | A checked switch            |
+| ------------------------- | ------------------------------------ | --------------------------- |
+| `kirana`                  | `@kirana-style/states/kirana-ui`     | `Switch.Root.checked`       |
+| `base`                    | `@kirana-style/states/base-ui`       | `Switch.Root.checked`       |
+| `aria`                    | `@kirana-style/states/react-aria`    | `Switch.selected`           |
+| `ark`                     | `@kirana-style/states/ark-ui`        | `Switch.Root.state.checked` |
+| `reka`                    | `@kirana-style/states/reka-ui`       | `Switch.Root.state.checked` |
+| `bits`                    | `@kirana-style/states/bits-ui`       | `Switch.Root.state.checked` |
+| `uisdk`                   | `@kirana-style/states/ui-sdk`        | `Switch.Root.checked`       |
+| `ng`                      | `@kirana-style/states/ng-primitives` | `Switch.Root.checked`       |
+
 ## Framework notes
 
 - **Vue:** a part merges your `:sx` with its own; `v-model` where the shadcn/ui-vue port has it.
