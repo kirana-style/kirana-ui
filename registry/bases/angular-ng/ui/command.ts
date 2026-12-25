@@ -224,12 +224,63 @@ class CommandDialog {
 }
 
 /**
- * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding the input in an
- * input group with its search icon. The caller's `sx` goes on the input, as React's.
+ * The command's input alone, with no group or icon around it: `<input kuiCommandField>`, a search
+ * box of the caller's own inside `kuiCommand`. The arrows move the highlight and Enter chooses from
+ * it, and it is the command's combobox; a caller hears what is typed through its `(input)`.
+ */
+@Directive({
+  selector: "[kuiCommandField]",
+  providers: [provideSxPart()],
+  host: {
+    "data-slot": "command-input",
+    "cmdk-input": "",
+    autocomplete: "off",
+    autocorrect: "off",
+    spellcheck: "false",
+    "aria-autocomplete": "list",
+    role: "combobox",
+    "aria-expanded": "true",
+    type: "text",
+    "[id]": "state.inputId",
+    "[attr.aria-controls]": "state.listId",
+    "[attr.aria-activedescendant]": "state.highlighted()",
+    "(input)": "write($event)",
+    "[class]": "part().class",
+    "[style]": "part().style",
+  },
+})
+class CommandField {
+  readonly sx = input<SxInput>()
+  protected readonly state = inject(COMMAND)
+  protected readonly part = computed(() => partSx(command.input, this.sx()))
+
+  constructor() {
+    // What is typed, written back on the element (a directive's host takes no `value` binding).
+    const host = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement
+    effect(() => {
+      const query = this.state.query()
+      if (host.value !== query) host.value = query
+    })
+  }
+
+  protected write(event: Event) {
+    this.state.query.set((event.target as HTMLInputElement).value)
+  }
+}
+
+/**
+ * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding the command's
+ * input in an input group with its search icon. The caller's `sx` goes on the input, as React's.
  */
 @Component({
   selector: "[kuiCommandInput]",
-  imports: [IconPlaceholder, InputGroup, InputGroupAddon, SxDirective],
+  imports: [
+    CommandField,
+    IconPlaceholder,
+    InputGroup,
+    InputGroupAddon,
+    SxDirective,
+  ],
   host: {
     "data-slot": "command-input-wrapper",
     "[class]": "wrapper",
@@ -237,22 +288,9 @@ class CommandDialog {
   template: `
     <div kuiInputGroup [sx]="group">
       <input
-        data-slot="command-input"
-        cmdk-input
-        autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
-        aria-autocomplete="list"
-        role="combobox"
-        aria-expanded="true"
-        type="text"
-        [id]="state.inputId"
-        [attr.aria-controls]="state.listId"
-        [attr.aria-activedescendant]="state.highlighted()"
+        kuiCommandField
         [attr.placeholder]="placeholder() ?? null"
-        [value]="state.query()"
-        (input)="state.query.set($any($event.target).value)"
-        [sx]="inputSx()"
+        [sx]="sx()"
       />
       <div kuiInputGroupAddon>
         <svg
@@ -271,13 +309,9 @@ class CommandDialog {
 class CommandInput {
   readonly placeholder = input<string>()
   readonly sx = input<SxInput>()
-  protected readonly state = inject(COMMAND)
   protected readonly wrapper = partSx(command.inputWrapper, undefined).class
   protected readonly group = command.inputGroup
   protected readonly icon = command.inputIcon
-  protected readonly inputSx = computed(
-    () => [command.input, this.sx()] as SxInput
-  )
 }
 
 /** The list of results: `<div kuiCommandList>`, scrolling, its items in cmdk's sizer. */
@@ -479,6 +513,7 @@ export {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandField,
   CommandGroup,
   CommandInput,
   CommandItem,

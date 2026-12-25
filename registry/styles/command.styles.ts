@@ -107,6 +107,10 @@ export const command = {
     paddingInline: { [sera]: space[3] },
   }),
 
+  // React Aria's search field around the command's input alone, which draws nothing: the input
+  // lays out as the caller's own element's child.
+  fieldAria: css({ display: "contents" }),
+
   // cn-command-input-icon: the addon sizes it.
   inputIcon: css({ flexShrink: 0, opacity: 0.5 }),
 

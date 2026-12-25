@@ -62,20 +62,34 @@ function CommandDialog({
   )
 }
 
-function CommandInput({
+/**
+ * The command's input alone, with no group or icon around it: a search box of the caller's own,
+ * inside `Command`. The arrows move the highlight and Enter chooses from it, and it is the
+ * command's combobox.
+ */
+function CommandField({
   sx,
   ...props
 }: Omit<React.ComponentProps<typeof CommandPrimitive.Input>, "className"> & {
   sx?: Sx | undefined
 }) {
   return (
+    <CommandPrimitive.Input
+      data-slot="command-input"
+      {...props}
+      {...styleProps(command.input, sx)}
+    />
+  )
+}
+
+function CommandInput({
+  sx,
+  ...props
+}: React.ComponentProps<typeof CommandField>) {
+  return (
     <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
       <InputGroup sx={command.inputGroup}>
-        <CommandPrimitive.Input
-          data-slot="command-input"
-          {...props}
-          {...styleProps(command.input, sx)}
-        />
+        <CommandField {...props} sx={sx} />
         <InputGroupAddon>
           <IconPlaceholder
             lucide="SearchIcon"
@@ -190,6 +204,7 @@ function CommandShortcut({
 export {
   Command,
   CommandDialog,
+  CommandField,
   CommandInput,
   CommandList,
   CommandEmpty,

@@ -120,8 +120,12 @@ function CommandDialog({
   )
 }
 
-/** The search field; `value` and `onValueChange` hold its text, which the menu filters by. */
-function CommandInput({
+/**
+ * The command's input alone, with no group or icon around it: a search box of the caller's own,
+ * inside `Command`. `value` and `onValueChange` hold its text, which the menu filters by; the
+ * arrows move the highlight and Enter chooses from it, and it is the command's combobox.
+ */
+function CommandField({
   value,
   onValueChange,
   sx,
@@ -143,17 +147,27 @@ function CommandInput({
     context?.setInputChange(onValueChange)
   })
   return (
+    <CommandPrimitive.Input
+      data-slot="command-input"
+      cmdk-input=""
+      autoComplete="off"
+      autoCorrect="off"
+      spellCheck={false}
+      {...props}
+      {...styleProps(command.input, sx)}
+    />
+  )
+}
+
+/** The search field, in its group with a search icon; `value` and `onValueChange` hold its text. */
+function CommandInput({
+  sx,
+  ...props
+}: React.ComponentProps<typeof CommandField>) {
+  return (
     <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
       <InputGroup sx={command.inputGroup}>
-        <CommandPrimitive.Input
-          data-slot="command-input"
-          cmdk-input=""
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-          {...props}
-          {...styleProps(command.input, sx)}
-        />
+        <CommandField {...props} sx={sx} />
         <InputGroupAddon>
           <IconPlaceholder
             lucide="SearchIcon"
@@ -298,6 +312,7 @@ function CommandShortcut({
 export {
   Command,
   CommandDialog,
+  CommandField,
   CommandInput,
   CommandList,
   CommandEmpty,

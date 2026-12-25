@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { CommandInput } from "@ui-sdk/vue/command"
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
-import { UisdkPart } from "../../../../lib/vue/uisdk-slot"
 import { command } from "../../../../styles/command.styles"
 import { InputGroup, InputGroupAddon } from "../input-group"
+import CommandField from "./CommandField.vue"
 
 defineOptions({ inheritAttrs: false })
 
@@ -15,17 +14,7 @@ const { sx, attrs } = useSx()
 <template>
   <div data-slot="command-input-wrapper" :sx="command.inputWrapper">
     <InputGroup :sx="command.inputGroup">
-      <UisdkPart
-        :part="CommandInput"
-        slot-name="command-input"
-        tag="input"
-        cmdk-input
-        autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
-        v-bind="attrs"
-        :sx="[command.input, sx]"
-      />
+      <CommandField v-bind="attrs" :sx="sx" />
       <InputGroupAddon>
         <IconPlaceholder
           lucide="SearchIcon"

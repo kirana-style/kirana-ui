@@ -32,19 +32,24 @@ import { Dialog, DialogDescription, DialogHeader, DialogTitle } from "./dialog"
 import { InputGroup, InputGroupAddon } from "./input-group"
 
 function Command({
+  shouldFilter = true,
+  filter,
   sx,
   dir,
   style,
   ...props
 }: Omit<AutocompleteProps, "className" | "style"> & {
+  /** Whether what is typed filters the items; with `false`, the caller draws the ones it wants. */
+  shouldFilter?: boolean | undefined
   sx?: Sx | undefined
   dir?: React.HTMLAttributes<HTMLDivElement>["dir"] | undefined
   style?: React.CSSProperties | undefined
 }) {
   const { contains } = useFilter({ sensitivity: "base" })
+  const own = shouldFilter ? filter || contains : undefined
   return (
     <div data-slot="command" dir={dir} style={style} sx={[command.root, sx]}>
-      <Autocomplete {...props} filter={props.filter || contains}>
+      <Autocomplete {...props} {...(own === undefined ? {} : { filter: own })}>
         {props.children}
       </Autocomplete>
     </div>
@@ -90,6 +95,51 @@ function CommandDialog({
   )
 }
 
+/**
+ * The input itself: React Aria's, which takes the command's keys and its combobox's attributes from
+ * the search field around it.
+ */
+function CommandFieldInput({
+  sx,
+  ...props
+}: Omit<InputProps, "className" | "style"> & { sx?: Sx | undefined }) {
+  return (
+    <Input
+      {...props}
+      data-slot="command-input"
+      {...styleProps(command.input, sx)}
+    />
+  )
+}
+
+/**
+ * The command's input alone, with no group or icon around it: a search box of the caller's own,
+ * inside `Command`. `value` and `onValueChange` hold its text; the arrows move the highlight and
+ * Enter chooses from it, and it names the list it controls and the row highlighted. The search
+ * field around it draws no box.
+ */
+function CommandField({
+  value,
+  onValueChange,
+  sx,
+  ...props
+}: Omit<InputProps, "className" | "style" | "value"> & {
+  value?: string | undefined
+  onValueChange?: ((search: string) => void) | undefined
+  sx?: Sx | undefined
+}) {
+  return (
+    <SearchField
+      aria-label={props.placeholder || "Search"}
+      {...(value === undefined ? {} : { value })}
+      {...(onValueChange === undefined ? {} : { onChange: onValueChange })}
+      {...styleProps(command.fieldAria)}
+    >
+      <CommandFieldInput {...props} sx={sx} />
+    </SearchField>
+  )
+}
+
 function CommandInput({
   sx,
   ...props
@@ -102,11 +152,7 @@ function CommandInput({
       {...styleProps(command.inputWrapper)}
     >
       <InputGroup sx={command.inputGroup}>
-        <Input
-          {...props}
-          data-slot="command-input"
-          {...styleProps(command.input, sx)}
-        />
+        <CommandFieldInput {...props} sx={sx} />
         <InputGroupAddon>
           <IconPlaceholder
             lucide="SearchIcon"
@@ -223,6 +269,7 @@ function CommandShortcut({
 export {
   Command,
   CommandDialog,
+  CommandField,
   CommandInput,
   CommandList,
   CommandEmpty,

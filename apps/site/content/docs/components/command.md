@@ -423,6 +423,207 @@ does. An item with `value="settings-01"` and the text "Settings" is not found by
 "settings". Give an item a `value` a reader would type, leave `value` out, or add `keywords`.
 For a ranking of your own, pass `shouldFilter={false}` to `Command` and draw the rows you want.
 
+## Your own search box
+
+`CommandInput` draws the command's input in a group, with a search icon. For a head of your own,
+such as a dialog's search box with a count or a scope beside it, put `CommandField` inside
+`Command` in its place: the same input with nothing around it, in the command's input style. Turn
+the menu's filtering off and draw the rows your own filter keeps.
+
+A plain `<input>` in its place is not enough.
+
+<!-- ::start:only react/kirana,react/aria,vue/kirana,vue/ark,vue/uisdk,svelte/kirana,svelte/ark,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/uisdk -->
+
+On this base the arrow keys and Enter are heard by the command's own input part, not by the whole
+command: a plain input takes what is typed and does nothing else.
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/base,react/uisdk,vue/reka,svelte/bits,angular/ng -->
+
+On this base the command hears the arrow keys from anything inside it, so a plain input moves the
+highlight too, but it is not the command's input: a screen reader is not told which row is
+highlighted, and on most other bases the keys do nothing at all.
+
+<!-- ::end:only -->
+
+`CommandField` is the command's own input part on every base, so the keys work from it and it
+names the row highlighted.
+
+<!-- ::preview item="command-custom-input" height="360" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
+
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
+
+Hold its text with `value` and `onValueChange`, and pass `shouldFilter={false}`:
+
+```tsx
+<Command shouldFilter={false}>
+  <div sx={head}>
+    <CommandField
+      placeholder="Search the docs..."
+      value={query}
+      onValueChange={setQuery}
+    />
+    <span>{shown.length} found</span>
+  </div>
+  <CommandList>
+    <CommandEmpty>No pages found.</CommandEmpty>
+    {shown.map((page) => (
+      <CommandItem
+        key={page.value}
+        value={page.value}
+        onSelect={() => open(page)}
+      >
+        {page.title}
+      </CommandItem>
+    ))}
+  </CommandList>
+</Command>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/aria -->
+
+Hold its text with `value` and `onValueChange`, and pass `shouldFilter={false}`:
+
+```tsx
+<Command shouldFilter={false}>
+  <div sx={head}>
+    <CommandField
+      placeholder="Search the docs..."
+      value={query}
+      onValueChange={setQuery}
+    />
+    <span>{shown.length} found</span>
+  </div>
+  <CommandList
+    renderEmptyState={() => <CommandEmpty>No pages found.</CommandEmpty>}
+  >
+    {shown.map((page) => (
+      <CommandItem key={page.value} id={page.value} onAction={() => open(page)}>
+        {page.title}
+      </CommandItem>
+    ))}
+  </CommandList>
+</Command>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+Hear what is typed from its `input` event, and pass `:should-filter="false"`:
+
+```vue
+<template>
+  <Command :should-filter="false">
+    <div :sx="head">
+      <CommandField
+        placeholder="Search the docs..."
+        @input="query = ($event.target as HTMLInputElement).value"
+      />
+      <span>{{ shown.length }} found</span>
+    </div>
+    <CommandList>
+      <CommandEmpty>No pages found.</CommandEmpty>
+      <CommandItem
+        v-for="page in shown"
+        :key="page.value"
+        :value="page.value"
+        @select="open(page)"
+      >
+        {{ page.title }}
+      </CommandItem>
+    </CommandList>
+  </Command>
+</template>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+Hear what is typed from its `oninput`, and pass `shouldFilter={false}`:
+
+```svelte
+<Command shouldFilter={false}>
+  <div sx={head}>
+    <CommandField
+      placeholder="Search the docs..."
+      oninput={(event) => (query = event.currentTarget.value)}
+    />
+    <span>{shown.length} found</span>
+  </div>
+  <CommandList>
+    <CommandEmpty>No pages found.</CommandEmpty>
+    {#each shown as page (page.value)}
+      <CommandItem value={page.value} onSelect={() => open(page)}>
+        {page.title}
+      </CommandItem>
+    {/each}
+  </CommandList>
+</Command>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+Hear what is typed from its `onInput`, and pass `shouldFilter={false}`:
+
+```tsx
+<Command shouldFilter={false}>
+  <div sx={head}>
+    <CommandField
+      placeholder="Search the docs..."
+      onInput={(event) => setQuery(event.currentTarget.value)}
+    />
+    <span>{shown().length} found</span>
+  </div>
+  <CommandList>
+    <CommandEmpty>No pages found.</CommandEmpty>
+    <For each={shown()}>
+      {(page) => (
+        <CommandItem value={page.value} onSelect={() => open(page)}>
+          {page.title}
+        </CommandItem>
+      )}
+    </For>
+  </CommandList>
+</Command>
+```
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+Put `kuiCommandField` on an `<input>`, hear what is typed from its `(input)`, and pass
+`[shouldFilter]="false"`:
+
+```html
+<div kuiCommand [shouldFilter]="false">
+  <div [sx]="head">
+    <input
+      kuiCommandField
+      placeholder="Search the docs..."
+      (input)="search($event)"
+    />
+    <span>{{ shown().length }} found</span>
+  </div>
+  <div kuiCommandList>
+    <div kuiCommandEmpty>No pages found.</div>
+    @for (page of shown(); track page.value) {
+    <div kuiCommandItem [value]="page.value" (select)="open(page)">
+      {{ page.title }}
+    </div>
+    }
+  </div>
+</div>
+```
+
+<!-- ::end:only -->
+
 ## API Reference
 
 <!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
@@ -476,6 +677,58 @@ See the [Ark UI Listbox](https://ark-ui.com/solid/docs/components/listbox#api-re
 <!-- ::start:only angular/ng -->
 
 Angular's is the registry's own, as cmdk's: `<div kuiCommand>` holding `<div kuiCommandInput placeholder="…">` and `<div kuiCommandList>`, each item `<div kuiCommandItem (select)="…">` matched by its `value` (its text when not given) and `keywords`. `shouldFilter` false leaves the filtering to you. `<kui-command-dialog [(open)]>` holds the command's state itself, so its input and list go straight inside it.
+
+<!-- ::end:only -->
+
+### CommandField
+
+The command's input alone, for a search box of your own inside `Command`: its own input part, with
+no group or icon around it, in the command's input style.
+
+<!-- ::start:only react/kirana,react/base,react/uisdk,react/aria -->
+
+It takes every prop the base's input part takes, and these:
+
+| Prop            | Type                       | Default | Description                               |
+| --------------- | -------------------------- | ------- | ----------------------------------------- |
+| `value`         | `string`                   | -       | What it says, when you hold its text.     |
+| `onValueChange` | `(search: string) => void` | -       | Called with what is typed.                |
+| `sx`            | `Sx`                       | -       | Styles merged with the input's own, last. |
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/aria -->
+
+React Aria's search field is around it, drawn as nothing of its own, which hands it the command's
+keys and attributes. It is named by its placeholder, or "Search".
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
+
+It takes every attribute the base's input part takes and `:sx`, merged with the input's own, last.
+Its `input` event tells you what is typed.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk -->
+
+It takes every attribute the base's input part takes and `sx` (or `class`), merged with the input's
+own, last. Its `oninput` tells you what is typed.
+
+<!-- ::end:only -->
+
+<!-- ::start:only solid/kirana,solid/ark,solid/uisdk -->
+
+It takes every prop the base's input part takes, `class` and `sx`, merged with the input's own,
+last. Its `onInput` tells you what is typed.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+`<input kuiCommandField>` takes `[sx]`, merged with the input's own, last. Its `(input)` tells you
+what is typed.
 
 <!-- ::end:only -->
 
