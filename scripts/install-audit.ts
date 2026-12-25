@@ -187,6 +187,8 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
   // What the installer wrote, by the project's lockfile: only those files are the registry's to
   // answer for. A template's own files answer to the tooling and workspace rules alone.
   const installed = new Set<string>()
+  // A borrowed item's files, each with the packages it may import (`BORROWED_ITEMS`).
+  const borrowed = new Map<string, RegExp>()
   for (const lock of files.filter(
     (file) => basename(file) === "kirana-style.lock.json"
   )) {
@@ -195,9 +197,13 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
         items?: Record<string, { files?: Record<string, unknown> }>
       }
     ).items
-    for (const item of Object.values(items ?? {}))
-      for (const file of Object.keys(item.files ?? {}))
+    for (const [name, item] of Object.entries(items ?? {})) {
+      const lends = BORROWED_ITEMS[name.replace(/^.*\//, "")]
+      for (const file of Object.keys(item.files ?? {})) {
         installed.add(join(dirname(lock), file))
+        if (lends) borrowed.set(join(dirname(lock), file), lends)
+      }
+    }
   }
   if (installed.size === 0)
     add("leftover", root, "no kirana-style.lock.json lists an installed file")
@@ -226,7 +232,8 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
         // React Aria has no drawer of this kind: its Drawer is Base UI's, as the docs page says.
         if (
           pattern.test(specifier) &&
-          !ALLOWED_ELSEWHERE.has(`${choices.base}:${specifier}`)
+          !ALLOWED_ELSEWHERE.has(`${choices.base}:${specifier}`) &&
+          !borrowed.get(file)?.test(specifier)
         )
           add(
             "base",
@@ -448,7 +455,8 @@ export function audit(root: string, choices: AuditChoices): Finding[] {
       for (const [base, pattern] of otherBases)
         if (
           pattern.test(dependency) &&
-          !ALLOWED_ELSEWHERE.has(`${choices.base}:${dependency}`)
+          !ALLOWED_ELSEWHERE.has(`${choices.base}:${dependency}`) &&
+          ![...borrowed.values()].some((lends) => lends.test(dependency))
         )
           add("base", file, `depends on ${dependency} (${base})`)
       const lint: Record<string, RegExp> = {
@@ -960,6 +968,15 @@ export const ENFORCED: readonly string[] = [
   "unused",
   "handles",
 ]
+
+/**
+ * The items whose files are another base's library on every base, by decision, with the packages
+ * they may import and depend on: the message scroller is Kirana Primitives' wherever the base
+ * has none of its own (on Solid 1 through `@kirana-ui/core`). React's bases draw upstream's.
+ */
+const BORROWED_ITEMS: Record<string, RegExp> = {
+  "message-scroller": BASE_PACKAGES.kirana!,
+}
 
 /** A part that is another base's library by decision, as `<the project's base>:<the import>`. */
 const ALLOWED_ELSEWHERE = new Set([
