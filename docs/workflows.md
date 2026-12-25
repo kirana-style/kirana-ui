@@ -137,9 +137,12 @@ Concretely, for a component that arrives as Tailwind:
    (`<!-- ::section-cards section="ai-elements" -->`).
 
    A Forms guide (`apps/site/content/docs/forms/<library>.md`, `section: forms`) is written the
-   same way. Its forms are upstream's Radix ones ported to each base, so a sample built on a
-   control is one `::only` block per base, with that base's props, and the finished form is
-   shown whole with `<!-- ::demo-source item="…" title="form.tsx" -->`.
+   same way. Its forms are upstream's Radix ones ported to each base, so on React's page a sample
+   built on a control is one `::only` block per base, with that base's props, and the finished
+   form is shown whole with `<!-- ::demo-source item="…" title="form.tsx" -->`. A library with
+   an adapter for each framework (TanStack Form, Formisch) has an override per other base,
+   `<library>/<framework>-<base>.md`, in that framework's API, its finished form shown with
+   `title="form.vue"` (`.svelte`, `.ts` …) and the demo's own parts with `parts="true"`.
 
    A chat demo streams a scripted conversation as upstream's do, with
    `@shadcn/helpers/ai-sdk`'s `createChat` and the AI SDK's `useChat`

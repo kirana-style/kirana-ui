@@ -3,7 +3,27 @@ title: TanStack Form
 description: Build forms in React using TanStack Form and Zod.
 section: forms
 order: 2
-variants: [react/kirana, react/base, react/aria, react/uisdk]
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
+    svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
+    solid/kirana,
+    solid/ark,
+    solid/uisdk,
+    angular/kirana,
+    angular/ng,
+    angular/uisdk,
+  ]
 keywords: [tanstack form, forms, zod, validation, field]
 ---
 
