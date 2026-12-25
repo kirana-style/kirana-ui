@@ -302,7 +302,7 @@ export type Outcome = {
   /** What the project's choices came out as (`choicesSignature`), to tell choices apart. */
   signature?: Record<string, string>
   /** The picture of its first page, a file of the run's screenshots (`install-shot.ts`). */
-  screenshot?: string
+  screenshot?: string | undefined
 }
 
 /** The option values an entry asked for, by option. */

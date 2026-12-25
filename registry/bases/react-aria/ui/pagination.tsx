@@ -48,9 +48,13 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
 }
 
+/**
+ * A link's props but `render`: a page's link draws a link or a button, and a render function is
+ * written for one element.
+ */
 type PaginationLinkProps = {
   isActive?: boolean | undefined
-} & Omit<React.ComponentProps<typeof LinkButton>, "variant">
+} & Omit<React.ComponentProps<typeof LinkButton>, "variant" | "render">
 
 /**
  * A page's link: React Aria's link given an `href`, and without one its button, which goes nowhere

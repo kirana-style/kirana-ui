@@ -144,7 +144,7 @@ function AxisPicker({
   current,
   wrapSx,
 }: {
-  wrapSx?: Sx
+  wrapSx?: Sx | undefined
   axis: DesignAxis
   name: string
   value: string
@@ -153,11 +153,11 @@ function AxisPicker({
   system: DesignSystem
   onChange: (next: DesignSystem) => void
   side: PickerSide
-  locked?: boolean
-  onLock?: () => void
-  disabled?: boolean
+  locked?: boolean | undefined
+  onLock?: (() => void) | undefined
+  disabled?: boolean | undefined
   /** The value the menu marks, when it is not the stored one (Lyra's radius). */
-  current?: string
+  current?: string | undefined
 }) {
   const label =
     groups.flatMap((group) => group.items).find((item) => item.value === value)
@@ -236,9 +236,9 @@ function MenuPicker({
   system: DesignSystem
   onChange: (next: DesignSystem) => void
   side: PickerSide
-  locked?: boolean
-  onLock?: () => void
-  wrapSx?: Sx
+  locked?: boolean | undefined
+  onLock?: (() => void) | undefined
+  wrapSx?: Sx | undefined
 }) {
   const inverted = system.menuColor.startsWith("inverted")
   const translucent = system.menuColor.endsWith("translucent")

@@ -67,7 +67,7 @@ export function Chapter({
   title,
   lede,
 }: {
-  number?: string
+  number?: string | undefined
   label?: React.ReactNode
   title: React.ReactNode
   lede?: React.ReactNode

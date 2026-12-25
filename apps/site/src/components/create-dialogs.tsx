@@ -452,7 +452,7 @@ type Option<Value extends string> = {
   label: string
   icon?: React.ReactNode
   /** Why the card cannot be chosen now; the card stays, dimmed. */
-  disabled?: string
+  disabled?: string | undefined
 }
 
 /** A labelled group of cards, one of which is chosen, each with its logo or icon. */

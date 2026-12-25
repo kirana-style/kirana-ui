@@ -7,6 +7,7 @@
    * `onOpenChange` gets `{ open }`, as Svelte's other parts report. It renders no element.
    */
   let {
+    value,
     onOpenChange,
     children,
     ...rest
@@ -20,6 +21,7 @@
 
 <!-- Closed, the popup leaves the page, as Base UI's does; Bits keeps it while its exit runs. -->
 <Menubar.Menu
+  {...value === undefined ? {} : { value }}
   {...rest}
   onOpenChange={(open: boolean) => onOpenChange?.({ open })}
 >

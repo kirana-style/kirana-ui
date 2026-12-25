@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DropdownMenuRadioGroup } from "reka-ui"
 
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 </script>
 
 <template>

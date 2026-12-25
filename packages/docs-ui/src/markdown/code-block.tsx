@@ -230,7 +230,7 @@ export type CodeBlockProps = {
   source: string
   lang: string
   file?: string
-  title?: string
+  title?: string | undefined
   /** Folded to sixteen lines' height until the reader expands it, when it is longer. */
   collapsible?: boolean
 }
@@ -423,7 +423,7 @@ function TerminalBlock({
   html: string
   source: string
   lang: string
-  title?: string
+  title?: string | undefined
 }) {
   // A session's commands are its `$ ` lines; a shell block is all commands.
   const commands = SHELL.has(lang)

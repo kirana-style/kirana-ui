@@ -341,3 +341,8 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - **A chat demo's runtime switch on a page with no row of bases**: `::preview … runtimes="…"` on a
   guide (no variant) draws the runtime's switch beside its framework picker, since the row that
   holds it on a component's page is not there.
+- **Both packages type-check with `exactOptionalPropertyTypes`**: an optional prop or field that is
+  passed `undefined` is typed `?: T | undefined` (`HeadingAnchor`'s `id`, the brand icon's, the
+  docs page's, the code block's and the provider's props), and docs-core's manifest casts a page's
+  `status` to the defined type it spreads only when set. Types alone; a candidate for the Kirana
+  copy, which then type-checks a site that turns the option on.

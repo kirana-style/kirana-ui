@@ -66,7 +66,7 @@ Then the components the form is built from:
 Here's a basic example of a form using the `<Field />` component from Formisch and Kirana UI's `<Field />` component. The field's slot gives you the field store.
 
 ```vue showLineNumbers {3-15}
-<Form :of="form" @submit="handleSubmit">
+<Form :of="form" :on-submit="handleSubmit">
   <FieldGroup>
     <FormischField :of="form" :path="['title']" v-slot="field">
       <Field :data-invalid="field.errors !== null">
@@ -147,13 +147,13 @@ const messages = (errors: readonly string[]) =>
 </script>
 
 <template>
-  <Form :of="form" @submit="handleSubmit">
+  <Form :of="form" :on-submit="handleSubmit">
     <!-- Build the form here -->
   </Form>
 </template>
 ```
 
-The `<Form />` component wraps a native `<form>` element. It prevents the browser's submission, runs validation, and only calls the submit handler when the data is valid. The `output` you receive is fully typed from the schema.
+The `<Form />` component wraps a native `<form>` element. It prevents the browser's submission, runs validation, and only calls the submit handler when the data is valid. The `output` you receive is fully typed from the schema. The handler is bound as the form's `onSubmit` prop, `:on-submit`, as `@submit` binds it too: with TypeScript's `exactOptionalPropertyTypes` on, Vue's type check reads `@submit` on Formisch's generic `<Form />` as `never`.
 
 ### Build the form
 

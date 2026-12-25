@@ -10,7 +10,11 @@ import { withDefaults } from "@workspace/registry/lib/solid2/with-defaults"
 
 describe("withDefaults", () => {
   it("keeps a default while the prop is undefined", () => {
-    const props: { variant?: "default" | "outline"; id?: string } = {
+    // Typed as a part's props are, an optional prop taking `undefined`.
+    const props: {
+      variant?: "default" | "outline" | undefined
+      id?: string | undefined
+    } = {
       variant: undefined,
       id: "a",
     }

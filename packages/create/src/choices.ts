@@ -152,9 +152,9 @@ export const DEFAULT_CHOICES: ProjectChoices = {
  * for), the template the base, then the monorepo and the tooling. The base is the design's, so it
  * wins over a template it does not run on.
  */
-export function resolveChoices(
-  partial: Partial<ProjectChoices>
-): ProjectChoices {
+export function resolveChoices(partial: {
+  [Key in keyof ProjectChoices]?: ProjectChoices[Key] | undefined
+}): ProjectChoices {
   const framework = partial.framework ?? DEFAULT_CHOICES.framework
   const asked =
     partial.template &&

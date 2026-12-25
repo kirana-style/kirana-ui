@@ -195,8 +195,8 @@ export function DocsPage({
   meta: PageMeta
   /** The table of contents, from the page's document (`pageHeadings`). */
   headings: readonly PageHeading[]
-  previous?: PageMeta
-  next?: PageMeta
+  previous?: PageMeta | undefined
+  next?: PageMeta | undefined
   children: React.ReactNode
 }) {
   const { Link, nav, pageIcon, railFooter } = useDocs()

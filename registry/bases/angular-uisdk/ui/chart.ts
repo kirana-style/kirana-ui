@@ -454,15 +454,17 @@ class ChartContainer {
     })
       .map(([name, value]) => `${name}:${value}`)
       .join(";")
+    const height = this.height()
+    const initialWidth = this.width() ?? this.initialWidth()
+    const aspectRatio =
+      height === undefined && !this.#fill() ? this.aspectRatio() : undefined
+    // Each size only when it is set: the chart's options take one set or left out.
     return {
       definition: this.definition(),
       ariaLabel: this.ariaLabel(),
-      height: this.height(),
-      initialWidth: this.width() ?? this.initialWidth(),
-      aspectRatio:
-        this.height() === undefined && !this.#fill()
-          ? this.aspectRatio()
-          : undefined,
+      ...(height === undefined ? {} : { height }),
+      ...(initialWidth === undefined ? {} : { initialWidth }),
+      ...(aspectRatio === undefined ? {} : { aspectRatio }),
       class: plot.class,
       style,
     }

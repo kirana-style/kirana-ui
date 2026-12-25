@@ -62,6 +62,9 @@ const form = useForm({
   },
 })
 
+// The handler is bound as the form's `onSubmit` prop (`:on-submit`), as `@submit` binds it: with
+// `exactOptionalPropertyTypes` on, Vue's type check reads `@submit` on Formisch's generic `Form`
+// as `never`.
 const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
   toast("You submitted the following values:", {
     description: markRaw(SubmittedValues),
@@ -89,7 +92,7 @@ const messages = (errors: readonly string[]) =>
         >
       </CardHeader>
       <CardContent>
-        <Form :of="form" id="form-formisch-input" @submit="handleSubmit">
+        <Form :of="form" id="form-formisch-input" :on-submit="handleSubmit">
           <FieldGroup>
             <FormischField :of="form" :path="['username']" v-slot="field">
               <Field :data-invalid="field.errors !== null">

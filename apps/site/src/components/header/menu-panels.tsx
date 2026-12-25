@@ -229,7 +229,7 @@ export function MobileGroups({
   extra,
   onNavigate,
 }: {
-  extra?: readonly NavLinkItem[]
+  extra?: readonly NavLinkItem[] | undefined
   onNavigate: () => void
 }) {
   return (

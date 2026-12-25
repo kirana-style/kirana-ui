@@ -7,7 +7,7 @@ import { nativeSelect } from "../../../../styles/native-select.styles"
 defineOptions({ inheritAttrs: false })
 
 // `v-model` on the select, as on a native one.
-const model = defineModel<string>()
+const model = defineModel<string | undefined>()
 const { size = "default" } = defineProps<{
   size?: "sm" | "default" | undefined
 }>()
