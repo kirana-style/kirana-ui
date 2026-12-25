@@ -172,6 +172,32 @@ function CommandGroup(props: {
   )
 }
 
+/**
+ * The command's input alone, with no group or icon around it: a search box of the caller's own,
+ * inside `Command`. Its `onInput` hears what is typed; the arrows move the highlight and Enter
+ * chooses from it, and it is the command's combobox.
+ */
+function CommandField(props: {
+  class?: string | undefined
+  sx?: Sx | undefined
+  [attribute: string]: unknown
+}) {
+  const rest = omit(props, "class", "sx")
+  return (
+    <UisdkPart
+      part={UisdkCommandInput}
+      slotName="command-input"
+      tag="input"
+      {...{ "cmdk-input": "" }}
+      autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+      {...rest}
+      {...styleProps(props.class, command.input, props.sx)}
+    />
+  )
+}
+
 function CommandInput(props: {
   class?: string | undefined
   sx?: Sx | undefined
@@ -181,17 +207,7 @@ function CommandInput(props: {
   return (
     <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
       <InputGroup sx={command.inputGroup}>
-        <UisdkPart
-          part={UisdkCommandInput}
-          slotName="command-input"
-          tag="input"
-          {...{ "cmdk-input": "" }}
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-          {...rest}
-          {...styleProps(props.class, command.input, props.sx)}
-        />
+        <CommandField {...rest} class={props.class} sx={props.sx} />
         <InputGroupAddon>
           <IconPlaceholder
             lucide="SearchIcon"
@@ -330,6 +346,7 @@ export {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandField,
   CommandGroup,
   CommandInput,
   CommandItem,

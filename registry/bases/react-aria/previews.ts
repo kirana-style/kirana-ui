@@ -285,6 +285,7 @@ export const previews: Record<
   "combobox-multiple": () => import("./examples/combobox-multiple"),
   "combobox-rtl": () => import("./examples/combobox-rtl"),
   "command-basic": () => import("./examples/command-basic"),
+  "command-custom-input": () => import("./examples/command-custom-input"),
   "command-demo": () => import("./examples/command-demo"),
   "command-dialog": () => import("./examples/command-dialog"),
   "command-example": () => import("./examples/command-example"),

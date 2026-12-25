@@ -171,16 +171,40 @@ class CommandDialog {
 }
 
 /**
- * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding Kirana Primitives' input
- * in an input group with its search icon. The caller's `sx` goes on the input, as React's.
+ * The command's input alone, with no group or icon around it: `<input kuiCommandField>`, a search
+ * box of the caller's own inside `kuiCommand`. The arrows move the highlight and Enter chooses from
+ * it, and it is the command's combobox; a caller hears what is typed through its `(input)`.
+ */
+@Directive({
+  selector: "[kuiCommandField]",
+  providers: [provideSxPart()],
+  hostDirectives: [KpCommandInput],
+  host: {
+    "data-slot": "command-input",
+    "cmdk-input": "",
+    autocomplete: "off",
+    autocorrect: "off",
+    spellcheck: "false",
+    "[class]": "part().class",
+    "[style]": "part().style",
+  },
+})
+class CommandField {
+  readonly sx = input<SxInput>()
+  protected readonly part = computed(() => partSx(command.input, this.sx()))
+}
+
+/**
+ * The search field: `<div kuiCommandInput placeholder="…">`, its wrapper, holding the command's
+ * input in an input group with its search icon. The caller's `sx` goes on the input, as React's.
  */
 @Component({
   selector: "[kuiCommandInput]",
   imports: [
+    CommandField,
     IconPlaceholder,
     InputGroup,
     InputGroupAddon,
-    KpCommandInput,
     SxDirective,
   ],
   host: {
@@ -190,14 +214,9 @@ class CommandDialog {
   template: `
     <div kuiInputGroup [sx]="group">
       <input
-        kpCommandInput
-        data-slot="command-input"
-        cmdk-input
-        autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
+        kuiCommandField
         [attr.placeholder]="placeholder() ?? null"
-        [sx]="inputSx()"
+        [sx]="sx()"
       />
       <div kuiInputGroupAddon>
         <svg
@@ -219,9 +238,6 @@ class CommandInput {
   protected readonly wrapper = partSx(command.inputWrapper, undefined).class
   protected readonly group = command.inputGroup
   protected readonly icon = command.inputIcon
-  protected readonly inputSx = computed(
-    () => [command.input, this.sx()] as SxInput
-  )
 }
 
 /** The list of results: `<div kuiCommandList>`, scrolling, its items in cmdk's sizer. */
@@ -402,6 +418,7 @@ export {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandField,
   CommandGroup,
   CommandInput,
   CommandItem,

@@ -280,40 +280,62 @@ function CommandGroup(props: {
   )
 }
 
+/**
+ * The command's input alone, with no group or icon around it: a search box of the caller's own,
+ * inside `Command`. Its `onInput` hears what is typed; the arrows move the highlight and Enter
+ * chooses from it, and it names the list it controls and the row highlighted.
+ */
+function CommandField(props: {
+  onInput?: JSX.EventHandlerUnion<HTMLInputElement, InputEvent> | undefined
+  class?: string | undefined
+  sx?: Sx | undefined
+  [attribute: string]: unknown
+}) {
+  const [local, rest] = splitProps(props, ["onInput", "class", "sx"])
+  const ctx = useCommand()
+  return (
+    <ListboxInput
+      asChild={(childProps) => (
+        <input
+          {...childProps()}
+          data-slot="command-input"
+          {...{ "cmdk-input": "" }}
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          type="text"
+          value={ctx.query}
+          {...rest}
+          {...styleProps(
+            childProps().class,
+            local.class,
+            command.input,
+            local.sx
+          )}
+          // The listbox's own handler, the command's text and the caller's, each heard.
+          onInput={(event) => {
+            const listbox = childProps().onInput
+            if (typeof listbox === "function") listbox(event)
+            ctx.query = event.currentTarget.value
+            const own = local.onInput
+            if (typeof own === "function") own(event)
+          }}
+        />
+      )}
+    />
+  )
+}
+
 function CommandInput(props: {
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx"])
-  const ctx = useCommand()
   return (
     <div data-slot="command-input-wrapper" sx={command.inputWrapper}>
       <InputGroup sx={command.inputGroup}>
-        <ListboxInput
-          asChild={(childProps) => (
-            <input
-              {...childProps()}
-              data-slot="command-input"
-              {...{ "cmdk-input": "" }}
-              autocomplete="off"
-              autocorrect="off"
-              spellcheck="false"
-              type="text"
-              value={ctx.query}
-              {...rest}
-              {...styleProps(
-                childProps().class,
-                local.class,
-                command.input,
-                local.sx
-              )}
-              onInput={(event) => {
-                ctx.query = (event.target as HTMLInputElement).value
-              }}
-            />
-          )}
-        />
+        <CommandField {...rest} class={local.class} sx={local.sx} />
         <InputGroupAddon>
           <IconPlaceholder
             lucide="SearchIcon"
@@ -480,6 +502,7 @@ export {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandField,
   CommandGroup,
   CommandInput,
   CommandItem,

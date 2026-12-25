@@ -7,7 +7,7 @@
  */
 import { ListboxRoot, createListCollection } from "@ark-ui/vue"
 import { useSx } from "@kirana-style/core/vue"
-import { computed, provide, ref, shallowRef, watch } from "vue"
+import { computed, nextTick, provide, ref, shallowRef, watch } from "vue"
 
 import { command } from "../../../../styles/command.styles"
 import { COMMAND } from "./context"
@@ -46,16 +46,16 @@ const collection = computed(() =>
   })
 )
 
-// cmdk highlights the first match, again whenever what is typed changes.
+// cmdk highlights the first match, again whenever what is typed changes. When the row highlighted
+// stops matching, Ark's listbox clears its highlight a microtask after its items change, whatever
+// was highlighted since: so the first match is set on the next tick, after that.
 const highlighted = ref<string | null>(null)
 const first = () =>
   shown.value.find((entry) => !entry.disabled.value)?.value.value ?? null
 watch(
   [query, () => entries.value.length],
-  () => (highlighted.value = first()),
-  {
-    flush: "post",
-  }
+  () => void nextTick(() => (highlighted.value = first())),
+  { flush: "post" }
 )
 
 function select(value: string) {

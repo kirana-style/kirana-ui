@@ -56,11 +56,21 @@
 
   // cmdk highlights the first match, again whenever what is typed changes.
   let highlighted = $state<string | null>(null)
+  const first = () => shown.find((entry) => !entry.disabled)?.value ?? null
   $effect(() => {
     void query
     void entries.length
-    highlighted = shown.find((entry) => !entry.disabled)?.value ?? null
+    highlighted = first()
   })
+  // Ark's listbox lets go of its highlight as the pointer leaves a row and, a moment after the list
+  // changes, when the row it held has gone, after the first match was highlighted. cmdk keeps its
+  // highlight on a row still shown, else on the first match: so does this. The root writes what it
+  // reports into its own `highlightedValue` too, which, not bound, it then keeps over this one: bound,
+  // it is this one.
+  const kept = () =>
+    shown.some((entry) => entry.value === highlighted && !entry.disabled)
+      ? highlighted
+      : first()
 
   function select(value: string) {
     entries.find((entry) => entry.value === value)?.onSelect()
@@ -94,10 +104,12 @@
 <ListboxRoot
   {collection}
   value={[]}
-  highlightedValue={highlighted ?? undefined}
+  bind:highlightedValue={
+    () => highlighted ?? undefined, (value) => (highlighted = value ?? kept())
+  }
   loopFocus
   onHighlightChange={(d: { highlightedValue: string | null }) =>
-    (highlighted = d.highlightedValue)
+    (highlighted = d.highlightedValue ?? kept())
   }
   onSelect={(d: { value: string }) => select(d.value)}
 >
