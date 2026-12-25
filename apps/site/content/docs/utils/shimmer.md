@@ -3,12 +3,33 @@ title: Shimmer
 description: Styles for adding a shimmer effect to text elements.
 section: utils
 order: 2
+variants:
+  [
+    react/kirana,
+    react/base,
+    react/aria,
+    react/uisdk,
+    vue/kirana,
+    vue/ark,
+    vue/reka,
+    vue/uisdk,
+    svelte/kirana,
+    svelte/ark,
+    svelte/bits,
+    svelte/uisdk,
+    solid/kirana,
+    solid/ark,
+    solid/uisdk,
+    angular/kirana,
+    angular/ng,
+    angular/uisdk,
+  ]
 keywords: [shimmer, loading, streaming, status, text, animation, utility]
 ---
 
 # Shimmer
 
-<!-- ::preview item="shimmer-demo" height="288" -->
+<!-- ::preview item="shimmer-demo" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ## Installation
 
@@ -29,7 +50,12 @@ The shimmer styles are one file, `shimmer.styles.ts`. The components that shimme
 | `shimmerCtx.spread`   | The width of the highlight band, `calc(3ch + 40px)` by default.                                            |
 | `shimmerCtx.angle`    | The tilt of the band, `20deg` by default.                                                                  |
 
-Add `shimmer` to a text element.
+Add `shimmer` to a text element. The styles are the same on every framework; only the markup
+that binds them differs.
+
+<!-- ::start:tabs -->
+
+### Kirana Primitives, Base UI, React Aria, UI SDK
 
 ```tsx showLineNumbers
 import { shimmer } from "@/components/ui/shimmer.styles"
@@ -40,6 +66,75 @@ const styles = {
 
 <p sx={[shimmer, styles.status]}>Generating response&hellip;</p>
 ```
+
+### Vue · Kirana Primitives, Vue · Ark UI, Vue · Reka UI, Vue · UI SDK
+
+```vue showLineNumbers
+<script setup lang="ts">
+import { shimmer } from "@/components/ui/shimmer.styles"
+
+const styles = {
+  status: css({ fontSize: fontSize.sm, color: theme.mutedForeground }),
+}
+</script>
+
+<template>
+  <p :sx="[shimmer, styles.status]">Generating response&hellip;</p>
+</template>
+```
+
+### Svelte · Kirana Primitives, Svelte · Ark UI, Svelte · Bits UI, Svelte · UI SDK
+
+```svelte showLineNumbers
+<script lang="ts">
+  import { shimmer } from "@/components/ui/shimmer.styles"
+
+  const styles = {
+    status: css({ fontSize: fontSize.sm, color: theme.mutedForeground }),
+  }
+</script>
+
+<p sx={[shimmer, styles.status]}>Generating response&hellip;</p>
+```
+
+### Solid · Kirana Primitives, Solid · Ark UI, Solid · UI SDK
+
+```tsx showLineNumbers
+import { shimmer } from "@/components/ui/shimmer.styles"
+
+const styles = {
+  status: css({ fontSize: fontSize.sm, color: theme.mutedForeground }),
+}
+
+<p sx={[shimmer, styles.status]}>Generating response&hellip;</p>
+```
+
+### Angular · Kirana Primitives, Angular · NG Primitives, Angular · UI SDK
+
+```ts showLineNumbers
+import { Component } from "@angular/core"
+import { SxDirective } from "@kirana-style/angular"
+
+import { shimmer } from "@/components/ui/shimmer.styles"
+
+const styles = {
+  status: css({ fontSize: fontSize.sm, color: theme.mutedForeground }),
+}
+
+@Component({
+  selector: "app-status",
+  imports: [SxDirective],
+  template: `<p [sx]="[shimmer, styles.status]">
+    Generating response&hellip;
+  </p>`,
+})
+export class Status {
+  protected readonly shimmer = shimmer
+  protected readonly styles = styles
+}
+```
+
+<!-- ::end:tabs -->
 
 The shimmer is built on `currentColor`, so it adapts to the element:
 
@@ -53,7 +148,7 @@ The effect is pure CSS. The text is painted with `background-clip: text`, and th
 
 The shimmer composes with any component that renders text. A common pattern is a [Marker](/docs/components/marker) showing a live status while the assistant is working:
 
-<!-- ::preview item="shimmer-marker" height="288" -->
+<!-- ::preview item="shimmer-marker" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 <Marker role="status">
@@ -68,7 +163,7 @@ The shimmer composes with any component that renders text. A common pattern is a
 
 Set `shimmerCtx.color` to choose the highlight's colour. It takes any colour: a token, a palette colour mixed with transparent for its opacity, or a value of your own.
 
-<!-- ::preview item="shimmer-color" height="288" -->
+<!-- ::preview item="shimmer-color" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 import { shimmerCtx } from "@/lib/kirana/context"
@@ -88,7 +183,7 @@ const styles = {
 
 Set `shimmerCtx.duration` to the length of one sweep. The default is `2s`.
 
-<!-- ::preview item="shimmer-duration" height="288" -->
+<!-- ::preview item="shimmer-duration" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -102,7 +197,7 @@ const styles = {
 
 Set `shimmerCtx.spread` to the width of the highlight band, on the spacing scale or as any length or percentage. The default is `calc(3ch + 40px)`: a fixed base plus a `3ch` term that scales with the font size.
 
-<!-- ::preview item="shimmer-spread" height="288" -->
+<!-- ::preview item="shimmer-spread" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -124,7 +219,7 @@ const styles = {
 
 Set `shimmerCtx.angle` to the tilt of the highlight band. The default is `20deg`.
 
-<!-- ::preview item="shimmer-angle" height="288" -->
+<!-- ::preview item="shimmer-angle" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -146,7 +241,7 @@ Add `shimmerReverse` after `shimmer` to sweep the highlight the other way. In a 
 
 Add `shimmerOnce` to play a single sweep instead of looping, useful as a reveal when streaming completes. Pair it with `shimmerCtx.duration` to control how long the sweep takes.
 
-<!-- ::preview item="shimmer-once" height="288" -->
+<!-- ::preview item="shimmer-once" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -160,7 +255,7 @@ const styles = {
 
 Add `shimmerNone` after `shimmer` to turn the effect off and render the text normally. Under a condition, a breakpoint or a state, write its two declarations under it:
 
-<!-- ::preview item="shimmer-none" height="288" -->
+<!-- ::preview item="shimmer-none" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 
 ```tsx showLineNumbers
 const styles = {
@@ -217,4 +312,4 @@ To enable RTL support, see the [RTL guide](/docs/design-system/rtl).
 
 The sweep follows the reading direction, left to right in LTR and right to left in RTL, with no extra styles. Add `shimmerReverse` to flip the direction yourself.
 
-<!-- ::preview item="shimmer-rtl" height="288" -->
+<!-- ::preview item="shimmer-rtl" height="288" combinations="react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
