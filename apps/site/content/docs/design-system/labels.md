@@ -135,7 +135,7 @@ A part reads the provider through `useLabels("dialog")`, a computed ref, which a
 <script lang="ts">
   import type { Snippet } from "svelte"
 
-  import LabelsProvider from "@/lib/kirana/svelte/LabelsProvider.svelte"
+  import { LabelsProvider } from "@/lib/kirana/svelte/labels-provider"
   import type { LabelOverrides } from "@/lib/kirana/svelte/labels-provider"
 
   let { children }: { children: Snippet } = $props()

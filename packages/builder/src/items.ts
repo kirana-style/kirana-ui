@@ -255,6 +255,7 @@ const LABELS_PROVIDERS: Record<
   vue: () => ["lib/vue/labels-provider.ts"],
   svelte: () => [
     "lib/svelte/labels-provider.ts",
+    "lib/svelte/labels-context.ts",
     "lib/svelte/LabelsProvider.svelte",
   ],
   solid: (combination) => [`${solidLib(combination)}/labels-provider.tsx`],

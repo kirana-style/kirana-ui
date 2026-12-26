@@ -523,10 +523,12 @@ function ContextMenuSubContent(props: {
       alignOffset: local.alignOffset,
     })
   })
-  // Ark UI's menu focuses a submenu's content on the next animation frame after it opens: until
-  // then the keys go to the menu around it, and an engine that runs that frame late leaves the
-  // submenu open with the focus outside it. So the content takes the focus as Ark shows it,
-  // when its `hidden` goes, which is a few tasks after the menu opens.
+  // Ark UI's menu moves the focus on the next animation frame: into a submenu's content after it
+  // opens, and back to the menu around it after it closes (ArrowLeft). Until then the keys go to
+  // the menu that no longer shows them, and an engine that runs that frame late leaves the focus
+  // behind. So the content takes the focus as Ark shows it, when its `hidden` goes, a few tasks
+  // after the submenu opens; and when it closes with the focus inside, the menu around it takes
+  // the focus back at once if it is still open, its row for this submenu still highlighted.
   const menu = useMenuContext()
   let shown: MutationObserver | undefined
   onCleanup(() => shown?.disconnect())
@@ -538,16 +540,20 @@ function ContextMenuSubContent(props: {
           {...rest}
           ref={(element: HTMLDivElement) => {
             shown = new MutationObserver(() => {
-              if (
-                !element.hidden &&
-                menu().open &&
-                !element.contains(document.activeElement)
-              )
+              const inside = element.contains(document.activeElement)
+              if (!element.hidden && menu().open && !inside)
                 element.focus({ preventScroll: true })
+              else if (!menu().open && inside) {
+                const around = document
+                  .querySelector(`[aria-controls="${CSS.escape(element.id)}"]`)
+                  ?.closest<HTMLElement>('[role="menu"]')
+                if (around?.dataset.state === "open")
+                  around.focus({ preventScroll: true })
+              }
             })
             shown.observe(element, {
               attributes: true,
-              attributeFilter: ["hidden"],
+              attributeFilter: ["hidden", "data-state"],
             })
             ;(rest.ref as ((element: HTMLDivElement) => void) | undefined)?.(
               element

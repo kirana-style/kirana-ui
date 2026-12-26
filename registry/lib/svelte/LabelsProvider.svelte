@@ -3,7 +3,7 @@
 
   import { withLabels } from "../labels"
   import type { LabelOverrides } from "../labels"
-  import { getLabels, setLabels } from "./labels-provider"
+  import { getLabels, setLabels } from "./labels-context"
 
   /**
    * The labels provider for Svelte: every component inside reads its words from `labels`, over

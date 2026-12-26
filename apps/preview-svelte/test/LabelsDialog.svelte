@@ -5,7 +5,7 @@
   import { setContext } from "svelte"
 
   import type { LabelOverrides } from "@workspace/registry/lib/labels.ts"
-  import LabelsProvider from "@workspace/registry/lib/svelte/LabelsProvider.svelte"
+  import { LabelsProvider } from "@workspace/registry/lib/svelte/labels-provider.ts"
   import { ICON_LIBRARY } from "@workspace/registry/icons/svelte.ts"
   import type { IconLibraryContext } from "@workspace/registry/icons/svelte.ts"
 

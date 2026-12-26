@@ -24,13 +24,13 @@ combobox's clear button is `kuiComboboxInput`'s `clearLabel`.
 To translate them all, wrap the app once in the labels provider (the `labels` item, installed with
 every component that writes a word), giving only the strings you change:
 
-| Framework | Provider                                                                                                                             | A part reads                                      |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| React     | `<LabelsProvider labels={…}>` from `@/lib/kirana/labels-provider`                                                                    | `useLabels("dialog").close`                       |
-| Vue       | `<LabelsProvider :labels="…">` from `@/lib/kirana/vue/labels-provider`                                                               | `useLabels("dialog")`, a computed ref             |
-| Svelte    | `<LabelsProvider {labels}>` from `@/lib/kirana/svelte/LabelsProvider.svelte`                                                         | `useLabels("dialog")()` from `labels-provider.ts` |
-| Solid     | `<LabelsProvider labels={…}>` from `@/lib/kirana/solid/labels-provider` (`solid2/` on UI SDK and Kirana Primitives)                  | `useLabels("dialog")()`                           |
-| Angular   | `provideLabels({…})` in `providers`, or `<ng-container kuiLabelsProvider [labels]="…">`, from `@/lib/kirana/angular/labels-provider` | `injectLabels("dialog")()`                        |
+| Framework | Provider                                                                                                                             | A part reads                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| React     | `<LabelsProvider labels={…}>` from `@/lib/kirana/labels-provider`                                                                    | `useLabels("dialog").close`           |
+| Vue       | `<LabelsProvider :labels="…">` from `@/lib/kirana/vue/labels-provider`                                                               | `useLabels("dialog")`, a computed ref |
+| Svelte    | `<LabelsProvider {labels}>` from `@/lib/kirana/svelte/labels-provider`                                                               | `useLabels("dialog")()`               |
+| Solid     | `<LabelsProvider labels={…}>` from `@/lib/kirana/solid/labels-provider` (`solid2/` on UI SDK and Kirana Primitives)                  | `useLabels("dialog")()`               |
+| Angular   | `provideLabels({…})` in `providers`, or `<ng-container kuiLabelsProvider [labels]="…">`, from `@/lib/kirana/angular/labels-provider` | `injectLabels("dialog")()`            |
 
 ```tsx
 import { LabelsProvider } from "@/lib/kirana/labels-provider"
