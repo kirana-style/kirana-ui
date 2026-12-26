@@ -5,6 +5,7 @@ import type { ItemProps, ItemsProps, RootProps } from "@kirana-ui/solid/rating"
 import type { Sx } from "@kirana-style/core"
 
 import { rating, ratingItem } from "../../../styles/rating.styles"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 import { IconPlaceholder } from "./icon-placeholder"
 
 type RatingVariants = NonNullable<Parameters<typeof rating>[0]>
@@ -56,14 +57,19 @@ function RatingItem(props: Styled<ItemProps>) {
   )
 }
 
-/** A score from a row of stars, drawn from `count`; `children` replaces the stars. */
+/**
+ * A score from a row of stars, drawn from `count`; `children` replaces the stars. Each star is
+ * named from the labels provider, "3 of 5", and the root's own `labels` win over it.
+ */
 function Rating(props: Styled<RootProps> & RatingVariants) {
-  const rest = omit(props, "class", "sx", "size", "children")
+  const rest = omit(props, "labels", "class", "sx", "size", "children")
   const size = () => props.size ?? "default"
+  const words = useLabels("rating")
   return (
     <RatingPrimitive.Root
       data-slot="rating"
       data-size={size()}
+      labels={{ item: words().item, ...props.labels }}
       {...rest}
       {...styleProps(props.class, rating({ size: size() }), props.sx)}
     >

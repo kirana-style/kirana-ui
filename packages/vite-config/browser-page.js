@@ -14,9 +14,14 @@ export function watchPage() {
   const restore = snapshot()
   const errors = []
   const onError = (event) => {
-    // The browser deferring a resize notice to the next frame, which Firefox reports as an error
-    // event: not the page failing.
-    if (/ResizeObserver loop/.test(event.message)) return
+    // A resize notice the browser put off to the next frame. Firefox raises it on pages that are
+    // not failing, so it is not counted there; in the other engines it is: a page whose resize
+    // observers loop fails.
+    if (
+      /ResizeObserver loop/.test(event.message) &&
+      /Firefox\//.test(navigator.userAgent)
+    )
+      return
     errors.push(String(event.error ?? event.message))
   }
   const onRejection = (event) => errors.push(String(event.reason))

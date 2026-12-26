@@ -1,5 +1,4 @@
-import { createContext, omit, useContext } from "solid-js"
-import type { Accessor } from "solid-js"
+import { omit } from "solid-js"
 import { props as styleProps } from "@kirana-style/core"
 import { FileUpload as FileUploadPrimitive } from "@kirana-ui/solid/file-upload"
 import type { ItemsProps, RootProps } from "@kirana-ui/solid/file-upload"
@@ -16,14 +15,10 @@ import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type ButtonVariants = NonNullable<Parameters<typeof buttonVariants>[0]>
 
-/** The file an item is, for the parts inside it (the remove button's name). */
-const FileUploadEntryContext = createContext<Accessor<
-  FileUploadEntry | undefined
-> | null>(null)
-
 /**
  * The upload, taking Kirana Primitives' props as they are: `files`, `defaultFiles`,
- * `onFilesChange(files, details)` and `onFilesReject(rejections)`.
+ * `onFilesChange(files, details)` and `onFilesReject(rejections)`. Each file's remove button is
+ * named from the labels provider, and the root's own `labels` win over it.
  */
 function FileUpload(
   props: Omit<RootProps, "class" | "render"> & {
@@ -31,10 +26,12 @@ function FileUpload(
     sx?: Sx | undefined
   }
 ) {
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "labels", "class", "sx")
+  const words = useLabels("fileUpload")
   return (
     <FileUploadPrimitive.Root
       data-slot="file-upload"
+      labels={{ remove: words().remove, ...props.labels }}
       {...rest}
       {...styleProps(props.class, fileUpload.root, props.sx)}
     />
@@ -124,36 +121,34 @@ function FileUploadItem(props: {
 }) {
   const rest = omit(props, "class", "sx", "children")
   return (
-    <FileUploadEntryContext value={() => props.entry}>
-      <FileUploadPrimitive.Item
-        data-slot="file-upload-item"
-        {...rest}
-        {...styleProps(
-          props.class,
-          item.root({ variant: "outline", size: "sm" }),
-          fileUpload.item,
-          props.sx
-        )}
-      >
-        {props.children ?? (
-          <>
-            <IconPlaceholder
-              lucide="FileIcon"
-              tabler="IconFile"
-              hugeicons="FileIcon"
-              phosphor="FileIcon"
-              remixicon="RiFileLine"
-              aria-hidden="true"
-              data-slot="file-upload-item-icon"
-              {...styleProps(fileUpload.itemIcon)}
-            />
-            <FileUploadItemName />
-            <FileUploadItemSize />
-            <FileUploadItemRemove />
-          </>
-        )}
-      </FileUploadPrimitive.Item>
-    </FileUploadEntryContext>
+    <FileUploadPrimitive.Item
+      data-slot="file-upload-item"
+      {...rest}
+      {...styleProps(
+        props.class,
+        item.root({ variant: "outline", size: "sm" }),
+        fileUpload.item,
+        props.sx
+      )}
+    >
+      {props.children ?? (
+        <>
+          <IconPlaceholder
+            lucide="FileIcon"
+            tabler="IconFile"
+            hugeicons="FileIcon"
+            phosphor="FileIcon"
+            remixicon="RiFileLine"
+            aria-hidden="true"
+            data-slot="file-upload-item-icon"
+            {...styleProps(fileUpload.itemIcon)}
+          />
+          <FileUploadItemName />
+          <FileUploadItemSize />
+          <FileUploadItemRemove />
+        </>
+      )}
+    </FileUploadPrimitive.Item>
   )
 }
 
@@ -194,7 +189,7 @@ function FileUploadItemSize(props: {
 
 /**
  * A ghost icon Button that removes its file. Without children it draws a cross, named `label`, or
- * "Remove" and the file's name.
+ * by the root's `labels.remove`: "Remove" and the file's name.
  */
 function FileUploadItemRemove(
   props: ButtonVariants & {
@@ -206,18 +201,11 @@ function FileUploadItemRemove(
     [attribute: string]: unknown
   }
 ) {
-  const entry = useContext(FileUploadEntryContext)
   const rest = omit(props, "label", "variant", "size", "sx", "children")
-  const labels = useLabels("fileUpload")
   return (
     <FileUploadPrimitive.ItemRemove
       data-slot="file-upload-item-remove"
-      aria-label={
-        props.children === undefined
-          ? (props.label ??
-            (entry?.() ? labels().remove(entry()!.file.name) : undefined))
-          : undefined
-      }
+      aria-label={props.children === undefined ? props.label : undefined}
       render={(removeProps) => (
         <Button
           {...removeProps()}
@@ -244,11 +232,7 @@ function FileUploadItemRemove(
 /** A Button that removes every file: hidden while there is none. */
 function FileUploadClear(
   props: ButtonVariants & {
-    /**
-     * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-     * English whatever it shows; this name, given over the primitive's, is the one a project
-     * translates.
-     */
+    /** Its name, which a screen reader announces: "Remove all", whatever it shows. */
     label?: string | undefined
     class?: string | undefined
     sx?: Sx | undefined

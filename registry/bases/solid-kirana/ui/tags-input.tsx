@@ -14,7 +14,8 @@ import { useLabels } from "../../../lib/solid2/labels-provider"
 /**
  * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
  * button where there is one). With no children, a bare input. It takes Kirana Primitives' props as they
- * are: `value`, `defaultValue` and `onValueChange(value, details)`.
+ * are: `value`, `defaultValue` and `onValueChange(value, details)`. Each tag's remove button and the
+ * input it is edited in are named from the labels provider, and the root's own `labels` win over it.
  */
 function TagsInput(
   props: Omit<RootProps, "class" | "render"> & {
@@ -22,10 +23,12 @@ function TagsInput(
     sx?: Sx | undefined
   }
 ) {
-  const rest = omit(props, "class", "sx", "children")
+  const rest = omit(props, "labels", "class", "sx", "children")
+  const words = useLabels("tagsInput")
   return (
     <TagsInputPrimitive.Root
       data-slot="tags-input"
+      labels={{ remove: words().remove, edit: words().edit, ...props.labels }}
       {...rest}
       {...styleProps(props.class, combobox.chips, tagsInput.root, props.sx)}
     >
@@ -114,10 +117,7 @@ function TagsInputInput(props: {
 
 /** Takes every tag away: a ghost `icon-xs` Button, hidden by the primitive while there is none. */
 function TagsInputClear(props: {
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English; this name, given over the primitive's, is the one a project translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all". */
   label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined

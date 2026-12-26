@@ -16,16 +16,20 @@ type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 
 /**
  * The field: its tags, one `TagsInputItem` for each, then its children (the input, and a clear
- * button where there is one). With no children, a bare input.
+ * button where there is one). With no children, a bare input. Each tag's remove button and the
+ * input it is edited in are named from the labels provider.
  */
 function TagsInput({
   sx,
   children,
+  labels,
   ...props
 }: Props<React.ComponentProps<typeof TagsInputPrimitive.Root>>) {
+  const words = useLabels("tagsInput")
   return (
     <TagsInputPrimitive.Root
       data-slot="tags-input"
+      labels={{ remove: words.remove, edit: words.edit, ...labels }}
       {...props}
       {...styleProps(combobox.chips, tagsInput.root, sx)}
     >
@@ -112,10 +116,7 @@ function TagsInputClear({
 }: Props<
   Omit<React.ComponentProps<typeof TagsInputPrimitive.Clear>, "render">
 > & {
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English; this name, given over the primitive's, is the one a project translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all". */
   label?: string | undefined
 }) {
   const labels = useLabels("tagsInput")

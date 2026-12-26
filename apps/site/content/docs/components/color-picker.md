@@ -413,14 +413,15 @@ A row for the picker's controls: a swatch, an input, an icon button.
 
 The words Color Picker writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                       | Prop         | Default                           | Labels key               |
-| -------------------------- | ------------ | --------------------------------- | ------------------------ |
-| `ColorPickerContent`       | `aria-label` | `"Colour picker"`                 | `colorPicker.content`    |
-| `ColorPickerAreaThumb`     | `aria-label` | `"Colour"`                        | `colorPicker.area`       |
-| `ColorPickerSliderThumb`   | `aria-label` | `"Hue"`, `"Alpha"`                | `colorPicker.hue`        |
-| `ColorPickerInput`         | `aria-label` | the channel's name                | `colorPicker.<channel>`  |
-| `ColorPickerEyeDropper`    | `label`      | `"Pick a colour from the screen"` | `colorPicker.eyeDropper` |
-| `ColorPickerFormatTrigger` | `label`      | `"Change the format"`             | `colorPicker.format`     |
+| Part                       | Prop                   | Default                           | Labels key               |
+| -------------------------- | ---------------------- | --------------------------------- | ------------------------ |
+| `ColorPickerContent`       | `aria-label`           | `"Colour picker"`                 | `colorPicker.content`    |
+| `ColorPickerAreaThumb`     | `aria-label`           | `"Colour"`                        | `colorPicker.area`       |
+| `ColorPickerAreaThumb`     | `aria-roledescription` | `"2D slider"`                     | `colorPicker.areaThumb`  |
+| `ColorPickerSliderThumb`   | `aria-label`           | `"Hue"`, `"Alpha"`                | `colorPicker.hue`        |
+| `ColorPickerInput`         | `aria-label`           | the channel's name                | `colorPicker.<channel>`  |
+| `ColorPickerEyeDropper`    | `label`                | `"Pick a colour from the screen"` | `colorPicker.eyeDropper` |
+| `ColorPickerFormatTrigger` | `label`                | `"Change the format"`             | `colorPicker.format`     |
 
 A slider drawn by `ColorPickerSlider` names its thumb by its channel (`colorPicker.hue`, `colorPicker.alpha`), and an input by its `channel`: `hex`, `red`, `green`, `blue`, `hue`, `saturation`, `lightness` or `alpha`, each a key of `colorPicker`.
 
@@ -430,13 +431,14 @@ A slider drawn by `ColorPickerSlider` names its thumb by its channel (`colorPick
 
 The words Color Picker writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                          | Input        | Default                           | Labels key               |
-| ----------------------------- | ------------ | --------------------------------- | ------------------------ |
-| `kuiColorPickerContent`       | `aria-label` | `"Colour picker"`                 | `colorPicker.content`    |
-| `kuiColorPickerAreaThumb`     | `aria-label` | `"Colour"`                        | `colorPicker.area`       |
-| `kuiColorPickerInput`         | `aria-label` | the channel's name                | `colorPicker.<channel>`  |
-| `kuiColorPickerEyeDropper`    | `label`      | `"Pick a colour from the screen"` | `colorPicker.eyeDropper` |
-| `kuiColorPickerFormatTrigger` | `label`      | `"Change the format"`             | `colorPicker.format`     |
+| Part                          | Input                  | Default                           | Labels key               |
+| ----------------------------- | ---------------------- | --------------------------------- | ------------------------ |
+| `kuiColorPickerContent`       | `aria-label`           | `"Colour picker"`                 | `colorPicker.content`    |
+| `kuiColorPickerAreaThumb`     | `aria-label`           | `"Colour"`                        | `colorPicker.area`       |
+| `kuiColorPickerAreaThumb`     | `aria-roledescription` | `"2D slider"`                     | `colorPicker.areaThumb`  |
+| `kuiColorPickerInput`         | `aria-label`           | the channel's name                | `colorPicker.<channel>`  |
+| `kuiColorPickerEyeDropper`    | `label`                | `"Pick a colour from the screen"` | `colorPicker.eyeDropper` |
+| `kuiColorPickerFormatTrigger` | `label`                | `"Change the format"`             | `colorPicker.format`     |
 
 A slider drawn by `kuiColorPickerSlider` names its thumb by its channel (`colorPicker.hue`, `colorPicker.alpha`), and an input by its `channel`: `hex`, `red`, `green`, `blue`, `hue`, `saturation`, `lightness` or `alpha`, each a key of `colorPicker`.
 

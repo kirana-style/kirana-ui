@@ -7,11 +7,18 @@ import {
   input,
 } from "@angular/core"
 import { NgTemplateOutlet } from "@angular/common"
-import { KpRating, KpRatingItem, KpRatingItems } from "@kirana-ui/angular"
+import {
+  KpRating,
+  KpRatingItem,
+  KpRatingItems,
+  hostInputs,
+} from "@kirana-ui/angular"
+import type { InputsOf } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { rating, ratingItem } from "../../../styles/rating.styles"
 
 type RatingVariants = NonNullable<Parameters<typeof rating>[0]>
@@ -78,7 +85,8 @@ class RatingItem {
  * rating (`KpRating`), its `[(value)]`, `defaultValue`, `count`, `allowHalf`, `disabled`,
  * `readOnly`, `required`, `name` and `form` the primitive's, `(valueChanged)` the change with its
  * details and `(hoverChanged)` the value under the pointer. It draws a star for each place unless
- * given content, and the hidden input a form reads as its last child.
+ * given content, and the hidden input a form reads as its last child. Each star is named from the
+ * labels provider ("3 of 5"), and `labels` given here wins over it.
  */
 @Component({
   selector: "[kuiRating]",
@@ -119,9 +127,18 @@ class RatingItem {
 class Rating {
   readonly size = input<RatingVariants["size"]>("default")
   readonly sx = input<SxInput>()
+  /** The primitive's words for assistive technology, each over the labels provider's: `item`. */
+  readonly labels = input<InputsOf<KpRating>["labels"]>()
+  private readonly words = injectLabels("rating")
   protected readonly part = computed(() =>
     partSx(rating({ size: this.size() }), this.sx())
   )
+
+  constructor() {
+    hostInputs(KpRating, {
+      labels: computed(() => ({ item: this.words().item, ...this.labels() })),
+    })
+  }
 }
 
 export { Rating, RatingItem, RatingItems, rating as ratingVariants }

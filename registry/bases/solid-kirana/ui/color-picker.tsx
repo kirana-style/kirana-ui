@@ -175,12 +175,16 @@ function ColorPickerArea(props: El) {
 }
 
 function ColorPickerAreaThumb(props: El) {
-  const rest = omit(props, "aria-label", "class", "sx")
+  const rest = omit(props, "aria-label", "aria-roledescription", "class", "sx")
   const labels = useLabels("colorPicker")
   return (
     <ColorPickerPrimitive.AreaThumb
       data-slot="color-picker-area-thumb"
       aria-label={(props["aria-label"] as string | undefined) ?? labels().area}
+      aria-roledescription={
+        (props["aria-roledescription"] as string | undefined) ??
+        labels().areaThumb
+      }
       {...rest}
       {...styleProps(props.class, colorPicker.areaThumb, props.sx)}
     />

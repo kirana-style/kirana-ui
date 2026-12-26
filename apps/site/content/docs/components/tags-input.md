@@ -116,24 +116,25 @@ Every part takes the props of the primitive's part it wraps (listed on the [Tags
 
 The field: its tags, then its children. It draws a `div`, with the tags in a list inside it. With no children, it draws a `TagsInputInput`.
 
-| Prop              | Type                                                                | Default |
-| ----------------- | ------------------------------------------------------------------- | ------- |
-| `value`           | `readonly string[]`                                                 |         |
-| `defaultValue`    | `readonly string[]`                                                 |         |
-| `onValueChange`   | `(value: string[], details: ChangeDetails) => void`                 |         |
-| `onValueInvalid`  | `(text: string, reason: "duplicate" \| "max" \| "invalid") => void` |         |
-| `validate`        | `(text: string, value: readonly string[]) => boolean`               |         |
-| `max`             | `number`                                                            |         |
-| `allowDuplicates` | `boolean`                                                           | `false` |
-| `delimiter`       | `string \| RegExp \| null`                                          | `","`   |
-| `addOnBlur`       | `boolean`                                                           | `false` |
-| `addOnPaste`      | `boolean`                                                           | `true`  |
-| `editable`        | `boolean`                                                           | `true`  |
-| `disabled`        | `boolean`                                                           | `false` |
-| `readOnly`        | `boolean`                                                           | `false` |
-| `required`        | `boolean`                                                           | `false` |
-| `name`            | `string`                                                            |         |
-| `form`            | `string`                                                            |         |
+| Prop              | Type                                                                   | Default |
+| ----------------- | ---------------------------------------------------------------------- | ------- |
+| `value`           | `readonly string[]`                                                    |         |
+| `defaultValue`    | `readonly string[]`                                                    |         |
+| `onValueChange`   | `(value: string[], details: ChangeDetails) => void`                    |         |
+| `onValueInvalid`  | `(text: string, reason: "duplicate" \| "max" \| "invalid") => void`    |         |
+| `validate`        | `(text: string, value: readonly string[]) => boolean`                  |         |
+| `max`             | `number`                                                               |         |
+| `allowDuplicates` | `boolean`                                                              | `false` |
+| `delimiter`       | `string \| RegExp \| null`                                             | `","`   |
+| `addOnBlur`       | `boolean`                                                              | `false` |
+| `addOnPaste`      | `boolean`                                                              | `true`  |
+| `editable`        | `boolean`                                                              | `true`  |
+| `disabled`        | `boolean`                                                              | `false` |
+| `readOnly`        | `boolean`                                                              | `false` |
+| `required`        | `boolean`                                                              | `false` |
+| `name`            | `string`                                                               |         |
+| `form`            | `string`                                                               |         |
+| `labels`          | `{ remove?: (tag: string) => string; edit?: (tag: string) => string }` |         |
 
 A read-only field shows its tags without their remove buttons.
 
@@ -167,9 +168,13 @@ Takes every tag away. It draws a ghost `Button` with a cross, hidden while there
 
 The words Tags Input writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part             | Prop    | Default        | Labels key        |
-| ---------------- | ------- | -------------- | ----------------- |
-| `TagsInputClear` | `label` | `"Remove all"` | `tagsInput.clear` |
+| Part             | Prop            | Default               | Labels key         |
+| ---------------- | --------------- | --------------------- | ------------------ |
+| `TagsInput`      | `labels.remove` | `` `Remove ${tag}` `` | `tagsInput.remove` |
+| `TagsInput`      | `labels.edit`   | `` `Edit ${tag}` ``   | `tagsInput.edit`   |
+| `TagsInputClear` | `label`         | `"Remove all"`        | `tagsInput.clear`  |
+
+`tagsInput.remove` names each tag's remove button and `tagsInput.edit` the input a tag is edited in, each given the tag.
 
 <!-- ::end:only -->
 
@@ -177,8 +182,12 @@ The words Tags Input writes itself are props, each read from the [labels provide
 
 The words Tags Input writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                | Input   | Default        | Labels key        |
-| ------------------- | ------- | -------------- | ----------------- |
-| `kuiTagsInputClear` | `label` | `"Remove all"` | `tagsInput.clear` |
+| Part                | Input           | Default               | Labels key         |
+| ------------------- | --------------- | --------------------- | ------------------ |
+| `kuiTagsInput`      | `labels.remove` | `` `Remove ${tag}` `` | `tagsInput.remove` |
+| `kuiTagsInput`      | `labels.edit`   | `` `Edit ${tag}` ``   | `tagsInput.edit`   |
+| `kuiTagsInputClear` | `label`         | `"Remove all"`        | `tagsInput.clear`  |
+
+`tagsInput.remove` names each tag's remove button and `tagsInput.edit` the input a tag is edited in, each given the tag.
 
 <!-- ::end:only -->
