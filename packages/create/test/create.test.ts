@@ -244,6 +244,10 @@ describe("compose", () => {
       // At a workspace's root the check reads each package under its own kirana.config.ts.
       expect(root.scripts.styles).toBe("kirana-style check")
       expect(root.devDependencies["kirana-style"]).toBe(versions.kirana)
+      // The MCP server starts at the root and loads the registry package there.
+      expect(root.devDependencies["@kirana-style/registry"]).toBe(
+        versions.kirana
+      )
     }
     // Every app at once from a monorepo's root, and one by its name.
     const root = JSON.parse(
@@ -1083,7 +1087,15 @@ describe("commands", () => {
     )
     expect(switches).toContain("--none--biome")
     expect(switches).toContain("--pointer --rtl")
-    expect(switches).toContain("Kirana Primitives' DirectionProvider")
+    // Vite's React app is wrapped in the provider by `init --rtl`; Astro's page is not, so the
+    // prompt gives the step.
+    expect(switches).not.toContain("right to left")
+    const onAstro = agentPrompt(
+      resolveChoices({ template: "astro-react", rtl: true }),
+      DEFAULT_DESIGN_SYSTEM,
+      "npm"
+    )
+    expect(onAstro).toContain("Kirana Primitives' DirectionProvider")
     expect(prompt).not.toContain("right to left")
   })
 

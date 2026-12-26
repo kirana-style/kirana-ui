@@ -48,7 +48,8 @@ commands under another name.
 | `kirana-style ui mcp`             | Serves your registries to an AI assistant (Model Context Protocol)                             |
 
 In a project you have, `init`, `add`, `update`, `remove` and `preset` take `--dry-run`;
-`init`, `add`, `update` and `preset` take `--overwrite` to replace a file you changed.
+`init`, `add`, `update` and `preset` take `--overwrite` to replace a file you changed, and `add`
+takes `--keep` to keep it and write the rest.
 
 ## Adding
 
@@ -58,9 +59,14 @@ Each component's files land under your alias for their type, `@/components/ui` b
 default, and its icons are drawn with your icon library: its own component where
 the library has a package for your framework, an inline `<svg>` otherwise (on
 Angular, always). Its packages are installed with your package manager, your
-formatter runs on what was written, and Kirana checks it. `add` never changes a
-file you changed unless you pass `--overwrite`; a component's file you left as it
-was installed is replaced with the registry's.
+formatter runs on what was written, and Kirana checks it. A component's file you
+left as it was installed is replaced with the registry's. A file you changed stops
+`add`, which marks it `!` and writes nothing: `--overwrite` replaces it with the
+registry's, and `--keep` keeps yours and writes everything else. `ui diff` then
+shows your lines against the registry's.
+
+An item the new component only needs, already installed, is left as it is while
+its registry has nothing new for it.
 
 ## The lockfile
 

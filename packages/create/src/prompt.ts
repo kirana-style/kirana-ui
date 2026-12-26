@@ -16,6 +16,7 @@ import {
   PROJECT,
   REGISTRY,
   RTL_PROVIDERS,
+  RTL_WRAPPED,
   SITE,
   TEMPLATE_LABELS,
   TOOLING_LABELS,
@@ -115,7 +116,7 @@ export function agentPrompt(
     "",
     indent(first),
     "",
-    ...(choices.rtl
+    ...(choices.rtl && !RTL_WRAPPED.includes(choices.template)
       ? [
           `   The project reads right to left (\`dir="rtl"\` on \`<html>\`). Give the base its direction too, around the app: ${RTL_PROVIDERS[choices.base]}.`,
           "",

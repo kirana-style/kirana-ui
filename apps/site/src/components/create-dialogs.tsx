@@ -44,6 +44,7 @@ import {
   TOOLINGS,
   TOOLING_LABELS,
   RTL_PROVIDERS,
+  RTL_WRAPPED,
 } from "@workspace/create/catalog.ts"
 import type {
   Base,
@@ -720,8 +721,17 @@ function ProjectOptions({
       />
       {choices.rtl ? (
         <p sx={styles.message}>
-          --rtl sets dir=&quot;rtl&quot; on &lt;html&gt;. Give your base its
-          direction too: {RTL_PROVIDERS[choices.base]}.
+          {RTL_WRAPPED.includes(choices.template) ? (
+            <>
+              --rtl sets dir=&quot;rtl&quot; on &lt;html&gt; and puts{" "}
+              {RTL_PROVIDERS[choices.base]} around the app.
+            </>
+          ) : (
+            <>
+              --rtl sets dir=&quot;rtl&quot; on &lt;html&gt;. Give your base its
+              direction too: {RTL_PROVIDERS[choices.base]}.
+            </>
+          )}
         </p>
       ) : null}
       {/* The template's option: only a project Vite+ checks carries the workflow. */}

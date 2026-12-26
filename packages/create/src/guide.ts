@@ -235,17 +235,16 @@ Kirana Primitives (\`base: "kirana"\` in \`${at.settings}kirana.config.ts\`), ad
 ## Kirana UI's MCP server
 
 \`kirana-style ui mcp\` gives an assistant the project's registries as tools: search, an item's
-files and what installing it brings. It reads the project from the folder it starts in${
-    at.workspace ? `, which is \`${at.app}\`, not the root` : ""
-  }:
+files and what installing it brings. ${
+    at.workspace
+      ? `Start it at the root, where an assistant keeps its servers: it reads the app, \`${at.app}\`.`
+      : "Start it in this folder."
+  }
 
-${block([...enter, exec("kirana-style ui mcp")])}
+${block([vitePlus ? commandLines([{ exec: "kirana-style ui mcp" }], "vp")[0]! : "{exec} kirana-style ui mcp"])}
 
-An assistant's server list (Claude Code's \`.mcp.json\`) takes ${
-    enter.length
-      ? `that command, started in \`${at.app}\``
-      : "that line as its command and arguments"
-  }. Add components with the command under Rules${at.workspace && !enter.length ? ", from the root" : ""}.
+An assistant's server list (Claude Code's \`.mcp.json\`) takes that line as its command and
+arguments. The add command it gives is the one under Rules.
 
 ## Where things are
 
@@ -287,8 +286,9 @@ An assistant's server list (Claude Code's \`.mcp.json\`) takes ${
    ${DARK_MODE_GUIDE}.md
    This project has its cookie and before-paint script already (\`${at.starter}lib/theme.ts\`):
    build on them.
-7. **An installed component is the project's to edit**, in its own file. Never \`--overwrite\` one
-   the project changed without running \`ui diff\` first.
+7. **An installed component is the project's to edit**, in its own file. When \`ui add\` stops on
+   one the project changed (\`!\`), pass \`--keep\`: that file stays and the rest is written. Never
+   \`--overwrite\` one without running \`ui diff\` first.
 
 ## Checks
 
