@@ -3,10 +3,12 @@
  * over it, on every base: a dialog's close button is named "Close", the provider's `dialog.close`
  * inside one (`kuiLabelsProvider` in a template, `provideLabels` in a component's `providers`), and
  * its `closeLabel` when it is given one. The content draws itself in the body, and still reads the
- * provider around the place it is written.
+ * provider around the place it is written. On Kirana Primitives, the words the primitive writes
+ * itself follow the provider too.
  */
 import { describe, expect, it } from "vite-plus/test"
 
+import type WORDS from "./labels/words"
 import { mountComponent } from "./page"
 
 /** Each base's dialogs (`labels/template.ts`, with its own parts). */
@@ -61,5 +63,88 @@ describe.each(Object.keys(DIALOGS) as Base[])("%s", (base) => {
   it("names it from provideLabels in a component's providers", async () => {
     await draw(base, "providers")
     await expect.poll(closeName).toBe("Zamknij")
+  })
+})
+
+/** The Kirana Primitives base's parts whose words the primitive writes (`labels/words.ts`). */
+async function drawWords(kind: keyof typeof WORDS) {
+  const { default: words } = await import("./labels/words")
+  const { errors } = await mountComponent(words[kind])
+  expect(errors).toEqual([])
+}
+
+/** An attribute of what `selector` finds, in order. */
+function attributes(selector: string, name = "aria-label") {
+  return [...document.querySelectorAll(selector)].map((element) =>
+    element.getAttribute(name)
+  )
+}
+
+/** What a screen reader calls the carousel, then each of its slides. */
+function roleDescriptions() {
+  return [
+    ...attributes('[data-slot="carousel"]', "aria-roledescription"),
+    ...attributes('[data-slot="carousel-item"]', "aria-roledescription"),
+  ]
+}
+
+function viewportName() {
+  const viewport = document.querySelector(
+    '[data-slot="message-scroller-viewport"]'
+  )
+  expect(viewport?.getAttribute("role")).toBe("region")
+  return viewport?.getAttribute("aria-label")
+}
+
+describe("kirana's words the primitive writes", () => {
+  it("calls the carousel and its slides in English without a provider", async () => {
+    await drawWords("carousel")
+    await expect.poll(roleDescriptions).toEqual(["carousel", "slide", "slide"])
+  })
+
+  it("calls them from the provider", async () => {
+    await drawWords("carouselProvided")
+    await expect
+      .poll(roleDescriptions)
+      .toEqual(["carrousel", "diapositive", "diapositive"])
+  })
+
+  it("names the scroller's viewport in English without a provider", async () => {
+    await drawWords("scroller")
+    await expect.poll(viewportName).toBe("Messages")
+  })
+
+  it("names it from the provider", async () => {
+    await drawWords("scrollerProvided")
+    await expect.poll(viewportName).toBe("Nachrichten")
+  })
+
+  it("names it from its own aria-label over the provider's", async () => {
+    await drawWords("scrollerOwn")
+    await expect.poll(viewportName).toBe("Unterhaltung")
+  })
+
+  it("names each star from the provider", async () => {
+    await drawWords("rating")
+    await expect
+      .poll(() => attributes('[data-slot="rating-item"]'))
+      .toEqual(["1 sur 2", "2 sur 2"])
+  })
+
+  it("names a tag's remove button and edit input from the provider", async () => {
+    await drawWords("tags")
+    await expect
+      .poll(() => attributes('[data-slot="tags-input-item-remove"]'))
+      .toEqual(["Retirer rouge"])
+    expect(attributes('[data-slot="tags-input-item-input"]')).toEqual([
+      "Modifier rouge",
+    ])
+  })
+
+  it("names a file's remove button from the root's own labels over the provider's", async () => {
+    await drawWords("fileUpload")
+    await expect
+      .poll(() => attributes('[data-slot="file-upload-item-remove"]'))
+      .toEqual(["Supprimer photo.png"])
   })
 })

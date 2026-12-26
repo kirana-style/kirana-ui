@@ -8,10 +8,12 @@
 
   let {
     "aria-label": ariaLabel,
+    "aria-roledescription": roleDescription,
     class: className,
     ...rest
   }: {
     "aria-label"?: string | undefined
+    "aria-roledescription"?: string | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
@@ -22,6 +24,7 @@
 <ColorPicker.AreaThumb
   data-slot="color-picker-area-thumb"
   aria-label={ariaLabel ?? labels().area}
+  aria-roledescription={roleDescription ?? labels().areaThumb}
   {...rest}
   sx={[colorPicker.areaThumb, className as Sx]}
 />

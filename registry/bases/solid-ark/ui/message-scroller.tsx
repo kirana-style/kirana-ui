@@ -346,8 +346,9 @@ function MessageScroller(props: RootProps) {
 }
 
 /**
- * What scrolls. `preserveScrollOnPrepend` (default `true`) keeps the reader's place when messages
- * are put above (the root's `keepPlace`).
+ * What scrolls, a region named from the labels provider ("Messages") unless given an `aria-label`.
+ * `preserveScrollOnPrepend` (default `true`) keeps the reader's place when messages are put above
+ * (the root's `keepPlace`).
  */
 function MessageScrollerViewport(props: {
   preserveScrollOnPrepend?: boolean | undefined
@@ -365,10 +366,12 @@ function MessageScrollerViewport(props: {
   const scroller = useMessageScrollerParts("MessageScrollerViewport")
   createComputed(() => context.setKeepPlace(local.preserveScrollOnPrepend))
   const attach = usePart(scroller.viewport)
+  const labels = useLabels("messageScroller")
 
   return (
     <div
       data-slot="message-scroller-viewport"
+      aria-label={labels().label}
       {...rest}
       {...styleProps(local.class, messageScroller.viewport, local.sx)}
       ref={(element) => {

@@ -15,7 +15,9 @@ import {
   KpTagsInputItemText,
   KpTagsInputItems,
   KpTagsInputList,
+  hostInputs,
 } from "@kirana-ui/angular"
+import type { InputsOf } from "@kirana-ui/angular"
 import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
@@ -116,7 +118,8 @@ class TagsInputInput {
  * `addOnPaste`, `editable`, `disabled`, `readOnly`, `required`, `name` and `form` the primitive's,
  * `(valueChanged)` and `(valueInvalid)` its outputs. It draws its tags, one `TagsInputItem` for
  * each, then its content (the input, and a clear button where there is one); with no content, a
- * bare input.
+ * bare input. Each tag's remove button and the input it is edited in are named from the labels
+ * provider, and `labels` given here wins over it.
  */
 @Component({
   selector: "[kuiTagsInput]",
@@ -167,10 +170,23 @@ class TagsInputInput {
 })
 class TagsInput {
   readonly sx = input<SxInput>()
+  /** The primitive's words for assistive technology, each over the provider's: `remove`, `edit`. */
+  readonly labels = input<InputsOf<KpTagsInput>["labels"]>()
+  private readonly words = injectLabels("tagsInput")
   protected readonly list = partSx(combobox.contents, undefined).class
   protected readonly part = computed(() =>
     partSx([combobox.chips, tagsInput.root], this.sx())
   )
+
+  constructor() {
+    hostInputs(KpTagsInput, {
+      labels: computed(() => ({
+        remove: this.words().remove,
+        edit: this.words().edit,
+        ...this.labels(),
+      })),
+    })
+  }
 }
 
 /**
@@ -192,10 +208,7 @@ class TagsInput {
 })
 class TagsInputClear {
   readonly sx = input<SxInput>()
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English; this name, given over the primitive's, is the one a project translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all". */
   readonly label = input<string | undefined>()
   protected readonly labels = injectLabels("tagsInput")
   protected readonly part = computed(() =>

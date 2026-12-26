@@ -6,15 +6,13 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import type { button } from "../../../../styles/button.styles"
-  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
-  import { useFileUploadEntry } from "./context"
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
   /**
    * A ghost icon Button that removes its file. Without children it draws a cross, named `label`, or
-   * "Remove" and the file's name.
+   * by the root's `labels.remove`: "Remove" and the file's name.
    */
   let {
     variant = "ghost",
@@ -32,19 +30,11 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
-
-  const entry = useFileUploadEntry()
-  const labels = useLabels("fileUpload")
-  const name = $derived.by(() => {
-    if (children !== undefined) return undefined
-    const current = entry?.()
-    return label ?? (current ? labels().remove(current.file.name) : undefined)
-  })
 </script>
 
 <FileUpload.ItemRemove
   data-slot="file-upload-item-remove"
-  aria-label={name}
+  aria-label={children === undefined ? label : undefined}
   {...rest}
 >
   {#snippet child({ props })}

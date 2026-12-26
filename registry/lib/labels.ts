@@ -55,6 +55,8 @@ export const LABELS = {
     lightness: "Lightness",
     eyeDropper: "Pick a colour from the screen",
     format: "Change the format",
+    /** What the area's thumb is called (`aria-roledescription`), on Kirana Primitives. */
+    areaThumb: "2D slider",
   },
   combobox: {
     clear: "Clear",
@@ -72,6 +74,7 @@ export const LABELS = {
     cancel: "Cancel",
   },
   fileUpload: {
+    /** A file's remove button, while it draws only its cross. */
     remove: (file: string) => `Remove ${file}`,
     clear: "Remove all",
   },
@@ -81,6 +84,8 @@ export const LABELS = {
     selectPlaceholder: "Select…",
   },
   messageScroller: {
+    /** The viewport's region, its name. */
+    label: "Messages",
     scrollToStart: "Scroll to start",
     scrollToEnd: "Scroll to end",
   },
@@ -99,6 +104,10 @@ export const LABELS = {
     next: "Next",
     submit: "Submit",
   },
+  rating: {
+    /** Each item's name: its place and the count, "3 of 5". */
+    item: (value: number, count: number) => `${value} of ${count}`,
+  },
   sheet: {
     close: "Close",
   },
@@ -112,6 +121,10 @@ export const LABELS = {
     label: "Loading",
   },
   tagsInput: {
+    /** A tag's remove button. */
+    remove: (tag: string) => `Remove ${tag}`,
+    /** Where a tag is edited in place. */
+    edit: (tag: string) => `Edit ${tag}`,
     clear: "Remove all",
   },
   toast: {

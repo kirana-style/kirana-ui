@@ -451,11 +451,11 @@ function fail(message: string, reason = ""): never {
 
 /**
  * Yarn holds back a release for its first days (`npmMinimalAgeGate`), and so every Yarn entry on
- * the days after a Kirana release, which is when this check matters most. Kirana's own packages
- * are let past it; every other package keeps the rule.
+ * the days after a Kirana or Kirana Primitives release, which is when this check matters most. The
+ * family's own packages are let past it; every other package keeps the rule.
  */
 const YARN_ENV = {
-  YARN_NPM_PREAPPROVED_PACKAGES: "@kirana-style/*,kirana-style",
+  YARN_NPM_PREAPPROVED_PACKAGES: "@kirana-style/*,kirana-style,@kirana-ui/*",
   // A new project has no lockfile yet, and where `CI` is set Yarn refuses to write one.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false",
 }

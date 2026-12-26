@@ -5,11 +5,13 @@
   import { MessageScroller } from "@kirana-ui/svelte/message-scroller"
 
   import { messageScroller } from "../../../../styles/message-scroller.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { readMessageScrollerContext } from "./context"
 
   /**
-   * What scrolls. `preserveScrollOnPrepend` (default true) is the root's `keepPlace`: messages
-   * put above leave the one being read where it was.
+   * What scrolls: a region named from the labels provider, "Messages", unless given an
+   * `aria-label`. `preserveScrollOnPrepend` (default true) is the root's `keepPlace`: messages put
+   * above leave the one being read where it was.
    */
   let {
     preserveScrollOnPrepend = true,
@@ -23,6 +25,7 @@
     [attribute: string]: unknown
   } = $props()
 
+  const labels = useLabels("messageScroller")
   const context = readMessageScrollerContext()
   if (!context)
     throw new Error(
@@ -36,6 +39,7 @@
 
 <MessageScroller.Viewport
   data-slot="message-scroller-viewport"
+  aria-label={labels().label}
   {...rest}
   sx={[messageScroller.viewport, className as Sx]}
 >

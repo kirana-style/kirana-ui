@@ -58,7 +58,11 @@ export function read<T>(source: ReadonlySignal<T>): Accessor<T> {
 
 /**
  * Puts `part` on the element given to the returned `ref` once it is in the page, and on the next
- * one given in its place, for as long as the component that called it is drawn.
+ * one given in its place, for as long as the component that called it is drawn. It is bound in an
+ * effect, after Solid has written the element's attributes, which the core's `bind` reads as it
+ * binds: an `id`, a `role`, an `aria-label`, an `aria-relevant` or an `aria-roledescription` of the
+ * caller's wins over the one the part gives as a default (the viewport's "Messages", the
+ * content's `log`), as on the primitives' adapters.
  */
 export function usePart(part: Part) {
   const [element, setElement] = createSignal<HTMLElement>()

@@ -18,11 +18,7 @@ const {
 } = defineProps<{
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English whatever it shows; this name, given over the primitive's, is the one a project
-   * translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all", whatever it shows. */
   label?: string | undefined
 }>()
 const { sx, attrs } = useSx()

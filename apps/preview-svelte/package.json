@@ -12,7 +12,7 @@
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/inter": "catalog:",
     "@json-render/svelte": "catalog:",
-    "@kirana-ui/svelte": "0.4.8",
+    "@kirana-ui/svelte": "0.4.9",
     "@kirana-style/core": "catalog:",
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/svelte": "catalog:",

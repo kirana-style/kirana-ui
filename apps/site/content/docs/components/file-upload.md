@@ -285,6 +285,7 @@ The root: its parts in a column. It holds the hidden file input that the form su
 | `disabled`      | `boolean`                                         | `false` | No file can be taken or removed.                                |
 | `required`      | `boolean`                                         | `false` | In a `Field`, holding none is invalid.                          |
 | `name`          | `string`                                          | -       | With a name, the files are submitted with the form around them. |
+| `labels`        | `{ remove?: (file: string) => string }`           | -       | Each file's remove button's name, over the labels provider's.   |
 | `sx`            | `Sx`                                              | -       | Styles merged with the root's own.                              |
 
 ### FileUploadDropzone
@@ -341,22 +342,24 @@ The file's name, cut short with an ellipsis, unless it is given children.
 
 ### FileUploadItemSize
 
-The file's size as people read one, in muted text, unless it is given children.
+The file's size as people read one, in muted text, unless it is given children: "1.5 KB" in
+English, "1,5 ko" in French.
 
-| Prop     | Type     | Default      | Description                            |
-| -------- | -------- | ------------ | -------------------------------------- |
-| `locale` | `string` | The reader's | The language the number is written in. |
-| `sx`     | `Sx`     | -            | Styles merged with the size's own.     |
+| Prop     | Type     | Default      | Description                                        |
+| -------- | -------- | ------------ | -------------------------------------------------- |
+| `locale` | `string` | The reader's | The language the size is written in, its unit too. |
+| `sx`     | `Sx`     | -            | Styles merged with the size's own.                 |
 
 ### FileUploadItemRemove
 
-A ghost icon [Button](/docs/components/button) that removes its file. Without children it draws a cross named "Remove" and the file's name.
+A ghost icon [Button](/docs/components/button) that removes its file. Without children it draws a cross named "Remove" and the file's name, the root's `labels.remove`.
 
-| Prop      | Type                   | Default     | Description                    |
-| --------- | ---------------------- | ----------- | ------------------------------ |
-| `variant` | The Button's `variant` | `"ghost"`   | The Button's look.             |
-| `size`    | The Button's `size`    | `"icon-xs"` | The Button's size.             |
-| `sx`      | `Sx`                   | -           | Styles merged with the Button. |
+| Prop      | Type                   | Default     | Description                         |
+| --------- | ---------------------- | ----------- | ----------------------------------- |
+| `label`   | `string`               | -           | Its name, while it draws its cross. |
+| `variant` | The Button's `variant` | `"ghost"`   | The Button's look.                  |
+| `size`    | The Button's `size`    | `"icon-xs"` | The Button's size.                  |
+| `sx`      | `Sx`                   | -           | Styles merged with the Button.      |
 
 ### FileUploadClear
 
@@ -378,12 +381,12 @@ A [Button](/docs/components/button) that removes every file, hidden while there 
 
 The words File Upload writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                   | Prop    | Default                | Labels key          |
-| ---------------------- | ------- | ---------------------- | ------------------- |
-| `FileUploadItemRemove` | `label` | `` `Remove ${file}` `` | `fileUpload.remove` |
-| `FileUploadClear`      | `label` | `"Remove all"`         | `fileUpload.clear`  |
+| Part              | Prop            | Default                | Labels key          |
+| ----------------- | --------------- | ---------------------- | ------------------- |
+| `FileUpload`      | `labels.remove` | `` `Remove ${file}` `` | `fileUpload.remove` |
+| `FileUploadClear` | `label`         | `"Remove all"`         | `fileUpload.clear`  |
 
-`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``.
+`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``. The primitive names every file's remove button with it; `FileUploadItemRemove`'s `label` names one over it.
 
 <!-- ::end:only -->
 
@@ -391,11 +394,11 @@ The words File Upload writes itself are props, each read from the [labels provid
 
 The words File Upload writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                      | Input   | Default                | Labels key          |
-| ------------------------- | ------- | ---------------------- | ------------------- |
-| `kuiFileUploadItemRemove` | `label` | `` `Remove ${file}` `` | `fileUpload.remove` |
-| `kuiFileUploadClear`      | `label` | `"Remove all"`         | `fileUpload.clear`  |
+| Part                 | Input           | Default                | Labels key          |
+| -------------------- | --------------- | ---------------------- | ------------------- |
+| `kuiFileUpload`      | `labels.remove` | `` `Remove ${file}` `` | `fileUpload.remove` |
+| `kuiFileUploadClear` | `label`         | `"Remove all"`         | `fileUpload.clear`  |
 
-`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``.
+`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``. The primitive names every file's remove button with it; `kuiFileUploadItemRemove`'s `label` names one over it.
 
 <!-- ::end:only -->

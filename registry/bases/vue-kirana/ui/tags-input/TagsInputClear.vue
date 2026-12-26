@@ -10,10 +10,7 @@ import { Button } from "../button"
 defineOptions({ inheritAttrs: false })
 
 const { label } = defineProps<{
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English; this name, given over the primitive's, is the one a project translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all". */
   label?: string | undefined
 }>()
 const { sx, attrs } = useSx()

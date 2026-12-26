@@ -305,6 +305,7 @@ function MessageScrollerViewport({
   preserveScrollOnPrepend?: boolean | undefined
 }) {
   const { setKeepPlace } = useMessageScrollerContext("MessageScrollerViewport")
+  const labels = useLabels("messageScroller")
   React.useLayoutEffect(() => {
     setKeepPlace(preserveScrollOnPrepend)
   }, [preserveScrollOnPrepend, setKeepPlace])
@@ -312,6 +313,7 @@ function MessageScrollerViewport({
   return (
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
+      aria-label={labels.label}
       {...props}
       {...styleProps(messageScroller.viewport, sx)}
     />

@@ -335,8 +335,9 @@ function MessageScroller(props: RootProps) {
 }
 
 /**
- * What scrolls. `preserveScrollOnPrepend` (default `true`) keeps the reader's place when messages
- * are put above (the root's `keepPlace`).
+ * What scrolls, a region named from the labels provider ("Messages") unless given an `aria-label`.
+ * `preserveScrollOnPrepend` (default `true`) keeps the reader's place when messages are put above
+ * (the root's `keepPlace`).
  */
 function MessageScrollerViewport(props: {
   preserveScrollOnPrepend?: boolean | undefined
@@ -356,6 +357,7 @@ function MessageScrollerViewport(props: {
     "children"
   )
   const context = useMessageScrollerContext("MessageScrollerViewport")
+  const labels = useLabels("messageScroller")
   createEffect(
     () => local.preserveScrollOnPrepend,
     (keepPlace) => {
@@ -366,6 +368,7 @@ function MessageScrollerViewport(props: {
   return (
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
+      aria-label={labels().label}
       {...rest}
       {...styleProps(local.class, messageScroller.viewport, local.sx)}
       // Read as the element arrives, never while the part renders: an array built in the body
@@ -380,16 +383,28 @@ function MessageScrollerViewport(props: {
   )
 }
 
+/**
+ * The messages, a log. `aria-busy`, while a reply is being written, is written out as `"true"` or
+ * `"false"` however it is given: Solid 2 writes a `true` attribute empty, which ARIA reads as not
+ * busy, and leaves a `false` one out.
+ */
 function MessageScrollerContent(props: {
+  "aria-busy"?: boolean | "true" | "false" | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "class", "sx", "children")
+  const rest = omit(props, "aria-busy", "class", "sx", "children")
+  const busy = () => {
+    const given = props["aria-busy"]
+    if (given === undefined) return undefined
+    return given === true || given === "true" ? "true" : "false"
+  }
   return (
     <MessageScrollerPrimitive.Content
       data-slot="message-scroller-content"
+      aria-busy={busy()}
       {...rest}
       {...styleProps(props.class, messageScroller.content, props.sx)}
     >
