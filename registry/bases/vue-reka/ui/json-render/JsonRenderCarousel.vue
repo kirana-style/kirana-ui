@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { carouselLabel } from "../../../../lib/json-render"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { jsonRender } from "../../../../styles/json-render.styles"
 import {
   Carousel,
@@ -11,10 +11,11 @@ import {
 import { elementProps } from "./context"
 
 defineProps(elementProps<"Carousel">())
+const labels = useLabels("jsonRender")
 </script>
 
 <template>
-  <Carousel :aria-label="carouselLabel">
+  <Carousel :aria-label="labels.carousel">
     <CarouselContent>
       <CarouselItem
         v-for="(item, index) in props.items"

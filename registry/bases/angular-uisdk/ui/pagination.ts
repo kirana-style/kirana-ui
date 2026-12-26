@@ -11,6 +11,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { pagination } from "../../../styles/pagination.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -31,7 +32,7 @@ function buttonType() {
   providers: [provideSxPart()],
   host: {
     role: "navigation",
-    "aria-label": "pagination",
+    "[attr.aria-label]": "label() ?? labels().label",
     "data-slot": "pagination",
     "[class]": "part().class",
     "[style]": "part().style",
@@ -39,6 +40,9 @@ function buttonType() {
 })
 class Pagination {
   readonly sx = input<SxInput>()
+  /** The navigation landmark's name, which a screen reader announces: "pagination". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("pagination")
   protected readonly part = computed(() => partSx(pagination.root, this.sx()))
 }
 
@@ -78,11 +82,14 @@ class PaginationContent {
       phosphor="DotsThreeIcon"
       remixicon="RiMoreLine"
     ></svg>
-    <span [sx]="visuallyHidden">More pages</span>
+    <span [sx]="visuallyHidden">{{ label() ?? labels().more }}</span>
   `,
 })
 class PaginationEllipsis {
   readonly sx = input<SxInput>()
+  /** The hidden text for the pages left out: "More pages". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("pagination")
   protected readonly visuallyHidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(pagination.ellipsis, this.sx())
@@ -136,7 +143,7 @@ class PaginationLink {
   )
 }
 
-/** The link to the page before, with its chevron and `text` ("Previous"). */
+/** The link to the page before, with its chevron and `text` ("Previous" unless given). */
 @Component({
   selector: "a[kuiPaginationPrevious], button[kuiPaginationPrevious]",
   imports: [IconPlaceholder, SxDirective],
@@ -144,7 +151,7 @@ class PaginationLink {
   host: {
     "data-slot": "pagination-link",
     "[attr.type]": "type",
-    "aria-label": "Go to previous page",
+    "[attr.aria-label]": "label() ?? labels().previousLabel",
     "[attr.aria-current]": "isActive() ? 'page' : null",
     "[attr.data-active]": "isActive() ? 'true' : null",
     "[class]": "part().class",
@@ -161,12 +168,16 @@ class PaginationLink {
       data-icon="inline-start"
       [sx]="pagination.flip"
     ></svg>
-    <span [sx]="pagination.text">{{ text() }}</span>
+    <span [sx]="pagination.text">{{ text() ?? labels().previous }}</span>
   `,
 })
 class PaginationPrevious {
   protected readonly type = buttonType()
-  readonly text = input("Previous")
+  /** The words the link shows: "Previous". */
+  readonly text = input<string | undefined>()
+  /** The link's name, which a screen reader announces: "Go to previous page". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("pagination")
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly sx = input<SxInput>()
   protected readonly pagination = pagination
@@ -184,7 +195,7 @@ class PaginationPrevious {
   )
 }
 
-/** The link to the page after, with `text` ("Next") and its chevron. */
+/** The link to the page after, with `text` ("Next" unless given) and its chevron. */
 @Component({
   selector: "a[kuiPaginationNext], button[kuiPaginationNext]",
   imports: [IconPlaceholder, SxDirective],
@@ -192,14 +203,14 @@ class PaginationPrevious {
   host: {
     "data-slot": "pagination-link",
     "[attr.type]": "type",
-    "aria-label": "Go to next page",
+    "[attr.aria-label]": "label() ?? labels().nextLabel",
     "[attr.aria-current]": "isActive() ? 'page' : null",
     "[attr.data-active]": "isActive() ? 'true' : null",
     "[class]": "part().class",
     "[style]": "part().style",
   },
   template: `
-    <span [sx]="pagination.text">{{ text() }}</span>
+    <span [sx]="pagination.text">{{ text() ?? labels().next }}</span>
     <svg
       iconPlaceholder
       lucide="ChevronRightIcon"
@@ -214,7 +225,11 @@ class PaginationPrevious {
 })
 class PaginationNext {
   protected readonly type = buttonType()
-  readonly text = input("Next")
+  /** The words the link shows: "Next". */
+  readonly text = input<string | undefined>()
+  /** The link's name, which a screen reader announces: "Go to next page". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("pagination")
   readonly isActive = input(false, { transform: booleanAttribute })
   readonly sx = input<SxInput>()
   protected readonly pagination = pagination

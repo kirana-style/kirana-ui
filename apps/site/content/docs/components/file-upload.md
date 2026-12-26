@@ -368,9 +368,13 @@ A [Button](/docs/components/button) that removes every file, hidden while there 
 | `size`    | The Button's `size`    | `"sm"`    | The Button's size.             |
 | `sx`      | `Sx`                   | -         | Styles merged with the Button. |
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana -->
 
 The words File Upload writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -378,6 +382,19 @@ The words File Upload writes itself are props, each read from the [labels provid
 | ---------------------- | ------- | ---------------------- | ------------------- |
 | `FileUploadItemRemove` | `label` | `` `Remove ${file}` `` | `fileUpload.remove` |
 | `FileUploadClear`      | `label` | `"Remove all"`         | `fileUpload.clear`  |
+
+`fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The words File Upload writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                      | Input   | Default                | Labels key          |
+| ------------------------- | ------- | ---------------------- | ------------------- |
+| `kuiFileUploadItemRemove` | `label` | `` `Remove ${file}` `` | `fileUpload.remove` |
+| `kuiFileUploadClear`      | `label` | `"Remove all"`         | `fileUpload.clear`  |
 
 `fileUpload.remove` is a function, given the file's name: `` (file) => `Remove ${file}` ``.
 

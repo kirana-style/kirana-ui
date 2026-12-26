@@ -5,18 +5,24 @@
 
   import { dialog } from "../../../../styles/dialog.styles"
   import { Button } from "../button"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   let {
     showCloseButton = false,
+    closeLabel,
     class: className,
     children,
     ...rest
   }: {
     showCloseButton?: boolean | undefined
+    /** The close button's text: "Close". */
+    closeLabel?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("dialog")
 </script>
 
 <div data-slot="dialog-footer" {...rest} class={className} sx={dialog.footer}>
@@ -24,7 +30,9 @@
   {#if showCloseButton}
     <Dialog.Close>
       {#snippet child({ props })}
-        <Button {...props} variant="outline">Close</Button>
+        <Button {...props} variant="outline">
+          {closeLabel ?? labels().close}
+        </Button>
       {/snippet}
     </Dialog.Close>
   {/if}

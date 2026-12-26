@@ -21,6 +21,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { dialog } from "../../../styles/dialog.styles"
 import { backdropMotion, modalMotion } from "../../../styles/overlay.styles"
@@ -100,10 +101,11 @@ class DialogClose {
       phosphor="XIcon"
       remixicon="RiCloseLine"
     ></svg>
-    <span [sx]="hidden">Close</span>
+    <span [sx]="hidden">{{ label() }}</span>
   `,
 })
 class DialogCornerClose {
+  readonly label = input.required<string>()
   protected readonly hidden = visuallyHidden
   protected readonly part = partSx(
     [button({ variant: "ghost", size: "icon-sm" }), dialog.close],
@@ -134,7 +136,10 @@ class DialogCornerClose {
       >
         <ng-content />
         @if (showCloseButton()) {
-          <button kuiDialogCornerClose></button>
+          <button
+            kuiDialogCornerClose
+            [label]="closeLabel() ?? labels().close"
+          ></button>
         }
       </div>
     </ng-template>
@@ -142,6 +147,9 @@ class DialogCornerClose {
 })
 class DialogContent {
   readonly showCloseButton = input(true, { transform: booleanAttribute })
+  /** The close button's name, which a screen reader announces: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("dialog")
   readonly sx = input<SxInput>()
   // The caller's `dir` on the content (an RTL demo's), handed to the popup it draws.
   protected readonly host =
@@ -201,12 +209,15 @@ class DialogFooterClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button kuiDialogFooterClose>Close</button>
+      <button kuiDialogFooterClose>{{ closeLabel() ?? labels().close }}</button>
     }
   `,
 })
 class DialogFooter {
   readonly showCloseButton = input(false, { transform: booleanAttribute })
+  /** The close button's text: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("dialog")
   readonly sx = input<SxInput>()
   protected readonly part = computed(() => partSx(dialog.footer, this.sx()))
 }

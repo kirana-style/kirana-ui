@@ -26,6 +26,7 @@ import {
 import { SxDirective } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { exitFinished } from "../../../lib/angular/presence"
 import { toast as styles } from "../../../styles/toast.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -681,7 +682,7 @@ class ToastContent {
         aria-live="polite"
         aria-atomic="false"
         aria-relevant="additions text"
-        aria-label="Notifications"
+        [attr.aria-label]="label() ?? labels().label"
         [attr.data-expanded]="store.expanded() ? '' : null"
         [style.--toast-frontmost-height]="frontmost()"
         [sx]="styles.viewport"
@@ -808,7 +809,7 @@ class ToastContent {
                 size="icon-sm"
                 tabindex="0"
                 [attr.data-slot]="'toast-close'"
-                aria-label="Close toast"
+                [attr.aria-label]="closeLabel() ?? labels().close"
                 [attr.aria-hidden]="
                   !store.expanded() && focusedClose() !== item.id
                 "
@@ -846,6 +847,11 @@ class ToastContent {
   `,
 })
 class Toaster {
+  /** The toasts' region, its name, which a screen reader announces: "Notifications". */
+  readonly label = input<string | undefined>()
+  /** Each toast's close button's name: "Close toast". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("toast")
   protected readonly store = store
   protected readonly styles = styles
   protected readonly visuallyHidden = visuallyHidden

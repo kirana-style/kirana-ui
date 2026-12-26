@@ -32,6 +32,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { dialog } from "../../../styles/dialog.styles"
 import { backdropMotion, popupMotion } from "../../../styles/overlay.styles"
@@ -169,9 +170,10 @@ class TourFooter {
 class TourProgress {
   readonly sx = input<SxInput>()
   private readonly shown = inject(TourShown, { optional: true })
+  protected readonly labels = injectLabels("tour")
   protected readonly text = computed(() => {
     const step = this.shown?.step()
-    return step ? `${step.current} of ${step.total}` : ""
+    return step ? this.labels().progress(step.current, step.total) : ""
   })
   protected readonly part = computed(() => partSx(tour.progress, this.sx()))
 }
@@ -186,10 +188,11 @@ class TourProgress {
     "[class]": "part().class",
     "[style]": "part().style",
   },
-  template: `<ng-content>Back</ng-content>`,
+  template: `<ng-content>{{ labels().previous }}</ng-content>`,
 })
 class TourPrevious {
   readonly sx = input<SxInput>()
+  protected readonly labels = injectLabels("tour")
   protected readonly part = computed(() =>
     partSx(
       [button({ variant: "outline", size: "sm" }), tour.previous],
@@ -220,9 +223,12 @@ class TourPrevious {
 class TourNext {
   readonly sx = input<SxInput>()
   private readonly shown = inject(TourShown, { optional: true })
+  protected readonly labels = injectLabels("tour")
   protected readonly label = computed(() => {
     const step = this.shown?.step()
-    return step != null && step.current === step.total ? "Done" : "Next"
+    return step != null && step.current === step.total
+      ? this.labels().done
+      : this.labels().next
   })
   protected readonly part = computed(() =>
     partSx(button({ size: "sm" }), this.sx())
@@ -254,12 +260,15 @@ class TourNext {
         phosphor="XIcon"
         remixicon="RiCloseLine"
       ></svg>
-      <span [sx]="hidden">Close</span>
+      <span [sx]="hidden">{{ label() ?? labels().close }}</span>
     </ng-content>
   `,
 })
 class TourClose {
   readonly sx = input<SxInput>()
+  /** Its hidden name while it draws its cross, which a screen reader announces: "Close". */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("tour")
   protected readonly hidden = visuallyHidden
   protected readonly part = computed(() =>
     partSx(

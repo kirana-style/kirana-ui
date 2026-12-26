@@ -8,8 +8,8 @@
    * the style module is React's. It takes React's API, as Svelte's Ark UI one: `Date`s, `mode`,
    * `selected` (with `onSelectedChange`), `defaultMonth`, `month` (with `onMonthChange`),
    * `numberOfMonths`, `captionLayout`, `disabled` (dates, ranges or a test), `modifiers` with their
-   * classes, `showOutsideDays`, `showWeekNumber` and `fixedWeeks`. A `day` snippet draws a day's
-   * button content.
+   * classes, `showOutsideDays`, `showWeekNumber`, `fixedWeeks` and the `labels` it writes. A `day`
+   * snippet draws a day's button content.
    */
   import {
     CalendarDate,
@@ -34,6 +34,7 @@
   import CalendarDay from "./CalendarDay.svelte"
   import type { DateRange, Matcher, Selected } from "./matcher"
   import { matches } from "./matcher"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
   /** Bits' parts, the single and multiple calendar's or the range calendar's, given their props. */
@@ -61,6 +62,7 @@
     createCalendar,
     dir,
     formatters,
+    labels,
     day,
     class: className,
     ...rest
@@ -114,6 +116,21 @@
           formatWeekdayName?: ((date: Date) => string) | undefined
         }
       | undefined
+    /**
+     * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+     * over the labels provider's `calendar` strings.
+     */
+    labels?:
+      | {
+          labelNav?: (() => string) | undefined
+          labelPrevious?: ((month: Date | undefined) => string) | undefined
+          labelNext?: ((month: Date | undefined) => string) | undefined
+          labelMonthDropdown?: (() => string) | undefined
+          labelYearDropdown?: (() => string) | undefined
+          labelWeekNumberHeader?: (() => string) | undefined
+          labelWeekNumber?: ((weekNumber: number) => string) | undefined
+        }
+      | undefined
     /** A day's button content, given its date. */
     day?:
       | Snippet<[{ date: Date; value: DateValue; outside: boolean }]>
@@ -121,6 +138,8 @@
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const words = useLabels("calendar")
 
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const range = $derived(mode === "range")
@@ -214,6 +233,9 @@
     own = next
     onMonthChange?.({ month: toDate(next) })
   }
+  /** The month Previous or Next goes to: Bits UI turns one month at a time. */
+  const stepped = (direction: 1 | -1) =>
+    toDate(shown.set({ day: 1 }).add({ months: direction }))
   /** The dropdowns' month or year, set on the month shown. */
   const goTo = (fields: { month: number } | { year: number }) =>
     move(shown.set(fields))
@@ -346,13 +368,18 @@
     sx={calendar.root}
   >
     <div sx={calendar.months}>
-      <nav aria-label="Navigation bar" sx={calendar.nav}>
+      <nav
+        aria-label={labels?.labelNav?.() ?? words().navigation}
+        sx={calendar.nav}
+      >
         <parts.Prev>
           {#snippet child({ props: prev }: { props: Record<string, unknown> })}
             <button
               {...prev}
               type="button"
-              aria-label="Go to the Previous Month"
+              aria-label={
+                labels?.labelPrevious?.(stepped(-1)) ?? words().previousMonth
+              }
               sx={[button({ variant: buttonVariant }), calendar.navButton]}
             >
               <IconPlaceholder
@@ -371,7 +398,7 @@
             <button
               {...next}
               type="button"
-              aria-label="Go to the Next Month"
+              aria-label={labels?.labelNext?.(stepped(1)) ?? words().nextMonth}
               sx={[button({ variant: buttonVariant }), calendar.navButton]}
             >
               <IconPlaceholder
@@ -393,7 +420,9 @@
               <div sx={calendar.dropdowns}>
                 <span data-disabled="false" sx={calendar.dropdownRoot}>
                   <select
-                    aria-label="Choose the Month"
+                    aria-label={
+                      labels?.labelMonthDropdown?.() ?? words().monthDropdown
+                    }
                     value={shown.month - 1}
                     sx={calendar.dropdown}
                     onchange={(event) =>
@@ -421,7 +450,9 @@
                 </span>
                 <span data-disabled="false" sx={calendar.dropdownRoot}>
                   <select
-                    aria-label="Choose the Year"
+                    aria-label={
+                      labels?.labelYearDropdown?.() ?? words().yearDropdown
+                    }
                     value={shown.year}
                     sx={calendar.dropdown}
                     onchange={(event) =>
@@ -463,7 +494,10 @@
               <tr sx={calendar.weekdays}>
                 {#if showWeekNumber}
                   <th
-                    aria-label="Week Number"
+                    aria-label={
+                      labels?.labelWeekNumberHeader?.() ??
+                      words().weekNumberHeader
+                    }
                     sx={calendar.weekNumberHeader}
                   ></th>
                 {/if}

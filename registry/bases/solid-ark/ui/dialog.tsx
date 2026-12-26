@@ -23,6 +23,7 @@ import type {
   DialogCloseTriggerProps,
   DialogTriggerProps,
 } from "@ark-ui/solid"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 function Dialog(props: {
   children?: JSX.Element | undefined
@@ -64,6 +65,8 @@ function DialogClose(props: {
 }
 
 function DialogContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
@@ -72,8 +75,9 @@ function DialogContent(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ showCloseButton: true } as const, props),
-    ["showCloseButton", "class", "sx", "children"]
+    ["closeLabel", "showCloseButton", "class", "sx", "children"]
   )
+  const labels = useLabels("dialog")
   return (
     <Portal>
       <DialogOverlay />
@@ -102,7 +106,9 @@ function DialogContent(props: {
                       phosphor="XIcon"
                       remixicon="RiCloseLine"
                     />
-                    <span sx={visuallyHidden}>Close</span>
+                    <span sx={visuallyHidden}>
+                      {local.closeLabel ?? labels().close}
+                    </span>
                   </Button>
                 )}
               />
@@ -143,6 +149,8 @@ function DialogDescription(props: {
 }
 
 function DialogFooter(props: {
+  /** The close button's text: "Close". */
+  closeLabel?: string | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
   sx?: Sx | undefined
@@ -151,8 +159,9 @@ function DialogFooter(props: {
 }) {
   const [local, rest] = splitProps(
     mergeProps({ showCloseButton: false } as const, props),
-    ["showCloseButton", "class", "sx", "children"]
+    ["closeLabel", "showCloseButton", "class", "sx", "children"]
   )
+  const labels = useLabels("dialog")
   return (
     <div
       data-slot="dialog-footer"
@@ -165,7 +174,7 @@ function DialogFooter(props: {
           <DialogCloseTrigger
             asChild={(childProps) => (
               <Button {...childProps()} variant="outline">
-                Close
+                {local.closeLabel ?? labels().close}
               </Button>
             )}
           />

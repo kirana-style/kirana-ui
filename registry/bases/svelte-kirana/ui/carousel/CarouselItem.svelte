@@ -5,6 +5,7 @@
   import type { Snippet } from "svelte"
 
   import { carousel } from "../../../../styles/carousel.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { useCarousel } from "./context"
 
   let {
@@ -18,11 +19,12 @@
   } = $props()
 
   const context = useCarousel()
+  const labels = useLabels("carousel")
 </script>
 
 <CarouselPrimitive.Item
   role="group"
-  aria-roledescription="slide"
+  aria-roledescription={labels().slide}
   data-slot="carousel-item"
   {...rest}
   sx={[

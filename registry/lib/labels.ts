@@ -5,9 +5,9 @@
  * component and then by string, each string upstream's wording where shadcn/ui has one.
  *
  * A part takes each string as a prop, which wins; without one it reads the nearest labels
- * provider (React's is `labels-provider.tsx`), whose values are these unless a project gives its
- * own. A string that names something the part only knows when it draws (a file, a week) is a
- * function of it.
+ * provider (React's is `labels-provider.tsx`, each other framework's `<framework>/labels-provider`),
+ * whose values are these unless a project gives its own. A string that names something the part
+ * only knows when it draws (a file, a week) is a function of it.
  */
 export const LABELS = {
   breadcrumb: {
@@ -17,8 +17,9 @@ export const LABELS = {
     more: "More",
   },
   /**
-   * Kirana Primitives' calendar, which draws its own navigation and dropdowns. Calendar on
-   * react-day-picker takes the library's own `labels` and `locale` instead.
+   * The calendar the registry draws itself, with its own navigation and dropdowns: every base's
+   * but React's on react-day-picker, which takes the library's own `labels` and `locale`, and React
+   * Aria's, which takes its words from the locale.
    */
   calendar: {
     navigation: "Navigation bar",
@@ -115,6 +116,11 @@ export const LABELS = {
   },
   toast: {
     close: "Close toast",
+    /**
+     * The toasts' region, its name, where the toaster names the region itself: on Kirana
+     * Primitives and NG Primitives.
+     */
+    label: "Notifications",
   },
   tour: {
     previous: "Back",

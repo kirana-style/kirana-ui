@@ -29,6 +29,7 @@ import { withDefaults } from "../../../lib/solid2/with-defaults"
 import { button } from "../../../styles/button.styles"
 import { input } from "../../../styles/input.styles"
 import { questionnaire } from "../../../styles/questionnaire.styles"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type Own<E extends HTMLElement> = Omit<JSX.HTMLAttributes<E>, "class"> & {
   class?: string | undefined
@@ -508,10 +509,13 @@ type NavigationProps = Omit<
   onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent> | undefined
 }
 
-/** A navigation button, drawn as React's: a Button's look over the questionnaire's own. */
+/**
+ * A navigation button, drawn as React's: a Button's look over the questionnaire's own. `part` is
+ * its name in an error; its words are the labels' unless it is given children.
+ */
 function navigation(
   kind: QuestionnaireNavigation,
-  label: string,
+  part: string,
   variant: ButtonVariants["variant"],
   look: Sx,
   props: NavigationProps
@@ -529,8 +533,9 @@ function navigation(
     "sx",
     "children"
   )
+  const labels = useLabels("questionnaire")
   const { questionnaire: logic, read } = useQuestionnaire(
-    `Questionnaire${label}`
+    `Questionnaire${part}`
   )
   return (
     <button
@@ -556,7 +561,7 @@ function navigation(
         if (kind !== "submit") logic.press(kind, event)
       }}
     >
-      {local.children ?? label}
+      {local.children ?? labels()[kind]}
     </button>
   )
 }

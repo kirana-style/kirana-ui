@@ -16,6 +16,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
@@ -159,6 +160,7 @@ function Carousel(props: {
     }
   }
 
+  const labels = useLabels("carousel")
   return (
     <CarouselPrimitive.Root
       orientation={local.orientation}
@@ -167,7 +169,7 @@ function Carousel(props: {
       actionsRef={actions}
       onKeyDown={onKeyDown}
       role="region"
-      aria-roledescription="carousel"
+      aria-roledescription={labels().carousel}
       data-slot="carousel"
       dir={local.opts?.direction}
       {...rest}
@@ -245,10 +247,11 @@ function CarouselItem(props: {
 }) {
   const rest = omit(props, "class", "sx", "children")
   const context = useCarousel()
+  const labels = useLabels("carousel")
   return (
     <CarouselPrimitive.Item
       role="group"
-      aria-roledescription="slide"
+      aria-roledescription={labels().slide}
       data-slot="carousel-item"
       {...rest}
       {...styleProps(
@@ -270,6 +273,8 @@ function CarouselItem(props: {
 }
 
 function CarouselNext(props: {
+  /** The button's name, which a screen reader announces: "Next slide". */
+  label?: string | undefined
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
   class?: string | undefined
@@ -280,8 +285,17 @@ function CarouselNext(props: {
     { variant: "outline", size: "icon-sm" } as const,
     props
   )
-  const rest = omit(local, "variant", "size", "class", "sx", "children")
+  const rest = omit(
+    local,
+    "label",
+    "variant",
+    "size",
+    "class",
+    "sx",
+    "children"
+  )
   const context = useCarousel()
+  const labels = useLabels("carousel")
   return (
     <CarouselPrimitive.Next
       {...rest}
@@ -307,7 +321,7 @@ function CarouselNext(props: {
             remixicon="RiArrowRightSLine"
             {...styleProps(carousel.flip)}
           />
-          <span sx={visuallyHidden}>Next slide</span>
+          <span sx={visuallyHidden}>{local.label ?? labels().next}</span>
         </Button>
       )}
     />
@@ -315,6 +329,8 @@ function CarouselNext(props: {
 }
 
 function CarouselPrevious(props: {
+  /** The button's name, which a screen reader announces: "Previous slide". */
+  label?: string | undefined
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
   class?: string | undefined
@@ -325,8 +341,17 @@ function CarouselPrevious(props: {
     { variant: "outline", size: "icon-sm" } as const,
     props
   )
-  const rest = omit(local, "variant", "size", "class", "sx", "children")
+  const rest = omit(
+    local,
+    "label",
+    "variant",
+    "size",
+    "class",
+    "sx",
+    "children"
+  )
   const context = useCarousel()
+  const labels = useLabels("carousel")
   return (
     <CarouselPrimitive.Previous
       {...rest}
@@ -352,7 +377,7 @@ function CarouselPrevious(props: {
             remixicon="RiArrowLeftSLine"
             {...styleProps(carousel.flip)}
           />
-          <span sx={visuallyHidden}>Previous slide</span>
+          <span sx={visuallyHidden}>{local.label ?? labels().previous}</span>
         </Button>
       )}
     />

@@ -37,6 +37,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "./input-group"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /** What a Combobox hands its parts: getters, so they follow it. */
 type ComboboxContextValue = {
@@ -310,14 +311,18 @@ function ComboboxChipsInput(props: {
 
 /** Empties the input and the value, as Base UI's. */
 function ComboboxClear(props: {
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "label", "class", "sx")
+  const labels = useLabels("combobox")
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label={props.label ?? labels().clear}
       {...rest}
       render={(childProps) => (
         <InputGroupButton

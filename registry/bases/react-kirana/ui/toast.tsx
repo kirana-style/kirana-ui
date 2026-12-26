@@ -137,19 +137,24 @@ function ToastPortal({ children }: { children?: React.ReactNode | undefined }) {
 function ToastViewport({
   sx,
   children,
+  label,
   ...props
 }: Omit<
   React.ComponentProps<typeof ToastPrimitive.Viewport>,
-  "className" | "toaster" | "children"
+  "className" | "toaster" | "children" | "label"
 > & {
   sx?: Sx | undefined
   children?: ((toast: ToastRecord) => React.ReactNode) | undefined
+  /** The region's name, which a screen reader announces: "Notifications". */
+  label?: string | undefined
 }) {
   const manager = React.use(ManagerContext)
+  const labels = useLabels("toast")
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       toaster={manager.toaster}
+      label={label ?? labels.label}
       {...props}
       {...styleProps(styles.viewport, sx)}
     >
@@ -377,15 +382,18 @@ function ToastItem({ item }: { item: ToastRecord }) {
 function Toaster({
   children,
   toastManager = toast,
+  label,
 }: {
   children?: React.ReactNode | undefined
   toastManager?: ToastManager | undefined
+  /** The toasts' region's name, which a screen reader announces: "Notifications". */
+  label?: string | undefined
 }) {
   return (
     <ToastProvider toastManager={toastManager}>
       {children}
       <ToastPortal>
-        <ToastViewport>
+        <ToastViewport label={label}>
           {(item) => <ToastItem key={item.id} item={item} />}
         </ToastViewport>
       </ToastPortal>

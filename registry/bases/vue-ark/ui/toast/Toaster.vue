@@ -10,6 +10,7 @@ import {
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { zIndex } from "../../../../core/scales"
 import { toast as styles } from "../../../../styles/toast.styles"
 import { Button } from "../button"
@@ -17,7 +18,12 @@ import { toaster } from "./toast"
 
 defineOptions({ inheritAttrs: false })
 
+const { closeLabel } = defineProps<{
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
+}>()
 const { sx, attrs } = useSx()
+const labels = useLabels("toast")
 
 /** The types that draw an icon, as React's `ToastIcon`. */
 const TYPES = ["success", "info", "warning", "error", "loading"]
@@ -127,7 +133,7 @@ const groupStyle = {
         </ToastActionTrigger>
         <ToastCloseTrigger
           data-slot="toast-close"
-          aria-label="Close toast"
+          :aria-label="closeLabel ?? labels.close"
           as-child
         >
           <Button variant="ghost" size="icon-sm" :sx="styles.close">

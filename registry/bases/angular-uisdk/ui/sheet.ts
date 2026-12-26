@@ -20,6 +20,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   KeepSlot,
   keepSlot,
@@ -104,10 +105,11 @@ class SheetClose {
       phosphor="XIcon"
       remixicon="RiCloseLine"
     ></svg>
-    <span [sx]="hidden">Close</span>
+    <span [sx]="hidden">{{ label() }}</span>
   `,
 })
 class SheetCornerClose {
+  readonly label = input.required<string>()
   protected readonly hidden = visuallyHidden
   protected readonly part = partSx(
     [button({ variant: "ghost", size: "icon-sm" }), sheet.close],
@@ -164,7 +166,10 @@ class SheetPopupSlot {
       >
         <ng-content />
         @if (showCloseButton()) {
-          <button kuiSheetCornerClose></button>
+          <button
+            kuiSheetCornerClose
+            [label]="closeLabel() ?? labels().close"
+          ></button>
         }
       </div>
     </ng-template>
@@ -173,6 +178,9 @@ class SheetPopupSlot {
 class SheetContent {
   readonly side = input<"top" | "right" | "bottom" | "left">("right")
   readonly showCloseButton = input(true, { transform: booleanAttribute })
+  /** The close button's name, which a screen reader announces: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("sheet")
   /**
    * The panel's slot and marks where a part draws the sheet as itself (the sidebar on a phone:
    * `popupSlot="sidebar"`): the content's own element draws nothing, so they go to the panel.

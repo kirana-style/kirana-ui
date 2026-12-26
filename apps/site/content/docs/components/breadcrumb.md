@@ -401,9 +401,13 @@ For more information, see the [React Aria documentation](https://react-aria.adob
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Breadcrumb writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -411,5 +415,16 @@ The words Breadcrumb writes itself are props, each read from the [labels provide
 | -------------------- | ------- | -------------- | ------------------ |
 | `Breadcrumb`         | `label` | `"breadcrumb"` | `breadcrumb.label` |
 | `BreadcrumbEllipsis` | `label` | `"More"`       | `breadcrumb.more`  |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Breadcrumb writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Input   | Default        | Labels key         |
+| ----------------------- | ------- | -------------- | ------------------ |
+| `kuiBreadcrumb`         | `label` | `"breadcrumb"` | `breadcrumb.label` |
+| `kuiBreadcrumbEllipsis` | `label` | `"More"`       | `breadcrumb.more`  |
 
 <!-- ::end:only -->

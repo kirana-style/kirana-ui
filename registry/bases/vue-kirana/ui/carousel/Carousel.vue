@@ -5,6 +5,7 @@ import { useSx } from "@kirana-style/core/vue"
 import { computed, defineComponent, onMounted, provide, ref, watch } from "vue"
 import type { PropType } from "vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { carousel } from "../../../../styles/carousel.styles"
 import { CAROUSEL, createCarouselApi } from "./context"
 import type { CarouselApi, CarouselSnapshot } from "./context"
@@ -42,6 +43,7 @@ const props = withDefaults(
   { orientation: "horizontal", autoplay: undefined }
 )
 const { sx, attrs } = useSx()
+const labels = useLabels("carousel")
 
 const actions: { current: CarouselActions | null } = { current: null }
 const loop = computed(() => props.opts?.loop ?? false)
@@ -127,7 +129,7 @@ provide(CAROUSEL, {
     :autoplay="autoplay"
     :actions-ref="actions"
     role="region"
-    aria-roledescription="carousel"
+    :aria-roledescription="labels.carousel"
     data-slot="carousel"
     :dir="opts?.direction"
     v-bind="attrs"

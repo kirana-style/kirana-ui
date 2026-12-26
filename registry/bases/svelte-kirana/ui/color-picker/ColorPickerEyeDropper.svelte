@@ -6,18 +6,24 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
 
   /** A ghost icon Button that picks a colour from the screen; hidden where the browser has no eye dropper. */
   let {
+    label,
     class: className,
     children,
     ...rest
   }: {
+    /** Its hidden name while it draws its icon: "Pick a colour from the screen". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("colorPicker")
 </script>
 
 <ColorPicker.EyeDropperTrigger data-slot="color-picker-eye-dropper" {...rest}>
@@ -33,7 +39,7 @@
           phosphor="EyedropperIcon"
           remixicon="RiDropperLine"
         />
-        <span sx={visuallyHidden}>Pick a colour from the screen</span>
+        <span sx={visuallyHidden}>{label ?? labels().eyeDropper}</span>
       {/if}
     </Button>
   {/snippet}

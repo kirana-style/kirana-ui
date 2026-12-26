@@ -22,6 +22,7 @@ import { zIndex } from "../../../core/scales"
 import { toast as styles } from "../../../styles/toast.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
@@ -143,11 +144,14 @@ const groupStyle: JSX.CSSProperties = {
 
 /** Ark's toaster is the viewport; each toast its root, Base UI's content inside it. */
 function Toaster(props: {
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(props, ["class", "sx"])
+  const [local, rest] = splitProps(props, ["closeLabel", "class", "sx"])
+  const labels = useLabels("toast")
   const own = () => styleProps(local.class, styles.viewport, local.sx)
   return (
     <ArkToaster
@@ -264,7 +268,7 @@ function Toaster(props: {
               </Show>
               <ToastCloseTrigger
                 data-slot="toast-close"
-                aria-label="Close toast"
+                aria-label={local.closeLabel ?? labels().close}
                 asChild={(childProps) => (
                   <Button
                     {...childProps()}

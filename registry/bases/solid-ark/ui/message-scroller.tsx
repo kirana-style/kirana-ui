@@ -32,6 +32,7 @@ import {
 } from "../../../lib/solid/message-scroller"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 /*
  * The registry's Message Scroller keeps shadcn/ui's API (a provider, its three hooks, `messageId`
@@ -448,6 +449,8 @@ function MessageScrollerItem(props: {
  * content is an arrow and a label for assistive technology. `asChild` draws the caller's element.
  */
 function MessageScrollerButton(props: {
+  /** The button's hidden name, by its direction: "Scroll to end" or "Scroll to start". */
+  label?: string | undefined
   direction?: MessageScrollerButtonDirection | undefined
   variant?: ButtonVariants["variant"] | undefined
   size?: ButtonVariants["size"] | undefined
@@ -465,6 +468,7 @@ function MessageScrollerButton(props: {
       props
     ),
     [
+      "label",
       "direction",
       "variant",
       "size",
@@ -482,6 +486,7 @@ function MessageScrollerButton(props: {
       behavior: local.behavior,
     }))
   )
+  const labels = useLabels("messageScroller")
   const content = () =>
     local.children ?? (
       <>
@@ -493,7 +498,10 @@ function MessageScrollerButton(props: {
           remixicon="RiArrowDownLine"
         />
         <span sx={visuallyHidden}>
-          {local.direction === "end" ? "Scroll to end" : "Scroll to start"}
+          {local.label ??
+            (local.direction === "end"
+              ? labels().scrollToEnd
+              : labels().scrollToStart)}
         </span>
       </>
     )

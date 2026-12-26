@@ -7,6 +7,7 @@ import {
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { dialog } from "../../../../styles/dialog.styles"
 import { modalMotion } from "../../../../styles/overlay.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
@@ -15,10 +16,13 @@ import DialogOverlay from "./DialogOverlay.vue"
 
 defineOptions({ inheritAttrs: false })
 
-const { showCloseButton = true } = defineProps<{
+const { showCloseButton = true, closeLabel } = defineProps<{
   showCloseButton?: boolean | undefined
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
 }>()
 const { sx, attrs } = useSx()
+const labels = useLabels("dialog")
 </script>
 
 <template>
@@ -44,7 +48,7 @@ const { sx, attrs } = useSx()
               phosphor="XIcon"
               remixicon="RiCloseLine"
             />
-            <span :sx="visuallyHidden">Close</span>
+            <span :sx="visuallyHidden">{{ closeLabel ?? labels.close }}</span>
           </Button>
         </DialogCloseTrigger>
       </DialogContent>

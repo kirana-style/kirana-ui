@@ -12,6 +12,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import {
   MODAL_LABELS,
   ModalLabels,
@@ -121,10 +122,11 @@ class DialogClose {
       phosphor="XIcon"
       remixicon="RiCloseLine"
     ></svg>
-    <span [sx]="hidden">Close</span>
+    <span [sx]="hidden">{{ label() }}</span>
   `,
 })
 class DialogCornerClose {
+  readonly label = input.required<string>()
   protected readonly popup = inject(POPUP)
   protected readonly hidden = visuallyHidden
   protected readonly part = partSx(
@@ -147,12 +149,18 @@ class DialogCornerClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button kuiDialogCornerClose></button>
+      <button
+        kuiDialogCornerClose
+        [label]="closeLabel() ?? labels().close"
+      ></button>
     }
   `,
 })
 class DialogContent {
   readonly showCloseButton = input(true, { transform: booleanAttribute })
+  /** The close button's name, which a screen reader announces: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("dialog")
   readonly sx = input<SxInput>()
   protected readonly part = computed(() =>
     partSx([modalMotion, dialog.content], this.sx())
@@ -214,12 +222,15 @@ class DialogFooterClose {
   template: `
     <ng-content />
     @if (showCloseButton()) {
-      <button kuiDialogFooterClose>Close</button>
+      <button kuiDialogFooterClose>{{ closeLabel() ?? labels().close }}</button>
     }
   `,
 })
 class DialogFooter {
   readonly showCloseButton = input(false, { transform: booleanAttribute })
+  /** The close button's text: "Close". */
+  readonly closeLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("dialog")
   readonly sx = input<SxInput>()
   protected readonly part = computed(() => partSx(dialog.footer, this.sx()))
 }

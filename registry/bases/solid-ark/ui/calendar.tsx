@@ -33,6 +33,7 @@ import type {
   Calendar as CalendarSystem,
   CalendarIdentifier,
 } from "@internationalized/date"
+import { useLabels } from "../../../lib/solid/labels-provider"
 
 /** A range of days, as react-day-picker's `DateRange`. */
 export type DateRange = { from: Date | undefined; to?: Date | undefined }
@@ -92,8 +93,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * elements, each cell writing day-picker's attributes from Ark's cell state, so the style module
  * is React's. It takes React's API: `Date`s, `mode`, `selected` (with `onSelectedChange`),
  * `defaultMonth`, `month` (with `onMonthChange`), `numberOfMonths`, `captionLayout`, `disabled`
- * (dates, ranges or a test), `modifiers` with their classes, `showOutsideDays`, `showWeekNumber`
- * and `fixedWeeks`. A `day` function draws a day's button content.
+ * (dates, ranges or a test), `modifiers` with their classes, `showOutsideDays`, `showWeekNumber`,
+ * `fixedWeeks` and the `labels` it writes. A `day` function draws a day's button content.
  */
 function Calendar<
   Mode extends "single" | "multiple" | "range" = "single",
@@ -147,6 +148,20 @@ function Calendar<
         formatWeekdayName?: ((date: Date) => string) | undefined
       }
     | undefined
+  /**
+   * The names a screen reader announces, as react-day-picker's `labels`: each one given here wins
+   * over the labels provider's `calendar` strings.
+   */
+  labels?:
+    | {
+        labelNav?: (() => string) | undefined
+        labelPrevious?: ((month: Date | undefined) => string) | undefined
+        labelNext?: ((month: Date | undefined) => string) | undefined
+        labelMonthDropdown?: (() => string) | undefined
+        labelYearDropdown?: (() => string) | undefined
+        labelWeekNumberHeader?: (() => string) | undefined
+      }
+    | undefined
   /** A day's button content, given its date. */
   day?:
     | ((
@@ -191,14 +206,19 @@ function Calendar<
       "createCalendar",
       "dir",
       "formatters",
+      "labels",
       "day",
       "class",
       "sx",
     ]
   )
+  const words = useLabels("calendar")
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const toDate = (value: DateValue) => value.toDate(timeZone)
   const toValue = (date: Date) => parseDate(date)
+  /** The first month Previous or Next goes to, as react-day-picker hands its labels. */
+  const stepped = (start: DateValue, direction: 1 | -1) =>
+    toDate(start.add({ months: direction * local.numberOfMonths }))
 
   /** The selection as Ark's list of values. */
   const value = createMemo<DateValue[] | undefined>(() => {
@@ -324,7 +344,10 @@ function Calendar<
                           {(api) => (
                             <>
                               <nav
-                                aria-label="Navigation bar"
+                                aria-label={
+                                  local.labels?.labelNav?.() ??
+                                  words().navigation
+                                }
                                 sx={calendar.nav}
                               >
                                 <DatePickerPrevTrigger
@@ -332,7 +355,11 @@ function Calendar<
                                     <button
                                       {...childProps4()}
                                       type="button"
-                                      aria-label="Go to the Previous Month"
+                                      aria-label={
+                                        local.labels?.labelPrevious?.(
+                                          stepped(api().visibleRange.start, -1)
+                                        ) ?? words().previousMonth
+                                      }
                                       {...styleProps(
                                         childProps4().class,
                                         button({
@@ -357,7 +384,11 @@ function Calendar<
                                     <button
                                       {...childProps4()}
                                       type="button"
-                                      aria-label="Go to the Next Month"
+                                      aria-label={
+                                        local.labels?.labelNext?.(
+                                          stepped(api().visibleRange.start, 1)
+                                        ) ?? words().nextMonth
+                                      }
                                       {...styleProps(
                                         childProps4().class,
                                         button({
@@ -410,7 +441,10 @@ function Calendar<
                                                     sx={calendar.dropdownRoot}
                                                   >
                                                     <select
-                                                      aria-label="Choose the Month"
+                                                      aria-label={
+                                                        local.labels?.labelMonthDropdown?.() ??
+                                                        words().monthDropdown
+                                                      }
                                                       value={
                                                         api().focusedValue
                                                           .month - 1
@@ -464,7 +498,10 @@ function Calendar<
                                                     sx={calendar.dropdownRoot}
                                                   >
                                                     <select
-                                                      aria-label="Choose the Year"
+                                                      aria-label={
+                                                        local.labels?.labelYearDropdown?.() ??
+                                                        words().yearDropdown
+                                                      }
                                                       value={
                                                         api().focusedValue.year
                                                       }
@@ -554,7 +591,11 @@ function Calendar<
                                                             }
                                                           >
                                                             <th
-                                                              aria-label="Week Number"
+                                                              aria-label={
+                                                                local.labels?.labelWeekNumberHeader?.() ??
+                                                                words()
+                                                                  .weekNumberHeader
+                                                              }
                                                               sx={
                                                                 calendar.weekNumberHeader
                                                               }

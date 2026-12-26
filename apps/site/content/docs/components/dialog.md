@@ -391,15 +391,15 @@ See the [UI SDK Dialog](https://ui-sdk.dev/docs/angular/components/dialog) docum
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
 
-The words Dialog writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
-
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,react/base,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+The words Dialog writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part            | Prop         | Default   | Labels key     |
 | --------------- | ------------ | --------- | -------------- |
@@ -410,9 +410,22 @@ The words Dialog writes itself are props, each read from the [labels provider](/
 
 <!-- ::start:only react/aria -->
 
+The words Dialog writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
 | Part           | Prop         | Default   | Labels key     |
 | -------------- | ------------ | --------- | -------------- |
 | `Dialog`       | `closeLabel` | `"Close"` | `dialog.close` |
 | `DialogFooter` | `closeLabel` | `"Close"` | `dialog.close` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Dialog writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part               | Input        | Default   | Labels key     |
+| ------------------ | ------------ | --------- | -------------- |
+| `kuiDialogContent` | `closeLabel` | `"Close"` | `dialog.close` |
+| `kuiDialogFooter`  | `closeLabel` | `"Close"` | `dialog.close` |
 
 <!-- ::end:only -->

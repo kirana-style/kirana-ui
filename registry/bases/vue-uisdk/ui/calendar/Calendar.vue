@@ -23,6 +23,7 @@ import { weekdayNames } from "@ui-sdk/core/date"
 import { computed, shallowRef } from "vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { button } from "../../../../styles/button.styles"
 import { calendar } from "../../../../styles/calendar.styles"
 import CalendarDay from "./CalendarDay.vue"
@@ -77,6 +78,21 @@ const props = withDefaults(
           formatWeekdayName?: ((date: Date) => string) | undefined
         }
       | undefined
+    /**
+     * The names a screen reader announces, as react-day-picker's `labels`: each one given here
+     * wins over the labels provider's `calendar` strings.
+     */
+    labels?:
+      | {
+          labelNav?: (() => string) | undefined
+          labelPrevious?: ((month: Date | undefined) => string) | undefined
+          labelNext?: ((month: Date | undefined) => string) | undefined
+          labelMonthDropdown?: (() => string) | undefined
+          labelYearDropdown?: (() => string) | undefined
+          labelWeekNumberHeader?: (() => string) | undefined
+          labelWeekNumber?: ((weekNumber: number) => string) | undefined
+        }
+      | undefined
   }>(),
   {
     mode: "single" as never,
@@ -97,6 +113,7 @@ const props = withDefaults(
     createCalendar: undefined,
     dir: undefined,
     formatters: undefined,
+    labels: undefined,
   }
 )
 
@@ -105,6 +122,7 @@ const emit = defineEmits<{
   "update:month": [month: Date]
 }>()
 const { sx, attrs } = useSx()
+const words = useLabels("calendar")
 
 const pad = (n: number) => String(n).padStart(2, "0")
 /** A `Date` as ui-sdk's ISO date, in local time. */
@@ -264,7 +282,10 @@ function weekNumber(week: { date: string }[]) {
         :sx="[calendar.root, sx]"
       >
         <div :sx="calendar.months">
-          <nav aria-label="Navigation bar" :sx="calendar.nav">
+          <nav
+            :aria-label="props.labels?.labelNav?.() ?? words.navigation"
+            :sx="calendar.nav"
+          >
             <CalendarPrevious>
               <template #render="{ props: step }">
                 <button
@@ -272,7 +293,9 @@ function weekNumber(week: { date: string }[]) {
                     ...step,
                     type: 'button',
                     'data-slot': undefined,
-                    'aria-label': 'Go to the Previous Month',
+                    'aria-label':
+                      props.labels?.labelPrevious?.(monthAt(-1)) ??
+                      words.previousMonth,
                   }"
                   :sx="[button({ variant: buttonVariant }), calendar.navButton]"
                 >
@@ -294,7 +317,8 @@ function weekNumber(week: { date: string }[]) {
                     ...step,
                     type: 'button',
                     'data-slot': undefined,
-                    'aria-label': 'Go to the Next Month',
+                    'aria-label':
+                      props.labels?.labelNext?.(monthAt(1)) ?? words.nextMonth,
                   }"
                   :sx="[button({ variant: buttonVariant }), calendar.navButton]"
                 >
@@ -322,7 +346,10 @@ function weekNumber(week: { date: string }[]) {
               >
                 <span data-disabled="false" :sx="calendar.dropdownRoot">
                   <select
-                    aria-label="Choose the Month"
+                    :aria-label="
+                      props.labels?.labelMonthDropdown?.() ??
+                      words.monthDropdown
+                    "
                     :value="monthAt(0).getMonth()"
                     :sx="calendar.dropdown"
                     @change="
@@ -350,7 +377,9 @@ function weekNumber(week: { date: string }[]) {
                 </span>
                 <span data-disabled="false" :sx="calendar.dropdownRoot">
                   <select
-                    aria-label="Choose the Year"
+                    :aria-label="
+                      props.labels?.labelYearDropdown?.() ?? words.yearDropdown
+                    "
                     :value="monthAt(0).getFullYear()"
                     :sx="calendar.dropdown"
                     @change="
@@ -406,7 +435,10 @@ function weekNumber(week: { date: string }[]) {
                   <tr :sx="calendar.weekdays">
                     <th
                       v-if="showWeekNumber"
-                      aria-label="Week Number"
+                      :aria-label="
+                        props.labels?.labelWeekNumberHeader?.() ??
+                        words.weekNumberHeader
+                      "
                       :sx="calendar.weekNumberHeader"
                     ></th>
                     <th

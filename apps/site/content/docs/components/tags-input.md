@@ -157,14 +157,28 @@ Where a new tag is typed. It draws an `input`; give it an `aria-label`, or an `i
 
 Takes every tag away. It draws a ghost `Button` with a cross, hidden while there is no tag; its children replace the cross.
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana -->
 
 The words Tags Input writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part             | Prop    | Default        | Labels key        |
 | ---------------- | ------- | -------------- | ----------------- |
 | `TagsInputClear` | `label` | `"Remove all"` | `tagsInput.clear` |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The words Tags Input writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                | Input   | Default        | Labels key        |
+| ------------------- | ------- | -------------- | ----------------- |
+| `kuiTagsInputClear` | `label` | `"Remove all"` | `tagsInput.clear` |
 
 <!-- ::end:only -->

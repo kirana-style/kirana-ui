@@ -9,20 +9,26 @@
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
   import { Button } from "../button"
   import SheetOverlay from "./SheetOverlay.svelte"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   let {
     side = "right",
     showCloseButton = true,
+    closeLabel,
     class: className,
     children,
     ...rest
   }: {
     side?: "top" | "right" | "bottom" | "left" | undefined
     showCloseButton?: boolean | undefined
+    /** The close button's name, which a screen reader announces: "Close". */
+    closeLabel?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("sheet")
 
   /** Bits' inline style without its `contain: layout style`, which Base UI's popup has not. */
   const withoutContain = (style: unknown) =>
@@ -59,7 +65,7 @@
                   phosphor="XIcon"
                   remixicon="RiCloseLine"
                 />
-                <span sx={visuallyHidden}>Close</span>
+                <span sx={visuallyHidden}>{closeLabel ?? labels().close}</span>
               </Button>
             {/snippet}
           </Dialog.Close>

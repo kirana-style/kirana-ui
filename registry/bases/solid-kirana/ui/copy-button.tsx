@@ -9,6 +9,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 
@@ -22,6 +23,7 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 function CopyButton(props: {
   value: string
   timeout?: number | undefined
+  /** Its name at rest, and what a screen reader hears once it has copied: "Copy", "Copied". */
   copyLabel?: string | undefined
   copiedLabel?: string | undefined
   onCopy?: ((value: string) => void) | undefined
@@ -37,8 +39,6 @@ function CopyButton(props: {
   const local = withDefaults(
     {
       timeout: 2000,
-      copyLabel: "Copy",
-      copiedLabel: "Copied",
       variant: "ghost",
       size: "icon-sm",
     } as const,
@@ -59,6 +59,7 @@ function CopyButton(props: {
     "onClick",
     "children"
   )
+  const labels = useLabels("copyButton")
   // The timeout is read once, as the button is set up.
   const { isCopied, copyToClipboard } = useCopyToClipboard({
     timeout: untrack(() => local.timeout),
@@ -81,8 +82,8 @@ function CopyButton(props: {
         aria-label={
           iconOnly
             ? isCopied()
-              ? local.copiedLabel
-              : local.copyLabel
+              ? (local.copiedLabel ?? labels().copied)
+              : (local.copyLabel ?? labels().copy)
             : undefined
         }
         class={local.class}
@@ -113,7 +114,7 @@ function CopyButton(props: {
         {local.children}
       </Button>
       <span aria-live="polite" sx={visuallyHidden}>
-        {isCopied() ? local.copiedLabel : ""}
+        {isCopied() ? (local.copiedLabel ?? labels().copied) : ""}
       </span>
     </>
   )

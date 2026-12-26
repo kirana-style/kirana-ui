@@ -4,18 +4,23 @@
 
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
   import { useSidebar } from "./context"
 
   let {
+    label,
     class: className,
     ...rest
   }: {
+    /** The trigger's name, which a screen reader announces: "Toggle Sidebar". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
 
   const ctx = useSidebar()
+  const labels = useLabels("sidebar")
 </script>
 
 <Button
@@ -34,5 +39,5 @@
     phosphor="SidebarIcon"
     remixicon="RiSideBarLine"
   />
-  <span sx={visuallyHidden}>Toggle Sidebar</span>
+  <span sx={visuallyHidden}>{label ?? labels().toggle}</span>
 </Button>

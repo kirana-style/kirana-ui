@@ -5,6 +5,7 @@
   import type { ClassValue } from "svelte/elements"
 
   import { carousel } from "../../../../styles/carousel.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { CAROUSEL } from "./context"
   import type { CarouselApi, CarouselContext } from "./context"
 
@@ -25,6 +26,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("carousel")
 
   // Whether the arrows can move, read from Embla whenever it selects a slide or reinitialises.
   let api = $state<CarouselApi>()
@@ -78,7 +81,7 @@
 
 <div
   role="region"
-  aria-roledescription="carousel"
+  aria-roledescription={labels().carousel}
   data-slot="carousel"
   {...rest}
   class={className}

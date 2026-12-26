@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte"
   import type { ClassValue } from "svelte/elements"
 
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { useQuestionnaire } from "../../../../lib/svelte/questionnaire.svelte"
   import { button } from "../../../../styles/button.styles"
   import { questionnaire } from "../../../../styles/questionnaire.styles"
@@ -33,6 +34,8 @@
     [attribute: string]: unknown
   } = $props()
 
+  const labels = useLabels("questionnaire")
+
   const { questionnaire: logic, read } = useQuestionnaire("QuestionnaireNext")
   const attributes = $derived(
     read(() =>
@@ -54,5 +57,5 @@
     logic.press("next", event)
   }}
 >
-  {#if children}{@render children()}{:else}Next{/if}
+  {#if children}{@render children()}{:else}{labels().next}{/if}
 </button>

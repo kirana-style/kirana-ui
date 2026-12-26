@@ -244,18 +244,22 @@ function blockItem(name: string): Item {
 }
 
 /**
- * The labels provider's files for each framework, beside the English defaults they share: a
- * framework whose provider is not written yet has no `labels` item, and its parts read no labels.
+ * The labels provider's files for each framework, beside the English defaults they share: Svelte's
+ * is a component and the context its parts read, Solid's is Solid 1's or Solid 2's by the base.
  */
 const LABELS_PROVIDERS: Record<
   Framework,
-  (combination: Combination) => string[] | undefined
+  (combination: Combination) => string[]
 > = {
   react: () => ["lib/labels-provider.tsx"],
-  vue: () => undefined,
-  svelte: () => undefined,
-  solid: () => undefined,
-  angular: () => undefined,
+  vue: () => ["lib/vue/labels-provider.ts"],
+  svelte: () => [
+    "lib/svelte/labels-provider.ts",
+    "lib/svelte/labels-context.ts",
+    "lib/svelte/LabelsProvider.svelte",
+  ],
+  solid: (combination) => [`${solidLib(combination)}/labels-provider.tsx`],
+  angular: () => ["lib/angular/labels-provider.ts"],
 }
 
 /** The icon placeholder's data: the map, and the libraries it loads when a design draws them. */
@@ -504,10 +508,10 @@ const ALL_ITEMS: Item[] = [
     description:
       "The words the components write themselves, in English, and the provider that translates them.",
     // The English defaults every framework shares, then its provider (`LABELS_PROVIDERS`).
-    files: (combination) => {
-      const provider = LABELS_PROVIDERS[combination.framework](combination)
-      return provider && ["lib/labels.ts", ...provider]
-    },
+    files: (combination) => [
+      "lib/labels.ts",
+      ...LABELS_PROVIDERS[combination.framework](combination),
+    ],
   },
   {
     name: "use-mobile",

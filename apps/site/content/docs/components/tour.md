@@ -519,9 +519,13 @@ A ghost icon Button in the popup's corner that ends the tour, named "Close".
 | `children` | `ReactNode` | a cross | What the button draws.               |
 | `sx`       | `Sx`        | -       | Styles merged with the button's own. |
 
-<!-- ::start:only react/kirana -->
+<!-- ::start:only react/kirana,vue/kirana,svelte/kirana,solid/kirana,angular/kirana -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,svelte/kirana,solid/kirana -->
 
 The words Tour writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -532,6 +536,38 @@ The words Tour writes itself are props, each read from the [labels provider](/do
 | `TourNext`     | `children` | `"Done"`, on the last step     | `tour.done`     |
 | `TourClose`    | `label`    | `"Close"`                      | `tour.close`    |
 | `TourProgress` | `children` | `` `${current} of ${total}` `` | `tour.progress` |
+
+`tour.progress` is a function, given the step and the number of steps: `` (current, total) => `${current} of ${total}` ``.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana -->
+
+The words Tour writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part           | Prop             | Default                        | Labels key      |
+| -------------- | ---------------- | ------------------------------ | --------------- |
+| `TourPrevious` | its default slot | `"Back"`                       | `tour.previous` |
+| `TourNext`     | its default slot | `"Next"`                       | `tour.next`     |
+| `TourNext`     | its default slot | `"Done"`, on the last step     | `tour.done`     |
+| `TourClose`    | `label`          | `"Close"`                      | `tour.close`    |
+| `TourProgress` | its default slot | `` `${current} of ${total}` `` | `tour.progress` |
+
+`tour.progress` is a function, given the step and the number of steps: `` (current, total) => `${current} of ${total}` ``.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana -->
+
+The words Tour writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part              | Input       | Default                        | Labels key      |
+| ----------------- | ----------- | ------------------------------ | --------------- |
+| `kuiTourPrevious` | its content | `"Back"`                       | `tour.previous` |
+| `kuiTourNext`     | its content | `"Next"`                       | `tour.next`     |
+| `kuiTourNext`     | its content | `"Done"`, on the last step     | `tour.done`     |
+| `kuiTourClose`    | `label`     | `"Close"`                      | `tour.close`    |
+| `kuiTourProgress` | its content | `` `${current} of ${total}` `` | `tour.progress` |
 
 `tour.progress` is a function, given the step and the number of steps: `` (current, total) => `${current} of ${total}` ``.
 

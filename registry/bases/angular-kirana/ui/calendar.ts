@@ -50,10 +50,22 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button, buttonLabel } from "../../../styles/button.styles"
 import { calendar } from "../../../styles/calendar.styles"
 
 type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
+
+/** The names a calendar writes for a screen reader, as React DayPicker's `labels`. */
+type CalendarLabels = {
+  labelNav?: (() => string) | undefined
+  labelPrevious?: ((month: Date | undefined) => string) | undefined
+  labelNext?: ((month: Date | undefined) => string) | undefined
+  labelMonthDropdown?: (() => string) | undefined
+  labelYearDropdown?: (() => string) | undefined
+  labelWeekNumberHeader?: (() => string) | undefined
+  labelWeekNumber?: ((weekNumber: number) => string) | undefined
+}
 type CalendarMode = "single" | "multiple" | "range"
 
 /** A range of days, as react-day-picker's `DateRange`. */
@@ -189,11 +201,11 @@ class CalendarDayTemplate {}
   },
   template: `
     <div [sx]="styles.months">
-      <nav aria-label="Navigation bar" [sx]="styles.nav">
+      <nav [attr.aria-label]="names().nav" [sx]="styles.nav">
         <button
           kpCalendarPrevious
           type="button"
-          aria-label="Go to the Previous Month"
+          [attr.aria-label]="names().previous"
           [attr.aria-disabled]="atStart() ? 'true' : null"
           [sx]="navButton()"
         >
@@ -210,7 +222,7 @@ class CalendarDayTemplate {}
         <button
           kpCalendarNext
           type="button"
-          aria-label="Go to the Next Month"
+          [attr.aria-label]="names().next"
           [attr.aria-disabled]="atEnd() ? 'true' : null"
           [sx]="navButton()"
         >
@@ -232,7 +244,7 @@ class CalendarDayTemplate {}
               @if (captionLayout() !== "dropdown-years") {
                 <span data-disabled="false" [sx]="styles.dropdownRoot">
                   <select
-                    aria-label="Choose the Month"
+                    [attr.aria-label]="names().monthDropdown"
                     [sx]="styles.dropdown"
                     (change)="goToMonth(month, +$any($event.target).value)"
                   >
@@ -262,7 +274,7 @@ class CalendarDayTemplate {}
               @if (captionLayout() !== "dropdown-months") {
                 <span data-disabled="false" [sx]="styles.dropdownRoot">
                   <select
-                    aria-label="Choose the Year"
+                    [attr.aria-label]="names().yearDropdown"
                     [sx]="styles.dropdown"
                     (change)="goToYear(month, +$any($event.target).value)"
                   >
@@ -318,7 +330,7 @@ class CalendarDayTemplate {}
             <tr [sx]="styles.weekdays">
               @if (showWeekNumber()) {
                 <th
-                  aria-label="Week Number"
+                  [attr.aria-label]="names().weekNumberHeader"
                   scope="col"
                   [sx]="styles.weekNumberHeader"
                 ></th>
@@ -339,7 +351,7 @@ class CalendarDayTemplate {}
             <tr *kpCalendarWeeks="let week" [sx]="styles.week">
               @if (showWeekNumber()) {
                 <td
-                  [attr.aria-label]="'Week ' + weekOf(week)"
+                  [attr.aria-label]="weekName(weekOf(week))"
                   role="rowheader"
                   [sx]="styles.weekNumber"
                 >
@@ -458,6 +470,27 @@ class Calendar {
     formatWeekdayName?: ((date: Date) => string) | undefined
   }>()
   readonly sx = input<SxInput>()
+  /**
+   * The names a screen reader announces, as React DayPicker's `labels`: each one given here wins
+   * over the labels provider's `calendar` strings.
+   */
+  readonly labels = input<CalendarLabels | undefined>()
+  protected readonly words = injectLabels("calendar")
+  /** The names the calendar writes, from `labels`, else the labels provider's. */
+  protected readonly names = computed(() => {
+    const labels = this.labels()
+    const words = this.words()
+    return {
+      nav: labels?.labelNav?.() ?? words.navigation,
+      previous:
+        labels?.labelPrevious?.(this.#stepped(-1)) ?? words.previousMonth,
+      next: labels?.labelNext?.(this.#stepped(1)) ?? words.nextMonth,
+      monthDropdown: labels?.labelMonthDropdown?.() ?? words.monthDropdown,
+      yearDropdown: labels?.labelYearDropdown?.() ?? words.yearDropdown,
+      weekNumberHeader:
+        labels?.labelWeekNumberHeader?.() ?? words.weekNumberHeader,
+    }
+  })
 
   protected readonly styles = calendar
   protected readonly hiddenStyle = HIDDEN
@@ -472,6 +505,20 @@ class Calendar {
   readonly #shown = signal<Date | undefined>(undefined)
 
   protected readonly part = computed(() => partSx(calendar.root, this.sx()))
+
+  /** The month Previous or Next goes to, as React DayPicker hands its labels. */
+  #stepped(direction: 1 | -1) {
+    const shown = this.#shownMonth()
+    const by = this.pagedNavigation() ? this.numberOfMonths() : 1
+    return new Date(shown.getFullYear(), shown.getMonth() + direction * by, 1)
+  }
+
+  /** A week number's name: "Week 12". */
+  protected weekName(week: number) {
+    return (
+      this.labels()?.labelWeekNumber?.(week) ?? this.words().weekNumber(week)
+    )
+  }
   protected readonly navButton = computed(
     () =>
       [button({ variant: this.buttonVariant() }), calendar.navButton] as SxInput

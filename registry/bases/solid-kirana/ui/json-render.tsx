@@ -33,12 +33,7 @@ import {
   useStateBinding,
 } from "../../../lib/solid2/json-render"
 import type { JSONUIProviderProps } from "../../../lib/solid2/json-render"
-import {
-  carouselLabel,
-  components,
-  initials,
-  paginationRange,
-} from "../../../lib/json-render"
+import { components, initials, paginationRange } from "../../../lib/json-render"
 import { jsonRender } from "../../../styles/json-render.styles"
 import {
   Accordion,
@@ -132,6 +127,7 @@ import { Textarea } from "./textarea"
 import { Toggle } from "./toggle"
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /** The catalog a model composes from: `catalog.prompt()` is its system prompt. */
 export const catalog = defineCatalog(schema, { components, actions: {} })
@@ -431,30 +427,33 @@ export const { registry } = defineRegistry(catalog, {
         </Drawer>
       )
     },
-    Carousel: (ctx) => (
-      <Carousel aria-label={carouselLabel}>
-        <CarouselContent>
-          <For each={ctx.props.items ?? []} keyed={false}>
-            {(item) => (
-              <CarouselItem sx={jsonRender.carouselItem}>
-                <div sx={jsonRender.carouselCard}>
-                  <Show when={item().title}>
-                    <p sx={jsonRender.carouselTitle}>{item().title}</p>
-                  </Show>
-                  <Show when={item().description}>
-                    <p sx={jsonRender.carouselDescription}>
-                      {item().description}
-                    </p>
-                  </Show>
-                </div>
-              </CarouselItem>
-            )}
-          </For>
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    ),
+    Carousel: (ctx) => {
+      const labels = useLabels("jsonRender")
+      return (
+        <Carousel aria-label={labels().carousel}>
+          <CarouselContent>
+            <For each={ctx.props.items ?? []} keyed={false}>
+              {(item) => (
+                <CarouselItem sx={jsonRender.carouselItem}>
+                  <div sx={jsonRender.carouselCard}>
+                    <Show when={item().title}>
+                      <p sx={jsonRender.carouselTitle}>{item().title}</p>
+                    </Show>
+                    <Show when={item().description}>
+                      <p sx={jsonRender.carouselDescription}>
+                        {item().description}
+                      </p>
+                    </Show>
+                  </div>
+                </CarouselItem>
+              )}
+            </For>
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      )
+    },
 
     // Data display
     Table: (ctx) => (
@@ -697,6 +696,7 @@ export const { registry } = defineRegistry(catalog, {
       )
     },
     Select: (ctx) => {
+      const labels = useLabels("jsonRender")
       const id = createUniqueId()
       const options = () => (ctx.props.options ?? []).map(String)
       const [value, setValue] = useValue(
@@ -725,7 +725,11 @@ export const { registry } = defineRegistry(catalog, {
               id={id}
               aria-invalid={field.invalid() ? "true" : undefined}
             >
-              <SelectValue placeholder={ctx.props.placeholder ?? "Select…"} />
+              <SelectValue
+                placeholder={
+                  ctx.props.placeholder ?? labels().selectPlaceholder
+                }
+              />
             </SelectTrigger>
             <SelectContent>
               <For each={options()} keyed={false}>

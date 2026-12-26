@@ -3,13 +3,21 @@ import { Toast } from "@kirana-ui/vue/toast"
 import { useSx } from "@kirana-style/core/vue"
 
 import IconPlaceholder from "../../../../icons/IconPlaceholder.vue"
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { toast as styles } from "../../../../styles/toast.styles"
 import { Button } from "../button"
 import { toaster } from "./toast"
 
 defineOptions({ inheritAttrs: false })
 
+const { closeLabel, label } = defineProps<{
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
+  /** The toasts' region's name, which a screen reader announces: "Notifications". */
+  label?: string | undefined
+}>()
 const { sx, attrs } = useSx()
+const labels = useLabels("toast")
 /** The types that draw an icon, as React's `ToastIcon`. */
 const TYPES = ["success", "info", "warning", "error", "loading"]
 </script>
@@ -19,6 +27,7 @@ const TYPES = ["success", "info", "warning", "error", "loading"]
   <Toast.Viewport
     data-slot="toast-viewport"
     :toaster="toaster"
+    :label="label ?? labels.label"
     v-bind="attrs"
     :sx="[styles.viewport, sx]"
   >
@@ -105,7 +114,7 @@ const TYPES = ["success", "info", "warning", "error", "loading"]
           </Toast.Action>
           <Toast.Close
             data-slot="toast-close"
-            aria-label="Close toast"
+            :aria-label="closeLabel ?? labels.close"
             as-child
           >
             <Button variant="ghost" size="icon-sm" :sx="styles.close">

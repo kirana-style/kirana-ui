@@ -3,6 +3,7 @@ import { props as styleProps } from "@kirana-style/core"
 import { pagination } from "../../../styles/pagination.styles"
 import { IconPlaceholder } from "./icon-placeholder"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
+import { useLabels } from "../../../lib/solid/labels-provider"
 import { Button } from "./button"
 import { Dynamic } from "solid-js/web"
 import type { JSX } from "solid-js"
@@ -10,16 +11,19 @@ import type { Sx } from "@kirana-style/core"
 import type { button } from "../../../styles/button.styles"
 
 function Pagination(props: {
+  /** The navigation landmark's name, which a screen reader announces: "pagination". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(props, ["class", "sx", "children"])
+  const [local, rest] = splitProps(props, ["label", "class", "sx", "children"])
+  const labels = useLabels("pagination")
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label={local.label ?? labels().label}
       data-slot="pagination"
       {...rest}
       {...styleProps(local.class, pagination.root, local.sx)}
@@ -48,11 +52,14 @@ function PaginationContent(props: {
 }
 
 function PaginationEllipsis(props: {
+  /** The hidden text for the pages left out: "More pages". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(props, ["class", "sx"])
+  const [local, rest] = splitProps(props, ["label", "class", "sx"])
+  const labels = useLabels("pagination")
   return (
     <span
       aria-hidden="true"
@@ -67,7 +74,7 @@ function PaginationEllipsis(props: {
         phosphor="DotsThreeIcon"
         remixicon="RiMoreLine"
       />
-      <span sx={visuallyHidden}>More pages</span>
+      <span sx={visuallyHidden}>{local.label ?? labels().more}</span>
     </span>
   )
 }
@@ -132,24 +139,25 @@ function PaginationLink(props: {
 }
 
 function PaginationNext(props: {
+  /** The words the link shows: "Next". */
   text?: string | undefined
+  /** The link's name, which a screen reader announces: "Go to next page". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(
-    mergeProps({ text: "Next" } as const, props),
-    ["text", "class", "sx"]
-  )
+  const [local, rest] = splitProps(props, ["text", "label", "class", "sx"])
+  const labels = useLabels("pagination")
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={local.label ?? labels().nextLabel}
       size="default"
       {...rest}
       class={local.class}
       sx={[pagination.next, local.sx]}
     >
-      <span sx={pagination.text}>{local.text}</span>
+      <span sx={pagination.text}>{local.text ?? labels().next}</span>
       <IconPlaceholder
         lucide="ChevronRightIcon"
         tabler="IconChevronRight"
@@ -164,18 +172,19 @@ function PaginationNext(props: {
 }
 
 function PaginationPrevious(props: {
+  /** The words the link shows: "Previous". */
   text?: string | undefined
+  /** The link's name, which a screen reader announces: "Go to previous page". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const [local, rest] = splitProps(
-    mergeProps({ text: "Previous" } as const, props),
-    ["text", "class", "sx"]
-  )
+  const [local, rest] = splitProps(props, ["text", "label", "class", "sx"])
+  const labels = useLabels("pagination")
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={local.label ?? labels().previousLabel}
       size="default"
       {...rest}
       class={local.class}
@@ -190,7 +199,7 @@ function PaginationPrevious(props: {
         data-icon="inline-start"
         {...styleProps(pagination.flip)}
       />
-      <span sx={pagination.text}>{local.text}</span>
+      <span sx={pagination.text}>{local.text ?? labels().previous}</span>
     </PaginationLink>
   )
 }

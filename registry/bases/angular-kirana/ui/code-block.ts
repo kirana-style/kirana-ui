@@ -18,6 +18,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { codeBlock } from "../../../styles/code-block.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -160,7 +161,7 @@ class CodeBlockContent {
     type: "button",
     "data-slot": "code-block-copy-button",
     "[attr.data-copied]": "copied() || null",
-    "[attr.aria-label]": "copied() ? 'Copied' : 'Copy'",
+    "[attr.aria-label]": "copied() ? copiedName() : copyName()",
     "[class]": "part().class",
     "[style]": "part().style",
     "(click)": "copy()",
@@ -192,6 +193,17 @@ class CodeBlockCopyButton {
   readonly variant = input<ButtonVariants["variant"]>("ghost")
   readonly size = input<ButtonVariants["size"]>("icon-xs")
   readonly sx = input<SxInput>()
+  /** The button's name, which a screen reader announces: "Copy". */
+  readonly copyLabel = input<string | undefined>()
+  /** Its name once the code is copied, also announced as it happens: "Copied". */
+  readonly copiedLabel = input<string | undefined>()
+  protected readonly labels = injectLabels("codeBlock")
+  protected readonly copyName = computed(
+    () => this.copyLabel() ?? this.labels().copy
+  )
+  protected readonly copiedName = computed(
+    () => this.copiedLabel() ?? this.labels().copied
+  )
   protected readonly copied = signal(false)
   protected readonly part = computed(() =>
     partSx(
@@ -210,7 +222,7 @@ class CodeBlockCopyButton {
     live.setAttribute("aria-live", "polite")
     live.className = partSx(visuallyHidden, undefined).class ?? ""
     afterNextRender(() => element.after(live))
-    effect(() => (live.textContent = this.copied() ? "Copied" : ""))
+    effect(() => (live.textContent = this.copied() ? this.copiedName() : ""))
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.#timer)
       live.remove()

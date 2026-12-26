@@ -4,6 +4,7 @@
 
   import { sidebar } from "../../../../styles/sidebar.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import {
     Sheet,
     SheetContent,
@@ -17,6 +18,8 @@
     side = "left",
     variant = "sidebar",
     collapsible = "offcanvas",
+    mobileTitle,
+    mobileDescription,
     dir,
     class: className,
     children,
@@ -25,6 +28,10 @@
     side?: "left" | "right" | undefined
     variant?: "sidebar" | "floating" | "inset" | undefined
     collapsible?: "offcanvas" | "icon" | "none" | undefined
+    /** The hidden title of the sheet the sidebar is on a narrow screen: "Sidebar". */
+    mobileTitle?: string | undefined
+    /** That sheet's description: "Displays the mobile sidebar." */
+    mobileDescription?: string | undefined
     dir?: "ltr" | "rtl" | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
@@ -32,6 +39,7 @@
   } = $props()
 
   const ctx = useSidebar()
+  const labels = useLabels("sidebar")
 </script>
 
 {#if collapsible === "none"}
@@ -56,8 +64,10 @@
       showCloseButton={false}
     >
       <SheetHeader sx={visuallyHidden}>
-        <SheetTitle>Sidebar</SheetTitle>
-        <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+        <SheetTitle>{mobileTitle ?? labels().mobileTitle}</SheetTitle>
+        <SheetDescription>
+          {mobileDescription ?? labels().mobileDescription}
+        </SheetDescription>
       </SheetHeader>
       <div sx={sidebar.mobileInner}>
         {@render children?.()}

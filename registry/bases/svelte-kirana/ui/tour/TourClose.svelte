@@ -7,18 +7,24 @@
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { dialog } from "../../../../styles/dialog.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
 
   /** A ghost icon Button in the popup's corner that ends the tour. */
   let {
+    label,
     class: className,
     children,
     ...rest
   }: {
+    /** Its hidden name while it draws its cross, which a screen reader announces: "Close". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("tour")
 </script>
 
 <Tour.Close data-slot="tour-close" {...rest}>
@@ -39,7 +45,7 @@
           phosphor="XIcon"
           remixicon="RiCloseLine"
         />
-        <span sx={visuallyHidden}>Close</span>
+        <span sx={visuallyHidden}>{label ?? labels().close}</span>
       {/if}
     </Button>
   {/snippet}

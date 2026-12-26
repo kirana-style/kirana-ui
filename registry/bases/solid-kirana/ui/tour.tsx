@@ -17,6 +17,7 @@ import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import { Button } from "./button"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type El = {
   class?: string | undefined
@@ -182,6 +183,7 @@ function TourFooter(props: El) {
 function TourProgress(props: El) {
   const shown = useContext(TourShownContext)
   const rest = omit(props, "class", "sx", "children")
+  const labels = useLabels("tour")
   return (
     <span
       data-slot="tour-progress"
@@ -189,7 +191,7 @@ function TourProgress(props: El) {
       {...styleProps(props.class, tour.progress, props.sx)}
     >
       {props.children ??
-        (shown ? `${shown().current} of ${shown().total}` : null)}
+        (shown ? labels().progress(shown().current, shown().total) : null)}
     </span>
   )
 }
@@ -197,6 +199,7 @@ function TourProgress(props: El) {
 /** An outline Button that goes back a step, "Back" unless given children. */
 function TourPrevious(props: El) {
   const rest = omit(props, "sx", "children")
+  const labels = useLabels("tour")
   return (
     <TourPrimitive.Previous
       data-slot="tour-previous"
@@ -210,7 +213,7 @@ function TourPrevious(props: El) {
       )}
       {...rest}
     >
-      {props.children ?? "Back"}
+      {props.children ?? labels().previous}
     </TourPrimitive.Previous>
   )
 }
@@ -220,6 +223,7 @@ function TourNext(props: El) {
   const shown = useContext(TourShownContext)
   const last = () => shown != null && shown().current === shown().total
   const rest = omit(props, "sx", "children")
+  const labels = useLabels("tour")
   return (
     <TourPrimitive.Next
       data-slot="tour-next"
@@ -228,14 +232,20 @@ function TourNext(props: El) {
       )}
       {...rest}
     >
-      {props.children ?? (last() ? "Done" : "Next")}
+      {props.children ?? (last() ? labels().done : labels().next)}
     </TourPrimitive.Next>
   )
 }
 
 /** A ghost icon Button in the popup's corner that ends the tour. */
-function TourClose(props: El) {
-  const rest = omit(props, "sx", "children")
+function TourClose(
+  props: El & {
+    /** Its hidden name while it draws its cross, which a screen reader announces: "Close". */
+    label?: string | undefined
+  }
+) {
+  const rest = omit(props, "label", "sx", "children")
+  const labels = useLabels("tour")
   return (
     <TourPrimitive.Close
       data-slot="tour-close"
@@ -258,7 +268,7 @@ function TourClose(props: El) {
             phosphor="XIcon"
             remixicon="RiCloseLine"
           />
-          <span sx={visuallyHidden}>Close</span>
+          <span sx={visuallyHidden}>{props.label ?? labels().close}</span>
         </>
       )}
     </TourPrimitive.Close>

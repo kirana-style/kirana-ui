@@ -18,6 +18,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { questionnaireId } from "../../../lib/questionnaire"
 import type {
   QuestionnaireInputType,
@@ -577,6 +578,8 @@ abstract class Navigation {
   readonly type = input<"button" | "reset" | "submit">()
   readonly sx = input<SxInput>()
   readonly #root = injectQuestionnaire("QuestionnaireNavigation")
+  /** Its words when it is given no content: "Previous", "Skip", "Next" or "Submit". */
+  protected readonly labels = injectLabels("questionnaire")
   protected readonly part = computed(() =>
     partSx(
       [button({ size: this.size(), variant: this.variant() }), this.own],
@@ -605,7 +608,7 @@ abstract class Navigation {
   selector: "button[kuiQuestionnairePrevious]",
   providers: [provideSxPart()],
   host: { "data-slot": "questionnaire-previous" },
-  template: `<ng-content>Previous</ng-content>`,
+  template: `<ng-content>{{ labels().previous }}</ng-content>`,
 })
 class QuestionnairePrevious extends Navigation {
   protected readonly kind = "previous"
@@ -617,7 +620,7 @@ class QuestionnairePrevious extends Navigation {
   selector: "button[kuiQuestionnaireSkip]",
   providers: [provideSxPart()],
   host: { "data-slot": "questionnaire-skip" },
-  template: `<ng-content>Skip</ng-content>`,
+  template: `<ng-content>{{ labels().skip }}</ng-content>`,
 })
 class QuestionnaireSkip extends Navigation {
   protected readonly kind = "skip"
@@ -629,7 +632,7 @@ class QuestionnaireSkip extends Navigation {
   selector: "button[kuiQuestionnaireNext]",
   providers: [provideSxPart()],
   host: { "data-slot": "questionnaire-next" },
-  template: `<ng-content>Next</ng-content>`,
+  template: `<ng-content>{{ labels().next }}</ng-content>`,
 })
 class QuestionnaireNext extends Navigation {
   protected readonly kind = "next"
@@ -641,7 +644,7 @@ class QuestionnaireNext extends Navigation {
   selector: "button[kuiQuestionnaireSubmit]",
   providers: [provideSxPart()],
   host: { "data-slot": "questionnaire-submit" },
-  template: `<ng-content>Submit</ng-content>`,
+  template: `<ng-content>{{ labels().submit }}</ng-content>`,
 })
 class QuestionnaireSubmit extends Navigation {
   protected readonly kind = "submit"

@@ -6,17 +6,7 @@
 
   import { colorPicker } from "../../../../styles/color-picker.styles"
   import { input } from "../../../../styles/input.styles"
-
-  const CHANNEL_LABELS: Record<ColorPickerInputChannel, string> = {
-    hex: "Hex",
-    red: "Red",
-    green: "Green",
-    blue: "Blue",
-    hue: "Hue",
-    saturation: "Saturation",
-    lightness: "Lightness",
-    alpha: "Alpha",
-  }
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   /** A channel's input, with the Input's chrome, named for its channel unless given a label. */
   let {
@@ -30,12 +20,14 @@
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("colorPicker")
 </script>
 
 <ColorPicker.ChannelInput
   data-slot="color-picker-input"
   {channel}
-  aria-label={ariaLabel ?? CHANNEL_LABELS[channel]}
+  aria-label={ariaLabel ?? labels()[channel]}
   {...rest}
   sx={[input, colorPicker.input, className as Sx]}
 />

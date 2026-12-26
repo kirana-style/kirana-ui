@@ -5,6 +5,7 @@
   import { Tour } from "@kirana-ui/svelte/tour"
 
   import { tour } from "../../../../styles/tour.styles"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { Button } from "../button"
 
   /** An outline Button that goes back a step, "Back" unless given children. */
@@ -17,6 +18,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("tour")
 </script>
 
 <Tour.Previous data-slot="tour-previous" {...rest}>
@@ -27,7 +30,7 @@
       size="sm"
       sx={[tour.previous, className as Sx]}
     >
-      {#if children}{@render children()}{:else}Back{/if}
+      {#if children}{@render children()}{:else}{labels().previous}{/if}
     </Button>
   {/snippet}
 </Tour.Previous>

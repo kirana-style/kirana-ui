@@ -9,6 +9,7 @@ import { Button } from "./button"
 import type { JSX } from "@solidjs/web"
 import type { Sx } from "@kirana-style/core"
 import type { AsChild } from "../../../lib/solid2/element"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /**
  * Kirana Primitives' dialog as a sheet, taking the Ark UI parts' props: `open`, `defaultOpen`,
@@ -67,6 +68,8 @@ function SheetClose(props: {
 
 /** The popup in the page's portal beside its backdrop: the design places it, no positioner. */
 function SheetContent(props: {
+  /** The close button's name, which a screen reader announces: "Close". */
+  closeLabel?: string | undefined
   side?: "top" | "right" | "bottom" | "left" | undefined
   showCloseButton?: boolean | undefined
   class?: string | undefined
@@ -74,7 +77,16 @@ function SheetContent(props: {
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "side", "showCloseButton", "class", "sx", "children")
+  const rest = omit(
+    props,
+    "closeLabel",
+    "side",
+    "showCloseButton",
+    "class",
+    "sx",
+    "children"
+  )
+  const labels = useLabels("sheet")
   return (
     <DialogPrimitive.Portal>
       <SheetOverlay />
@@ -107,7 +119,9 @@ function SheetContent(props: {
                   phosphor="XIcon"
                   remixicon="RiCloseLine"
                 />
-                <span sx={visuallyHidden}>Close</span>
+                <span sx={visuallyHidden}>
+                  {props.closeLabel ?? labels().close}
+                </span>
               </Button>
             )}
           />

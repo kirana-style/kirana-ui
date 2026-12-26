@@ -7,14 +7,23 @@
   import { toast as styles } from "../../../../styles/toast.styles"
   import { Button } from "../button"
   import { toaster } from "./toast"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
 
   let {
+    closeLabel,
+    label,
     class: className,
     ...rest
   }: {
+    /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+    closeLabel?: string | undefined
+    /** The toasts' region's name, which a screen reader announces: "Notifications". */
+    label?: string | undefined
     class?: ClassValue | null | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("toast")
 
   /** The types that draw an icon, as React's `ToastIcon`. */
   const TYPES = ["success", "info", "warning", "error", "loading"]
@@ -24,6 +33,7 @@
 <Toast.Viewport
   data-slot="toast-viewport"
   {toaster}
+  label={label ?? labels().label}
   {...rest}
   sx={[styles.viewport, className as Sx]}
 >
@@ -111,7 +121,10 @@
               {/snippet}
             </Toast.Action>
           {/if}
-          <Toast.Close data-slot="toast-close" aria-label="Close toast">
+          <Toast.Close
+            data-slot="toast-close"
+            aria-label={closeLabel ?? labels().close}
+          >
             {#snippet child({ props })}
               <Button
                 {...props}

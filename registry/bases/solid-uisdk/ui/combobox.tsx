@@ -61,6 +61,7 @@ import {
   InputGroupInput,
 } from "./input-group"
 import { withDefaults } from "../../../lib/solid2/with-defaults"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 /** Base UI's sides: the physical four and the logical two, which ui-sdk names `start` and `end`. */
 type BaseSide =
@@ -273,16 +274,20 @@ function ComboboxChipsInput(props: {
 
 /** ui-sdk's clear, drawn as the InputGroup's button. */
 function ComboboxClear(props: {
+  /** The button's name, which a screen reader announces: "Clear". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "label", "class", "sx")
+  const labels = useLabels("combobox")
   return (
     <UisdkPart
       part={UisdkComboboxClear}
       slotName="combobox-clear"
       tag="button"
+      aria-label={props.label ?? labels().clear}
       {...rest}
       asChild={(childProps) => (
         <InputGroupButton

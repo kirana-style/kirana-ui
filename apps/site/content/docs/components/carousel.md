@@ -827,9 +827,13 @@ Angular's is on Embla's core (`embla-carousel`), as React's is on its binding: `
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
 
 The words Carousel writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -839,5 +843,18 @@ The words Carousel writes itself are props, each read from the [labels provider]
 | `CarouselItem`     | `aria-roledescription` | `"slide"`          | `carousel.slide`    |
 | `CarouselPrevious` | `label`                | `"Previous slide"` | `carousel.previous` |
 | `CarouselNext`     | `label`                | `"Next slide"`     | `carousel.next`     |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Carousel writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                  | Input                  | Default            | Labels key          |
+| --------------------- | ---------------------- | ------------------ | ------------------- |
+| `kuiCarousel`         | `aria-roledescription` | `"carousel"`       | `carousel.carousel` |
+| `kuiCarouselItem`     | `aria-roledescription` | `"slide"`          | `carousel.slide`    |
+| `kuiCarouselPrevious` | `label`                | `"Previous slide"` | `carousel.previous` |
+| `kuiCarouselNext`     | `label`                | `"Next slide"`     | `carousel.next`     |
 
 <!-- ::end:only -->

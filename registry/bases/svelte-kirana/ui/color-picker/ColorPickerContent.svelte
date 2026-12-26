@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte"
 
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { PopoverContent } from "../popover"
   import ColorPickerArea from "./ColorPickerArea.svelte"
   import ColorPickerControls from "./ColorPickerControls.svelte"
@@ -15,7 +16,7 @@
    * the eye dropper. It takes `PopoverContent`'s props.
    */
   let {
-    "aria-label": ariaLabel = "Colour picker",
+    "aria-label": ariaLabel,
     children,
     ...rest
   }: {
@@ -25,11 +26,12 @@
   } = $props()
 
   const picker = useColorPicker()
+  const labels = useLabels("colorPicker")
 </script>
 
 <PopoverContent
   data-slot="color-picker-content"
-  aria-label={ariaLabel}
+  aria-label={ariaLabel ?? labels().content}
   {...rest}
 >
   {#if children}

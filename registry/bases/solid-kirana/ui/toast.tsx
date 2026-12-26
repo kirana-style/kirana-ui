@@ -12,6 +12,7 @@ import type { Sx } from "@kirana-style/core"
 import { toast as styles } from "../../../styles/toast.styles"
 import { Button } from "./button"
 import { IconPlaceholder } from "./icon-placeholder"
+import { useLabels } from "../../../lib/solid2/labels-provider"
 
 type ToastType = "success" | "error" | "info" | "warning" | "loading"
 
@@ -103,15 +104,21 @@ const TYPES = ["success", "info", "warning", "error", "loading"]
 
 /** Kirana Primitives' viewport, always in the page; each toast its root, Base UI's content inside it. */
 function Toaster(props: {
+  /** Each toast's close button's name, which a screen reader announces: "Close toast". */
+  closeLabel?: string | undefined
+  /** The toasts' region's name, which a screen reader announces: "Notifications". */
+  label?: string | undefined
   class?: string | undefined
   sx?: Sx | undefined
   [attribute: string]: unknown
 }) {
-  const rest = omit(props, "class", "sx")
+  const rest = omit(props, "closeLabel", "label", "class", "sx")
+  const labels = useLabels("toast")
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       toaster={toaster}
+      label={props.label ?? labels().label}
       {...rest}
       {...styleProps(props.class, styles.viewport, props.sx)}
     >
@@ -218,7 +225,7 @@ function Toaster(props: {
                 </Show>
                 <ToastPrimitive.Close
                   data-slot="toast-close"
-                  aria-label="Close toast"
+                  aria-label={props.closeLabel ?? labels().close}
                   render={(childProps) => (
                     <Button
                       {...childProps()}

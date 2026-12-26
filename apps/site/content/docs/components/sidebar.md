@@ -311,13 +311,15 @@ The main `Sidebar` component used to render a collapsible sidebar.
 | `icon`      | A sidebar that collapses to icons.                           |
 | `none`      | A non-collapsible sidebar.                                   |
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
 
 ### Labels
 
-The words the sidebar writes itself are props, each read from the
-[labels provider](/docs/design-system/labels) when it is not given, and in English when there is
-none.
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+The words the sidebar writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part             | Prop                | Default                          | Labels key                  |
 | ---------------- | ------------------- | -------------------------------- | --------------------------- |
@@ -326,8 +328,22 @@ none.
 | `SidebarTrigger` | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
 | `SidebarRail`    | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
 
-`mobileTitle` and `mobileDescription` name the sheet the sidebar is on a narrow screen, for a
-screen reader. `SidebarRail`'s `label` is its name and its tooltip.
+`mobileTitle` and `mobileDescription` name the sheet the sidebar is on a narrow screen, for a screen reader. `SidebarRail`'s `label` is its name and its tooltip.
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words the sidebar writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                | Input               | Default                          | Labels key                  |
+| ------------------- | ------------------- | -------------------------------- | --------------------------- |
+| `kuiSidebar`        | `mobileTitle`       | `"Sidebar"`                      | `sidebar.mobileTitle`       |
+| `kuiSidebar`        | `mobileDescription` | `"Displays the mobile sidebar."` | `sidebar.mobileDescription` |
+| `kuiSidebarTrigger` | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
+| `kuiSidebarRail`    | `label`             | `"Toggle Sidebar"`               | `sidebar.toggle`            |
+
+`mobileTitle` and `mobileDescription` name the sheet the sidebar is on a narrow screen, for a screen reader. `kuiSidebarRail`'s `label` is its name and its tooltip.
 
 <!-- ::end:only -->
 

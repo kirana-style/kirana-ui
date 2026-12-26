@@ -20,6 +20,7 @@ import { partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { button } from "../../../styles/button.styles"
 import { combobox } from "../../../styles/combobox.styles"
 import { tagsInput } from "../../../styles/tags-input.styles"
@@ -183,6 +184,7 @@ class TagsInput {
   providers: [provideSxPart()],
   host: {
     "data-slot": "tags-input-clear",
+    "[attr.aria-label]": "label() ?? labels().clear",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -190,6 +192,12 @@ class TagsInput {
 })
 class TagsInputClear {
   readonly sx = input<SxInput>()
+  /**
+   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
+   * English; this name, given over the primitive's, is the one a project translates.
+   */
+  readonly label = input<string | undefined>()
+  protected readonly labels = injectLabels("tagsInput")
   protected readonly part = computed(() =>
     partSx(
       [button({ variant: "ghost", size: "icon-xs" }), tagsInput.clear],
