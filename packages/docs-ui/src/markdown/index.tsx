@@ -37,6 +37,7 @@ import { MarkdownRuntime } from "./runtime.tsx"
 import { PropsTable } from "./props-table.tsx"
 import { ComponentsList } from "./components-list.tsx"
 import { SectionCards } from "./section-cards.tsx"
+import { StyleConditions } from "./style-conditions.tsx"
 import { MarkdownFigure } from "./figure.tsx"
 import { CodeBlock } from "./code-block.tsx"
 import type { CodeBlockProps } from "./code-block.tsx"
@@ -406,6 +407,7 @@ export function createMarkdownComponents(
       "section-cards": SectionCards as CommentRegistry[string],
       anatomy: Anatomy as CommentRegistry[string],
       props: PropsTable as CommentRegistry[string],
+      "style-conditions": StyleConditions as CommentRegistry[string],
       "primitive-demo": PrimitiveDemo as unknown as CommentRegistry[string],
       runtime: MarkdownRuntime as unknown as CommentRegistry[string],
       ...components,

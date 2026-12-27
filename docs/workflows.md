@@ -148,6 +148,15 @@ Concretely, for a component that arrives as Tailwind:
    `@shadcn/helpers/ai-sdk`'s `createChat` and the AI SDK's `useChat`
    (`registry/lib/ai.ts`, upstream's `@/lib/ai`): no model and no network.
 
+   After its API Reference, each page has **Overriding styles**, which the content task writes
+   (`apps/site/scripts/style-conditions.ts`): every part that merges its caller's `sx` with
+   styles of its own, and the properties those set under a condition, in words. It reads the
+   compositions in the base's markup (`styleProps(a, sx)`, `:sx="[a, sx]"`, `partSx(a,
+   this.sx())`) and the style modules flattened for that base and each style, as `ui add`
+   installs them, so the conditions are the ones the base writes; the page shows the reader's
+   style. A part that takes on another component's style (a question's Button) names that
+   component's page and lists only what it adds. Nothing in it is written by hand.
+
    Link a component by the URL its variants share, `/docs/components/<item>`:
    every link to it leads to the reader's framework, and the URL itself
    redirects to the default.
