@@ -528,7 +528,10 @@ Svelte and Solid):
   but for a submenu's: it is mounted with its menu's, hidden while closed, and
   takes the focus as it opens and gives it back as it closes (`submenu-focus.ts`
   on Vue and Svelte, the sub content's own on Solid), where Ark's menu moves the
-  focus on the next animation frame. A part writes no attribute React's does
+  focus on the next animation frame. Escape closes the innermost submenu open
+  and gives its row the focus, as Base UI's does, where Ark's closes the whole
+  menu: `closeSubmenuOnEscape`, beside them, hears the key on the window before
+  Ark hears it on the document. A part writes no attribute React's does
   not (Button writes no `data-variant`, which a message reads to find a ghost
   bubble).
 - **A right-to-left demo gives Ark its locale.** Ark's parts write `dir` from
@@ -831,7 +834,11 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   on top of Bits' `child` snippet. It has no direction provider either: the
   part's `DirectionProvider` is a context of the registry's own, which each
   part reads for its `dir`. The drawer is the registry's own swipe on Bits'
-  Dialog, writing Base UI's `--drawer-*` variables; Bits has no toast.
+  Dialog, writing Base UI's `--drawer-*` variables; Bits has no toast. The
+  context menu's content stops the release of any button but the primary one
+  before its items hear it: a Bits item is chosen by a release over it, and
+  the right button's, which follows the press that opened the menu at the
+  pointer, would choose one as the menu opens.
 - **React on ui-sdk** keeps Base UI's API on ui-sdk's parts, which already
   write Base UI's attribute names nearly everywhere (`data-open`,
   `data-starting-style`, `data-checked`), so its `uisdk:` keys in

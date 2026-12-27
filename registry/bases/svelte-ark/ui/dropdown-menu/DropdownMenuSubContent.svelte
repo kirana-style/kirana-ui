@@ -14,7 +14,7 @@
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
   import { PLACEMENT } from "./placement"
-  import { followSubmenuFocus } from "./submenu-focus"
+  import { closeSubmenuOnEscape, followSubmenuFocus } from "./submenu-focus"
 
   let {
     side = "inline-end",
@@ -51,12 +51,18 @@
       Object.assign(placement, { side, sideOffset, align, alignOffset })
   })
 
-  // It takes the focus as it opens and gives it back as it closes, in that same task
-  // (`submenu-focus.ts`).
+  // It takes the focus as it opens and gives it back as it closes, in that same task, and Escape
+  // closes it alone (`submenu-focus.ts`).
   const menu = useMenuContext()
   let content = $state<HTMLElement | null>(null)
   $effect(() => {
-    if (content) return followSubmenuFocus(content, () => menu().open)
+    if (!content) return
+    const open = () => menu().open
+    const releases = [
+      followSubmenuFocus(content, open),
+      closeSubmenuOnEscape(content, open, () => menu().setOpen(false)),
+    ]
+    return () => releases.forEach((release) => release())
   })
 </script>
 

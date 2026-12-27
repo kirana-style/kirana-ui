@@ -2,9 +2,10 @@
  * A submenu opened from the keyboard takes the focus in the task that opens it, and gives it back
  * to the menu around it in the task that closes it, so the next key reaches the menu that shows it
  * however late the page's next frame comes. Ark UI's menu moves the focus on that frame, which an
- * engine can run late (CI's WebKit, by over a second), and the parts here move it at once. The
- * page's frames are held back while the keys are pressed, so what each check sees was done
- * without one, whatever the engine's frame rate.
+ * engine can run late (CI's WebKit, by over a second), and the parts here move it at once. Escape
+ * in a submenu closes that submenu alone and gives its row the focus, as Base UI's does, where
+ * Ark UI's closes the whole menu. The page's frames are held back while the keys are pressed, so
+ * what each check sees was done without one, whatever the engine's frame rate.
  */
 import { describe, expect, it, onTestFinished } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser"
@@ -62,11 +63,32 @@ function within() {
     ?.getAttribute("data-slot")
 }
 
+/** The slots of the menus open, sorted. */
+function opened() {
+  return [
+    ...document.querySelectorAll<HTMLElement>(
+      '[role="menu"][data-state="open"]'
+    ),
+  ]
+    .map((element) => element.dataset.slot ?? "")
+    .sort((a, b) => a.localeCompare(b))
+}
+
 /** Presses the down arrow until the row `slot: text` is highlighted. */
 async function highlight(row: string) {
   for (let step = 0; step < 8 && focused() !== row; step += 1)
     await userEvent.keyboard("{ArrowDown}")
   expect(focused()).toBe(row)
+}
+
+/** Opens the dropdown menu from its trigger, which takes the focus back when it closes. */
+async function openDropdown(container: HTMLElement) {
+  const trigger = container.querySelector<HTMLElement>(
+    '[aria-haspopup="menu"]'
+  )!
+  trigger.focus()
+  await userEvent.keyboard("{ArrowDown}")
+  return trigger
 }
 
 /** Each menu with a submenu: its example, the submenu's row, its first row, and how it opens. */
@@ -76,15 +98,7 @@ const MENUS = [
     menu: "dropdown-menu",
     row: "Invite users",
     first: "Email",
-    /** Opens the menu from its trigger, which takes the focus back when it closes. */
-    async open(container: HTMLElement) {
-      const trigger = container.querySelector<HTMLElement>(
-        '[aria-haspopup="menu"]'
-      )!
-      trigger.focus()
-      await userEvent.keyboard("{ArrowDown}")
-      return trigger
-    },
+    open: openDropdown,
   },
   {
     item: "context-menu-submenu",
@@ -127,7 +141,7 @@ describe.each(BASES)("%s", (base) => {
     "$item: the focus goes into a submenu and out of it without a frame",
     async ({ item, menu, row, first, open }) => {
       const { container, errors } = await mountItem(base, item)
-      const trigger = await open(container)
+      await open(container)
       await expect.poll(within).toBe(`${menu}-content`)
       await highlight(`${menu}-sub-trigger: ${row}`)
       // Ark's menu focuses itself on the frame after each arrow key, and a submenu on the frame
@@ -135,7 +149,7 @@ describe.each(BASES)("%s", (base) => {
       // so the menu's does not run alone while the submenu's is held.
       await settle()
 
-      let release = holdFrames()
+      const release = holdFrames()
       await userEvent.keyboard("{ArrowRight}")
       expect(within()).toBe(`${menu}-sub-content`)
       expect(focused()).toBe(`${menu}-item: ${first}`)
@@ -143,22 +157,54 @@ describe.each(BASES)("%s", (base) => {
       expect(within()).toBe(`${menu}-content`)
       expect(focused()).toBe(`${menu}-sub-trigger: ${row}`)
       release()
+      expect(errors).toEqual([])
+    }
+  )
 
-      // Escape in a submenu closes the whole menu on Ark UI (Base UI's closes the submenu alone),
-      // and the focus goes back to the menu's trigger.
+  it.each(MENUS)(
+    "$item: Escape closes the submenu alone, then the menu",
+    async ({ item, menu, row, first, open }) => {
+      const { container, errors } = await mountItem(base, item)
+      const trigger = await open(container)
+      await expect.poll(within).toBe(`${menu}-content`)
+      await highlight(`${menu}-sub-trigger: ${row}`)
       await userEvent.keyboard("{ArrowRight}")
       await expect.poll(focused).toBe(`${menu}-item: ${first}`)
       await settle()
-      release = holdFrames()
+
+      const release = holdFrames()
       await userEvent.keyboard("{Escape}")
-      expect(
-        document.querySelector(
-          `[data-slot="${menu}-content"][data-state="open"]`
-        )
-      ).toBeNull()
+      expect(opened()).toEqual([`${menu}-content`])
+      expect(focused()).toBe(`${menu}-sub-trigger: ${row}`)
+      // The next Escape closes the menu, and the focus goes back to its trigger.
+      await userEvent.keyboard("{Escape}")
+      expect(opened()).toEqual([])
       if (trigger) expect(document.activeElement).toBe(trigger)
       release()
       expect(errors).toEqual([])
     }
   )
+
+  it("dropdown-menu-submenu: Escape closes the innermost submenu alone", async () => {
+    const { container, errors } = await mountItem(base, "dropdown-menu-submenu")
+    await openDropdown(container)
+    await expect.poll(within).toBe("dropdown-menu-content")
+    await highlight("dropdown-menu-sub-trigger: Invite users")
+    await userEvent.keyboard("{ArrowRight}")
+    await expect.poll(focused).toBe("dropdown-menu-item: Email")
+    await highlight("dropdown-menu-sub-trigger: More options")
+    await userEvent.keyboard("{ArrowRight}")
+    await expect.poll(focused).toBe("dropdown-menu-item: Calendly")
+    await settle()
+
+    const release = holdFrames()
+    await userEvent.keyboard("{Escape}")
+    expect(opened()).toEqual([
+      "dropdown-menu-content",
+      "dropdown-menu-sub-content",
+    ])
+    expect(focused()).toBe("dropdown-menu-sub-trigger: More options")
+    release()
+    expect(errors).toEqual([])
+  })
 })

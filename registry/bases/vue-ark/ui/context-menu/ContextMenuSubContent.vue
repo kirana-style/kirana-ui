@@ -7,7 +7,7 @@ import { contextMenu } from "../../../../styles/context-menu.styles"
 import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
 import { popupMotion } from "../../../../styles/overlay.styles"
 import { PLACEMENT } from "./placement"
-import { followSubmenuFocus } from "./submenu-focus"
+import { closeSubmenuOnEscape, followSubmenuFocus } from "./submenu-focus"
 
 defineOptions({ inheritAttrs: false })
 
@@ -38,12 +38,18 @@ watchEffect(() => {
 })
 const { sx, attrs } = useSx()
 
-// It takes the focus as it opens and gives it back as it closes, in that same task
-// (`submenu-focus.ts`).
+// It takes the focus as it opens and gives it back as it closes, in that same task, and Escape
+// closes it alone (`submenu-focus.ts`).
 const menu = useMenuContext()
 const content = shallowRef<HTMLElement | null>(null)
 watch(content, (element, _previous, onCleanup) => {
-  if (element) onCleanup(followSubmenuFocus(element, () => menu.value.open))
+  if (!element) return
+  const open = () => menu.value.open
+  const releases = [
+    followSubmenuFocus(element, open),
+    closeSubmenuOnEscape(element, open, () => menu.value.setOpen(false)),
+  ]
+  onCleanup(() => releases.forEach((release) => release()))
 })
 const setContent = (value: unknown) => {
   const element =

@@ -38,6 +38,19 @@
   // Base UI's placement against the pointer, passed to Bits' content, whose sides are physical.
   const direction = useDirection()
   const dir = $derived(direction().dir)
+
+  // Bits UI's menu item is chosen by a pointer released over it after a press that began
+  // elsewhere, whatever its button. Where the menu opens on the right button's press (Linux and
+  // macOS), it opens at the pointer, so that button's release, which follows at once, would choose
+  // the item under it and close the menu; Base UI's and Ark UI's items are not chosen by it. So
+  // the content stops the release of any button but the primary one before its items hear it:
+  // Bits' item ignores a release whose default is prevented.
+  const onpointerupcapture = (event: PointerEvent) => {
+    if (event.button !== 0) event.preventDefault()
+    ;(rest.onpointerupcapture as ((event: PointerEvent) => void) | undefined)?.(
+      event
+    )
+  }
 </script>
 
 <ContextMenu.Portal>
@@ -49,6 +62,7 @@
     {alignOffset}
     {dir}
     {...rest}
+    {onpointerupcapture}
     sx={[popupMotion, menuSurface, contextMenu.content, className as Sx]}
   >
     {@render children?.()}
