@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { MenuContent, MenuPositioner } from "@ark-ui/vue"
+import { MenuContent, MenuPositioner, useMenuContext } from "@ark-ui/vue"
 import { useSx } from "@kirana-style/core/vue"
-import { inject, watchEffect } from "vue"
+import { inject, shallowRef, watch, watchEffect } from "vue"
 
 import { dropdownMenu } from "../../../../styles/dropdown-menu.styles"
 import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
 import { popupMotion } from "../../../../styles/overlay.styles"
 import { PLACEMENT } from "./placement"
+import { followSubmenuFocus } from "./submenu-focus"
 
 defineOptions({ inheritAttrs: false })
 
@@ -36,12 +37,28 @@ watchEffect(() => {
   if (placement) placement.value = { side, sideOffset, align, alignOffset }
 })
 const { sx, attrs } = useSx()
+
+// It takes the focus as it opens and gives it back as it closes, in that same task
+// (`submenu-focus.ts`).
+const menu = useMenuContext()
+const content = shallowRef<HTMLElement | null>(null)
+watch(content, (element, _previous, onCleanup) => {
+  if (element) onCleanup(followSubmenuFocus(element, () => menu.value.open))
+})
+const setContent = (value: unknown) => {
+  const element =
+    value && typeof value === "object" && "$el" in value
+      ? (value as { $el: unknown }).$el
+      : value
+  content.value = element instanceof HTMLElement ? element : null
+}
 </script>
 
 <template>
   <Teleport to="body">
     <MenuPositioner :sx="menuPositioner">
       <MenuContent
+        :ref="setContent"
         data-slot="dropdown-menu-sub-content"
         v-bind="attrs"
         :sx="[popupMotion, menuSurface, dropdownMenu.subContent, sx]"
