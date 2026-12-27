@@ -256,6 +256,7 @@ arguments. The add command it gives is the one under Rules.
 | Your theme: colours, fonts, the corners' radius, on \`<body>\` | \`${at.starter}lib/brand.ts\` |
 | The starter page, yours to replace | \`${at.starter}components/${at.page}\`, with \`home.styles.ts\`, \`home.content.ts\`, \`home.menu.ts\` and \`home.icons.ts\` beside it (its icons are drawn there until a component brings the icon library: import from that package then) |
 | The colour mode (a cookie, applied before paint) | \`${at.starter}lib/theme.ts\` |
+| The icon library's package (\`ui.iconLibrary\`) | installed by the first component that draws an icon, not by \`init\`: for an icon of your own before that, install the one ${SITE}/docs/design-system/icons#packages names for this framework |
 
 ## Rules
 

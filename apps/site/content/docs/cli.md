@@ -57,9 +57,10 @@ takes `--keep` to keep it and write the rest.
 
 Each component's files land under your alias for their type, `@/components/ui` by
 default, and its icons are drawn with your icon library: its own component where
-the library has a package for your framework, an inline `<svg>` otherwise (on
-Angular, always). Its packages are installed with your package manager, your
-formatter runs on what was written, and Kirana checks it. A component's file you
+the library has a package for your framework, an inline `<svg>` otherwise
+([Icons](/docs/design-system/icons#packages)). Its packages are installed with
+your package manager, your formatter runs on what was written, and Kirana checks
+it. A component's file you
 left as it was installed is replaced with the registry's. A file you changed stops
 `add`, which marks it `!` and writes nothing: `--overwrite` replaces it with the
 registry's, and `--keep` keeps yours and writes everything else. `ui diff` then

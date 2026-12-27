@@ -52,6 +52,11 @@ per library; installing writes your library's own component (`ui.iconLibrary` in
 `kirana.config.ts`: `lucide-react` for Lucide on React, `@lucide/vue` on Vue). Import more from the
 same package.
 
+`init` installs no icon package: the first component that draws an icon brings it. For an icon of
+your own before that, install the package the table in `/docs/design-system/icons.md` (Packages)
+names for the framework; where it says inline, the library has none there, and the icon is an
+`<svg>`.
+
 An icon is a component from a package, so it does not read `sx`: on React spread
 `{...styleProps(styles.icon)}` (`props as styleProps` from `@kirana-style/core`), as the installed
 files do. The same holds for any other package's component (a router's `Link`): `check` reports

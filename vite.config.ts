@@ -329,13 +329,17 @@ export default defineConfig({
       test: {
         command: "vp test run --project unit",
         cache: {
-          input: sourcesIn(
-            "apps/site/src",
-            "apps/preview-primitives/src",
-            "packages",
-            "registry",
-            "scripts"
-          ),
+          input: [
+            ...sourcesIn(
+              "apps/site/src",
+              "apps/preview-primitives/src",
+              "packages",
+              "registry",
+              "scripts"
+            ),
+            // The icons page's table of packages, which a builder test holds to Kirana's.
+            "apps/site/content/docs/design-system/icons.md",
+          ],
           output: [],
         },
       },
