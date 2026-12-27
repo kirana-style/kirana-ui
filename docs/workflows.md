@@ -853,7 +853,10 @@ On a framework's other bases (Reka UI, Bits UI, ui-sdk, Kirana Primitives):
   context menu's content stops the release of any button but the primary one
   before its items hear it: a Bits item is chosen by a release over it, and
   the right button's, which follows the press that opened the menu at the
-  pointer, would choose one as the menu opens.
+  pointer, would choose one as the menu opens. A submenu's content passes Bits'
+  `escapeKeydownBehavior="close"`, so Escape closes the innermost submenu open and
+  not the whole menu, as Base UI's does, and gives the focus to the row that opened
+  it, which Bits would leave in the submenu as it closes.
 - **React on ui-sdk** keeps Base UI's API on ui-sdk's parts, which already
   write Base UI's attribute names nearly everywhere (`data-open`,
   `data-starting-style`, `data-checked`), so its `uisdk:` keys in

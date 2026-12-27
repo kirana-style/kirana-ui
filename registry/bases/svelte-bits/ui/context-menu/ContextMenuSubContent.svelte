@@ -38,6 +38,23 @@
   // Base UI's placement, passed to Bits' content, whose sides are physical.
   const direction = useDirection()
   const dir = $derived(direction().dir)
+
+  // Escape closes this submenu alone and gives its row the focus, as Base UI's does. Bits UI's
+  // submenu passes Escape to the menu around it unless told otherwise, and the whole menu closes;
+  // with `escapeKeydownBehavior` "close" the innermost menu open hears it, and Bits closes that
+  // submenu alone. Bits leaves the focus where it was, so focus inside the submenu falls to
+  // `<body>` as it leaves the page and the arrow keys reach no menu: the row that opens it takes
+  // the focus here first, as Bits gives it the focus when the arrow key back closes the submenu.
+  let content = $state<HTMLElement | null>(null)
+  const onEscapeKeydown = (event: KeyboardEvent) => {
+    ;(rest.onEscapeKeydown as ((event: KeyboardEvent) => void) | undefined)?.(
+      event
+    )
+    if (event.defaultPrevented || !content) return
+    content.ownerDocument
+      .querySelector<HTMLElement>(`[aria-controls="${CSS.escape(content.id)}"]`)
+      ?.focus({ preventScroll: true })
+  }
 </script>
 
 <ContextMenu.Portal>
@@ -48,7 +65,10 @@
     {align}
     {alignOffset}
     {dir}
+    escapeKeydownBehavior="close"
     {...rest}
+    bind:ref={content}
+    {onEscapeKeydown}
     sx={[
       popupMotion,
       menuSurface,
