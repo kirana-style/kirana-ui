@@ -1,4 +1,4 @@
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -6,13 +6,13 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/react-base/ui/field"
-import { Input } from "@workspace/registry/bases/react-base/ui/input"
+} from "@workspace/registry/bases/react-kirana/ui/field"
+import { Input } from "@workspace/registry/bases/react-kirana/ui/input"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 

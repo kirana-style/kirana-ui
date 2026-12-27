@@ -16,15 +16,16 @@ const list = css({
 })
 
 /**
- * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives', Kirana Primitives' or ui-sdk's), and the
- * showcase (NG Primitives'); the root lists them. An item that is not there, or fails to load, says
- * so rather than showing the list.
+ * One page per item, as `/preview/angular/<base>/<item>` (NG Primitives', Kirana Primitives' or
+ * ui-sdk's), and the showcase (Kirana Primitives', the default base's); the root lists them. An
+ * item that is not there, or fails to load, says so rather than showing the list.
  */
 const route = location.pathname.match(
   /\/(ng|kirana|uisdk)\/([a-z0-9-]+?)(?:\.html)?\/?$/
 )
 const base = route?.[1] === "kirana" || route?.[1] === "uisdk" ? route[1] : "ng"
 const item = route?.[2]
+const isShowcase = item === "showcase" && base === "kirana"
 
 /**
  * The base's map of items, loaded by the page that names the base: a map holds a loader per item,
@@ -53,7 +54,7 @@ const loadPreviews = (): Promise<{
     <!-- The app's own pages, the home page's showcase and \`/create\`'s charts, each loaded on its
          own page alone: the showcase's cards bring the AI SDK and a dozen components no item page
          needs. -->
-    @if (item === "showcase") {
+    @if (isShowcase) {
       @defer (on immediate) {
         <preview-showcase />
       }
@@ -89,6 +90,7 @@ const loadPreviews = (): Promise<{
 export class App {
   protected readonly item = item
   protected readonly base = base
+  protected readonly isShowcase = isShowcase
   // Loaded only on its own page, as the other previews'.
   protected readonly current = signal<Type<unknown> | null>(null)
   protected readonly failure = signal<string | null>(null)
@@ -96,7 +98,7 @@ export class App {
   protected readonly list = props(list).className
 
   constructor() {
-    if (item === "showcase" || item === "charts") return
+    if (isShowcase || item === "charts") return
     void loadPreviews().then(({ previews }) => this.show(previews))
   }
 
@@ -106,7 +108,8 @@ export class App {
     if (!item) {
       this.names.set([
         ...Object.keys(previews),
-        ...(base === "ng" ? ["showcase", "charts"] : []),
+        ...(base === "ng" ? ["charts"] : []),
+        ...(base === "kirana" ? ["showcase"] : []),
       ])
       return
     }

@@ -11,7 +11,7 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -19,12 +19,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
-} from "@workspace/registry/bases/angular-ng/ui/item"
+} from "@workspace/registry/bases/angular-kirana/ui/item"
 
 const styles = {
   div: css({

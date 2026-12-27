@@ -43,8 +43,9 @@
     setContext<LanguageContext>(key, () => design.current.options.language)
 
   /**
-   * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana Primitives'), the showcase
-   * and `/create`'s charts; anything else lists them.
+   * One page per item, as `/preview/svelte/<base>/<item>` (Ark UI's, Bits UI's, ui-sdk's or Kirana
+   * Primitives'), the showcase on Kirana Primitives and `/create`'s charts; anything else lists
+   * them.
    */
   const route = location.pathname.match(
     /\/(ark|bits|uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/
@@ -54,9 +55,10 @@
     location.pathname.match(/\/(ark|bits|uisdk|kirana)\/?$/)?.[1] ??
     "ark"
   const item = route?.[2]
+  const isShowcase = item === "showcase" && base === "kirana"
   // The base's map, then the page's item from it, loaded only on its own page.
   const previews =
-    item === "showcase" || item === "charts"
+    isShowcase || item === "charts"
       ? undefined
       : (BASES[base] ?? BASES.ark)().then((module) => module.previews)
 
@@ -68,9 +70,10 @@
   })
 </script>
 
-<!-- The app's own pages, the home page's showcase and `/create`'s charts, each loaded on its own
-     page alone: the showcase's cards bring the AI SDK and a dozen components no item page needs. -->
-{#if item === "showcase"}
+<!-- The app's own pages, the home page's showcase (Kirana Primitives', the default base's) and
+     `/create`'s charts, each loaded on its own page alone: the showcase's cards bring the AI SDK
+     and a dozen components no item page needs. -->
+{#if isShowcase}
   {#await import("./Showcase.svelte") then showcase}
     <showcase.default />
   {/await}
@@ -122,7 +125,9 @@
         {#each Object.keys(map) as name (name)}
           <a href={`/preview/svelte/${base}/${name}`}>{name}</a>
         {/each}
-        <a href={`/preview/svelte/${base}/showcase`}>showcase</a>
+        {#if base === "kirana"}
+          <a href={`/preview/svelte/${base}/showcase`}>showcase</a>
+        {/if}
       </nav>
     {/if}
   {/await}

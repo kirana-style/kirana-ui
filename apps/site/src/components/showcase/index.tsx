@@ -4,12 +4,11 @@
  * choice in the customizer shows on them at once.
  *
  * Above it, the framework switch (the docs' shared choice of framework and base, so a component page
- * follows it). Each framework's showcase is its preview app's page, framed
- * (`/preview/<framework>/<base>/showcase`), and the design reaches the frame as it reaches every
- * preview: React's and Vue's are upstream's home, every card and its arrangement, with the cards
- * themselves in the rails beside the grid where upstream draws skeletons
- * (`apps/preview-react/src/showcase.tsx`, `apps/preview-vue/src/Showcase.vue`); every other
- * framework's has the cards it can draw with the components it has so far.
+ * follows it). Each framework's showcase is its preview app's page on the framework's default base,
+ * Kirana Primitives, framed (`/preview/<framework>/kirana/showcase`), and the design reaches the
+ * frame as it reaches every preview: every framework's is upstream's home, every card and its
+ * arrangement, with the cards themselves in the rails beside the grid where upstream draws
+ * skeletons (`apps/preview-react/src/showcase.tsx`, `apps/preview-vue/src/Showcase.vue` …).
  */
 import { useSyncExternalStore } from "react"
 import { css } from "@kirana-style/core"
@@ -31,7 +30,7 @@ import { theme } from "@workspace/registry/core/tokens"
 import { tab, when } from "@workspace/registry/core/states"
 
 import { frameQuery } from "@/lib/page-design"
-import { FRAMEWORKS, defaultOf, frameworkOf } from "@/lib/variants"
+import { frameworkOf } from "@/lib/variants"
 import { pill } from "@workspace/docs-ui/kit/bloom.ts"
 
 const subscribeNever = () => () => {}
@@ -128,7 +127,7 @@ const styles = {
 }
 
 export function Showcase() {
-  // Any of a framework's bases reads as that framework here: its grid is drawn on one of them.
+  // Any of a framework's bases reads as that framework here: its grid is drawn on its default.
   const saved = useSavedCombination()
   const framework =
     SHOWCASE_FRAMEWORKS.find(
@@ -142,13 +141,10 @@ export function Showcase() {
         <Tabs
           value={framework.id}
           onValueChange={(value) => {
-            // The docs follow to the framework's default variant, its Kirana Primitives, as
-            // the docs' own framework menu sends a reader.
-            const variants = FRAMEWORKS.find(
-              (entry) => entry.id === value
-            )?.variants.map(({ id }) => id)
-            const next = variants && defaultOf(variants)
-            if (next) chooseCombination(next)
+            // The docs follow to the combination the grid is drawn on, the framework's default
+            // variant, as the docs' own framework menu sends a reader.
+            const next = SHOWCASE_FRAMEWORKS.find((entry) => entry.id === value)
+            if (next) chooseCombination(next.combination)
           }}
           sx={styles.tabs}
         >

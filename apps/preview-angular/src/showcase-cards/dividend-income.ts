@@ -4,7 +4,7 @@ import { css } from "@kirana-style/core"
 import { radius, theme } from "@workspace/registry/core/tokens"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { IconPlaceholder } from "@workspace/registry/icons/angular"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -12,14 +12,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@workspace/registry/bases/angular-ng/ui/item"
+} from "@workspace/registry/bases/angular-kirana/ui/item"
 
 const styles = {
   button: css({

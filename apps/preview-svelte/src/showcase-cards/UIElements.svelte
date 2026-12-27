@@ -10,15 +10,15 @@
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-  } from "@workspace/registry/bases/svelte-ark/ui/alert-dialog/index.ts"
-  import { Badge } from "@workspace/registry/bases/svelte-ark/ui/badge/index.ts"
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
-  import { ButtonGroup } from "@workspace/registry/bases/svelte-ark/ui/button-group/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/alert-dialog/index.ts"
+  import { Badge } from "@workspace/registry/bases/svelte-kirana/ui/badge/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
+  import { ButtonGroup } from "@workspace/registry/bases/svelte-kirana/ui/button-group/index.ts"
   import {
     Card,
     CardContent,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
-  import { Checkbox } from "@workspace/registry/bases/svelte-ark/ui/checkbox/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
+  import { Checkbox } from "@workspace/registry/bases/svelte-kirana/ui/checkbox/index.ts"
   import {
     DropdownMenu,
     DropdownMenuContent,
@@ -27,23 +27,23 @@
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-  } from "@workspace/registry/bases/svelte-ark/ui/dropdown-menu/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/dropdown-menu/index.ts"
   import {
     Field,
     FieldGroup,
-  } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/field/index.ts"
   import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
     InputGroupText,
-  } from "@workspace/registry/bases/svelte-ark/ui/input-group/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/input-group/index.ts"
   import {
     RadioGroup,
     RadioGroupItem,
-  } from "@workspace/registry/bases/svelte-ark/ui/radio-group/index.ts"
-  import { Switch } from "@workspace/registry/bases/svelte-ark/ui/switch/index.ts"
-  import { Textarea } from "@workspace/registry/bases/svelte-ark/ui/textarea/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/radio-group/index.ts"
+  import { Switch } from "@workspace/registry/bases/svelte-kirana/ui/switch/index.ts"
+  import { Textarea } from "@workspace/registry/bases/svelte-kirana/ui/textarea/index.ts"
   import { axes } from "@workspace/registry/core/axes"
   import { css } from "@kirana-style/core"
   import { breakpoint, space } from "@workspace/registry/core/scales"

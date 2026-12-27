@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import { css } from "@kirana-style/core"
 import { color, space } from "@workspace/registry/core/scales"
 import { radius, theme } from "@workspace/registry/core/tokens"

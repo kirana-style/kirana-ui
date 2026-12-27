@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardContent,
@@ -7,12 +7,12 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Item,
     ItemContent,
     ItemDescription,
-  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/item/index.ts"
   import { css } from "@kirana-style/core"
   import { axes } from "@workspace/registry/core/axes"
   import { font, radius, theme } from "@workspace/registry/core/tokens"

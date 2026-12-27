@@ -1,8 +1,8 @@
 /**
- * The frameworks the showcase switches between, each with the combination its grid is drawn on
- * (`react/base` …) and its mark. Each is its preview app's showcase page,
- * `/preview/<framework>/<base>/showcase`; choosing one saves the framework's default variant, its
- * Kirana Primitives, as the docs' shared choice.
+ * The frameworks the showcase switches between, each with the combination its grid is drawn on,
+ * the framework's default base, Kirana Primitives (`react/kirana` …), and its mark. Each is its
+ * preview app's showcase page, `/preview/<framework>/<base>/showcase`; choosing one saves that
+ * combination as the docs' shared choice.
  */
 import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
 import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
@@ -26,7 +26,7 @@ export const SHOWCASE_FRAMEWORKS: readonly ShowcaseFramework[] = [
   {
     id: "react",
     label: "React",
-    combination: "react/base",
+    combination: "react/kirana",
     full: true,
     icon: {
       title: "React",
@@ -37,28 +37,28 @@ export const SHOWCASE_FRAMEWORKS: readonly ShowcaseFramework[] = [
   {
     id: "vue",
     label: "Vue",
-    combination: "vue/ark",
+    combination: "vue/kirana",
     full: true,
     icon: { title: "Vue", url: "https://vuejs.org", route: vueLogo },
   },
   {
     id: "svelte",
     label: "Svelte",
-    combination: "svelte/ark",
+    combination: "svelte/kirana",
     full: true,
     icon: { title: "Svelte", url: "https://svelte.dev", route: svelteLogo },
   },
   {
     id: "solid",
     label: "Solid",
-    combination: "solid/ark",
+    combination: "solid/kirana",
     full: true,
     icon: { title: "Solid", url: "https://www.solidjs.com", route: solidLogo },
   },
   {
     id: "angular",
     label: "Angular",
-    combination: "angular/ng",
+    combination: "angular/kirana",
     full: true,
     icon: { title: "Angular", url: "https://angular.dev", route: angularLogo },
   },

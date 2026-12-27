@@ -10,7 +10,7 @@ import {
   lineHeight,
   space,
 } from "@workspace/registry/core/scales"
-import { Badge } from "@workspace/registry/bases/angular-ng/ui/badge"
+import { Badge } from "@workspace/registry/bases/angular-kirana/ui/badge"
 import {
   Card,
   CardContent,
@@ -18,9 +18,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
-import { Item, ItemContent } from "@workspace/registry/bases/angular-ng/ui/item"
-import { Separator } from "@workspace/registry/bases/angular-ng/ui/separator"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
+import {
+  Item,
+  ItemContent,
+} from "@workspace/registry/bases/angular-kirana/ui/item"
+import { Separator } from "@workspace/registry/bases/angular-kirana/ui/separator"
 
 const styles = {
   cardTitle: css({

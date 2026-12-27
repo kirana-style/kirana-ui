@@ -1,5 +1,5 @@
 import { IconPlaceholder } from "@workspace/registry/icons/icon-placeholder"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -8,14 +8,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/react-base/ui/field"
-import { Progress } from "@workspace/registry/bases/react-base/ui/progress"
+} from "@workspace/registry/bases/react-kirana/ui/field"
+import { Progress } from "@workspace/registry/bases/react-kirana/ui/progress"
 import {
   Select,
   SelectContent,
@@ -23,8 +23,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/react-base/ui/select"
-import { Textarea } from "@workspace/registry/bases/react-base/ui/textarea"
+} from "@workspace/registry/bases/react-kirana/ui/select"
+import { Textarea } from "@workspace/registry/bases/react-kirana/ui/textarea"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

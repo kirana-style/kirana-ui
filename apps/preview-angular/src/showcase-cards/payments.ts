@@ -11,20 +11,20 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/registry/bases/angular-ng/ui/breadcrumb"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+} from "@workspace/registry/bases/angular-kirana/ui/breadcrumb"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/angular-ng/ui/dropdown-menu"
+} from "@workspace/registry/bases/angular-kirana/ui/dropdown-menu"
 import {
   Item,
   ItemContent,
@@ -32,7 +32,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/angular-ng/ui/item"
+} from "@workspace/registry/bases/angular-kirana/ui/item"
 
 const styles = {
   cardHeader: css({

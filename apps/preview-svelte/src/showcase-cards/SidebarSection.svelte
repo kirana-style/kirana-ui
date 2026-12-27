@@ -3,7 +3,7 @@
   import type { Snippet } from "svelte"
   import type { ClassValue, HTMLAttributes } from "svelte/elements"
 
-  import { Card } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  import { Card } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Sidebar,
     SidebarContent,
@@ -12,7 +12,7 @@
     SidebarGroupLabel,
     SidebarMenu,
     SidebarProvider,
-  } from "@workspace/registry/bases/svelte-ark/ui/sidebar/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/sidebar/index.ts"
   import { css } from "@kirana-style/core"
   import { space } from "@workspace/registry/core/scales"
   import { radius } from "@workspace/registry/core/tokens"

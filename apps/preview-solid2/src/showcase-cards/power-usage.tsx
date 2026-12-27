@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
-import { Separator } from "@workspace/registry/bases/solid-ark/ui/separator.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
+import { Separator } from "@workspace/registry/bases/solid-kirana/ui/separator.tsx"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

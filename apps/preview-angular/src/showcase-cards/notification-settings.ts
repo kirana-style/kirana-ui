@@ -1,7 +1,7 @@
 import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -9,15 +9,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
-import { Checkbox } from "@workspace/registry/bases/angular-ng/ui/checkbox"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/angular-kirana/ui/checkbox"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/angular-ng/ui/field"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
 
 const styles = {
   button: css({

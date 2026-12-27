@@ -2,7 +2,7 @@ import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -10,13 +10,13 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/angular-ng/ui/field"
-import { Input } from "@workspace/registry/bases/angular-ng/ui/input"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
+import { Input } from "@workspace/registry/bases/angular-kirana/ui/input"
 
 const styles = {
   div: css({

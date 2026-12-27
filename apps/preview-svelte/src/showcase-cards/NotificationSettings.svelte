@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardContent,
@@ -7,15 +7,15 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
-  import { Checkbox } from "@workspace/registry/bases/svelte-ark/ui/checkbox/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
+  import { Checkbox } from "@workspace/registry/bases/svelte-kirana/ui/checkbox/index.ts"
   import {
     Field,
     FieldContent,
     FieldDescription,
     FieldGroup,
     FieldLabel,
-  } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/field/index.ts"
   import { css } from "@kirana-style/core"
 
   const styles = {

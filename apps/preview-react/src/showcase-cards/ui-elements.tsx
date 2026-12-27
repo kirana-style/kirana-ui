@@ -9,12 +9,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@workspace/registry/bases/react-base/ui/alert-dialog"
-import { Badge } from "@workspace/registry/bases/react-base/ui/badge"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
-import { ButtonGroup } from "@workspace/registry/bases/react-base/ui/button-group"
-import { Card, CardContent } from "@workspace/registry/bases/react-base/ui/card"
-import { Checkbox } from "@workspace/registry/bases/react-base/ui/checkbox"
+} from "@workspace/registry/bases/react-kirana/ui/alert-dialog"
+import { Badge } from "@workspace/registry/bases/react-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
+import { ButtonGroup } from "@workspace/registry/bases/react-kirana/ui/button-group"
+import {
+  Card,
+  CardContent,
+} from "@workspace/registry/bases/react-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/react-kirana/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,23 +26,23 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/react-base/ui/dropdown-menu"
+} from "@workspace/registry/bases/react-kirana/ui/dropdown-menu"
 import {
   Field,
   FieldGroup,
-} from "@workspace/registry/bases/react-base/ui/field"
+} from "@workspace/registry/bases/react-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/react-base/ui/input-group"
+} from "@workspace/registry/bases/react-kirana/ui/input-group"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@workspace/registry/bases/react-base/ui/radio-group"
-import { Switch } from "@workspace/registry/bases/react-base/ui/switch"
-import { Textarea } from "@workspace/registry/bases/react-base/ui/textarea"
+} from "@workspace/registry/bases/react-kirana/ui/radio-group"
+import { Switch } from "@workspace/registry/bases/react-kirana/ui/switch"
+import { Textarea } from "@workspace/registry/bases/react-kirana/ui/textarea"
 import { axes } from "@workspace/registry/core/axes"
 import { css } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"

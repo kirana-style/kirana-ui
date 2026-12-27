@@ -5,15 +5,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemFooter,
   ItemGroup,
-} from "@workspace/registry/bases/solid-ark/ui/item.tsx"
-import { Progress } from "@workspace/registry/bases/solid-ark/ui/progress.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/item.tsx"
+import { Progress } from "@workspace/registry/bases/solid-kirana/ui/progress.tsx"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { font, theme } from "@workspace/registry/core/tokens"

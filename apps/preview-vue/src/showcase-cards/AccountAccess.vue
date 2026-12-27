@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.vue"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -8,20 +8,20 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/vue-ark/ui/field"
-import { Input } from "@workspace/registry/bases/vue-ark/ui/input"
+} from "@workspace/registry/bases/vue-kirana/ui/field"
+import { Input } from "@workspace/registry/bases/vue-kirana/ui/input"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/vue-ark/ui/item"
+} from "@workspace/registry/bases/vue-kirana/ui/item"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

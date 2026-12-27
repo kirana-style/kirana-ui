@@ -1,6 +1,9 @@
 import { IconPlaceholder } from "@workspace/registry/icons/icon-placeholder"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
-import { Card, CardContent } from "@workspace/registry/bases/react-base/ui/card"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
+import {
+  Card,
+  CardContent,
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -8,7 +11,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/registry/bases/react-base/ui/empty"
+} from "@workspace/registry/bases/react-kirana/ui/empty"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 

@@ -70,11 +70,16 @@ export default defineConfig({
       framework: "vue",
       base: "ark",
       extension: ".vue",
-      extra: ["showcase", "charts"],
+      extra: ["charts"],
     }),
     previewPages({ framework: "vue", base: "reka", extension: ".vue" }),
     previewPages({ framework: "vue", base: "uisdk", extension: ".vue" }),
-    previewPages({ framework: "vue", base: "kirana", extension: ".vue" }),
+    previewPages({
+      framework: "vue",
+      base: "kirana",
+      extension: ".vue",
+      extra: ["showcase"],
+    }),
   ]),
   // The code block demos' text imports `@/components/…`, which the tests' dependency scan reads.
   // `vue-demi` as Vue 3's own exports (`src/vue-demi.ts`), so Vue's unused ones stay out of the frame.

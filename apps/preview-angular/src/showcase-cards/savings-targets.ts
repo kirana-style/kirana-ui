@@ -17,15 +17,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemFooter,
   ItemGroup,
-} from "@workspace/registry/bases/angular-ng/ui/item"
-import { Progress } from "@workspace/registry/bases/angular-ng/ui/progress"
+} from "@workspace/registry/bases/angular-kirana/ui/item"
+import { Progress } from "@workspace/registry/bases/angular-kirana/ui/progress"
 
 const styles = {
   itemGroup: css({

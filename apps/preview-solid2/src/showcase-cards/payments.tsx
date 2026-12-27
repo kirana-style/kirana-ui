@@ -1,5 +1,5 @@
 import { css, props as styleProps } from "@kirana-style/core"
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,20 +7,20 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/registry/bases/solid-ark/ui/breadcrumb.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/breadcrumb.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/solid-ark/ui/dropdown-menu.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/dropdown-menu.tsx"
 import {
   Item,
   ItemContent,
@@ -28,7 +28,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/solid-ark/ui/item.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/item.tsx"
 import { theme } from "@workspace/registry/core/tokens"
 import { space } from "@workspace/registry/core/scales"
 

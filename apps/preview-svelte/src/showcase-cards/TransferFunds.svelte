@@ -1,6 +1,6 @@
 <script lang="ts">
   import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.svelte"
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardAction,
@@ -9,22 +9,22 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Field,
     FieldGroup,
     FieldLabel,
-  } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/field/index.ts"
   import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
     InputGroupText,
-  } from "@workspace/registry/bases/svelte-ark/ui/input-group/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/input-group/index.ts"
   import {
     Item,
     ItemContent,
-  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/item/index.ts"
   import {
     Select,
     SelectContent,
@@ -32,8 +32,8 @@
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } from "@workspace/registry/bases/svelte-ark/ui/select/index.ts"
-  import { Separator } from "@workspace/registry/bases/svelte-ark/ui/separator/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/select/index.ts"
+  import { Separator } from "@workspace/registry/bases/svelte-kirana/ui/separator/index.ts"
   import { css } from "@kirana-style/core"
   import { theme } from "@workspace/registry/core/tokens"
   import {

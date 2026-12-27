@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.vue"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
-import { Card, CardContent } from "@workspace/registry/bases/vue-ark/ui/card"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
+import { Card, CardContent } from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -9,7 +9,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/registry/bases/vue-ark/ui/empty"
+} from "@workspace/registry/bases/vue-kirana/ui/empty"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 

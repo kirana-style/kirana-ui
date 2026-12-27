@@ -3,7 +3,7 @@
   import {
     SidebarMenuButton,
     SidebarMenuItem,
-  } from "@workspace/registry/bases/svelte-ark/ui/sidebar/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/sidebar/index.ts"
   import { css } from "@kirana-style/core"
   import { breakpoint, space } from "@workspace/registry/core/scales"
   import SidebarSection from "./SidebarSection.svelte"

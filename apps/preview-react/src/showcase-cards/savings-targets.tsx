@@ -5,15 +5,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemFooter,
   ItemGroup,
-} from "@workspace/registry/bases/react-base/ui/item"
-import { Progress } from "@workspace/registry/bases/react-base/ui/progress"
+} from "@workspace/registry/bases/react-kirana/ui/item"
+import { Progress } from "@workspace/registry/bases/react-kirana/ui/progress"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { font, theme } from "@workspace/registry/core/tokens"

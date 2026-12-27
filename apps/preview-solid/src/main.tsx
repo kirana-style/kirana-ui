@@ -12,7 +12,7 @@ import { root } from "@workspace/registry/core/root.ts"
 import { space } from "@workspace/registry/core/scales.ts"
 import { IconLibraryContext } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
 import { page } from "@workspace/registry/styles/page.styles.ts"
-import { For, lazy, Show } from "solid-js"
+import { For, lazy } from "solid-js"
 import { render } from "solid-js/web"
 
 import { design, followDesign } from "./design"
@@ -34,22 +34,16 @@ const list = css({
 })
 
 /**
- * One page per item, as `/preview/solid/ark/<item>`, the showcase and `/create`'s charts; anything
- * else lists them. Solid's other bases are on Solid 2, in an app of their own
- * (`apps/preview-solid2`).
+ * One page per item, as `/preview/solid/ark/<item>`, and `/create`'s charts; anything else lists
+ * them. Solid's other bases are on Solid 2, in an app of their own (`apps/preview-solid2`), the
+ * home page's showcase among them, on Kirana Primitives.
  */
 const item = location.pathname.match(/\/ark\/([a-z0-9-]+?)(?:\.html)?\/?$/)?.[1]
 const previews = arkPreviews
 // Loaded only on its own page, as the Svelte preview's.
 const load = item ? previews[item] : undefined
 const Current = load ? lazy(load) : undefined
-/**
- * The app's own pages, the home page's showcase and `/create`'s charts, each loaded on its own page
- * alone: the showcase's cards bring the AI SDK and a dozen components no item page needs.
- */
-const Showcase = lazy(() =>
-  import("./showcase").then((module) => ({ default: module.Showcase }))
-)
+/** The app's own page, `/create`'s charts, loaded on its own page alone. */
 const Charts = lazy(() =>
   import("./charts").then((module) => ({ default: module.Charts }))
 )
@@ -72,23 +66,21 @@ render(
     <IconLibraryContext.Provider value={() => design().system.iconLibrary}>
       {/* A right-to-left demo's language, from `?lang=` and the docs page's selector. */}
       <LanguageContext.Provider value={() => design().options.language}>
-        <Show when={item !== "showcase"} fallback={<Showcase />}>
-          {item === "charts" ? (
-            <Charts />
-          ) : Current ? (
-            <>
-              <Current />
-              <Toaster position="top-center" />
-              <ToastToaster />
-            </>
-          ) : (
-            <nav sx={list}>
-              <For each={[...Object.keys(previews), "showcase"]}>
-                {(name) => <a href={`/preview/solid/ark/${name}`}>{name}</a>}
-              </For>
-            </nav>
-          )}
-        </Show>
+        {item === "charts" ? (
+          <Charts />
+        ) : Current ? (
+          <>
+            <Current />
+            <Toaster position="top-center" />
+            <ToastToaster />
+          </>
+        ) : (
+          <nav sx={list}>
+            <For each={[...Object.keys(previews), "charts"]}>
+              {(name) => <a href={`/preview/solid/ark/${name}`}>{name}</a>}
+            </For>
+          </nav>
+        )}
       </LanguageContext.Provider>
     </IconLibraryContext.Provider>
   ),
