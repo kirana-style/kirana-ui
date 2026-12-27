@@ -13,6 +13,7 @@
  *
  *   bun scripts/install-smoke.ts [<framework>-<base>-<style>[@<skeleton>] …]   # what `vp run install` runs
  *   bun scripts/install-smoke.ts react-base-nova@next-turbopack--turbo--biome    # one skeleton
+ *   bun scripts/install-smoke.ts react-kirana-nova/hugeicons   # the Vite app, with that icon library
  *   bun scripts/install-smoke.ts --shard 2/4      # every fourth of the default list, from the second
  *   bun scripts/install-smoke.ts --matrix --group nuxt   # the matrix's entries of one template
  *   bun scripts/install-smoke.ts --audit --icons hugeicons --all react-kirana-nova
@@ -24,9 +25,10 @@
  *       # Get Code's whole matrix (`scripts/install-matrix.ts`), or the entries the globs match,
  *       # every entry run to its end, each outcome written to the summary
  *
- * A combination may end in `/<icons>` and `/<runner>`: that icon library in the preset, and Get
- * Code's command line for that runner (`npx`, `pnpm dlx`, `yarn dlx`, `bunx --bun`, `vpx`), run as
- * written; without a runner, `bunx`.
+ * An entry may end in `/<icons>` and `/<runner>`, after its skeleton or, with none, after its
+ * combination: that icon library in the preset (over `--icons`), and Get Code's command line for
+ * that runner (`npx`, `pnpm dlx`, `yarn dlx`, `bunx --bun`, `vpx`), run as written; without a
+ * runner, `bunx`.
  *
  * A skeleton is `<template>--<monorepo>--<tooling>` (`r/templates/index.json` lists them); without
  * one, the framework's Vite app alone with ESLint. Needs the site, its registry and the templates
@@ -84,7 +86,7 @@ import {
   signatureOf,
 } from "./install-matrix"
 import { siteStatic } from "../packages/vite-config/site-output.js"
-import { screenshot } from "./install-shot"
+import { asFileName, screenshot } from "./install-shot"
 import type { Outcome } from "./install-matrix"
 
 const ROOT = join(import.meta.dirname, "..")
@@ -537,7 +539,7 @@ const ARGV = process.argv.slice(2)
 const AUDIT_ONLY = flag(ARGV, "--audit")
 /** Every item the base has, not the slice. */
 const ALL_ITEMS = flag(ARGV, "--all")
-/** The design's icon library, where the style's own is not asked for. */
+/** The design's icon library, for every entry that names none (`/<icons>`). */
 const ICONS = option(ARGV, "--icons")
 /** These items alone (comma-separated), in place of the slice. */
 const ITEMS = option(ARGV, "--items")?.split(",")
@@ -580,10 +582,13 @@ function selected(argv: string[]): string[] {
   )
 }
 
-/** An entry asked for: the combination, the skeleton, and its icon library and runner if named. */
+/**
+ * An entry asked for: the combination, the skeleton, and its icon library and runner if named,
+ * which end the entry whether a skeleton is named or not (`react-kirana-nova/hugeicons`).
+ */
 function parse(asked: string) {
-  const [combination = "", rest] = asked.split("@")
-  const [named, ...options] = (rest ?? "").split("/")
+  const [head = "", ...options] = asked.split("/")
+  const [combination = "", named] = head.split("@")
   const [framework, base, style] = combination.split("-") as [
     Framework,
     string,
@@ -672,7 +677,9 @@ async function install(asked: string): Promise<Outcome> {
     `\n== ${combination} ${id} (${preset}${runner ? `, ${runner}` : ""})`
   )
 
-  const folder = mkdtempSync(join(tmpdir(), `kirana-ui-${combination}-`))
+  const folder = mkdtempSync(
+    join(tmpdir(), `kirana-ui-${asFileName(combination)}-`)
+  )
   const choices = {
     ...skeleton,
     base: system.base,

@@ -17,6 +17,14 @@ import { extname, join } from "node:path"
 
 import type { Template } from "../packages/create/src/catalog"
 
+/**
+ * An entry's name as a file's or a folder's: each run of characters a path segment should not hold
+ * (an option's `/`) one `_`. The pictures and `install-smoke.ts`'s project folders are named so.
+ */
+export function asFileName(entry: string): string {
+  return entry.replaceAll(/[^A-Za-z0-9._@-]+/g, "_")
+}
+
 /** A free port, asked of the system and given back. */
 function freePort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -157,7 +165,7 @@ export async function screenshot(
       await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 })
       await page.evaluate(() => document.fonts.ready)
       mkdirSync(directory, { recursive: true })
-      const file = `${name.replaceAll(/[^A-Za-z0-9._@-]+/g, "_")}.png`
+      const file = `${asFileName(name)}.png`
       await page.screenshot({ path: join(directory, file), fullPage: true })
       console.log(`screenshot: ${file}`)
       return file
