@@ -11,6 +11,7 @@ import {
 } from "solid-js"
 import type { JSX } from "@solidjs/web"
 
+import { useLabels } from "../../../lib/solid2/labels-provider"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import {
@@ -104,12 +105,13 @@ function CommandDialog(props: {
     "sx",
     "children"
   )
+  const labels = useLabels("command")
   return (
     <Dialog {...rest}>
       <DialogHeader sx={visuallyHidden}>
-        <DialogTitle>{props.title ?? "Command Palette"}</DialogTitle>
+        <DialogTitle>{props.title ?? labels().title}</DialogTitle>
         <DialogDescription>
-          {props.description ?? "Search for a command to run..."}
+          {props.description ?? labels().description}
         </DialogDescription>
       </DialogHeader>
       <DialogContent
@@ -284,11 +286,12 @@ function CommandList(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
+  const labels = useLabels("command")
   return (
     <CommandPrimitive.List
       data-slot="command-list"
       {...{ "cmdk-list": "" }}
-      aria-label="Suggestions"
+      aria-label={labels().list}
       {...rest}
       {...styleProps(props.class, command.list, props.sx)}
     >

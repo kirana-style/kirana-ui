@@ -25,6 +25,7 @@ import type {
 } from "react-aria-components"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -57,8 +58,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   children,
   open,
   onOpenChange,
@@ -77,6 +78,7 @@ function CommandDialog({
   showCloseButton?: boolean | undefined
   children: React.ReactNode
 }) {
+  const labels = useLabels("command")
   return (
     <Dialog
       {...(open === undefined ? {} : { isOpen: open })}
@@ -87,8 +89,10 @@ function CommandDialog({
       {...props}
     >
       <DialogHeader sx={visuallyHidden}>
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogTitle>{title ?? labels.title}</DialogTitle>
+        <DialogDescription>
+          {description ?? labels.description}
+        </DialogDescription>
       </DialogHeader>
       {children}
     </Dialog>
@@ -128,9 +132,10 @@ function CommandField({
   onValueChange?: ((search: string) => void) | undefined
   sx?: Sx | undefined
 }) {
+  const labels = useLabels("command")
   return (
     <SearchField
-      aria-label={props.placeholder || "Search"}
+      aria-label={props.placeholder || labels.search}
       {...(value === undefined ? {} : { value })}
       {...(onValueChange === undefined ? {} : { onChange: onValueChange })}
       {...styleProps(command.fieldAria)}
@@ -144,10 +149,11 @@ function CommandInput({
   sx,
   ...props
 }: Omit<InputProps, "className" | "style"> & { sx?: Sx | undefined }) {
+  const labels = useLabels("command")
   return (
     <SearchField
       autoFocus
-      aria-label={props.placeholder || "Search"}
+      aria-label={props.placeholder || labels.search}
       data-slot="command-input-wrapper"
       {...styleProps(command.inputWrapper)}
     >

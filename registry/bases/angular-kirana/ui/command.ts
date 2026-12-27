@@ -33,6 +33,7 @@ import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
 import { IconPlaceholder } from "../../../icons/angular"
+import { injectLabels } from "../../../lib/angular/labels-provider"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import {
@@ -137,8 +138,8 @@ class Command {
       (openChange)="openChange.emit(!!$event)"
     >
       <div kuiDialogHeader [sx]="hidden">
-        <h2 kuiDialogTitle>{{ title() }}</h2>
-        <p kuiDialogDescription>{{ description() }}</p>
+        <h2 kuiDialogTitle>{{ title() ?? labels().title }}</h2>
+        <p kuiDialogDescription>{{ description() ?? labels().description }}</p>
       </div>
       <div
         kuiDialogContent
@@ -156,10 +157,11 @@ class CommandDialog {
       value === undefined ? undefined : booleanAttribute(value),
   })
   readonly openChange = output<boolean>()
-  readonly title = input("Command Palette")
-  readonly description = input("Search for a command to run...")
+  readonly title = input<string | undefined>()
+  readonly description = input<string | undefined>()
   readonly showCloseButton = input(false, { transform: booleanAttribute })
   readonly sx = input<SxInput>()
+  protected readonly labels = injectLabels("command")
   protected readonly hidden = visuallyHidden
   protected readonly content = computed(
     () => [command.dialog, this.sx()] as SxInput
@@ -248,7 +250,7 @@ class CommandInput {
   host: {
     "data-slot": "command-list",
     "cmdk-list": "",
-    "aria-label": "Suggestions",
+    "[attr.aria-label]": "ariaLabel() ?? labels().list",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -256,6 +258,11 @@ class CommandInput {
 })
 class CommandList {
   readonly sx = input<SxInput>()
+  /** The list's name, which a screen reader announces: "Suggestions". */
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: "aria-label",
+  })
+  protected readonly labels = injectLabels("command")
   protected readonly part = computed(() => partSx(command.list, this.sx()))
 }
 

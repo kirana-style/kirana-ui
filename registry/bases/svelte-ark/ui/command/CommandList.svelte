@@ -5,6 +5,7 @@
 
   import { ListboxContent } from "@ark-ui/svelte"
 
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { command } from "../../../../styles/command.styles"
 
   let {
@@ -16,6 +17,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("command")
 </script>
 
 <ListboxContent>
@@ -26,7 +29,7 @@
       style={props().style}
       data-slot="command-list"
       {...{ "cmdk-list": "" }}
-      aria-label="Suggestions"
+      aria-label={labels().list}
       {...rest}
       sx={[command.list, className as Sx]}
     >

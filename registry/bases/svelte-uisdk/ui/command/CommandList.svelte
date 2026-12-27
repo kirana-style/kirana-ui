@@ -5,6 +5,7 @@
   import { CommandList } from "@ui-sdk/svelte/command"
 
   import UisdkPart from "../../../../lib/svelte/UisdkPart.svelte"
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { command } from "../../../../styles/command.styles"
 
   let {
@@ -16,6 +17,8 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("command")
 </script>
 
 <UisdkPart
@@ -23,7 +26,7 @@
   slotName="command-list"
   tag="div"
   cmdk-list
-  aria-label="Suggestions"
+  aria-label={labels().list}
   {...rest}
   sx={[command.list, className as Sx]}
 >

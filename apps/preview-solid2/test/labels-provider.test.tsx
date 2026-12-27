@@ -2,17 +2,23 @@
  * The labels provider translates the words a component writes itself, and a part's own prop wins
  * over it, on ui-sdk and on Kirana Primitives (Solid 2): a dialog's close button is named "Close",
  * the provider's `dialog.close` inside one, and its `closeLabel` when it is given one; and so are
- * the words a primitive writes for the registry's parts (a carousel's, a scroller's, a star's).
+ * the words a primitive writes for the registry's parts (a carousel's, a scroller's, a star's), a
+ * command's title, description and list, and the progress and errors the questionnaire's logic
+ * writes.
  */
 import type { JSX } from "@solidjs/web"
 import { describe, expect, it } from "vite-plus/test"
 
 import * as kiranaCarousel from "@workspace/registry/bases/solid-kirana/ui/carousel.tsx"
+import * as kiranaCommand from "@workspace/registry/bases/solid-kirana/ui/command.tsx"
 import * as kiranaDialog from "@workspace/registry/bases/solid-kirana/ui/dialog.tsx"
 import * as kiranaScroller from "@workspace/registry/bases/solid-kirana/ui/message-scroller.tsx"
+import * as kiranaQuestionnaire from "@workspace/registry/bases/solid-kirana/ui/questionnaire.tsx"
 import { Rating as KiranaRating } from "@workspace/registry/bases/solid-kirana/ui/rating.tsx"
+import * as uisdkCommand from "@workspace/registry/bases/solid-uisdk/ui/command.tsx"
 import * as uisdkDialog from "@workspace/registry/bases/solid-uisdk/ui/dialog.tsx"
 import * as uisdkScroller from "@workspace/registry/bases/solid-uisdk/ui/message-scroller.tsx"
+import * as uisdkQuestionnaire from "@workspace/registry/bases/solid-uisdk/ui/questionnaire.tsx"
 import { LabelsProvider } from "@workspace/registry/lib/solid2/labels-provider.tsx"
 
 import { mountView, settle } from "./page"
@@ -216,3 +222,176 @@ describe("kirana's rating", () => {
     expect(errors).toEqual([])
   })
 })
+
+const COMMANDS = { uisdk: uisdkCommand, kirana: kiranaCommand }
+const QUESTIONNAIRES = {
+  uisdk: uisdkQuestionnaire,
+  kirana: kiranaQuestionnaire,
+}
+
+type WordsBase = keyof typeof COMMANDS
+
+/** An open command dialog on `base`, its title, description and list given `own` words. */
+function commandDialog(
+  base: WordsBase,
+  own: { title?: string; description?: string; list?: string } = {}
+) {
+  const { Command, CommandDialog, CommandInput, CommandItem, CommandList } =
+    COMMANDS[base]
+  const { list, ...dialog } = own
+  return (
+    <CommandDialog open {...dialog}>
+      <Command>
+        <CommandInput placeholder="Type a command" />
+        <CommandList {...(list === undefined ? {} : { "aria-label": list })}>
+          <CommandItem value="calendar">Calendar</CommandItem>
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  )
+}
+
+/** A questionnaire on `base` of a required item and an optional one, each with its error. */
+function questionnaire(base: WordsBase) {
+  const {
+    Questionnaire,
+    QuestionnaireChoice,
+    QuestionnaireChoices,
+    QuestionnaireError,
+    QuestionnaireItem,
+    QuestionnaireProgress,
+    QuestionnaireTitle,
+  } = QUESTIONNAIRES[base]
+  const item = (name: string, required: boolean) => (
+    <QuestionnaireItem name={name} required={required}>
+      <QuestionnaireTitle>{name}</QuestionnaireTitle>
+      <QuestionnaireChoices>
+        <QuestionnaireChoice value="yes">Yes</QuestionnaireChoice>
+      </QuestionnaireChoices>
+      <QuestionnaireError />
+    </QuestionnaireItem>
+  )
+  return (
+    <Questionnaire
+      items={[{ name: "runtime", required: true }, { name: "notes" }]}
+    >
+      <QuestionnaireProgress />
+      {item("runtime", true)}
+      {item("notes", false)}
+    </Questionnaire>
+  )
+}
+
+/** What the open command dialog's title and description say, and what its list is named. */
+function commandWords() {
+  const text = (slot: string) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.textContent?.trim()
+  return {
+    title: text("dialog-title"),
+    description: text("dialog-description"),
+    list: document
+      .querySelector('[data-slot="command-list"]')
+      ?.getAttribute("aria-label"),
+  }
+}
+
+/** What the questionnaire's progress says and is named, and each item's error. */
+function questionnaireWords() {
+  const progress = document.querySelector(
+    '[data-slot="questionnaire-progress"]'
+  )
+  return {
+    progress: progress?.textContent?.trim(),
+    progressLabel: progress?.getAttribute("aria-label"),
+    progressValue: progress?.getAttribute("aria-valuetext"),
+    errors: [
+      ...document.querySelectorAll('[data-slot="questionnaire-error"]'),
+    ].map((error) => error.textContent?.trim()),
+  }
+}
+
+const FRENCH = {
+  command: {
+    title: "Palette de commandes",
+    description: "Cherchez une commande à lancer…",
+    list: "Suggestions de commandes",
+  },
+  questionnaire: {
+    progressLabel: "Avancement",
+    progress: (current: number, total: number) =>
+      `Question ${current} sur ${total}`,
+    requiredError: "Choisissez une réponse.",
+    optionalError: "Choisissez une réponse ou passez.",
+  },
+}
+
+describe.each(Object.keys(COMMANDS) as WordsBase[])(
+  "%s's command and questionnaire",
+  (base) => {
+    it("write their words in English without a provider", async () => {
+      const { errors } = await draw(() => (
+        <>
+          {commandDialog(base)}
+          {questionnaire(base)}
+        </>
+      ))
+      await expect.poll(commandWords).toEqual({
+        title: "Command Palette",
+        description: "Search for a command to run...",
+        list: "Suggestions",
+      })
+      expect(questionnaireWords()).toEqual({
+        progress: "Question 1 of 2",
+        progressLabel: "Questionnaire progress",
+        progressValue: "Question 1 of 2",
+        errors: [
+          "Choose an answer to continue.",
+          "Choose an answer or skip this question.",
+        ],
+      })
+      expect(errors).toEqual([])
+    })
+
+    it("write them from the provider", async () => {
+      const { errors } = await draw(() => (
+        <LabelsProvider labels={FRENCH}>
+          {commandDialog(base)}
+          {questionnaire(base)}
+        </LabelsProvider>
+      ))
+      await expect.poll(commandWords).toEqual({
+        title: "Palette de commandes",
+        description: "Cherchez une commande à lancer…",
+        list: "Suggestions de commandes",
+      })
+      expect(questionnaireWords()).toEqual({
+        progress: "Question 1 sur 2",
+        progressLabel: "Avancement",
+        progressValue: "Question 1 sur 2",
+        errors: [
+          "Choisissez une réponse.",
+          "Choisissez une réponse ou passez.",
+        ],
+      })
+      expect(errors).toEqual([])
+    })
+
+    it("write the command's own props over the provider's", async () => {
+      const { errors } = await draw(() => (
+        <LabelsProvider labels={FRENCH}>
+          {commandDialog(base, {
+            title: "Befehle",
+            description: "Suchen Sie einen Befehl",
+            list: "Vorschläge",
+          })}
+        </LabelsProvider>
+      ))
+      await expect.poll(commandWords).toEqual({
+        title: "Befehle",
+        description: "Suchen Sie einen Befehl",
+        list: "Vorschläge",
+      })
+      expect(errors).toEqual([])
+    })
+  }
+)

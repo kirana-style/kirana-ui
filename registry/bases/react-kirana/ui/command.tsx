@@ -6,6 +6,7 @@ import { Command as CommandPrimitive } from "@kirana-ui/react/command"
 import { props as styleProps } from "@kirana-style/core"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -91,8 +92,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   children,
   sx,
   showCloseButton = false,
@@ -104,11 +105,14 @@ function CommandDialog({
   showCloseButton?: boolean | undefined
   children: React.ReactNode
 }) {
+  const labels = useLabels("command")
   return (
     <Dialog {...props}>
       <DialogHeader sx={visuallyHidden}>
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogTitle>{title ?? labels.title}</DialogTitle>
+        <DialogDescription>
+          {description ?? labels.description}
+        </DialogDescription>
       </DialogHeader>
       <DialogContent
         sx={[command.dialog, sx]}
@@ -184,7 +188,7 @@ function CommandInput({
 }
 
 function CommandList({
-  label = "Suggestions",
+  label,
   sx,
   children,
   ...props
@@ -192,11 +196,12 @@ function CommandList({
   /** The list's accessible name. */
   label?: string | undefined
 }) {
+  const labels = useLabels("command")
   return (
     <CommandPrimitive.List
       data-slot="command-list"
       cmdk-list=""
-      aria-label={label}
+      aria-label={label ?? labels.list}
       {...props}
       {...styleProps(command.list, sx)}
     >

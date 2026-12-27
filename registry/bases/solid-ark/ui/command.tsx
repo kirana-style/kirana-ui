@@ -19,6 +19,7 @@ import {
   ListboxRoot,
   createListCollection,
 } from "@ark-ui/solid"
+import { useLabels } from "../../../lib/solid/labels-provider"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
 import {
@@ -183,21 +184,17 @@ function CommandDialog(props: {
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(
-    mergeProps(
-      {
-        title: "Command Palette",
-        description: "Search for a command to run...",
-        showCloseButton: false,
-      } as const,
-      props
-    ),
+    mergeProps({ showCloseButton: false } as const, props),
     ["title", "description", "showCloseButton", "class", "sx", "children"]
   )
+  const labels = useLabels("command")
   return (
     <Dialog {...rest}>
       <DialogHeader sx={visuallyHidden}>
-        <DialogTitle>{local.title}</DialogTitle>
-        <DialogDescription>{local.description}</DialogDescription>
+        <DialogTitle>{local.title ?? labels().title}</DialogTitle>
+        <DialogDescription>
+          {local.description ?? labels().description}
+        </DialogDescription>
       </DialogHeader>
       <DialogContent
         class={local.class}
@@ -437,6 +434,7 @@ function CommandList(props: {
   [attribute: string]: unknown
 }) {
   const [local, rest] = splitProps(props, ["class", "sx", "children"])
+  const labels = useLabels("command")
   return (
     <ListboxContent
       asChild={(childProps) => (
@@ -444,7 +442,7 @@ function CommandList(props: {
           {...childProps()}
           data-slot="command-list"
           {...{ "cmdk-list": "" }}
-          aria-label="Suggestions"
+          aria-label={labels().list}
           {...rest}
           {...styleProps(
             childProps().class,

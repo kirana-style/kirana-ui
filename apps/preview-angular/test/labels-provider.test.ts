@@ -4,7 +4,8 @@
  * inside one (`kuiLabelsProvider` in a template, `provideLabels` in a component's `providers`), and
  * its `closeLabel` when it is given one. The content draws itself in the body, and still reads the
  * provider around the place it is written. On Kirana Primitives, the words the primitive writes
- * itself follow the provider too.
+ * itself follow the provider too, and so do a command's words and a questionnaire's progress and
+ * errors on every base.
  */
 import { describe, expect, it } from "vite-plus/test"
 
@@ -23,7 +24,15 @@ type Base = keyof typeof DIALOGS
 /** `base`'s dialog of that kind open on the page. */
 async function draw(
   base: Base,
-  kind: "plain" | "provided" | "own" | "nested" | "providers"
+  kind:
+    | "plain"
+    | "provided"
+    | "own"
+    | "nested"
+    | "providers"
+    | "words"
+    | "wordsProvided"
+    | "wordsOwn"
 ) {
   const { default: dialogs } = await DIALOGS[base]()
   const { errors } = await mountComponent(dialogs[kind])
@@ -148,3 +157,90 @@ describe("kirana's words the primitive writes", () => {
       .toEqual(["Supprimer photo.png"])
   })
 })
+
+/** What the open command dialog's title and description say, and what its list is named. */
+function commandWords() {
+  const text = (slot: string) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.textContent?.trim()
+  return {
+    title: text("dialog-title"),
+    description: text("dialog-description"),
+    list: document
+      .querySelector('[data-slot="command-list"]')
+      ?.getAttribute("aria-label"),
+  }
+}
+
+/** What the questionnaire's progress says and is named, and each item's error. */
+function questionnaireWords() {
+  const progress = document.querySelector(
+    '[data-slot="questionnaire-progress"]'
+  )
+  return {
+    progress: progress?.textContent?.trim(),
+    progressLabel: progress?.getAttribute("aria-label"),
+    progressValue: progress?.getAttribute("aria-valuetext"),
+    errors: [
+      ...document.querySelectorAll('[data-slot="questionnaire-error"]'),
+    ].map((error) => error.textContent?.trim()),
+  }
+}
+
+describe.each(Object.keys(DIALOGS) as Base[])(
+  "%s's command and questionnaire",
+  (base) => {
+    it("write their words in English without a provider", async () => {
+      await draw(base, "words")
+      await expect.poll(commandWords).toEqual({
+        title: "Command Palette",
+        description: "Search for a command to run...",
+        list: "Suggestions",
+      })
+      await expect.poll(questionnaireWords).toEqual({
+        progress: "Question 1 of 2",
+        progressLabel: "Questionnaire progress",
+        progressValue: "Question 1 of 2",
+        errors: [
+          "Choose an answer to continue.",
+          "Choose an answer or skip this question.",
+        ],
+      })
+    })
+
+    it("write them from the provider", async () => {
+      await draw(base, "wordsProvided")
+      await expect.poll(commandWords).toEqual({
+        title: "Palette de commandes",
+        description: "Cherchez une commande à lancer…",
+        list: "Suggestions de commandes",
+      })
+      await expect.poll(questionnaireWords).toEqual({
+        progress: "Question 1 sur 2",
+        progressLabel: "Avancement",
+        progressValue: "Question 1 sur 2",
+        errors: [
+          "Choisissez une réponse.",
+          "Choisissez une réponse ou passez.",
+        ],
+      })
+    })
+
+    it("write their own inputs over the provider's", async () => {
+      await draw(base, "wordsOwn")
+      await expect.poll(commandWords).toEqual({
+        title: "Befehle",
+        description: "Suchen Sie einen Befehl",
+        list: "Vorschläge",
+      })
+      await expect.poll(questionnaireWords).toEqual({
+        progress: "Question 1 sur 2",
+        progressLabel: "Fortschritt",
+        progressValue: "Frage 1 von 2",
+        errors: [
+          "Choisissez une réponse.",
+          "Choisissez une réponse ou passez.",
+        ],
+      })
+    })
+  }
+)

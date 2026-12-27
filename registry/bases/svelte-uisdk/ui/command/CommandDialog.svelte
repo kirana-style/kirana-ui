@@ -3,6 +3,7 @@
   import type { ClassValue } from "svelte/elements"
   import type { Snippet } from "svelte"
 
+  import { useLabels } from "../../../../lib/svelte/labels-provider"
   import { command } from "../../../../styles/command.styles"
   import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
   import {
@@ -14,8 +15,8 @@
   } from "../dialog"
 
   let {
-    title = "Command Palette",
-    description = "Search for a command to run...",
+    title,
+    description,
     showCloseButton = false,
     class: className,
     children,
@@ -28,15 +29,17 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
+
+  const labels = useLabels("command")
 </script>
 
 <Dialog {...rest}>
   <DialogHeader sx={visuallyHidden}>
     <DialogTitle>
-      {title}
+      {title ?? labels().title}
     </DialogTitle>
     <DialogDescription>
-      {description}
+      {description ?? labels().description}
     </DialogDescription>
   </DialogHeader>
   <DialogContent sx={[command.dialog, className as Sx]} {showCloseButton}>

@@ -700,7 +700,7 @@ It takes every prop the base's input part takes, and these:
 <!-- ::start:only react/aria -->
 
 React Aria's search field is around it, drawn as nothing of its own, which hands it the command's
-keys and attributes. It is named by its placeholder, or "Search".
+keys and attributes. It is named by its placeholder, or by the labels' `command.search`, "Search".
 
 <!-- ::end:only -->
 
@@ -733,3 +733,59 @@ what is typed.
 <!-- ::end:only -->
 
 Every part takes Kirana's `sx` in place of `className`: a style, or an array of them, merged with the part's own.
+
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk -->
+
+### Labels
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/kirana,react/base,react/uisdk -->
+
+The words Command writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part            | Prop          | Default                            | Labels key            |
+| --------------- | ------------- | ---------------------------------- | --------------------- |
+| `CommandDialog` | `title`       | `"Command Palette"`                | `command.title`       |
+| `CommandDialog` | `description` | `"Search for a command to run..."` | `command.description` |
+| `CommandList`   | `label`       | `"Suggestions"`                    | `command.list`        |
+
+<!-- ::end:only -->
+
+<!-- ::start:only react/aria -->
+
+The words Command writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                           | Prop          | Default                            | Labels key            |
+| ------------------------------ | ------------- | ---------------------------------- | --------------------- |
+| `CommandDialog`                | `title`       | `"Command Palette"`                | `command.title`       |
+| `CommandDialog`                | `description` | `"Search for a command to run..."` | `command.description` |
+| `CommandInput`, `CommandField` | `placeholder` | `"Search"`                         | `command.search`      |
+
+The search field is named by its placeholder, or by `command.search` without one. React Aria names the list itself, from its locale.
+
+<!-- ::end:only -->
+
+<!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+The words Command writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part            | Prop          | Default                            | Labels key            |
+| --------------- | ------------- | ---------------------------------- | --------------------- |
+| `CommandDialog` | `title`       | `"Command Palette"`                | `command.title`       |
+| `CommandDialog` | `description` | `"Search for a command to run..."` | `command.description` |
+| `CommandList`   | `aria-label`  | `"Suggestions"`                    | `command.list`        |
+
+<!-- ::end:only -->
+
+<!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
+
+The words Command writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                 | Input         | Default                            | Labels key            |
+| -------------------- | ------------- | ---------------------------------- | --------------------- |
+| `kui-command-dialog` | `title`       | `"Command Palette"`                | `command.title`       |
+| `kui-command-dialog` | `description` | `"Search for a command to run..."` | `command.description` |
+| `kuiCommandList`     | `aria-label`  | `"Suggestions"`                    | `command.list`        |
+
+<!-- ::end:only -->

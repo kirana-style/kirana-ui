@@ -18,6 +18,7 @@ import {
 } from "solid-js"
 
 import { createQuestionnaire } from "../questionnaire"
+import { useLabels } from "./labels-provider"
 import type {
   Questionnaire,
   QuestionnaireChoice,
@@ -49,15 +50,21 @@ function follow<T>(options: () => T, apply: (next: T) => void) {
   createEffect(options, apply, { defer: true })
 }
 
-/** The root's logic, given its props, for `QuestionnaireContext`. */
+/**
+ * The root's logic, given its props, for `QuestionnaireContext`. Its words are the labels
+ * provider's around the root.
+ */
 export function createQuestionnaireRoot(
   options: () => QuestionnaireOptions
 ): QuestionnaireRoot {
-  const questionnaire = createQuestionnaire(untrack(options), (task) =>
-    queueMicrotask(() => {
-      flush()
-      task()
-    })
+  const questionnaire = createQuestionnaire(
+    untrack(options),
+    (task) =>
+      queueMicrotask(() => {
+        flush()
+        task()
+      }),
+    useLabels("questionnaire")
   )
   const [version, setVersion] = createSignal(0, { ownedWrite: true })
   onCleanup(questionnaire.subscribe(() => setVersion((value) => value + 1)))

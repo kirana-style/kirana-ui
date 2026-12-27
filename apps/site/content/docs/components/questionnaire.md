@@ -860,7 +860,7 @@ attributes. Navigation components also accept Button `size` and `variant` props,
 | `fieldset[kuiQuestionnaireItem]` | `name`, `required`, `multiple`, `disabled`, `invalid`                                  | `statusChange` |
 | `label[kuiQuestionnaireChoice]`  | `value`, `checked`, `defaultChecked`, `disabled`                                       | -              |
 | `[kuiQuestionnaireInput]`        | `defaultValue`, `value` (`[(value)]`), `type`, `disabled`, `aria-label`, `placeholder` | `valueChange`  |
-| `[kuiQuestionnaireProgress]`     | -                                                                                      | -              |
+| `[kuiQuestionnaireProgress]`     | `aria-label`, `aria-valuetext`                                                         | -              |
 
 A choice's `change` bubbles from its input to the label, where `(change)` hears it.
 
@@ -874,7 +874,7 @@ Every part takes Kirana's `sx` in place of `className`: a style, or an array of 
 
 <!-- ::end:only -->
 
-<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+<!-- ::start:only react/kirana,react/base,react/aria,react/uisdk -->
 
 The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
@@ -885,18 +885,45 @@ The words Questionnaire writes itself are props, each read from the [labels prov
 | `QuestionnaireNext`     | `children` | `"Next"`     | `questionnaire.next`     |
 | `QuestionnaireSubmit`   | `children` | `"Submit"`   | `questionnaire.submit`   |
 
+The progress's and the errors' words are shadcn/ui's package's, in English, and the labels do not change them: give `QuestionnaireProgress` its `aria-label`, `aria-valuetext` and `children`, and `QuestionnaireError` its `children`.
+
+<!-- ::end:only -->
+
+<!-- ::start:only svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk -->
+
+The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+
+| Part                    | Prop                            | Default                                     | Labels key                    |
+| ----------------------- | ------------------------------- | ------------------------------------------- | ----------------------------- |
+| `QuestionnairePrevious` | `children`                      | `"Previous"`                                | `questionnaire.previous`      |
+| `QuestionnaireSkip`     | `children`                      | `"Skip"`                                    | `questionnaire.skip`          |
+| `QuestionnaireNext`     | `children`                      | `"Next"`                                    | `questionnaire.next`          |
+| `QuestionnaireSubmit`   | `children`                      | `"Submit"`                                  | `questionnaire.submit`        |
+| `QuestionnaireProgress` | `aria-label`                    | `"Questionnaire progress"`                  | `questionnaire.progressLabel` |
+| `QuestionnaireProgress` | `children` and `aria-valuetext` | `` `Question ${current} of ${total}` ``     | `questionnaire.progress`      |
+| `QuestionnaireError`    | `children`, on a required item  | `"Choose an answer to continue."`           | `questionnaire.requiredError` |
+| `QuestionnaireError`    | `children`, on an optional item | `"Choose an answer or skip this question."` | `questionnaire.optionalError` |
+
+`questionnaire.progress` is a function, given the active item's place and the number of items: `` (current, total) => `Question ${current} of ${total}` ``.
+
 <!-- ::end:only -->
 
 <!-- ::start:only vue/kirana,vue/ark,vue/reka,vue/uisdk -->
 
 The words Questionnaire writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                    | Prop             | Default      | Labels key               |
-| ----------------------- | ---------------- | ------------ | ------------------------ |
-| `QuestionnairePrevious` | its default slot | `"Previous"` | `questionnaire.previous` |
-| `QuestionnaireSkip`     | its default slot | `"Skip"`     | `questionnaire.skip`     |
-| `QuestionnaireNext`     | its default slot | `"Next"`     | `questionnaire.next`     |
-| `QuestionnaireSubmit`   | its default slot | `"Submit"`   | `questionnaire.submit`   |
+| Part                    | Prop                                  | Default                                     | Labels key                    |
+| ----------------------- | ------------------------------------- | ------------------------------------------- | ----------------------------- |
+| `QuestionnairePrevious` | its default slot                      | `"Previous"`                                | `questionnaire.previous`      |
+| `QuestionnaireSkip`     | its default slot                      | `"Skip"`                                    | `questionnaire.skip`          |
+| `QuestionnaireNext`     | its default slot                      | `"Next"`                                    | `questionnaire.next`          |
+| `QuestionnaireSubmit`   | its default slot                      | `"Submit"`                                  | `questionnaire.submit`        |
+| `QuestionnaireProgress` | `aria-label`                          | `"Questionnaire progress"`                  | `questionnaire.progressLabel` |
+| `QuestionnaireProgress` | its default slot and `aria-valuetext` | `` `Question ${current} of ${total}` ``     | `questionnaire.progress`      |
+| `QuestionnaireError`    | its default slot, on a required item  | `"Choose an answer to continue."`           | `questionnaire.requiredError` |
+| `QuestionnaireError`    | its default slot, on an optional item | `"Choose an answer or skip this question."` | `questionnaire.optionalError` |
+
+`questionnaire.progress` is a function, given the active item's place and the number of items: `` (current, total) => `Question ${current} of ${total}` ``.
 
 <!-- ::end:only -->
 
@@ -904,11 +931,17 @@ The words Questionnaire writes itself are props, each read from the [labels prov
 
 The words Questionnaire writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                       | Input       | Default      | Labels key               |
-| -------------------------- | ----------- | ------------ | ------------------------ |
-| `kuiQuestionnairePrevious` | its content | `"Previous"` | `questionnaire.previous` |
-| `kuiQuestionnaireSkip`     | its content | `"Skip"`     | `questionnaire.skip`     |
-| `kuiQuestionnaireNext`     | its content | `"Next"`     | `questionnaire.next`     |
-| `kuiQuestionnaireSubmit`   | its content | `"Submit"`   | `questionnaire.submit`   |
+| Part                       | Input                            | Default                                     | Labels key                    |
+| -------------------------- | -------------------------------- | ------------------------------------------- | ----------------------------- |
+| `kuiQuestionnairePrevious` | its content                      | `"Previous"`                                | `questionnaire.previous`      |
+| `kuiQuestionnaireSkip`     | its content                      | `"Skip"`                                    | `questionnaire.skip`          |
+| `kuiQuestionnaireNext`     | its content                      | `"Next"`                                    | `questionnaire.next`          |
+| `kuiQuestionnaireSubmit`   | its content                      | `"Submit"`                                  | `questionnaire.submit`        |
+| `kuiQuestionnaireProgress` | `aria-label`                     | `"Questionnaire progress"`                  | `questionnaire.progressLabel` |
+| `kuiQuestionnaireProgress` | its content and `aria-valuetext` | `` `Question ${current} of ${total}` ``     | `questionnaire.progress`      |
+| `kuiQuestionnaireError`    | its content, on a required item  | `"Choose an answer to continue."`           | `questionnaire.requiredError` |
+| `kuiQuestionnaireError`    | its content, on an optional item | `"Choose an answer or skip this question."` | `questionnaire.optionalError` |
+
+`questionnaire.progress` is a function, given the active item's place and the number of items: `` (current, total) => `Question ${current} of ${total}` ``.
 
 <!-- ::end:only -->

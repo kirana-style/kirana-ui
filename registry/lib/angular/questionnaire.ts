@@ -21,6 +21,7 @@ import {
 import type { Signal } from "@angular/core"
 
 import { createQuestionnaire } from "../questionnaire"
+import { injectLabels } from "./labels-provider"
 import type {
   Questionnaire,
   QuestionnaireAttributes,
@@ -49,7 +50,8 @@ export const QUESTIONNAIRE_CHOICE = new InjectionToken<{
 
 /**
  * The root's logic, in a field initializer. Its props are given once the inputs are set
- * (`follow`), as are an item's and an answer's, which register at once with props of none.
+ * (`follow`), as are an item's and an answer's, which register at once with props of none. Its
+ * words are the labels provider's around the root.
  */
 export function createQuestionnaireRoot(
   options: () => QuestionnaireOptions
@@ -57,12 +59,16 @@ export function createQuestionnaireRoot(
   const injector = inject(Injector)
   const view = inject(DestroyRef)
   const environment = inject(EnvironmentInjector)
-  const questionnaire = createQuestionnaire({}, (task) => {
-    // Nothing waits for a page that is going: the questionnaire's own, or the whole app's, whose
-    // parts unregister as they are destroyed.
-    if (view.destroyed || environment.destroyed) return
-    afterNextRender(task, { injector })
-  })
+  const questionnaire = createQuestionnaire(
+    {},
+    (task) => {
+      // Nothing waits for a page that is going: the questionnaire's own, or the whole app's, whose
+      // parts unregister as they are destroyed.
+      if (view.destroyed || environment.destroyed) return
+      afterNextRender(task, { injector })
+    },
+    injectLabels("questionnaire")
+  )
   const version = signal(0)
   questionnaire.subscribe(() => version.update((value) => value + 1))
   follow(options, (next) => questionnaire.setProps(next))
