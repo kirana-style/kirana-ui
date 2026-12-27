@@ -968,6 +968,9 @@ describe("commands", () => {
     )
     expect(prompt).toContain("pnpm exec kirana-style ui add card")
     expect(prompt).not.toMatch(/\bnpx\b/)
+    // The starter page's `button` is installed already, so the component it adds is not the first.
+    expect(prompt).toContain("beside the `button` that `init` installed")
+    expect(prompt).not.toContain("a first component")
     // The project's own rules are the skeleton's `AGENTS.md`, which the agent reads.
     expect(prompt).toContain("my-app/AGENTS.md")
     // The headless library's skill, on its base alone.
@@ -992,6 +995,7 @@ describe("commands", () => {
       "vp"
     )
     expect(onVitePlus).toContain("vp -C apps/web exec kirana-style ui add card")
+    expect(onVitePlus).toContain("beside the `button` that `init` installed")
     expect(onVitePlus).toContain("`vpr prepush`")
     // The design is the choices' own: a page's preset on another framework would win over the
     // flags, since a preset's code carries its framework and base.

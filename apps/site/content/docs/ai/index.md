@@ -21,8 +21,8 @@ plainly where the third stands.
 ## Build: your agent sets it up
 
 Copy a prompt for your framework and paste it into your coding agent in an empty folder. It runs
-one command, installs the [agent skills](/docs/agent-skills), adds a first component and runs the
-project's checks:
+one command, installs the [agent skills](/docs/agent-skills), adds a component beside the starter
+page's button and runs the project's checks:
 
 <!-- ::copy-prompt -->
 
