@@ -3,10 +3,17 @@
  * keys reach rows that are not drawn, a list opens on its chosen row each time, and far fewer rows
  * are in the page than the list holds.
  */
-import { describe, expect, it } from "vite-plus/test"
+import { beforeAll, describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
 import { mountItem } from "./page"
+
+// The page's font before any list is drawn, as a page that has shown text already has it, whichever
+// test runs first: a transcript whose rows are measured in the fallback font and again once the
+// font arrives ends short of its end, too far from it to follow a reply.
+beforeAll(async () => {
+  await document.fonts.load(`1em ${getComputedStyle(document.body).fontFamily}`)
+})
 
 const highlighted = () =>
   document.querySelector<HTMLElement>('[role="option"][data-highlighted]')
@@ -137,18 +144,20 @@ describe("kirana", () => {
     const viewport = container.querySelector<HTMLElement>(
       '[data-slot="message-scroller-viewport"]'
     )!
-    const fromEnd = () =>
-      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
-    await expect.poll(fromEnd).toBeLessThan(2)
+    /** Whether the row of this index is drawn, has its text, and is within the viewport. */
+    const inView = (index: number) => {
+      const row = viewport.querySelector<HTMLElement>(`[data-index="${index}"]`)
+      if (!row?.textContent) return false
+      const view = viewport.getBoundingClientRect()
+      const own = row.getBoundingClientRect()
+      return own.top >= view.top - 1 && own.bottom <= view.bottom + 1
+    }
+    await expect.poll(() => inView(9_999)).toBe(true)
     expect(viewport.querySelectorAll("[data-index]").length).toBeLessThan(60)
 
+    // The reply, two messages past the end, is followed into view.
     await userEvent.click(page.getByRole("button", { name: "Add a reply" }))
-    await expect
-      .poll(
-        () => viewport.querySelector('[data-index="10001"]')?.textContent ?? ""
-      )
-      .not.toBe("")
-    await expect.poll(fromEnd).toBeLessThan(2)
+    await expect.poll(() => inView(10_001)).toBe(true)
     expect(errors).toEqual([])
   })
 })

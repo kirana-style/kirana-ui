@@ -12,7 +12,9 @@
  * code in backticks. A condition with `styles` is set in those styles alone: the table shows those
  * of the page's style (`DocsConfig.codeStyle`, the design's), which the caption names. `variants`
  * are the recipe options that set it (`variant=outline`). `also` names other components whose style
- * the part takes on, whose own pages list theirs.
+ * the part takes on (one whose style it composes, or one it draws with its caller's `sx`, as a
+ * toast's action is a Button), whose own pages list theirs. The words are
+ * `style-conditions-text.ts`'s, which the site's markdown twin writes too.
  */
 import { css } from "@kirana-style/core"
 
@@ -37,23 +39,14 @@ import {
   spacing,
   theme,
 } from "../tokens.ts"
-
-type Condition = {
-  text: string
-  key?: string
-  styles?: string[]
-  variants?: string[]
-}
-
-type Part = {
-  part: string
-  rows: [properties: string[], conditions: Condition[]][]
-  also?: { name: string; title: string }[]
-}
-
-/** What a plain value in `sx` does to a part's conditional entries, and what to write instead. */
-const INTRO =
-  "Your `sx` replaces only the value a part sets without a condition. Under each condition listed below (a state, an attribute, a breakpoint, the colour mode), the part's own value still applies: to change it there too, write yours under the same condition, or drop the part's entries first with `{ \"*\": null, base: value }`. `kirana-style check` reports a plain value given to a property a part sets only under conditions."
+import {
+  INTRO,
+  alsoEnding,
+  inStyle,
+  optionsText,
+  readParts,
+  titled,
+} from "./style-conditions-text.ts"
 
 /** The style a page is drawn in while the reader has chosen none. */
 const DEFAULT_STYLE = "nova"
@@ -152,20 +145,6 @@ function Prose({ text }: { text: string }) {
   )
 }
 
-/** `variant=outline`, `variant=ghost`, `size=sm` as "variant outline, ghost and size sm". */
-function optionsText(options: readonly string[]) {
-  const groups = new Map<string, string[]>()
-  for (const option of options) {
-    const [group = "", value = ""] = option.split("=")
-    groups.set(group, [...(groups.get(group) ?? []), value])
-  }
-  return [...groups]
-    .map(([group, values]) => `${group} ${values.join(", ")}`)
-    .join(" and ")
-}
-
-const titled = (style: string) => `${style[0]!.toUpperCase()}${style.slice(1)}`
-
 export function StyleConditions({
   guide,
   parts = "",
@@ -178,30 +157,10 @@ export function StyleConditions({
     ? pages.find((page) => page.href === guide.split("#")[0])?.title
     : undefined
   const style = codeStyle ?? DEFAULT_STYLE
-  let list: Part[] = []
-  try {
-    list = JSON.parse(decodeURIComponent(parts)) as Part[]
-  } catch {
-    return null
-  }
+  const list = readParts(parts)
+  if (!list) return null
   // The page's style alone: a condition another style sets is not in this project's module.
-  const shown = list
-    .map((part) => ({
-      ...part,
-      rows: part.rows
-        .map(
-          ([properties, conditions]) =>
-            [
-              properties,
-              conditions.filter(
-                (condition) =>
-                  !condition.styles || condition.styles.includes(style)
-              ),
-            ] as Part["rows"][number]
-        )
-        .filter(([, conditions]) => conditions.length),
-    }))
-    .filter((part) => part.rows.length || part.also?.length)
+  const shown = inStyle(list, style)
   return (
     <div sx={styles.root} data-slot="style-conditions">
       <p sx={styles.intro}>
@@ -239,9 +198,7 @@ export function StyleConditions({
                   {"'s"}
                 </span>
               ))}
-              {rows.length
-                ? " style too, whose page lists its conditions. Below, the ones it adds."
-                : " style, whose page lists its conditions."}
+              {alsoEnding(rows.length > 0)}
             </p>
           ) : null}
           {rows.length ? (

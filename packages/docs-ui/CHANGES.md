@@ -283,9 +283,11 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   short and the recipe options that set it, so an override can be written under the same one or
   the part's entries dropped with `"*": null`. A condition set in some styles alone shows on the
   page of a style that sets it (`DocsConfig.codeStyle`), and the caption names the style. A part
-  that takes on another component's style links that component's section. The paragraph is the
-  component's, not the page's text, so search does not find it on every component's page. The
-  site writes the directive and its data in its content task.
+  that takes on another component's style (composing it, or drawing that component with its
+  caller's `sx`) links that component's section. The paragraph is the component's, not the
+  page's text, so search does not find it on every component's page. Its words, and the rows a
+  style shows, are `markdown/style-conditions-text.ts`'s, which the site's markdown twin writes
+  too. The site writes the directive and its data in its content task.
 - **`::start:primitive-demo`** (`markdown/primitive-demo.tsx`): one card for a primitive's
   example. The component drawn live in a frame; a bar with the framework whose code is read, the
   styling (CSS Modules, Kirana, Tailwind, Raw) and links to the demo's own page and its source;
