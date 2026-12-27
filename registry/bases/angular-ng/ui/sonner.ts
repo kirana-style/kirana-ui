@@ -1,8 +1,10 @@
 import { Component, computed, input } from "@angular/core"
+import { SxDirective } from "@kirana-style/angular"
 import { props } from "@kirana-style/core"
-import { NgxSonnerToaster } from "ngx-sonner"
+import { NgxSonnerToaster, provideSonner } from "ngx-sonner"
 
 import { theme } from "../../../core/tokens"
+import { IconPlaceholder } from "../../../icons/angular"
 import { sonner } from "../../../styles/sonner.styles"
 
 type Position =
@@ -16,26 +18,84 @@ type Position =
 /**
  * Sonner's toaster: `<kui-toaster position="top-center" />` once in the app, and `toast()` from
  * `ngx-sonner` wherever a toast is shown. `ngx-sonner`, Sonner's Angular port, draws Sonner's
- * markup inside an element of its own, and takes the registry's colours and radius as variables;
- * it has no way to give the toasts shadcn/ui's icons, so they keep Sonner's own. It ports
- * Sonner 1, whose toaster sat 32px from the edge; Sonner 2's, React's, sits 24px away.
+ * markup, takes the registry's colours and radius as variables, and each type's icon as a
+ * template, here shadcn/ui's. Its toaster sits 32px from the edge, as Sonner 1's did; Sonner 2's,
+ * React's, sits 24px away, which `provideSonner` sets for the toaster inside this one.
  */
 @Component({
   selector: "kui-toaster",
-  imports: [NgxSonnerToaster],
+  imports: [IconPlaceholder, NgxSonnerToaster, SxDirective],
+  providers: [provideSonner({ offset: "24px" })],
   template: `
     <ngx-sonner-toaster
       [theme]="theme()"
       [position]="position()"
-      offset="24px"
       [class]="toasterClass"
       [style]="style()"
-    />
+    >
+      <ng-template #successIcon>
+        <svg
+          iconPlaceholder
+          lucide="CircleCheckIcon"
+          tabler="IconCircleCheck"
+          hugeicons="CheckmarkCircle02Icon"
+          phosphor="CheckCircleIcon"
+          remixicon="RiCheckboxCircleLine"
+          [sx]="icon"
+        ></svg>
+      </ng-template>
+      <ng-template #infoIcon>
+        <svg
+          iconPlaceholder
+          lucide="InfoIcon"
+          tabler="IconInfoCircle"
+          hugeicons="InformationCircleIcon"
+          phosphor="InfoIcon"
+          remixicon="RiInformationLine"
+          [sx]="icon"
+        ></svg>
+      </ng-template>
+      <ng-template #warningIcon>
+        <svg
+          iconPlaceholder
+          lucide="TriangleAlertIcon"
+          tabler="IconAlertTriangle"
+          hugeicons="Alert02Icon"
+          phosphor="WarningIcon"
+          remixicon="RiErrorWarningLine"
+          [sx]="icon"
+        ></svg>
+      </ng-template>
+      <ng-template #errorIcon>
+        <svg
+          iconPlaceholder
+          lucide="OctagonXIcon"
+          tabler="IconAlertOctagon"
+          hugeicons="MultiplicationSignCircleIcon"
+          phosphor="XCircleIcon"
+          remixicon="RiCloseCircleLine"
+          [sx]="icon"
+        ></svg>
+      </ng-template>
+      <ng-template #loadingIcon>
+        <svg
+          iconPlaceholder
+          lucide="Loader2Icon"
+          tabler="IconLoader"
+          hugeicons="Loading03Icon"
+          phosphor="SpinnerIcon"
+          remixicon="RiLoaderLine"
+          [sx]="loading"
+        ></svg>
+      </ng-template>
+    </ngx-sonner-toaster>
   `,
 })
 class Toaster {
   readonly theme = input<"light" | "dark" | "system">("system")
   readonly position = input<Position>("bottom-right")
+  protected readonly icon = sonner.icon
+  protected readonly loading = sonner.loading
   protected readonly toasterClass = props(sonner.toaster).className ?? ""
   protected readonly style = computed(() => ({
     "--normal-bg": theme.popover,
