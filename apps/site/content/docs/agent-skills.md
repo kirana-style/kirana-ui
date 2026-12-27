@@ -121,13 +121,13 @@ assistants read their servers from a file in the project, such as Claude Code's 
 }
 ```
 
-| Tool              | What it gives                                                            |
-| ----------------- | ------------------------------------------------------------------------ |
-| `list_registries` | The project's registries, with its framework, base and icon library      |
-| `search_items`    | The items whose name, title or description holds every word asked for    |
-| `view_items`      | What an item is and what installing it brings                            |
-| `get_item_files`  | An item's files with their content, for a framework and base             |
-| `get_add_command` | The command that installs items here, with the project's package manager |
+| Tool              | What it gives                                                                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_registries` | The project's registries, with its framework, base and icon library                                                                                                             |
+| `search_items`    | The items whose name, title or description holds every word asked for (every item for an empty query), kept to the project's framework and base unless the call asks for others |
+| `view_items`      | What an item is and what installing it brings                                                                                                                                   |
+| `get_item_files`  | An item's files with their content, for a framework and base                                                                                                                    |
+| `get_add_command` | The command that installs items here, with the project's package manager                                                                                                        |
 
 It installs nothing by itself: the assistant runs the command `get_add_command` gives.
 

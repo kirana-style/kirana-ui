@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vite-plus/test"
 
+import { LABELS, withLabels } from "./labels"
 import { createQuestionnaire } from "./questionnaire"
 import type {
   QuestionnaireAttributes,
   QuestionnaireChoice,
   QuestionnaireInput,
   QuestionnaireItem,
+  QuestionnaireLabels,
   QuestionnaireOptions,
 } from "./questionnaire"
 
@@ -463,5 +465,89 @@ describe("the form", () => {
     expect(
       built.signals!.choices.map(({ choice }) => choice.state().checked)
     ).toEqual([false, true])
+  })
+})
+
+describe("its words", () => {
+  /** A questionnaire of a required item and an optional one, its words read from `labels`. */
+  function twoItems(labels?: () => QuestionnaireLabels) {
+    const questionnaire = createQuestionnaire(
+      { items: [{ name: "runtime", required: true }, { name: "notes" }] },
+      (task) => setTimeout(task),
+      labels
+    )
+    const required = questionnaire.addItem({ name: "runtime", required: true })
+    const optional = questionnaire.addItem({ name: "notes" })
+    return { questionnaire, required, optional }
+  }
+
+  it("writes upstream's English without labels", () => {
+    const { questionnaire, required, optional } = twoItems()
+    expect(questionnaire.progress()).toMatchObject({
+      label: "Question 1 of 2",
+      attributes: {
+        "aria-label": "Questionnaire progress",
+        "aria-valuetext": "Question 1 of 2",
+      },
+    })
+    expect(required.error("e").message).toBe("Choose an answer to continue.")
+    expect(optional.error("e").message).toBe(
+      "Choose an answer or skip this question."
+    )
+  })
+
+  it("writes the labels it is given", () => {
+    const french = withLabels(LABELS, {
+      questionnaire: {
+        progressLabel: "Progression du questionnaire",
+        progress: (current, total) => `Question ${current} sur ${total}`,
+        requiredError: "Choisissez une réponse pour continuer.",
+        optionalError: "Choisissez une réponse ou passez cette question.",
+      },
+    }).questionnaire
+    const { questionnaire, required, optional } = twoItems(() => french)
+    expect(questionnaire.progress()).toMatchObject({
+      label: "Question 1 sur 2",
+      attributes: {
+        "aria-label": "Progression du questionnaire",
+        "aria-valuetext": "Question 1 sur 2",
+      },
+    })
+    expect(required.error("e").message).toBe(
+      "Choisissez une réponse pour continuer."
+    )
+    expect(optional.error("e").message).toBe(
+      "Choisissez une réponse ou passez cette question."
+    )
+  })
+
+  it("reads its labels again each time, so it follows labels that change", () => {
+    let labels: QuestionnaireLabels = LABELS.questionnaire
+    const { questionnaire, required } = twoItems(() => labels)
+    expect(questionnaire.progress().label).toBe("Question 1 of 2")
+    labels = withLabels(LABELS, {
+      questionnaire: {
+        progress: (current, total) => `Frage ${current} von ${total}`,
+        requiredError: "Wählen Sie eine Antwort, um fortzufahren.",
+      },
+    }).questionnaire
+    expect(questionnaire.progress().label).toBe("Frage 1 von 2")
+    expect(questionnaire.progress().attributes["aria-label"]).toBe(
+      "Questionnaire progress"
+    )
+    expect(required.error("e").message).toBe(
+      "Wählen Sie eine Antwort, um fortzufahren."
+    )
+  })
+
+  it("leaves the progress out while there is no item", () => {
+    const questionnaire = createQuestionnaire({}, (task) => setTimeout(task))
+    expect(questionnaire.progress()).toMatchObject({
+      label: undefined,
+      attributes: {
+        "aria-label": "Questionnaire progress",
+        "aria-valuetext": undefined,
+      },
+    })
   })
 })

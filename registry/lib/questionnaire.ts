@@ -16,7 +16,12 @@
  * reads their checked state and value, orders them by their place in the page, focuses them and
  * clicks a choice for its shortcut, as the browser's own controls do. It reads no global of the
  * DOM's, so it runs where there is none.
+ *
+ * The words it writes (the progress bar's, an item's error) are the `questionnaire` labels, which
+ * a binding gives from its framework's labels provider: the English of `labels.ts` without one.
  */
+import { LABELS } from "./labels"
+import type { Labels } from "./labels"
 
 export type QuestionnaireItemStatus = "unanswered" | "answered" | "skipped"
 export type QuestionnaireShortcutMode = "letters" | "numbers"
@@ -144,6 +149,9 @@ export type QuestionnaireAttributes = Record<
 
 /** Runs a task once the page shows the change just made. */
 export type QuestionnaireSchedule = (task: () => void) => void
+
+/** The words a questionnaire writes itself, its group of the labels. */
+export type QuestionnaireLabels = Labels["questionnaire"]
 
 type Answer = {
   id: string
@@ -279,10 +287,7 @@ export type Questionnaire = {
   reset: (event: Event) => void
 }
 
-// The attributes' wording and the keys, as upstream's.
-const PROGRESS_LABEL = "Questionnaire progress"
-const REQUIRED_ERROR = "Choose an answer to continue."
-const OPTIONAL_ERROR = "Choose an answer or skip this question."
+// The keys that confirm an answer, as upstream's.
 const CONFIRM_KEYS = "Meta+Enter Control+Enter"
 
 let lastId = 0
@@ -420,10 +425,14 @@ const presence = (name: string, other: string) => (value: boolean) => ({
 })
 const checkedAttributes = presence("checked", "unchecked")
 
-/** A questionnaire's logic: its items, answers and active item. */
+/**
+ * A questionnaire's logic: its items, answers and active item. `labels` is called each time the
+ * progress or an error is read, so a binding's reactive read follows a provider whose labels change.
+ */
 export function createQuestionnaire(
   initial: QuestionnaireOptions,
-  schedule: QuestionnaireSchedule = queueMicrotask
+  schedule: QuestionnaireSchedule = queueMicrotask,
+  labels: () => QuestionnaireLabels = () => LABELS.questionnaire
 ): Questionnaire {
   let options = initial
   let collection = collectionOf(options.items)
@@ -1045,7 +1054,9 @@ export function createQuestionnaire(
             id,
             role: invalid ? "alert" : undefined,
           },
-          message: item.required ? REQUIRED_ERROR : OPTIONAL_ERROR,
+          message: item.required
+            ? labels().requiredError
+            : labels().optionalError,
         }
       },
       choicesAttributes: () => dataAttributes({ shortcuts: shortcuts() }),
@@ -1270,13 +1281,14 @@ export function createQuestionnaire(
     },
     progress() {
       const state = rootState()
+      const words = labels()
       const label = state.total
-        ? `Question ${state.current} of ${state.total}`
+        ? words.progress(state.current, state.total)
         : undefined
       return {
         attributes: {
           ...dataAttributes(state),
-          "aria-label": PROGRESS_LABEL,
+          "aria-label": words.progressLabel,
           "aria-live": "polite",
           "aria-valuemax": state.total || undefined,
           "aria-valuemin": state.total ? 1 : undefined,

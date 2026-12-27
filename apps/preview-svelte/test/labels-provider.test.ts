@@ -2,7 +2,8 @@
  * The labels provider translates the words a component writes itself, and a part's own prop wins
  * over it, on every base: a dialog's close button is named "Close", the provider's `dialog.close`
  * inside one, and its `closeLabel` when it is given one. On Kirana Primitives' base, the words the
- * primitives write for assistive technology follow it too.
+ * primitives write for assistive technology follow it too. So do a command's title, description
+ * and list, and the progress and errors the questionnaire's logic writes, on every base.
  */
 import { flushSync, mount, unmount } from "svelte"
 import type { Component } from "svelte"
@@ -11,6 +12,7 @@ import { describe, expect, it, onTestFinished } from "vite-plus/test"
 import type { LabelOverrides } from "@workspace/registry/lib/labels.ts"
 import { watchPage } from "@workspace/vite-config/browser-page"
 
+import LabelsCommandQuestionnaire from "./LabelsCommandQuestionnaire.svelte"
 import LabelsDialog from "./LabelsDialog.svelte"
 import LabelsKirana from "./LabelsKirana.svelte"
 import { settle } from "./page"
@@ -140,3 +142,141 @@ describe("kirana's carousel, message scroller and rating", () => {
     expect(errors).toEqual([])
   })
 })
+
+const COMMANDS = {
+  ark: () => import("@workspace/registry/bases/svelte-ark/ui/command/index.ts"),
+  bits: () =>
+    import("@workspace/registry/bases/svelte-bits/ui/command/index.ts"),
+  uisdk: () =>
+    import("@workspace/registry/bases/svelte-uisdk/ui/command/index.ts"),
+  kirana: () =>
+    import("@workspace/registry/bases/svelte-kirana/ui/command/index.ts"),
+}
+
+const QUESTIONNAIRES = {
+  ark: () =>
+    import("@workspace/registry/bases/svelte-ark/ui/questionnaire/index.ts"),
+  bits: () =>
+    import("@workspace/registry/bases/svelte-bits/ui/questionnaire/index.ts"),
+  uisdk: () =>
+    import("@workspace/registry/bases/svelte-uisdk/ui/questionnaire/index.ts"),
+  kirana: () =>
+    import("@workspace/registry/bases/svelte-kirana/ui/questionnaire/index.ts"),
+}
+
+/**
+ * An open command dialog and a questionnaire on `base`, inside a provider of `labels` when given,
+ * the dialog and its list given their own words when they are set.
+ */
+async function drawWords(
+  base: Base,
+  props: {
+    labels?: LabelOverrides | undefined
+    title?: string | undefined
+    description?: string | undefined
+    list?: string | undefined
+  } = {}
+) {
+  const [command, questionnaire] = await Promise.all([
+    COMMANDS[base](),
+    QUESTIONNAIRES[base](),
+  ])
+  return show(LabelsCommandQuestionnaire, { command, questionnaire, ...props })
+}
+
+/** What the open command dialog's title and description say, and what its list is named. */
+function commandWords() {
+  const text = (slot: string) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.textContent?.trim()
+  return {
+    title: text("dialog-title"),
+    description: text("dialog-description"),
+    list: attribute("command-list", "aria-label"),
+  }
+}
+
+/** What the questionnaire's progress says and is named, and each item's error. */
+function questionnaireWords() {
+  return {
+    progress: document
+      .querySelector('[data-slot="questionnaire-progress"]')
+      ?.textContent?.trim(),
+    progressLabel: attribute("questionnaire-progress", "aria-label"),
+    progressValue: attribute("questionnaire-progress", "aria-valuetext"),
+    errors: [
+      ...document.querySelectorAll('[data-slot="questionnaire-error"]'),
+    ].map((error) => error.textContent?.trim()),
+  }
+}
+
+const FRENCH: LabelOverrides = {
+  command: {
+    title: "Palette de commandes",
+    description: "Cherchez une commande à lancer…",
+    list: "Suggestions de commandes",
+  },
+  questionnaire: {
+    progressLabel: "Avancement",
+    progress: (current, total) => `Question ${current} sur ${total}`,
+    requiredError: "Choisissez une réponse.",
+    optionalError: "Choisissez une réponse ou passez.",
+  },
+}
+
+describe.each(Object.keys(COMMANDS) as Base[])(
+  "%s's command and questionnaire",
+  (base) => {
+    it("write their words in English without a provider", async () => {
+      const { errors } = await drawWords(base)
+      await expect.poll(commandWords).toEqual({
+        title: "Command Palette",
+        description: "Search for a command to run...",
+        list: "Suggestions",
+      })
+      expect(questionnaireWords()).toEqual({
+        progress: "Question 1 of 2",
+        progressLabel: "Questionnaire progress",
+        progressValue: "Question 1 of 2",
+        errors: [
+          "Choose an answer to continue.",
+          "Choose an answer or skip this question.",
+        ],
+      })
+      expect(errors).toEqual([])
+    })
+
+    it("write them from the provider", async () => {
+      const { errors } = await drawWords(base, { labels: FRENCH })
+      await expect.poll(commandWords).toEqual({
+        title: "Palette de commandes",
+        description: "Cherchez une commande à lancer…",
+        list: "Suggestions de commandes",
+      })
+      expect(questionnaireWords()).toEqual({
+        progress: "Question 1 sur 2",
+        progressLabel: "Avancement",
+        progressValue: "Question 1 sur 2",
+        errors: [
+          "Choisissez une réponse.",
+          "Choisissez une réponse ou passez.",
+        ],
+      })
+      expect(errors).toEqual([])
+    })
+
+    it("write the command's own props over the provider's", async () => {
+      const { errors } = await drawWords(base, {
+        labels: FRENCH,
+        title: "Befehle",
+        description: "Suchen Sie einen Befehl",
+        list: "Vorschläge",
+      })
+      await expect.poll(commandWords).toEqual({
+        title: "Befehle",
+        description: "Suchen Sie einen Befehl",
+        list: "Vorschläge",
+      })
+      expect(errors).toEqual([])
+    })
+  }
+)

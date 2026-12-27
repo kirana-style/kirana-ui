@@ -21,8 +21,8 @@ keywords:
 A few words come with the components. Most are names a screen reader announces: "Close" for a
 dialog's close button, "Toggle Sidebar" for the sidebar's trigger, "Loading" for a spinner,
 "More pages" for a pagination's ellipsis. A few are shown: the "Previous" and "Next" of a
-pagination's links, a questionnaire's "Skip" and "Submit". They are in English, in shadcn/ui's
-words.
+pagination's links, a questionnaire's "Skip" and "Submit", its "Question 1 of 3" and its errors.
+They are in English, in shadcn/ui's words.
 
 Each one is a prop of the part that writes it (an input on Angular), so a page can change one
 where it uses the part:
@@ -232,48 +232,54 @@ is given the file's name, `tour.progress` the step and the number of steps.
 
 ## The strings
 
-| Key                             | Default                          | Part and prop                                               |
-| ------------------------------- | -------------------------------- | ----------------------------------------------------------- |
-| `breadcrumb.label`              | `"breadcrumb"`                   | `Breadcrumb`'s `label`, the navigation landmark's name      |
-| `breadcrumb.more`               | `"More"`                         | `BreadcrumbEllipsis`'s `label`                              |
-| `carousel.carousel`             | `"carousel"`                     | `Carousel`'s `aria-roledescription`                         |
-| `carousel.slide`                | `"slide"`                        | `CarouselItem`'s `aria-roledescription`                     |
-| `carousel.previous`             | `"Previous slide"`               | `CarouselPrevious`'s `label`                                |
-| `carousel.next`                 | `"Next slide"`                   | `CarouselNext`'s `label`                                    |
-| `codeBlock.copy`                | `"Copy"`                         | `CodeBlockCopyButton`'s `copyLabel`                         |
-| `codeBlock.copied`              | `"Copied"`                       | `CodeBlockCopyButton`'s `copiedLabel`                       |
-| `combobox.clear`                | `"Clear"`                        | `ComboboxClear`'s `label`                                   |
-| `dialog.close`                  | `"Close"`                        | `DialogContent`'s and `DialogFooter`'s `closeLabel`         |
-| `jsonRender.carousel`           | `"Cards"`                        | Generative UI's `Carousel`, its name                        |
-| `jsonRender.selectPlaceholder`  | `"Select…"`                      | Generative UI's `Select`, when its spec has no placeholder  |
-| `messageScroller.label`         | `"Messages"`                     | `MessageScrollerViewport`'s `aria-label`, the region's name |
-| `messageScroller.scrollToEnd`   | `"Scroll to end"`                | `MessageScrollerButton`'s `label`, `direction="end"`        |
-| `messageScroller.scrollToStart` | `"Scroll to start"`              | `MessageScrollerButton`'s `label`, `direction="start"`      |
-| `pagination.label`              | `"pagination"`                   | `Pagination`'s `label`, the navigation landmark's name      |
-| `pagination.previous`           | `"Previous"`                     | `PaginationPrevious`'s `text`                               |
-| `pagination.previousLabel`      | `"Go to previous page"`          | `PaginationPrevious`'s `label`                              |
-| `pagination.next`               | `"Next"`                         | `PaginationNext`'s `text`                                   |
-| `pagination.nextLabel`          | `"Go to next page"`              | `PaginationNext`'s `label`                                  |
-| `pagination.more`               | `"More pages"`                   | `PaginationEllipsis`'s `label`                              |
-| `questionnaire.previous`        | `"Previous"`                     | `QuestionnairePrevious`'s `children`                        |
-| `questionnaire.skip`            | `"Skip"`                         | `QuestionnaireSkip`'s `children`                            |
-| `questionnaire.next`            | `"Next"`                         | `QuestionnaireNext`'s `children`                            |
-| `questionnaire.submit`          | `"Submit"`                       | `QuestionnaireSubmit`'s `children`                          |
-| `sheet.close`                   | `"Close"`                        | `SheetContent`'s `closeLabel`                               |
-| `sidebar.mobileTitle`           | `"Sidebar"`                      | `Sidebar`'s `mobileTitle`, the sheet's on a narrow screen   |
-| `sidebar.mobileDescription`     | `"Displays the mobile sidebar."` | `Sidebar`'s `mobileDescription`                             |
-| `sidebar.toggle`                | `"Toggle Sidebar"`               | `SidebarTrigger`'s and `SidebarRail`'s `label`              |
-| `spinner.label`                 | `"Loading"`                      | `Spinner`'s `label`                                         |
-| `toast.close`                   | `"Close toast"`                  | `ToastClose`'s `label`                                      |
-| `toast.label`                   | `"Notifications"`                | The toaster's `label`, the toasts' region's name            |
+| Key                             | Default                            | Part and prop                                                  |
+| ------------------------------- | ---------------------------------- | -------------------------------------------------------------- |
+| `breadcrumb.label`              | `"breadcrumb"`                     | `Breadcrumb`'s `label`, the navigation landmark's name         |
+| `breadcrumb.more`               | `"More"`                           | `BreadcrumbEllipsis`'s `label`                                 |
+| `carousel.carousel`             | `"carousel"`                       | `Carousel`'s `aria-roledescription`                            |
+| `carousel.slide`                | `"slide"`                          | `CarouselItem`'s `aria-roledescription`                        |
+| `carousel.previous`             | `"Previous slide"`                 | `CarouselPrevious`'s `label`                                   |
+| `carousel.next`                 | `"Next slide"`                     | `CarouselNext`'s `label`                                       |
+| `codeBlock.copy`                | `"Copy"`                           | `CodeBlockCopyButton`'s `copyLabel`                            |
+| `codeBlock.copied`              | `"Copied"`                         | `CodeBlockCopyButton`'s `copiedLabel`                          |
+| `combobox.clear`                | `"Clear"`                          | `ComboboxClear`'s `label`                                      |
+| `command.title`                 | `"Command Palette"`                | `CommandDialog`'s `title`                                      |
+| `command.description`           | `"Search for a command to run..."` | `CommandDialog`'s `description`                                |
+| `command.list`                  | `"Suggestions"`                    | `CommandList`'s `label`, the list's name                       |
+| `command.search`                | `"Search"`                         | The search field's name on React Aria, without a `placeholder` |
+| `dialog.close`                  | `"Close"`                          | `DialogContent`'s and `DialogFooter`'s `closeLabel`            |
+| `jsonRender.carousel`           | `"Cards"`                          | Generative UI's `Carousel`, its name                           |
+| `jsonRender.selectPlaceholder`  | `"Select…"`                        | Generative UI's `Select`, when its spec has no placeholder     |
+| `messageScroller.label`         | `"Messages"`                       | `MessageScrollerViewport`'s `aria-label`, the region's name    |
+| `messageScroller.scrollToEnd`   | `"Scroll to end"`                  | `MessageScrollerButton`'s `label`, `direction="end"`           |
+| `messageScroller.scrollToStart` | `"Scroll to start"`                | `MessageScrollerButton`'s `label`, `direction="start"`         |
+| `pagination.label`              | `"pagination"`                     | `Pagination`'s `label`, the navigation landmark's name         |
+| `pagination.previous`           | `"Previous"`                       | `PaginationPrevious`'s `text`                                  |
+| `pagination.previousLabel`      | `"Go to previous page"`            | `PaginationPrevious`'s `label`                                 |
+| `pagination.next`               | `"Next"`                           | `PaginationNext`'s `text`                                      |
+| `pagination.nextLabel`          | `"Go to next page"`                | `PaginationNext`'s `label`                                     |
+| `pagination.more`               | `"More pages"`                     | `PaginationEllipsis`'s `label`                                 |
+| `questionnaire.previous`        | `"Previous"`                       | `QuestionnairePrevious`'s `children`                           |
+| `questionnaire.skip`            | `"Skip"`                           | `QuestionnaireSkip`'s `children`                               |
+| `questionnaire.next`            | `"Next"`                           | `QuestionnaireNext`'s `children`                               |
+| `questionnaire.submit`          | `"Submit"`                         | `QuestionnaireSubmit`'s `children`                             |
+| `sheet.close`                   | `"Close"`                          | `SheetContent`'s `closeLabel`                                  |
+| `sidebar.mobileTitle`           | `"Sidebar"`                        | `Sidebar`'s `mobileTitle`, the sheet's on a narrow screen      |
+| `sidebar.mobileDescription`     | `"Displays the mobile sidebar."`   | `Sidebar`'s `mobileDescription`                                |
+| `sidebar.toggle`                | `"Toggle Sidebar"`                 | `SidebarTrigger`'s and `SidebarRail`'s `label`                 |
+| `spinner.label`                 | `"Loading"`                        | `Spinner`'s `label`                                            |
+| `toast.close`                   | `"Close toast"`                    | `ToastClose`'s `label`                                         |
+| `toast.label`                   | `"Notifications"`                  | The toaster's `label`, the toasts' region's name               |
 
 The parts and props are React's names, and the other frameworks' are the same, but for these:
 
 | Where                                           | What differs                                                                                                                                                                  |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | React Aria                                      | The dialog's `closeLabel` is on `Dialog`, the part that holds its close button there                                                                                          |
+| React Aria                                      | `command.list` is not read: React Aria names the command's list itself, from its locale                                                                                       |
 | Vue                                             | A prop is written as Vue writes one, `close-label`, and a button's words are its default slot where React's are its `children`                                                |
 | Vue, Svelte, Solid and Angular                  | `toast.close` is `Toaster`'s `closeLabel` (`kui-toast-toaster` on Angular): the toaster draws each toast's close button                                                       |
+| Vue, Svelte, Solid and Angular                  | `command.list` is `CommandList`'s `aria-label` (`kuiCommandList`'s on Angular)                                                                                                |
 | Angular                                         | A part is named by its selector (`kuiDialogContent`) and a prop is an input; the combobox's clear button is drawn by `kuiComboboxInput` and named by its `clearLabel`         |
 | Kirana Primitives, and Angular on NG Primitives | `toast.label` is `Toaster`'s `label` (an input on Angular), the name of the region that holds the toasts; on the other bases the headless library names it itself, in English |
 
@@ -293,6 +299,21 @@ react-day-picker takes them.
 
 A week's number is named on Kirana Primitives and on Angular; the other calendars of Vue, Svelte and
 Solid leave it unnamed, and do not read `labelWeekNumber`.
+
+The questionnaire's progress and errors are written by the logic Vue, Svelte, Solid and Angular
+share, which reads these on every base of theirs. A part's own content wins over them, and so do the
+progress's own `aria-label` and `aria-valuetext`.
+
+| Key                           | Default                                                     | Part and prop                                              |
+| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
+| `questionnaire.progressLabel` | `"Questionnaire progress"`                                  | `QuestionnaireProgress`'s `aria-label`                     |
+| `questionnaire.progress`      | `` (current, total) => `Question ${current} of ${total}` `` | `QuestionnaireProgress`'s content and its `aria-valuetext` |
+| `questionnaire.requiredError` | `"Choose an answer to continue."`                           | `QuestionnaireError`'s content, on a required item         |
+| `questionnaire.optionalError` | `"Choose an answer or skip this question."`                 | `QuestionnaireError`'s content, on an optional item        |
+
+React's questionnaire is shadcn/ui's own package, which writes these in English and does not read
+the labels: give `QuestionnaireProgress` its `aria-label`, `aria-valuetext` and `children`, and
+`QuestionnaireError` its `children`.
 
 The components on Kirana Primitives alone write these. Where a word names one of many (a file, a
 tag, a star), it is the root's `labels`, which the primitive calls for each one: a page may give the
@@ -336,6 +357,5 @@ a `locale` from `react-day-picker/locale`, which carries them translated, or its
 Aria's calendar takes its words from the locale of its `I18nProvider`.
 
 A few words are not in the labels and stay in English: the toasts' region's name, which the headless
-library writes on every base but Angular's NG Primitives; the questionnaire's progress ("Question 1
-of 3") and its error messages; and Command's `title` and `description`, props with English defaults
-as upstream's are, and its list's name.
+library writes on every base but Kirana Primitives and Angular's NG Primitives, and React's
+questionnaire's progress and errors.

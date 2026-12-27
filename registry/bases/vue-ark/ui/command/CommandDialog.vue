@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useSx } from "@kirana-style/core/vue"
 
+import { useLabels } from "../../../../lib/vue/labels-provider"
 import { command } from "../../../../styles/command.styles"
 import { visuallyHidden } from "../../../../styles/visually-hidden.styles"
 import {
@@ -14,8 +15,8 @@ import {
 defineOptions({ inheritAttrs: false })
 
 const {
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   showCloseButton = false,
 } = defineProps<{
   title?: string | undefined
@@ -23,13 +24,16 @@ const {
   showCloseButton?: boolean | undefined
 }>()
 const { sx, attrs } = useSx()
+const labels = useLabels("command")
 </script>
 
 <template>
   <Dialog v-bind="attrs">
     <DialogHeader :sx="visuallyHidden">
-      <DialogTitle>{{ title }}</DialogTitle>
-      <DialogDescription>{{ description }}</DialogDescription>
+      <DialogTitle>{{ title ?? labels.title }}</DialogTitle>
+      <DialogDescription>{{
+        description ?? labels.description
+      }}</DialogDescription>
     </DialogHeader>
     <DialogContent
       :sx="[command.dialog, sx]"

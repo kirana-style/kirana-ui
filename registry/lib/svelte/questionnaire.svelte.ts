@@ -6,6 +6,7 @@
 import { getContext, onDestroy, setContext, tick, untrack } from "svelte"
 
 import { createQuestionnaire } from "../questionnaire"
+import { useLabels } from "./labels-provider"
 import type {
   Questionnaire,
   QuestionnaireChoice,
@@ -40,11 +41,18 @@ function follow<T>(options: () => T, apply: (next: T) => void) {
   })
 }
 
-/** The root's logic, given its props, set in context for every part inside it. */
+/**
+ * The root's logic, given its props, set in context for every part inside it. Its words are the
+ * labels provider's around the root.
+ */
 export function createQuestionnaireRoot(options: () => QuestionnaireOptions) {
-  const questionnaire = createQuestionnaire(untrack(options), (task) => {
-    void tick().then(task)
-  })
+  const questionnaire = createQuestionnaire(
+    untrack(options),
+    (task) => {
+      void tick().then(task)
+    },
+    useLabels("questionnaire")
+  )
   let version = $state(0)
   // A part registers as it is created, inside its parent's block: the count moves untracked.
   onDestroy(

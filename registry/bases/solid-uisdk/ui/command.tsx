@@ -19,6 +19,7 @@ import {
 import type { JSX } from "@solidjs/web"
 import { createSignal, omit, onSettled, Show } from "solid-js"
 
+import { useLabels } from "../../../lib/solid2/labels-provider"
 import { UisdkPart } from "../../../lib/solid2/uisdk-part"
 import { command } from "../../../styles/command.styles"
 import { visuallyHidden } from "../../../styles/visually-hidden.styles"
@@ -69,14 +70,7 @@ function CommandDialog(props: {
   children?: JSX.Element | undefined
   [attribute: string]: unknown
 }) {
-  const local = withDefaults(
-    {
-      title: "Command Palette",
-      description: "Search for a command to run...",
-      showCloseButton: false,
-    } as const,
-    props
-  )
+  const local = withDefaults({ showCloseButton: false } as const, props)
   const rest = omit(
     local,
     "title",
@@ -86,11 +80,14 @@ function CommandDialog(props: {
     "sx",
     "children"
   )
+  const labels = useLabels("command")
   return (
     <Dialog {...rest}>
       <DialogHeader sx={visuallyHidden}>
-        <DialogTitle>{local.title}</DialogTitle>
-        <DialogDescription>{local.description}</DialogDescription>
+        <DialogTitle>{local.title ?? labels().title}</DialogTitle>
+        <DialogDescription>
+          {local.description ?? labels().description}
+        </DialogDescription>
       </DialogHeader>
       <DialogContent
         class={local.class}
@@ -290,13 +287,14 @@ function CommandList(props: {
   [attribute: string]: unknown
 }) {
   const rest = omit(props, "class", "sx", "children")
+  const labels = useLabels("command")
   return (
     <UisdkPart
       part={UisdkCommandList}
       slotName="command-list"
       tag="div"
       {...{ "cmdk-list": "" }}
-      aria-label="Suggestions"
+      aria-label={labels().list}
       {...rest}
       {...styleProps(props.class, command.list, props.sx)}
     >

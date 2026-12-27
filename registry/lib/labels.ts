@@ -61,6 +61,15 @@ export const LABELS = {
   combobox: {
     clear: "Clear",
   },
+  command: {
+    /** `CommandDialog`'s title and description, which a screen reader announces. */
+    title: "Command Palette",
+    description: "Search for a command to run...",
+    /** The list's name, on every base but React Aria, which names it from its locale. */
+    list: "Suggestions",
+    /** The search field's name on React Aria, when it has no placeholder. */
+    search: "Search",
+  },
   copyButton: {
     copy: "Copy",
     copied: "Copied",
@@ -98,11 +107,25 @@ export const LABELS = {
     nextLabel: "Go to next page",
     more: "More pages",
   },
+  /**
+   * The navigation's words on every framework. The others are written by the questionnaire's logic
+   * the registry shares (`questionnaire.ts`) on every framework but React, whose parts are
+   * shadcn/ui's own package, which writes them in English.
+   */
   questionnaire: {
     previous: "Previous",
     skip: "Skip",
     next: "Next",
     submit: "Submit",
+    /** The progress bar's name. */
+    progressLabel: "Questionnaire progress",
+    /** What the progress bar shows and announces: the active item's place and the count. */
+    progress: (current: number, total: number) =>
+      `Question ${current} of ${total}`,
+    /** A required item's error, shown once moving on from it unanswered was tried. */
+    requiredError: "Choose an answer to continue.",
+    /** An optional item's error, shown once moving on from it unanswered was tried. */
+    optionalError: "Choose an answer or skip this question.",
   },
   rating: {
     /** Each item's name: its place and the count, "3 of 5". */

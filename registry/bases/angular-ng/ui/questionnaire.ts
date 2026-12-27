@@ -103,7 +103,9 @@ class Questionnaire {
 
 /**
  * The progress, `Question 2 of 3` unless the caller writes its own
- * (`#progress="kuiQuestionnaireProgress"`, `{{ progress.state().current }}`), on any element.
+ * (`#progress="kuiQuestionnaireProgress"`, `{{ progress.state().current }}`), on any element. Its
+ * name and the value a screen reader announces are the labels provider's unless it is given its
+ * own `aria-label` and `aria-valuetext`.
  */
 @Component({
   selector: "[kuiQuestionnaireProgress]",
@@ -118,6 +120,12 @@ class Questionnaire {
 })
 class QuestionnaireProgress {
   readonly sx = input<SxInput>()
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: "aria-label",
+  })
+  readonly ariaValueText = input<string | undefined>(undefined, {
+    alias: "aria-valuetext",
+  })
   readonly #root = injectQuestionnaire("QuestionnaireProgress")
   protected readonly progress = this.#root.read(() =>
     this.#root.questionnaire.progress()
@@ -130,7 +138,14 @@ class QuestionnaireProgress {
   )
 
   constructor() {
-    hostAttributes(() => this.progress().attributes)
+    hostAttributes(() => {
+      const { attributes } = this.progress()
+      return {
+        ...attributes,
+        "aria-label": this.ariaLabel() ?? attributes["aria-label"],
+        "aria-valuetext": this.ariaValueText() ?? attributes["aria-valuetext"],
+      }
+    })
   }
 }
 

@@ -1,17 +1,21 @@
 /**
  * The labels provider translates the words a component writes itself, and a part's own prop wins
  * over it, on every base: a dialog's close button is named "Close", the provider's `dialog.close`
- * inside one, and its `closeLabel` when it is given one.
+ * inside one, and its `closeLabel` when it is given one. So are a command's title, description and
+ * list's name, and on React Aria, which names the list itself, its search field's.
  */
 import type { ReactElement } from "react"
 import { createRoot } from "react-dom/client"
 import { describe, expect, it, onTestFinished } from "vite-plus/test"
 
 import * as ariaCarousel from "@workspace/registry/bases/react-aria/ui/carousel"
+import * as ariaCommand from "@workspace/registry/bases/react-aria/ui/command"
 import * as ariaDialog from "@workspace/registry/bases/react-aria/ui/dialog"
 import * as baseCarousel from "@workspace/registry/bases/react-base/ui/carousel"
+import * as baseCommand from "@workspace/registry/bases/react-base/ui/command"
 import * as baseDialog from "@workspace/registry/bases/react-base/ui/dialog"
 import * as kiranaCarousel from "@workspace/registry/bases/react-kirana/ui/carousel"
+import * as kiranaCommand from "@workspace/registry/bases/react-kirana/ui/command"
 import * as kiranaDialog from "@workspace/registry/bases/react-kirana/ui/dialog"
 import {
   FileUpload as KiranaFileUpload,
@@ -21,6 +25,7 @@ import * as kiranaScroller from "@workspace/registry/bases/react-kirana/ui/messa
 import { Rating as KiranaRating } from "@workspace/registry/bases/react-kirana/ui/rating"
 import { TagsInput as KiranaTagsInput } from "@workspace/registry/bases/react-kirana/ui/tags-input"
 import * as uisdkCarousel from "@workspace/registry/bases/react-uisdk/ui/carousel"
+import * as uisdkCommand from "@workspace/registry/bases/react-uisdk/ui/command"
 import * as uisdkDialog from "@workspace/registry/bases/react-uisdk/ui/dialog"
 import { Toaster as KiranaToaster } from "@workspace/registry/bases/react-kirana/ui/toast"
 import { LabelsProvider } from "@workspace/registry/lib/labels-provider"
@@ -324,5 +329,167 @@ describe("kirana's words the primitive writes for each item", () => {
     expect(names('[data-slot="file-upload-item-remove"]')).toEqual([
       "Supprimer photo.png",
     ])
+  })
+})
+
+const COMMANDS = {
+  base: baseCommand,
+  uisdk: uisdkCommand,
+  kirana: kiranaCommand,
+}
+
+/** An open command dialog on `base`, its title, description and list given `own` words. */
+function commandDialog(
+  base: keyof typeof COMMANDS,
+  own: { title?: string; description?: string; list?: string } = {}
+) {
+  const { Command, CommandDialog, CommandInput, CommandItem, CommandList } =
+    COMMANDS[base]
+  const { list, ...dialog } = own
+  return (
+    <CommandDialog open {...dialog}>
+      <Command>
+        <CommandInput placeholder="Type a command" />
+        <CommandList {...(list === undefined ? {} : { label: list })}>
+          <CommandItem value="calendar">Calendar</CommandItem>
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  )
+}
+
+/** What the open command dialog's title and description say, and what its list is named. */
+function commandWords() {
+  const text = (slot: string) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.textContent?.trim()
+  return {
+    title: text("dialog-title"),
+    description: text("dialog-description"),
+    list: document
+      .querySelector('[data-slot="command-list"]')
+      ?.getAttribute("aria-label"),
+  }
+}
+
+const FRENCH = {
+  command: {
+    title: "Palette de commandes",
+    description: "Cherchez une commande à lancer…",
+    list: "Suggestions de commandes",
+    search: "Rechercher",
+  },
+}
+
+describe.each(Object.keys(COMMANDS) as (keyof typeof COMMANDS)[])(
+  "%s's command",
+  (base) => {
+    it("writes its words in English without a provider", async () => {
+      await draw(commandDialog(base))
+      await expect.poll(commandWords).toEqual({
+        title: "Command Palette",
+        description: "Search for a command to run...",
+        list: "Suggestions",
+      })
+    })
+
+    it("writes them from the provider", async () => {
+      await draw(
+        <LabelsProvider labels={FRENCH}>{commandDialog(base)}</LabelsProvider>
+      )
+      await expect.poll(commandWords).toEqual({
+        title: "Palette de commandes",
+        description: "Cherchez une commande à lancer…",
+        list: "Suggestions de commandes",
+      })
+    })
+
+    it("writes its own props over the provider's", async () => {
+      await draw(
+        <LabelsProvider labels={FRENCH}>
+          {commandDialog(base, {
+            title: "Befehle",
+            description: "Suchen Sie einen Befehl",
+            list: "Vorschläge",
+          })}
+        </LabelsProvider>
+      )
+      await expect.poll(commandWords).toEqual({
+        title: "Befehle",
+        description: "Suchen Sie einen Befehl",
+        list: "Vorschläge",
+      })
+    })
+  }
+)
+
+/**
+ * An open command dialog on React Aria, its title and description given `own` words, its search
+ * field given `placeholder`. React Aria names the list itself.
+ */
+function ariaCommandDialog(
+  own: { title?: string; description?: string } = {},
+  placeholder?: string
+) {
+  const { Command, CommandDialog, CommandInput, CommandItem, CommandList } =
+    ariaCommand
+  return (
+    <CommandDialog open {...own}>
+      <Command>
+        <CommandInput {...(placeholder === undefined ? {} : { placeholder })} />
+        <CommandList>
+          <CommandItem id="calendar">Calendar</CommandItem>
+        </CommandList>
+      </Command>
+    </CommandDialog>
+  )
+}
+
+/** The words of React Aria's command: its dialog's title and description, its search's name. */
+function ariaCommandWords() {
+  const { title, description } = commandWords()
+  return {
+    title,
+    description,
+    search: document
+      .querySelector('[data-slot="command-input"]')
+      ?.getAttribute("aria-label"),
+  }
+}
+
+describe("aria's command", () => {
+  it("writes its words in English without a provider", async () => {
+    await draw(ariaCommandDialog())
+    await expect.poll(ariaCommandWords).toEqual({
+      title: "Command Palette",
+      description: "Search for a command to run...",
+      search: "Search",
+    })
+  })
+
+  it("writes them from the provider", async () => {
+    await draw(
+      <LabelsProvider labels={FRENCH}>{ariaCommandDialog()}</LabelsProvider>
+    )
+    await expect.poll(ariaCommandWords).toEqual({
+      title: "Palette de commandes",
+      description: "Cherchez une commande à lancer…",
+      search: "Rechercher",
+    })
+  })
+
+  it("writes its own props over the provider's, the placeholder naming the search", async () => {
+    await draw(
+      <LabelsProvider labels={FRENCH}>
+        {ariaCommandDialog(
+          { title: "Befehle", description: "Suchen Sie einen Befehl" },
+          "Befehl suchen"
+        )}
+      </LabelsProvider>
+    )
+    await expect.poll(ariaCommandWords).toEqual({
+      title: "Befehle",
+      description: "Suchen Sie einen Befehl",
+      search: "Befehl suchen",
+    })
   })
 })

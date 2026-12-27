@@ -1,12 +1,17 @@
 /**
  * The labels provider translates the words a component writes itself, and a part's own prop wins
  * over it, on every base: a dialog's close button is named "Close", the provider's `dialog.close`
- * inside one, and its `closeLabel` when it is given one.
+ * inside one, and its `closeLabel` when it is given one. So are a command's title, description and
+ * list, and the progress and errors the questionnaire's logic writes.
  */
 import { defineComponent, h } from "vue"
 import type { Component, VNodeChild } from "vue"
 import { describe, expect, it } from "vite-plus/test"
 
+import * as arkCommand from "@workspace/registry/bases/vue-ark/ui/command/index.ts"
+import * as kiranaCommand from "@workspace/registry/bases/vue-kirana/ui/command/index.ts"
+import * as rekaCommand from "@workspace/registry/bases/vue-reka/ui/command/index.ts"
+import * as uisdkCommand from "@workspace/registry/bases/vue-uisdk/ui/command/index.ts"
 import * as arkDialog from "@workspace/registry/bases/vue-ark/ui/dialog/index.ts"
 import * as kiranaDialog from "@workspace/registry/bases/vue-kirana/ui/dialog/index.ts"
 import * as rekaDialog from "@workspace/registry/bases/vue-reka/ui/dialog/index.ts"
@@ -19,6 +24,10 @@ import * as kiranaScroller from "@workspace/registry/bases/vue-kirana/ui/message
 import { Rating as KiranaRating } from "@workspace/registry/bases/vue-kirana/ui/rating/index.ts"
 import { TagsInput as KiranaTagsInput } from "@workspace/registry/bases/vue-kirana/ui/tags-input/index.ts"
 import * as rekaScroller from "@workspace/registry/bases/vue-reka/ui/message-scroller/index.ts"
+import * as arkQuestionnaire from "@workspace/registry/bases/vue-ark/ui/questionnaire/index.ts"
+import * as kiranaQuestionnaire from "@workspace/registry/bases/vue-kirana/ui/questionnaire/index.ts"
+import * as rekaQuestionnaire from "@workspace/registry/bases/vue-reka/ui/questionnaire/index.ts"
+import * as uisdkQuestionnaire from "@workspace/registry/bases/vue-uisdk/ui/questionnaire/index.ts"
 import * as uisdkScroller from "@workspace/registry/bases/vue-uisdk/ui/message-scroller/index.ts"
 import { Toaster as KiranaToaster } from "@workspace/registry/bases/vue-kirana/ui/toast/index.ts"
 import { LabelsProvider } from "@workspace/registry/lib/vue/labels-provider.ts"
@@ -325,3 +334,194 @@ describe("kirana's words the primitive writes for each item", () => {
     ])
   })
 })
+
+const COMMANDS = {
+  ark: arkCommand,
+  reka: rekaCommand,
+  uisdk: uisdkCommand,
+  kirana: kiranaCommand,
+}
+
+/** An open command dialog on `base`, its title, description and list given `own` words. */
+function commandDialog(
+  base: Base,
+  own: { title?: string; description?: string; list?: string } = {}
+): VNodeChild {
+  const { Command, CommandDialog, CommandInput, CommandItem, CommandList } =
+    COMMANDS[base]
+  const { list, ...dialog } = own
+  return h(CommandDialog, { open: true, ...dialog }, () =>
+    h(Command, null, () => [
+      h(CommandInput, { placeholder: "Type a command" }),
+      h(CommandList, list === undefined ? {} : { "aria-label": list }, () =>
+        h(CommandItem, { value: "calendar" }, () => "Calendar")
+      ),
+    ])
+  )
+}
+
+/** What the open command dialog's title and description say, and what its list is named. */
+function commandWords() {
+  const text = (slot: string) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.textContent?.trim()
+  return {
+    title: text("dialog-title"),
+    description: text("dialog-description"),
+    list: document
+      .querySelector('[data-slot="command-list"]')
+      ?.getAttribute("aria-label"),
+  }
+}
+
+describe.each(Object.keys(COMMANDS) as Base[])("%s's command", (base) => {
+  it("writes its words in English without a provider", async () => {
+    await draw(base, () => commandDialog(base))
+    await expect.poll(commandWords).toEqual({
+      title: "Command Palette",
+      description: "Search for a command to run...",
+      list: "Suggestions",
+    })
+  })
+
+  it("writes them from the provider", async () => {
+    await draw(base, () =>
+      provided(
+        {
+          command: {
+            title: "Palette de commandes",
+            description: "Cherchez une commande à lancer…",
+            list: "Suggestions de commandes",
+          },
+        },
+        () => commandDialog(base)
+      )
+    )
+    await expect.poll(commandWords).toEqual({
+      title: "Palette de commandes",
+      description: "Cherchez une commande à lancer…",
+      list: "Suggestions de commandes",
+    })
+  })
+
+  it("writes its own props over the provider's", async () => {
+    await draw(base, () =>
+      provided(
+        {
+          command: {
+            title: "Palette de commandes",
+            description: "Cherchez une commande à lancer…",
+            list: "Suggestions de commandes",
+          },
+        },
+        () =>
+          commandDialog(base, {
+            title: "Befehle",
+            description: "Suchen Sie einen Befehl",
+            list: "Vorschläge",
+          })
+      )
+    )
+    await expect.poll(commandWords).toEqual({
+      title: "Befehle",
+      description: "Suchen Sie einen Befehl",
+      list: "Vorschläge",
+    })
+  })
+})
+
+const QUESTIONNAIRES = {
+  ark: arkQuestionnaire,
+  reka: rekaQuestionnaire,
+  uisdk: uisdkQuestionnaire,
+  kirana: kiranaQuestionnaire,
+}
+
+/** A questionnaire on `base` of a required item and an optional one, each with its error. */
+function questionnaire(base: Base): VNodeChild {
+  const {
+    Questionnaire,
+    QuestionnaireChoice,
+    QuestionnaireChoices,
+    QuestionnaireError,
+    QuestionnaireItem,
+    QuestionnaireProgress,
+    QuestionnaireTitle,
+  } = QUESTIONNAIRES[base]
+  const item = (name: string, required: boolean) =>
+    h(QuestionnaireItem, { name, required }, () => [
+      h(QuestionnaireTitle, null, () => name),
+      h(QuestionnaireChoices, null, () =>
+        h(QuestionnaireChoice, { value: "yes" }, () => "Yes")
+      ),
+      h(QuestionnaireError),
+    ])
+  return h(
+    Questionnaire,
+    {
+      items: [{ name: "runtime", required: true }, { name: "notes" }],
+    },
+    () => [
+      h(QuestionnaireProgress),
+      item("runtime", true),
+      item("notes", false),
+    ]
+  )
+}
+
+/** What the questionnaire's progress says and is named, and each item's error. */
+function questionnaireWords() {
+  const progress = document.querySelector(
+    '[data-slot="questionnaire-progress"]'
+  )
+  return {
+    progress: progress?.textContent?.trim(),
+    progressLabel: progress?.getAttribute("aria-label"),
+    progressValue: progress?.getAttribute("aria-valuetext"),
+    errors: [
+      ...document.querySelectorAll('[data-slot="questionnaire-error"]'),
+    ].map((error) => error.textContent?.trim()),
+  }
+}
+
+describe.each(Object.keys(QUESTIONNAIRES) as Base[])(
+  "%s's questionnaire",
+  (base) => {
+    it("writes its progress and errors in English without a provider", async () => {
+      await draw(base, () => questionnaire(base))
+      await expect.poll(questionnaireWords).toEqual({
+        progress: "Question 1 of 2",
+        progressLabel: "Questionnaire progress",
+        progressValue: "Question 1 of 2",
+        errors: [
+          "Choose an answer to continue.",
+          "Choose an answer or skip this question.",
+        ],
+      })
+    })
+
+    it("writes them from the provider", async () => {
+      await draw(base, () =>
+        provided(
+          {
+            questionnaire: {
+              progressLabel: "Avancement",
+              progress: (current, total) => `Question ${current} sur ${total}`,
+              requiredError: "Choisissez une réponse.",
+              optionalError: "Choisissez une réponse ou passez.",
+            },
+          },
+          () => questionnaire(base)
+        )
+      )
+      await expect.poll(questionnaireWords).toEqual({
+        progress: "Question 1 sur 2",
+        progressLabel: "Avancement",
+        progressValue: "Question 1 sur 2",
+        errors: [
+          "Choisissez une réponse.",
+          "Choisissez une réponse ou passez.",
+        ],
+      })
+    })
+  }
+)

@@ -22,6 +22,7 @@ import {
 import type { ComputedRef, InjectionKey, VNode } from "vue"
 
 import { createQuestionnaire } from "../questionnaire"
+import { useLabels } from "./labels-provider"
 import type {
   Questionnaire,
   QuestionnaireChoice,
@@ -51,11 +52,19 @@ function required<T>(value: T | undefined, part: string, root: string): T {
   return value
 }
 
-/** The root's logic, given its props: provided to every part inside it. */
+/**
+ * The root's logic, given its props: provided to every part inside it. Its words are the labels
+ * provider's around the root.
+ */
 export function provideQuestionnaire(options: () => QuestionnaireOptions) {
-  const questionnaire = createQuestionnaire(options(), (task) => {
-    void nextTick(task)
-  })
+  const labels = useLabels("questionnaire")
+  const questionnaire = createQuestionnaire(
+    options(),
+    (task) => {
+      void nextTick(task)
+    },
+    () => labels.value
+  )
   const version = shallowRef(0)
   onBeforeUnmount(
     questionnaire.subscribe(() => {

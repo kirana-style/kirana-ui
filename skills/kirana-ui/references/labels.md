@@ -52,4 +52,12 @@ draws is a function (`fileUpload.remove: (file) => …`). The calendar the regis
 react-day-picker's `labels`; react-day-picker's own calendar is translated by its `locale`, React
 Aria's by its `I18nProvider`.
 
+`CommandDialog` takes its own `title` and `description`, and `CommandList` its name as `label` on
+React and `aria-label` elsewhere (`command.title`, `command.description`, `command.list`; React Aria
+names the list itself, and `command.search` names its search field when it has no placeholder). The
+questionnaire's progress and errors (`questionnaire.progress`, `progressLabel`, `requiredError`,
+`optionalError`) follow the provider on Vue, Svelte, Solid and Angular. React's questionnaire is
+shadcn/ui's own package, which writes them in English: there, give `QuestionnaireProgress` its own
+`aria-label`, `aria-valuetext` and children, and `QuestionnaireError` its children.
+
 The site's guide: `/docs/design-system/labels.md`.
