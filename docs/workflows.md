@@ -1622,6 +1622,9 @@ a test:
   page does and collects every error and form submission (`watchPage` in
   `@workspace/vite-config/browser-page`); `pressTriggers` presses what a reader
   could.
+- `mountItem` loads the page's font before it mounts, so a test reads the item as
+  a reader whose page has its font sees it; a test about a font arriving late
+  changes the font itself.
 - Kirana's development stylesheet grows as each module compiles. `mountItem` waits
   until it holds the rules of every module loaded so far (`waitForStyles` from
   `@kirana-style/vite/client`) before it mounts; a test that loads more first waits

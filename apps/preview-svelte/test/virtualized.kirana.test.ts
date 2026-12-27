@@ -1,12 +1,12 @@
 /**
  * The long lists on Kirana Primitives, each drawing only the rows in view with TanStack Virtual: the
- * keys reach rows that are not drawn, a list opens on its chosen row each time, and far fewer rows
- * are in the page than the list holds.
+ * keys reach rows that are not drawn, a list opens on its chosen row each time, a transcript keeps
+ * to its end when the font changes, and far fewer rows are in the page than the list holds.
  */
 import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
-import { mountItem } from "./page"
+import { mountItem, settle } from "./page"
 
 const highlighted = () =>
   document.querySelector<HTMLElement>('[role="option"][data-highlighted]')
@@ -151,6 +151,36 @@ describe("kirana", () => {
         () => viewport.querySelector('[data-index="10001"]')?.textContent ?? ""
       )
       .not.toBe("")
+    await expect.poll(fromEnd).toBeLessThan(2)
+    expect(errors).toEqual([])
+  })
+
+  it("a transcript at its end stays there when the font changes, and follows a reply", async () => {
+    const { container, errors } = await mountItem(
+      "kirana",
+      "message-scroller-virtualized"
+    )
+    const viewport = container.querySelector<HTMLElement>(
+      '[data-slot="message-scroller-viewport"]'
+    )!
+    const fromEnd = () =>
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
+    const drawn = (index: number) =>
+      viewport.querySelector(`[data-index="${index}"]`)?.textContent ?? ""
+    await expect.poll(() => drawn(9_999)).not.toBe("")
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    // Another font, as a web font arriving late brings: every row drawn is measured again, and the
+    // header takes a second line, so the viewport is shorter than it was.
+    const height = viewport.clientHeight
+    container.style.fontFamily = "monospace"
+    await expect.poll(() => viewport.clientHeight).toBeLessThan(height)
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    await userEvent.click(page.getByRole("button", { name: "Add a reply" }))
+    await expect.poll(() => drawn(10_001)).not.toBe("")
     await expect.poll(fromEnd).toBeLessThan(2)
     expect(errors).toEqual([])
   })

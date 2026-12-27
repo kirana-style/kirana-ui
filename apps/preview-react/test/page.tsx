@@ -36,6 +36,15 @@ export async function settle() {
 }
 
 /**
+ * The page's font, loaded before an item mounts, as a page that has shown text already has it: an
+ * item laid out in the fallback font is laid out again once the font arrives, so a test would read
+ * one layout or the other by chance.
+ */
+async function loadPageFont() {
+  await document.fonts.load(`1em ${getComputedStyle(document.body).fontFamily}`)
+}
+
+/**
  * The item `base/item` on the page, unmounted when the test ends. `errors` collects every error
  * the page raised meanwhile (a thrown render, a rejected promise, React's own reports) and every
  * form a press submitted.
@@ -51,6 +60,7 @@ export async function mountItem(base: string, item: string) {
     import("@workspace/registry/bases/react-base/ui/toast"),
   ])
   await waitForStyles()
+  await loadPageFont()
   const watch = watchPage()
   const container = document.createElement("div")
   document.body.append(container)

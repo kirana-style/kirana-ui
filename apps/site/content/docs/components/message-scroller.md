@@ -696,8 +696,10 @@ rows.
 This transcript holds 10,000 messages and draws the few in view with
 [TanStack Virtual](https://tanstack.com/virtual). Its `anchorTo: "end"` keeps the reader's place
 as the rows above are measured, and `followOnAppend` follows a message added while the reader is at
-the end. The content has no padding below the last message, so the virtualizer's end is the
-viewport's.
+the end. The scroller follows the end as well (`autoScroll`): TanStack Virtual keeps the reader at
+the end as rows are measured, but not when the viewport itself changes height, as when the page's
+font arrives and the header takes another line. The content has no padding below the last message,
+so the virtualizer's end is the viewport's.
 
 <!-- ::preview item="message-scroller-virtualized" height="640" combinations="react/kirana,vue/kirana,vue/ark,vue/reka,vue/uisdk,svelte/kirana,svelte/ark,svelte/bits,svelte/uisdk,solid/kirana,solid/ark,solid/uisdk,angular/kirana,angular/ng,angular/uisdk" -->
 

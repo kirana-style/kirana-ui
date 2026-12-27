@@ -153,7 +153,13 @@ export default function MessageScrollerVirtualized() {
               view drawn.
             </CardDescription>
           </CardHeader>
-          <MessageScrollerProvider>
+          {/*
+           * The scroller follows the end too: TanStack Virtual keeps the reader at the end as
+           * rows are measured, but not when the viewport itself changes height (the header
+           * taking another line once the page's font arrives, a window made smaller), and it
+           * follows a message added only within a pixel of the end.
+           */}
+          <MessageScrollerProvider autoScroll>
             <CardContent sx={styles.cardContent}>
               <MessageScroller>
                 <MessageScrollerViewport ref={setViewport}>
