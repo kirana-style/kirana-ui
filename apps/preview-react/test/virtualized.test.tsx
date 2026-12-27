@@ -1,19 +1,12 @@
 /**
  * The long lists on Kirana Primitives, each drawing only the rows in view with TanStack Virtual: the
- * keys reach rows that are not drawn, a list opens on its chosen row each time, and far fewer rows
- * are in the page than the list holds.
+ * keys reach rows that are not drawn, a list opens on its chosen row each time, a transcript keeps
+ * to its end when the font changes, and far fewer rows are in the page than the list holds.
  */
-import { beforeAll, describe, expect, it } from "vite-plus/test"
+import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
-import { mountItem } from "./page"
-
-// The page's font before any list is drawn, as a page that has shown text already has it, whichever
-// test runs first: a transcript whose rows are measured in the fallback font and again once the
-// font arrives ends short of its end, too far from it to follow a reply.
-beforeAll(async () => {
-  await document.fonts.load(`1em ${getComputedStyle(document.body).fontFamily}`)
-})
+import { mountItem, settle } from "./page"
 
 const highlighted = () =>
   document.querySelector<HTMLElement>('[role="option"][data-highlighted]')
@@ -158,6 +151,36 @@ describe("kirana", () => {
     // The reply, two messages past the end, is followed into view.
     await userEvent.click(page.getByRole("button", { name: "Add a reply" }))
     await expect.poll(() => inView(10_001)).toBe(true)
+    expect(errors).toEqual([])
+  })
+
+  it("a transcript at its end stays there when the font changes, and follows a reply", async () => {
+    const { container, errors } = await mountItem(
+      "kirana",
+      "message-scroller-virtualized"
+    )
+    const viewport = container.querySelector<HTMLElement>(
+      '[data-slot="message-scroller-viewport"]'
+    )!
+    const fromEnd = () =>
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
+    const drawn = (index: number) =>
+      viewport.querySelector(`[data-index="${index}"]`)?.textContent ?? ""
+    await expect.poll(() => drawn(9_999)).not.toBe("")
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    // Another font, as a web font arriving late brings: every row drawn is measured again, and the
+    // header takes a second line, so the viewport is shorter than it was.
+    const height = viewport.clientHeight
+    container.style.fontFamily = "monospace"
+    await expect.poll(() => viewport.clientHeight).toBeLessThan(height)
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    await userEvent.click(page.getByRole("button", { name: "Add a reply" }))
+    await expect.poll(() => drawn(10_001)).not.toBe("")
+    await expect.poll(fromEnd).toBeLessThan(2)
     expect(errors).toEqual([])
   })
 })

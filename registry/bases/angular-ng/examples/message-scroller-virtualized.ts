@@ -157,7 +157,13 @@ const styles = {
               {{ count() }} messages, only the ones in view drawn.
             </div>
           </div>
-          <ng-container kuiMessageScrollerProvider>
+          <!--
+            The scroller follows the end too: TanStack Virtual keeps the reader at the end as
+            rows are measured, but not when the viewport itself changes height (the header
+            taking another line once the page's font arrives, a window made smaller), and it
+            follows a message added only within a pixel of the end.
+          -->
+          <ng-container kuiMessageScrollerProvider autoScroll>
             <div kuiCardContent [sx]="styles.cardContent">
               <div kuiMessageScroller>
                 <div kuiMessageScrollerViewport #viewport>

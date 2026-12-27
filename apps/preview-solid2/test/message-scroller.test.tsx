@@ -1,8 +1,9 @@
 /**
  * The message scroller on every base: each message sent is in view once it is added, and with the
  * reader scrolled up, its button shows and goes back to the newest; history loaded above keeps the
- * message read where it was; a virtualized transcript opens at its end and follows a reply added
- * there; and its content's `aria-busy` is written as ARIA reads it. Every page of the scroller's and
+ * message read where it was; a virtualized transcript opens at its end, stays there when the font
+ * changes, and follows a reply added there; and its content's `aria-busy` is written as ARIA reads
+ * it. Every page of the scroller's and
  * the chat's mounts and its triggers work, those the example pages' test leaves out (the AI SDK's
  * demos and the pages that are not `-example`) too.
  */
@@ -25,13 +26,6 @@ const pagesOf = (base: keyof typeof BASES) =>
       !item.endsWith("-example") &&
       !item.endsWith("-tanstack-ai")
   )
-
-// The page's font before any transcript is drawn, as a page that has shown text already has it: a
-// row measured in the fallback font and again once the font arrives leaves a virtualized transcript
-// short of its end.
-beforeAll(async () => {
-  await document.fonts.load(`1em ${getComputedStyle(document.body).fontFamily}`)
-})
 
 describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
   const pages = pagesOf(base)
@@ -149,6 +143,36 @@ describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
     expect(container.querySelectorAll("[data-index]").length).toBeLessThan(60)
     await page.getByRole("button", { name: "Add a reply" }).click()
     await expect.poll(() => inView(10_001)).toBe(true)
+    expect(errors).toEqual([])
+  })
+
+  it("message-scroller-virtualized stays at its end when the font changes, and follows a reply", async () => {
+    const { container, errors } = await mountItem(
+      base,
+      "message-scroller-virtualized"
+    )
+    const viewport = container.querySelector<HTMLElement>(
+      '[data-slot="message-scroller-viewport"]'
+    )!
+    const fromEnd = () =>
+      viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
+    const drawn = (index: number) =>
+      viewport.querySelector(`[data-index="${index}"]`)?.textContent ?? ""
+    await expect.poll(() => drawn(9_999)).not.toBe("")
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    // Another font, as a web font arriving late brings: every row drawn is measured again, and the
+    // header takes a second line, so the viewport is shorter than it was.
+    const height = viewport.clientHeight
+    container.style.fontFamily = "monospace"
+    await expect.poll(() => viewport.clientHeight).toBeLessThan(height)
+    await settle()
+    await expect.poll(fromEnd).toBeLessThan(2)
+
+    await page.getByRole("button", { name: "Add a reply" }).click()
+    await expect.poll(() => drawn(10_001)).not.toBe("")
+    await expect.poll(fromEnd).toBeLessThan(2)
     expect(errors).toEqual([])
   })
 

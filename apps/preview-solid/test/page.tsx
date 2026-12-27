@@ -75,6 +75,15 @@ export async function loadItems(base: keyof typeof BASES, items: string[]) {
 }
 
 /**
+ * The page's font, loaded before an item mounts, as a page that has shown text already has it: an
+ * item laid out in the fallback font is laid out again once the font arrives, so a test would read
+ * one layout or the other by chance.
+ */
+async function loadPageFont() {
+  await document.fonts.load(`1em ${getComputedStyle(document.body).fontFamily}`)
+}
+
+/**
  * The example `item` of `base` on the page, as its preview page holds it. Its module is loaded
  * first and, the first time, Kirana's stylesheet waited for, as React's tests mount every
  * item: a stylesheet that changes after mounting restyles the page, so a title read before its
@@ -88,5 +97,6 @@ export async function mountItem(base: keyof typeof BASES, item: string) {
     await waitForStyles()
     settled.add(`${base}/${item}`)
   }
+  await loadPageFont()
   return mountView(() => <Item />)
 }
