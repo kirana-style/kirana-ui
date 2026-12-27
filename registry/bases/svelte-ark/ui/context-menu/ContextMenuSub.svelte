@@ -9,6 +9,8 @@
   import { positioning as place } from "../../../../lib/placement"
   import type { PlacementProps } from "../../../../lib/placement"
   import { PLACEMENT } from "./placement"
+  import { SUBMENU_CONTENT, submenuInitialFocus } from "./submenu-focus"
+  import type { SubmenuContent } from "./submenu-focus"
 
   let {
     positioning,
@@ -31,6 +33,11 @@
     ...place(placement, { rtl: locale?.()?.dir === "rtl" }),
     ...positioning,
   }))
+
+  // The focus stays in the menu around it while the pointer opens it (`submenu-focus.ts`).
+  const submenu: SubmenuContent = { element: null }
+  setContext(SUBMENU_CONTENT, submenu)
+  const initialFocusEl = submenuInitialFocus(submenu)
 </script>
 
 <!--
@@ -38,6 +45,6 @@
   submenu opens from the keyboard: Ark UI's menu then highlights the first item at once, where for
   a content not yet mounted it waits for the next animation frame, which an engine can run late.
 -->
-<MenuRoot loopFocus positioning={resolved} {...rest}>
+<MenuRoot loopFocus positioning={resolved} {initialFocusEl} {...rest}>
   {@render children?.()}
 </MenuRoot>

@@ -63,6 +63,12 @@ import type { PlacementProps } from "../../../lib/placement"
 /** The content's placement, which it hands to its root (`lib/placement.ts`). */
 const PlacementContext = createContext<(placement: PlacementProps) => void>()
 
+/** What a submenu's content shares with its root: its element, which the content sets. */
+type SubmenuContent = { element: HTMLElement | null }
+
+/** What a submenu's root hands down to its content (`submenuInitialFocus`). */
+const SubmenuContext = createContext<SubmenuContent>()
+
 function DropdownMenu(props: {
   /** Ark's own placement, over what the content asks for. */
   positioning?: MenuRootProps["positioning"] | undefined
@@ -519,24 +525,139 @@ function DropdownMenuSub(props: {
     ...place(placement(), { rtl: locale?.()?.dir === "rtl" }),
     ...local.positioning,
   }))
+  // The focus stays in the menu around it while the pointer opens it (`submenuInitialFocus`).
+  const submenu: SubmenuContent = { element: null }
+  const initialFocusEl = submenuInitialFocus(submenu)
   // A submenu's content is mounted with its menu's, not when it first opens, so it is there when
   // the submenu opens from the keyboard: Ark UI's menu then highlights the first item at once,
   // where for a content not yet mounted it waits for the next animation frame, which an engine can
   // run late.
   return (
     <PlacementContext.Provider value={setPlacement}>
-      <MenuRoot loopFocus positioning={resolved()} {...rest}>
-        {local.children}
-      </MenuRoot>
+      <SubmenuContext.Provider value={submenu}>
+        <MenuRoot
+          loopFocus
+          positioning={resolved()}
+          initialFocusEl={initialFocusEl}
+          {...rest}
+        >
+          {local.children}
+        </MenuRoot>
+      </SubmenuContext.Provider>
     </PlacementContext.Provider>
+  )
+}
+
+/** The row that opens a submenu's `content`, in the menu around it. */
+function rowOf(content: HTMLElement) {
+  return content.ownerDocument.querySelector<HTMLElement>(
+    `[aria-controls="${CSS.escape(content.id)}"]`
   )
 }
 
 /** The menu around a submenu's `content`: the `role="menu"` holding the row that opens it. */
 function menuAround(content: HTMLElement) {
-  return content.ownerDocument
-    .querySelector(`[aria-controls="${CSS.escape(content.id)}"]`)
-    ?.closest<HTMLElement>('[role="menu"]')
+  return rowOf(content)?.closest<HTMLElement>('[role="menu"]')
+}
+
+/** Whether a row of the menu `content` is highlighted; a submenu's rows are not inside it. */
+function highlightedIn(content: HTMLElement) {
+  return content.querySelector("[data-highlighted]") !== null
+}
+
+/**
+ * The `initialFocusEl` of a submenu's root: it keeps the focus where it is while no row of the
+ * content is highlighted. Ark UI's menu (Zag's menu machine) moves the focus into a submenu on the
+ * frame after it opens, however it opened; Base UI's moves it there only from the keyboard. Opened
+ * by the pointer resting on its row, a submenu has no row highlighted, and the focus stays in the
+ * menu around it, that row highlighted, so the arrow keys still move along that menu. Opened from
+ * the keyboard, its first row is highlighted by then, and Ark's own choice stands.
+ */
+function submenuInitialFocus(submenu: SubmenuContent) {
+  return (): false | null =>
+    submenu.element && !highlightedIn(submenu.element) ? false : null
+}
+
+/**
+ * Makes a submenu's `content` take the focus as a row of it is highlighted, and give it back as it
+ * closes, in the same task; returns the release. A submenu opened from the keyboard has its first
+ * row highlighted, and one opened by the pointer the row the pointer moves onto; until then the
+ * focus stays in the menu around it (`submenuInitialFocus`). Ark UI's menu (Zag's menu machine)
+ * moves the focus on the next animation frame: into a submenu's content after it opens, and back
+ * to the menu around it after it closes (ArrowLeft). Until then the keys go to the menu that no
+ * longer shows them, and an engine that runs that frame late leaves the focus behind. So the
+ * content takes the focus as Ark shows it with a row highlighted, unless a submenu of its own is
+ * open; and when it closes with the focus inside, the menu around it takes the focus back at once
+ * if it is still open, its row for this submenu still highlighted. `open` reads whether the
+ * submenu is open.
+ */
+function followSubmenuFocus(
+  content: HTMLElement,
+  open: () => boolean
+): () => void {
+  const observer = new MutationObserver(() => {
+    const inside = content.contains(content.ownerDocument.activeElement)
+    if (open() && !inside) {
+      if (
+        !content.hidden &&
+        highlightedIn(content) &&
+        !content.querySelector('[aria-haspopup="menu"][aria-expanded="true"]')
+      )
+        content.focus({ preventScroll: true })
+    } else if (!open() && inside) {
+      const around = menuAround(content)
+      if (around?.dataset.state === "open")
+        around.focus({ preventScroll: true })
+    }
+  })
+  // Its own `hidden` and `data-state`, and its rows' highlight.
+  observer.observe(content, {
+    attributes: true,
+    attributeFilter: ["hidden", "data-state", "data-highlighted"],
+    subtree: true,
+  })
+  return () => observer.disconnect()
+}
+
+/**
+ * Closes the submenu whose `content` this is when the menu around it, holding the focus,
+ * highlights another row, as Base UI's does; returns the release. A submenu the pointer opened
+ * leaves the focus in the menu around it, and the arrow keys there move off its row: Ark UI's
+ * menu (Zag's menu machine) leaves the submenu open beside a row no longer highlighted. Its row is
+ * found as it opens, since the menu around it may not be on the page before. `open` reads whether
+ * the submenu is open, and `close` closes it.
+ */
+function closeSubmenuOffItsRow(
+  content: HTMLElement,
+  open: () => boolean,
+  close: () => void
+): () => void {
+  let row: HTMLElement | null = null
+  const left = new MutationObserver(() => {
+    if (!open() || !row || row.hasAttribute("data-highlighted")) return
+    if (menuAround(content)?.contains(content.ownerDocument.activeElement))
+      close()
+  })
+  const opened = new MutationObserver(() => {
+    if (!open()) return
+    const found = rowOf(content)
+    if (found === row) return
+    left.disconnect()
+    row = found
+    if (row)
+      left.observe(row, {
+        attributes: true,
+        attributeFilter: ["data-highlighted"],
+      })
+  })
+  opened.observe(content, {
+    attributes: true,
+    attributeFilter: ["hidden", "data-state"],
+  })
+  return () => {
+    opened.disconnect()
+    left.disconnect()
+  }
 }
 
 /**
@@ -544,10 +665,10 @@ function menuAround(content: HTMLElement) {
  * returns the release. Ark UI's menu (Zag's menu machine) closes the whole menu when Escape is
  * pressed in a submenu, and has no option to close the submenu alone. Zag hears Escape on the
  * document, in the capture phase, so the window hears it first here and stops it there: the
- * innermost submenu open closes, whether the focus is in it or in a menu around it, and the sub
- * content gives the focus to the menu around it, its row for this submenu still highlighted. A
- * key pressed outside these menus, in a dialog opened over them, is left to Zag. `open` reads
- * whether the submenu is open, and `close` closes it.
+ * innermost submenu open closes, whether the focus is in it or in a menu around it, and
+ * `followSubmenuFocus` gives the focus to the menu around it, its row for this submenu still
+ * highlighted. A key pressed outside these menus, in a dialog opened over them, is left to Zag.
+ * `open` reads whether the submenu is open, and `close` closes it.
  */
 function closeSubmenuOnEscape(
   content: HTMLElement,
@@ -615,20 +736,17 @@ function DropdownMenuSubContent(props: {
       alignOffset: local.alignOffset,
     })
   })
-  // Ark UI's menu moves the focus on the next animation frame: into a submenu's content after it
-  // opens, and back to the menu around it after it closes (ArrowLeft). Until then the keys go to
-  // the menu that no longer shows them, and an engine that runs that frame late leaves the focus
-  // behind. So the content takes the focus as Ark shows it, when its `hidden` goes, a few tasks
-  // after the submenu opens; and when it closes with the focus inside, the menu around it takes
-  // the focus back at once if it is still open, its row for this submenu still highlighted.
-  // Escape closes it alone (`closeSubmenuOnEscape`).
+  // It takes the focus as a row of it is highlighted and gives it back as it closes, in that same
+  // task (`followSubmenuFocus`), closes as the menu around it moves off its row
+  // (`closeSubmenuOffItsRow`), and Escape closes it alone (`closeSubmenuOnEscape`).
   const menu = useMenuContext()
-  let shown: MutationObserver | undefined
-  let releaseEscape: (() => void) | undefined
-  onCleanup(() => {
-    shown?.disconnect()
-    releaseEscape?.()
-  })
+  const submenu = useContext(SubmenuContext)
+  let releases: (() => void)[] = []
+  const release = () => {
+    releases.forEach((each) => each())
+    releases = []
+  }
+  onCleanup(release)
   return (
     <Portal>
       <MenuPositioner {...styleProps(menuPositioner)}>
@@ -636,26 +754,15 @@ function DropdownMenuSubContent(props: {
           data-slot="dropdown-menu-sub-content"
           {...rest}
           ref={(element: HTMLDivElement) => {
-            shown = new MutationObserver(() => {
-              const inside = element.contains(document.activeElement)
-              if (!element.hidden && menu().open && !inside)
-                element.focus({ preventScroll: true })
-              else if (!menu().open && inside) {
-                const around = menuAround(element)
-                if (around?.dataset.state === "open")
-                  around.focus({ preventScroll: true })
-              }
-            })
-            shown.observe(element, {
-              attributes: true,
-              attributeFilter: ["hidden", "data-state"],
-            })
-            releaseEscape?.()
-            releaseEscape = closeSubmenuOnEscape(
-              element,
-              () => menu().open,
-              () => menu().setOpen(false)
-            )
+            release()
+            if (submenu) submenu.element = element
+            const open = () => menu().open
+            const close = () => menu().setOpen(false)
+            releases = [
+              followSubmenuFocus(element, open),
+              closeSubmenuOffItsRow(element, open, close),
+              closeSubmenuOnEscape(element, open, close),
+            ]
             ;(rest.ref as ((element: HTMLDivElement) => void) | undefined)?.(
               element
             )
