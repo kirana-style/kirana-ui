@@ -541,14 +541,18 @@ Svelte and Solid):
   control's label), it leaves the layout (`display: contents`). A popup or panel
   leaves the page while closed (`lazy-mount`, `unmount-on-exit`), as Base UI's,
   but for a submenu's: it is mounted with its menu's, hidden while closed, and
-  takes the focus as it opens and gives it back as it closes (`submenu-focus.ts`
-  on Vue and Svelte, the sub content's own on Solid), where Ark's menu moves the
-  focus on the next animation frame. Escape closes the innermost submenu open
-  and gives its row the focus, as Base UI's does, where Ark's closes the whole
-  menu: `closeSubmenuOnEscape`, beside them, hears the key on the window before
-  Ark hears it on the document. A part writes no attribute React's does
-  not (Button writes no `data-variant`, which a message reads to find a ghost
-  bubble).
+  takes the focus once a row of it is highlighted (its first, opened from the
+  keyboard, or the one the pointer moves onto) and gives it back as it closes
+  (`submenu-focus.ts` on Vue and Svelte, the same functions in the item's file
+  on Solid), where Ark's menu moves the focus on the next animation frame, and
+  into a submenu however it opened. Opened by the pointer resting on its row, a
+  submenu leaves the focus on that row, as Base UI's does (`initialFocusEl` on
+  its root), and an arrow key moving off the row closes it. Escape closes the
+  innermost submenu open and gives its row the focus, as Base UI's does, where
+  Ark's closes the whole menu: `closeSubmenuOnEscape`, beside them, hears the
+  key on the window before Ark hears it on the document. A part writes no
+  attribute React's does not (Button writes no `data-variant`, which a message
+  reads to find a ghost bubble).
 - **A right-to-left demo gives Ark its locale.** Ark's parts write `dir` from
   the locale, where Base UI's write none, so a demo's `dir="rtl"` container alone
   is overridden: it wraps its content in `DirectionProvider :locale`, which

@@ -7,6 +7,8 @@ import { computed, provide, ref } from "vue"
 import { positioning as place } from "../../../../lib/placement"
 import type { PlacementProps } from "../../../../lib/placement"
 import { PLACEMENT } from "./placement"
+import { SUBMENU_CONTENT, submenuInitialFocus } from "./submenu-focus"
+import type { SubmenuContent } from "./submenu-focus"
 
 // It renders no element: what a caller passes (`v-model:open` …) goes to Ark's root.
 defineOptions({ inheritAttrs: false })
@@ -24,6 +26,11 @@ const resolved = computed(() => ({
   ...place(placement.value, { rtl: locale?.value?.dir === "rtl" }),
   ...positioning,
 }))
+
+// The focus stays in the menu around it while the pointer opens it (`submenu-focus.ts`).
+const submenu: SubmenuContent = { element: null }
+provide(SUBMENU_CONTENT, submenu)
+const initialFocusEl = submenuInitialFocus(submenu)
 </script>
 
 <template>
@@ -33,7 +40,12 @@ const resolved = computed(() => ({
     where for a content not yet mounted it waits for the next animation frame, which an engine can
     run late.
   -->
-  <MenuRoot loop-focus :positioning="resolved" v-bind="$attrs">
+  <MenuRoot
+    loop-focus
+    :positioning="resolved"
+    :initial-focus-el="initialFocusEl"
+    v-bind="$attrs"
+  >
     <slot />
   </MenuRoot>
 </template>
