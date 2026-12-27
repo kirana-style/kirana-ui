@@ -59,17 +59,37 @@ export const BASE_RUNTIMES = {
   solid: { uisdk: "solid2", kirana: "solid2" },
 } as const satisfies Partial<Record<Framework, Partial<Record<Base, string>>>>
 
+/** The runtime each of a framework's bases needs, where it is not the framework's own major. */
+function runtimesOf(framework: Framework): Partial<Record<Base, string>> {
+  return (
+    (
+      BASE_RUNTIMES as Partial<Record<Framework, Partial<Record<Base, string>>>>
+    )[framework] ?? {}
+  )
+}
+
 /**
  * A framework's default base on a runtime, `undefined` for the framework's own major: the first of
  * its bases that runs there. Kirana Primitives everywhere but on Solid 1, where Ark UI is, since
  * Kirana Primitives' Solid adapter needs Solid 2.
  */
 export function defaultBaseOn(framework: Framework, runtime?: string): Base {
-  const runtimes: Partial<Record<Base, string>> =
-    (
-      BASE_RUNTIMES as Partial<Record<Framework, Partial<Record<Base, string>>>>
-    )[framework] ?? {}
+  const runtimes = runtimesOf(framework)
   return FRAMEWORK_BASES[framework].find((base) => runtimes[base] === runtime)!
+}
+
+/**
+ * A framework's default bases, the registry index's `defaultBase`: its default on each runtime it
+ * has (`defaultBaseOn`), in the order its bases are offered. `kirana-style ui` gives a project that
+ * names no base the first that runs on the project's runtime. Kirana Primitives alone on every
+ * framework but Solid, whose list is Kirana Primitives, on Solid 2, then Ark UI, on Solid 1.
+ */
+export function defaultBases(framework: Framework): Base[] {
+  const runtimes = runtimesOf(framework)
+  return FRAMEWORK_BASES[framework].filter(
+    (base, at, bases) =>
+      bases.findIndex((other) => runtimes[other] === runtimes[base]) === at
+  )
 }
 
 /**

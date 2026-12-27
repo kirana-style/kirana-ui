@@ -13,6 +13,7 @@ import {
   STYLES,
   STYLE_INFO,
   defaultBaseOn,
+  defaultBases,
   resolveDesignSystem,
   themesFor,
 } from "./config"
@@ -36,6 +37,13 @@ describe("the axes", () => {
         framework === "solid" ? "ark" : "kirana"
       )
     expect(defaultBaseOn("solid", "solid2")).toBe("kirana")
+  })
+
+  it("list each runtime's default once, Kirana Primitives first", () => {
+    for (const framework of FRAMEWORKS)
+      expect(defaultBases(framework)).toEqual(
+        framework === "solid" ? ["kirana", "ark"] : ["kirana"]
+      )
   })
 
   it("describe every value they list", () => {
