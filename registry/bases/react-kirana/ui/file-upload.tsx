@@ -1,8 +1,7 @@
 "use client"
 
-import * as React from "react"
+import type * as React from "react"
 
-import type { FileUploadEntry } from "@kirana-ui/react"
 import { FileUpload as FileUploadPrimitive } from "@kirana-ui/react/file-upload"
 import { props as styleProps } from "@kirana-style/core"
 
@@ -18,16 +17,17 @@ import { Button } from "./button"
 type Props<P> = Omit<P, "className"> & { sx?: Sx | undefined }
 type ButtonVariants = NonNullable<Parameters<typeof buttonVariants>[0]>
 
-/** The file an item is, for the parts inside it (the remove button's name). */
-const FileUploadEntryContext = React.createContext<FileUploadEntry | null>(null)
-
+/** The files and their picker. Each file's remove button is named from the labels provider. */
 function FileUpload({
   sx,
+  labels,
   ...props
 }: Props<React.ComponentProps<typeof FileUploadPrimitive.Root>>) {
+  const words = useLabels("fileUpload")
   return (
     <FileUploadPrimitive.Root
       data-slot="file-upload"
+      labels={{ remove: words.remove, ...labels }}
       {...props}
       {...styleProps(fileUpload.root, sx)}
     />
@@ -103,36 +103,34 @@ function FileUploadItem({
   ...props
 }: Props<React.ComponentProps<typeof FileUploadPrimitive.Item>>) {
   return (
-    <FileUploadEntryContext.Provider value={entry}>
-      <FileUploadPrimitive.Item
-        data-slot="file-upload-item"
-        entry={entry}
-        {...props}
-        {...styleProps(
-          item.root({ variant: "outline", size: "sm" }),
-          fileUpload.item,
-          sx
-        )}
-      >
-        {children ?? (
-          <>
-            <IconPlaceholder
-              lucide="FileIcon"
-              tabler="IconFile"
-              hugeicons="FileIcon"
-              phosphor="FileIcon"
-              remixicon="RiFileLine"
-              aria-hidden="true"
-              data-slot="file-upload-item-icon"
-              {...styleProps(fileUpload.itemIcon)}
-            />
-            <FileUploadItemName />
-            <FileUploadItemSize />
-            <FileUploadItemRemove />
-          </>
-        )}
-      </FileUploadPrimitive.Item>
-    </FileUploadEntryContext.Provider>
+    <FileUploadPrimitive.Item
+      data-slot="file-upload-item"
+      entry={entry}
+      {...props}
+      {...styleProps(
+        item.root({ variant: "outline", size: "sm" }),
+        fileUpload.item,
+        sx
+      )}
+    >
+      {children ?? (
+        <>
+          <IconPlaceholder
+            lucide="FileIcon"
+            tabler="IconFile"
+            hugeicons="FileIcon"
+            phosphor="FileIcon"
+            remixicon="RiFileLine"
+            aria-hidden="true"
+            data-slot="file-upload-item-icon"
+            {...styleProps(fileUpload.itemIcon)}
+          />
+          <FileUploadItemName />
+          <FileUploadItemSize />
+          <FileUploadItemRemove />
+        </>
+      )}
+    </FileUploadPrimitive.Item>
   )
 }
 
@@ -166,7 +164,7 @@ function FileUploadItemSize({
 
 /**
  * A ghost icon Button that removes its file. Without children it draws a cross, named `label`, or
- * "Remove" and the file's name.
+ * by the root's `labels.remove`: "Remove" and the file's name.
  */
 function FileUploadItemRemove({
   sx,
@@ -180,16 +178,10 @@ function FileUploadItemRemove({
     /** Its name while it draws its cross, which a screen reader announces: "Remove photo.png". */
     label?: string | undefined
   }) {
-  const labels = useLabels("fileUpload")
-  const entry = React.useContext(FileUploadEntryContext)
   return (
     <FileUploadPrimitive.ItemRemove
       data-slot="file-upload-item-remove"
-      aria-label={
-        children === undefined
-          ? (label ?? (entry ? labels.remove(entry.file.name) : undefined))
-          : undefined
-      }
+      aria-label={children === undefined ? label : undefined}
       render={<Button variant={variant} size={size} sx={sx} />}
       {...props}
     >
@@ -215,11 +207,7 @@ function FileUploadClear({
   ...props
 }: Props<React.ComponentProps<typeof FileUploadPrimitive.Clear>> &
   ButtonVariants & {
-    /**
-     * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-     * English whatever it shows; this name, given over the primitive's, is the one a project
-     * translates.
-     */
+    /** Its name, which a screen reader announces: "Remove all", whatever it shows. */
     label?: string | undefined
   }) {
   const labels = useLabels("fileUpload")

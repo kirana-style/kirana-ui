@@ -151,6 +151,7 @@ function ColorPickerArea({
 function ColorPickerAreaThumb({
   sx,
   "aria-label": ariaLabel,
+  "aria-roledescription": roleDescription,
   ...props
 }: Props<React.ComponentProps<typeof ColorPickerPrimitive.AreaThumb>>) {
   const labels = useLabels("colorPicker")
@@ -158,6 +159,7 @@ function ColorPickerAreaThumb({
     <ColorPickerPrimitive.AreaThumb
       data-slot="color-picker-area-thumb"
       aria-label={ariaLabel ?? labels.area}
+      aria-roledescription={roleDescription ?? labels.areaThumb}
       {...props}
       {...styleProps(colorPicker.areaThumb, sx)}
     />

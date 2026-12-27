@@ -8,7 +8,6 @@
   import IconPlaceholder from "../../../../icons/IconPlaceholder.svelte"
   import { fileUpload } from "../../../../styles/file-upload.styles"
   import { item } from "../../../../styles/item.styles"
-  import { setFileUploadEntry } from "./context"
   import FileUploadItemName from "./FileUploadItemName.svelte"
   import FileUploadItemRemove from "./FileUploadItemRemove.svelte"
   import FileUploadItemSize from "./FileUploadItemSize.svelte"
@@ -28,8 +27,6 @@
     children?: Snippet | undefined
     [attribute: string]: unknown
   } = $props()
-
-  setFileUploadEntry(() => entry)
 </script>
 
 <FileUpload.Item

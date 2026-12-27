@@ -281,8 +281,8 @@ class MessageScroller {
 }
 
 /**
- * What scrolls. `preserveScrollOnPrepend` (true unless told) keeps the reader's place when
- * messages are put above, the root's `keepPlace`.
+ * What scrolls: a region named "Messages" unless given an `aria-label`. `preserveScrollOnPrepend`
+ * (true unless told) keeps the reader's place when messages are put above, the root's `keepPlace`.
  */
 @Directive({
   selector: "[kuiMessageScrollerViewport]",
@@ -290,6 +290,7 @@ class MessageScroller {
   hostDirectives: [KpMessageScrollerViewport],
   host: {
     "data-slot": "message-scroller-viewport",
+    "[attr.aria-label]": "ariaLabel() ?? labels().label",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -299,6 +300,11 @@ class MessageScrollerViewport {
     transform: booleanAttribute,
   })
   readonly sx = input<SxInput>()
+  /** The region's name, which a screen reader announces: "Messages". */
+  readonly ariaLabel = input<string | undefined>(undefined, {
+    alias: "aria-label",
+  })
+  protected readonly labels = injectLabels("messageScroller")
   protected readonly part = computed(() =>
     partSx(messageScroller.viewport, this.sx())
   )

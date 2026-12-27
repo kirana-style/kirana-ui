@@ -1,9 +1,10 @@
-import type { ElementRef } from "@angular/core"
 import {
   Component,
   Directive,
+  ElementRef,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -20,8 +21,9 @@ import {
   KpFileUploadItems,
   KpFileUploadList,
   KpFileUploadTrigger,
+  hostInputs,
 } from "@kirana-ui/angular"
-import type { FileUploadEntry } from "@kirana-ui/angular"
+import type { FileUploadEntry, InputsOf } from "@kirana-ui/angular"
 import { SxDirective, partSx, provideSxPart } from "@kirana-style/angular"
 import type { SxInput } from "@kirana-style/angular"
 
@@ -39,7 +41,8 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
  * Files chosen with a button or dropped on an area: `<div kuiFileUpload [multiple]="true">`, on
  * Kirana Primitives' file upload (`KpFileUpload`): its `[(files)]`, `defaultFiles`, `accept`, `multiple`,
  * `maxFiles`, `maxSize`, `minSize`, `validate`, `disabled`, `required`, `name` and `form` are the
- * primitive's, `(filesChanged)` and `(filesRejected)` its outputs.
+ * primitive's, `(filesChanged)` and `(filesRejected)` its outputs. Each file's remove button is
+ * named from the labels provider, and `labels` given here wins over it.
  */
 @Directive({
   selector: "[kuiFileUpload]",
@@ -78,7 +81,19 @@ type ButtonVariants = NonNullable<Parameters<typeof button>[0]>
 })
 class FileUpload {
   readonly sx = input<SxInput>()
+  /** The primitive's words for assistive technology, each over the labels provider's: `remove`. */
+  readonly labels = input<InputsOf<KpFileUpload>["labels"]>()
+  private readonly words = injectLabels("fileUpload")
   protected readonly part = computed(() => partSx(fileUpload.root, this.sx()))
+
+  constructor() {
+    hostInputs(KpFileUpload, {
+      labels: computed(() => ({
+        remove: this.words().remove,
+        ...this.labels(),
+      })),
+    })
+  }
 }
 
 /** Where files are dropped, pasted or pressed to be picked, drawn as Empty's dashed area. */
@@ -178,7 +193,7 @@ class FileUploadItemSize {
 
 /**
  * A ghost icon Button that removes its file. Without content it draws a cross, named `label`, or
- * "Remove" and the file's name (its item's entry), unless the caller gives an `aria-label`.
+ * by the root's `labels.remove`: "Remove" and the file's name. An `aria-label` given to it wins.
  */
 @Component({
   selector: "button[kuiFileUploadItemRemove]",
@@ -187,7 +202,6 @@ class FileUploadItemSize {
   providers: [provideSxPart()],
   host: {
     "data-slot": "file-upload-item-remove",
-    "[attr.aria-label]": "name()",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -212,19 +226,12 @@ class FileUploadItemRemove {
   readonly sx = input<SxInput>()
   /** Its name while it draws its cross, which a screen reader announces: "Remove photo.png". */
   readonly label = input<string | undefined>()
-  private readonly entry = inject(KpFileUploadItem, { optional: true })?.entry
   private readonly fallback = viewChild<ElementRef>("fallback")
   /** Whether it draws its own cross: known once it is drawn. */
   private readonly bare = signal(false)
-  protected readonly labels = injectLabels("fileUpload")
-  protected readonly name = computed(() => {
-    const entry = this.entry?.()
-    if (this.ariaLabel() !== undefined) return this.ariaLabel()
-    if (!this.bare()) return null
-    return (
-      this.label() ?? (entry ? this.labels().remove(entry.file.name) : null)
-    )
-  })
+  protected readonly name = computed(
+    () => this.ariaLabel() ?? (this.bare() ? this.label() : undefined)
+  )
   protected readonly part = computed(() =>
     partSx(button({ variant: this.variant(), size: this.size() }), this.sx())
   )
@@ -232,6 +239,14 @@ class FileUploadItemRemove {
   constructor() {
     buttonLabels()
     afterNextRender(() => this.bare.set(!!this.fallback()))
+    // The primitive names the button and keeps an `aria-label` the element already has when it
+    // starts. Angular takes away an attribute whose host binding is `undefined`, the primitive's
+    // name too, so the button's own name is written here, and only while it has one.
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+    effect(() => {
+      const name = this.name()
+      if (name !== undefined) element.setAttribute("aria-label", name)
+    })
   }
 }
 
@@ -323,11 +338,7 @@ class FileUploadClear {
   readonly variant = input<ButtonVariants["variant"]>("ghost")
   readonly size = input<ButtonVariants["size"]>("sm")
   readonly sx = input<SxInput>()
-  /**
-   * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-   * English whatever it shows; this name, given over the primitive's, is the one a project
-   * translates.
-   */
+  /** Its name, which a screen reader announces: "Remove all", whatever it shows. */
   readonly label = input<string | undefined>()
   protected readonly labels = injectLabels("fileUpload")
   protected readonly part = computed(() =>

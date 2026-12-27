@@ -12,7 +12,7 @@
     "@fontsource-variable/inter": "catalog:",
     "@json-render/solid": "catalog:",
     "@kirana-style/core": "catalog:",
-    "@kirana-ui/core": "0.4.8",
+    "@kirana-ui/core": "0.4.9",
     "@workspace/fonts": "workspace:*",
     "@workspace/registry": "workspace:*",
     "solid-js": "catalog:"

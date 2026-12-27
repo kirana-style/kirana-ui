@@ -232,39 +232,40 @@ is given the file's name, `tour.progress` the step and the number of steps.
 
 ## The strings
 
-| Key                             | Default                          | Part and prop                                              |
-| ------------------------------- | -------------------------------- | ---------------------------------------------------------- |
-| `breadcrumb.label`              | `"breadcrumb"`                   | `Breadcrumb`'s `label`, the navigation landmark's name     |
-| `breadcrumb.more`               | `"More"`                         | `BreadcrumbEllipsis`'s `label`                             |
-| `carousel.carousel`             | `"carousel"`                     | `Carousel`'s `aria-roledescription`                        |
-| `carousel.slide`                | `"slide"`                        | `CarouselItem`'s `aria-roledescription`                    |
-| `carousel.previous`             | `"Previous slide"`               | `CarouselPrevious`'s `label`                               |
-| `carousel.next`                 | `"Next slide"`                   | `CarouselNext`'s `label`                                   |
-| `codeBlock.copy`                | `"Copy"`                         | `CodeBlockCopyButton`'s `copyLabel`                        |
-| `codeBlock.copied`              | `"Copied"`                       | `CodeBlockCopyButton`'s `copiedLabel`                      |
-| `combobox.clear`                | `"Clear"`                        | `ComboboxClear`'s `label`                                  |
-| `dialog.close`                  | `"Close"`                        | `DialogContent`'s and `DialogFooter`'s `closeLabel`        |
-| `jsonRender.carousel`           | `"Cards"`                        | Generative UI's `Carousel`, its name                       |
-| `jsonRender.selectPlaceholder`  | `"Select…"`                      | Generative UI's `Select`, when its spec has no placeholder |
-| `messageScroller.scrollToEnd`   | `"Scroll to end"`                | `MessageScrollerButton`'s `label`, `direction="end"`       |
-| `messageScroller.scrollToStart` | `"Scroll to start"`              | `MessageScrollerButton`'s `label`, `direction="start"`     |
-| `pagination.label`              | `"pagination"`                   | `Pagination`'s `label`, the navigation landmark's name     |
-| `pagination.previous`           | `"Previous"`                     | `PaginationPrevious`'s `text`                              |
-| `pagination.previousLabel`      | `"Go to previous page"`          | `PaginationPrevious`'s `label`                             |
-| `pagination.next`               | `"Next"`                         | `PaginationNext`'s `text`                                  |
-| `pagination.nextLabel`          | `"Go to next page"`              | `PaginationNext`'s `label`                                 |
-| `pagination.more`               | `"More pages"`                   | `PaginationEllipsis`'s `label`                             |
-| `questionnaire.previous`        | `"Previous"`                     | `QuestionnairePrevious`'s `children`                       |
-| `questionnaire.skip`            | `"Skip"`                         | `QuestionnaireSkip`'s `children`                           |
-| `questionnaire.next`            | `"Next"`                         | `QuestionnaireNext`'s `children`                           |
-| `questionnaire.submit`          | `"Submit"`                       | `QuestionnaireSubmit`'s `children`                         |
-| `sheet.close`                   | `"Close"`                        | `SheetContent`'s `closeLabel`                              |
-| `sidebar.mobileTitle`           | `"Sidebar"`                      | `Sidebar`'s `mobileTitle`, the sheet's on a narrow screen  |
-| `sidebar.mobileDescription`     | `"Displays the mobile sidebar."` | `Sidebar`'s `mobileDescription`                            |
-| `sidebar.toggle`                | `"Toggle Sidebar"`               | `SidebarTrigger`'s and `SidebarRail`'s `label`             |
-| `spinner.label`                 | `"Loading"`                      | `Spinner`'s `label`                                        |
-| `toast.close`                   | `"Close toast"`                  | `ToastClose`'s `label`                                     |
-| `toast.label`                   | `"Notifications"`                | The toaster's `label`, the toasts' region's name           |
+| Key                             | Default                          | Part and prop                                               |
+| ------------------------------- | -------------------------------- | ----------------------------------------------------------- |
+| `breadcrumb.label`              | `"breadcrumb"`                   | `Breadcrumb`'s `label`, the navigation landmark's name      |
+| `breadcrumb.more`               | `"More"`                         | `BreadcrumbEllipsis`'s `label`                              |
+| `carousel.carousel`             | `"carousel"`                     | `Carousel`'s `aria-roledescription`                         |
+| `carousel.slide`                | `"slide"`                        | `CarouselItem`'s `aria-roledescription`                     |
+| `carousel.previous`             | `"Previous slide"`               | `CarouselPrevious`'s `label`                                |
+| `carousel.next`                 | `"Next slide"`                   | `CarouselNext`'s `label`                                    |
+| `codeBlock.copy`                | `"Copy"`                         | `CodeBlockCopyButton`'s `copyLabel`                         |
+| `codeBlock.copied`              | `"Copied"`                       | `CodeBlockCopyButton`'s `copiedLabel`                       |
+| `combobox.clear`                | `"Clear"`                        | `ComboboxClear`'s `label`                                   |
+| `dialog.close`                  | `"Close"`                        | `DialogContent`'s and `DialogFooter`'s `closeLabel`         |
+| `jsonRender.carousel`           | `"Cards"`                        | Generative UI's `Carousel`, its name                        |
+| `jsonRender.selectPlaceholder`  | `"Select…"`                      | Generative UI's `Select`, when its spec has no placeholder  |
+| `messageScroller.label`         | `"Messages"`                     | `MessageScrollerViewport`'s `aria-label`, the region's name |
+| `messageScroller.scrollToEnd`   | `"Scroll to end"`                | `MessageScrollerButton`'s `label`, `direction="end"`        |
+| `messageScroller.scrollToStart` | `"Scroll to start"`              | `MessageScrollerButton`'s `label`, `direction="start"`      |
+| `pagination.label`              | `"pagination"`                   | `Pagination`'s `label`, the navigation landmark's name      |
+| `pagination.previous`           | `"Previous"`                     | `PaginationPrevious`'s `text`                               |
+| `pagination.previousLabel`      | `"Go to previous page"`          | `PaginationPrevious`'s `label`                              |
+| `pagination.next`               | `"Next"`                         | `PaginationNext`'s `text`                                   |
+| `pagination.nextLabel`          | `"Go to next page"`              | `PaginationNext`'s `label`                                  |
+| `pagination.more`               | `"More pages"`                   | `PaginationEllipsis`'s `label`                              |
+| `questionnaire.previous`        | `"Previous"`                     | `QuestionnairePrevious`'s `children`                        |
+| `questionnaire.skip`            | `"Skip"`                         | `QuestionnaireSkip`'s `children`                            |
+| `questionnaire.next`            | `"Next"`                         | `QuestionnaireNext`'s `children`                            |
+| `questionnaire.submit`          | `"Submit"`                       | `QuestionnaireSubmit`'s `children`                          |
+| `sheet.close`                   | `"Close"`                        | `SheetContent`'s `closeLabel`                               |
+| `sidebar.mobileTitle`           | `"Sidebar"`                      | `Sidebar`'s `mobileTitle`, the sheet's on a narrow screen   |
+| `sidebar.mobileDescription`     | `"Displays the mobile sidebar."` | `Sidebar`'s `mobileDescription`                             |
+| `sidebar.toggle`                | `"Toggle Sidebar"`               | `SidebarTrigger`'s and `SidebarRail`'s `label`              |
+| `spinner.label`                 | `"Loading"`                      | `Spinner`'s `label`                                         |
+| `toast.close`                   | `"Close toast"`                  | `ToastClose`'s `label`                                      |
+| `toast.label`                   | `"Notifications"`                | The toaster's `label`, the toasts' region's name            |
 
 The parts and props are React's names, and the other frameworks' are the same, but for these:
 
@@ -293,12 +294,16 @@ react-day-picker takes them.
 A week's number is named on Kirana Primitives and on Angular; the other calendars of Vue, Svelte and
 Solid leave it unnamed, and do not read `labelWeekNumber`.
 
-The components on Kirana Primitives alone write these:
+The components on Kirana Primitives alone write these. Where a word names one of many (a file, a
+tag, a star), it is the root's `labels`, which the primitive calls for each one: a page may give the
+root its own `labels`, whose entries win over the provider's, and a part's own `label` or
+`aria-label` wins over both (`FileUploadItemRemove`'s `label`).
 
 | Key                      | Default                                            | Part and prop                                                   |
 | ------------------------ | -------------------------------------------------- | --------------------------------------------------------------- |
 | `colorPicker.content`    | `"Colour picker"`                                  | `ColorPickerContent`'s `aria-label`                             |
 | `colorPicker.area`       | `"Colour"`                                         | `ColorPickerAreaThumb`'s `aria-label`                           |
+| `colorPicker.areaThumb`  | `"2D slider"`                                      | `ColorPickerAreaThumb`'s `aria-roledescription`                 |
 | `colorPicker.hue`        | `"Hue"`                                            | The hue slider's thumb, and `ColorPickerInput`'s `aria-label`   |
 | `colorPicker.alpha`      | `"Alpha"`                                          | The alpha slider's thumb, and `ColorPickerInput`'s `aria-label` |
 | `colorPicker.hex`        | `"Hex"`                                            | `ColorPickerInput`'s `aria-label`, `channel="hex"`              |
@@ -314,8 +319,11 @@ The components on Kirana Primitives alone write these:
 | `editable.edit`          | `"Edit"`                                           | `EditableEditTrigger`'s `label`                                 |
 | `editable.save`          | `"Save"`                                           | `EditableSubmitTrigger`'s `label`                               |
 | `editable.cancel`        | `"Cancel"`                                         | `EditableCancelTrigger`'s `label`                               |
-| `fileUpload.remove`      | `` (file) => `Remove ${file}` ``                   | `FileUploadItemRemove`'s `label`                                |
+| `fileUpload.remove`      | `` (file) => `Remove ${file}` ``                   | `FileUpload`'s `labels.remove`                                  |
 | `fileUpload.clear`       | `"Remove all"`                                     | `FileUploadClear`'s `label`                                     |
+| `rating.item`            | `` (value, count) => `${value} of ${count}` ``     | `Rating`'s `labels.item`, each star's name                      |
+| `tagsInput.remove`       | `` (tag) => `Remove ${tag}` ``                     | `TagsInput`'s `labels.remove`                                   |
+| `tagsInput.edit`         | `` (tag) => `Edit ${tag}` ``                       | `TagsInput`'s `labels.edit`, the input a tag is edited in       |
 | `tagsInput.clear`        | `"Remove all"`                                     | `TagsInputClear`'s `label`                                      |
 | `tour.previous`          | `"Back"`                                           | `TourPrevious`'s `children`                                     |
 | `tour.next`              | `"Next"`                                           | `TourNext`'s `children`                                         |

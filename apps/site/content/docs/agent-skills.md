@@ -52,7 +52,9 @@ Each skill is short and keeps its detail in reference files the agent reads only
 them. `kirana-ui`'s `SKILL.md` holds only what an agent needs before its first edit: the rules
 that cause real bugs when broken, the commands to run first, and a line per reference saying when
 to read it (the commands, each framework, tokens and dark mode, the known pitfalls, testing, the
-chat runtimes).
+chat runtimes). `kirana-ui-primitives`'s holds what is true of every primitive, and a reference per
+family of components (overlays, menus and lists, form controls, tabs and carousels, the data grid
+and sortable list, actions, the agent bridge, testing).
 
 ## The loop it follows
 

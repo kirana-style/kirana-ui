@@ -1,11 +1,17 @@
 /**
  * The message scroller on every base: each message sent is in view once it is added, and with the
- * reader scrolled up, its button shows and goes back to the newest.
+ * reader scrolled up, its button shows and goes back to the newest; and its content's `aria-busy`
+ * is written as ARIA reads it.
  */
 import { describe, expect, it } from "vite-plus/test"
 import { page, userEvent } from "vite-plus/test/browser"
 
-import { BASES, mountItem } from "./page"
+import * as kiranaScroller from "@workspace/registry/bases/solid-kirana/ui/message-scroller.tsx"
+import * as uisdkScroller from "@workspace/registry/bases/solid-uisdk/ui/message-scroller.tsx"
+
+import { BASES, mountItem, mountView } from "./page"
+
+const SCROLLERS = { uisdk: uisdkScroller, kirana: kiranaScroller }
 
 describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
   it("message-scroller-anchoring follows what is sent, and its button goes to the end", async () => {
@@ -65,3 +71,29 @@ describe.each(Object.keys(BASES) as (keyof typeof BASES)[])("%s", (base) => {
     expect(errors).toEqual([])
   })
 })
+
+describe.each(Object.keys(SCROLLERS) as (keyof typeof SCROLLERS)[])(
+  "%s",
+  (base) => {
+    it("writes the content's aria-busy as true or false, as React does", async () => {
+      const {
+        MessageScroller,
+        MessageScrollerViewport,
+        MessageScrollerContent,
+      } = SCROLLERS[base]
+      const { errors } = await mountView(() => (
+        <MessageScroller>
+          <MessageScrollerViewport>
+            <MessageScrollerContent aria-busy={true} />
+            <MessageScrollerContent aria-busy={false} />
+          </MessageScrollerViewport>
+        </MessageScroller>
+      ))
+      const busy = [
+        ...document.querySelectorAll('[data-slot="message-scroller-content"]'),
+      ].map((content) => content.getAttribute("aria-busy"))
+      expect(busy).toEqual(["true", "false"])
+      expect(errors).toEqual([])
+    })
+  }
+)

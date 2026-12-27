@@ -779,7 +779,8 @@ transcript announceable without forcing a specific message UI.
 
 `MessageScrollerViewport` is a labelled, keyboard-focusable scroll region by
 default. It uses `role="region"`, `aria-label="Messages"`, and `tabIndex={0}`,
-so keyboard users can focus the transcript and scroll it directly.
+so keyboard users can focus the transcript and scroll it directly. Its name is
+the labels provider's `messageScroller.label`, or an `aria-label` you give it.
 
 `MessageScrollerContent` marks the transcript as a live region with
 `role="log"` and `aria-relevant="additions"`. New rows can be announced, but
@@ -853,9 +854,8 @@ Where it differs from React's Base UI, React Aria and UI SDK bases:
   `data-in-view`, and the turn the reader is in `data-current`.
 - The root and the viewport write `data-at-top`, `data-at-bottom` and
   `data-has-overflow-y`, in place of `data-scrollable`; there is no
-  `data-pending-scroll` and no `data-autoscrolling`. The viewport is
-  `role="log"` with `tabindex="0"`. Every row writes `data-message-id` and
-  `data-scroll-anchor`.
+  `data-pending-scroll` and no `data-autoscrolling`. Every row writes
+  `data-message-id` and `data-scroll-anchor`.
 - The button writes `data-active` and `data-direction`: on React as above
   (`"true"` or `"false"`, `end` or `start`), on the other frameworks as the
   primitive does (present or absent, `bottom` or `top`).
@@ -896,10 +896,11 @@ Every part takes Kirana's `sx` in place of `className`: a style, or an array of 
 
 The words Message Scroller writes itself are props, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                    | Prop    | Default             | Labels key                      |
-| ----------------------- | ------- | ------------------- | ------------------------------- |
-| `MessageScrollerButton` | `label` | `"Scroll to end"`   | `messageScroller.scrollToEnd`   |
-| `MessageScrollerButton` | `label` | `"Scroll to start"` | `messageScroller.scrollToStart` |
+| Part                      | Prop         | Default             | Labels key                      |
+| ------------------------- | ------------ | ------------------- | ------------------------------- |
+| `MessageScrollerViewport` | `aria-label` | `"Messages"`        | `messageScroller.label`         |
+| `MessageScrollerButton`   | `label`      | `"Scroll to end"`   | `messageScroller.scrollToEnd`   |
+| `MessageScrollerButton`   | `label`      | `"Scroll to start"` | `messageScroller.scrollToStart` |
 
 The button reads the key for its `direction`.
 
@@ -909,10 +910,11 @@ The button reads the key for its `direction`.
 
 The words Message Scroller writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
-| Part                       | Input   | Default             | Labels key                      |
-| -------------------------- | ------- | ------------------- | ------------------------------- |
-| `kuiMessageScrollerButton` | `label` | `"Scroll to end"`   | `messageScroller.scrollToEnd`   |
-| `kuiMessageScrollerButton` | `label` | `"Scroll to start"` | `messageScroller.scrollToStart` |
+| Part                         | Input        | Default             | Labels key                      |
+| ---------------------------- | ------------ | ------------------- | ------------------------------- |
+| `kuiMessageScrollerViewport` | `aria-label` | `"Messages"`        | `messageScroller.label`         |
+| `kuiMessageScrollerButton`   | `label`      | `"Scroll to end"`   | `messageScroller.scrollToEnd`   |
+| `kuiMessageScrollerButton`   | `label`      | `"Scroll to start"` | `messageScroller.scrollToStart` |
 
 The button reads the key for its `direction`.
 

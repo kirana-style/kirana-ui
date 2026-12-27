@@ -14,8 +14,8 @@ export function watchPage() {
   const restore = snapshot()
   const errors = []
   const onError = (event) => {
-    // The browser deferring a resize notice to the next frame, which Firefox reports as an error
-    // event: not the page failing.
+    // A resize notice the browser put off to the next frame, which every engine reports as an
+    // error event: not the page failing.
     if (/ResizeObserver loop/.test(event.message)) return
     errors.push(String(event.error ?? event.message))
   }

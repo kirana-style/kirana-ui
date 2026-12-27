@@ -1,12 +1,19 @@
 /**
  * The labels provider translates the words a component writes itself, and a part's own prop wins
  * over it, on Ark UI (Solid 1): a dialog's close button is named "Close", the provider's
- * `dialog.close` inside one, and its `closeLabel` when it is given one.
+ * `dialog.close` inside one, and its `closeLabel` when it is given one; and the message scroller's
+ * viewport, which Kirana Primitives' core names "Messages", is named so too.
  */
 import type { JSX } from "solid-js"
 import { describe, expect, it } from "vite-plus/test"
 
 import * as arkDialog from "@workspace/registry/bases/solid-ark/ui/dialog.tsx"
+import {
+  MessageScroller,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerViewport,
+} from "@workspace/registry/bases/solid-ark/ui/message-scroller.tsx"
 import { LabelsProvider } from "@workspace/registry/lib/solid/labels-provider.tsx"
 
 import { mountView, settle } from "./page"
@@ -90,3 +97,50 @@ describe.each(Object.keys(DIALOGS) as (keyof typeof DIALOGS)[])(
     })
   }
 )
+
+/** A conversation of one message, its viewport given `label` as its own name. */
+function scroller(label?: string) {
+  return (
+    <MessageScroller>
+      <MessageScrollerViewport
+        {...(label === undefined ? {} : { "aria-label": label })}
+      >
+        <MessageScrollerContent>
+          <MessageScrollerItem messageId="1">Hello</MessageScrollerItem>
+        </MessageScrollerContent>
+      </MessageScrollerViewport>
+    </MessageScroller>
+  )
+}
+
+/** Each viewport's role and name, in order. */
+function viewports() {
+  return [
+    ...document.querySelectorAll('[data-slot="message-scroller-viewport"]'),
+  ].map((viewport) => [
+    viewport.getAttribute("role"),
+    viewport.getAttribute("aria-label"),
+  ])
+}
+
+describe("ark's message scroller", () => {
+  it("names its viewport in English without a provider", async () => {
+    const { errors } = await mountView(() => scroller())
+    expect(viewports()).toEqual([["region", "Messages"]])
+    expect(errors).toEqual([])
+  })
+
+  it("names it from the provider, and from its own aria-label over that", async () => {
+    const { errors } = await mountView(() => (
+      <LabelsProvider labels={{ messageScroller: { label: "Nachrichten" } }}>
+        {scroller()}
+        {scroller("Unterhaltung")}
+      </LabelsProvider>
+    ))
+    expect(viewports()).toEqual([
+      ["region", "Nachrichten"],
+      ["region", "Unterhaltung"],
+    ])
+    expect(errors).toEqual([])
+  })
+})

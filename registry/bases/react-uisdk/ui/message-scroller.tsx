@@ -44,9 +44,11 @@ function MessageScrollerViewport({
   sx,
   ...props
 }: Own<typeof MessageScrollerPrimitive.Viewport>) {
+  const labels = useLabels("messageScroller")
   return (
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
+      aria-label={labels.label}
       {...props}
       {...styleProps(messageScroller.viewport, sx)}
     />

@@ -6,6 +6,7 @@ import { props as styleProps } from "@kirana-style/core"
 import { Rating as RatingPrimitive } from "@kirana-ui/react/rating"
 
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
+import { useLabels } from "../../../lib/labels-provider"
 import type { Sx } from "../../../lib/sx"
 import { rating, ratingItem } from "../../../styles/rating.styles"
 
@@ -55,18 +56,24 @@ function RatingItem({
   )
 }
 
-/** A score from a row of stars, drawn from `count`; `children` replaces the stars. */
+/**
+ * A score from a row of stars, drawn from `count`; `children` replaces the stars. Each star is
+ * named from the labels provider: "3 of 5".
+ */
 function Rating({
   sx,
   size = "default",
   children,
+  labels,
   ...props
 }: Omit<React.ComponentProps<typeof RatingPrimitive.Root>, "className"> &
   RatingVariants & { sx?: Sx | undefined }) {
+  const words = useLabels("rating")
   return (
     <RatingPrimitive.Root
       data-slot="rating"
       data-size={size}
+      labels={{ item: words.item, ...labels }}
       {...props}
       {...styleProps(rating({ size }), sx)}
     >

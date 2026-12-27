@@ -16,10 +16,7 @@
     children,
     ...rest
   }: {
-    /**
-     * Its name, which a screen reader announces: "Remove all". The primitive names the button so in
-     * English; this name, given over the primitive's, is the one a project translates.
-     */
+    /** Its name, which a screen reader announces: "Remove all". */
     label?: string | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined

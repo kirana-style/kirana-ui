@@ -15,6 +15,7 @@ const labels = useLabels("colorPicker")
   <ColorPicker.AreaThumb
     data-slot="color-picker-area-thumb"
     :aria-label="labels.area"
+    :aria-roledescription="labels.areaThumb"
     v-bind="attrs"
     :sx="[colorPicker.areaThumb, sx]"
   />
