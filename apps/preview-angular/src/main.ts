@@ -12,7 +12,6 @@ import { axes } from "@workspace/registry/core/axes"
 import { DEFAULT_DESIGN_SYSTEM } from "@workspace/registry/core/config"
 import type { IconLibrary } from "@workspace/registry/core/config"
 import { followPageDesign } from "@workspace/registry/core/preview"
-import { root } from "@workspace/registry/core/root"
 import { LANGUAGE } from "@workspace/registry/bases/angular-ng/components/language-selector"
 import { LANGUAGE as KIRANA_LANGUAGE } from "@workspace/registry/bases/angular-kirana/components/language-selector"
 import { LANGUAGE as UISDK_LANGUAGE } from "@workspace/registry/bases/angular-uisdk/components/language-selector"
@@ -22,9 +21,9 @@ import { page } from "@workspace/registry/styles/page.styles"
 
 import { App } from "./app"
 
-// The design system lives on `<html>`: its tokens (`root`), the anchor the styles read the visual
-// style through, the colour scheme, and the attributes the design names.
-document.documentElement.className = props(root, axes.anchor, page.document)
+// The design system lives on `<html>`: the anchor the styles read the visual style through, the
+// colour scheme, and the attributes the design names, under which the tokens take its values.
+document.documentElement.className = props(axes.anchor, page.document)
   .className as string
 document.body.className = props(page.body).className as string
 // The design's families, loaded when it names them: the page links Inter and Geist only. Its icon

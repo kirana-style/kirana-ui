@@ -1,24 +1,64 @@
 /**
  * The design system's variable tokens: one custom property each, declared with the default
- * design (Neutral, Inter, a 0.625rem radius, text at its own size) and reassigned on `<html>` by
- * `root.ts` for the other values of each axis. Components read these and never know which design
- * is on.
+ * design (Neutral, Inter, a 0.625rem radius, text at its own size) and with every other design's
+ * values under conditions on `<html>`, their `when` (the colour axes' modules and `root.ts`).
+ * Kirana declares both in its tokens layer, so a theme of these tokens outranks the design wherever
+ * it is applied, `<html>` included: a project's own theme (`lib/brand.ts`) sits there. Components
+ * read these and never know which design is on.
  *
  * The names are shadcn/ui's variables in camel case (`--primary-foreground`, `theme.primaryForeground`).
+ *
+ * A group's values cannot read another token of the same group: Kirana evaluates them before the
+ * group exists. So a token that reads another is in a group of its own (the headings' family reads
+ * the body's, the menu accent's colours the theme's), and the groups are joined in one object
+ * (`theme`, `font`), which components and themes read as one.
  */
 import { defineTokens } from "@kirana-style/core"
 
+import { on } from "./axes"
+import { baseColorWhen } from "./base-colors"
+import { chartColorWhen } from "./chart-colors"
 import { FONT_INFO, RADIUS_VALUES } from "./config"
 import { neutral } from "./neutral"
+import { fontWhen, headingWhen, radiusWhen } from "./root"
+import { themeWhen } from "./themes"
+
+/** The theme's colours: the primary and secondary colours and the sidebar's primary. */
+const hues = defineTokens("themeHue", neutral.theme, {
+  variable: true,
+  when: themeWhen,
+})
+
+/**
+ * The base colour's: the background, the text, the borders and every muted surface. The menu
+ * accent's `bold` makes the accent the primary colour, under every base colour: written after them,
+ * it wins where both hold, and read from the theme's tokens, it follows a theme of `primary`.
+ */
+const surfaces = defineTokens("theme", neutral.baseColor, {
+  variable: true,
+  when: {
+    ...baseColorWhen,
+    [on.menuAccent.bold]: {
+      accent: hues.primary,
+      accentForeground: hues.primaryForeground,
+    },
+  },
+})
+
+/** The chart colour's five series. */
+const charts = defineTokens("themeChart", neutral.chartColor, {
+  variable: true,
+  when: chartColorWhen,
+})
 
 /** The colours: shadcn/ui's custom properties, each a `light-dark()` pair. */
-export const theme = defineTokens("theme", neutral, { variable: true })
+export const theme = { ...surfaces, ...hues, ...charts }
 
-/** The one radius every corner derives from; the radius axis reassigns it. */
+/** The one radius every corner derives from, which the radius axis and the styles change (`root.ts`). */
 export const radiusBase = defineTokens(
   "radiusBase",
   { value: RADIUS_VALUES.default },
-  { variable: true }
+  { variable: true, when: radiusWhen }
 )
 
 /**
@@ -42,19 +82,28 @@ export const radius = defineTokens(
 )
 
 /**
- * The body and heading families, which the font axes reassign, and `scale`, the ratio every text
+ * The body's family, which the font axis changes (`root.ts`), and `scale`, the ratio every text
  * size is multiplied by: 1 draws each size as the design gives it, and a family that reads small at
  * the same size takes a little more (`"1.0625"`).
  */
-export const font = defineTokens(
+const body = defineTokens(
   "font",
-  {
-    sans: FONT_INFO.inter.family,
-    heading: FONT_INFO.inter.family,
-    scale: "1",
-  },
-  { variable: true }
+  { sans: FONT_INFO.inter.family, scale: "1" },
+  { variable: true, when: fontWhen }
 )
+
+/**
+ * The headings' family: the body's, unless the heading font axis names another. A theme of `sans`
+ * carries the headings with it; the design's own heading font, and a theme's `heading`, still win.
+ */
+const headings = defineTokens(
+  "fontHeading",
+  { heading: body.sans },
+  { variable: true, when: headingWhen }
+)
+
+/** The families and the text's scale, as one group: `font.sans`, `font.heading`, `font.scale`. */
+export const font = { ...body, ...headings }
 
 /**
  * The type scale: each step a size times `font.scale`, so one value rescales every component's

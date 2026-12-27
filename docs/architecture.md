@@ -9,7 +9,7 @@ flowchart TD
     end
     subgraph L2["Design tokens (registry/core/tokens.ts, the colour axes' modules, root.ts)"]
         B["defineTokens(…, { variable: true })<br/>theme · alpha · surface · radius · font · fontSize"]
-        C["light-dark() values, reassigned per axis on &lt;html&gt;<br/><i>color-scheme picks the half</i>"]
+        C["light-dark() values, each design's under its attributes on &lt;html&gt;<br/><i>color-scheme picks the half</i>"]
     end
     subgraph L3["Conditions (registry/core/axes.ts, states.ts, context.ts)"]
         D["the ui relation on &lt;html&gt;<br/><i>axes.style.* · axes.mode.*</i>"]
@@ -77,7 +77,7 @@ tokens in `tokens.ts`, each of Tailwind's steps a `calc()` over `font.scale`
 read it; a size between the steps is `fontSizeOf("0.8rem")`, the same product written in
 place. At the default scale of 1 every size computes to the constant it replaces, so the
 components still measure as shadcn/ui's. A theme of `font` (a project's `lib/brand.ts` on
-`<body>`) or an assignment of `font.scale` on a section declares the steps again there, as
+`<html>`) or an assignment of `font.scale` on a section declares the steps again there, as
 it does the corners derived from `radiusBase`, and every text inside follows. Line heights
 stay constants: they are ratios, and follow the size. The cost is a dozen declarations on
 `:root` and a `var()` in each font-size atom; the alternative, a `calc()` written into every
@@ -95,7 +95,11 @@ flowchart LR
     alpha --> surface
 ```
 
-**`theme`** is the shadcn palette, one-for-one with shadcn/ui's `--background` set.
+**`theme`** is the shadcn palette, one-for-one with shadcn/ui's `--background` set. It is
+three groups of tokens joined in one object, one per colour axis (the base colour's, the
+theme's, the chart colour's): Kirana evaluates a group's values before the group exists, so
+none can read a token of its own group, and the menu accent's `bold` gives the base colour's
+`accent` the theme's `primary`. `font` is joined the same way, its `heading` reading `sans`.
 
 **`alpha`** replaces Tailwind's `bg-primary/80` slash syntax. Each entry is a
 `color-mix` over a `theme` variable rather than a baked colour, so it follows the
@@ -296,8 +300,11 @@ freely. The same group name in two packages is two sets of properties, which
 attribute (`data-style`, `data-base-color`, `data-theme`, `data-radius` …), and
 every value of every axis is compiled into the stylesheet ahead of time, so
 choosing a design changes attributes and never writes CSS: Kirana makes no rules
-at runtime. Colours, fonts and the radius are variable tokens reassigned under
-conditions on `<html>`; the visual styles are conditions components read through
+at runtime. Colours, fonts and the radius are variable tokens with each design's
+values under conditions on `<html>`, their `when` (`defineTokens(…, { when })`),
+which Kirana declares with the tokens, below every theme: a theme of them, a
+project's own `lib/brand.ts` among them, wins on `<html>` itself and so on the
+whole page. The visual styles are conditions components read through
 a relation anchored there. It replaces shadcn/ui's approach of a `<style>` element
 of custom properties and a class per style on `<body>`. What a project installs is
 the same code with one design flattened into it.
@@ -564,9 +571,11 @@ builder also writes the registry in Kirana's format (`/r/<item>.json` and
 per framework and base, and each module flattened for every style and base, the
 same modules the check above proves. `kirana-style ui init` sets a project up from
 the `kirana` item: its configuration spread into `kirana.config.ts`, `reset.css`
-beside Kirana's stylesheet, `htmlStyles` on `<html>`, and with `--preset` the
-design's attributes there; `kirana-style ui add` installs the components with
-the build for that design, and `kirana-style ui preset <code>` changes it later.
+beside Kirana's stylesheet, `htmlStyles` on `<html>` (the project's own theme among
+them, `lib/brand.ts`, a file the item gives the project: written once, never planned
+again), and with `--preset` the design's attributes there; `kirana-style ui add`
+installs the components with the build for that design, and
+`kirana-style ui preset <code>` changes it later.
 Every item is checked with Kirana's own reading of the format
 (`@kirana-style/registry`) as the builder writes it, and CI installs the slice
 this way into the project skeletons Get Code offers (`vp run install`: one per

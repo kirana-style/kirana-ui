@@ -18,19 +18,19 @@ Change the design with `npx kirana-style ui preset <code>`, never by editing eve
 ## The project's own theme
 
 Colours, fonts, the text's size or the corners' radius of the project's own go in `lib/brand.ts`,
-which a template starts with: three `defineTheme`s over the tokens (`theme`, `font`,
-`radiusBase`), exported together as `brand` and put on `<body>`. Never edit `lib/kirana/` for
-this: the registry owns those files and `ui add`, `ui update` and `ui preset` rewrite them, where
-they never write `brand.ts`.
+which `ui init` writes with the design system: three `defineTheme`s over the tokens (`theme`,
+`font`, `radiusBase`), exported together as `brand`. Never edit `lib/kirana/` for this: the
+registry owns those files and `ui add`, `ui update` and `ui preset` rewrite them, where they never
+write `brand.ts` once it is there.
 
-It is on `<body>` because the design's values are set on `<html>` by rules that outrank a theme on
-that element; one element down it holds for the page and its popups. Set `heading` beside `sans`
-when changing the family: headings take the design's family from `<html>`, not the body's. A
-family that reads small at the components' sizes takes `scale` in the same theme (`font.scale`, 1
-by default, `"1.0625"` a little larger): it multiplies every component's text size and the
-page's, so never edit the sizes one by one; spacing keeps its lengths. A project
-without the file adds it and gives `<body>` the theme (`<body sx={brand}>`, or
-`document.body.className = props(...brand).className ?? ""` where `<body>` is static HTML).
+The design system's `htmlStyles` (`lib/kirana/document.ts`) import `brand` and put it on `<html>`,
+so keep the export's name. The design's own values are declared with the tokens, below every
+theme, so the brand wins on `<html>` and over the whole page, popups included. Headings read
+`sans`, so a family set there carries them, unless the design names a heading font: set `heading`
+too to change that one. A family that reads small at the components' sizes takes `scale` in the
+same theme (`font.scale`, 1 by default, `"1.0625"` a little larger): it multiplies every
+component's text size and the page's, so never edit the sizes one by one; spacing keeps its
+lengths.
 
 ## Colours and dark mode
 

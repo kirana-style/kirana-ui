@@ -7,7 +7,6 @@ import { css, props } from "@kirana-style/core"
 import { createRoot, hydrateRoot } from "react-dom/client"
 
 import { axes } from "@workspace/registry/core/axes"
-import { root } from "@workspace/registry/core/root"
 import { space } from "@workspace/registry/core/scales"
 import { page } from "@workspace/registry/styles/page.styles"
 
@@ -40,7 +39,7 @@ if (!import.meta.env.DEV && Item) {
 } else {
   // In development nothing is prerendered: the page takes what the prerender writes, and draws.
   // A name no base has lists every page.
-  document.documentElement.className = props(root, axes.anchor, page.document)
+  document.documentElement.className = props(axes.anchor, page.document)
     .className as string
   document.body.className = props(page.body).className as string
   container.className = props(frame).className as string

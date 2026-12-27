@@ -54,7 +54,6 @@ import kiranaCss from "@kirana-style/core/stylesheet.css?url"
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router"
 
 import { home } from "../components/home.styles"
-import { brand } from "../lib/brand"
 import { getMode } from "../lib/theme-mode"
 
 export const Route = createRootRoute({
@@ -104,8 +103,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      {/* The project's own theme (lib/brand.ts), over the design's values on <html>. */}
-      <body sx={brand}>
+      <body>
         {children}
         <Scripts />
       </body>

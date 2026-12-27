@@ -9,7 +9,6 @@ import { usePageDesign } from "@/lib/page-design"
 import { loadDesignFonts } from "@/lib/design-fonts"
 import { documentAttributes } from "@workspace/registry/core/preview"
 
-import { root } from "@workspace/registry/core/root"
 import { page } from "@workspace/registry/styles/page.styles"
 import { ThemeProvider, useTheme } from "@workspace/shell/theme-provider"
 import {
@@ -97,7 +96,7 @@ function RegistryDocument({
       data-mode={mode}
       {...documentAttributes(design)}
       {...themeDocumentProps(mode)}
-      sx={[root, axes.anchor]}
+      sx={axes.anchor}
       suppressHydrationWarning
     >
       <head>

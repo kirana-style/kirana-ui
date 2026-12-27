@@ -111,7 +111,8 @@ In a project with a `package.json`, add the registry package and run `init`:
   Vite to read it;
 - it installs the design system and wires it in: its configuration in
   `kirana.config.ts`, its reset beside Kirana's stylesheet, and its styles on
-  `<html>`.
+  `<html>`, which carry `lib/brand.ts`, a theme of the project's own that no
+  command writes again ([Colours and theming](/docs/design-system/theming#your-theme)).
 
 What it cannot change safely, it prints as a step to do by hand. A template's own
 styles for `:root` and `body` (Vite's `src/index.css`) still apply over the design
@@ -146,7 +147,8 @@ the Button's styles (the `button` item, which `init` adds), so it follows `ui pr
 | `lib/theme.ts`               | the colour mode: the cookie, and the script that applies it before paint      |
 
 They sit under the template's source folder (`src`; `app` on React Router and Nuxt, the root on
-Next.js, `resources/js` on Laravel), with Kirana's mark as the favicon.
+Next.js, `resources/js` on Laravel), with Kirana's mark as the favicon. Your theme, `lib/brand.ts`,
+is beside the design system's `lib/kirana/` (in `packages/ui` in a workspace), written by `init`.
 
 A project started from a template says how it works in two files at its root:
 

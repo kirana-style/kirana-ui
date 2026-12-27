@@ -12,11 +12,12 @@ site shows and the registry serves.
 | `config.ts`                                                           | Every axis and its values (framework, base, style, base colour, theme, chart colour, icon library, fonts, radius, menu colour and accent), the defaults, and the rules between axes (`resolveDesignSystem`) |
 | `preset.ts`                                                           | Preset codes: `k` codes for a whole design system, and shadcn/ui's `a` and `b` codes read as they are                                                                                                       |
 | `base-color-palette.ts`, `theme-palette.ts`, `chart-color-palette.ts` | The colours behind the base colour, theme and chart colour axes, as `light-dark()` pairs: plain data, which the site's pickers and the tests read too                                                       |
-| `base-colors.ts`, `themes.ts`, `chart-colors.ts`                      | Each axis's entries of the root, from its palette. The `kirana` item also carries both modules built for each value (`flattened.axes`), which a project installs                                            |
-| `neutral.ts`                                                          | The default design's colours, which `tokens.ts` declares the tokens with                                                                                                                                    |
-| `tokens.ts`                                                           | The variable tokens components read: `theme`, `radiusBase`, `radius`, `font`, and `fontSize`, the type scale over `font.scale`                                                                              |
-| `axes.ts`                                                             | The attributes on `<html>` and the conditions that read them: `on` (for `root.ts`) and `axes` (a relation, for components)                                                                                  |
-| `root.ts`                                                             | The `css()` handle applied to `<html>`: it reassigns the tokens for every value of the token axes                                                                                                           |
+| `base-colors.ts`, `themes.ts`, `chart-colors.ts`                      | Each axis's values on the root, from its palette: the `when` its tokens are declared with. The `kirana` item also carries both modules built for each value (`flattened.axes`), which a project installs    |
+| `neutral.ts`                                                          | The default design's colours, by axis, which `tokens.ts` declares the tokens with                                                                                                                           |
+| `tokens.ts`                                                           | The variable tokens components read: `theme`, `radiusBase`, `radius`, `font`, and `fontSize`, the type scale over `font.scale`; each design's values are their `when`                                       |
+| `axes.ts`                                                             | The attributes on `<html>` and the conditions that read them: `on` (for the tokens' `when`) and `axes` (a relation, for components)                                                                         |
+| `root.ts`                                                             | The radius's and the fonts' values on the root, for every value of their axes: the `when` `tokens.ts` declares them with                                                                                    |
+| `document.ts`, `brand.ts`                                             | `htmlStyles`, what an installed project's `<html>` takes, and the project's own theme it carries (`lib/brand.ts`, the project's once written)                                                               |
 | `context.ts`                                                          | Values a parent hands its children: `ctx.iconSize` (a control's icons, `styles/control.ts`), `menuCtx` (the colours a menu surface gives its rows) and the others `docs/catalogue.md` lists                 |
 | `states.ts`                                                           | Component states with each base's key (Base UI, React Aria, Ark UI, ng-primitives, Reka UI, Bits UI, ui-sdk, Kirana Primitives), and `when(state, value)`, which writes them all                            |
 | `scales.ts`                                                           | The Tailwind vocabulary styles are written in: spacing, type (`fontSize` re-exported from `tokens.ts`, `fontSizeOf()` between its steps), shadows, durations, layers                                        |
@@ -52,9 +53,11 @@ Each axis is an attribute on `<html>`: `data-style`, `data-base-color`, `data-th
 `data-menu-accent`, and `data-pointer`. Changing a choice changes an attribute; no stylesheet is
 written at runtime, because every rule is already in Kirana's stylesheet.
 
-- **Token axes** (colours, fonts, radius) are variable tokens reassigned under conditions on `<html>`
-  itself (`root.ts`). The base colour, the theme and the chart colour each own a different group
-  of tokens (20, 6 and 5), so no two axes ever set the same one.
+- **Token axes** (colours, fonts, radius) are variable tokens with a value for each design under
+  conditions on `<html>` itself, their `when` (`root.ts` and the colour axes' modules). Kirana
+  declares them with the tokens, below every theme, so a theme of the tokens wins over the design
+  on `<html>` too. The base colour, the theme and the chart colour each own a different group of
+  tokens (20, 6 and 5), so no two axes ever set the same one.
 - **Style axes** (the visual style, the menu colour, the pointer) are read by components through the
   `ui` relation anchored on `<html>`: `height: { base: space[8], [axes.style.lyra]: space[7] }`.
 

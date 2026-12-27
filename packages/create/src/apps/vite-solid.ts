@@ -26,14 +26,9 @@ export const viteSolid: AppSkeleton = {
 </html>
 `,
     "src/main.tsx": `import "@kirana-style/core/stylesheet.css"
-import { props } from "@kirana-style/core"
 import { render } from "solid-js/web"
 
 import { App } from "./App"
-import { brand } from "./lib/brand"
-
-// The project's own theme (lib/brand.ts) on <body>, before the app renders into it.
-document.body.className = props(brand).class ?? ""
 
 render(() => <App />, document.getElementById("root")!)
 `,

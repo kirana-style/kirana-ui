@@ -131,9 +131,10 @@ const square = {
 } as const
 
 /**
- * The starter page's look, from the design system's tokens and scales alone, so it follows the
- * design \`init\` installed and any \`ui preset\` after it. Logical properties throughout: the page
- * mirrors when it reads right to left. Yours to change or delete.
+ * The starter page's look, from the design system's tokens and scales and the Button's styles
+ * (\`button.styles.ts\`, which \`init\` adds), so it follows the design \`init\` installed and any
+ * \`ui preset\` after it. Logical properties throughout: the page mirrors when it reads right to
+ * left. Yours to change or delete.
  */
 export const home = {
   page: css({
@@ -1790,55 +1791,6 @@ export const HEAD = `<link rel="icon" href="/favicon.svg" type="image/svg+xml" /
       ${MODE_SCRIPT}
     </script>`
 
-/**
- * The project's own theme (`lib/brand.ts`): colours, fonts, the text's scale and the corners'
- * radius over the design its preset chose, as Kirana themes of the design system's tokens. A
- * template puts it on `<body>`, where it outranks the design's values on `<html>` and popups read
- * it. It is the project's file, not an installed one, so `kirana-style ui` never writes it.
- */
-const BRAND = `/**
- * Your theme: this project's own colours, fonts, text size and corners, over the design its
- * preset chose (\`kirana.config.ts\`). It is yours to edit: \`kirana-style ui\` never writes this
- * file, so \`ui add\`, \`ui update\` and \`ui preset\` leave it as it is. Change the design here,
- * not in \`lib/kirana\`, which the registry owns and rewrites.
- *
- * Each is a Kirana theme of the design system's tokens, put on \`<body>\`: there it outranks the
- * design's own values, which are set on \`<html>\`, and the popups drawn at the end of the page
- * read it too. Give a token a value to change it; a colour is a light and dark pair.
- * __SITE__/docs/design-system/theming
- */
-import { defineTheme } from "@kirana-style/core"
-
-import { font, radiusBase, theme } from "@/lib/kirana/tokens"
-
-/** The colours, by token: \`primary\`, \`background\`, \`muted\`, \`border\` … */
-const colours = defineTheme(theme, {
-  // primary: { light: "oklch(0.55 0.2 260)", dark: "oklch(0.72 0.15 260)" },
-  // primaryForeground: "oklch(0.985 0 0)",
-})
-
-/**
- * The body's and the headings' families: set \`heading\` beside \`sans\`, since headings take the
- * design's family from \`<html>\` otherwise. A family of your own needs its font loaded too.
- *
- * \`scale\` multiplies every text size, the components' and the page's: 1 is the design's own.
- * A family that reads small beside Inter takes a little more: \`"1.0625"\` draws 14px text at
- * 14.875px.
- */
-const fonts = defineTheme(font, {
-  // sans: '"Source Sans 3 Variable", sans-serif',
-  // heading: '"Source Serif 4 Variable", serif',
-  // scale: "1.0625",
-})
-
-/** The radius every corner derives from. */
-const corners = defineTheme(radiusBase, {
-  // value: "0.75rem",
-})
-
-export const brand = [colours, fonts, corners]
-`.replace("__SITE__", SITE)
-
 const under = (source: string) => (source === "." ? "" : `${source}/`)
 
 /** What every framework's page stands on, under `source` (`src`, `app`, `.`). */
@@ -1850,7 +1802,6 @@ function shared(source: string): Record<string, string> {
     [`${at}components/home.content.ts`]: HOME_CONTENT,
     [`${at}components/home.menu.ts`]: HOME_MENU,
     [`${at}lib/theme.ts`]: THEME,
-    [`${at}lib/brand.ts`]: BRAND,
   }
 }
 
