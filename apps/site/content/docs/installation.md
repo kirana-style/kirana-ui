@@ -299,9 +299,12 @@ checked. Every other skeleton, each with a
 base, a style and an icon library, is installed weekly.
 
 An icon is your icon library's own component where the library has a package for
-your framework. Where it has none, and on Angular for every library, `ui add`
-writes the icon into the file as an inline `<svg>`, read from the library's
-published data, with the library's licence notice in a comment.
+your framework. Where it has none, `ui add` writes the icon into the file as an
+inline `<svg>`, read from the library's published data, with the library's licence
+notice in a comment. `init` installs no icon package: the first component that draws
+an icon brings it, and [Icons](/docs/design-system/icons#packages) names each
+library's package per framework, to install it yourself for an icon of your own
+before then.
 
 ## The fonts
 
