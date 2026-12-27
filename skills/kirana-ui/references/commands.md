@@ -19,7 +19,8 @@ The command is `kirana-style`, never a bare `kirana`.
 | `mcp`              | A Model Context Protocol server over stdio: the registries, searching and viewing items, their files and the add command                                                                                                                                                                                                                                                                                                                                            | giving an AI assistant the registry as tools            |
 
 Flags most commands take: `--dry-run` (print, write nothing), `--overwrite` (write over files the
-project changed; run `diff` first), `--no-check` (skip the `kirana-style check` it runs on what it
+project changed; run `diff` first), `--keep` (on `add`: keep the files the project changed, marked
+`!`, and write the rest; `diff` then shows them against the registry's), `--no-check` (skip the `kirana-style check` it runs on what it
 wrote; only to see the files, then check them), `--no-format` (skip the project's formatter, which
 `init`, `add`, `update` and `preset` run on what they wrote).
 
@@ -27,8 +28,9 @@ Every command that writes files runs the project's formatter on them, and a file
 in formatting counts as unchanged to `ui add`, `ui update` and `ui preset`.
 
 To give an assistant the registry, register `npx kirana-style ui mcp` with it as a stdio server that
-runs in the project's folder. In a workspace that is the app's, `apps/web`, not the root:
-`vp -C apps/web exec kirana-style ui mcp` on Vite+. The project's `AGENTS.md` gives the line.
+runs in the project's folder. In a workspace that is the root, where the assistant keeps its
+servers: the server reads the app, `apps/web`, and the add command it gives is written for the root
+(`vp exec kirana-style ui mcp` on Vite+). The project's `AGENTS.md` gives the line.
 
 ## What `add` writes
 

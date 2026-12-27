@@ -208,3 +208,15 @@ export const RTL_PROVIDERS: Record<Base, string> = {
   kirana:
     "Kirana Primitives' DirectionProvider (the registry's DirectionProvider)",
 }
+
+/**
+ * The templates whose app `init --rtl` puts the base's direction provider around: a JSX document
+ * the framework hydrates, or the one script a Vite page mounts its React app from. On the others
+ * it prints the step to do by hand, which Get Code repeats.
+ */
+export const RTL_WRAPPED: readonly Template[] = [
+  "vite-react",
+  "tanstack-start",
+  "react-router",
+  "next-turbopack",
+]

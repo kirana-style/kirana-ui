@@ -7,11 +7,8 @@ import type { Type } from "@angular/core"
 import { createApplication } from "@angular/platform-browser"
 import { onTestFinished } from "vite-plus/test"
 
-import {
-  frames,
-  stylesSettled,
-  watchPage,
-} from "@workspace/vite-config/browser-page"
+import { waitForStyles } from "@kirana-style/vite/client"
+import { frames, watchPage } from "@workspace/vite-config/browser-page"
 import { previews as kiranaPreviews } from "@workspace/registry/bases/angular-kirana/previews"
 import { previews as ngPreviews } from "@workspace/registry/bases/angular-ng/previews"
 import { previews as uisdkPreviews } from "@workspace/registry/bases/angular-uisdk/previews"
@@ -84,17 +81,14 @@ export async function mountComponent(...components: Type<unknown>[]) {
 const settled = new Set<string>()
 
 /**
- * `items` of `base` loaded together, and Kirana's stylesheet left to settle once for them all, so
- * each then mounts at once. The stylesheet does not say when it holds a module's rules, so
- * settling is waiting for it to stop changing, 300 ms at the least: a suite that mounts a hundred
- * pages waits once, not a hundred times. An item that fails to load is left to fail where it is
- * mounted.
+ * `items` of `base` loaded together, and Kirana's stylesheet waited for once for them all, so each
+ * then mounts at once. An item that fails to load is left to fail where it is mounted.
  */
 export async function loadItems(base: keyof typeof BASES, items: string[]) {
   const loaded = await Promise.allSettled(
     items.map((item) => BASES[base][item]?.())
   )
-  await stylesSettled()
+  await waitForStyles()
   items.forEach((item, index) => {
     if (loaded[index]?.status === "fulfilled") settled.add(`${base}/${item}`)
   })
@@ -102,7 +96,7 @@ export async function loadItems(base: keyof typeof BASES, items: string[]) {
 
 /**
  * The item `base/item` on the page, as its preview page holds it. Its module is loaded first and,
- * the first time, Kirana's stylesheet left to settle, as React's tests mount every item: a
+ * the first time, Kirana's stylesheet waited for, as React's tests mount every item: a
  * stylesheet that changes after mounting restyles the page, so a title read before its styles
  * arrive has none of them, and a list laid out before them has no height to end it.
  */
@@ -111,7 +105,7 @@ export async function mountItem(base: keyof typeof BASES, item: string) {
   if (!load) throw new Error(`no ${base}/${item}`)
   const { default: component } = await load()
   if (!settled.has(`${base}/${item}`)) {
-    await stylesSettled()
+    await waitForStyles()
     settled.add(`${base}/${item}`)
   }
   return mountComponent(component, TOASTERS[base])

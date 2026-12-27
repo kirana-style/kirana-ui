@@ -1580,9 +1580,10 @@ a test:
   page does and collects every error and form submission (`watchPage` in
   `@workspace/vite-config/browser-page`); `pressTriggers` presses what a reader
   could.
-- Kirana's development stylesheet grows as each module compiles. A test that reads
-  a style polls for it (`expect.poll`), or waits until the stylesheet is still
-  (`stylesSettled`, which React's `mountItem` does before it mounts).
+- Kirana's development stylesheet grows as each module compiles. `mountItem` waits
+  until it holds the rules of every module loaded so far (`waitForStyles` from
+  `@kirana-style/vite/client`) before it mounts; a test that loads more first waits
+  for it too, or polls for the style it reads (`expect.poll`).
 - A dependency the tests load late is bundled again mid-run, with a second copy
   of React or Svelte: each app's config names every example as a scan entry
   (`browserDeps`).
