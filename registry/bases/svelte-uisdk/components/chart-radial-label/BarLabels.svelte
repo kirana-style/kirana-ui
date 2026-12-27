@@ -2,6 +2,7 @@
   import type { ClassValue } from "svelte/elements"
 
   import { css } from "@kirana-style/core"
+  import { fontSizeOf } from "../../../../core/scales"
   import { theme } from "../../../../core/tokens"
   import type { ChartConfig } from "../../ui/chart"
   import { radialBands } from "../../ui/chart"
@@ -26,6 +27,8 @@
       // its lightness over any bar.
       mixBlendMode: "luminosity",
     }),
+    // Recharts' `fontSize={11}`, on the type scale.
+    label: css({ fontSize: fontSizeOf("11px") }),
   }
 
   const chartData = [
@@ -82,7 +85,7 @@
 <svg aria-hidden="true" class={className} sx={styles.labels} {...rest}>
   <svg x="50%" y="50%" overflow="visible">
     {#each chartData as row, i (row.browser)}
-      <text fill="white" font-size={11} dominant-baseline="central">
+      <text fill="white" sx={styles.label} dominant-baseline="central">
         <path
           id={`${id}-${row.browser}`}
           d={`M${point(middles[i]!, -85)}A${middles[i]},${middles[i]},0,1,0,${point(middles[i]!, -86)}`}

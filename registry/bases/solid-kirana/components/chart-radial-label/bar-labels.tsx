@@ -1,5 +1,6 @@
 import { For, createUniqueId, omit } from "solid-js"
 import { css, props as styleProps } from "@kirana-style/core"
+import { fontSizeOf } from "../../../../core/scales"
 import { theme } from "../../../../core/tokens"
 import { radialBands } from "../../ui/chart"
 import type { Sx } from "@kirana-style/core"
@@ -24,6 +25,8 @@ export function BarLabels(props: {
       // its lightness over any bar.
       mixBlendMode: "luminosity",
     }),
+    // Recharts' `fontSize={11}`, on the type scale.
+    label: css({ fontSize: fontSizeOf("11px") }),
   }
 
   const chartData = [
@@ -85,7 +88,7 @@ export function BarLabels(props: {
       <svg x="50%" y="50%" overflow="visible">
         <For each={chartData}>
           {(row, i) => (
-            <text fill="white" font-size="11" dominant-baseline="central">
+            <text fill="white" sx={styles.label} dominant-baseline="central">
               <path
                 id={`${id}-${row.browser}`}
                 d={`M${point(middles[i()]!, -85)}A${middles[i()]},${middles[i()]},0,1,0,${point(middles[i()]!, -86)}`}

@@ -11,7 +11,7 @@ import { defineChart } from "@tanstack/charts"
 import { polar, radialBarAngle } from "@tanstack/charts/polar"
 import { scaleLinear } from "@tanstack/charts/scales/linear"
 
-import { fontWeight, space } from "../../../core/scales"
+import { fontSizeOf, fontWeight, space } from "../../../core/scales"
 import { theme } from "../../../core/tokens"
 import { IconPlaceholder } from "../../../icons/icon-placeholder"
 import {
@@ -58,6 +58,8 @@ const styles = {
     // its lightness over any bar.
     mixBlendMode: "luminosity",
   }),
+  // Recharts' `fontSize={11}`, on the type scale.
+  label: css({ fontSize: fontSizeOf("11px") }),
   footer: css({ flexDirection: "column", gap: space[2] }),
   trend: css({
     display: "flex",
@@ -127,7 +129,7 @@ function BarLabels() {
             <text
               key={row.browser}
               fill="white"
-              fontSize={11}
+              sx={styles.label}
               dominantBaseline="central"
             >
               <path

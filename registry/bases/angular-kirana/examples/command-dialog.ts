@@ -4,6 +4,7 @@ import { css } from "@kirana-style/core"
 import {
   fontFamily,
   fontSize,
+  fontSizeOf,
   fontWeight,
   lineHeight,
   space,
@@ -41,7 +42,7 @@ const styles = {
     backgroundColor: theme.muted,
     paddingInline: space["1.5"],
     fontFamily: fontFamily.mono,
-    fontSize: "10px",
+    fontSize: fontSizeOf("10px"),
     fontWeight: fontWeight.medium,
     color: theme.mutedForeground,
     opacity: 1,

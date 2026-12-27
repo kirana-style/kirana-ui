@@ -56,6 +56,7 @@
     breakpoint,
     containerSize,
     fontFamily,
+    fontSizeOf,
     space,
   } from "../../../core/scales"
 
@@ -131,7 +132,7 @@
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       fontFamily: fontFamily.mono,
-      fontSize: "0.60rem",
+      fontSize: fontSizeOf("0.60rem"),
     }),
     div8: css({
       display: "grid",

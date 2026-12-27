@@ -13,6 +13,25 @@ text sizes stay tokens of the type scale (`fontSize.sm`, a size between the step
 `` `calc(0.625rem * ${font.scale})` ``), which the project's theme rescales; a style of your own
 takes them from `@/lib/kirana/scales` (`fontSize.sm`, `fontSizeOf("0.625rem")`).
 
+Code migrated from Tailwind with `kirana-style migrate tailwind` (which needs
+`presets: [scales()]`, from `@kirana-style/preset-scales/preset`, in `kirana.config.ts`) takes
+`text-sm` from the preset's constants, which the theme does not rescale, unless the
+configuration points the grammar at the design's own scales, by the project's alias for
+`lib/kirana`:
+
+```ts
+utilities: {
+  scales: {
+    fontSize: [{ module: "@/lib/kirana/scales", export: "fontSize" }],
+    color: [{ module: "@/lib/kirana/tokens", export: "theme" }],
+    radius: [{ module: "@/lib/kirana/tokens", export: "radius" }],
+  },
+},
+```
+
+A bracketed size still comes out as its length (`text-[10px]` is `"10px"`): write it
+`fontSizeOf("10px")`.
+
 Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
 
 ## The project's own theme

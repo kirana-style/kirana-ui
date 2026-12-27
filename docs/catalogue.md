@@ -196,7 +196,10 @@ and the indicator is the row's `fill`, else the series' colour, else the mark's
 paint; `formatter(value, name, point, index, datum)` writes a whole row, as
 upstream's does. With `legend`, the chart fills what the legend leaves of the box.
 `radialBands(categories, innerRadius, outerRadius)` lays a radial chart's bars out
-in Recharts' bands.
+in Recharts' bands. A definition's text sizes (`fontSize: 12` on a tick label or a
+`text` mark) are pixels, a number the chart lays itself out with, so they keep
+upstream's sizes whatever `font.scale` is; the tooltip and the legend take the
+container's `fontSize.xs`, on the type scale.
 `docs/workflows.md` ("Adding a chart") has the patterns the charts share.
 
 Writing one:

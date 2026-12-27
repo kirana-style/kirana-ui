@@ -55,5 +55,27 @@ the same property and conditions: a later `borderColor: x` replaces the base val
 and the earlier style's `:hover` value survives. To override a component's state,
 write the override under the same condition. `null` removes an entry on purpose.
 
+## With `migrate tailwind`
+
+`kirana-style migrate tailwind` rewrites class strings from the utility grammar in
+`kirana.config.ts`, which needs `presets: [scales()]` from
+`@kirana-style/preset-scales/preset`. The preset's text sizes are constants, which
+your theme's `scale` does not reach. Point the grammar at the design's own scales,
+the files `init` wrote, by your project's alias for them, and `text-sm` becomes
+`fontSize.sm` from `lib/kirana/scales`, on the type scale:
+
+```ts title="kirana.config.ts"
+utilities: {
+  scales: {
+    fontSize: [{ module: "@/lib/kirana/scales", export: "fontSize" }],
+    color: [{ module: "@/lib/kirana/tokens", export: "theme" }],
+    radius: [{ module: "@/lib/kirana/tokens", export: "radius" }],
+  },
+},
+```
+
+A bracketed size still comes out as its length (`text-[10px]` is `"10px"`): write
+it `fontSizeOf("10px")`.
+
 The repository's [full guide](https://github.com/kirana-style/kirana-ui/blob/main/docs/porting-from-tailwind.md)
 lists every mapping and pitfall the port met.

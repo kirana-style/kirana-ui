@@ -1,6 +1,7 @@
 import { Component } from "@angular/core"
 import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
+import { fontSizeOf } from "../../../../core/scales"
 import { theme } from "../../../../core/tokens"
 import type { ChartConfig } from "../../ui/chart"
 import { radialBands } from "../../ui/chart"
@@ -17,6 +18,8 @@ const styles = {
     // its lightness over any bar.
     mixBlendMode: "luminosity",
   }),
+  // Recharts' `fontSize={11}`, on the type scale.
+  label: css({ fontSize: fontSizeOf("11px") }),
 }
 
 const chartData = [
@@ -78,7 +81,7 @@ const middles = chartData.map(
     <svg aria-hidden="true" [sx]="styles.labels">
       <svg x="50%" y="50%" overflow="visible">
         @for (label of labels; track label.id) {
-          <text fill="white" font-size="11" dominant-baseline="central">
+          <text fill="white" [sx]="styles.label" dominant-baseline="central">
             <path [attr.id]="label.id" [attr.d]="label.d" fill="none"></path>
             <textPath [attr.href]="'#' + label.id">{{ label.text }}</textPath>
           </text>

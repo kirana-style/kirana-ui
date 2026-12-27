@@ -9,6 +9,7 @@ import {
   breakpoint,
   fontFamily,
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   letterSpacing,
@@ -116,7 +117,7 @@ export function StyleOverview() {
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       fontFamily: fontFamily.mono,
-      fontSize: "0.60rem",
+      fontSize: fontSizeOf("0.60rem"),
     }),
   }
 

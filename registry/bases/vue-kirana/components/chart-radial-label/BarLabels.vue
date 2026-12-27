@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useId } from "vue"
 import { css } from "@kirana-style/core"
+import { fontSizeOf } from "../../../../core/scales"
 import { theme } from "../../../../core/tokens"
 import type { ChartConfig } from "../../ui/chart"
 import { radialBands } from "../../ui/chart"
@@ -17,6 +18,8 @@ const styles = {
     // its lightness over any bar.
     mixBlendMode: "luminosity",
   }),
+  // Recharts' `fontSize={11}`, on the type scale.
+  label: css({ fontSize: fontSizeOf("11px") }),
 }
 
 const chartData = [
@@ -77,7 +80,7 @@ const middles = chartData.map(
         v-for="(row, i) in chartData"
         :key="row.browser"
         fill="white"
-        :font-size="11"
+        :sx="styles.label"
         dominant-baseline="central"
       >
         <path
