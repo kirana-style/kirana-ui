@@ -48,9 +48,9 @@ agent in an empty folder:
 <!-- ::copy-prompt -->
 
 The prompt holds the same one command as below, written for your package manager, and what an
-agent needs around it: the [agent skills](/docs/agent-skills) to install and read first, a line
-to leave in the project's `AGENTS.md`, a first component, the checks to run, and to stop and ask
-you where a step fails instead of working around it.
+agent needs around it: the [agent skills](/docs/agent-skills) to install and read first, the
+project's own `AGENTS.md` to follow, a component to add beside the starter page's button, the
+checks to run, and to stop and ask you where a step fails instead of working around it.
 
 ## A new project
 

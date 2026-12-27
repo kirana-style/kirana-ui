@@ -1,7 +1,8 @@
 /**
  * The prompt a reader pastes into a coding agent to start a project: Copy Prompt's text. It is the
  * same one command Get Code gives (`projectSteps`), with what an agent needs around it: where to
- * work, the skills to install and read, the project's own `AGENTS.md` to follow, a first component,
+ * work, the skills to install and read, the project's own `AGENTS.md` to follow, a component beside
+ * the `button` the starter page came with,
  * the checks in their order, and to stop and ask where a step fails instead of working around it. Every command is
  * written for the runner the reader chose.
  */
@@ -110,9 +111,9 @@ export function agentPrompt(
     "",
     workspace
       ? vitePlus
-        ? `5. Add a first component to the app, from the project's root (${here ? "this folder" : `\`${folder}\``}; it installs into \`${WORKSPACE.uiPath}\`), and use it on the home page:`
-        : `5. Add a first component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`) and use it on the home page:`
-      : "5. Add a first component and use it on the home page:",
+        ? `5. Add a component to the app, from the project's root (${here ? "this folder" : `\`${folder}\``}; it installs into \`${WORKSPACE.uiPath}\`, beside the \`button\` that \`init\` installed for the starter page), and use it on the home page:`
+        : `5. Add a component from the app (\`${app}\`; it installs into \`${WORKSPACE.uiPath}\`, beside the \`button\` that \`init\` installed for the starter page) and use it on the home page:`
+      : "5. Add a component, beside the `button` that `init` installed for the starter page, and use it on the home page:",
     "",
     indent(first),
     "",
