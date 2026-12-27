@@ -6,7 +6,7 @@ import {
   reset,
 } from "@formisch/angular"
 import { SxDirective } from "@kirana-style/angular"
-import { css, props as styleProps, select } from "@kirana-style/core"
+import { css, props as styleProps } from "@kirana-style/core"
 import { toast } from "ngx-sonner"
 import * as v from "valibot"
 import { breakpoint, containerSize, space } from "../../../core/scales"
@@ -37,15 +37,12 @@ import { RadioGroup, RadioGroupItem } from "../ui/radio-group"
 
 const styles = {
   // The toast upstream's demos raise: `rounded-[calc(var(--radius)+4px)]`, its content
-  // `flex flex-col gap-2` (Sonner's Angular port takes no class for the content, so the toast's
-  // own reaches it).
-  toast: css({
-    "--border-radius": `calc(${radius.lg} + 4px)`,
-    [select.child("[data-content]")]: {
-      display: "flex",
-      flexDirection: "column",
-      gap: space[2],
-    },
+  // `flex flex-col gap-2`.
+  toast: css({ "--border-radius": `calc(${radius.lg} + 4px)` }),
+  toastContent: css({
+    display: "flex",
+    flexDirection: "column",
+    gap: space[2],
   }),
   card: css({
     width: { "*": null, base: "100%" },
@@ -198,9 +195,12 @@ export default class FormFormischRadioGroup {
   ) => {
     toast("You submitted the following values:", {
       description: SubmittedValues,
-      componentProps: { value: output },
+      inputs: { value: output },
       position: "bottom-right",
-      classes: { toast: styleProps(styles.toast).className ?? "" },
+      classes: {
+        toast: styleProps(styles.toast).className ?? "",
+        content: styleProps(styles.toastContent).className ?? "",
+      },
     })
   }
 

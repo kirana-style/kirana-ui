@@ -226,6 +226,6 @@ See the [Sonner API Reference](https://sonner.emilkowal.ski/getting-started) for
 
 <!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
 
-See the [ngx-sonner](https://github.com/tutkli/ngx-sonner) documentation: Sonner's Angular port, which takes Sonner's options but not its `icons`.
+See the [ngx-sonner](https://github.com/tutkli/ngx-sonner) documentation: Sonner's Angular port, which takes Sonner's options, its toaster's through `provideSonner`, and each type's icon as a template inside the toaster (`<ng-template #successIcon>`).
 
 <!-- ::end:only -->

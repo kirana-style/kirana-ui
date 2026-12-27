@@ -709,7 +709,7 @@
     "kirana-style": "0.4.11",
     "lucide": "^1.96.0",
     "ng-primitives": "0.132.0",
-    "ngx-sonner": "^3.1.0",
+    "ngx-sonner": "^4.0.0",
     "paneforge": "^1.0.2",
     "playwright": "1.66.1",
     "qrcode-generator": "^2.0.4",
@@ -2692,7 +2692,7 @@
 
     "ng-primitives": ["ng-primitives@0.132.0", "", { "dependencies": { "@phenomnomnominal/tsquery": "6.2.0", "tslib": "^2.3.0" }, "peerDependencies": { "@angular/cdk": "^21.0.0 || ^22.0.0", "@angular/common": "^21.0.0 || ^22.0.0", "@angular/core": "^21.0.0 || ^22.0.0", "@angular/forms": "^21.0.0 || ^22.0.0", "@floating-ui/dom": ">=1.6.0", "date-fns": "*", "luxon": "*", "rxjs": ">=6.6.0" }, "optionalPeers": ["date-fns", "luxon"] }, "sha512-ruPg4hqToBuu4bTgXOcuEsoAA2+ZrYPZIpgljPgD8geZaTrJVseBY6tPiWRPsCM1EoAgU7fJ4Dj+3KQXkvLv9w=="],
 
-    "ngx-sonner": ["ngx-sonner@3.1.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": ">=19.0.0", "@angular/core": ">=19.0.0" } }, "sha512-hN5GolhBeVs0gzPNZi2VPnbv/sM+3+aMGCvIjH33MC8LHz+QIiOUWGw3AbnCH/hQxy08AGwkWHVYy1acvXByQQ=="],
+    "ngx-sonner": ["ngx-sonner@4.0.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": ">=22.0.0", "@angular/core": ">=22.0.0" } }, "sha512-3vyaroDBpU4moJoBO4UNp0EEv+VShRhveyvDga9e6R4aHy3L2lPNq9YSLyimu1xZkXIeJ7fFrCkG2JOXUXBz8A=="],
 
     "node-addon-api": ["node-addon-api@6.1.0", "", {}, "sha512-+eawOlIgy680F0kBzPUNFhMZGtJ1YmqM6l4+Crf4IkImjYrO/mqPwRMh352g23uIaQKFItcQ64I7KMaJxHgAVA=="],
 

@@ -144,7 +144,7 @@ We are using `onSubmit` to validate the form data here. TanStack Form supports o
 
 ### Build the form
 
-We can now build the form using the `[tanstackField]` directive from TanStack Form and the `kuiField` directive. The toast shows the submitted values with a component of the demo's own, given them as its inputs through Sonner's `componentProps`.
+We can now build the form using the `[tanstackField]` directive from TanStack Form and the `kuiField` directive. The toast shows the submitted values with a component of the demo's own, which `ngx-sonner` gives no inputs: it reads them from its toast's `inputs` through `ToastRef`.
 
 <!-- ::demo-source item="form-tanstack-demo" title="form.ts" combinations="angular/kirana" -->
 
