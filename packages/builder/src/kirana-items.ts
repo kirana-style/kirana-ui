@@ -24,7 +24,7 @@ import {
   FONTS,
   FONT_INFO,
   FRAMEWORK_BASES,
-  defaultBaseOn,
+  defaultBases,
 } from "../../../registry/core/config"
 import { LAYOUTS } from "../../../registry/core/preset"
 import {
@@ -276,14 +276,32 @@ export type KiranaIndex = {
   $schema: string
   name: string
   homepage: string
-  /** The base `kirana-style ui` installs for a framework when the project names none. */
-  defaultBase: Partial<Record<Framework, string>>
+  /**
+   * The base `kirana-style ui` installs for a framework when the project names none: a name, or a
+   * list of which it takes the first that runs on the project's runtime (`requires`).
+   */
+  defaultBase: Partial<Record<Framework, string | string[]>>
   /** The runtime a base needs where it is not its framework's default: `{ solid: { uisdk: "solid2" } }`. */
   requires: Partial<Record<Framework, Record<string, string>>>
   items: (Pick<
     KiranaItem,
     "name" | "type" | "title" | "description" | "version"
   > & { frameworks?: Partial<Record<Framework, string[]>> })[]
+}
+
+/**
+ * The index's `defaultBase`: each framework's default bases (`defaultBases`), a name where it has
+ * one and a list where its runtimes differ. Kirana Primitives, as on the site and in Get Code, and
+ * on Solid the list Kirana Primitives then Ark UI, so a Solid 2 project takes Kirana Primitives and
+ * a Solid 1 project, where Kirana Primitives cannot run, Ark UI.
+ */
+export function indexDefaultBases(): KiranaIndex["defaultBase"] {
+  return Object.fromEntries(
+    (Object.keys(FRAMEWORK_BASES) as Framework[]).map((framework) => {
+      const bases = defaultBases(framework)
+      return [framework, bases.length === 1 ? bases[0]! : bases]
+    })
+  )
 }
 
 /** An import of `components/` or `blocks/`, which Kirana's format names as the type `component`. */
@@ -666,15 +684,8 @@ export function buildKiranaRegistry(
     $schema: KIRANA_INDEX,
     name: "Kirana UI",
     homepage: "https://ui.kirana.style",
-    // Each framework's default base on its own major (`defaultBaseOn`), which `kirana-style ui`
-    // takes for a project that names none: Kirana Primitives, as on the site and in Get Code, but
-    // on Solid, whose default major is Solid 1, where Kirana Primitives cannot run, Ark UI.
-    defaultBase: Object.fromEntries(
-      Object.keys(FRAMEWORK_BASES).map((framework) => [
-        framework,
-        defaultBaseOn(framework as Framework),
-      ])
-    ),
+    // What `kirana-style ui` takes for a project that names no base, on the project's runtime.
+    defaultBase: indexDefaultBases(),
     // A project on the framework's other major is refused such a base, and told which fit.
     requires: BASE_RUNTIMES,
     items: items.map((item) => ({

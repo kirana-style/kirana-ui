@@ -209,6 +209,10 @@ their headless libraries' Solid packages need. Solid on Ark UI and Solid's other
 are on Solid 1. So those two bases install into `vite-solid2`, Kirana's Vite + Solid 2
 example, and Get Code offers that template with them alone.
 
+A command that names no base, neither with `--base` nor in its preset, takes the
+registry's default: Kirana Primitives on every framework, and on Solid the first base
+that runs on the project's Solid, Kirana Primitives on Solid 2 and Ark UI on Solid 1.
+
 UI SDK's Angular package ships plain modules, not the Angular Package Format, which Analog's
 build links from `@analogjs/vite-plugin-angular` 3.2.1 on, the release the `analog-angular`
 template installs; on an older one, a built page using a UI SDK component would ask for
