@@ -57,6 +57,10 @@ weekdays) are on the scale too, written `fontSizeOf("0.625rem")`. A section of t
 page can have a scale of its own, assigned as a token:
 `css({ [font.scale]: "0.9375" })`.
 
+A chart's own labels, its axes and the values drawn on it, keep their sizes in
+pixels: TanStack Charts takes a number and lays the chart out with it. Its tooltip
+and legend are on the scale.
+
 In a style of your own, take the sizes from the scale, `fontSize.sm` and
 `fontSizeOf()` from `lib/kirana/scales`, and your text follows it too.
 

@@ -105,6 +105,20 @@ Tailwind's font-size utilities set a **paired line-height**. `fontSize` alone
 leaves text on the document's 1.5, which is about a pixel taller per line and
 shifts every box around it.
 
+**`kirana-style migrate tailwind` writes the sizes its grammar names.** With
+`@kirana-style/preset-scales/preset` alone, `text-sm` is the preset's
+`fontSize.sm`, a constant no theme rescales: point the grammar's `fontSize` at
+the type scale, as `vp run upstream`'s drafts do:
+
+```ts
+utilities: {
+  scales: { fontSize: [{ module: "./core/scales.ts", export: "fontSize" }] },
+},
+```
+
+A bracketed size comes out as its length (`text-[0.65rem]` is `"0.65rem"`):
+write it `fontSizeOf("0.65rem")`.
+
 **Read the custom variants before trusting a data attribute.** shadcn defines
 `data-open:`, `data-selected:` and friends in its own stylesheet, and they are
 not all presence checks. `data-selected:` means `[data-selected="true"]`,

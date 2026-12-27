@@ -198,13 +198,16 @@ parts in `components/`), as `login-01` and `sidebar-07` are. Then, once:
 
 A block of many cards (`preview`, `preview-02`) is ported with `kirana-style migrate tailwind`, from a
 scratch folder whose `kirana.config.mjs` adds `@kirana-style/preset-scales/preset` and points
-`utilities.scales.color` and `radius` at `registry/core/tokens.ts`'s `theme` and `radius`, and
+`utilities.scales.color` and `radius` at `registry/core/tokens.ts`'s `theme` and `radius`,
+`fontSize` at `registry/core/scales.ts`'s (the type scale, where the preset's are constants), and
 `utilities.variants` at the eight `style-*` conditions. Its output then needs what Tailwind's
 cascade does and Kirana's per-entry merge does not:
 
 - a card's style on a registry component replaces that component's value in every style, so each
   property but the colours is `{ "*": null, base: … }` (upstream's per-style rules sit in
   `@layer base`, under every utility);
+- a bracketed text size comes out as its length (`text-[0.65rem]` is `"0.65rem"`), which is
+  `fontSizeOf("0.65rem")` on the type scale, as `vp run upstream`'s drafts write it;
 - under a card's `text-*`, a component keeps its own line height in the styles where it sets
   `leading-*` (Tailwind's `--tw-leading`) and takes the size's where its line height comes with its
   size: read it per style from upstream's `registry/styles/style-*.css`;
@@ -267,6 +270,12 @@ out:
 - **The tooltip's order.** Recharts lists the series in the order it draws them; TanStack Charts
   top to bottom. A stacked or multiple-series chart gives the tooltip `sort`, by the series' order.
 - **Labels** (`LabelList`) are `text` marks, `decorative()`, offset with `dy`.
+- **Text sizes in a definition** (a `text` mark's or a tick label's `fontSize: 12`) are pixels:
+  TanStack Charts takes only a number, writes it as the SVG text's `font-size` and lays the chart
+  out with it (a tick label's distance from its axis, the margins it measures), so they stay
+  Recharts' sizes and do not follow `font.scale`. The tooltip and the legend are the container's
+  text, on the type scale, and so is text the registry draws over a chart itself
+  (`chart-radial-label`'s arcs, `fontSizeOf("11px")`).
 - **A legend** is `legend={<ChartLegendContent />}`: the chart then fills what the legend leaves of
   the box. Where upstream gives the chart negative margins to keep it whole under its legend (the
   radar's `margin={{ top: -40, bottom: -10 }}`), the legend's own margins pull it over the chart's

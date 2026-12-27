@@ -26,6 +26,7 @@ import { axes } from "../../../../../core/axes"
 import { theme } from "../../../../../core/tokens"
 import {
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   lineHeight,
@@ -79,7 +80,7 @@ const styles = {
     textAlign: "center",
   }),
   div3: css({
-    fontSize: "0.65rem",
+    fontSize: fontSizeOf("0.65rem"),
     color: theme.mutedForeground,
     textTransform: "uppercase",
   }),
@@ -94,7 +95,7 @@ const styles = {
     textAlign: "center",
   }),
   div6: css({
-    fontSize: "0.65rem",
+    fontSize: fontSizeOf("0.65rem"),
     color: theme.mutedForeground,
     textTransform: "uppercase",
   }),
@@ -109,7 +110,7 @@ const styles = {
     textAlign: "center",
   }),
   div9: css({
-    fontSize: "0.65rem",
+    fontSize: fontSizeOf("0.65rem"),
     color: theme.mutedForeground,
     textTransform: "uppercase",
   }),

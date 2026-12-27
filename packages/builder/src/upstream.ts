@@ -119,6 +119,52 @@ export function classDiff(before: string, after: string) {
   }
 }
 
+/** Where a value written at `start` ends: a string, an object to its closing brace, or a name. */
+function valueEnd(text: string, start: number): number {
+  let depth = 0
+  for (let at = start; at < text.length; at++) {
+    const char = text[at]!
+    if (char === '"' || char === "'" || char === "`") {
+      const close = text.indexOf(char, at + 1)
+      at = close === -1 ? text.length : close
+      if (depth === 0) return at + 1
+    } else if (char === "{" || char === "[" || char === "(") depth++
+    else if (char === "}" || char === "]" || char === ")") {
+      if (depth === 0) return at
+      depth--
+      if (depth === 0 && char === "}") return at + 1
+    } else if (depth === 0 && (char === "," || char === "\n")) return at
+  }
+  return text.length
+}
+
+/**
+ * A draft's text sizes as a style module writes them. Kirana's lowering writes a bracketed size as
+ * the length (`text-[0.8rem]` is `fontSize: "0.8rem"`), since a utility grammar has no way to hand a
+ * bracketed value to a function; between the type scale's steps the registry writes
+ * `fontSizeOf("0.8rem")`, so the size follows `font.scale`. A step (`fontSize.sm`), a size relative
+ * to the parent's (`0.9em`) and a variable stay as they are.
+ */
+export function onTypeScale(draft: string): string {
+  let out = ""
+  let from = 0
+  for (const match of draft.matchAll(/\bfontSize:\s*/g)) {
+    const start = match.index + match[0].length
+    if (start < from) continue
+    const end = valueEnd(draft, start)
+    out +=
+      draft.slice(from, start) +
+      draft
+        .slice(start, end)
+        .replace(
+          /(^|:\s*)"(\d*\.?\d+(?:rem|px))"/g,
+          (_, before: string, size: string) => `${before}fontSizeOf("${size}")`
+        )
+    from = end
+  }
+  return out + draft.slice(from)
+}
+
 /**
  * Each hook a comment names in a style module, and where: the module and the path of the next key
  * or export after the comment (`field.styles.ts#field.set`).
