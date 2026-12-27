@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge } from "@workspace/registry/bases/vue-ark/ui/badge"
+import { Badge } from "@workspace/registry/bases/vue-kirana/ui/badge"
 import {
   Card,
   CardContent,
@@ -7,9 +7,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
-import { Item, ItemContent } from "@workspace/registry/bases/vue-ark/ui/item"
-import { Separator } from "@workspace/registry/bases/vue-ark/ui/separator"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
+import { Item, ItemContent } from "@workspace/registry/bases/vue-kirana/ui/item"
+import { Separator } from "@workspace/registry/bases/vue-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { theme } from "@workspace/registry/core/tokens"

@@ -554,22 +554,22 @@ scene's landscape, this one draws its field (`components/scenery/scene-pixels.ts
 The chrome carries the Kirana brand; the components and their pages still follow
 shadcn/ui. The header carries the docs' search on every page (⌘K; a field from `xl`, an icon below), its
 dialog loaded on first open. The home page ends with upstream's showcase (`components/showcase/`): each framework's preview app's
-showcase page in a frame (`/preview/<framework>/<base>/showcase`), which takes the design as every
-framed preview does. React's is upstream's home (`apps/preview-react/src/showcase.tsx`, upstream's
+showcase page in a frame (`/preview/<framework>/kirana/showcase`), drawn on the framework's default
+base, Kirana Primitives, which takes the design as every framed preview does. React's is upstream's home (`apps/preview-react/src/showcase.tsx`, upstream's
 `(root)/cards`): every card, ported from that folder into `apps/preview-react/src/showcase-cards/`
 (upstream's lighter copies of the `preview` and `preview-02` blocks' cards: one Savings Targets card,
-a drawn Analytics trend) on Base UI, and Message Scroller's demo, in upstream's columns (two from `md`, three from `lg`, four from 1400 px, five
+a drawn Analytics trend) on Kirana Primitives, and the base's Message Scroller demo, in upstream's columns (two from `md`, three from `lg`, four from 1400 px, five
 from 1900 px), and from 2200 px, where upstream's skeleton rails go on to the page's edges, the
 same cards themselves at half strength, out of reach. Vue's is the same, card for card
 (`apps/preview-vue/src/Showcase.vue`, its cards converted into `apps/preview-vue/src/showcase-cards/`),
-the chat Ark UI's Message Scroller demo itself (`message-scroller-demo`), as React's is Base UI's. Svelte's and Solid's are the same again,
+the chat the base's Message Scroller demo itself (`message-scroller-demo`), as React's is. Svelte's and Solid's are the same again,
 Svelte's converted from Vue's (`apps/preview-svelte/src/Showcase.svelte`, `showcase-cards/`, the chat
-on `@ai-sdk/svelte`) and Solid's from Svelte's (`apps/preview-solid/src/showcase.tsx`,
-`showcase-cards/`, the chat on `lib/solid/chat.ts`), and Angular's from Vue's
+on `@ai-sdk/svelte`) and Solid's from Svelte's, on Solid 2 (`apps/preview-solid2/src/showcase.tsx`,
+`showcase-cards/`, the chat on `lib/solid2/chat.ts`), and Angular's from Vue's
 (`apps/preview-angular/src/showcase.ts`, `showcase-cards/`, the chat on `lib/angular/chat.ts`).
 Above it, the framework switch (`components/showcase/frameworks.ts`): React, Vue, Svelte, Solid
-and Angular. The choice is the docs' combination (docs-ui's `combination.ts`), so a
-component page opens on the framework chosen here.
+and Angular. The choice is the docs' combination (docs-ui's `combination.ts`), the framework on
+Kirana Primitives, so a component page opens on what the showcase draws.
 `/blocks` and `/blocks/<category>` are upstream's blocks pages (`routes/blocks*.tsx`, the parts in
 `components/blocks/`): Kirana's page hero (`components/page/`, as the project pages; the charts and
 colours pages open with it too), the categories that have a block (Featured, then upstream's order), then each block in its viewer:

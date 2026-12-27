@@ -6,15 +6,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemFooter,
   ItemGroup,
-} from "@workspace/registry/bases/vue-ark/ui/item"
-import { Progress } from "@workspace/registry/bases/vue-ark/ui/progress"
+} from "@workspace/registry/bases/vue-kirana/ui/item"
+import { Progress } from "@workspace/registry/bases/vue-kirana/ui/progress"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { font, theme } from "@workspace/registry/core/tokens"

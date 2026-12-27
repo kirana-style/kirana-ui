@@ -1,4 +1,4 @@
-import { Badge } from "@workspace/registry/bases/solid-ark/ui/badge.tsx"
+import { Badge } from "@workspace/registry/bases/solid-kirana/ui/badge.tsx"
 import {
   Card,
   CardContent,
@@ -6,12 +6,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Item,
   ItemContent,
-} from "@workspace/registry/bases/solid-ark/ui/item.tsx"
-import { Separator } from "@workspace/registry/bases/solid-ark/ui/separator.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/item.tsx"
+import { Separator } from "@workspace/registry/bases/solid-kirana/ui/separator.tsx"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { theme } from "@workspace/registry/core/tokens"

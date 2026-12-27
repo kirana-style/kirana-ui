@@ -13,6 +13,7 @@ import { axes } from "@workspace/registry/core/axes.ts"
 import { space } from "@workspace/registry/core/scales.ts"
 import { page } from "@workspace/registry/styles/page.styles.ts"
 import { render } from "@solidjs/web"
+import type { JSX } from "@solidjs/web"
 import { For, Loading, lazy } from "solid-js"
 import type { Component } from "solid-js"
 
@@ -37,8 +38,9 @@ const list = css({
 /**
  * Solid's bases on Solid 2: ui-sdk's, whose Solid adapter needs it, and Kirana Primitives', whose
  * adapter does too. Ark UI's is Solid 1's, in its own app (`apps/preview-solid`). One page per item,
- * as `/preview/solid/<base>/<item>` (the site's `_redirects` serves this app's page there), and
- * `/create`'s charts on each base; anything else lists them.
+ * as `/preview/solid/<base>/<item>` (the site's `_redirects` serves this app's page there),
+ * `/create`'s charts on each base, and the home page's showcase on Kirana Primitives, the default
+ * base; anything else lists them.
  */
 const route = location.pathname.match(
   /\/(uisdk|kirana)\/([a-z0-9-]+?)(?:\.html)?\/?$/
@@ -76,37 +78,56 @@ const ToastToaster = lazy(() =>
 const Icons = base === "kirana" ? KiranaIconLibraryContext : IconLibraryContext
 const Language = base === "kirana" ? KiranaLanguageContext : LanguageContext
 
-// Rendered once the map has loaded, not awaited at the module's top (`previewChunks` says why).
-void BASES[base]().then(({ previews }) => {
-  const load = item ? previews[item] : undefined
-  const Current = load ? lazy(load) : undefined
-  const charts = item === "charts"
+/** A page in the base's contexts. */
+function mount(content: () => JSX.Element) {
   render(
     () => (
       <Icons value={() => design().system.iconLibrary}>
         {/* A right-to-left demo's language, from `?lang=` and the docs page's selector. */}
-        <Language value={() => design().options.language}>
-          {charts ? (
-            <Charts previews={previews} />
-          ) : Current ? (
-            // Solid 2 reads a lazy component's module as an async value, which needs a boundary.
-            <Loading>
-              <Current />
-              <Toaster position="top-center" />
-              <ToastToaster />
-            </Loading>
-          ) : (
-            <nav sx={list}>
-              <For each={[...Object.keys(previews), "charts"]}>
-                {(name) => (
-                  <a href={`/preview/solid/${base}/${name}`}>{name}</a>
-                )}
-              </For>
-            </nav>
-          )}
-        </Language>
+        <Language value={() => design().options.language}>{content()}</Language>
       </Icons>
     ),
     document.getElementById("app")!
   )
-})
+}
+
+/**
+ * The home page's showcase, loaded on its own page alone and without the base's map: its cards
+ * bring the AI SDK and a dozen components no item page needs.
+ */
+const Showcase = lazy(() =>
+  import("./showcase").then((module) => ({ default: module.Showcase }))
+)
+
+if (base === "kirana" && item === "showcase")
+  mount(() => (
+    <Loading>
+      <Showcase />
+    </Loading>
+  ))
+// Rendered once the map has loaded, not awaited at the module's top (`previewChunks` says why).
+else
+  void BASES[base]().then(({ previews }) => {
+    const load = item ? previews[item] : undefined
+    const Current = load ? lazy(load) : undefined
+    const charts = item === "charts"
+    const own = ["charts", ...(base === "kirana" ? ["showcase"] : [])]
+    mount(() =>
+      charts ? (
+        <Charts previews={previews} />
+      ) : Current ? (
+        // Solid 2 reads a lazy component's module as an async value, which needs a boundary.
+        <Loading>
+          <Current />
+          <Toaster position="top-center" />
+          <ToastToaster />
+        </Loading>
+      ) : (
+        <nav sx={list}>
+          <For each={[...Object.keys(previews), ...own]}>
+            {(name) => <a href={`/preview/solid/${base}/${name}`}>{name}</a>}
+          </For>
+        </nav>
+      )
+    )
+  })

@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardContent,
@@ -7,15 +7,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
-import { Checkbox } from "@workspace/registry/bases/solid-ark/ui/checkbox.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
+import { Checkbox } from "@workspace/registry/bases/solid-kirana/ui/checkbox.tsx"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/solid-ark/ui/field.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/field.tsx"
 import { css } from "@kirana-style/core"
 
 export default function NotificationSettings() {

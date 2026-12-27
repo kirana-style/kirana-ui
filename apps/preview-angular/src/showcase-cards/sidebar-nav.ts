@@ -6,7 +6,7 @@ import { IconPlaceholder } from "@workspace/registry/icons/angular"
 import {
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@workspace/registry/bases/angular-ng/ui/sidebar"
+} from "@workspace/registry/bases/angular-kirana/ui/sidebar"
 import { SidebarSection } from "./sidebar-section"
 
 const styles = {

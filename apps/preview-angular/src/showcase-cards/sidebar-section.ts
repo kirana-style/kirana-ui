@@ -4,7 +4,7 @@ import type { SxInput } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 import { radius } from "@workspace/registry/core/tokens"
-import { Card } from "@workspace/registry/bases/angular-ng/ui/card"
+import { Card } from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Sidebar,
   SidebarContent,
@@ -13,7 +13,7 @@ import {
   SidebarGroupLabel,
   SidebarMenu,
   SidebarProvider,
-} from "@workspace/registry/bases/angular-ng/ui/sidebar"
+} from "@workspace/registry/bases/angular-kirana/ui/sidebar"
 
 const styles = {
   sidebarSectionCard: css({

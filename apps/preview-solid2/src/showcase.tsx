@@ -14,19 +14,19 @@ import SavingsTargets from "./showcase-cards/savings-targets"
 import SidebarNav from "./showcase-cards/sidebar-nav"
 import TransferFunds from "./showcase-cards/transfer-funds"
 import UIElements from "./showcase-cards/ui-elements"
-import MessageScrollerDemo from "@workspace/registry/bases/solid-ark/examples/message-scroller-demo.tsx"
+import MessageScrollerDemo from "@workspace/registry/bases/solid-kirana/examples/message-scroller-demo.tsx"
 import { css, select } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 
 export function Showcase() {
   /**
-   * The home page's showcase in Solid (`/preview/solid/ark/showcase`), React's `showcase.tsx`
-   * card for card (converted from Svelte's): upstream's home (`CardsDemo`), its cards
+   * The home page's showcase in Solid (`/preview/solid/kirana/showcase`), React's `showcase.tsx`
+   * card for card (converted from Svelte's), on the framework's default base, Kirana Primitives
+   * (on Solid 2), as React's is: upstream's home (`CardsDemo`), its cards
    * (`showcase-cards/`) and its chat, the base's own Message Scroller demo
-   * (`message-scroller-demo.tsx`), in the same
-   * columns, each shown from the width upstream's is, with the same cards dimmed in the rails beside
-   * the grid.
+   * (`message-scroller-demo.tsx`), in the same columns, each shown from the width upstream's is,
+   * with the same cards dimmed in the rails beside the grid.
    */
 
   /** Upstream's `--gap`: 1.5rem from `lg`, 2.5rem from 1900px. */

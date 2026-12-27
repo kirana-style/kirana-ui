@@ -10,12 +10,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@workspace/registry/bases/vue-ark/ui/alert-dialog"
-import { Badge } from "@workspace/registry/bases/vue-ark/ui/badge"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
-import { ButtonGroup } from "@workspace/registry/bases/vue-ark/ui/button-group"
-import { Card, CardContent } from "@workspace/registry/bases/vue-ark/ui/card"
-import { Checkbox } from "@workspace/registry/bases/vue-ark/ui/checkbox"
+} from "@workspace/registry/bases/vue-kirana/ui/alert-dialog"
+import { Badge } from "@workspace/registry/bases/vue-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
+import { ButtonGroup } from "@workspace/registry/bases/vue-kirana/ui/button-group"
+import { Card, CardContent } from "@workspace/registry/bases/vue-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/vue-kirana/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,20 +24,23 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/vue-ark/ui/dropdown-menu"
-import { Field, FieldGroup } from "@workspace/registry/bases/vue-ark/ui/field"
+} from "@workspace/registry/bases/vue-kirana/ui/dropdown-menu"
+import {
+  Field,
+  FieldGroup,
+} from "@workspace/registry/bases/vue-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/vue-ark/ui/input-group"
+} from "@workspace/registry/bases/vue-kirana/ui/input-group"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@workspace/registry/bases/vue-ark/ui/radio-group"
-import { Switch } from "@workspace/registry/bases/vue-ark/ui/switch"
-import { Textarea } from "@workspace/registry/bases/vue-ark/ui/textarea"
+} from "@workspace/registry/bases/vue-kirana/ui/radio-group"
+import { Switch } from "@workspace/registry/bases/vue-kirana/ui/switch"
+import { Textarea } from "@workspace/registry/bases/vue-kirana/ui/textarea"
 import { axes } from "@workspace/registry/core/axes"
 import { css } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"

@@ -7,20 +7,20 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/registry/bases/vue-ark/ui/breadcrumb"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+} from "@workspace/registry/bases/vue-kirana/ui/breadcrumb"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/vue-ark/ui/dropdown-menu"
+} from "@workspace/registry/bases/vue-kirana/ui/dropdown-menu"
 import {
   Item,
   ItemContent,
@@ -28,7 +28,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/vue-ark/ui/item"
+} from "@workspace/registry/bases/vue-kirana/ui/item"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { space } from "@workspace/registry/core/scales"

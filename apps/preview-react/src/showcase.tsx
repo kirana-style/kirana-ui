@@ -1,10 +1,11 @@
 /**
- * The home page's showcase in React (`/preview/react/base/showcase`), which the home page frames
- * as it frames every framework's: upstream's home (`app/(app)/(root)/cards`, `CardsDemo`), its
- * cards ported from that folder (`showcase-cards/`, upstream's lighter copies of the `preview`
- * and `preview-02` blocks' cards, on Base UI) and its chat by Message Scroller's demo, in the same columns, each shown from the width upstream's is. Where the page is
- * wider than the grid, upstream goes on in skeleton cards at half strength; here the rails are the
- * same cards themselves, dimmed and out of reach.
+ * The home page's showcase in React (`/preview/react/kirana/showcase`), which the home page frames
+ * as it frames every framework's, on the framework's default base, Kirana Primitives: upstream's
+ * home (`app/(app)/(root)/cards`, `CardsDemo`), its cards ported from that folder
+ * (`showcase-cards/`, upstream's lighter copies of the `preview` and `preview-02` blocks' cards)
+ * and its chat by the base's Message Scroller demo, in the same columns, each shown from the width
+ * upstream's is. Where the page is wider than the grid, upstream goes on in skeleton cards at half
+ * strength; here the rails are the same cards themselves, dimmed and out of reach.
  */
 import { css, select } from "@kirana-style/core"
 
@@ -26,7 +27,7 @@ import { QrConnect } from "./showcase-cards/qr-connect"
 import { SavingsTargets } from "./showcase-cards/savings-targets"
 import { SidebarNav } from "./showcase-cards/sidebar-nav"
 import { TransferFunds } from "./showcase-cards/transfer-funds"
-import MessageScrollerDemo from "@workspace/registry/bases/react-base/examples/message-scroller-demo"
+import MessageScrollerDemo from "@workspace/registry/bases/react-kirana/examples/message-scroller-demo"
 
 /** Upstream's `--gap`: 1.5rem from `lg`, 2.5rem from 1900px. */
 const GAP = { base: space[6], "@media (width >= 1900px)": space[10] }

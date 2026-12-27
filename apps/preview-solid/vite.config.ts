@@ -20,8 +20,7 @@ import { playwright } from "vite-plus/test/browser-playwright"
  * The Solid preview, on Solid 1: the registry's `solid-ark` items on their own page (Solid's other
  * bases are Solid 2's, `apps/preview-solid2`), compiled by Kirana's
  * adapter (`sx` becomes `class`, as `jsxImportSource: "solid-js"` selects) and then Solid's. Built
- * into the `ui` Worker's static files with a page per item and the showcase
- * (`@workspace/vite-config/preview`).
+ * into the `ui` Worker's static files with a page per item (`@workspace/vite-config/preview`).
  */
 export default defineConfig({
   base: "/preview/solid/",
@@ -40,7 +39,7 @@ export default defineConfig({
       framework: "solid",
       base: "ark",
       extension: ".tsx",
-      extra: ["showcase", "charts"],
+      extra: ["charts"],
     }),
   ]),
   // The code block demos' text imports `@/components/…`, which the tests' dependency scan reads.

@@ -1,10 +1,10 @@
 <script lang="ts">
   import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.svelte"
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardContent,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Empty,
     EmptyContent,
@@ -12,7 +12,7 @@
     EmptyHeader,
     EmptyMedia,
     EmptyTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/empty/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/empty/index.ts"
   import { css } from "@kirana-style/core"
   import { space } from "@workspace/registry/core/scales"
 

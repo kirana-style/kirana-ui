@@ -38,16 +38,17 @@ const BASES: Record<string, () => Promise<{ previews: Previews }>> = {
 }
 
 /**
- * The app's own pages, the home page's showcase and `/create`'s charts, each loaded on its own
- * page alone: the showcase's cards bring the AI SDK and a dozen components no item page needs.
+ * The app's own pages, the home page's showcase (Kirana Primitives', the default base's) and
+ * `/create`'s charts, each loaded on its own page alone: the showcase's cards bring the AI SDK and
+ * a dozen components no item page needs.
  */
 const Showcase = defineAsyncComponent(() => import("./Showcase.vue"))
 const Charts = defineAsyncComponent(() => import("./Charts.vue"))
 
 /**
  * One page per item, as `/preview/vue/<base>/<item>` (Ark UI's, `ark`, Reka UI's, `reka`,
- * ui-sdk's, `uisdk`, or Kirana Primitives', `kirana`), the showcase and `/create`'s charts; anything else
- * lists them.
+ * ui-sdk's, `uisdk`, or Kirana Primitives', `kirana`), the showcase on Kirana Primitives and
+ * `/create`'s charts; anything else lists them.
  */
 const [, base = "ark", item] =
   location.pathname.match(
@@ -55,12 +56,13 @@ const [, base = "ark", item] =
   ) ??
   location.pathname.match(/\/(ark|reka|uisdk|kirana)\/?$/) ??
   []
+const isShowcase = item === "showcase" && base === "kirana"
 /** The base's map and the page's item from it, once the map has loaded. */
 const page = shallowRef<{
   previews: Previews
   current?: Component | undefined
 }>()
-if (item !== "showcase" && item !== "charts")
+if (!isShowcase && item !== "charts")
   void (BASES[base] ?? BASES.ark)().then(({ previews }) => {
     const load = item ? previews[item] : undefined
     page.value = {
@@ -137,7 +139,7 @@ const list = css({
   <!-- Each base's own direction and locale: Ark UI's provider, Reka UI's, Kirana Primitives' direction,
        or none (ui-sdk). -->
   <component :is="provider.is" v-bind="provider.props">
-    <Showcase v-if="item === 'showcase'" />
+    <Showcase v-if="isShowcase" />
     <Charts v-else-if="item === 'charts'" />
     <component :is="page.current" v-else-if="page?.current" />
     <nav v-else-if="page" :sx="list">
@@ -148,7 +150,9 @@ const list = css({
       >
         {{ name }}
       </a>
-      <a :href="`/preview/vue/${base}/showcase`">showcase</a>
+      <a v-if="base === 'kirana'" :href="`/preview/vue/${base}/showcase`">
+        showcase
+      </a>
     </nav>
     <SonnerToaster v-if="mounted && page?.current" position="top-center" />
     <ToastToaster v-if="mounted && page?.current" />

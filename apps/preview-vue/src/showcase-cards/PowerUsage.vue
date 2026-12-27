@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
-import { Separator } from "@workspace/registry/bases/vue-ark/ui/separator"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
+import { Separator } from "@workspace/registry/bases/vue-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

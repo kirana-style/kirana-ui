@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card } from "@workspace/registry/bases/vue-ark/ui/card"
+import { Card } from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Sidebar,
   SidebarContent,
@@ -8,7 +8,7 @@ import {
   SidebarGroupLabel,
   SidebarMenu,
   SidebarProvider,
-} from "@workspace/registry/bases/vue-ark/ui/sidebar"
+} from "@workspace/registry/bases/vue-kirana/ui/sidebar"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 import { radius } from "@workspace/registry/core/tokens"

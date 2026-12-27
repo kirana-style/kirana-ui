@@ -6,15 +6,15 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Item,
     ItemContent,
     ItemDescription,
     ItemFooter,
     ItemGroup,
-  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
-  import { Progress } from "@workspace/registry/bases/svelte-ark/ui/progress/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/item/index.ts"
+  import { Progress } from "@workspace/registry/bases/svelte-kirana/ui/progress/index.ts"
   import { css } from "@kirana-style/core"
   import { axes } from "@workspace/registry/core/axes"
   import { font, theme } from "@workspace/registry/core/tokens"

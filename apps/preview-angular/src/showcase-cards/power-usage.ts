@@ -14,8 +14,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
-import { Separator } from "@workspace/registry/bases/angular-ng/ui/separator"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
+import { Separator } from "@workspace/registry/bases/angular-kirana/ui/separator"
 
 const styles = {
   cardContent: css({

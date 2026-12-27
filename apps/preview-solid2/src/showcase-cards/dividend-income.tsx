@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardAction,
@@ -8,14 +8,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@workspace/registry/bases/solid-ark/ui/item.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/item.tsx"
 import { css } from "@kirana-style/core"
 import { radius, theme } from "@workspace/registry/core/tokens"
 import { breakpoint, space } from "@workspace/registry/core/scales"

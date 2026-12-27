@@ -8,7 +8,7 @@ import {
   lineHeight,
 } from "@workspace/registry/core/scales"
 import { IconPlaceholder } from "@workspace/registry/icons/angular"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -17,14 +17,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/angular-ng/ui/field"
-import { Progress } from "@workspace/registry/bases/angular-ng/ui/progress"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
+import { Progress } from "@workspace/registry/bases/angular-kirana/ui/progress"
 import {
   Select,
   SelectContent,
@@ -32,8 +32,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/angular-ng/ui/select"
-import { Textarea } from "@workspace/registry/bases/angular-ng/ui/textarea"
+} from "@workspace/registry/bases/angular-kirana/ui/select"
+import { Textarea } from "@workspace/registry/bases/angular-kirana/ui/textarea"
 
 const styles = {
   button: css({

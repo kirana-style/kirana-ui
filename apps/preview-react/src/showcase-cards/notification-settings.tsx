@@ -1,4 +1,4 @@
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -6,15 +6,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
-import { Checkbox } from "@workspace/registry/bases/react-base/ui/checkbox"
+} from "@workspace/registry/bases/react-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/react-kirana/ui/checkbox"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/react-base/ui/field"
+} from "@workspace/registry/bases/react-kirana/ui/field"
 import { css } from "@kirana-style/core"
 
 const styles = {

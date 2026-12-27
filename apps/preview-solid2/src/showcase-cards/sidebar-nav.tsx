@@ -1,9 +1,9 @@
 import SidebarSection from "./sidebar-section"
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
 import {
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@workspace/registry/bases/solid-ark/ui/sidebar.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/sidebar.tsx"
 import { css } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 

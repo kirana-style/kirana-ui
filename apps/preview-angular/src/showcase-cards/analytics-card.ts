@@ -3,15 +3,15 @@ import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { containerSize, space } from "@workspace/registry/core/scales"
-import { Badge } from "@workspace/registry/bases/angular-ng/ui/badge"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Badge } from "@workspace/registry/bases/angular-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 
 const styles = {
   card: css({

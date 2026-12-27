@@ -1,4 +1,4 @@
-import { Badge } from "@workspace/registry/bases/react-base/ui/badge"
+import { Badge } from "@workspace/registry/bases/react-kirana/ui/badge"
 import {
   Card,
   CardContent,
@@ -6,9 +6,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
-import { Item, ItemContent } from "@workspace/registry/bases/react-base/ui/item"
-import { Separator } from "@workspace/registry/bases/react-base/ui/separator"
+} from "@workspace/registry/bases/react-kirana/ui/card"
+import {
+  Item,
+  ItemContent,
+} from "@workspace/registry/bases/react-kirana/ui/item"
+import { Separator } from "@workspace/registry/bases/react-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { theme } from "@workspace/registry/core/tokens"

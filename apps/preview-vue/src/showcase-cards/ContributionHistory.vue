@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -7,12 +7,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Item,
   ItemContent,
   ItemDescription,
-} from "@workspace/registry/bases/vue-ark/ui/item"
+} from "@workspace/registry/bases/vue-kirana/ui/item"
 import { css } from "@kirana-style/core"
 import { axes } from "@workspace/registry/core/axes"
 import { font, radius, theme } from "@workspace/registry/core/tokens"

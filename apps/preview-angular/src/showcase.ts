@@ -3,7 +3,7 @@ import { SxDirective } from "@kirana-style/angular"
 import { css, select } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-import MessageScrollerDemo from "@workspace/registry/bases/angular-ng/examples/message-scroller-demo"
+import MessageScrollerDemo from "@workspace/registry/bases/angular-kirana/examples/message-scroller-demo"
 import { AccountAccess } from "./showcase-cards/account-access"
 import { AnalyticsCard } from "./showcase-cards/analytics-card"
 import { ClaimableBalance } from "./showcase-cards/claimable-balance"
@@ -22,11 +22,11 @@ import { TransferFunds } from "./showcase-cards/transfer-funds"
 import { UIElements } from "./showcase-cards/ui-elements"
 
 /**
- * The home page's showcase in Angular (`/preview/angular/ng/showcase`), React's `showcase.tsx` card for
- * card: upstream's home (`CardsDemo`), its cards (`showcase-cards/`, converted from Vue's) and
- * its chat by Message Scroller's demo on NG Primitives, as React's is Base UI's, in the same
- * columns, each shown from the width upstream's is, with the same cards dimmed in the rails beside
- * the grid.
+ * The home page's showcase in Angular (`/preview/angular/kirana/showcase`), React's `showcase.tsx`
+ * card for card, on the framework's default base, Kirana Primitives, as React's is: upstream's home
+ * (`CardsDemo`), its cards (`showcase-cards/`, converted from Vue's) and its chat by the base's
+ * Message Scroller demo, in the same columns, each shown from the width upstream's is, with the
+ * same cards dimmed in the rails beside the grid.
  */
 
 /** Upstream's `--gap`: 1.5rem from `lg`, 2.5rem from 1900px. */

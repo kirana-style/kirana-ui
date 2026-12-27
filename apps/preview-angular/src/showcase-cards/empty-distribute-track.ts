@@ -3,8 +3,11 @@ import { SxDirective } from "@kirana-style/angular"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 import { IconPlaceholder } from "@workspace/registry/icons/angular"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
-import { Card, CardContent } from "@workspace/registry/bases/angular-ng/ui/card"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
+import {
+  Card,
+  CardContent,
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -12,7 +15,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/registry/bases/angular-ng/ui/empty"
+} from "@workspace/registry/bases/angular-kirana/ui/empty"
 
 const styles = {
   empty: css({

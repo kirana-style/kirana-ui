@@ -49,18 +49,18 @@ const BASES: Record<
 }
 
 /**
- * The app's own pages beside the registry's items: the home page's React showcase, as every
- * framework's preview app has its own (`./showcase.tsx`), and `/create`'s charts preview on each
- * base (`./charts-<base>.tsx`).
+ * The app's own pages beside the registry's items: the home page's React showcase on the default
+ * base, Kirana Primitives, as every framework's preview app has its own (`./showcase.tsx`), and
+ * `/create`'s charts preview on each base (`./charts-<base>.tsx`).
  */
 const APP_PAGES: Record<string, Previews> = {
-  base: {
-    showcase: () => import("./showcase"),
-    charts: () => import("./charts-base"),
-  },
+  base: { charts: () => import("./charts-base") },
   aria: { charts: () => import("./charts-aria") },
   uisdk: { charts: () => import("./charts-uisdk") },
-  kirana: { charts: () => import("./charts-kirana") },
+  kirana: {
+    showcase: () => import("./showcase"),
+    charts: () => import("./charts-kirana"),
+  },
 }
 
 /** Every page the app has, as `[base, item]`. */
@@ -76,16 +76,22 @@ export async function previewPages(): Promise<[string, string][]> {
   return pages.flat()
 }
 
-/** An item's component, or `undefined` for a name its base does not have. */
+/**
+ * An item's component, or `undefined` for a name its base does not have. An app page is drawn
+ * with its base's components, so it renders in the base's frame as the base's items do.
+ */
 export async function loadItem(
   base: string,
   item: string
 ): Promise<ComponentType | undefined> {
-  const own = APP_PAGES[base]?.[item]
-  if (own) return (await own()).default
-  const module = await BASES[base]?.()
-  if (!module || !(item in module.previews)) return undefined
-  const Own = (await module.previews[item]()).default
+  const [module, page] = await Promise.all([
+    BASES[base]?.(),
+    APP_PAGES[base]?.[item]?.(),
+  ])
+  if (!module) return undefined
+  const load = item in module.previews ? module.previews[item] : undefined
+  const Own = page?.default ?? (load && (await load()).default)
+  if (!Own) return undefined
   const BaseFrame = module.Frame
   if (!BaseFrame) return Own
   return function Framed() {

@@ -1,4 +1,4 @@
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardContent,
@@ -6,13 +6,13 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/solid-ark/ui/field.tsx"
-import { Input } from "@workspace/registry/bases/solid-ark/ui/input.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/field.tsx"
+import { Input } from "@workspace/registry/bases/solid-kirana/ui/input.tsx"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 

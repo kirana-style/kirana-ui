@@ -43,11 +43,16 @@ export default defineConfig({
       framework: "svelte",
       base: "ark",
       extension: ".svelte",
-      extra: ["showcase", "charts"],
+      extra: ["charts"],
     }),
     previewPages({ framework: "svelte", base: "bits", extension: ".svelte" }),
     previewPages({ framework: "svelte", base: "uisdk", extension: ".svelte" }),
-    previewPages({ framework: "svelte", base: "kirana", extension: ".svelte" }),
+    previewPages({
+      framework: "svelte",
+      base: "kirana",
+      extension: ".svelte",
+      extra: ["showcase"],
+    }),
   ]),
   // The code block demos' text imports `@/components/…`, which the tests' dependency scan reads.
   resolve: {

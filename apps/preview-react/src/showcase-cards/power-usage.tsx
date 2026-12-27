@@ -4,8 +4,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
-import { Separator } from "@workspace/registry/bases/react-base/ui/separator"
+} from "@workspace/registry/bases/react-kirana/ui/card"
+import { Separator } from "@workspace/registry/bases/react-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

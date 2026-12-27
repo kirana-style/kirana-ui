@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -7,15 +7,15 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
-import { Checkbox } from "@workspace/registry/bases/vue-ark/ui/checkbox"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/vue-kirana/ui/checkbox"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/vue-ark/ui/field"
+} from "@workspace/registry/bases/vue-kirana/ui/field"
 import { css } from "@kirana-style/core"
 
 const styles = {

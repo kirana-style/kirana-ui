@@ -5,7 +5,7 @@
     CardDescription,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import { css } from "@kirana-style/core"
   import { color, space } from "@workspace/registry/core/scales"
   import { radius, theme } from "@workspace/registry/core/tokens"

@@ -21,7 +21,7 @@ const SENT = /^a form was submitted by <button\b[^>]*> "Send"$/
 
 it("the showcase's chat sends its conversation into the message scroller", async () => {
   const { container, errors } = await mountComponent(Host, {
-    base: "ark",
+    base: "kirana",
     item: Showcase,
   })
   const chat = () =>

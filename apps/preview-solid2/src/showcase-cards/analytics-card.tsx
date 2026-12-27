@@ -1,12 +1,12 @@
-import { Badge } from "@workspace/registry/bases/solid-ark/ui/badge.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { Badge } from "@workspace/registry/bases/solid-kirana/ui/badge.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { containerSize, space } from "@workspace/registry/core/scales"

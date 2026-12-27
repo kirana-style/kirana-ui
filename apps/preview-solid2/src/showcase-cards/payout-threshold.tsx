@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardAction,
@@ -9,14 +9,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/solid-ark/ui/field.tsx"
-import { Progress } from "@workspace/registry/bases/solid-ark/ui/progress.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/field.tsx"
+import { Progress } from "@workspace/registry/bases/solid-kirana/ui/progress.tsx"
 import {
   Select,
   SelectContent,
@@ -24,8 +24,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/solid-ark/ui/select.tsx"
-import { Textarea } from "@workspace/registry/bases/solid-ark/ui/textarea.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/select.tsx"
+import { Textarea } from "@workspace/registry/bases/solid-kirana/ui/textarea.tsx"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

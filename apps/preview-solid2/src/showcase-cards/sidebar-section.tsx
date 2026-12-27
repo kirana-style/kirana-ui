@@ -1,6 +1,6 @@
 import type { Sx } from "@kirana-style/core"
-import type { JSX } from "solid-js"
-import { Card } from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+import type { JSX } from "@solidjs/web"
+import { Card } from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Sidebar,
   SidebarContent,
@@ -9,7 +9,7 @@ import {
   SidebarGroupLabel,
   SidebarMenu,
   SidebarProvider,
-} from "@workspace/registry/bases/solid-ark/ui/sidebar.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/sidebar.tsx"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 import { radius } from "@workspace/registry/core/tokens"

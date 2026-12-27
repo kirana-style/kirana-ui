@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.vue"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -9,19 +9,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/vue-ark/ui/field"
+} from "@workspace/registry/bases/vue-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/vue-ark/ui/input-group"
-import { Item, ItemContent } from "@workspace/registry/bases/vue-ark/ui/item"
+} from "@workspace/registry/bases/vue-kirana/ui/input-group"
+import { Item, ItemContent } from "@workspace/registry/bases/vue-kirana/ui/item"
 import {
   Select,
   SelectContent,
@@ -29,8 +29,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/vue-ark/ui/select"
-import { Separator } from "@workspace/registry/bases/vue-ark/ui/separator"
+} from "@workspace/registry/bases/vue-kirana/ui/select"
+import { Separator } from "@workspace/registry/bases/vue-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

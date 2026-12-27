@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import { css } from "@kirana-style/core"
 import { color, space } from "@workspace/registry/core/scales"
 import { radius, theme } from "@workspace/registry/core/tokens"

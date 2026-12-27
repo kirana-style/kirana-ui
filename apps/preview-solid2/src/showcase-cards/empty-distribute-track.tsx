@@ -1,9 +1,9 @@
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
 import {
   Card,
   CardContent,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
 import {
   Empty,
   EmptyContent,
@@ -11,7 +11,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/registry/bases/solid-ark/ui/empty.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/empty.tsx"
 import { css } from "@kirana-style/core"
 import { space } from "@workspace/registry/core/scales"
 

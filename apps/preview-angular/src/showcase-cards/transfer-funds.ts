@@ -9,7 +9,7 @@ import {
   space,
 } from "@workspace/registry/core/scales"
 import { IconPlaceholder } from "@workspace/registry/icons/angular"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -18,19 +18,22 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/angular-ng/ui/field"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/angular-ng/ui/input-group"
-import { Item, ItemContent } from "@workspace/registry/bases/angular-ng/ui/item"
+} from "@workspace/registry/bases/angular-kirana/ui/input-group"
+import {
+  Item,
+  ItemContent,
+} from "@workspace/registry/bases/angular-kirana/ui/item"
 import {
   Select,
   SelectContent,
@@ -38,8 +41,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/angular-ng/ui/select"
-import { Separator } from "@workspace/registry/bases/angular-ng/ui/separator"
+} from "@workspace/registry/bases/angular-kirana/ui/select"
+import { Separator } from "@workspace/registry/bases/angular-kirana/ui/separator"
 
 const styles = {
   button: css({

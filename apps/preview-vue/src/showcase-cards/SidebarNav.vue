@@ -3,7 +3,7 @@ import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.vue"
 import {
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@workspace/registry/bases/vue-ark/ui/sidebar"
+} from "@workspace/registry/bases/vue-kirana/ui/sidebar"
 import { css } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import SidebarSection from "./SidebarSection.vue"

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge } from "@workspace/registry/bases/svelte-ark/ui/badge/index.ts"
+  import { Badge } from "@workspace/registry/bases/svelte-kirana/ui/badge/index.ts"
   import {
     Card,
     CardContent,
@@ -7,12 +7,12 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Item,
     ItemContent,
-  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
-  import { Separator } from "@workspace/registry/bases/svelte-ark/ui/separator/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/item/index.ts"
+  import { Separator } from "@workspace/registry/bases/svelte-kirana/ui/separator/index.ts"
   import { css } from "@kirana-style/core"
   import { axes } from "@workspace/registry/core/axes"
   import { theme } from "@workspace/registry/core/tokens"

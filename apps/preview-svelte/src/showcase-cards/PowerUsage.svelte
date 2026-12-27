@@ -5,8 +5,8 @@
     CardDescription,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
-  import { Separator } from "@workspace/registry/bases/svelte-ark/ui/separator/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
+  import { Separator } from "@workspace/registry/bases/svelte-kirana/ui/separator/index.ts"
   import { css } from "@kirana-style/core"
   import { theme } from "@workspace/registry/core/tokens"
   import {

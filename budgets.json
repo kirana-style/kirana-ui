@@ -86,13 +86,13 @@
   "preview-solid.js": {
     "budget": 54,
     "unit": "KB",
-    "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The showcase and the charts load on their own pages (`apps/preview-solid/src/main.tsx`).",
+    "why": "The Solid preview frame (Solid 1, Ark UI alone) before its item, gzip: Solid, the app with its one base's map, and the design's tokens. The charts load on their own page (`apps/preview-solid/src/main.tsx`).",
     "measured": 50.7
   },
   "preview-solid2.js": {
     "budget": 63,
     "unit": "KB",
-    "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it (`apps/preview-solid2/src/main.tsx`).",
+    "why": "The Solid 2 preview frame (ui-sdk and Kirana Primitives) before its item, gzip: Solid 2, the app and the design's tokens. The base's map and the item load after it, and the showcase and the charts on their own pages, whose chunks the entry's preload list names (`apps/preview-solid2/src/main.tsx`).",
     "measured": 59.1
   },
   "preview-angular.js": {

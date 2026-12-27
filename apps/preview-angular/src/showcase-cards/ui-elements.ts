@@ -14,12 +14,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@workspace/registry/bases/angular-ng/ui/alert-dialog"
-import { Badge } from "@workspace/registry/bases/angular-ng/ui/badge"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
-import { ButtonGroup } from "@workspace/registry/bases/angular-ng/ui/button-group"
-import { Card, CardContent } from "@workspace/registry/bases/angular-ng/ui/card"
-import { Checkbox } from "@workspace/registry/bases/angular-ng/ui/checkbox"
+} from "@workspace/registry/bases/angular-kirana/ui/alert-dialog"
+import { Badge } from "@workspace/registry/bases/angular-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
+import { ButtonGroup } from "@workspace/registry/bases/angular-kirana/ui/button-group"
+import {
+  Card,
+  CardContent,
+} from "@workspace/registry/bases/angular-kirana/ui/card"
+import { Checkbox } from "@workspace/registry/bases/angular-kirana/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,23 +31,23 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/angular-ng/ui/dropdown-menu"
+} from "@workspace/registry/bases/angular-kirana/ui/dropdown-menu"
 import {
   Field,
   FieldGroup,
-} from "@workspace/registry/bases/angular-ng/ui/field"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/angular-ng/ui/input-group"
+} from "@workspace/registry/bases/angular-kirana/ui/input-group"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@workspace/registry/bases/angular-ng/ui/radio-group"
-import { Switch } from "@workspace/registry/bases/angular-ng/ui/switch"
-import { Textarea } from "@workspace/registry/bases/angular-ng/ui/textarea"
+} from "@workspace/registry/bases/angular-kirana/ui/radio-group"
+import { Switch } from "@workspace/registry/bases/angular-kirana/ui/switch"
+import { Textarea } from "@workspace/registry/bases/angular-kirana/ui/textarea"
 
 const WIDE = "@media (width >= 2000px)"
 

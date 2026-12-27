@@ -6,20 +6,20 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/registry/bases/react-base/ui/breadcrumb"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+} from "@workspace/registry/bases/react-kirana/ui/breadcrumb"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardContent,
   CardHeader,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/react-base/ui/dropdown-menu"
+} from "@workspace/registry/bases/react-kirana/ui/dropdown-menu"
 import {
   Item,
   ItemContent,
@@ -27,7 +27,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/react-base/ui/item"
+} from "@workspace/registry/bases/react-kirana/ui/item"
 import { css, props as styleProps } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { space } from "@workspace/registry/core/scales"

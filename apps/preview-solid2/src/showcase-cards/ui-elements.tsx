@@ -1,4 +1,4 @@
-import { IconPlaceholder } from "@workspace/registry/bases/solid-ark/ui/icon-placeholder.tsx"
+import { IconPlaceholder } from "@workspace/registry/bases/solid-kirana/ui/icon-placeholder.tsx"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,15 +9,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@workspace/registry/bases/solid-ark/ui/alert-dialog.tsx"
-import { Badge } from "@workspace/registry/bases/solid-ark/ui/badge.tsx"
-import { Button } from "@workspace/registry/bases/solid-ark/ui/button.tsx"
-import { ButtonGroup } from "@workspace/registry/bases/solid-ark/ui/button-group.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/alert-dialog.tsx"
+import { Badge } from "@workspace/registry/bases/solid-kirana/ui/badge.tsx"
+import { Button } from "@workspace/registry/bases/solid-kirana/ui/button.tsx"
+import { ButtonGroup } from "@workspace/registry/bases/solid-kirana/ui/button-group.tsx"
 import {
   Card,
   CardContent,
-} from "@workspace/registry/bases/solid-ark/ui/card.tsx"
-import { Checkbox } from "@workspace/registry/bases/solid-ark/ui/checkbox.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/card.tsx"
+import { Checkbox } from "@workspace/registry/bases/solid-kirana/ui/checkbox.tsx"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,23 +26,23 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/registry/bases/solid-ark/ui/dropdown-menu.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/dropdown-menu.tsx"
 import {
   Field,
   FieldGroup,
-} from "@workspace/registry/bases/solid-ark/ui/field.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/field.tsx"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/solid-ark/ui/input-group.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/input-group.tsx"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@workspace/registry/bases/solid-ark/ui/radio-group.tsx"
-import { Switch } from "@workspace/registry/bases/solid-ark/ui/switch.tsx"
-import { Textarea } from "@workspace/registry/bases/solid-ark/ui/textarea.tsx"
+} from "@workspace/registry/bases/solid-kirana/ui/radio-group.tsx"
+import { Switch } from "@workspace/registry/bases/solid-kirana/ui/switch.tsx"
+import { Textarea } from "@workspace/registry/bases/solid-kirana/ui/textarea.tsx"
 import { axes } from "@workspace/registry/core/axes"
 import { css } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"

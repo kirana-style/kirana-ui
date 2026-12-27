@@ -7,20 +7,20 @@
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-  } from "@workspace/registry/bases/svelte-ark/ui/breadcrumb/index.ts"
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/breadcrumb/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardContent,
     CardHeader,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuTrigger,
-  } from "@workspace/registry/bases/svelte-ark/ui/dropdown-menu/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/dropdown-menu/index.ts"
   import {
     Item,
     ItemContent,
@@ -28,7 +28,7 @@
     ItemGroup,
     ItemMedia,
     ItemTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/item/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/item/index.ts"
   import { css } from "@kirana-style/core"
   import { theme } from "@workspace/registry/core/tokens"
   import { space } from "@workspace/registry/core/scales"

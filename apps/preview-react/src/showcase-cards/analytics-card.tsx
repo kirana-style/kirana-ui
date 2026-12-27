@@ -1,12 +1,12 @@
-import { Badge } from "@workspace/registry/bases/react-base/ui/badge"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { Badge } from "@workspace/registry/bases/react-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { containerSize, space } from "@workspace/registry/core/scales"

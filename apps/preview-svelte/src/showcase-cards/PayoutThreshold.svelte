@@ -1,6 +1,6 @@
 <script lang="ts">
   import IconPlaceholder from "@workspace/registry/icons/IconPlaceholder.svelte"
-  import { Button } from "@workspace/registry/bases/svelte-ark/ui/button/index.ts"
+  import { Button } from "@workspace/registry/bases/svelte-kirana/ui/button/index.ts"
   import {
     Card,
     CardAction,
@@ -9,14 +9,14 @@
     CardFooter,
     CardHeader,
     CardTitle,
-  } from "@workspace/registry/bases/svelte-ark/ui/card/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/card/index.ts"
   import {
     Field,
     FieldDescription,
     FieldGroup,
     FieldLabel,
-  } from "@workspace/registry/bases/svelte-ark/ui/field/index.ts"
-  import { Progress } from "@workspace/registry/bases/svelte-ark/ui/progress/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/field/index.ts"
+  import { Progress } from "@workspace/registry/bases/svelte-kirana/ui/progress/index.ts"
   import {
     Select,
     SelectContent,
@@ -24,8 +24,8 @@
     SelectItem,
     SelectTrigger,
     SelectValue,
-  } from "@workspace/registry/bases/svelte-ark/ui/select/index.ts"
-  import { Textarea } from "@workspace/registry/bases/svelte-ark/ui/textarea/index.ts"
+  } from "@workspace/registry/bases/svelte-kirana/ui/select/index.ts"
+  import { Textarea } from "@workspace/registry/bases/svelte-kirana/ui/textarea/index.ts"
   import { css } from "@kirana-style/core"
   import { theme } from "@workspace/registry/core/tokens"
   import {

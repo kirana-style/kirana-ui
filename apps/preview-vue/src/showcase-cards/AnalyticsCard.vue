@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { Badge } from "@workspace/registry/bases/vue-ark/ui/badge"
-import { Button } from "@workspace/registry/bases/vue-ark/ui/button"
+import { Badge } from "@workspace/registry/bases/vue-kirana/ui/badge"
+import { Button } from "@workspace/registry/bases/vue-kirana/ui/button"
 import {
   Card,
   CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/vue-ark/ui/card"
+} from "@workspace/registry/bases/vue-kirana/ui/card"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import { containerSize, space } from "@workspace/registry/core/scales"

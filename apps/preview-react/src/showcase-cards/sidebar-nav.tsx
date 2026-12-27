@@ -1,7 +1,7 @@
 import { IconPlaceholder } from "@workspace/registry/icons/icon-placeholder"
 import * as React from "react"
 
-import { Card } from "@workspace/registry/bases/react-base/ui/card"
+import { Card } from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "@workspace/registry/bases/react-base/ui/sidebar"
+} from "@workspace/registry/bases/react-kirana/ui/sidebar"
 import { css } from "@kirana-style/core"
 import type { Sx } from "@kirana-style/core"
 import { breakpoint, space } from "@workspace/registry/core/scales"

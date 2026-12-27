@@ -1,5 +1,5 @@
 import { IconPlaceholder } from "@workspace/registry/icons/icon-placeholder"
-import { Button } from "@workspace/registry/bases/react-base/ui/button"
+import { Button } from "@workspace/registry/bases/react-kirana/ui/button"
 import {
   Card,
   CardAction,
@@ -8,19 +8,22 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/react-base/ui/card"
+} from "@workspace/registry/bases/react-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/react-base/ui/field"
+} from "@workspace/registry/bases/react-kirana/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@workspace/registry/bases/react-base/ui/input-group"
-import { Item, ItemContent } from "@workspace/registry/bases/react-base/ui/item"
+} from "@workspace/registry/bases/react-kirana/ui/input-group"
+import {
+  Item,
+  ItemContent,
+} from "@workspace/registry/bases/react-kirana/ui/item"
 import {
   Select,
   SelectContent,
@@ -28,8 +31,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/registry/bases/react-base/ui/select"
-import { Separator } from "@workspace/registry/bases/react-base/ui/separator"
+} from "@workspace/registry/bases/react-kirana/ui/select"
+import { Separator } from "@workspace/registry/bases/react-kirana/ui/separator"
 import { css } from "@kirana-style/core"
 import { theme } from "@workspace/registry/core/tokens"
 import {

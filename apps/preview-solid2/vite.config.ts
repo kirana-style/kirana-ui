@@ -18,7 +18,8 @@ import { playwright } from "vite-plus/test/browser-playwright"
 
 /**
  * Solid's bases on Solid 2: the registry's `solid-uisdk` and `solid-kirana` items on their own page,
- * compiled by Kirana's adapter (Solid's, detected from `jsxImportSource: "@solidjs/web"`) and then
+ * and the home page's showcase on `solid-kirana`, compiled by Kirana's adapter (Solid's, detected
+ * from `jsxImportSource: "@solidjs/web"`) and then
  * Solid 2's plugin (`@solidjs/vite-plugin`). ui-sdk's and Kirana Primitives' Solid adapters need
  * Solid 2; Ark UI's base stays on Solid 1 (`apps/preview-solid`). Solid 2 and the packages on it
  * resolve from this app, for the registry's files too (`resolve.dedupe`). Built into the `ui`
@@ -49,7 +50,7 @@ export default defineConfig({
       base: "kirana",
       extension: ".tsx",
       app: "solid2",
-      extra: ["charts"],
+      extra: ["charts", "showcase"],
     }),
   ]),
   resolve: {

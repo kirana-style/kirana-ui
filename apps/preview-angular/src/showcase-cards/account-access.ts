@@ -10,7 +10,7 @@ import {
   space,
 } from "@workspace/registry/core/scales"
 import { IconPlaceholder } from "@workspace/registry/icons/angular"
-import { Button } from "@workspace/registry/bases/angular-ng/ui/button"
+import { Button } from "@workspace/registry/bases/angular-kirana/ui/button"
 import {
   Card,
   CardContent,
@@ -18,20 +18,20 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/registry/bases/angular-ng/ui/card"
+} from "@workspace/registry/bases/angular-kirana/ui/card"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@workspace/registry/bases/angular-ng/ui/field"
-import { Input } from "@workspace/registry/bases/angular-ng/ui/input"
+} from "@workspace/registry/bases/angular-kirana/ui/field"
+import { Input } from "@workspace/registry/bases/angular-kirana/ui/input"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@workspace/registry/bases/angular-ng/ui/item"
+} from "@workspace/registry/bases/angular-kirana/ui/item"
 
 const styles = {
   div: css({
