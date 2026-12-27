@@ -562,7 +562,9 @@ with its own.
 builder also writes the registry in Kirana's format (`/r/<item>.json` and
 `/r/index.json`): one item per component, its style modules as written, its markup
 per framework and base, and each module flattened for every style and base, the
-same modules the check above proves. `kirana-style ui init` sets a project up from
+same modules the check above proves. Every file the builder writes, shadcn/ui's
+export included, is compact JSON, since every reader parses it; `kirana-style ui
+view <item>` shows a person what an item holds. `kirana-style ui init` sets a project up from
 the `kirana` item: its configuration spread into `kirana.config.ts`, `reset.css`
 beside Kirana's stylesheet, `htmlStyles` on `<html>`, and with `--preset` the
 design's attributes there; `kirana-style ui add` installs the components with
