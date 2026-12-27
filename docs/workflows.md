@@ -154,8 +154,14 @@ Concretely, for a component that arrives as Tailwind:
    compositions in the base's markup (`styleProps(a, sx)`, `:sx="[a, sx]"`, `partSx(a,
    this.sx())`) and the style modules flattened for that base and each style, as `ui add`
    installs them, so the conditions are the ones the base writes; the page shows the reader's
-   style. A part that takes on another component's style (a question's Button) names that
-   component's page and lists only what it adds. Nothing in it is written by hand.
+   style. A part that takes on another component's style, composing it (a question's Button)
+   or drawing that component with its caller's `sx` (a toast's action, a `<Button
+   variant="outline">` or on Angular a `<button kuiButton>`, whose options the element gives),
+   names that component's page and lists only what it adds; a component of the same item it
+   draws so (the command input on its field) has its conditions listed in the part's, and an
+   Angular part has those of the class it extends. The markup is read with
+   `apps/site/src/lib/style-conditions.ts`, which the unit tests hold. Nothing in it is written
+   by hand.
 
    Link a component by the URL its variants share, `/docs/components/<item>`:
    every link to it leads to the reader's framework, and the URL itself

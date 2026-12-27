@@ -9,14 +9,19 @@
  * with the caller's `sx` (`styleProps(a, b, sx)`, `sx={[a, sx]}`, `:sx="[a, sx]"`, `partSx(a,
  * this.sx())`), and each style module is flattened for the base and every style with the builder's
  * own flattener (`packages/builder/src/flatten.ts`), so a condition is one the page's base writes.
+ * Where that `sx` goes on to another of the base's components (a toast's action drawn as a
+ * `<Button variant="outline">`, on Angular a `<button kuiButton>`), that component's own style
+ * comes first, with the options its element gives, as it merges the part's after its own; an
+ * Angular part takes on the styles of the class it extends. The text is read with
+ * `src/lib/style-conditions.ts`.
  *
  * The builder evaluates a style module with a stand-in for `@kirana-style/core`
  * (`packages/builder/src/evaluate.ts`) that replaces the package for every module the process loads
  * after it, so this runs in a process of its own: `bun scripts/style-conditions.ts` prints the
  * tables as JSON (`StyleConditions`), which the content task reads (`style-conditions-data.ts`).
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs"
-import { basename, join } from "node:path"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { handlesOf } from "../../../packages/builder/src/check.ts"
@@ -45,12 +50,7 @@ import type {
   StyleHandle,
   StyleObject,
 } from "../../../packages/builder/src/kirana-stub.ts"
-import type { Marker } from "../../../packages/builder/src/markers.ts"
-import {
-  hasMarker,
-  only,
-  split,
-} from "../../../packages/builder/src/markers.ts"
+import { hasMarker, only } from "../../../packages/builder/src/markers.ts"
 import {
   entriesOf,
   isNestedStyleKey,
@@ -58,10 +58,28 @@ import {
 } from "../../../packages/builder/src/styles.ts"
 
 import type {
-  Condition,
+  Counted,
   PartConditions,
+  Row,
   StyleConditions,
-} from "./style-conditions-data.ts"
+} from "../src/lib/style-conditions.ts"
+import {
+  CALLER,
+  HANDED,
+  OPENERS,
+  aliasesIn,
+  elementAt,
+  grouped,
+  importOf,
+  literalOptions,
+  outermost,
+  partAt,
+  published,
+  selectorAttributes,
+  uncommented,
+  withInherited,
+  wordsFor,
+} from "../src/lib/style-conditions.ts"
 
 const REGISTRY = fileURLToPath(new URL("../../../registry/", import.meta.url))
 
@@ -105,142 +123,6 @@ const BREAKPOINTS = new Map(
   Object.entries(breakpoint).map(([name, query]) => [query, name])
 )
 
-/** A selector as a reader writes it in a sentence: an attribute without its brackets. */
-const bare = (selector: string) =>
-  /^\[[^\]]+\]$/.test(selector) ? selector.slice(1, -1) : selector
-
-/** A selector's parts that name another component: `[data-slot="button-group"]` is `button-group`. */
-const slotsIn = (selector: string) => [
-  ...new Set(
-    [...selector.matchAll(/\[data-slot="([^"]+)"\]/g)].map((match) => match[1]!)
-  ),
-]
-
-/** What the `ui` relation on `<html>` reads, besides the style, in words. */
-const AXES: Record<string, string> = {
-  '[data-mode="dark"]': "dark",
-  '[data-mode="light"]': "light",
-  '[data-menu-color^="inverted"]': "inverted menus",
-  '[data-menu-color$="translucent"]': "translucent menus",
-  "[data-pointer]": "pointer on buttons",
-}
-
-/** A relation's read in words: `inside \`card\``, with what it asks of the anchor. */
-function relationWords(marker: Extract<Marker, { kind: "read" }>): string {
-  if (marker.relation === "ui")
-    return AXES[marker.condition] ?? `\`${marker.condition}\` on \`<html>\``
-  const where = {
-    within: "inside",
-    parent: "child of",
-    after: "after",
-    before: "before",
-  }[marker.how]
-  const asked = plainText(marker.condition)
-  return asked
-    ? `${where} \`${marker.relation}\` with ${words(asked).text}`
-    : `${where} \`${marker.relation}\``
-}
-
-/** A condition with its markers written out: a state key as its key. */
-function plainText(condition: string): string {
-  return split(condition)
-    .map((part) =>
-      typeof part === "string"
-        ? part
-        : part.kind === "state"
-          ? part.key
-          : part.kind === "read"
-            ? relationWords(part)
-            : ""
-    )
-    .join("")
-}
-
-/** How long a selector may be and still be shown as it is written. */
-const SHORT = 80
-
-/**
- * One condition in words (`open`, `hover`, `data-orientation="vertical"`, `dark`, `from sm`,
- * `inside \`card\``), code in backticks, and the condition as it is written where that is short
- * enough to copy. `long` is a selector the registry writes for a composition (a button group's
- * joined corners), too long to show.
- */
-function words(condition: string): Condition & { long?: true } {
-  const marker = only(condition)
-  if (marker?.kind === "read") return { text: relationWords(marker) }
-  const text = plainText(condition)
-  if (text.length > SHORT) return { text, long: true }
-  const named = (said: string) => ({ text: said, key: text })
-  if (text === "@media (prefers-color-scheme: dark)")
-    return named("dark (system)")
-  if (text === "@media (prefers-reduced-motion: reduce)")
-    return named("reduced motion")
-  const size = BREAKPOINTS.get(text)
-  if (size) return named(`from \`${size}\``)
-  if (text.startsWith("@")) return named(`\`${text}\``)
-  if (text === ":dir(rtl)") return named("right to left")
-  if (text === ":dir(ltr)") return named("left to right")
-  // A pseudo-class: `:hover` is hover.
-  if (/^:[a-z-]+$/.test(text)) return named(text.slice(1))
-  // A boolean attribute a headless library writes: `[data-open]` is open.
-  const flag = /^\[data-([a-z-]+)\]$/.exec(text)?.[1]
-  if (flag && flag !== "slot") return named(flag.replaceAll("-", " "))
-  // A library's state: `[data-state="open"]` is open.
-  const state = /^\[data-state="([a-z-]+)"\]$/.exec(text)?.[1]
-  if (state) return named(state.replaceAll("-", " "))
-  if (/^\[[^\]]+\]$/.test(text)) return named(`\`${bare(text)}\``)
-  // Where it sits: inside another component, or one of its children.
-  const inside = /^:is\((\[data-slot="[^"]+"\])\s+\*\)$/.exec(text)?.[1]
-  if (inside) return named(`inside \`${slotsIn(inside)[0]}\``)
-  const child = /^:is\((\[data-slot="[^"]+"\])\s*>\s*\*\)$/.exec(text)?.[1]
-  if (child) return named(`child of \`${slotsIn(child)[0]}\``)
-  return named(`\`${text}\``)
-}
-
-/**
- * A set of conditions, each in words, joined. A set with a selector too long to show that reads an
- * ancestor component (`:is([data-slot="button-group"]… > …)`) is where the part sits in it: named
- * by it (`in \`button-group\``), the set's other conditions being that one's details.
- */
-function wordsFor(path: readonly string[]): Counted {
-  const each = path.map(words)
-  const within = each.find(
-    (condition) =>
-      condition.long && condition.text.startsWith(':is([data-slot="')
-  )
-  if (within) {
-    const slot = `in \`${slotsIn(within.text)[0]}\``
-    return { text: slot, set: [slot] }
-  }
-  const unique = each
-    .map((condition) =>
-      condition.long
-        ? { text: `\`${condition.text.slice(0, SHORT)}…\`` }
-        : condition
-    )
-    .filter(
-      (condition, index, all) =>
-        all.findIndex((other) => other.text === condition.text) === index
-    )
-  const keys = unique.map((condition) => condition.key)
-  // The set as it is written, when its words are not already that.
-  const adds = unique.some(
-    (condition) =>
-      condition.key &&
-      ![condition.key, bare(condition.key)].includes(
-        condition.text.replaceAll("`", "")
-      )
-  )
-  return {
-    text: unique.map((condition) => condition.text).join(" + "),
-    ...(adds && keys.every(Boolean) ? { key: keys.join(" + ") } : {}),
-    set: unique.map((condition) => condition.text),
-  }
-}
-
-/** A condition set while the tables are made: each of its conditions' words, to compare sets by. */
-type Counted = Condition & { set: string[] }
-
 /**
  * A style object's conditional properties: for each, its condition sets in words. A pseudo-element's
  * properties are named under it (`::placeholder color`); a style for another element (`select`) is
@@ -261,21 +143,11 @@ function conditionalOf(style: StyleObject, into: Table, prefix = "") {
       if (!entry.path.length) continue
       const property = `${prefix}${name}`
       const conditions = into.get(property) ?? new Map<string, Counted>()
-      const condition = wordsFor(entry.path)
+      const condition = wordsFor(entry.path, BREAKPOINTS)
       conditions.set(condition.text, condition)
       into.set(property, conditions)
     }
   }
-}
-
-/** A recipe call's options given as literals: `button({ variant: "ghost" })`. */
-function literalOptions(call: string): Record<string, string> {
-  return Object.fromEntries(
-    [...call.matchAll(/(\w+):\s*"([^"]+)"/g)].map((match) => [
-      match[1]!,
-      match[2]!,
-    ])
-  )
 }
 
 type Composed =
@@ -305,66 +177,150 @@ function composedOf(
   })
 }
 
-/** A file's names for what it imports from style modules under another name. */
-function aliasesIn(text: string): Map<string, string> {
-  const aliases = new Map<string, string>()
-  for (const [, names] of text.matchAll(
-    /import\s*\{([^}]*)\}\s*from\s*["'][^"']*\.styles["']/g
-  ))
-    for (const [, name, alias] of names!.matchAll(/(\w+)\s+as\s+(\w+)/g))
-      aliases.set(alias!, name!)
-  return aliases
-}
-
-/** The caller's style as each framework's part hands it on. */
-const CALLER =
-  /^(?:(?:props|local|rest|others|this)\.)?(?:sx|className|class)(?:\(\))?(?:\s+as\s+Sx)?$/
-
-/** Where a composition starts: the character after it is its first argument. */
-const OPENERS = /styleProps\(|partSx\(|sx=\{\[|:sx="\[/g
-
-/** A file's text without its comments. */
-const uncommented = (text: string) =>
-  text.replace(/(^|\s)\/\*[\s\S]*?\*\//gm, "$1").replace(/^\s*\/\/.*$/gm, "")
+/** A base's components: what a part may draw with its caller's `sx`, besides its own elements. */
+const COMPONENTS = /\/registry\/bases\/[^/]+\/ui\//
 
 /**
- * The part a composition at `at` belongs to: a Vue or Svelte component is its file, a React or
- * Solid part the function around it, an Angular part its class.
+ * The file of the component `name` that `file` imports from `from`: `./button` is `button.tsx`,
+ * `../button` the folder's `Button.vue` or `Button.svelte`.
  */
-function partAt(file: string, text: string, at: number): string | undefined {
-  if (/\.(vue|svelte)$/.test(file)) return basename(file).replace(/\.\w+$/, "")
-  const before = text.slice(0, at)
-  const pattern = file.endsWith(".ts")
-    ? /(?:^|\n)(?:export\s+)?class\s+([A-Z]\w*)/g
-    : /(?:^|\n)(?:export\s+)?(?:function\s+([A-Z]\w*)|const\s+([A-Z]\w*)\s*[:=])/g
-  let name: string | undefined
-  for (const match of before.matchAll(pattern)) name = match[1] ?? match[2]
-  return name
+function componentFile(
+  file: string,
+  from: string,
+  name: string
+): string | undefined {
+  const path = join(dirname(file), from).replace(/\/index\.[jt]s$/, "")
+  const folder = existsSync(path) && statSync(path).isDirectory()
+  return (
+    folder
+      ? [".vue", ".svelte", ".tsx", ".ts"].map((ext) => join(path, name + ext))
+      : [path, `${path}.tsx`, `${path}.ts`]
+  ).find((each) => existsSync(each) && statSync(each).isFile())
 }
 
-/** Each part of a markup file and what it merges with its caller's `sx`, in the file's order. */
+/** Each Angular base's directives by the attributes their selectors match: its file and class. */
+const DIRECTIVES = new Map<
+  string,
+  Map<string, { file: string; part: string }>
+>()
+function directivesIn(folder: string) {
+  const known = DIRECTIVES.get(folder)
+  if (known) return known
+  const directives = new Map<string, { file: string; part: string }>()
+  for (const name of readdirSync(folder).filter((each) =>
+    each.endsWith(".ts")
+  )) {
+    const file = join(folder, name)
+    const text = uncommented(readFileSync(file, "utf8"))
+    for (const match of text.matchAll(
+      /selector:\s*["'`]([^"'`]+)["'`][\s\S]*?\nclass\s+([A-Z]\w*)/g
+    ))
+      for (const attribute of selectorAttributes(match[1]!))
+        directives.set(attribute, { file, part: match[2]! })
+  }
+  DIRECTIVES.set(folder, directives)
+  return directives
+}
+
+/**
+ * The component an element is, when it is another of the base's: a tag imported from its `ui/`
+ * (`<Button>`), or on Angular an attribute one of its directives' selectors matches
+ * (`<button kuiButton>`).
+ */
+function componentOf(
+  file: string,
+  text: string,
+  element: NonNullable<ReturnType<typeof elementAt>>
+): { file: string; part: string } | undefined {
+  if (file.endsWith(".ts") && COMPONENTS.test(file)) {
+    const directives = directivesIn(dirname(file))
+    for (const attribute of element.bare) {
+      const directive = directives.get(attribute)
+      if (directive) return directive
+    }
+  }
+  if (!/^[A-Z]/.test(element.name)) return undefined
+  const from = importOf(text, element.name.split(".")[0]!)
+  const target = from?.startsWith(".")
+    ? componentFile(file, from, element.name)
+    : undefined
+  return target && COMPONENTS.test(target)
+    ? { file: target, part: element.name }
+    : undefined
+}
+
+/**
+ * What the element around `at` merges before what it is given, when it is another of the base's
+ * components: its own part's composition, a recipe taking the options the element gives as text
+ * (`variant="outline"`) where the component's call leaves them open.
+ */
+function componentAt(file: string, text: string, at: number): Composed[] {
+  const element = elementAt(text, at)
+  const target = element && componentOf(file, text, element)
+  if (
+    !target ||
+    (target.file === file && target.part === partAt(file, text, at))
+  )
+    return []
+  return (partsOf(target.file).get(target.part) ?? []).map((each) =>
+    each.kind === "recipe"
+      ? { ...each, options: { ...element.attributes, ...each.options } }
+      : each
+  )
+}
+
+/** Each markup file's parts, read once: a component another part draws is read for each. */
+const PARTS = new Map<string, Map<string, Composed[]>>()
+
+/**
+ * Each part of a markup file and what it merges with its caller's `sx`, in the file's order: the
+ * component it hands that `sx` to first, when it is another of the base's, then its own styles.
+ */
 function partsOf(file: string): Map<string, Composed[]> {
+  const read = PARTS.get(file)
+  if (read) return read
+  const parts = new Map<string, Composed[]>()
+  // Before reading it: a component of the same file that another part draws is read from it.
+  PARTS.set(file, parts)
   const text = uncommented(readFileSync(file, "utf8"))
   const aliases = aliasesIn(text)
-  const parts = new Map<string, Composed[]>()
-  for (const match of text.matchAll(OPENERS)) {
-    const open = match.index + match[0].length - 1
-    const args = argumentsAt(text, open)
-    if (!args.some((argument) => CALLER.test(argument))) continue
-    const composed = args
-      .filter((argument) => !CALLER.test(argument))
-      .flatMap((argument) => composedOf(argument, aliases))
-    if (!composed.length) continue
-    const part = partAt(file, text, match.index)
-    if (!part) continue
-    const known = parts.get(part) ?? []
+  const add = (
+    into: Map<string, Composed[]>,
+    at: number,
+    composed: readonly Composed[]
+  ) => {
+    if (!composed.length) return
+    const part = partAt(file, text, at)
+    if (!part) return
+    const known = into.get(part) ?? []
     for (const each of composed)
       if (
         !known.some((other) => JSON.stringify(other) === JSON.stringify(each))
       )
         known.push(each)
-    parts.set(part, known)
+    into.set(part, known)
   }
+  const compositions = [...text.matchAll(OPENERS)].flatMap((match) => {
+    const args = argumentsAt(text, match.index + match[0].length - 1)
+    if (!args.some((argument) => CALLER.test(argument))) return []
+    const own = args
+      .filter((argument) => !CALLER.test(argument))
+      .flatMap((argument) => composedOf(argument, aliases))
+    return [{ at: match.index, own }]
+  })
+  // Each part's own styles first, which a component of the same file reads when another part
+  // draws it; then, for every part, what the component it draws merges ahead of them.
+  for (const { at, own } of compositions) add(parts, at, own)
+  const drawn = new Map<string, Composed[]>()
+  for (const { at, own } of compositions)
+    add(drawn, at, [...componentAt(file, text, at), ...own])
+  // The caller's `sx` handed on whole: the part's style is the component's it is given to.
+  for (const match of text.matchAll(HANDED))
+    if (CALLER.test((match[1] ?? match[2] ?? match[3] ?? "").trim()))
+      add(drawn, match.index, componentAt(file, text, match.index))
+  parts.clear()
+  for (const [part, composed] of withInherited(text, drawn))
+    parts.set(part, composed)
   return parts
 }
 
@@ -390,25 +346,47 @@ type Table = Map<string, Map<string, Counted>>
 /** What a part's style is, merged: without a recipe's options, and with each of them. */
 type Branch = { option?: string; style: StyleObject }
 
-/** A part's conditional properties in one style on one base. */
-function tableOf(composed: readonly Composed[], classify: Classify): Table {
+/**
+ * A handle's style or a recipe's configuration flattened for one style and base, once: the parts
+ * that take on a Button's style read the same one again and again.
+ */
+const FLAT = new Map<string, StyleObject | RecipeConfig>()
+function flattened(each: Composed, classify: Classify, at: string) {
+  const key = `${at}\0${each.kind}\0${each.kind === "handle" ? each.path : each.name}`
+  let flat = FLAT.get(key)
+  if (!flat) {
+    flat =
+      each.kind === "handle"
+        ? flattenHandle(handles.get(each.path)!, classify).styles.reduce(
+            mergeStyles,
+            {}
+          )
+        : (flattenRecipe(recipes.get(each.name)!, classify)
+            .config as RecipeConfig)
+    FLAT.set(key, flat)
+  }
+  return flat
+}
+
+/** A part's conditional properties in one style on one base (`at`, `style/base`). */
+function tableOf(
+  composed: readonly Composed[],
+  classify: Classify,
+  at: string
+): Table {
   // The handles merged in order, every branch; a recipe's options each branch off the style as
   // it is without them.
   let branches: Branch[] = [{ style: {} }]
   for (const each of composed) {
     if (each.kind === "handle") {
-      const own = flattenHandle(
-        handles.get(each.path)!,
-        classify
-      ).styles.reduce(mergeStyles, {})
+      const own = flattened(each, classify, at) as StyleObject
       branches = branches.map((branch) => ({
         ...branch,
         style: mergeStyles(branch.style, own),
       }))
       continue
     }
-    const config = flattenRecipe(recipes.get(each.name)!, classify)
-      .config as RecipeConfig
+    const config = flattened(each, classify, at) as RecipeConfig
     branches = branches.map((branch) => ({
       ...branch,
       style: mergeStyles(branch.style, config.base ?? {}),
@@ -451,39 +429,14 @@ function tableOf(composed: readonly Composed[], classify: Classify): Table {
   return into
 }
 
-/** Whether every style or option `narrow` names is one `wide` names (none named is all of them). */
-const covers = (wide?: string[], narrow?: string[]) =>
-  !wide || (!!narrow && narrow.every((each) => wide.includes(each)))
-
-/**
- * Of a property's condition sets, those no smaller one holds around: where `hover` is listed,
- * `hover + aria-invalid="true"` only says more of the same place, unless it is set in a style or
- * an option the smaller one is not.
- */
-function outermost(conditions: Counted[]): Counted[] {
-  return conditions.filter(
-    (condition) =>
-      !conditions.some(
-        (other) =>
-          other !== condition &&
-          other.set.length < condition.set.length &&
-          other.set.every((text) => condition.set.includes(text)) &&
-          covers(other.styles, condition.styles) &&
-          covers(other.variants, condition.variants)
-      )
-  )
-}
-
-/** A property's conditions, each set once. */
-type Row = [property: string, conditions: Condition[]]
-
 /** A part's table in every style: a condition only some styles set is named with them. */
 function rowsOf(composed: readonly Composed[], base: Base): Row[] {
   const properties = new Map<string, Map<string, Counted>>()
   for (const style of STYLES as readonly string[])
     for (const [property, conditions] of tableOf(
       composed,
-      classifier({ style, base })
+      classifier({ style, base }),
+      `${style}/${base}`
     ))
       for (const [text, condition] of conditions) {
         const known = properties.get(property) ?? new Map<string, Counted>()
@@ -502,26 +455,6 @@ function rowsOf(composed: readonly Composed[], base: Base): Row[] {
       )
     ).map(published),
   ])
-}
-
-/** A condition as the page reads it: its words, its key, and the styles and options that set it. */
-const published = (condition: Counted): Condition => ({
-  text: condition.text,
-  ...(condition.key ? { key: condition.key } : {}),
-  ...(condition.styles ? { styles: condition.styles } : {}),
-  ...(condition.variants ? { variants: condition.variants } : {}),
-})
-
-/** Properties set under the same conditions, one row: a shimmer's dozen are one. */
-function grouped(rows: readonly Row[]): PartConditions["rows"] {
-  const byConditions = new Map<string, PartConditions["rows"][number]>()
-  for (const [property, conditions] of rows) {
-    const key = JSON.stringify(conditions)
-    const known = byConditions.get(key)
-    if (known) known[0].push(property)
-    else byConditions.set(key, [[property], conditions])
-  }
-  return [...byConditions.values()]
 }
 
 /** The components with a page of their own, whose tables another page can point to. */
