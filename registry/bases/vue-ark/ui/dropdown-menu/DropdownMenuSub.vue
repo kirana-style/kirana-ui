@@ -27,14 +27,13 @@ const resolved = computed(() => ({
 </script>
 
 <template>
-  <!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-  <MenuRoot
-    lazy-mount
-    unmount-on-exit
-    loop-focus
-    :positioning="resolved"
-    v-bind="$attrs"
-  >
+  <!--
+    A submenu's content is mounted with its menu's, not when it first opens, so it is there when
+    the submenu opens from the keyboard: Ark UI's menu then highlights the first item at once,
+    where for a content not yet mounted it waits for the next animation frame, which an engine can
+    run late.
+  -->
+  <MenuRoot loop-focus :positioning="resolved" v-bind="$attrs">
     <slot />
   </MenuRoot>
 </template>

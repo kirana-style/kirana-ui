@@ -33,7 +33,11 @@
   }))
 </script>
 
-<!-- Closed, the popup leaves the page, as Base UI's does; Ark keeps it while its exit runs. -->
-<MenuRoot lazyMount unmountOnExit loopFocus positioning={resolved} {...rest}>
+<!--
+  A submenu's content is mounted with its menu's, not when it first opens, so it is there when the
+  submenu opens from the keyboard: Ark UI's menu then highlights the first item at once, where for
+  a content not yet mounted it waits for the next animation frame, which an engine can run late.
+-->
+<MenuRoot loopFocus positioning={resolved} {...rest}>
   {@render children?.()}
 </MenuRoot>

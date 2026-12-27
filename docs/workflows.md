@@ -524,9 +524,13 @@ Svelte and Solid):
   UI (a `div` for a `span`, a `button` for a region), the part renders React's
   through `as-child`; where Ark draws one Base UI does not (Select's root, a
   control's label), it leaves the layout (`display: contents`). A popup or panel
-  leaves the page while closed (`lazy-mount`, `unmount-on-exit`), as Base UI's.
-  A part writes no attribute React's does not (Button writes no `data-variant`,
-  which a message reads to find a ghost bubble).
+  leaves the page while closed (`lazy-mount`, `unmount-on-exit`), as Base UI's,
+  but for a submenu's: it is mounted with its menu's, hidden while closed, and
+  takes the focus as it opens and gives it back as it closes (`submenu-focus.ts`
+  on Vue and Svelte, the sub content's own on Solid), where Ark's menu moves the
+  focus on the next animation frame. A part writes no attribute React's does
+  not (Button writes no `data-variant`, which a message reads to find a ghost
+  bubble).
 - **A right-to-left demo gives Ark its locale.** Ark's parts write `dir` from
   the locale, where Base UI's write none, so a demo's `dir="rtl"` container alone
   is overridden: it wraps its content in `DirectionProvider :locale`, which

@@ -3,12 +3,18 @@
   import type { ClassValue } from "svelte/elements"
   import { getContext } from "svelte"
   import type { Snippet } from "svelte"
-  import { Portal, MenuContent, MenuPositioner } from "@ark-ui/svelte"
+  import {
+    Portal,
+    MenuContent,
+    MenuPositioner,
+    useMenuContext,
+  } from "@ark-ui/svelte"
 
   import { dropdownMenu } from "../../../../styles/dropdown-menu.styles"
   import { menuPositioner, menuSurface } from "../../../../styles/menu.styles"
   import { popupMotion } from "../../../../styles/overlay.styles"
   import { PLACEMENT } from "./placement"
+  import { followSubmenuFocus } from "./submenu-focus"
 
   let {
     side = "inline-end",
@@ -44,6 +50,14 @@
     if (placement)
       Object.assign(placement, { side, sideOffset, align, alignOffset })
   })
+
+  // It takes the focus as it opens and gives it back as it closes, in that same task
+  // (`submenu-focus.ts`).
+  const menu = useMenuContext()
+  let content = $state<HTMLElement | null>(null)
+  $effect(() => {
+    if (content) return followSubmenuFocus(content, () => menu().open)
+  })
 </script>
 
 <Portal>
@@ -51,6 +65,7 @@
     <MenuContent
       data-slot="dropdown-menu-sub-content"
       {...rest}
+      bind:ref={content}
       sx={[popupMotion, menuSurface, dropdownMenu.subContent, className as Sx]}
     >
       {@render children?.()}
