@@ -20,6 +20,7 @@ import { join } from "node:path"
 
 import {
   FRAMEWORKS,
+  RUNNERS,
   TEMPLATES,
   TEMPLATE_LABELS,
 } from "../packages/create/src/catalog"
@@ -305,19 +306,66 @@ export type Outcome = {
   screenshot?: string | undefined
 }
 
+/**
+ * An entry's parts as typed: the combination and its three values, the skeleton it names (empty
+ * when it names none), and the icon library and runner, which end the entry in either order
+ * whether a skeleton is named or not (`react-kirana-nova/hugeicons`). What is neither is in
+ * `unknown`. `install-smoke.ts` reads an entry with it too.
+ */
+export function entryParts(name: string) {
+  const [head = "", ...rest] = name.split("/")
+  const [combination = "", named = ""] = head.split("@")
+  const [framework = "", base = "", style = ""] = combination.split("-")
+  const icons = rest.find((value) =>
+    (ICON_LIBRARIES as readonly string[]).includes(value)
+  )
+  const runner = rest.find((value) =>
+    (RUNNERS as readonly string[]).includes(value)
+  ) as Runner | undefined
+  return {
+    combination,
+    framework,
+    base,
+    style,
+    named,
+    icons,
+    runner,
+    unknown: rest.filter((value) => value !== icons && value !== runner),
+  }
+}
+
+/**
+ * The skeleton an entry that names none installs: its framework's first template, a single app,
+ * linted by ESLint.
+ */
+export const defaultSkeleton = (framework: Framework) =>
+  skeletonId({
+    template: TEMPLATES[framework][0],
+    monorepo: "none",
+    tooling: "eslint",
+  })
+
 /** The option values an entry asked for, by option. */
 function optionsOf(name: string): Record<string, string> {
-  const [combination = "", rest = ""] = name.split("@")
-  const [framework, base, style] = combination.split("-")
-  const [skeleton = "", icons = "", runner = ""] = rest.split("/")
-  const [template, monorepo, tooling] = skeleton.split("--")
+  const {
+    framework,
+    base,
+    style,
+    named,
+    icons = "",
+    runner = "",
+  } = entryParts(name)
+  const skeleton =
+    named ||
+    (framework in TEMPLATES ? defaultSkeleton(framework as Framework) : "")
+  const [template = "", monorepo = "", tooling = ""] = skeleton.split("--")
   return {
-    framework: framework!,
+    framework,
     base: `${framework}/${base}`,
-    style: style!,
-    template: template!,
-    monorepo: monorepo!,
-    tooling: tooling!,
+    style,
+    template,
+    monorepo,
+    tooling,
     icons,
     runner,
   }

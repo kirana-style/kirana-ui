@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test"
 
-import { groupOf, groups, reasonOf } from "./install-matrix"
+import { entryParts, groupOf, groups, reasonOf } from "./install-matrix"
 
 it("groups the matrix by template, each named for a person", () => {
   expect(
@@ -14,6 +14,29 @@ it("groups the matrix by template, each named for a person", () => {
     { id: "nuxt", label: "Vue · Nuxt, 1 entry" },
   ])
   expect(groupOf("vue-reka-luma@nuxt--turbo--biome/phosphor/bun")).toBe("nuxt")
+})
+
+it("reads an entry's icons and runner whether it names a skeleton or not", () => {
+  expect(entryParts("react-kirana-nova/hugeicons")).toMatchObject({
+    combination: "react-kirana-nova",
+    style: "nova",
+    named: "",
+    icons: "hugeicons",
+    runner: undefined,
+    unknown: [],
+  })
+  expect(entryParts("vue-reka-luma@nuxt--turbo--biome/bun")).toMatchObject({
+    named: "nuxt--turbo--biome",
+    icons: undefined,
+    runner: "bun",
+  })
+  expect(entryParts("react-base-nova/pnpm/lucide/nope")).toMatchObject({
+    icons: "lucide",
+    runner: "pnpm",
+    unknown: ["nope"],
+  })
+  // An entry that names no skeleton is in its framework's first template's group.
+  expect(groupOf("react-kirana-nova/hugeicons")).toBe("vite-react")
 })
 
 it("says why a command failed, and whether running it again helps", () => {

@@ -52,13 +52,8 @@ import { join, relative } from "node:path"
 import { gzipSync } from "node:zlib"
 
 import { APPS } from "../packages/create/src/apps/index"
-import {
-  PROJECT,
-  RUNNERS,
-  TEMPLATES,
-  WORKSPACE,
-} from "../packages/create/src/catalog"
-import type { Framework, Runner } from "../packages/create/src/catalog"
+import { PROJECT, TEMPLATES, WORKSPACE } from "../packages/create/src/catalog"
+import type { Framework } from "../packages/create/src/catalog"
 import {
   parseSkeletonId,
   runnersFor,
@@ -72,11 +67,12 @@ import {
   templateReference,
 } from "../packages/create/src/commands"
 import { CHECKS } from "../packages/create/src/guide"
-import { ICON_LIBRARIES } from "../registry/core/config"
 import { encodePreset, readDesignSystem } from "../registry/core/preset"
 import { ENFORCED, audit, choicesAsAsked, report } from "./install-audit"
 import type { Finding } from "./install-audit"
 import {
+  defaultSkeleton,
+  entryParts,
   filtered,
   groupOf,
   matrix,
@@ -587,36 +583,18 @@ function selected(argv: string[]): string[] {
  * which end the entry whether a skeleton is named or not (`react-kirana-nova/hugeicons`).
  */
 function parse(asked: string) {
-  const [head = "", ...options] = asked.split("/")
-  const [combination = "", named] = head.split("@")
-  const [framework, base, style] = combination.split("-") as [
-    Framework,
-    string,
-    string,
-  ]
+  const parts = entryParts(asked)
+  const { combination, base, style, named, icons, runner, unknown } = parts
+  const framework = parts.framework as Framework
   if (!(framework in TEMPLATES) || !base || !style) {
     console.error(`install: not a combination: ${asked}`)
     process.exit(2)
   }
-  const skeleton = parseSkeletonId(
-    named ||
-      skeletonId({
-        template: TEMPLATES[framework][0],
-        monorepo: "none",
-        tooling: "eslint",
-      })
-  )
+  const skeleton = parseSkeletonId(named || defaultSkeleton(framework))
   if (!skeleton || skeleton.framework !== framework) {
     console.error(`install: not a skeleton for ${framework}: ${named}`)
     process.exit(2)
   }
-  const icons = options.find((value) =>
-    (ICON_LIBRARIES as readonly string[]).includes(value)
-  )
-  const runner = options.find((value) =>
-    (RUNNERS as readonly string[]).includes(value)
-  ) as Runner | undefined
-  const unknown = options.filter((value) => value !== icons && value !== runner)
   if (unknown.length) {
     console.error(
       `install: neither an icon library nor a runner: ${unknown.join(", ")}`
