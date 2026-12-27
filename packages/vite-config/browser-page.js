@@ -14,8 +14,15 @@ export function watchPage() {
   const restore = snapshot()
   const errors = []
   const onError = (event) => {
-    // A resize notice the browser put off to the next frame, which every engine reports as an
-    // error event: not the page failing.
+    // "ResizeObserver loop completed with undelivered notifications": a size report the browser
+    // put off to the next frame, which every engine reports as an error event, not the page
+    // failing. These pages raise it through what they are built on. ui-sdk's scroll area, mounted
+    // during an animation frame, first measures its overflow in its viewport's observer, and so
+    // shows its scrollbar, which another of its observers watches, inside that report. TanStack
+    // Virtual, holding a list at its end, writes the list's new height inside its rows' report,
+    // which resizes the message scroller's content around the list. And WebKit lays out a
+    // message scroller's `content-visibility: auto` items afresh when the scroller's observer
+    // reads the content, so the size it has just reported changes.
     if (/ResizeObserver loop/.test(event.message)) return
     errors.push(String(event.error ?? event.message))
   }
