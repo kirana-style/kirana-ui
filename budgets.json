@@ -108,16 +108,16 @@
     "measured": 554
   },
   "registry.bytes": {
-    "budget": 125000,
+    "budget": 128000,
     "unit": "KB",
-    "why": "The registry's JSON, total, the site's and shadcn/ui's export: it grows with items × combinations (every style and base of every framework; the shadcn/ui export for React's combinations alone). The Workers limit a file's size and the number of files (`registry.largest`, `registry.files`, `shadcn.files`), not their total: this budget catches a change that multiplies the output unexpectedly.",
-    "measured": 120850.3
+    "why": "The registry's files the site serves under /r, each docs demo's code apart (`demos.bytes`): every item in Kirana's format and its index, the A2UI catalog and the project skeletons (`r/templates`), with shadcn/ui's export (`apps/shadcn-export`), raw. The builder writes the JSON compact (`json` in `packages/builder/src/cli.ts`). It grows with items × combinations: each item's style modules are flattened for every style and base, and the export writes every item for each of React's 32 combinations, so a style added costs about 10.9 MB (2.8 MB of builds, 8.1 MB of the export) and a React base about 20 MB (16 MB of it the export). The budget is less than one style above the measure, so a change that multiplies the output fails it, while items added one by one have some 9.7 MB of room. The Workers limit a file's size and the number of files (`registry.largest`, `registry.files`, `shadcn.files`), not their total.",
+    "measured": 118276.1
   },
   "registry.largest": {
     "budget": 25600,
     "unit": "KB",
     "why": "The largest registry file, the site's or shadcn/ui's export: a Worker serves no static file over 25 MiB.",
-    "measured": 2020
+    "measured": 1989.6
   },
   "demos.bytes": {
     "budget": 2060,
@@ -195,6 +195,6 @@
     "budget": 46,
     "unit": "KB",
     "why": "The design system's item, `kirana`, gzip: the tokens, axes, palettes and the root that puts them on `<html>`, with every style's and base's builds, and each colour axis built per value so a project installs its own design's colours alone.",
-    "measured": 31.3
+    "measured": 30.7
   }
 }

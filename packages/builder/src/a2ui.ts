@@ -272,8 +272,9 @@ export function writeA2ui(out: string) {
     [join(folder, "manifest.json"), a2uiManifest()],
     [join(folder, "catalog.json"), a2uiCatalog()],
   ]
+  // Compact, as the builder writes every file (`json` in `cli.ts`): a reader parses it.
   for (const [path, value] of files)
-    writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
+    writeFileSync(path, `${JSON.stringify(value)}\n`)
   return {
     files: files.map(([path]) => path),
     components: A2UI_COMPONENTS.length,

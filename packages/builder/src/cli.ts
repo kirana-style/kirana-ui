@@ -18,6 +18,8 @@
  *   preset;
  * - for A2UI, the components an agent may compose a screen from (`registry/a2ui/manifest.ts`):
  *   `<out>/a2ui/manifest.json` and the A2UI v1.0 catalog `<out>/a2ui/catalog.json` (`a2ui.ts`).
+ *
+ * Every file is compact JSON (`json`).
  */
 import { shipped as asShipped } from "./comments"
 import { spawnSync } from "node:child_process"
@@ -89,6 +91,13 @@ const { values } = parseArgs({
     "skip-check": { type: "boolean", default: false },
   },
 })
+
+/**
+ * A JSON file as the builder writes it: compact, one line and a newline. Every reader parses it
+ * (`kirana-style ui` and its MCP server, shadcn/ui's CLI, the site and its docs), so indentation
+ * would only add bytes: some 3.7 MB of the registry's, most of them in shadcn/ui's export.
+ */
+const json = (value: unknown) => `${JSON.stringify(value)}\n`
 
 /**
  * The style modules each combination installs: those its items' files name, and the style modules
@@ -328,14 +337,8 @@ const own = buildKiranaRegistry(
 problems.push(...own.problems)
 mkdirSync(values.out!, { recursive: true })
 for (const item of own.items)
-  writeFileSync(
-    join(values.out!, `${item.name}.json`),
-    `${JSON.stringify(item, null, 2)}\n`
-  )
-writeFileSync(
-  join(values.out!, "index.json"),
-  `${JSON.stringify(own.index, null, 2)}\n`
-)
+  writeFileSync(join(values.out!, `${item.name}.json`), json(item))
+writeFileSync(join(values.out!, "index.json"), json(own.index))
 problems.push(
   ...checkKiranaItems([
     ["index", own.index],
@@ -403,15 +406,9 @@ for (const combination of COMBINATIONS) {
   const folder = join(shadcnOut, combination.id)
   mkdirSync(folder, { recursive: true })
   for (const item of built.items) {
-    writeFileSync(
-      join(folder, `${item.name}.json`),
-      `${JSON.stringify(item, null, 2)}\n`
-    )
+    writeFileSync(join(folder, `${item.name}.json`), json(item))
   }
-  writeFileSync(
-    join(folder, "registry.json"),
-    `${JSON.stringify(built.index, null, 2)}\n`
-  )
+  writeFileSync(join(folder, "registry.json"), json(built.index))
   index.combinations.push({
     id: combination.id,
     framework: combination.framework,
@@ -420,10 +417,7 @@ for (const combination of COMBINATIONS) {
     items: built.items.map((item) => item.name),
   })
 }
-writeFileSync(
-  join(shadcnOut, "index.json"),
-  `${JSON.stringify(index, null, 2)}\n`
-)
+writeFileSync(join(shadcnOut, "index.json"), json(index))
 
 // Each docs demo's code, for every framework and base that has it.
 const markdownIn = (folder: string): string[] =>
@@ -464,16 +458,10 @@ for (const item of demos) {
     }
   }
   if (Object.keys(parts).length)
-    writeFileSync(
-      join(values.out!, "demos", `${item}.parts.json`),
-      `${JSON.stringify(parts)}\n`
-    )
+    writeFileSync(join(values.out!, "demos", `${item}.parts.json`), json(parts))
   // A block previewed in the docs shows its own code on its page.
   if (Object.keys(code).length === 0) continue
-  writeFileSync(
-    join(values.out!, "demos", `${item}.json`),
-    `${JSON.stringify(code)}\n`
-  )
+  writeFileSync(join(values.out!, "demos", `${item}.json`), json(code))
   demoCount += 1
 }
 
