@@ -102,8 +102,9 @@ already reads.
 
 The registry's own style modules are written with these names. When a component is installed
 for your design, the installer writes each style out for your one base and one design, so the
-installed `*.styles.ts` holds its states as strings and its sizes as values. Leave those as
-they are; in what you write, use the names and the scales.
+installed `*.styles.ts` holds its states as strings and its lengths as values; its text sizes
+stay on the type scale (`fontSize.sm`), which your theme rescales. Leave those as they are; in
+what you write, use the names and the scales.
 
 ## Find the line behind a rule
 

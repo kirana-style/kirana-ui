@@ -16,6 +16,7 @@ import { ctx, menuCtx } from "../core/context"
 import {
   blur,
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   letterSpacing,
@@ -294,7 +295,7 @@ export const menuSeparator = css({
 export const menuShortcut = css({
   marginInlineStart: "auto",
   // Mira's `text-[0.625rem]` makes `cn` drop `text-xs`, and the line height is inherited.
-  fontSize: { base: fontSize.xs, [mira]: "0.625rem" },
+  fontSize: { base: fontSize.xs, [mira]: fontSizeOf("0.625rem") },
   lineHeight: { base: lineHeight.xs, [mira]: "inherit" },
   letterSpacing: letterSpacing.widest,
   color: {

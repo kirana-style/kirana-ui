@@ -5,10 +5,10 @@
 ```mermaid
 flowchart TD
     subgraph L1["Scales (registry/core/scales.ts)"]
-        A["plain constants and @kirana-style/preset-scales<br/>space[4] · fontSize.sm · breakpoint.md<br/><i>inlined, emit no CSS</i>"]
+        A["plain constants and @kirana-style/preset-scales<br/>space[4] · lineHeight.sm · breakpoint.md<br/><i>inlined, emit no CSS</i>"]
     end
     subgraph L2["Design tokens (registry/core/tokens.ts, the colour axes' modules, root.ts)"]
-        B["defineTokens(…, { variable: true })<br/>theme · alpha · surface · radius · font"]
+        B["defineTokens(…, { variable: true })<br/>theme · alpha · surface · radius · font · fontSize"]
         C["light-dark() values, reassigned per axis on &lt;html&gt;<br/><i>color-scheme picks the half</i>"]
     end
     subgraph L3["Conditions (registry/core/axes.ts, states.ts, context.ts)"]
@@ -68,6 +68,20 @@ The rule that falls out:
 Spacing, blur and shadows re-export `@kirana-style/preset-scales`, the Tailwind-compatible
 scale package generated from Tailwind's own `theme.css`. `scales.ts` keeps this design
 system's own values beside them (rounded line-height ratios, shadcn's `3xl` breakpoint).
+
+The text sizes are the one scale that is variable. A family with a smaller x-height than
+Inter's reads smaller at the same size, and a project must be able to answer that with one
+value rather than by editing every installed module. So `fontSize` is a group of variable
+tokens in `tokens.ts`, each of Tailwind's steps a `calc()` over `font.scale`
+(`calc(0.875rem * var(--…))`), and `scales.ts` re-exports it where the styles have always
+read it; a size between the steps is `fontSizeOf("0.8rem")`, the same product written in
+place. At the default scale of 1 every size computes to the constant it replaces, so the
+components still measure as shadcn/ui's. A theme of `font` (a project's `lib/brand.ts` on
+`<body>`) or an assignment of `font.scale` on a section declares the steps again there, as
+it does the corners derived from `radiusBase`, and every text inside follows. Line heights
+stay constants: they are ratios, and follow the size. The cost is a dozen declarations on
+`:root` and a `var()` in each font-size atom; the alternative, a `calc()` written into every
+atom, read worse in an installed module and weighed more.
 
 ### Semantic tokens come in three groups
 

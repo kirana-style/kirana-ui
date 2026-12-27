@@ -12,6 +12,7 @@ import { css, select } from "@kirana-style/core"
 import { axes } from "../core/axes"
 import {
   fontSize,
+  fontSizeOf,
   fontWeight,
   lineHeight,
   space,
@@ -71,7 +72,7 @@ export const kbd = {
     },
     // `font-sans`: the design's body face.
     fontFamily: font.sans,
-    fontSize: { base: fontSize.xs, [mira]: "0.625rem" },
+    fontSize: { base: fontSize.xs, [mira]: fontSizeOf("0.625rem") },
     // `text-xs`'s line height; Mira's `text-[0.625rem]` sets none.
     lineHeight: {
       [nova]: lineHeight.xs,

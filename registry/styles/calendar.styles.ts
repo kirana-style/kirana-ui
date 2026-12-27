@@ -16,6 +16,7 @@ import { calendarCtx } from "../core/context"
 import {
   breakpoint,
   fontSize,
+  fontSizeOf,
   fontWeight,
   letterSpacing,
   lineHeight,
@@ -295,7 +296,7 @@ export const calendar = {
   weekday: css({
     flex: "1 1 0%",
     borderRadius: calendarCtx.cellRadius,
-    fontSize: "0.8rem",
+    fontSize: fontSizeOf("0.8rem"),
     fontWeight: fontWeight.normal,
     color: theme.mutedForeground,
     userSelect: "none",
@@ -303,7 +304,7 @@ export const calendar = {
   week: css({ marginTop: space[2], display: "flex", width: "100%" }),
   weekNumberHeader: css({ width: calendarCtx.cellSize, userSelect: "none" }),
   weekNumber: css({
-    fontSize: "0.8rem",
+    fontSize: fontSizeOf("0.8rem"),
     color: theme.mutedForeground,
     userSelect: "none",
   }),

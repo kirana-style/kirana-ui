@@ -56,6 +56,7 @@ and at-rules nest **inside a property value**. Only pseudo-_elements_ and
 | `rounded-l-md`, `rounded-r-md`       | the logical corners: `borderStartStartRadius` and `borderEndStartRadius`, `borderStartEndRadius` and `borderEndEndRadius`            |
 | `border-l`, `border-l-0`             | `borderInlineStartWidth`: a joined group's shared border and outer corners follow the page's direction                               |
 | `text-sm`                            | `fontSize: fontSize.sm` **and** `lineHeight: lineHeight.sm`                                                                          |
+| `text-[0.8rem]`                      | `fontSize: fontSizeOf("0.8rem")`: a size between the steps, on the type scale like them, never the bare length                       |
 | `p-4 md:p-6 lg:p-12`                 | `padding: { base: space[4], [breakpoint.md]: space[6], [breakpoint.lg]: space[12] }`                                                 |
 | `dark:bg-card`                       | nothing — the token is `light-dark()`; if structural, a `surface.*` token                                                            |
 | `bg-muted dark:bg-background` once   | `` `light-dark(${theme.muted}, ${theme.background})` `` inline, or a `surface.*` token if it repeats                                 |

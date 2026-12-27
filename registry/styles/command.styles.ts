@@ -19,6 +19,7 @@ import { axes } from "../core/axes"
 import { ctx } from "../core/context"
 import {
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   letterSpacing,
@@ -295,7 +296,7 @@ export const command = {
   // cn-command-shortcut, cn-command-shortcut-aria: in the row's colour while it is highlighted.
   shortcut: css({
     marginInlineStart: "auto",
-    fontSize: { base: fontSize.xs, [mira]: "0.625rem" },
+    fontSize: { base: fontSize.xs, [mira]: fontSizeOf("0.625rem") },
     lineHeight: { base: lineHeight.xs, [mira]: "inherit" },
     letterSpacing: letterSpacing.widest,
     color: {
