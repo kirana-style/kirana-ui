@@ -24,6 +24,15 @@ import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
 
 import { FRAMEWORK_BASES, ITEMS } from "../../../packages/builder/src/items.ts"
 
+import {
+  loadStyleConditions,
+  plainStyleConditions,
+  withStyleConditions,
+} from "./style-conditions-data.ts"
+
+/** Each component's conditional properties, per framework and base (`style-conditions.ts`). */
+const STYLE_CONDITIONS = loadStyleConditions()
+
 /** The variant an embed that names no combination is shown on: the one a reader who has chosen nothing is. */
 const DEFAULT_VARIANT = defaultOf(VARIANTS.map(({ id }) => id))!
 
@@ -213,16 +222,19 @@ await generate({
   check: process.argv.includes("--check"),
   variants: VARIANTS,
   defaultVariant: defaultOf,
-  // A component's shared samples and its props, as each framework writes them.
+  // A component's shared samples and its props, as each framework writes them, and its
+  // conditional properties on that framework and base after its API reference.
   rewrite: (page, variant, href) => {
     const item = /^\/docs\/(?:components|utils)\/([^/]+)$/.exec(href)?.[1]
-    return item
-      ? inFramework(
-          page,
-          variant.split("/")[0] as Framework,
-          partsOf(variant, item)
-        )
-      : page
+    if (!item) return page
+    const own = inFramework(
+      page,
+      variant.split("/")[0] as Framework,
+      partsOf(variant, item)
+    )
+    return href.startsWith("/docs/components/")
+      ? withStyleConditions(own, STYLE_CONDITIONS[item]?.[variant])
+      : own
   },
   checkVariants: (href, variants) => {
     const component = /^\/docs\/components\/([^/]+)$/.exec(href)?.[1]
@@ -250,6 +262,8 @@ await generate({
         .filter((page) => variant !== "new" || page.new)
         .map((page) => `- [${page.title}](/docs/components/${page.name})`)
         .join("\n"),
+    // A component's conditional properties, a table per part.
+    "style-conditions": plainStyleConditions,
     // A component's props, as a table.
     props: ({ rows = "" }) => {
       const list = JSON.parse(decodeURIComponent(rows)) as string[][]

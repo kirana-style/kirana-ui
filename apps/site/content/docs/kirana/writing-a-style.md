@@ -50,7 +50,7 @@ it beside the registry's version.
 
 ## Change one use
 
-A caller's `sx` is merged after the component's own, property by property:
+A caller's `sx` is merged after the component's own, entry by entry:
 
 ```tsx
 const wide = css({ width: "100%" })
@@ -58,8 +58,27 @@ const wide = css({ width: "100%" })
 <Button sx={wide}>Continue</Button>
 ```
 
-A component's state values survive a plain override. To change a state, write it
-under the same condition: `{ base: …, ":hover": … }`.
+A plain value replaces the value a component sets without a condition. The values
+it sets under a condition (a state, an attribute, a breakpoint, the colour mode)
+stay, and apply while their condition holds. What you write depends on what you
+want:
+
+| You want                                  | Write in `sx`                               |
+| ----------------------------------------- | ------------------------------------------- |
+| Your value, and the component's in states | `backgroundColor: x`                        |
+| Your value in one of its states too       | `backgroundColor: { base: x, ":hover": y }` |
+| Your value whatever its state             | `backgroundColor: { "*": null, base: x }`   |
+
+`"*": null` drops every entry of the component's for that property before yours
+apply. Which properties a part sets under a condition, and which conditions, is
+listed on each component's page, part by part, under **Overriding styles**
+([Button's](/docs/components/button#overriding-styles)), for your framework,
+library and style.
+
+Where a component sets a property only under conditions and you give it a plain
+value, `kirana-style check` says so at your `sx`: Kirana's
+[`conditional-entry-kept`](https://kirana.style/docs/tooling/diagnostics#conditional-entry-kept)
+info names the property and the conditions your value does not reach.
 
 ## States
 
