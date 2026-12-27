@@ -1,10 +1,10 @@
 /**
  * The colour axes from shadcn/ui's `apps/v4/registry/themes.ts`, two modules per axis in
  * `registry/core/`: its values as `light-dark()` pairs, plain data the site's pickers and the tests
- * read too (`base-color-palette.ts`, `theme-palette.ts`, `chart-color-palette.ts`), and the root's
- * entries that reassign the tokens it owns under each value's attribute on `<html>`
+ * read too (`base-color-palette.ts`, `theme-palette.ts`, `chart-color-palette.ts`), and each value's
+ * colours under its attribute on `<html>`, the `when` the axis's tokens are declared with
  * (`base-colors.ts`, `themes.ts`, `chart-colors.ts`); and `neutral.ts`, the default design's
- * colours the tokens are declared with. The modules are written by the builder's
+ * colours the tokens are declared with, by axis. The modules are written by the builder's
  * `palette-modules.ts`, which also writes both for one value at a time for the `kirana` item, so a
  * project installs its own design's colours only.
  *
@@ -128,9 +128,9 @@ writeFileSync(
   join(ROOT, "registry/core/neutral.ts"),
   neutralModule(
     {
-      ...palettes.baseColor.neutral,
-      ...palettes.theme.neutral,
-      ...palettes.chartColor.neutral,
+      baseColor: palettes.baseColor.neutral!,
+      theme: palettes.theme.neutral!,
+      chartColor: palettes.chartColor.neutral!,
     },
     commit
   )

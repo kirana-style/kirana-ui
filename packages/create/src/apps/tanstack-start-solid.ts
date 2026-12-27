@@ -40,7 +40,6 @@ import type { JSX } from "solid-js"
 import { HydrationScript } from "solid-js/web"
 
 import { home } from "../components/home.styles"
-import { brand } from "../lib/brand"
 import { MODE_SCRIPT } from "../lib/theme"
 
 export const Route = createRootRoute({
@@ -89,8 +88,7 @@ function RootDocument(props: { children: JSX.Element }) {
         {/* eslint-disable-next-line solid/no-innerhtml */}
         <script innerHTML={MODE_SCRIPT} />
       </head>
-      {/* The project's own theme (lib/brand.ts), over the design's values on <html>. */}
-      <body sx={brand}>
+      <body>
         <HeadContent />
         {props.children}
         <Scripts />

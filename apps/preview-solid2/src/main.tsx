@@ -10,7 +10,6 @@ import { IconLibraryContext as KiranaIconLibraryContext } from "@workspace/regis
 import { LanguageContext } from "@workspace/registry/bases/solid-uisdk/components/language-selector.tsx"
 import { IconLibraryContext } from "@workspace/registry/bases/solid-uisdk/ui/icon-placeholder.tsx"
 import { axes } from "@workspace/registry/core/axes.ts"
-import { root } from "@workspace/registry/core/root.ts"
 import { space } from "@workspace/registry/core/scales.ts"
 import { page } from "@workspace/registry/styles/page.styles.ts"
 import { render } from "@solidjs/web"
@@ -20,10 +19,10 @@ import type { Component } from "solid-js"
 import { Charts } from "./charts"
 import { design, followDesign } from "./design"
 
-// The design system lives on `<html>`: its tokens (`root`), the anchor the styles read the visual
-// style through, the colour scheme, and the attributes the design names.
+// The design system lives on `<html>`: the anchor the styles read the visual style through, the
+// colour scheme, and the attributes the design names, under which the tokens take its values.
 document.documentElement.className =
-  props(root, axes.anchor, page.document).class ?? ""
+  props(axes.anchor, page.document).class ?? ""
 document.body.className = props(page.body).class ?? ""
 // The design: its families loaded when it names them, and followed as the framing page changes it.
 followDesign()

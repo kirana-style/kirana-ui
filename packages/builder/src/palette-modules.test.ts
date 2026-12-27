@@ -29,36 +29,40 @@ describe("the colour axes' modules", () => {
         spec
       )
       expect(again).toEqual({ palette, commit })
-      // The entries module as committed is the writer's, formatted.
+      // The values module as committed is the writer's, formatted.
       expect(squash(axisModule(spec, palette, commit))).toBe(
         squash(module(spec.file))
       )
     }
   })
 
-  it("build one value with its colours and entries alone", () => {
+  it("build one value with its colours and its values alone", () => {
     const { palette, commit } = readPaletteModule(
       module(THEME!.paletteFile),
       THEME!
     )
     const data = paletteModule(THEME!, palette, commit, "cyan")
-    const entries = axisModule(THEME!, palette, commit, "cyan")
+    const values = axisModule(THEME!, palette, commit, "cyan")
     expect(Object.keys(readPaletteModule(data, THEME!).palette)).toEqual([
       "cyan",
     ])
-    expect(entries).toContain(`'[data-theme="cyan"]'`)
-    expect(entries).not.toMatch(/data-theme="(?!cyan)/)
+    expect(values).toContain(`'[data-theme="cyan"]': themeColors.cyan`)
+    expect(values).not.toMatch(/data-theme="(?!cyan)/)
+    // As a project installs it: the colours written in, no palette module.
+    const installed = axisModule(THEME!, palette, commit, "cyan", true)
+    expect(installed).not.toContain(`from "./theme-palette"`)
+    expect(installed).toContain("const themeColors = {\n  cyan: {")
   })
 
-  it("build the default with no entries but the menu accent's, which every design keeps", () => {
+  it("build the default with no values, the tokens' own", () => {
     const { palette, commit } = readPaletteModule(
       module(BASE!.paletteFile),
       BASE!
     )
-    const build = axisModule(BASE!, palette, commit, "neutral")
+    const build = axisModule(BASE!, palette, commit, "neutral", true)
     expect(build).not.toContain("data-base-color=")
-    expect(build).not.toContain(`from "./base-color-palette"`)
-    expect(build.match(/data-menu-accent="bold"/g)).toHaveLength(2)
+    expect(build).not.toContain("import ")
+    expect(build).toContain("export const baseColorWhen = {}")
   })
 
   it("build a value with no palette (the codec's gray) as the default", () => {

@@ -20,16 +20,17 @@ export async function loadNames(registry: string): Promise<Names> {
     relations: new Map(),
   }
 
+  // An export may join several groups in one object (`theme`, `font`): each group its members
+  // come from is written as that export.
   for (const module of ["tokens", "context"] as const satisfies CoreModule[]) {
     const exports = await evaluate(join(registry, "core", `${module}.ts`))
     for (const [name, value] of Object.entries(exports)) {
       if (!isObject(value)) continue
-      const first = Object.values(value).find(
-        (member) => typeof member === "string"
-      )
-      const marker = typeof first === "string" ? only(first) : undefined
-      if (marker?.kind === "token")
-        names.tokens.set(marker.group, { module, name })
+      for (const member of Object.values(value)) {
+        const marker = typeof member === "string" ? only(member) : undefined
+        if (marker?.kind === "token" && !names.tokens.has(marker.group))
+          names.tokens.set(marker.group, { module, name })
+      }
     }
   }
 

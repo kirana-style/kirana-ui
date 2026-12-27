@@ -36,7 +36,7 @@ import {
 import type { Imported } from "./design-system"
 import type { Base } from "./flatten"
 import type { Combination, Framework, Item } from "./items"
-import { COMBINATIONS, ITEMS, installedPath } from "./items"
+import { COMBINATIONS, ITEMS, PROJECT_FILES, installedPath } from "./items"
 import { COLOR_AXES, axisModule, readPaletteModule } from "./palette-modules"
 import type { BuiltFile, Versions } from "./registry"
 import { dependenciesOf, ownersOf, rewriteImports, sourcesOf } from "./registry"
@@ -44,12 +44,16 @@ import { dependenciesOf, ownersOf, rewriteImports, sourcesOf } from "./registry"
 export const KIRANA_ITEM = "https://kirana.style/schema/registry-item.json"
 export const KIRANA_INDEX = "https://kirana.style/schema/registry-index.json"
 
-/** How a project installs a file: under its alias for `type`, at `path`. */
+/**
+ * How a project installs a file: under its alias for `type`, at `path`; `owner: "project"` for one
+ * the project owns once written (`PROJECT_FILES`).
+ */
 export type KiranaFile = {
   path: string
   type: "ui" | "lib" | "component"
   content: string
   hash: string
+  owner?: "project"
 }
 
 type Packages = Record<string, string>
@@ -186,6 +190,11 @@ function designSystemFiles(
         ? { ...file, content: config }
         : (colours.all.get(file.source) ?? file)
     )
+  // The project's own theme is written once and then left to the project.
+  const placed = (file: BuiltFile): KiranaFile =>
+    file.source in PROJECT_FILES
+      ? { ...kiranaFile(file), owner: "project" }
+      : kiranaFile(file)
   const styles = shared.filter((file) => ALL_DESIGNS_ONLY.has(file.source))
   const whole = styles.find((file) => file.source === "core/kirana.ts")
   if (!whole) throw new Error("the design system has no core/kirana.ts")
@@ -215,7 +224,7 @@ function designSystemFiles(
   }
   return {
     item: {
-      files: files.map(kiranaFile),
+      files: files.map(placed),
       styles: styles.map(kiranaFile),
       flattened: { axis: "style", builds, axes: colours.builds },
     },
@@ -391,11 +400,13 @@ export function buildKiranaRegistry(
 ) {
   const problems: string[] = []
   const read = (combination: Combination, source: string): BuiltFile => {
-    // As it ships: without the comments written for whoever maintains the registry.
+    // As it ships: without the comments written for whoever maintains the registry. A file the
+    // project owns keeps them, since they are written for the project, which edits it.
+    const text = readFileSync(join(registry, source), "utf8")
     const content = rewriteImports(
       registry,
       source,
-      shipped(source, readFileSync(join(registry, source), "utf8"), problems),
+      source in PROJECT_FILES ? text : shipped(source, text, problems),
       combination,
       "@/registry"
     )

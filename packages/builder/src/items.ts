@@ -303,7 +303,7 @@ const ALL_ITEMS: Item[] = [
     type: "registry:lib",
     title: "Kirana design system",
     description:
-      "The design system's tokens, axes and scales, and the Kirana configuration a project spreads.",
+      "The design system's tokens, axes and scales, the Kirana configuration a project spreads, and a theme of the project's own to start from.",
     files: () => [
       "core/attributes.ts",
       "core/axes.ts",
@@ -322,6 +322,7 @@ const ALL_ITEMS: Item[] = [
       "core/themes.ts",
       "core/tokens.ts",
       "core/document.ts",
+      "core/brand.ts",
       "styles/reset.css",
     ],
     // How `kirana-style ui init` wires it into a project.
@@ -1239,11 +1240,24 @@ const ALL_ITEMS: Item[] = [
 export const ITEMS: Item[] = ALL_ITEMS.map(gated)
 
 /**
+ * The design system's files a project owns once they are written, by source, and where each
+ * installs: the project's theme, beside `lib/kirana/` and not in it, since it is the project's to
+ * edit. Kirana's format writes such a file where the project has none and never plans it again
+ * (`owner: "project"`).
+ */
+export const PROJECT_FILES: Readonly<Record<string, string>> = {
+  "core/brand.ts": "lib/brand.ts",
+}
+
+/**
  * Where a registry file lives in an installed project, relative to the registry's root for the
- * combination: markup and style modules in `ui/`, the design system in `lib/kirana/`, a block's
- * page and parts in `blocks/<name>/` and `components/`, a chart and a docs demo in `components/`.
+ * combination: markup and style modules in `ui/`, the design system in `lib/kirana/` and the
+ * project's own theme beside it (`PROJECT_FILES`), a block's page and parts in `blocks/<name>/`
+ * and `components/`, a chart and a docs demo in `components/`.
  */
 export function installedPath(source: string): string {
+  const owned = PROJECT_FILES[source]
+  if (owned) return owned
   const base = /^bases\/[^/]+\/ui\/(.+)$/.exec(source)
   if (base) return `ui/${base[1]}`
   const style = /^styles\/(.+)$/.exec(source)

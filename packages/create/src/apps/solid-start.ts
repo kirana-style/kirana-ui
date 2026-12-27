@@ -17,9 +17,6 @@ import { Router } from "@solidjs/router"
 import { FileRoutes } from "@solidjs/start/router"
 import { Suspense } from "solid-js"
 
-// The theme entry-server.tsx puts on <body>, imported here too so the client's stylesheet holds it.
-import "./lib/brand"
-
 export default function App() {
   return (
     <Router
@@ -43,7 +40,6 @@ mount(() => <StartClient />, document.getElementById("app")!)
     "src/entry-server.tsx": `// @refresh reload
 import { StartServer, createHandler } from "@solidjs/start/server"
 
-import { brand } from "./lib/brand"
 import { MODE_SCRIPT } from "./lib/theme"
 
 
@@ -61,8 +57,7 @@ export default createHandler(() => (
           <script innerHTML={MODE_SCRIPT} />
           {assets}
         </head>
-        {/* The project's own theme (lib/brand.ts), over the design's values on <html>. */}
-        <body sx={brand}>
+        <body>
           <div id="app">{children}</div>
           {scripts}
         </body>

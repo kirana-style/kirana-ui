@@ -13,7 +13,6 @@ import {
   documentAttributes,
   readPageDesign,
 } from "@workspace/registry/core/preview"
-import { root } from "@workspace/registry/core/root"
 import { page } from "@workspace/registry/styles/page.styles"
 
 import { Preview, frame, loadItem, previewPages } from "./preview"
@@ -37,7 +36,7 @@ const attributes = (values: Record<string, string | undefined>) =>
 const documentElement = attributes({
   ...documentAttributes(readPageDesign("", "")),
   "data-mode": "system",
-  class: props(root, axes.anchor, page.document).className,
+  class: props(axes.anchor, page.document).className,
 })
 
 /** One item's page; `template` is the built `index.html`. */

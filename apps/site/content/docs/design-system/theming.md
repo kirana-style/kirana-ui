@@ -38,8 +38,8 @@ export const notice = css({
 ```
 
 The tokens are custom properties. The design system declares them with the
-default design and reassigns them on `<html>` for the one you chose, so a
-component never knows which colours are on. Translucent shades, shadcn/ui's
+default design, and with every other design's values under its attributes on
+`<html>`, so a component never knows which colours are on. Translucent shades, shadcn/ui's
 `bg-primary/80`, are tokens too (`alpha.primary80`), mixed with `color-mix()` from
 the same variables.
 
@@ -65,8 +65,9 @@ colours it changes.
 
 A project has its own design's colours only. Each colour axis is one file in
 `lib/kirana/` (`base-colors.ts`, `themes.ts`, `chart-colors.ts`): the colours of the
-one value its preset chose, and the rules that put them on `<html>`. The default,
-Neutral, is the tokens' own values (`lib/kirana/neutral.ts`).
+one value its preset chose, under its attribute on `<html>`, which `tokens.ts`
+declares the tokens with. The default, Neutral, is the tokens' own values
+(`lib/kirana/neutral.ts`).
 `kirana-style ui preset` replaces them with the new design's, so the stylesheet
 carries only the colours the design uses.
 
@@ -82,10 +83,11 @@ colour stay as written, and the stylesheet carries them all.
 ### Your theme
 
 Colours, fonts, a text size or corners of your own go in `lib/brand.ts`, which
-every template starts with. It is the project's file, not an installed one: `ui add`,
-`ui update` and `ui preset` never write it, so a change there never conflicts
-with the next component you add. The files in `lib/kirana/` are the registry's,
-and it rewrites them.
+`kirana-style ui init` writes with the design system, from a template or not. It
+is the project's file, not an installed one: `init` writes it where the project
+has none, and `ui add`, `ui update` and `ui preset` never write it again, so a
+change there never conflicts with the next component you add. The files in
+`lib/kirana/` are the registry's, and it rewrites them.
 
 ```ts title="lib/brand.ts"
 import { defineTheme } from "@kirana-style/core"
@@ -99,7 +101,6 @@ const colours = defineTheme(theme, {
 
 const fonts = defineTheme(font, {
   sans: '"Source Sans 3 Variable", sans-serif',
-  heading: '"Source Sans 3 Variable", sans-serif',
   scale: "1.0625",
 })
 
@@ -111,18 +112,14 @@ export const brand = [colours, fonts, corners]
 Each is a Kirana theme of the design system's tokens: give a token a value to
 change it, a colour as a light and dark pair. The shades mixed from a colour,
 the corners derived from the radius and the text sizes multiplied by `scale`
-([Fonts](/docs/design-system/fonts#text-size)) follow it. Give `heading` with
-`sans`: headings take the design's family from `<html>` otherwise. A family of
-your own needs its font loaded too.
+([Fonts](/docs/design-system/fonts#text-size)) follow it. So do the headings,
+whose family reads `sans`, unless the design names a heading font: give
+`heading` too to change that one. A family of your own needs its font loaded
+too.
 
-The template puts `brand` on `<body>`, not `<html>`. The design your preset chose
-sets its values on `<html>`, by rules that outrank a theme on that same element,
-so a theme there would hold only where the design keeps the tokens' own values.
-On `<body>` it holds for the whole page, and for the popups drawn at the end of
-it. `<html>`'s styles draw the body's background, text and font from the tokens
-as they are there.
-
-A project that did not start from a template adds the file and gives `<body>`
-the theme: `<body sx={brand}>` in a document written in JSX, or
-`document.body.className = props(...brand).className ?? ""` in the entry of an
-app whose `<body>` is static HTML.
+`brand` goes on `<html>` with the design system's own styles: `htmlStyles` in
+`lib/kirana/document.ts` holds it, and `init` puts `htmlStyles` on `<html>`. The
+design your preset chose declares its values with the tokens, below every theme,
+so your theme wins on `<html>` itself, and so on the whole page and the popups
+drawn at the end of it. Keep the export's name, `brand`: the document's styles
+import it.

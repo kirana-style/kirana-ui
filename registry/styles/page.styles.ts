@@ -1,7 +1,7 @@
 /**
  * The page a component sits on: `<html>` carries the colour scheme (every colour is a `light-dark()`
  * pair), `<body>` the background, text colour and font, as shadcn/ui's base layer sets them. A page
- * applies them with `root` (`core/root.ts`) and `axes.anchor` on `<html>`.
+ * applies them with `axes.anchor` on `<html>`, whose attributes give the tokens the design's values.
  */
 import { css } from "@kirana-style/core"
 

@@ -26,8 +26,11 @@ Merriweather, Playfair Display, Noto Serif, Roboto Slab, Oxanium, Manrope, Space
 Grotesk, Montserrat, IBM Plex Sans, Source Sans 3, Instrument Sans, EB Garamond
 and Instrument Serif.
 
-They are tokens, `font.sans` and `font.heading`, reassigned on `<html>` like the
-colours, so a component's type follows the design.
+They are tokens, `font.sans` and `font.heading`, given each design's family under
+its attributes on `<html>` like the colours, so a component's type follows the
+design. `font.heading` reads `font.sans` unless the design names a heading font,
+so a theme of `sans` ([your theme](/docs/design-system/theming#your-theme))
+changes the headings too.
 
 ## Text size
 
@@ -44,7 +47,6 @@ same size. Give it a little more in your theme, `lib/brand.ts`, beside the famil
 ```ts title="lib/brand.ts"
 const fonts = defineTheme(font, {
   sans: '"EB Garamond Variable", serif',
-  heading: '"EB Garamond Variable", serif',
   scale: "1.125",
 })
 ```
