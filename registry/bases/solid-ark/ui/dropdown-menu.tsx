@@ -532,6 +532,47 @@ function DropdownMenuSub(props: {
   )
 }
 
+/** The menu around a submenu's `content`: the `role="menu"` holding the row that opens it. */
+function menuAround(content: HTMLElement) {
+  return content.ownerDocument
+    .querySelector(`[aria-controls="${CSS.escape(content.id)}"]`)
+    ?.closest<HTMLElement>('[role="menu"]')
+}
+
+/**
+ * Makes Escape close the submenu whose `content` this is and no other menu, as Base UI's does;
+ * returns the release. Ark UI's menu (Zag's menu machine) closes the whole menu when Escape is
+ * pressed in a submenu, and has no option to close the submenu alone. Zag hears Escape on the
+ * document, in the capture phase, so the window hears it first here and stops it there: the
+ * innermost submenu open closes, whether the focus is in it or in a menu around it, and the sub
+ * content gives the focus to the menu around it, its row for this submenu still highlighted. A
+ * key pressed outside these menus, in a dialog opened over them, is left to Zag. `open` reads
+ * whether the submenu is open, and `close` closes it.
+ */
+function closeSubmenuOnEscape(
+  content: HTMLElement,
+  open: () => boolean,
+  close: () => void
+): () => void {
+  const view = content.ownerDocument.defaultView
+  if (!view) return () => {}
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.isComposing || !open()) return
+    // A submenu open inside this one is the one to close.
+    if (content.querySelector('[aria-haspopup="menu"][aria-expanded="true"]'))
+      return
+    const target = event.target instanceof Node ? event.target : null
+    let menu: HTMLElement | null | undefined = content
+    while (menu && !menu.contains(target)) menu = menuAround(menu)
+    if (!menu) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    close()
+  }
+  view.addEventListener("keydown", onKeyDown, { capture: true })
+  return () => view.removeEventListener("keydown", onKeyDown, { capture: true })
+}
+
 function DropdownMenuSubContent(props: {
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.
@@ -580,9 +621,14 @@ function DropdownMenuSubContent(props: {
   // behind. So the content takes the focus as Ark shows it, when its `hidden` goes, a few tasks
   // after the submenu opens; and when it closes with the focus inside, the menu around it takes
   // the focus back at once if it is still open, its row for this submenu still highlighted.
+  // Escape closes it alone (`closeSubmenuOnEscape`).
   const menu = useMenuContext()
   let shown: MutationObserver | undefined
-  onCleanup(() => shown?.disconnect())
+  let releaseEscape: (() => void) | undefined
+  onCleanup(() => {
+    shown?.disconnect()
+    releaseEscape?.()
+  })
   return (
     <Portal>
       <MenuPositioner {...styleProps(menuPositioner)}>
@@ -595,9 +641,7 @@ function DropdownMenuSubContent(props: {
               if (!element.hidden && menu().open && !inside)
                 element.focus({ preventScroll: true })
               else if (!menu().open && inside) {
-                const around = document
-                  .querySelector(`[aria-controls="${CSS.escape(element.id)}"]`)
-                  ?.closest<HTMLElement>('[role="menu"]')
+                const around = menuAround(element)
                 if (around?.dataset.state === "open")
                   around.focus({ preventScroll: true })
               }
@@ -606,6 +650,12 @@ function DropdownMenuSubContent(props: {
               attributes: true,
               attributeFilter: ["hidden", "data-state"],
             })
+            releaseEscape?.()
+            releaseEscape = closeSubmenuOnEscape(
+              element,
+              () => menu().open,
+              () => menu().setOpen(false)
+            )
             ;(rest.ref as ((element: HTMLDivElement) => void) | undefined)?.(
               element
             )
