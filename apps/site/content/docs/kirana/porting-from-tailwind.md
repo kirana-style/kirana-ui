@@ -22,6 +22,7 @@ need a different shape.
 | `p-4`, `gap-2`                | `padding: space[4]`, `gap: space[2]`                                |
 | `rounded-lg`                  | `borderRadius: radius.lg`                                           |
 | `text-sm`                     | `fontSize: fontSize.sm` and `lineHeight: lineHeight.sm`             |
+| `text-[0.8rem]`               | `fontSize: fontSizeOf("0.8rem")`, on the type scale                 |
 | `p-4 md:p-6`                  | `padding: { base: space[4], [breakpoint.md]: space[6] }`            |
 | `hover:bg-muted`              | `backgroundColor: { base: …, ":hover": theme.muted }`               |
 | `data-[state=open]:`          | `...when(state, value)`, every library's key for it                 |

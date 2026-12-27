@@ -176,8 +176,8 @@ A component is source in your project, yours to edit: its markup in \`${at.compo
 (\`import { Button } from "${at.importComponent}"\`), its look in the \`*.styles.ts\` beside it. The
 design system (tokens, scales, the document's styles) is \`${at.design}\`, which the registry
 rewrites. Change the whole design with \`${exec("kirana-style ui preset <code>")}\`, the code from
-${SITE}/create, and give it colours, fonts or corners of your own in \`${at.starter}lib/brand.ts\`,
-which no command writes.
+${SITE}/create, and give it colours, fonts, a text size or corners of your own in
+\`${at.starter}lib/brand.ts\`, which no command writes.
 
 ## Write styles
 
@@ -253,7 +253,7 @@ arguments. The add command it gives is the one under Rules.
 | The framework, base and design | \`${at.settings}kirana.config.ts\` (\`ui\`), \`kirana-style.lock.json\` beside it |
 | The components | \`${at.components}\`, imported as \`${at.importComponent}\` |
 | Tokens, scales, the document's styles (the registry's: never edit them) | \`${at.design}\` |
-| Your theme: colours, fonts, the corners' radius, on \`<body>\` | \`${at.starter}lib/brand.ts\` |
+| Your theme: colours, fonts, the text's scale, the corners' radius, on \`<body>\` | \`${at.starter}lib/brand.ts\` |
 | The starter page, yours to replace | \`${at.starter}components/${at.page}\`, with \`home.styles.ts\`, \`home.content.ts\`, \`home.menu.ts\` and \`home.icons.ts\` beside it (its icons are drawn there until a component brings the icon library: import from that package then) |
 | The colour mode (a cookie, applied before paint) | \`${at.starter}lib/theme.ts\` |
 
@@ -266,8 +266,9 @@ arguments. The add command it gives is the one under Rules.
    \`cn()\` or a \`dark:\` variant.
 3. **Values are tokens and scales** from \`${at.importTokens}\` and the \`scales\` beside it
    (\`theme.primary\`, \`radius.md\`, \`space[4]\`, \`fontSize.sm\`). An installed style module has
-   its design's sizes written out; in a style of your own, use the scale. To change what a token
-   holds (a colour, a family, the radius), edit \`${at.starter}lib/brand.ts\`, never \`${at.design}\`.
+   its design's lengths written out and its text sizes on \`fontSize\`; in a style of your own, use
+   the scales. To change what a token holds (a colour, a family, the text's scale, the radius),
+   edit \`${at.starter}lib/brand.ts\`, never \`${at.design}\`.
 4. **A state is a typed key** from \`@kirana-style/states/<library>\`, the entry for this project's
    base (${STATES}):
    \`[Switch.Root.checked]\` on Base UI, \`[Switch.Root.state.checked]\` on Ark UI. Never a

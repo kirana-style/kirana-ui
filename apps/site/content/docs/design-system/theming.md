@@ -81,8 +81,8 @@ colour stay as written, and the stylesheet carries them all.
 
 ### Your theme
 
-Colours, fonts or corners of your own go in `lib/brand.ts`, which every template
-starts with. It is the project's file, not an installed one: `ui add`,
+Colours, fonts, a text size or corners of your own go in `lib/brand.ts`, which
+every template starts with. It is the project's file, not an installed one: `ui add`,
 `ui update` and `ui preset` never write it, so a change there never conflicts
 with the next component you add. The files in `lib/kirana/` are the registry's,
 and it rewrites them.
@@ -100,6 +100,7 @@ const colours = defineTheme(theme, {
 const fonts = defineTheme(font, {
   sans: '"Source Sans 3 Variable", sans-serif',
   heading: '"Source Sans 3 Variable", sans-serif',
+  scale: "1.0625",
 })
 
 const corners = defineTheme(radiusBase, { value: "0.75rem" })
@@ -108,10 +109,11 @@ export const brand = [colours, fonts, corners]
 ```
 
 Each is a Kirana theme of the design system's tokens: give a token a value to
-change it, a colour as a light and dark pair. The shades mixed from a colour and
-the corners derived from the radius follow it. Give `heading` with `sans`:
-headings take the design's family from `<html>` otherwise. A family of your own
-needs its font loaded too.
+change it, a colour as a light and dark pair. The shades mixed from a colour,
+the corners derived from the radius and the text sizes multiplied by `scale`
+([Fonts](/docs/design-system/fonts#text-size)) follow it. Give `heading` with
+`sans`: headings take the design's family from `<html>` otherwise. A family of
+your own needs its font loaded too.
 
 The template puts `brand` on `<body>`, not `<html>`. The design your preset chose
 sets its values on `<html>`, by rules that outrank a theme on that same element,

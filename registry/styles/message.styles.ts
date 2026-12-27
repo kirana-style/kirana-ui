@@ -9,6 +9,7 @@ import { css, select } from "@kirana-style/core"
 import { axes } from "../core/axes"
 import {
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   letterSpacing,
@@ -47,7 +48,7 @@ const caption = {
   maxWidth: "100%",
   minWidth: "0",
   alignItems: "center",
-  fontSize: { base: fontSize.xs, [mira]: "0.625rem" },
+  fontSize: { base: fontSize.xs, [mira]: fontSizeOf("0.625rem") },
   // Mira's arbitrary size keeps the message's `leading-relaxed`.
   lineHeight: { base: lineHeight.xs, [mira]: "inherit" },
   fontWeight: fontWeight.medium,

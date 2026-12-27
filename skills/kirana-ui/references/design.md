@@ -7,21 +7,28 @@ names. They are imported from the files `init` wrote: `theme` and `radius` from
 `@/lib/kirana/tokens` (`theme.primary`, `radius.md`), the scales from `@/lib/kirana/scales`
 (`spacing(4)`, a function). Use those names; never hard-code a colour or a size the tokens have.
 
-An installed style module is written for the project's one design, so its sizes are written out
-(`"0.875rem"`): that is the installer's output, not the way to write a style of your own.
+An installed style module is written for the project's one design, so its lengths are written
+out (`"0.5rem"`): that is the installer's output, not the way to write a style of your own. Its
+text sizes stay tokens of the type scale (`fontSize.sm`, a size between the steps
+`` `calc(0.625rem * ${font.scale})` ``), which the project's theme rescales; a style of your own
+takes them from `@/lib/kirana/scales` (`fontSize.sm`, `fontSizeOf("0.625rem")`).
 
 Change the design with `npx kirana-style ui preset <code>`, never by editing every file.
 
 ## The project's own theme
 
-Colours, fonts or the corners' radius of the project's own go in `lib/brand.ts`, which a template
-starts with: three `defineTheme`s over the tokens (`theme`, `font`, `radiusBase`), exported
-together as `brand` and put on `<body>`. Never edit `lib/kirana/` for this: the registry owns those
-files and `ui add`, `ui update` and `ui preset` rewrite them, where they never write `brand.ts`.
+Colours, fonts, the text's size or the corners' radius of the project's own go in `lib/brand.ts`,
+which a template starts with: three `defineTheme`s over the tokens (`theme`, `font`,
+`radiusBase`), exported together as `brand` and put on `<body>`. Never edit `lib/kirana/` for
+this: the registry owns those files and `ui add`, `ui update` and `ui preset` rewrite them, where
+they never write `brand.ts`.
 
 It is on `<body>` because the design's values are set on `<html>` by rules that outrank a theme on
 that element; one element down it holds for the page and its popups. Set `heading` beside `sans`
-when changing the family: headings take the design's family from `<html>`, not the body's. A project
+when changing the family: headings take the design's family from `<html>`, not the body's. A
+family that reads small at the components' sizes takes `scale` in the same theme (`font.scale`, 1
+by default, `"1.0625"` a little larger): it multiplies every component's text size and the
+page's, so never edit the sizes one by one; spacing keeps its lengths. A project
 without the file adds it and gives `<body>` the theme (`<body sx={brand}>`, or
 `document.body.className = props(...brand).className ?? ""` where `<body>` is static HTML).
 

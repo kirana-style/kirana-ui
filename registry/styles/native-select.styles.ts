@@ -12,6 +12,7 @@ import { axes } from "../core/axes"
 import {
   duration,
   fontSize,
+  fontSizeOf,
   leading,
   lineHeight,
   space,
@@ -153,7 +154,7 @@ export const nativeSelect = {
     fontSize: {
       base: fontSize.sm,
       [lyra]: fontSize.xs,
-      [mira]: { base: fontSize.xs, [SM]: "0.625rem" },
+      [mira]: { base: fontSize.xs, [SM]: fontSizeOf("0.625rem") },
     },
     lineHeight: {
       base: lineHeight.sm,

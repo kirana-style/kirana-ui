@@ -1,9 +1,19 @@
 ---
 title: Fonts
-description: The body and heading fonts, as tokens every component follows.
+description: The body and heading fonts and the type scale, as tokens every component follows.
 section: design
 order: 3
-keywords: [font, typography, heading font, inter, geist, fontsource]
+keywords:
+  [
+    font,
+    typography,
+    heading font,
+    font size,
+    type scale,
+    inter,
+    geist,
+    fontsource,
+  ]
 ---
 
 # Fonts
@@ -18,6 +28,37 @@ and Instrument Serif.
 
 They are tokens, `font.sans` and `font.heading`, reassigned on `<html>` like the
 colours, so a component's type follows the design.
+
+## Text size
+
+Every size a component gives its text is a step of one type scale, `fontSize.xs`
+to `fontSize["9xl"]`, with Tailwind's sizes: `fontSize.sm` is 0.875rem, and the
+line height beside it, `lineHeight.sm`, is a ratio of it. Each step is a token
+multiplied by one more, `font.scale`. It is 1, so every size is the design's own
+and the components measure as shadcn/ui's do. A project's `<body>` takes
+`fontSize.base`, the browser's 16px, for the text that sets no size of its own.
+
+A family whose letters are short for their size reads smaller than Inter at the
+same size. Give it a little more in your theme, `lib/brand.ts`, beside the family:
+
+```ts title="lib/brand.ts"
+const fonts = defineTheme(font, {
+  sans: '"EB Garamond Variable", serif',
+  heading: '"EB Garamond Variable", serif',
+  scale: "1.125",
+})
+```
+
+Every component's text grows by that ratio, its lines with it, and so does the
+page's. Spacing, a control's height and its icons keep their sizes: only the text
+reads the scale, so keep it near 1, or a small button's label fills its height.
+The few sizes between the steps (Mira's 0.625rem badge, the calendar's 0.8rem
+weekdays) are on the scale too, written `fontSizeOf("0.625rem")`. A section of the
+page can have a scale of its own, assigned as a token:
+`css({ [font.scale]: "0.9375" })`.
+
+In a style of your own, take the sizes from the scale, `fontSize.sm` and
+`fontSizeOf()` from `lib/kirana/scales`, and your text follows it too.
 
 ## The font's files
 

@@ -23,6 +23,7 @@ import {
   duration,
   easing,
   fontSize,
+  fontSizeOf,
   fontWeight,
   leading,
   letterSpacing,
@@ -344,7 +345,7 @@ export const button = recipe({
             [sera]: space[2],
           }
         ),
-        fontSize: { base: fontSize.xs, [mira]: "0.625rem" },
+        fontSize: { base: fontSize.xs, [mira]: fontSizeOf("0.625rem") },
         lineHeight: { base: lineHeight.xs, [mira]: "inherit" },
         // Restated for Sera, whose base sets `size-3.5`.
         [ctx.iconSize]: {
@@ -403,7 +404,7 @@ export const button = recipe({
           }
         ),
         fontSize: {
-          base: "0.8rem",
+          base: fontSizeOf("0.8rem"),
           [vega]: fontSize.sm,
           [maia]: fontSize.sm,
           [luma]: fontSize.sm,

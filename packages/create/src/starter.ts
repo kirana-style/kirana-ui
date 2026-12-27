@@ -1791,16 +1791,16 @@ export const HEAD = `<link rel="icon" href="/favicon.svg" type="image/svg+xml" /
     </script>`
 
 /**
- * The project's own theme (`lib/brand.ts`): colours, fonts and the corners' radius over the design
- * its preset chose, as Kirana themes of the design system's tokens. A template puts it on
- * `<body>`, where it outranks the design's values on `<html>` and popups read it. It is the
- * project's file, not an installed one, so `kirana-style ui` never writes it.
+ * The project's own theme (`lib/brand.ts`): colours, fonts, the text's scale and the corners'
+ * radius over the design its preset chose, as Kirana themes of the design system's tokens. A
+ * template puts it on `<body>`, where it outranks the design's values on `<html>` and popups read
+ * it. It is the project's file, not an installed one, so `kirana-style ui` never writes it.
  */
 const BRAND = `/**
- * Your theme: this project's own colours, fonts and corners, over the design its preset chose
- * (\`kirana.config.ts\`). It is yours to edit: \`kirana-style ui\` never writes this file, so
- * \`ui add\`, \`ui update\` and \`ui preset\` leave it as it is. Change the design here, not in
- * \`lib/kirana\`, which the registry owns and rewrites.
+ * Your theme: this project's own colours, fonts, text size and corners, over the design its
+ * preset chose (\`kirana.config.ts\`). It is yours to edit: \`kirana-style ui\` never writes this
+ * file, so \`ui add\`, \`ui update\` and \`ui preset\` leave it as it is. Change the design here,
+ * not in \`lib/kirana\`, which the registry owns and rewrites.
  *
  * Each is a Kirana theme of the design system's tokens, put on \`<body>\`: there it outranks the
  * design's own values, which are set on \`<html>\`, and the popups drawn at the end of the page
@@ -1820,10 +1820,15 @@ const colours = defineTheme(theme, {
 /**
  * The body's and the headings' families: set \`heading\` beside \`sans\`, since headings take the
  * design's family from \`<html>\` otherwise. A family of your own needs its font loaded too.
+ *
+ * \`scale\` multiplies every text size, the components' and the page's: 1 is the design's own.
+ * A family that reads small beside Inter takes a little more: \`"1.0625"\` draws 14px text at
+ * 14.875px.
  */
 const fonts = defineTheme(font, {
   // sans: '"Source Sans 3 Variable", sans-serif',
   // heading: '"Source Serif 4 Variable", serif',
+  // scale: "1.0625",
 })
 
 /** The radius every corner derives from. */

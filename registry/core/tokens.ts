@@ -1,7 +1,8 @@
 /**
  * The design system's variable tokens: one custom property each, declared with the default
- * design (Neutral, Inter, a 0.625rem radius) and reassigned on `<html>` by `root.ts` for the other
- * values of each axis. Components read these and never know which design is on.
+ * design (Neutral, Inter, a 0.625rem radius, text at its own size) and reassigned on `<html>` by
+ * `root.ts` for the other values of each axis. Components read these and never know which design
+ * is on.
  *
  * The names are shadcn/ui's variables in camel case (`--primary-foreground`, `theme.primaryForeground`).
  */
@@ -40,12 +41,43 @@ export const radius = defineTokens(
   { variable: true }
 )
 
-/** The body and heading families; the font axes reassign them. */
+/**
+ * The body and heading families, which the font axes reassign, and `scale`, the ratio every text
+ * size is multiplied by: 1 draws each size as the design gives it, and a family that reads small at
+ * the same size takes a little more (`"1.0625"`).
+ */
 export const font = defineTokens(
   "font",
   {
     sans: FONT_INFO.inter.family,
     heading: FONT_INFO.inter.family,
+    scale: "1",
+  },
+  { variable: true }
+)
+
+/**
+ * The type scale: each step a size times `font.scale`, so one value rescales every component's
+ * text. Each stays a `calc()` over the ratio, which a theme of `font` reaches wherever it is
+ * applied; at 1 it computes to the size itself. The line height paired with a step (`lineHeight`
+ * in `scales.ts`) is a ratio, so it follows.
+ */
+export const fontSize = defineTokens(
+  "fontSize",
+  {
+    xs: `calc(0.75rem * ${font.scale})`,
+    sm: `calc(0.875rem * ${font.scale})`,
+    base: `calc(1rem * ${font.scale})`,
+    lg: `calc(1.125rem * ${font.scale})`,
+    xl: `calc(1.25rem * ${font.scale})`,
+    "2xl": `calc(1.5rem * ${font.scale})`,
+    "3xl": `calc(1.875rem * ${font.scale})`,
+    "4xl": `calc(2.25rem * ${font.scale})`,
+    "5xl": `calc(3rem * ${font.scale})`,
+    "6xl": `calc(3.75rem * ${font.scale})`,
+    "7xl": `calc(4.5rem * ${font.scale})`,
+    "8xl": `calc(6rem * ${font.scale})`,
+    "9xl": `calc(8rem * ${font.scale})`,
   },
   { variable: true }
 )
