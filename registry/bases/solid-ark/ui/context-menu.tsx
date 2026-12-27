@@ -692,7 +692,7 @@ function ContextMenuSubContent(props: {
   const submenu = useContext(SubmenuContext)
   let releases: (() => void)[] = []
   const release = () => {
-    releases.forEach((each) => each())
+    for (const each of releases) each()
     releases = []
   }
   onCleanup(release)

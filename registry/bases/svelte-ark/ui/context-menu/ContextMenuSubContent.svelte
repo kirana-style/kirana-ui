@@ -75,7 +75,7 @@
       closeSubmenuOnEscape(element, open, close),
     ]
     return () => {
-      releases.forEach((release) => release())
+      for (const release of releases) release()
       if (submenu?.element === element) submenu.element = null
     }
   })

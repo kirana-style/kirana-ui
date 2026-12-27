@@ -61,7 +61,7 @@ watch(content, (element, _previous, onCleanup) => {
     closeSubmenuOnEscape(element, open, close),
   ]
   onCleanup(() => {
-    releases.forEach((release) => release())
+    for (const release of releases) release()
     if (submenu?.element === element) submenu.element = null
   })
 })
