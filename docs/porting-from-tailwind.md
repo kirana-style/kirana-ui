@@ -112,12 +112,18 @@ the type scale, as `vp run upstream`'s drafts do:
 
 ```ts
 utilities: {
-  scales: { fontSize: [{ module: "./core/scales.ts", export: "fontSize" }] },
+  scales: {
+    fontSize: [
+      { module: "./core/scales.ts", export: "fontSize", arbitrary: "fontSizeOf" },
+    ],
+  },
 },
 ```
 
-A bracketed size comes out as its length (`text-[0.65rem]` is `"0.65rem"`):
-write it `fontSizeOf("0.65rem")`.
+`arbitrary` names the function a bracketed size goes through, so
+`text-[0.65rem]` comes out as `fontSizeOf("0.65rem")`. Every bracketed size goes
+through it, one in `em` too: write that one bare (`"0.9em"`), since the size it
+is relative to is on the scale already.
 
 **Read the custom variants before trusting a data attribute.** shadcn defines
 `data-open:`, `data-selected:` and friends in its own stylesheet, and they are

@@ -43,6 +43,10 @@ props it exports. Packages install with the project's package manager.
 
 `add` runs `kirana-style check` on what it wrote. A failure there is a real problem: read it.
 
+An installed item the new one needs is updated with it when the registry has a newer version: `add`
+names those first. To see that update apart, run the `ui update` that `--dry-run` ends with, commit
+it, then add the item.
+
 ## A new project
 
 The site's Get Code (`/create`) writes the exact command for the framework, template, base,
@@ -70,7 +74,9 @@ stops `preset`: look at `--dry-run` first.
 ## Keeping up with the registry
 
 `ui diff`, `ui outdated` and `ui update` compare with the registry; `update` keeps what the
-project changed and stops where both changed. An item's version is made from its content
+project changed and stops where both changed. In a workspace they run in the app or at the root,
+as `remove` and `preset` do: there they work on the project below that has items installed, and say
+which (`in packages/ui`); `add` runs in the app. An item's version is made from its content
 (`0.0.0-r8a782887`): it changes whenever the item does and says nothing of which is newer. One that
 `outdated` names with no `file(s) changed` needs a package or an item the project lacks; those that
 changed on another framework or base alone are counted in one line, and are not behind.

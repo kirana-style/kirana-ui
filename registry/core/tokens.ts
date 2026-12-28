@@ -8,10 +8,11 @@
  *
  * The names are shadcn/ui's variables in camel case (`--primary-foreground`, `theme.primaryForeground`).
  *
- * A group's values cannot read another token of the same group: Kirana evaluates them before the
- * group exists. So a token that reads another is in a group of its own (the headings' family reads
- * the body's, the menu accent's colours the theme's), and the groups are joined in one object
- * (`theme`, `font`), which components and themes read as one.
+ * A token that reads another is in a group of its own (the headings' family reads the body's, the
+ * menu accent's colours the theme's), and the groups are joined in one object (`theme`, `font`),
+ * which components and themes read as one. Kirana 0.4.12 can write each as one group, with a
+ * function given the group's own tokens; Kirana 0.4.11 cannot compile that, and `ui add` gives this
+ * module to every project, whichever release it is on.
  */
 import { defineTokens } from "@kirana-style/core"
 

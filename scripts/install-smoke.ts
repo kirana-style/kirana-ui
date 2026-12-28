@@ -707,12 +707,16 @@ async function install(asked: string): Promise<Outcome> {
     )
   // The preset's font is Inter: `init` installs its item, which imports the family's stylesheet
   // in the app (on the Angular CLI, lists it in angular.json's `styles`), and its package in the
-  // app's manifest, also in a workspace.
+  // app's manifest, also in a workspace. Manifests and lockfiles name the package too, so
+  // only the files that can import it are read.
   if (
-    !filesOf(app).some((file) =>
-      /"@fontsource-variable\/inter(?:\/[^"]*\.css)?"/.test(
-        readFileSync(join(app, file), "utf8")
-      )
+    !filesOf(app).some(
+      (file) =>
+        (file === "angular.json" ||
+          /\.(?:[cm]?[jt]sx?|css|vue|svelte|astro)$/.test(file)) &&
+        /"@fontsource-variable\/inter(?:\/[^"]*\.css)?"/.test(
+          readFileSync(join(app, file), "utf8")
+        )
     )
   )
     fail(`init did not import the preset's font in ${app}`)

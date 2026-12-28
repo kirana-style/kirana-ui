@@ -362,9 +362,6 @@ export function workspaceLayer(
       devDependencies: dependencyMap([
         "turbo",
         { name: "kirana-style", version: versions.kirana },
-        // `kirana-style ui mcp` at the root, where an assistant keeps its servers, loads the
-        // registry package from here and reads the app.
-        { name: "@kirana-style/registry", version: versions.kirana },
         ...withKiranaRelease(layer.devDependencies, versions.kirana),
       ]),
     }
@@ -400,9 +397,6 @@ export function workspaceLayer(
     },
     { name: "@kirana-style/eslint-plugin", version: versions.kirana },
     { name: "kirana-style", version: versions.kirana },
-    // `kirana-style ui mcp` at the root, where an assistant keeps its servers, loads the registry
-    // package from here and reads the app.
-    { name: "@kirana-style/registry", version: versions.kirana },
   ]
   const manifest: Manifest = {
     name: PROJECT.directory,

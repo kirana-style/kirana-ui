@@ -67,7 +67,9 @@ registry's, and `--keep` keeps yours and writes everything else. `ui diff` then
 shows your lines against the registry's.
 
 An item the new component only needs, already installed, is left as it is while
-its registry has nothing new for it.
+its registry has nothing new for it. Where the registry has a newer version,
+`add` updates it too: it names those items first, and `--dry-run` ends with the
+`ui update` that brings them up to date on their own.
 
 ## The lockfile
 
@@ -95,6 +97,10 @@ framework's files did. Such components are not behind, and are counted in one li
 
 `ui update` keeps a file you changed. Where the registry changed the same file it
 writes nothing and names the file, until you merge it or pass `--overwrite`.
+
+In a workspace, `outdated`, `diff`, `update`, `remove` and `preset` run in the app or
+at the root, where they work on the project below that has components installed and
+name it first (`in packages/ui`).
 
 ## Changing the design
 

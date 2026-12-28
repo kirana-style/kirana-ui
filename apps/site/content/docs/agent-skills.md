@@ -132,8 +132,8 @@ assistants read their servers from a file in the project, such as Claude Code's 
 It installs nothing by itself: the assistant runs the command `get_add_command` gives.
 
 In a workspace (Get Code's Turborepo and Vite+ monorepo), start it at the root, where the
-assistant keeps its servers and where Get Code puts `@kirana-style/registry` beside the app's. On
-Vite+ the command is `vp exec kirana-style ui mcp`, which `.mcp.json` takes as `"command": "vp"`
+assistant keeps its servers. The root needs `kirana-style` alone: `@kirana-style/registry` is taken
+from the app. On Vite+ the command is `vp exec kirana-style ui mcp`, which `.mcp.json` takes as `"command": "vp"`
 with the rest as its `args`. The server reads the app, `apps/web`, which `list_registries` names as
 `project`, and writes the add command for the root: `cd apps/web && npx kirana-style ui add
 button`, or `vp -C apps/web exec kirana-style ui add button` on Vite+. The project's `AGENTS.md`

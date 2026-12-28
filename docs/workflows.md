@@ -212,8 +212,8 @@ cascade does and Kirana's per-entry merge does not:
 - a card's style on a registry component replaces that component's value in every style, so each
   property but the colours is `{ "*": null, base: … }` (upstream's per-style rules sit in
   `@layer base`, under every utility);
-- a bracketed text size comes out as its length (`text-[0.65rem]` is `"0.65rem"`), which is
-  `fontSizeOf("0.65rem")` on the type scale, as `vp run upstream`'s drafts write it;
+- a bracketed text size is on the type scale (`text-[0.65rem]` is `fontSizeOf("0.65rem")`) where the
+  grammar's `fontSize` names the function, `arbitrary: "fontSizeOf"`, as `vp run upstream`'s does;
 - under a card's `text-*`, a component keeps its own line height in the styles where it sets
   `leading-*` (Tailwind's `--tw-leading`) and takes the size's where its line height comes with its
   size: read it per style from upstream's `registry/styles/style-*.css`;
@@ -1503,13 +1503,13 @@ same tasks, but for the browser tests, which CI alone runs (a job per engine and
 framework, for the frameworks a change touches): run `vp run browser:<framework>`
 for the one you changed.
 
-| Task                                        | What makes it run again                                                                |
-| ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `build:<app>`                               | A file that app's build read: Vite+ records them (a Vue part rebuilds the Vue preview) |
-| `check`, `content`, `registry`, `templates` | Any source in the workspace: they read most of it                                      |
-| `styles`, `test`                            | A source under the folders they read (`sourcesIn`), the lockfile or the root's config  |
-| `licenses`                                  | The lockfile                                                                           |
-| `budgets`, `install`                        | Always run                                                                             |
+| Task                                        | What makes it run again                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `build:<app>`                               | A file that app's build read, as Vite+ records them, or the lockfile                  |
+| `check`, `content`, `registry`, `templates` | Any source in the workspace: they read most of it                                     |
+| `styles`, `test`                            | A source under the folders they read (`sourcesIn`), the lockfile or the root's config |
+| `licenses`                                  | The lockfile                                                                          |
+| `budgets`, `install`                        | Always run                                                                            |
 
 `vp run build` empties the site's Build Output first (`clean:site`:
 `apps/site/.cloudflare/output`, which `cf deploy --prebuilt` uploads), so a build restored
