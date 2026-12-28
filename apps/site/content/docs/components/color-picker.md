@@ -429,7 +429,7 @@ A slider drawn by `ColorPickerSlider` names its thumb by its channel (`colorPick
 
 <!-- ::start:only angular/kirana -->
 
-The words Color Picker writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+The words Color Picker writes itself are inputs, and `aria-roledescription` an attribute, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part                          | Input                  | Default                           | Labels key               |
 | ----------------------------- | ---------------------- | --------------------------------- | ------------------------ |

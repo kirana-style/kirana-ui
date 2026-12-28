@@ -848,7 +848,7 @@ The words Carousel writes itself are props, each read from the [labels provider]
 
 <!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
 
-The words Carousel writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+The words Carousel writes itself are inputs, and `aria-roledescription` an attribute, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part                  | Input                  | Default            | Labels key          |
 | --------------------- | ---------------------- | ------------------ | ------------------- |

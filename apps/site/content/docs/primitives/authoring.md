@@ -72,6 +72,32 @@ primitives are prefixed `kp` so that your own selectors (`kui…`, `ui…`) neve
 [Frameworks](/docs/primitives/frameworks) has the lines for each, under "Know how … writes
 things".
 
+### Names a part writes
+
+Some of what a part writes is a default it works the same without: an `id` its field names it by,
+a name (`aria-label`), a role description, a message scroller's `role` and `aria-relevant`. The
+same attribute given to the part wins over it. The words among them are the root's too, for every
+part at once: its `labels`, or a password input's `toggleLabels`. So a design system gives the root
+its words from its own translations, and passes a caller's `aria-label` on to the part.
+
+On Angular the hosting directive gives the root its words with `hostInputs`, and the part follows
+a change:
+
+```ts
+hostInputs(KpFileUpload, { labels: () => this.words() })
+```
+
+| On Angular, a name written as                             | What it does                                                                                   |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `aria-label="…"` or `[attr.aria-label]="…"` in a template | Wins, and the binding is followed. It always holds a value: `undefined` takes the name away    |
+| `host: { "aria-label": "…" }` on the hosting directive    | Wins, as the element's own does                                                                |
+| `host: { "[attr.aria-label]": "…" }`                      | Holds only until the part says another name, and `undefined` takes the name away: use `labels` |
+| An input named `aria-label` on a directive hosting a part | Takes a caller's `[aria-label]` from the element, so the part's own name stands: declare none  |
+
+A remove button of a file upload or a tags input is named "Remove" and its item whatever it shows.
+One with words of its own ("Delete") is given a name that holds them, by `labels.remove` or its own
+`aria-label`.
+
 ## The shape of a controller
 
 ```ts

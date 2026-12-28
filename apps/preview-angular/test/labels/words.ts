@@ -1,14 +1,19 @@
 /**
  * The words Kirana Primitives writes for assistive technology, as the Kirana Primitives base's
  * parts give them from the labels provider: a carousel's and its slides' kind, the message
- * scroller's region, a rating's stars, a tag's buttons and a file's remove button.
+ * scroller's region, the colour area's thumb, a rating's stars, a tag's buttons and a file's remove
+ * button.
  */
-import { Component } from "@angular/core"
+import { Component, signal } from "@angular/core"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@workspace/registry/bases/angular-kirana/ui/carousel"
+import {
+  ColorPicker,
+  ColorPickerArea,
+} from "@workspace/registry/bases/angular-kirana/ui/color-picker"
 import {
   FileUpload,
   FileUploadList,
@@ -26,6 +31,7 @@ import type { LabelOverrides } from "@workspace/registry/lib/angular/labels-prov
 
 const FRENCH: LabelOverrides = {
   carousel: { carousel: "carrousel", slide: "diapositive" },
+  colorPicker: { area: "Couleur", areaThumb: "curseur 2D" },
   messageScroller: { label: "Nachrichten" },
   rating: { item: (value, count) => `${value} sur ${count}` },
   tagsInput: {
@@ -39,6 +45,16 @@ const CAROUSEL = `
   <div kuiCarousel aria-label="Slides">
     <div kuiCarouselContent>
       <div kuiCarouselItem>One</div>
+      <div kuiCarouselItem>Two</div>
+    </div>
+  </div>
+`
+
+/** The carousel and its first slide called what the page says, one written and one bound. */
+const CAROUSEL_OWN = `
+  <div kuiCarousel aria-roledescription="galerie">
+    <div kuiCarouselContent>
+      <div kuiCarouselItem [aria-roledescription]="kind()">One</div>
       <div kuiCarouselItem>Two</div>
     </div>
   </div>
@@ -63,6 +79,14 @@ const SCROLLER_OWN = `
   </div>
 `
 
+/** Its viewport's name bound, as a page that knows it later writes it. */
+const SCROLLER_BOUND = `
+  <button (click)="name.set('Verlauf')">Rename</button>
+  <div kuiMessageScroller>
+    <div kuiMessageScrollerViewport [aria-label]="name()">${MESSAGES}</div>
+  </div>
+`
+
 // Angular's compiler reads a template only from strings and constants, not a function's result.
 const PROVIDED = `<ng-container kuiLabelsProvider [labels]="french">`
 const END = `</ng-container>`
@@ -82,6 +106,8 @@ class Words {
     new File(["x"], "photo.png", { type: "image/png" }),
   ]
   protected readonly own = { remove: (file: string) => `Supprimer ${file}` }
+  protected readonly kind = signal("vue")
+  protected readonly name = signal("Unterhaltung")
 }
 
 @Component({
@@ -97,6 +123,22 @@ class CarouselPlain extends Words {}
   template: `${PROVIDED}${CAROUSEL}${END}`,
 })
 class CarouselProvided extends Words {}
+
+@Component({
+  selector: "kui-test-words-carousel-own",
+  imports: [...CAROUSEL_PARTS, LabelsProvider],
+  template: `${PROVIDED}${CAROUSEL_OWN}${END}`,
+})
+class CarouselOwn extends Words {}
+
+@Component({
+  selector: "kui-test-words-color-picker",
+  imports: [ColorPicker, ColorPickerArea, LabelsProvider],
+  template: `${PROVIDED}
+    <div kuiColorPicker><div kuiColorPickerArea></div></div>
+    ${END}`,
+})
+class ColorPickerProvided extends Words {}
 
 @Component({
   selector: "kui-test-words-scroller",
@@ -118,6 +160,13 @@ class ScrollerProvided extends Words {}
   template: `${PROVIDED}${SCROLLER_OWN}${END}`,
 })
 class ScrollerOwn extends Words {}
+
+@Component({
+  selector: "kui-test-words-scroller-bound",
+  imports: [...SCROLLER_PARTS, LabelsProvider],
+  template: `${PROVIDED}${SCROLLER_BOUND}${END}`,
+})
+class ScrollerBound extends Words {}
 
 @Component({
   selector: "kui-test-words-rating",
@@ -151,9 +200,12 @@ class FileUploadOwn extends Words {}
 export default {
   carousel: CarouselPlain,
   carouselProvided: CarouselProvided,
+  carouselOwn: CarouselOwn,
+  colorPicker: ColorPickerProvided,
   scroller: ScrollerPlain,
   scrollerProvided: ScrollerProvided,
   scrollerOwn: ScrollerOwn,
+  scrollerBound: ScrollerBound,
   rating: RatingProvided,
   tags: TagsProvided,
   fileUpload: FileUploadOwn,

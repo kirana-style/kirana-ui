@@ -83,7 +83,7 @@ export const LABELS = {
     cancel: "Cancel",
   },
   fileUpload: {
-    /** A file's remove button, while it draws only its cross. */
+    /** The name of a file's remove button, whatever the button shows. */
     remove: (file: string) => `Remove ${file}`,
     clear: "Remove all",
   },

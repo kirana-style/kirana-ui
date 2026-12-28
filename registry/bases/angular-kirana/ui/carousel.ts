@@ -81,7 +81,6 @@ type CarouselSnapshot = Pick<
   host: {
     "data-slot": "carousel",
     role: "region",
-    "[attr.aria-roledescription]": "roleDescription() ?? labels().carousel",
     "[attr.dir]": "opts()?.direction",
     "[class]": "part().class",
     "[style]": "part().style",
@@ -96,11 +95,8 @@ class Carousel {
     boolean | number | CarouselAutoplay | "" | undefined
   >(undefined, { transform: (value) => (value === "" ? true : value) })
   readonly sx = input<SxInput>()
-  /** What the region is called, which a screen reader announces: "carousel". */
-  readonly roleDescription = input<string | undefined>(undefined, {
-    alias: "aria-roledescription",
-  })
-  protected readonly labels = injectLabels("carousel")
+  /** What a screen reader calls the region and each slide; an `aria-roledescription` given to one wins. */
+  private readonly words = injectLabels("carousel")
   readonly setApi = output<CarouselApi>()
   protected readonly part = computed(() => partSx(carousel.root, this.sx()))
   private readonly root = inject(KpCarousel, { self: true })
@@ -156,6 +152,10 @@ class Carousel {
       loop: this.loop,
       autoplay: this.autoplay,
       actionsRef: () => this.actions,
+      labels: computed(() => ({
+        roleDescription: this.words().carousel,
+        itemRoleDescription: this.words().slide,
+      })),
     })
     // The api's snapshot, and its listeners told of a new slide or a new count.
     effect(() => {
@@ -232,18 +232,12 @@ class CarouselContent {
   host: {
     "data-slot": "carousel-item",
     role: "group",
-    "[attr.aria-roledescription]": "roleDescription() ?? labels().slide",
     "[class]": "part().class",
     "[style]": "part().style",
   },
 })
 class CarouselItem {
   readonly sx = input<SxInput>()
-  /** What each item is called, which a screen reader announces: "slide". */
-  readonly roleDescription = input<string | undefined>(undefined, {
-    alias: "aria-roledescription",
-  })
-  protected readonly labels = injectLabels("carousel")
   private readonly root = inject(Carousel)
   protected readonly part = computed(() =>
     partSx(

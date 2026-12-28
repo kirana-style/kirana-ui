@@ -352,7 +352,7 @@ English, "1,5 ko" in French.
 
 ### FileUploadItemRemove
 
-A ghost icon [Button](/docs/components/button) that removes its file. Without children it draws a cross named "Remove" and the file's name, the root's `labels.remove`.
+A ghost icon [Button](/docs/components/button) that removes its file. Without children it draws a cross. It is named "Remove" and the file's name, the root's `labels.remove`, whatever it shows: one with words of its own, such as "Delete", takes an `aria-label` that holds them, since a person who speaks to the page asks for what they read.
 
 | Prop      | Type                   | Default     | Description                         |
 | --------- | ---------------------- | ----------- | ----------------------------------- |

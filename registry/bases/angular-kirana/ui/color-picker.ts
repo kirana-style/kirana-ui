@@ -90,7 +90,6 @@ class ColorPickerValue {
   host: {
     "data-slot": "color-picker-area-thumb",
     "[attr.aria-label]": "ariaLabel() ?? labels().area",
-    "[attr.aria-roledescription]": "roleDescription() ?? labels().areaThumb",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -99,10 +98,6 @@ class ColorPickerAreaThumb {
   /** The thumb's name, which a screen reader announces: "Colour". */
   readonly ariaLabel = input<string | undefined>(undefined, {
     alias: "aria-label",
-  })
-  /** What a screen reader calls the thumb's kind: "2D slider". */
-  readonly roleDescription = input<string | undefined>(undefined, {
-    alias: "aria-roledescription",
   })
   protected readonly labels = injectLabels("colorPicker")
   readonly sx = input<SxInput>()
@@ -588,12 +583,14 @@ class ColorPicker {
   readonly alpha = input(false, { transform: booleanAttribute })
   readonly thumbAlignment = input<"center" | "edge">("edge")
   readonly sx = input<SxInput>()
+  private readonly words = injectLabels("colorPicker")
   protected readonly part = computed(() => partSx(colorPicker.root, this.sx()))
 
   constructor() {
     hostInputs(KpColorPicker, {
       alpha: () => this.alpha(),
       thumbAlignment: () => this.thumbAlignment(),
+      labels: computed(() => ({ areaRoleDescription: this.words().areaThumb })),
     })
   }
 }
