@@ -39,6 +39,10 @@ an entry defines its element; `@kirana-ui/web` alone defines them all.
   the part has no value for stays yours (`aria-controls="note"` while the panel is not in the
   page), and a part that writes its own text (a calendar's heading, a meter's value) writes it only
   while its element has no content of its own.
+- **A default gives way to your element's own**: an `id`, an `aria-label`, a `role`, an
+  `aria-relevant` or an `aria-roledescription` that the part works the same without. Write yours in
+  the HTML, since one first written after the part is bound is replaced by the part's next value.
+  The words among them are also the root's `labels` property, for every part at once.
 - **A part that is not shown is taken out of the page**, and put back where it was.
   `kui-keep-mounted` keeps it.
 - **A `portal` part is drawn at the end of `<body>`** while the component is open.

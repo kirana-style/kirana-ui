@@ -118,6 +118,22 @@ describe("kirana's words the primitive writes", () => {
       .toEqual(["carrousel", "diapositive", "diapositive"])
   })
 
+  it("calls them what the page writes or binds, over the provider's", async () => {
+    await drawWords("carouselOwn")
+    await expect
+      .poll(roleDescriptions)
+      .toEqual(["galerie", "vue", "diapositive"])
+  })
+
+  it("calls and names the colour area's thumb from the provider", async () => {
+    await drawWords("colorPicker")
+    const thumb = '[data-slot="color-picker-area-thumb"]'
+    await expect
+      .poll(() => attributes(thumb, "aria-roledescription"))
+      .toEqual(["curseur 2D"])
+    expect(attributes(thumb)).toEqual(["Couleur"])
+  })
+
   it("names the scroller's viewport in English without a provider", async () => {
     await drawWords("scroller")
     await expect.poll(viewportName).toBe("Messages")
@@ -131,6 +147,13 @@ describe("kirana's words the primitive writes", () => {
   it("names it from its own aria-label over the provider's", async () => {
     await drawWords("scrollerOwn")
     await expect.poll(viewportName).toBe("Unterhaltung")
+  })
+
+  it("follows a name the page binds, over the provider's", async () => {
+    await drawWords("scrollerBound")
+    await expect.poll(viewportName).toBe("Unterhaltung")
+    document.querySelector("button")?.click()
+    await expect.poll(viewportName).toBe("Verlauf")
   })
 
   it("names each star from the provider", async () => {

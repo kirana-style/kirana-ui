@@ -910,7 +910,7 @@ The button reads the key for its `direction`.
 
 <!-- ::start:only angular/kirana,angular/ng,angular/uisdk -->
 
-The words Message Scroller writes itself are inputs, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
+The words Message Scroller writes itself are inputs, and `aria-label` an attribute, each read from the [labels provider](/docs/design-system/labels) when it is not given, and in English when there is none.
 
 | Part                         | Input        | Default             | Labels key                      |
 | ---------------------------- | ------------ | ------------------- | ------------------------------- |

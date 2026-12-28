@@ -247,6 +247,7 @@ function useMessageScrollerVisibility(): Signal<MessageScrollerVisibilityState> 
 })
 class MessageScroller {
   readonly sx = input<SxInput>()
+  private readonly words = injectLabels("messageScroller")
   protected readonly part = computed(() =>
     partSx(messageScroller.root, this.sx())
   )
@@ -262,6 +263,7 @@ class MessageScroller {
       scrollMargin: () => state.options().scrollMargin,
       keepPlace: state.keepPlace,
       actionsRef: () => state.actions,
+      labels: computed(() => ({ viewport: this.words().label })),
     })
     // The root's `atTop` and `atBottom` are what the scrollable hook reads, and its
     // `currentItem` and `itemsInView` what the visibility hook reads.
@@ -290,7 +292,6 @@ class MessageScroller {
   hostDirectives: [KpMessageScrollerViewport],
   host: {
     "data-slot": "message-scroller-viewport",
-    "[attr.aria-label]": "ariaLabel() ?? labels().label",
     "[class]": "part().class",
     "[style]": "part().style",
   },
@@ -300,11 +301,6 @@ class MessageScrollerViewport {
     transform: booleanAttribute,
   })
   readonly sx = input<SxInput>()
-  /** The region's name, which a screen reader announces: "Messages". */
-  readonly ariaLabel = input<string | undefined>(undefined, {
-    alias: "aria-label",
-  })
-  protected readonly labels = injectLabels("messageScroller")
   protected readonly part = computed(() =>
     partSx(messageScroller.viewport, this.sx())
   )
