@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Which frameworks' browser tests a change needs, for ci.yml's browser jobs: the frameworks as a
 # JSON list (`frameworks=`), and the jobs as a matrix (`matrix=`, one per engine and framework, the
-# longest split by base: React, Svelte and Angular in WebKit, Vue in Firefox and WebKit), written
+# longest split: React, Svelte and Angular in WebKit, Vue in Firefox and WebKit), written
 # to $GITHUB_OUTPUT, with `demos=` (`true` or `false`): whether the primitives' demos are checked
 # (`vp run primitives:demos`), which a change to their app or to anything shared asks for.
 #
@@ -16,9 +16,14 @@ set -euo pipefail
 
 ALL='["react","vue","svelte","solid","solid2","angular"]'
 
-# The jobs for a list of frameworks: each engine for each, React's, Svelte's and Angular's WebKit
-# runs (the longest, each about twice any other job) split in two by base (`bases`, a `vitest -t`
-# filter on the base's `describe`).
+# The jobs for a list of frameworks: each engine for each. The longest runs are split: the example
+# pages by base (`bases`, `base|aria`: their `examples.<base>.` files), and every other test file in
+# a job of its own (`bases` is `rest`). `scripts/ci-changes.test.ts` holds every test file to a job
+# in every engine.
+rest() {
+  echo "{\"browser\":\"$1\",\"framework\":\"$2\",\"bases\":\"rest\"}"
+}
+
 matrix() {
   local frameworks=$1 jobs=() framework engine
   for framework in $(echo "$frameworks" | tr -d '[]"' | tr ',' ' '); do
@@ -26,22 +31,27 @@ matrix() {
       if [ "$engine" = webkit ] && [ "$framework" = react ]; then
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"react\",\"bases\":\"base|aria\"}")
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"react\",\"bases\":\"uisdk|kirana\"}")
+        jobs+=("$(rest "$engine" "$framework")")
       elif [ "$engine" = firefox ] && [ "$framework" = vue ]; then
         # Vue's bases in one Firefox page run it out of memory, two of them still did: one a job.
         for base in ark reka uisdk kirana; do
           jobs+=("{\"browser\":\"firefox\",\"framework\":\"vue\",\"bases\":\"$base\"}")
         done
+        jobs+=("$(rest "$engine" "$framework")")
       elif [ "$engine" = webkit ] && [ "$framework" = vue ]; then
         # Vue's four bases in one WebKit page hung: two a job.
         jobs+=("{\"browser\":\"webkit\",\"framework\":\"vue\",\"bases\":\"ark|reka\"}")
         jobs+=("{\"browser\":\"webkit\",\"framework\":\"vue\",\"bases\":\"uisdk|kirana\"}")
+        jobs+=("$(rest "$engine" "$framework")")
       elif [ "$engine" = webkit ] && [ "$framework" = svelte ]; then
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"ark|bits\"}")
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"uisdk|kirana\"}")
+        jobs+=("$(rest "$engine" "$framework")")
       elif [ "$engine" = webkit ] && [ "$framework" = angular ]; then
         # Kirana Primitives has some twenty-five pages more than either other base: alone.
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"angular\",\"bases\":\"ng|uisdk\"}")
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"angular\",\"bases\":\"kirana\"}")
+        jobs+=("$(rest "$engine" "$framework")")
       else
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"$framework\",\"bases\":\"\"}")
       fi
