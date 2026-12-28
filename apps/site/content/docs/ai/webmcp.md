@@ -96,11 +96,11 @@ dialog of your own and resolve with the person's answer.
 
 `registerTools` takes, beside `allow`:
 
-| Option       | What it does                                                                                                                                                    |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prefix`     | Put before each tool's name: `"form_"` gives `form_snapshot`, `form_act` and `form_query`. See [Beside another library's tools](#beside-another-librarys-tools) |
-| `tools`      | Which tools to offer: `["snapshot", "query"]` lets the browser's agent read the page and change nothing. All three unless you say                               |
-| `onToolCall` | Hears each call the browser's agent makes, after `createAgent`'s own `onToolCall`. See [Stop the browser's agent](#stop-the-browsers-agent)                     |
+| Option       | What it does                                                                                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prefix`     | Put before each tool's name: `"form_"` gives `form_snapshot`, `form_act` and `form_query`. See [Beside another library's tools](#beside-another-library-s-tools) |
+| `tools`      | Which tools to offer: `["snapshot", "query"]` lets the browser's agent read the page and change nothing. All three unless you say                                |
+| `onToolCall` | Hears each call the browser's agent makes, after `createAgent`'s own `onToolCall`. See [Stop the browser's agent](#stop-the-browser-s-agent)                     |
 
 ## 3. Offer them while the page is shown
 

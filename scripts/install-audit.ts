@@ -845,7 +845,7 @@ export function choicesAsAsked(root: string, asked: AskedChoices): Finding[] {
     pnpm: /(?:^|[\s`(])pnpm (?:exec|dlx|run|install|dev|build|lint|format|typecheck)\b/m,
     yarn: /(?:^|[\s`(])yarn (?:dlx|run|install|kirana-style|dev|build|lint|format|typecheck)\b/m,
     bun: /(?:^|[\s`(])(?:bunx|bun (?:run|install)) \S/m,
-    vp: /(?:^|[\s`(])(?:vpx|vp (?:run|check|install|lint|fmt)) \S/m,
+    vp: /(?:^|[\s`(])(?:vpx|vp (?:exec|run|check|install|lint|fmt)) \S/m,
     deno: /(?:^|[\s`(])deno (?:run|task|install) \S/m,
   }
   const vitePlus =

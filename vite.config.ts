@@ -297,7 +297,7 @@ export default defineConfig({
         dependsOn: ["content"],
         cache: { input: SOURCES, output: [] },
       },
-      // The site's docs content from `apps/site/content` (docs-core's `generate()`): the manifest,
+      // The site's docs content from `apps/site/content` (`@kirana-docs/core`'s `generate()`): the manifest,
       // each page parsed, the search records, the code colours, `llms.txt` and the markdown twins.
       // Not committed; the types and the build read it.
       content: {

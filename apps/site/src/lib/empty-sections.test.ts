@@ -1,4 +1,4 @@
-import { narrow } from "@workspace/docs-core/variants.ts"
+import { narrow } from "@kirana-docs/core/variants"
 import { describe, expect, it } from "vite-plus/test"
 
 import {

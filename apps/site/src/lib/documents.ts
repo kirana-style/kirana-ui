@@ -1,5 +1,5 @@
 import type { MarkdownDocument } from "@tanstack/markdown"
-import { createDocuments } from "@workspace/docs-core/pages.ts"
+import { createDocuments } from "@kirana-docs/core/pages"
 
 /**
  * Parsed documents, one module per page, loaded on demand. Only the docs route's loader imports

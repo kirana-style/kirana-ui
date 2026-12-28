@@ -3,7 +3,7 @@
  * framework and base): a switch of the page's framework's bases the page has (React: Kirana
  * Primitives, Base UI, React Aria, ui-sdk), each a link to its own URL, the page's own chosen; none where the framework has
  * one. The framework itself is the sidebar's picker, so the row does not name
- * it again. The generator places it (`docs-core`'s `variants.ts`); the links are real anchors, so a
+ * it again. The generator places it (`@kirana-docs/core/variants`); the links are real anchors, so a
  * crawler and the prerender reach every variant, and choosing one is a navigation that also saves
  * the reader's choice for the rest of the site. At the row's end, the chosen base's logo where it
  * has an official one, as upstream's switcher shows it (its marks for Base UI and React Aria).

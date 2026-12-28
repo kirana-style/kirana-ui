@@ -1,7 +1,7 @@
 /**
  * Whether a docs page's previews list every base that has their example. A source published once
  * per variant (`variants` in its frontmatter) drops an embed from a variant's page when the
- * embed's `combinations` leaves that variant out (docs-core's `narrow`), so a list that falls
+ * embed's `combinations` leaves that variant out (`@kirana-docs/core`'s `narrow`), so a list that falls
  * behind the registry hides the preview on whole pages. The content task runs this on every
  * variant source and fails on what it returns.
  *

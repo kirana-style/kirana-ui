@@ -1,4 +1,4 @@
-import { createPages } from "@workspace/docs-core/pages.ts"
+import { createPages } from "@kirana-docs/core/pages"
 
 import { PAGES } from "@/generated/content.gen"
 

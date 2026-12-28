@@ -746,7 +746,7 @@ describe("compose", () => {
       const expected =
         skeleton.tooling === "vite-plus"
           ? skeleton.monorepo === "none"
-            ? "vpx"
+            ? "vp exec"
             : "vp -C apps/web exec"
           : skeleton.monorepo === "none"
             ? "{exec}"

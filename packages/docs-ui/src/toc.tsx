@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { css } from "@kirana-style/core"
 
-import type { PageHeading } from "@workspace/docs-core/types.ts"
+import type { PageHeading } from "@kirana-docs/core/types"
 import {
   duration,
   fontSize,

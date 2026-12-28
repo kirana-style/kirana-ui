@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
 import { Markdown } from "@tanstack/markdown/react"
 
-import { pageHeadings } from "@workspace/docs-core/pages.ts"
+import { pageHeadings } from "@kirana-docs/core/pages"
 import {
   chooseCombination,
   rememberCombination,

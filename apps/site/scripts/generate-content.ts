@@ -1,12 +1,13 @@
 /**
- * Regenerates the docs content: `bun run generate:content`. The engine is `@workspace/docs-core`;
+ * Regenerates the docs content: `bun run generate:content`. The engine is `@kirana-docs/core`;
  * this file only says where the site's content lives and how its `llms.txt` introduces it. The
  * output is not committed: `predev`, `prebuild` and the workspace's `content` task write it.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 
-import { generate } from "@workspace/docs-core/generate.ts"
-import { narrow } from "@workspace/docs-core/variants.ts"
+import { DOCS_FIELDS, readFrontmatter } from "@kirana-docs/core/frontmatter"
+import { generate } from "@kirana-docs/core/generate"
+import { narrow } from "@kirana-docs/core/variants"
 // The site's address, one constant: the Worker's until the domain is attached.
 import { SITE } from "@workspace/create/catalog.ts"
 
@@ -181,6 +182,13 @@ function patternMarkup(section: string, name: string): string[] | undefined {
   ).map((entry) => `${entry.framework}/${entry.base}`)
 }
 
+/** A page's frontmatter, read as the engine reads it. */
+function frontmatter(file: URL) {
+  const text = readFileSync(file, "utf8")
+  const [, front = ""] = /^---\n([\s\S]*?)\n---\n/.exec(text) ?? []
+  return readFrontmatter(front, file.pathname, DOCS_FIELDS).values
+}
+
 /** A section's pages but its index, in the nav's order (`content/docs/<section>/`). */
 function sectionPages(section: string) {
   const folder = new URL(`../content/docs/${section}/`, import.meta.url)
@@ -188,10 +196,10 @@ function sectionPages(section: string) {
   return readdirSync(folder)
     .filter((file) => file.endsWith(".md") && file !== "index.md")
     .map((file) => {
-      const text = readFileSync(new URL(file, folder), "utf8")
+      const { title, description } = frontmatter(new URL(file, folder))
       return {
-        title: /^title: (.+)$/m.exec(text)?.[1] ?? file.slice(0, -3),
-        description: /^description: (.+)$/m.exec(text)?.[1] ?? "",
+        title,
+        description,
         href: `/docs/${section}/${file.slice(0, -3)}`,
       }
     })
@@ -204,11 +212,11 @@ function componentPages() {
   return readdirSync(folder)
     .filter((file) => file.endsWith(".md") && file !== "index.md")
     .map((file) => {
-      const text = readFileSync(new URL(file, folder), "utf8")
+      const front = frontmatter(new URL(file, folder))
       return {
         name: file.slice(0, -3),
-        title: /^title: (.+)$/m.exec(text)?.[1] ?? file.slice(0, -3),
-        new: /^new: true$/m.test(text),
+        title: front.title,
+        new: front.new === true,
       }
     })
     .sort((left, right) => left.title.localeCompare(right.title))
@@ -220,6 +228,31 @@ await generate({
   generatedBy: "scripts/generate-content.ts",
   regenerateCommand: "bun run generate:content",
   check: process.argv.includes("--check"),
+  // As a sentence names them: "With the AI SDK:" heads a block in a page's twin.
+  runtimes: RUNTIMES.map(({ id, label }) => ({
+    id,
+    name: id === "ai-sdk" ? `the ${label}` : label,
+  })),
+  highlight: {
+    commands: ["kirana-style", "kirana"],
+    flags: [
+      "dry-run",
+      "yes",
+      "install",
+      "preset",
+      "json",
+      "html",
+      "out",
+      "minify",
+      "format",
+      "stats",
+      "write",
+      "report",
+      "webpack",
+      "force",
+      "config-json",
+    ],
+  },
   variants: VARIANTS,
   defaultVariant: defaultOf,
   // A component's shared samples and its props, as each framework writes them, and its

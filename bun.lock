@@ -250,6 +250,7 @@
         "@fontsource-variable/inter": "catalog:",
         "@fontsource-variable/oxanium": "catalog:",
         "@hugeicons/core-free-icons": "catalog:",
+        "@kirana-docs/core": "catalog:",
         "@kirana-style/core": "catalog:",
         "@kirana-style/preset-scales": "catalog:",
         "@kirana-style/states": "catalog:",
@@ -258,7 +259,6 @@
         "@tanstack/react-router": "catalog:",
         "@tanstack/react-start": "catalog:",
         "@workspace/create": "workspace:*",
-        "@workspace/docs-core": "workspace:*",
         "@workspace/docs-ui": "workspace:*",
         "@workspace/fonts": "workspace:*",
         "@workspace/registry": "workspace:*",
@@ -309,22 +309,8 @@
       "name": "@workspace/create",
       "version": "0.0.0",
       "dependencies": {
-        "@workspace/docs-core": "workspace:*",
+        "@kirana-docs/core": "catalog:",
         "@workspace/registry": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/node": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-        "vite-plus": "catalog:",
-      },
-    },
-    "packages/docs-core": {
-      "name": "@workspace/docs-core",
-      "version": "0.0.0",
-      "dependencies": {
-        "@tanstack/highlight": "catalog:",
-        "@tanstack/markdown": "catalog:",
       },
       "devDependencies": {
         "@types/node": "catalog:",
@@ -339,11 +325,11 @@
       "dependencies": {
         "@fontsource-variable/jetbrains-mono": "catalog:",
         "@hugeicons/core-free-icons": "catalog:",
+        "@kirana-docs/core": "catalog:",
         "@kirana-style/core": "catalog:",
         "@kirana-style/preset-scales": "catalog:",
         "@tanstack/markdown": "catalog:",
         "@tanstack/react-router": "catalog:",
-        "@workspace/docs-core": "workspace:*",
         "@workspace/registry": "workspace:*",
         "@workspace/shell": "workspace:*",
         "react": "catalog:",
@@ -641,6 +627,7 @@
     "@json-render/solid": "0.24.0",
     "@json-render/svelte": "0.24.0",
     "@json-render/vue": "0.24.0",
+    "@kirana-docs/core": "0.1.2",
     "@kirana-style/angular": "0.4.12",
     "@kirana-style/compiler": "0.4.12",
     "@kirana-style/core": "0.4.12",
@@ -1177,6 +1164,8 @@
     "@json-render/svelte": ["@json-render/svelte@0.24.0", "", { "dependencies": { "@json-render/core": "0.24.0" }, "peerDependencies": { "svelte": "^5.0.0", "zod": "^4.0.0" } }, "sha512-Xve3zB3sOnB7pzTpqQSD9fkUHZaoCiEZw/cMD81XzL+J+LVvSMNiemuzbBV/k6pTUP0YuUhkqSF3ei9UZj2mCA=="],
 
     "@json-render/vue": ["@json-render/vue@0.24.0", "", { "dependencies": { "@json-render/core": "0.24.0" }, "peerDependencies": { "vue": "^3.5.0", "zod": "^4.0.0" } }, "sha512-Vr3qq56TzZEngNq3PUhgwolv4KwjopLF1HY7GSH1ldgtD8liY7qwOTxvX7/2D341ztPZke2pH1LZsHkWQpBEiQ=="],
+
+    "@kirana-docs/core": ["@kirana-docs/core@0.1.2", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "@tanstack/highlight": "^1.2.12", "@tanstack/markdown": "^1.2.4", "yaml": "^2.9.1" } }, "sha512-NEE4C+Ab3bEnVNOebMaR0tP4RoOH+WSR20VwsiVU1bQL7pPR+74EE25lBcEn2jBYmszOVlOAt1inktQWqEewPg=="],
 
     "@kirana-style/angular": ["@kirana-style/angular@0.4.12", "", { "dependencies": { "@kirana-style/compiler": "0.4.12", "@kirana-style/core": "0.4.12" }, "peerDependencies": { "@angular/build": ">=20.0.0", "@angular/core": ">=20.0.0", "@kirana-style/vite": "0.4.12" }, "optionalPeers": ["@angular/build", "@kirana-style/vite"] }, "sha512-uYGoc6KZZ8NhZk9kr+kve8cFOmr4V1BFcxEkylHYHBP3vINd4LFTkD7n6kawB5sbNStrIX/WnePOWQwK5VsdPg=="],
 
@@ -2001,8 +1990,6 @@
     "@workspace/builder": ["@workspace/builder@workspace:packages/builder"],
 
     "@workspace/create": ["@workspace/create@workspace:packages/create"],
-
-    "@workspace/docs-core": ["@workspace/docs-core@workspace:packages/docs-core"],
 
     "@workspace/docs-ui": ["@workspace/docs-ui@workspace:packages/docs-ui"],
 
@@ -3137,6 +3124,8 @@
     "y18n": ["y18n@5.0.8", "", {}, "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA=="],
 
     "yallist": ["yallist@3.1.1", "", {}, "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="],
+
+    "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
 
     "yargs": ["yargs@18.2.1", "", { "dependencies": { "cliui": "^9.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "string-width": "^8.2.1", "y18n": "^5.0.5", "yargs-parser": "^22.0.0" } }, "sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ=="],
 

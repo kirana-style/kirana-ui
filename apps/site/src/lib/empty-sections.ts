@@ -1,6 +1,6 @@
 /**
  * Whether every heading on a docs page has something under it. A source published once per variant
- * loses its other variants' blocks on the way (docs-core's `narrow`: an `::only` block, a variant
+ * loses its other variants' blocks on the way (`@kirana-docs/core`'s `narrow`: an `::only` block, a variant
  * tab, an embed whose `combinations` leaves the variant out), and a heading written outside them
  * stays behind with nothing to head: an Installation with no command, a Usage with no code. The
  * content task reads each variant's page this way and fails on what it returns.

@@ -452,7 +452,7 @@ const remove = registerTools(agent, {
 
 `prefix` names the tools apart beside another library's bridge (`"form_"` gives `form_snapshot` …),
 `tools` chooses which are offered (`["snapshot", "query"]`), and an `onToolCall` given there hears
-the browser's agent alone ([WebMCP](/docs/ai/webmcp#beside-another-librarys-tools) has them).
+the browser's agent alone ([WebMCP](/docs/ai/webmcp#beside-another-library-s-tools) has them).
 
 ## Beside another library's bridge
 

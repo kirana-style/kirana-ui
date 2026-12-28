@@ -13,7 +13,7 @@
  * the visitor switched to the other scheme — a dark logo on a dark page.
  */
 import { css } from "@kirana-style/core"
-import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
+import type { PackageManager } from "@kirana-docs/core/package-managers"
 
 import type { Sx } from "@workspace/registry/lib/sx"
 
@@ -97,7 +97,7 @@ export function BrandIcon({
 
 /**
  * The package managers the install tabs offer, with their logos: one for every manager in
- * docs-core's `PACKAGE_MANAGERS`, so a manager added there without one is a type error, not a
+ * `@kirana-docs/core`'s `PACKAGE_MANAGERS`, so a manager added there without one is a type error, not a
  * page that throws when it hydrates. Vite+ (`vp`) shows Vite's mark until a logo of its own is in
  * `brands/`.
  */

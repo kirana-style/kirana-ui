@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router"
 import { props as styleProps } from "@kirana-style/core"
 import type { Sx } from "@workspace/registry/lib/sx"
-import { variantHref } from "@workspace/docs-core/variants.ts"
+import { variantHref } from "@kirana-docs/core/variants"
 import { useSavedCombination } from "@workspace/docs-ui/combination.ts"
 
 import { VARIANT_LINKS } from "@/generated/links.gen"

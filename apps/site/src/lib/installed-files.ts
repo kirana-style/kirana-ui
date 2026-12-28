@@ -31,7 +31,7 @@ export function useInstalledFiles(name: string, combination: string) {
       })
       .then((value) => live && setItem(value))
       .catch(() => live && setFailed(true))
-    void import("@workspace/docs-core/highlight.ts").then(
+    void import("@kirana-docs/core/highlight").then(
       ({ highlightSource }) =>
         live &&
         setHighlight(
