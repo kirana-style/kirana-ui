@@ -16,6 +16,7 @@
     shouldFilter = true,
     dir,
     onSelect,
+    highlightedValue,
     class: className,
     children,
     ...rest
@@ -24,6 +25,8 @@
     dir?: "ltr" | "rtl" | undefined
     /** Heard when an item is chosen, after the item's own `onSelect`. */
     onSelect?: ((value: string) => void) | undefined
+    /** The highlighted item's value, while the caller holds it, with `onHighlightedValueChange`. */
+    highlightedValue?: string | null | undefined
     class?: ClassValue | null | undefined
     children?: Snippet | undefined
     [attribute: string]: unknown
@@ -43,6 +46,11 @@
   }
 </script>
 
+<!--
+  The highlight is bound to what the caller gives, and what the root writes back is left: given
+  nothing, the root keeps what it told as if a caller held it, and a list that is held loses an
+  arrow pressed before the next row is drawn.
+-->
 <Command.Root
   data-slot="command"
   {...{ "cmdk-root": "" }}
@@ -52,6 +60,7 @@
     chosen(value)
     onSelect?.(value)
   }}
+  bind:highlightedValue={() => highlightedValue, () => {}}
   {...rest}
   sx={[command.root, className as Sx]}
 >
