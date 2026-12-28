@@ -185,6 +185,11 @@ describe.each(Object.keys(modules) as Base[])("%s", (base) => {
         document
           .querySelector('[role="menuitem"][data-highlighted]')
           ?.textContent?.trim()
+      // Ark UI gives the menu the focus a frame after its rows are in the page: a key pressed before
+      // that is the button's.
+      await expect
+        .poll(() => document.activeElement?.getAttribute("role"))
+        .toBe("menu")
       // The first row, then one step back: round to the last.
       await userEvent.keyboard("{Home}")
       await expect

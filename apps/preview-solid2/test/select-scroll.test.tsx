@@ -32,6 +32,11 @@ it.each(["uisdk", "kirana"] as const)(
     await userEvent.click(trigger)
     // A row in the middle, so the list opens with more of it above and below, and both arrows
     // appear at once: Solid moves an element when siblings come in on both sides of it.
+    // Once the focus has gone into the list, which can take a frame: a key pressed before that is
+    // the button's.
+    await expect
+      .poll(() => document.activeElement?.closest('[role="combobox"]') ?? null)
+      .toBeNull()
     await userEvent.keyboard("{End}")
     for (let step = 0; step < 14; step++) await userEvent.keyboard("{ArrowUp}")
     await userEvent.keyboard("{Enter}")
