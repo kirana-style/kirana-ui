@@ -198,7 +198,9 @@ watch(
 
 function stopMicrophone() {
   if (stream) {
-    stream.getTracks().forEach((track) => track.stop())
+    stream.getTracks().forEach((track) => {
+      track.stop()
+    })
     stream = null
     emit("streamEnd")
   }

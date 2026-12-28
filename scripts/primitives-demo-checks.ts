@@ -306,7 +306,7 @@ async function same(page: Page, slug: string): Promise<string[]> {
       against?.theme === "light" &&
       rest?.elements.length === css!.elements.length
     )
-      css!.elements.forEach(([tag, found], index) =>
+      css!.elements.forEach(([tag, found], index) => {
         COLOURS.forEach((property) => {
           const at = PROPERTIES.indexOf(property)
           const wanted = rest!.elements[index]![1][at]
@@ -315,7 +315,7 @@ async function same(page: Page, slug: string): Promise<string[]> {
               `${state}: css ${tag} ${property}: ${found[at]} (at rest: ${wanted})`
             )
         })
-      )
+      })
     ;[css!, ...others].forEach(({ error }, at) => {
       if (error) report.push(`${state}: ${STYLINGS[at]} did not draw: ${error}`)
     })
@@ -327,7 +327,7 @@ async function same(page: Page, slug: string): Promise<string[]> {
         )
         return
       }
-      elements.forEach(([tag, found], index) =>
+      elements.forEach(([tag, found], index) => {
         found.forEach((value, at) => {
           const wanted = css!.elements[index]![1][at]
           // Focus stays in the frame pressed last, so its ring is read at rest only.
@@ -339,7 +339,7 @@ async function same(page: Page, slug: string): Promise<string[]> {
               `${state}: ${styling} ${tag} ${PROPERTIES[at] ?? "box"}: ${value} (css: ${wanted})`
             )
         })
-      )
+      })
     })
   }
   return [...new Set(report)]

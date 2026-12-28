@@ -53,7 +53,7 @@ const styles = {
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger as-child>
-              <button :sx="styles.button">
+              <button type="button" :sx="styles.button">
                 Components
                 <IconPlaceholder
                   lucide="ChevronDownIcon"

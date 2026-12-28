@@ -26,14 +26,20 @@ const styles = {
       <BubbleGroup>
         <Bubble variant="tinted" align="end">
           <BubbleContent as-child>
-            <button @click="() => toast('You clicked forgot password')">
+            <button
+              type="button"
+              @click="() => toast('You clicked forgot password')"
+            >
               I forgot my password
             </button>
           </BubbleContent>
         </Bubble>
         <Bubble variant="tinted" align="end">
           <BubbleContent as-child>
-            <button @click="() => toast('You clicked help with subscription')">
+            <button
+              type="button"
+              @click="() => toast('You clicked help with subscription')"
+            >
               I need help with my subscription
             </button>
           </BubbleContent>
@@ -41,6 +47,7 @@ const styles = {
         <Bubble variant="tinted" align="end">
           <BubbleContent as-child>
             <button
+              type="button"
               @click="
                 () => toast('You clicked something else. Talk to a human.')
               "

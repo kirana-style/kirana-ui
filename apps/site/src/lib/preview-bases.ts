@@ -49,13 +49,13 @@ function scopes(source: string, labels: ReadonlyMap<string, string>) {
     // A tab group narrows only when every heading is a variant's label.
     if (!headings.length || named.some((list) => list.includes(undefined)))
       continue
-    headings.forEach((heading, index) =>
+    headings.forEach((heading, index) => {
       out.push({
         start: bodyStart + heading.index,
         end: bodyStart + (headings[index + 1]?.index ?? body.length),
         variants: named[index] as string[],
       })
-    )
+    })
   }
   return out
 }

@@ -135,7 +135,9 @@ function Carousel(props: {
   // Embla's events, emitted from ui-sdk's: a page chosen, come to rest, or the pages re-measured.
   const listeners = new Map<CarouselEvent, Set<(api: CarouselApi) => void>>()
   const emit = (event: CarouselEvent) =>
-    listeners.get(event)?.forEach((callback) => callback(api))
+    listeners.get(event)?.forEach((callback) => {
+      callback(api)
+    })
   const api: CarouselApi = {
     selectedScrollSnap: () => controller.getPage() - 1,
     scrollSnapList: () => {

@@ -91,7 +91,9 @@ export function DataTable(props: { data: Item[] }) {
     }),
   ]
   onCleanup(() => {
-    offs.forEach((off) => off())
+    offs.forEach((off) => {
+      off()
+    })
     manager.destroy()
   })
 

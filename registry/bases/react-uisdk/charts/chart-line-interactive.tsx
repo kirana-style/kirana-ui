@@ -312,6 +312,7 @@ export default function ChartLineInteractive() {
         <div sx={styles.figures}>
           {SERIES.map((series) => (
             <button
+              type="button"
               key={series}
               data-active={activeChart === series}
               sx={styles.figure}

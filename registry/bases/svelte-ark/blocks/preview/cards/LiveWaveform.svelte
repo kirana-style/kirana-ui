@@ -192,12 +192,17 @@
         fadeToIdle()
       }
     })
-    return () => cleanups.forEach((cleanup) => cleanup())
+    return () =>
+      cleanups.forEach((cleanup) => {
+        cleanup()
+      })
   })
 
   function stopMicrophone() {
     if (stream) {
-      stream.getTracks().forEach((track) => track.stop())
+      stream.getTracks().forEach((track) => {
+        track.stop()
+      })
       stream = null
       onStreamEnd?.()
     }
@@ -252,7 +257,10 @@
       })()
       onCleanup(stopMicrophone)
     })
-    return () => cleanups.forEach((cleanup) => cleanup())
+    return () =>
+      cleanups.forEach((cleanup) => {
+        cleanup()
+      })
   })
 
   // The drawing loop.

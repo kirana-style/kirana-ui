@@ -28,7 +28,10 @@ export default function BubbleLinkButtonDemo() {
           <Bubble variant="tinted" align="end">
             <BubbleContent
               render={
-                <button onClick={() => toast("You clicked forgot password")} />
+                <button
+                  type="button"
+                  onClick={() => toast("You clicked forgot password")}
+                />
               }
             >
               I forgot my password
@@ -38,6 +41,7 @@ export default function BubbleLinkButtonDemo() {
             <BubbleContent
               render={
                 <button
+                  type="button"
                   onClick={() => toast("You clicked help with subscription")}
                 />
               }
@@ -49,6 +53,7 @@ export default function BubbleLinkButtonDemo() {
             <BubbleContent
               render={
                 <button
+                  type="button"
                   onClick={() =>
                     toast("You clicked something else. Talk to a human.")
                   }

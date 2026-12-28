@@ -49,7 +49,9 @@ export default function BreadcrumbDropdown() {
           </BreadcrumbSeparator>
           <BreadcrumbItem>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<button sx={styles.button} />}>
+              <DropdownMenuTrigger
+                render={<button type="button" sx={styles.button} />}
+              >
                 Components
                 <IconPlaceholder
                   lucide="ChevronDownIcon"

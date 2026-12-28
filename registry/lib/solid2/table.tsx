@@ -65,7 +65,9 @@ function solidStoreReactivity() {
       subscriptions.add(subscription)
     },
     unmount: () => {
-      subscriptions.forEach((subscription) => subscription.unsubscribe())
+      subscriptions.forEach((subscription) => {
+        subscription.unsubscribe()
+      })
       subscriptions.clear()
     },
     untrack: <T,>(fn: () => T) => untrack(fn),

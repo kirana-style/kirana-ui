@@ -286,6 +286,7 @@ export default function ChartBarInteractive() {
           <For each={SERIES}>
             {(series) => (
               <button
+                type="button"
                 data-active={activeChart() === series ? "true" : "false"}
                 sx={styles.figure}
                 onClick={() => setActiveChart(series)}
