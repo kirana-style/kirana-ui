@@ -62,6 +62,9 @@ export function browserTest(
     setupFiles,
     // A page with forty triggers presses and waits on each: well past Vitest's 15 s.
     testTimeout: 60_000,
+    // What a test waits for can need a frame (a list drawn from its scroll event), and CI's WebKit
+    // can draw one over a second late: well past Vitest's own second. A wait that is met ends at once.
+    expect: { poll: { timeout: 10_000 } },
     // One page per file, and nothing left between tests: each test mounts and unmounts its own.
     browser: {
       enabled: true,

@@ -104,6 +104,11 @@
   })
 </script>
 
+<!--
+  The highlight is bound to what the caller gives, and what the root writes back is left: given as a
+  plain prop, the root keeps what it told as if a caller held it, and a list that is held loses an
+  arrow pressed before the next row is drawn. The caller hears `onHighlightedValueChange`.
+-->
 {#if multiple}
   <Combobox.Root
     multiple
@@ -112,7 +117,7 @@
     onValueChange={(next: unknown[]) => report(next)}
     {autoHighlight}
     {disabled}
-    {highlightedValue}
+    bind:highlightedValue={() => highlightedValue, () => {}}
     {defaultHighlightedValue}
     onHighlightedValueChange={
       onHighlightedValueChange as RootProps["onHighlightedValueChange"]
@@ -128,7 +133,7 @@
     onValueChange={(next: unknown) => report(next)}
     {autoHighlight}
     {disabled}
-    {highlightedValue}
+    bind:highlightedValue={() => highlightedValue, () => {}}
     {defaultHighlightedValue}
     onHighlightedValueChange={
       onHighlightedValueChange as RootProps["onHighlightedValueChange"]

@@ -153,8 +153,8 @@ jobs:
   # page mounted and every trigger pressed on each framework and base, no error and no form submitted;
   # the chart's entrance; Angular's popups in place. One job per engine and framework, side by side
   # (`vp run browser:<framework>`), each installing only its engine; the frameworks are the ones this
-  # change needs, and the longest jobs (React's, Svelte's and Angular's in WebKit) are split in two
-  # by base (`changes`' matrix).
+  # change needs, and the longest jobs (`scripts/ci-changes.sh`) are split: the example pages by
+  # base, and every other test in a job of its own (`rest`).
   browser:
     runs-on: ubuntu-26.04
     name: browser tests (${{ matrix.framework }}${{ matrix.bases && format(' {0}', matrix.bases) || '' }}, ${{ matrix.browser }})
@@ -233,8 +233,8 @@ jobs:
           path: ~/apt-archives
           key: apt-${{ runner.os }}-${{ runner.arch }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
 
-      # A whole framework through its cached task; a share of its bases straight through Vitest,
-      # by their files and their `describe` (which `vp run` does not pass on).
+      # A whole framework through its cached task; a share of its tests straight through Vitest, by
+      # their files (which `vp run` does not pass on).
       # Through `scripts/ci-browser.sh`, which runs the tests a second time when the engine's page
       # crashed, naming each test and printing the engine's own output, and never when a test failed.
       - name: Browser tests
@@ -247,13 +247,15 @@ jobs:
         run: |
           if [ -z "$BASES" ]; then
             bash scripts/ci-browser.sh "$FRAMEWORK"
+          elif [ "$BASES" = rest ]; then
+            # Everything but the example pages, on every base: those load lazily, item by item.
+            bash scripts/ci-browser.sh "$FRAMEWORK" --exclude '**/examples.*'
           else
-            # The bases' own files by name (`examples.<base>.`, and `triggers-in-form` and Angular's
-            # `popups`, whose bases load lazily), not `-t` alone: `-t` still imports every file, so
-            # every base's examples, into the one page (Vue's UI SDK job peaked at 3.3 GB in Firefox;
-            # its own file alone, 1.5 GB). `-t` then keeps only these bases' tests.
+            # The bases' example pages by their files (`examples.<base>.`), not `-t`: `-t` still
+            # imports every file, so every base's examples, into the one page (Vue's UI SDK job
+            # peaked at 3.3 GB in Firefox; its own file alone, 1.5 GB).
             files=$(echo "$BASES" | tr '|' '\n' | sed 's/.*/examples.&./')
-            bash scripts/ci-browser.sh "$FRAMEWORK" $files triggers-in-form popups -t "^($BASES) > "
+            bash scripts/ci-browser.sh "$FRAMEWORK" $files
           fi
 
   # The registry installed with Kirana's own installer, as Get Code has a reader do it: a skeleton

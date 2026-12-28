@@ -28,6 +28,29 @@ async function press(key: string, times = 1) {
     await userEvent.keyboard(`{${key}}`)
 }
 
+/**
+ * The arrow pressed again and again, each press a task of its own: faster than the page draws, as a
+ * held key is while the page is busy, so the keys go past the last row drawn.
+ */
+async function pressFast(times: number) {
+  const input = document.querySelector('[role="combobox"]')!
+  for (let index = 0; index < times; index++) {
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "ArrowDown",
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+    // Not a timer, which waits 4 ms once a few are nested: time enough for the page to draw.
+    await new Promise((resolve) => {
+      const { port1, port2 } = new MessageChannel()
+      port1.onmessage = resolve
+      port2.postMessage(null)
+    })
+  }
+}
+
 describe("kirana", () => {
   it("a combobox of ten thousand reaches every row and reopens on the chosen one", async () => {
     const { errors } = await mountItem("kirana", "combobox-virtualized")
@@ -50,6 +73,21 @@ describe("kirana", () => {
     await expect.element(page.getByText("No items found.")).toBeVisible()
     expect(errors).toEqual([])
   })
+
+  it.each([
+    ["combobox-virtualized", 60, "Item 60 60/10000"],
+    ["command-virtualized", 59, "Terminal: Duplicate 60 60/5000"],
+  ])(
+    "%s loses no key pressed before its rows are drawn",
+    async (item, times, last) => {
+      const { errors } = await mountItem("kirana", item)
+      await userEvent.click(page.getByRole("combobox"))
+      await expect.poll(options).toBeGreaterThan(0)
+      await pressFast(times)
+      await expect.poll(place).toBe(last)
+      expect(errors).toEqual([])
+    }
+  )
 
   it("a select of five thousand opens on its chosen row and reaches both ends", async () => {
     const { errors } = await mountItem("kirana", "select-virtualized")

@@ -1602,10 +1602,11 @@ hook runs none of these tests. `vp run browser:<framework>` runs one app's
 (`browser:vue`), and CI runs one job per engine and framework, Chromium, Firefox
 and WebKit, for the frameworks the change needs: `scripts/ci-changes.sh` picks
 those whose bases, helpers or preview app it touches, none for the docs alone,
-and every one for anything shared or on a push to `main`. The longest runs are split by base
-(`matrix` in `scripts/ci-changes.sh`): React's, Vue's, Svelte's and Angular's in WebKit two bases
-a job at most, Vue's in Firefox one, each job loading its bases' own `examples.<base>.` files with a `-t` filter
-on their `describe`. CI runs each through `scripts/ci-browser.sh`: when an
+and every one for anything shared or on a push to `main`. The longest runs are split
+(`matrix` in `scripts/ci-changes.sh`): React's, Vue's, Svelte's and Angular's in WebKit, and
+Vue's in Firefox. Their example pages run by base, each job loading its bases' own
+`examples.<base>.` files, and every other test file runs in one more job (`rest`);
+`scripts/ci-changes.test.ts` fails on a test file no job runs. CI runs each through `scripts/ci-browser.sh`: when an
 engine's page crashes (Vitest ends with `VITEST_BROWSER_CONNECTION_CLOSED`, and
 its usual reporter has named no test by then), the tests run a second time with
 each test named as it finishes, and the engine's own last lines are printed, so

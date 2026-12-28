@@ -339,6 +339,9 @@ export default defineConfig({
               "registry",
               "scripts"
             ),
+            // CI's browser jobs and the test files they are held to.
+            "scripts/ci-changes.sh",
+            "apps/preview-*/test/**/*.{ts,tsx}",
             // The icons page's table of packages, which a builder test holds to Kirana's.
             "apps/site/content/docs/design-system/icons.md",
           ],
