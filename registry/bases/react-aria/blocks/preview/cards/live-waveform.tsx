@@ -248,7 +248,9 @@ const LiveWaveform = ({
   useEffect(() => {
     if (!active) {
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => track.stop())
+        streamRef.current.getTracks().forEach((track) => {
+          track.stop()
+        })
         streamRef.current = null
         onStreamEnd?.()
       }
@@ -303,7 +305,9 @@ const LiveWaveform = ({
     void setupMicrophone()
     return () => {
       if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => track.stop())
+        streamRef.current.getTracks().forEach((track) => {
+          track.stop()
+        })
         streamRef.current = null
         onStreamEnd?.()
       }

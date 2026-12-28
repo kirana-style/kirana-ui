@@ -89,7 +89,9 @@ export default function BreadcrumbRtl() {
           </BreadcrumbSeparator>
           <BreadcrumbItem>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<button sx={styles.button} />}>
+              <DropdownMenuTrigger
+                render={<button type="button" sx={styles.button} />}
+              >
                 {t.components}
                 <IconPlaceholder
                   lucide="ChevronDownIcon"

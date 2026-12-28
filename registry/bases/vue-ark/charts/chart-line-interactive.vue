@@ -297,6 +297,7 @@ const total = computed(() => ({
       </div>
       <div :sx="styles.figures">
         <button
+          type="button"
           v-for="series in SERIES"
           :key="series"
           :data-active="activeChart === series"

@@ -223,7 +223,9 @@ export function LiveWaveform(props: {
 
   function stopMicrophone() {
     if (stream) {
-      stream.getTracks().forEach((track) => track.stop())
+      stream.getTracks().forEach((track) => {
+        track.stop()
+      })
       stream = null
       local.onStreamEnd?.()
     }

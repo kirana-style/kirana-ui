@@ -284,6 +284,7 @@
     <div sx={styles.figures}>
       {#each SERIES as series (series)}
         <button
+          type="button"
           data-active={activeChart === series}
           sx={styles.figure}
           onclick={() => (activeChart = series)}

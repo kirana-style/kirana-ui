@@ -494,6 +494,9 @@ export default defineConfig({
       "kirana/override-keeps-conditions": "error",
       "kirana/no-classname-on-sx": "error",
       "kirana/no-unused": "error",
+      // A value returned to `forEach`, or none to `map` or `filter`. Biome's recommended rules refuse
+      // it too, so it would fail the check of a project on Biome that installs the component.
+      "array-callback-return": ["error", { checkForEach: true }],
       "for-direction": "error",
       "no-async-promise-executor": "error",
       "no-case-declarations": "error",

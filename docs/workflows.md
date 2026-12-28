@@ -1271,6 +1271,11 @@ with a fixture, never an ad-hoc script: open an issue on
 [kirana](https://github.com/kirana-style/kirana) with a reproduction (the
 diagnostic catalogue is in its `spec/10-compiler-architecture.md`).
 
+Oxlint's `array-callback-return` reads `forEach` too: its callback returns nothing, so it
+is `(off) => {` with the call in braces, never `(off) => off()`. Biome's recommended rules
+refuse the short form, and so would the check of a project on Biome that installs the
+component.
+
 Oxlint treats `no-shadow` and `prefer-for-of` as errors. Shadowing bites harder
 here than usual: a local `theme` or `spacing` state hides the design token of the
 same name for the rest of the function. Name the inner binding for what it holds

@@ -670,10 +670,7 @@ function CalendarDay(props: {
           >
             {/* ui-sdk's gridcell is day-picker's button: the cell is the gridcell. */}
             <Button
-              {...given}
-              role={undefined}
-              aria-selected={undefined}
-              aria-current={undefined}
+              {...omit(given, "role", "aria-selected", "aria-current")}
               type="button"
               data-slot="button"
               variant="ghost"

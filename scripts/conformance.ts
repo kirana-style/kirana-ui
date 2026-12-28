@@ -103,9 +103,11 @@ const styles = (
     ? Object.keys(PRESETS)
     : (values.styles?.split(",") ?? ["nova"])
 ).filter((style) => {
-  if (PRESETS[style]) return true
-  console.error(`conformance: no upstream code for ${style}`)
-  process.exit(2)
+  if (!PRESETS[style]) {
+    console.error(`conformance: no upstream code for ${style}`)
+    process.exit(2)
+  }
+  return true
 })
 
 /** Each framework's base and its examples' extension, for `--framework`. */

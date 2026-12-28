@@ -97,7 +97,7 @@ const { dir, t, language, locale } = useTranslation(translations, "ar")
           <BreadcrumbItem>
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
-                <button :sx="styles.button">
+                <button type="button" :sx="styles.button">
                   {{ t.components }}
                   <IconPlaceholder
                     lucide="ChevronDownIcon"

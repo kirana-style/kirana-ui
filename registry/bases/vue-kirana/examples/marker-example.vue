@@ -133,6 +133,7 @@ const styles = {
       </Marker>
       <Marker as-child>
         <button
+          type="button"
           @click="() => toast('You clicked the button')"
           :sx="styles.transitionColorsHoverTex"
         >

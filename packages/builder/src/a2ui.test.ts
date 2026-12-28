@@ -228,7 +228,9 @@ describe("the A2UI manifest", () => {
     const enums: string[] = []
     const walk = (value: unknown, path: string) => {
       if (Array.isArray(value))
-        value.forEach((each, i) => walk(each, `${path}/${i}`))
+        value.forEach((each, i) => {
+          walk(each, `${path}/${i}`)
+        })
       else if (value && typeof value === "object")
         for (const [key, each] of Object.entries(value)) {
           if (key === "enum") enums.push(path)

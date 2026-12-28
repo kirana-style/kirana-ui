@@ -140,6 +140,7 @@ function MarkerExample() {
       <Marker
         render={
           <button
+            type="button"
             onClick={() => toast("You clicked the button")}
             sx={styles.transitionColorsHoverTex}
           />

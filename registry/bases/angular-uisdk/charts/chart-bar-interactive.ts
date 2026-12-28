@@ -296,6 +296,7 @@ const total = {
         <div [sx]="styles.figures">
           @for (series of SERIES; track series) {
             <button
+              type="button"
               [attr.data-active]="activeChart() === series"
               [sx]="styles.figure"
               (click)="activeChart.set(series)"
