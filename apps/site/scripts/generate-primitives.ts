@@ -497,7 +497,7 @@ function page(
         ].join("\n\n")
   return `---
 title: ${title(name)}
-description: ${DESCRIPTIONS[name]}
+description: ${JSON.stringify(DESCRIPTIONS[name])}
 section: primitives-components
 order: ${order}
 keywords: [${[title(name).toLowerCase(), "primitive", "headless", "unstyled"].join(", ")}]

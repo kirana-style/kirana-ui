@@ -5,8 +5,8 @@
  * and installs the design system in the app (`apps/web` of a workspace, the components into
  * `packages/ui`); or the command that brings an existing project to a design.
  */
-import { installLines } from "@workspace/docs-core/package-managers.ts"
-import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
+import { installLines } from "@kirana-docs/core/package-managers"
+import type { PackageManager } from "@kirana-docs/core/package-managers"
 import { encodePreset } from "@workspace/registry/core/preset"
 import type { DesignSystem } from "@workspace/registry/core/config"
 

@@ -8,7 +8,6 @@
     "exactOptionalPropertyTypes": true,
     "paths": {
       "@workspace/registry/*": ["./registry/*"],
-      "@workspace/docs-core/*": ["./packages/docs-core/src/*"],
       "@workspace/create/*": ["./packages/create/src/*"]
     }
   }

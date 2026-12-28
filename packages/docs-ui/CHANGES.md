@@ -1,61 +1,12 @@
 # Changes from the Kirana repository's copy
 
-`docs-core` and `docs-ui` are the Kirana site's docs framework, copied from
-[kirana-style/kirana](https://github.com/kirana-style/kirana) (`packages/docs-core`,
-`packages/docs-ui`) at commit `412565b` (Kirana 0.3.4). They are to be published from there as
-`@kirana-style/docs-core` and `@kirana-style/docs-ui`, and these copies deleted. Until then, every
-change made here is listed below, so the two can be compared and merged. Code is otherwise kept as
-it was, names included.
-
-## docs-core
-
-- `variants.ts` (new), `generate.ts`, `pages.ts`, `types.ts`: a page published once per variant
-  (a component per framework and base). A source listing `variants` in its frontmatter becomes a
-  page per variant at `<folder>/<variant>/<name>`, narrowed by `::only` blocks, tabs headed by
-  variant labels and embeds' `combinations`, with an optional override per variant
-  (`<name>/<variant>.md`); `PageMeta.variant` carries the variant, the URL the variants share and
-  the siblings. The nav, search, the pager (`ORDER`, `neighbours`) and `llms.txt` list a variant
-  source once, at its shared URL; `defaultVariant()` finds where that URL leads; each variant has
-  its twin, whose header names it and links the others, and the shared URL has the default
-  variant's twin, so a link to it in another twin reads a page. `DocsConfig.variants` and
-  `checkVariants` (the app's check against its source of truth). A candidate for the Kirana copy.
-- `generate.ts`, the manifest (`content.gen.ts`): `PAGES` is written packed and unpacked where the
-  module loads. A variant source is one entry (what its pages share, then each page's variant,
-  URL and what only it has), and a group's pages read one `siblings` array. Written out, each
-  variant page repeated its source and listed every sibling: 4.7 MB of source for 1,620 pages,
-  in the chunk every page loads. `PAGES` itself is unchanged. What the pages share is typed as
-  partial: a field one variant's override changes is in each page's entry, so the generated
-  module type-checks. A candidate for the Kirana copy once it has variants.
-- `generate.ts`, `types.ts`: the manifest every page loads holds only what the app reads.
-  `PageMeta` has no `file` (no page reads it) and no `keywords`, which go into the page's own
-  search record instead, so search finds a page by them (they reached nothing before); `NavItem`
-  has no `description` or `keywords`, its page's description being in `PAGES`. 14 KB gzip off
-  every page of this site.
-- `pages.ts`: `createDocuments()` (new) loads a page's document; `createPages()` no longer takes
-  `documents` and `prefix`. The app calls the first from a module its docs route's loader imports
-  when it runs, so the glob's map (an entry per page, 18 KB gzip for this site's 1,629) is out of
-  every page's first chunk. A candidate for the Kirana copy.
-- `generate.ts`: `links.gen.ts` (new), each variant source's variant ids by the URL they share,
-  the default first; a variant's page is `variantHref(url, id)`. A link to a shared URL on a
-  page outside the docs reads this (0.9 KB gzip) instead of the manifest (19 KB gzip), which the
-  app now loads on docs pages and when search opens. A candidate for the Kirana copy once it has
-  variants.
-- `package.json`: no `test` script or coverage dependencies. The workspace's `vp run test` runs
-  `test/`; `vitest.config.ts` (the coverage floor) is not copied.
-- `tsconfig.json`: no `vitest.config.ts` in `include`.
-- `generate.ts`, the markdown twins and `llms-full.txt`: `withoutTitle` (the page's own `# Title`
-  is dropped, as the twin's header writes it), `plainBlocks` (a block's `::start:` and `::end:`
-  markers are dropped) and `plainLinks` (links made absolute, a docs page's pointing at its twin,
-  `/docs` at `/docs/index.md`). Candidates for the Kirana copy: its twins had the same three.
-- `generate.ts`, the search text: inline code reads as its source (it was empty, so "With
-  `kirana-style ui`, …" read "With , …"), and inline runs join without the space blocks get.
-- `search.ts`: on a title match, the page's own record (before its first heading) ranks before its
-  sections.
-- `package-managers.ts`, `generate.ts`: two more kinds of command, `create="vite-plus …"` (how
-  each package manager scaffolds with a `create-` package: `npm create vite-plus@latest -- …`,
-  `deno run -A npm:create-vite-plus …`) and `install` (the project's packages, `pnpm install`);
-  and a sixth manager, `vp`, Vite+'s runner (`vp install`, `vpx` for a package to run), which the
-  install tabs and the twin list with the others. Candidates for the Kirana copy.
+`docs-ui` is the Kirana site's docs frame, copied from
+[kirana-style/kirana](https://github.com/kirana-style/kirana) (`packages/docs-ui`) at commit `412565b`
+(Kirana 0.3.4). That frame is now the registry of
+[kirana-docs](https://github.com/kirana-style/kirana-docs), and this copy goes once the site installs it
+from there. Until then, every change made here is listed below, so the two can be compared. Code is
+otherwise kept as it was, names included. The engine under it, `docs-core` below, is
+`@kirana-docs/core` from npm.
 
 ## docs-ui
 

@@ -1,9 +1,10 @@
 ---
 title: Custom elements
-description: Every component as a custom element with no shadow root: the element holds the component, and its parts are the page's own elements.
+description: "Every component as a custom element with no shadow root: the element holds the component, and its parts are the page's own elements."
 section: primitives
 order: 7
-keywords: [custom elements, web components, html, no framework, kui-part, template]
+keywords:
+  [custom elements, web components, html, no framework, kui-part, template]
 ---
 
 # Custom elements

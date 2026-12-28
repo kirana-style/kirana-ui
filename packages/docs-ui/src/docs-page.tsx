@@ -11,7 +11,7 @@ import {
   ArrowRight01Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons"
-import type { PageHeading, PageMeta } from "@workspace/docs-core/types.ts"
+import type { PageHeading, PageMeta } from "@kirana-docs/core/types"
 import { pane, field, corner } from "./kit/bloom.ts"
 import { Icon } from "@workspace/shell/icon"
 import {

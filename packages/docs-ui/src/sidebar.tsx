@@ -23,8 +23,8 @@ import {
   FilterIcon,
 } from "@hugeicons/core-free-icons"
 
-import type { NavBranch, NavItem } from "@workspace/docs-core/types.ts"
-import { isBranch } from "@workspace/docs-core/types.ts"
+import type { NavBranch, NavItem } from "@kirana-docs/core/types"
+import { isBranch } from "@kirana-docs/core/types"
 import {
   Collapsible,
   CollapsibleContent,

@@ -1,5 +1,5 @@
 /**
- * A `md-code` node: markup highlighted at build time (docs-core), plus the
+ * A `md-code` node: markup highlighted at build time (`@kirana-docs/core`), plus the
  * source to copy. A card with a header (language or file name, copy) and the
  * code in an inset panel; blocks longer than three lines get line numbers.
  *

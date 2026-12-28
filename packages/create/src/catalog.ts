@@ -7,8 +7,8 @@
  * layer, nothing in the dialog.
  */
 import { SITE } from "./site.ts"
-import { PACKAGE_MANAGERS } from "@workspace/docs-core/package-managers.ts"
-import type { PackageManager } from "@workspace/docs-core/package-managers.ts"
+import { PACKAGE_MANAGERS } from "@kirana-docs/core/package-managers"
+import type { PackageManager } from "@kirana-docs/core/package-managers"
 import {
   BASE_RUNTIMES as REGISTRY_BASE_RUNTIMES,
   FRAMEWORK_BASES,

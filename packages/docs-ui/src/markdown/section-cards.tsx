@@ -7,8 +7,8 @@
  */
 import { css } from "@kirana-style/core"
 
-import { isBranch } from "@workspace/docs-core/types.ts"
-import type { NavItem } from "@workspace/docs-core/types.ts"
+import { isBranch } from "@kirana-docs/core/types"
+import type { NavItem } from "@kirana-docs/core/types"
 
 import { useDocs } from "../provider.tsx"
 import {

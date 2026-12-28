@@ -1,7 +1,8 @@
 # @workspace/docs-ui
 
 The layout of the docs framework — the part that would be `fumadocs-ui`: React components styled
-with Kirana, drawn with the registry's components and in its design, fed by `@workspace/docs-core`.
+with Kirana, drawn with the registry's components and in its design, fed by `@kirana-docs/core`,
+the docs engine from npm.
 A copy of the Kirana site's; `CHANGES.md` lists every change made here.
 
 What it holds:

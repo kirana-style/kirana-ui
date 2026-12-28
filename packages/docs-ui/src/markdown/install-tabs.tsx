@@ -8,7 +8,7 @@
  * `exec="kirana-style check"` how it runs one the project has, and `create="vite-plus …"` how it
  * scaffolds with a `create-` package, and `script="lint build"` how it runs the project's own
  * scripts; `run` and `exec` take several commands separated by `;`. The commands are in
- * `@workspace/docs-core/package-managers.ts`, which the markdown twin reads too.
+ * `@kirana-docs/core/package-managers`, which the markdown twin reads too.
  *
  * The pills and the remembered choice are exported (`PackageManagerTabs`, `usePackageManager`), so
  * a dialog that writes a command (Get Code, Copy Prompt) offers the same managers, drawn the same,
@@ -20,8 +20,8 @@ import { css } from "@kirana-style/core"
 import {
   installLines,
   PACKAGE_MANAGERS,
-} from "@workspace/docs-core/package-managers.ts"
-import type { PackageManager as Manager } from "@workspace/docs-core/package-managers.ts"
+} from "@kirana-docs/core/package-managers"
+import type { PackageManager as Manager } from "@kirana-docs/core/package-managers"
 import { Tabs } from "@workspace/registry/bases/react-base/ui/tabs"
 import { SwitchList, SwitchTab } from "../kit/switch.tsx"
 import { breakpoint, fontFamily, theme, spacing } from "../tokens.ts"
