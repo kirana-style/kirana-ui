@@ -122,6 +122,13 @@ const SonnerToaster = lazy(() =>
   }))
 )
 
+/** ui-sdk's, which is over its modals. */
+const UisdkSonner = lazy(() =>
+  import("@workspace/registry/bases/react-uisdk/ui/sonner").then((module) => ({
+    default: module.Toaster,
+  }))
+)
+
 /** Base UI's toaster, which upstream's preview page mounts beside every Base UI item. */
 const BaseToaster = lazy(() =>
   import("@workspace/registry/bases/react-base/ui/toast").then((module) => ({
@@ -211,7 +218,11 @@ export function Preview({ base, Item }: { base: string; Item: ComponentType }) {
           </LanguageProvider>
           {hydrated && (
             <Suspense>
-              <SonnerToaster position="top-center" />
+              {base === "uisdk" ? (
+                <UisdkSonner position="top-center" />
+              ) : (
+                <SonnerToaster position="top-center" />
+              )}
               {base === "base" && <BaseToaster />}
               {base === "uisdk" && <UisdkToaster />}
               {base === "kirana" && <KiranaToaster />}

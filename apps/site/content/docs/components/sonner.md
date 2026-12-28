@@ -126,6 +126,14 @@ export class App {}
 shadcn/ui's `Toaster` reads the colour mode from `next-themes`; this one takes Sonner's `theme`
 prop (`light`, `dark` or `system`, the default), so pass it from wherever your app keeps the mode.
 
+<!-- ::start:only react/uisdk,vue/uisdk,svelte/uisdk,solid/uisdk,angular/uisdk -->
+
+UI SDK draws its dialogs in the browser's top layer, over anything a `z-index` can raise. This
+`Toaster` is in the top layer too, so a toast shown while a dialog is open is over it, takes a press,
+and pressing it leaves the dialog open.
+
+<!-- ::end:only -->
+
 ## Usage
 
 <!-- ::start:tabs -->

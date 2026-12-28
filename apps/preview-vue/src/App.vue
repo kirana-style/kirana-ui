@@ -94,7 +94,9 @@ for (const key of [
 const SonnerToaster = defineAsyncComponent(() =>
   base === "reka"
     ? import("@workspace/registry/bases/vue-reka/ui/sonner/Toaster.vue")
-    : import("@workspace/registry/bases/vue-ark/ui/sonner/Toaster.vue")
+    : base === "uisdk"
+      ? import("@workspace/registry/bases/vue-uisdk/ui/sonner/Toaster.vue")
+      : import("@workspace/registry/bases/vue-ark/ui/sonner/Toaster.vue")
 )
 /** The toast's toaster, the base's own, as React's preview mounts Base UI's beside every item. */
 const ToastToaster = defineAsyncComponent(() =>

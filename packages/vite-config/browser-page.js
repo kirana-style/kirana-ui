@@ -261,3 +261,44 @@ export async function pressLabel(container, { page, settle }) {
   await settle()
   return { before, after: checked(), control: describe(control) }
 }
+
+/**
+ * A Sonner toast shown while a modal dialog is open, and its button pressed: `demo` holds the
+ * button that calls `toast()` with an action, `dialog` the one that opens the dialog. Returns what
+ * the pointer finds over the toast's button (`button` when nothing covers it), and whether the
+ * dialog is still open once the press has closed the toast. Closes the dialog after.
+ */
+export async function pressToastOverDialog({ demo, dialog, click, until }) {
+  const open = () => document.querySelector('[role="dialog"]') !== null
+  const action = () =>
+    document.querySelector("[data-sonner-toast] button[data-button]")
+  await click(dialog.querySelector("button"))
+  await until(open)
+  // The page behind the dialog takes no pointer, so its button is called, not pressed.
+  demo.querySelector("button").click()
+  // What the pointer finds in the middle of the toast's button.
+  const under = () => {
+    const box = action()?.getBoundingClientRect()
+    if (!box) return null
+    return document.elementFromPoint(
+      box.x + box.width / 2,
+      box.y + box.height / 2
+    )
+  }
+  const reachable = () => Boolean(under()?.closest("button[data-button]"))
+  await until(() => Boolean(action()))
+  // Sonner slides a toast in from outside the page; one still out of reach after that is covered.
+  await until(reachable).catch(() => {})
+  const over = under()
+  const reached = reachable() ? "button" : describe(over)
+  if (reached === "button") {
+    await click(over)
+    await until(() => !action())
+  }
+  const dialogOpen = open()
+  if (dialogOpen) {
+    await click(document.querySelector('[role="dialog"] button'))
+    await until(() => !open())
+  }
+  return { reached, dialogOpen }
+}

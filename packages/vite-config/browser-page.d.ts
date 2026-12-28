@@ -49,3 +49,17 @@ export function pressLabel(
     settle: () => Promise<void>
   }
 ): Promise<{ before: boolean; after: boolean; control: string }>
+
+/**
+ * A Sonner toast shown while a modal dialog is open, and its button pressed: what the pointer finds
+ * over the button (`"button"` when nothing covers it), and whether the dialog is still open after.
+ */
+export function pressToastOverDialog(options: {
+  /** Holds the button that calls `toast()` with an action. */
+  demo: ParentNode
+  /** Holds the button that opens the dialog. */
+  dialog: ParentNode
+  click: (element: Element) => Promise<void>
+  /** Waits until `condition` holds, asked again and again. */
+  until: (condition: () => boolean) => Promise<void>
+}): Promise<{ reached: string; dialogOpen: boolean }>

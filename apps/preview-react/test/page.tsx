@@ -56,8 +56,14 @@ export async function mountItem(base: string, item: string) {
   // waited for once they and the item have: a stylesheet that changes after mounting restyles
   // the page, and a chart's entrance ends at a repaint.
   await Promise.all([
-    import("@workspace/registry/bases/react-base/ui/sonner"),
-    import("@workspace/registry/bases/react-base/ui/toast"),
+    base === "uisdk"
+      ? import("@workspace/registry/bases/react-uisdk/ui/sonner")
+      : import("@workspace/registry/bases/react-base/ui/sonner"),
+    base === "uisdk"
+      ? import("@workspace/registry/bases/react-uisdk/ui/toast")
+      : base === "kirana"
+        ? import("@workspace/registry/bases/react-kirana/ui/toast")
+        : import("@workspace/registry/bases/react-base/ui/toast"),
   ])
   await waitForStyles()
   await loadPageFont()

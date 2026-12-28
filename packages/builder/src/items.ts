@@ -371,6 +371,17 @@ const ALL_ITEMS: Item[] = [
                   : undefined,
   },
   {
+    name: "above-modals",
+    type: "registry:lib",
+    title: "Above modals",
+    description:
+      "An element of the page, a toaster from another package, kept over ui-sdk's modals in the browser's top layer.",
+    files: (combination) =>
+      combination.base === "uisdk"
+        ? ["lib/above-modals.ts", "styles/above-modals.styles.ts"]
+        : undefined,
+  },
+  {
     name: "icon-placeholder",
     type: "registry:lib",
     title: "Icon placeholder",
