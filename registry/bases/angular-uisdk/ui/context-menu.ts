@@ -329,7 +329,7 @@ class ContextMenuSubContent {
   readonly side = input<MenuContentProps["side"]>("inline-end")
   readonly align = input<MenuContentProps["align"]>("start")
   readonly sideOffset = input(0, { transform: numberAttribute })
-  readonly alignOffset = input(-3, { transform: numberAttribute })
+  readonly alignOffset = input(4, { transform: numberAttribute })
   readonly sx = input<SxInput>()
   protected readonly attr = carried(inject(ElementRef).nativeElement)
   protected readonly placed = () =>

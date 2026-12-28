@@ -27,7 +27,7 @@ import {
   useLocaleContext,
   useMenuContext,
 } from "@ark-ui/solid"
-import { positioning as place } from "../../../lib/placement"
+import { pointPositioning, positioning as place } from "../../../lib/placement"
 import { IconPlaceholder } from "./icon-placeholder"
 import {
   menuCheckableRowPadding,
@@ -87,7 +87,7 @@ function ContextMenu(props: {
   const [placement, setPlacement] = createSignal<PlacementProps>({})
   const locale = useLocaleContext()
   const resolved = createMemo(() => ({
-    ...place(placement(), { rtl: locale?.()?.dir === "rtl" }),
+    ...pointPositioning(placement(), { rtl: locale?.()?.dir === "rtl" }),
     ...local.positioning,
   }))
   return (
@@ -668,7 +668,7 @@ function ContextMenuSubContent(props: {
         side: "inline-end",
         sideOffset: 0,
         align: "start",
-        alignOffset: -3,
+        alignOffset: 4,
       } as const,
       props
     ),

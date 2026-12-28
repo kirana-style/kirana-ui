@@ -219,6 +219,41 @@ async function closed(container) {
   }
 }
 
+/**
+ * Opens the context menu of the `context-menu-submenu` item, and its submenu by the pointer, then
+ * moves the pointer to a row of the submenu. Answers how the submenu's own row, the submenu's
+ * highlighted row and another row of the menu are drawn then: `open`, `highlighted`, `plain`.
+ */
+export async function openSubmenuRow(container, { userEvent, poll }) {
+  const slot = (name) => `[data-slot="context-menu-${name}"]`
+  const find = (selector) => document.querySelector(selector)
+  const drawn = (element) => {
+    const { backgroundColor, color } = getComputedStyle(element)
+    return `${backgroundColor} ${color}`
+  }
+  // React Aria's demo has no part for its region: the innermost element with its words.
+  const region = [...container.querySelectorAll("*")]
+    .filter((element) => /right click here/i.test(element.textContent ?? ""))
+    .pop()
+  await userEvent.click(region, { button: "right" })
+  await poll(() => find(slot("sub-trigger")) !== null)
+  const row = find(slot("sub-trigger"))
+  const other = () =>
+    [...document.querySelectorAll(slot("item"))].find(
+      (element) => !element.closest(slot("sub-content"))
+    )
+  await userEvent.hover(row)
+  const inner = `${slot("sub-content")} ${slot("item")}`
+  await poll(() => (find(inner)?.getClientRects().length ?? 0) > 0)
+  await userEvent.hover(find(inner))
+  await poll(() => drawn(find(inner)) !== drawn(other()))
+  return () => ({
+    open: drawn(row),
+    highlighted: drawn(find(inner)),
+    plain: drawn(other()),
+  })
+}
+
 /** Two animation frames: what a press or a mount needs to show its result. */
 export function frames() {
   return new Promise((resolve) =>

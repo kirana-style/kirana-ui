@@ -221,6 +221,7 @@ function ContextMenuSubTrigger({
 
 /** A submenu's list: ui-sdk's own part for it, with the menu's styles and the submenu's. */
 function ContextMenuSubContent({
+  alignOffset = 4,
   side = "right",
   sx,
   ...props
@@ -236,6 +237,7 @@ function ContextMenuSubContent({
         "div",
         props.render
       )}
+      alignOffset={alignOffset}
       side={side}
       {...styleProps(
         menuPositioner,

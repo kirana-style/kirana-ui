@@ -13,7 +13,7 @@
     side = "right",
     sideOffset,
     align,
-    alignOffset,
+    alignOffset = 4,
     class: className,
     children,
     ...rest

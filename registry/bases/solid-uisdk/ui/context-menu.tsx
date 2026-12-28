@@ -491,7 +491,7 @@ function ContextMenuSubContent(props: {
       side={props.side ?? "inline-end"}
       sideOffset={props.sideOffset ?? 0}
       align={props.align ?? "start"}
-      alignOffset={props.alignOffset ?? -3}
+      alignOffset={props.alignOffset ?? 4}
       {...rest}
       {...styleProps(
         props.class,

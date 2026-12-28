@@ -3,7 +3,7 @@ import { MenuRoot, useLocaleContext } from "@ark-ui/vue"
 import type { MenuRootProps } from "@ark-ui/vue"
 import { computed, provide, ref } from "vue"
 
-import { positioning as place } from "../../../../lib/placement"
+import { pointPositioning } from "../../../../lib/placement"
 import type { PlacementProps } from "../../../../lib/placement"
 import { PLACEMENT } from "./placement"
 
@@ -20,7 +20,7 @@ const placement = ref<PlacementProps>({})
 provide(PLACEMENT, placement)
 const locale = useLocaleContext()
 const resolved = computed(() => ({
-  ...place(placement.value, { rtl: locale?.value?.dir === "rtl" }),
+  ...pointPositioning(placement.value, { rtl: locale?.value?.dir === "rtl" }),
   ...positioning,
 }))
 </script>
