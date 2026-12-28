@@ -14,7 +14,7 @@
     side = "inline-end",
     sideOffset = 0,
     align = "start",
-    alignOffset = -3,
+    alignOffset = 4,
     class: className,
     children,
     ...rest
@@ -35,7 +35,8 @@
     [attribute: string]: unknown
   } = $props()
 
-  // Base UI's placement, passed to Bits' content, whose sides are physical.
+  // Base UI's placement and distance to the viewport's edges, passed to Bits' content, whose sides
+  // are physical.
   const direction = useDirection()
   const dir = $derived(direction().dir)
 
@@ -64,6 +65,7 @@
     {sideOffset}
     {align}
     {alignOffset}
+    collisionPadding={5}
     {dir}
     escapeKeydownBehavior="close"
     {...rest}

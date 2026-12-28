@@ -35,7 +35,10 @@
     [attribute: string]: unknown
   } = $props()
 
-  // Base UI's placement against the pointer, passed to Bits' content, whose sides are physical.
+  // Base UI's placement against the pointer and distance to the viewport's edges, passed to Bits'
+  // content, whose sides are physical. The pointer is an anchor with no size, and Bits UI's default
+  // `sticky`, "partial", keeps the popup touching its anchor, which takes `alignOffset` back:
+  // "always" leaves the offset, and still keeps the popup in the viewport.
   const direction = useDirection()
   const dir = $derived(direction().dir)
 
@@ -60,6 +63,8 @@
     {sideOffset}
     {align}
     {alignOffset}
+    sticky="always"
+    collisionPadding={5}
     {dir}
     {...rest}
     {onpointerupcapture}
