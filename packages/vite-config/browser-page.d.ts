@@ -26,6 +26,22 @@ export function pressTriggers(
   }
 ): Promise<void>
 
+/** Opens a context menu's submenu and goes into it: how its row, a highlighted and a plain one draw. */
+export function openSubmenuRow(
+  container: ParentNode,
+  options: {
+    userEvent: {
+      click: (
+        element: Element,
+        options: { button: "right" }
+      ) => Promise<unknown>
+      hover: (element: Element) => Promise<unknown>
+    }
+    /** Waits until `holds` answers true. */
+    poll: (holds: () => boolean) => Promise<unknown>
+  }
+): Promise<() => { open: string; highlighted: string; plain: string }>
+
 /** Two animation frames. */
 export function frames(): Promise<void>
 

@@ -277,57 +277,6 @@ describe.each(BASES)("%s", (base) => {
     }
   )
 
-  it("context-menu-submenu: the submenu's row is plain while the focus is in the submenu", async () => {
-    const { container, errors } = await mountItem(base, "context-menu-submenu")
-    await userEvent.click(
-      container.querySelector('[data-slot="context-menu-trigger"]')!,
-      { button: "right" }
-    )
-    await expect.poll(within).toBe("context-menu-content")
-    const row = document.querySelector<HTMLElement>(
-      '[data-slot="context-menu-sub-trigger"]'
-    )!
-    /** Whether the row is drawn as any other row, not as the highlighted one. */
-    const plain = () => {
-      const other = document.querySelector<HTMLElement>(
-        '[data-slot="context-menu-item"]:not([data-highlighted])'
-      )!
-      const [mine, its] = [getComputedStyle(row), getComputedStyle(other)]
-      return (
-        mine.backgroundColor === its.backgroundColor && mine.color === its.color
-      )
-    }
-    expect(plain()).toBe(true)
-
-    // From the keyboard: highlighted, plain once the focus has gone in, highlighted again.
-    await highlight("context-menu-sub-trigger: More Tools")
-    expect(plain()).toBe(false)
-    await userEvent.keyboard("{ArrowRight}")
-    await expect.poll(within).toBe("context-menu-sub-content")
-    await expect.poll(plain).toBe(true)
-    await userEvent.keyboard("{ArrowLeft}")
-    await expect.poll(within).toBe("context-menu-content")
-    await expect.poll(plain).toBe(false)
-
-    // And from the pointer: on the row, then on a row of the submenu and back.
-    await hoverRow("context-menu", "More Tools")
-    await expect
-      .poll(opened)
-      .toEqual(["context-menu-content", "context-menu-sub-content"])
-    expect(plain()).toBe(false)
-    await userEvent.hover(
-      document.querySelector(
-        '[data-slot="context-menu-sub-content"] [data-slot="context-menu-item"]'
-      )!
-    )
-    await expect.poll(within).toBe("context-menu-sub-content")
-    await expect.poll(plain).toBe(true)
-    // Back on the row, it is highlighted again.
-    await userEvent.hover(row)
-    await expect.poll(plain).toBe(false)
-    expect(errors).toEqual([])
-  })
-
   it("dropdown-menu-submenu: Escape closes the innermost submenu alone", async () => {
     const { container, errors } = await mountItem(base, "dropdown-menu-submenu")
     await openDropdown(container)

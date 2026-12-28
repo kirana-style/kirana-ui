@@ -17,7 +17,7 @@ import { css } from "@kirana-style/core"
 import { axes } from "../core/axes"
 import { menuCtx } from "../core/context"
 import { shadow, space } from "../core/scales"
-import { item, overlay, when, whenNested } from "../core/states"
+import { item, overlay, when } from "../core/states"
 import { alpha, surface, theme } from "../core/tokens"
 import { ringAndShadow } from "./menu.styles"
 import { ANCHOR_WIDTH } from "./overlay.styles"
@@ -110,9 +110,10 @@ export const contextMenu = {
   checkableRow: css({ gap: { [maia]: space[2] } }),
 
   // cn-context-menu-sub-trigger: its `gap-1.5` is dropped in Vega, Maia, Luma, Rhea and Sera,
-  // which give none of their own. Its `data-open:bg-accent` names an attribute React Aria writes on
-  // the row and Base UI does not: while the focus is in its submenu the row is highlighted on React
-  // Aria and plain on Base UI, so on Ark UI too, whose menu keeps it highlighted (`item.left`).
+  // which give none of their own. The row is highlighted while its submenu is open, on every base,
+  // as the dropdown menu's: it says which row the submenu is of. Different from upstream on Base UI
+  // on purpose: its `data-open:bg-accent` names an attribute Base UI does not write, and the
+  // `data-popup-open:bg-accent` its dropdown menu adds is missing here.
   subTrigger: css({
     gap: {
       [vega]: "0",
@@ -121,14 +122,8 @@ export const contextMenu = {
       [rhea]: "0",
       [sera]: "0",
     },
-    backgroundColor: {
-      ...whenNested(item.left, (and) => and(item.highlighted, "transparent")),
-      ...when({ aria: item.open.aria }, menuCtx.highlight),
-    },
-    color: {
-      ...whenNested(item.left, (and) => and(item.highlighted, "inherit")),
-      ...when({ aria: item.open.aria }, theme.accentForeground),
-    },
+    backgroundColor: { ...when(item.open, menuCtx.highlight) },
+    color: { ...when(item.open, theme.accentForeground) },
   }),
 
   // The chevron (`cn-rtl-flip ml-auto`), as DropdownMenu's.

@@ -255,14 +255,6 @@ export const item = {
     bits: '[data-state="open"]',
     uisdk: UiSdk.Menu.Trigger.open,
   },
-  /**
-   * A submenu trigger whose submenu has taken the focus out of the menu around it, the pointer not
-   * on it. Ark UI's menu keeps the row highlighted meanwhile; elsewhere the highlight has left it.
-   * The pointer back on the row highlights it, and Ark leaves the focus in the submenu then.
-   */
-  left: {
-    ark: '[data-state="open"]:not(:hover):is([role="menu"]:not(:focus-within) *)',
-  },
 } as const satisfies Record<string, StateKeys>
 
 /** A tab: the chosen one, and one that cannot be chosen. */
