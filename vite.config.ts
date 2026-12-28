@@ -57,10 +57,11 @@ const sourcesIn = (...folders: string[]) => [
 /**
  * An app's build, traced: Vite+ records the files it reads, so an app rebuilds only when one of
  * them changed (a Vue part rebuilds the Vue preview alone). Every program the task starts is
- * traced, Bun included (`bun run` reading `package.json`). The other apps' outputs, which the
- * previews write beside the site's own, are never its inputs.
+ * traced, Bun included (`bun run` reading `package.json`). The installed packages are left out
+ * (`node_modules`), so the lockfile stands for them. The other apps' outputs, which the previews
+ * write beside the site's own, are never its inputs.
  */
-const BUILD_INPUT = [{ auto: true }, ...EXCLUDED]
+const BUILD_INPUT = [{ auto: true }, "bun.lock", ...EXCLUDED]
 
 /**
  * The site's build, traced too, reading the docs content the `content` task wrote: a change to
@@ -69,6 +70,7 @@ const BUILD_INPUT = [{ auto: true }, ...EXCLUDED]
  */
 const SITE_INPUT = [
   { auto: true },
+  "bun.lock",
   ...EXCLUDED.filter((each) => !each.startsWith("!apps/site/")),
 ]
 

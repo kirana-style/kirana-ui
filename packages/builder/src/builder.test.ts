@@ -20,14 +20,7 @@ import type { Item } from "./items"
 import { dependenciesOf, importsOf, ownersOf, packageOf } from "./registry"
 import { checkDependencyFrameworks, checkKiranaItems } from "./kirana-check"
 import { argumentsAt, choicesOf } from "./compose"
-import {
-  classDiff,
-  hookPlaces,
-  hooksIn,
-  onTypeScale,
-  placeHooks,
-  rulesOf,
-} from "./upstream"
+import { classDiff, hookPlaces, hooksIn, placeHooks, rulesOf } from "./upstream"
 import { axesOf, kiranaFile, versionOf } from "./kirana-items"
 import type { KiranaItem } from "./kirana-items"
 import { entriesOf, mergeStyles, valueOf } from "./styles"
@@ -956,22 +949,6 @@ describe("upstream's units", () => {
       added: ["px-3", "ring-1"],
       removed: ["px-2.5"],
     })
-  })
-
-  it("draft a bracketed text size on the type scale", () => {
-    expect(onTypeScale('css({\n    fontSize: "0.8rem",\n  })')).toBe(
-      'css({\n    fontSize: fontSizeOf("0.8rem"),\n  })'
-    )
-    expect(
-      onTypeScale(
-        'css({\n    fontSize: { base: fontSize.xs, "[data-open]": "10px", [breakpoint.md]: "0.9em" },\n    width: "10px",\n  })'
-      )
-    ).toBe(
-      'css({\n    fontSize: { base: fontSize.xs, "[data-open]": fontSizeOf("10px"), [breakpoint.md]: "0.9em" },\n    width: "10px",\n  })'
-    )
-    expect(onTypeScale('css({ fontSize: fontSizeOf("0.8rem") })')).toBe(
-      'css({ fontSize: fontSizeOf("0.8rem") })'
-    )
   })
 })
 

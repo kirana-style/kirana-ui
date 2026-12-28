@@ -97,9 +97,10 @@ flowchart LR
 
 **`theme`** is the shadcn palette, one-for-one with shadcn/ui's `--background` set. It is
 three groups of tokens joined in one object, one per colour axis (the base colour's, the
-theme's, the chart colour's): Kirana evaluates a group's values before the group exists, so
-none can read a token of its own group, and the menu accent's `bold` gives the base colour's
-`accent` the theme's `primary`. `font` is joined the same way, its `heading` reading `sans`.
+theme's, the chart colour's), since the menu accent's `bold` gives the base colour's `accent`
+the theme's `primary`. A group whose tokens read each other needs Kirana 0.4.12, and this
+module is installed into projects on earlier releases. `font` is joined the same way, its
+`heading` reading `sans`.
 
 **`alpha`** replaces Tailwind's `bg-primary/80` slash syntax. Each entry is a
 `color-mix` over a `theme` variable rather than a baked colour, so it follows the

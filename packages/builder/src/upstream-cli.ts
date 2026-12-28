@@ -38,7 +38,6 @@ import {
   V4,
   classDiff,
   filesOf,
-  onTypeScale,
   placeHooks,
   registryHooks,
   rulesOf,
@@ -170,19 +169,26 @@ if (command === "accept") {
     lowering ??= await Driver.create({
       root: REGISTRY,
       // The lowering's grammar: the preset's scales, and the registry's colours and type scale
-      // (`text-sm` is `fontSize.sm`, a step over `font.scale`). Only the drafts read it.
+      // (`text-sm` is `fontSize.sm`, a step over `font.scale`, and `text-[0.8rem]`, between the
+      // steps, `fontSizeOf("0.8rem")`). Only the drafts read it.
       config: {
         presets: [scales()],
         utilities: {
           scales: {
             color: [{ module: "./core/tokens.ts", export: "theme" }],
-            fontSize: [{ module: "./core/scales.ts", export: "fontSize" }],
+            fontSize: [
+              {
+                module: "./core/scales.ts",
+                export: "fontSize",
+                arbitrary: "fontSizeOf",
+              },
+            ],
           },
         },
       },
     })
     const { style } = lowering.lowerTailwind(utilities.join(" "))
-    return style === null ? null : onTypeScale(style)
+    return style
   }
 
   type Change = {

@@ -241,10 +241,16 @@ describe("compose", () => {
       // At a workspace's root the check reads each package under its own kirana.config.ts.
       expect(root.scripts.styles).toBe("kirana-style check")
       expect(root.devDependencies["kirana-style"]).toBe(versions.kirana)
-      // The MCP server starts at the root and loads the registry package there.
-      expect(root.devDependencies["@kirana-style/registry"]).toBe(
+      // The app lists the registry package, and a workspace's root takes it from there.
+      const app =
+        monorepo === "none"
+          ? root
+          : JSON.parse(files.get("apps/web/package.json")!)
+      expect(app.devDependencies["@kirana-style/registry"]).toBe(
         versions.kirana
       )
+      if (app !== root)
+        expect(root.devDependencies["@kirana-style/registry"]).toBeUndefined()
     }
     // Every app at once from a monorepo's root, and one by its name.
     const root = JSON.parse(
