@@ -15,7 +15,7 @@ const {
   side = "right",
   sideOffset,
   align,
-  alignOffset,
+  alignOffset = 4,
 } = defineProps<{
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
   // JavaScript API, which TypeScript 7 does not have.

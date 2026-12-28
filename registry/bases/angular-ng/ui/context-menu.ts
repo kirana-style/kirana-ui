@@ -297,7 +297,7 @@ class ContextMenuSubContent {
   readonly side = input<Side>("inline-end")
   readonly align = input<Align>("start")
   readonly sideOffset = input(0, { transform: numberAttribute })
-  readonly alignOffset = input(-3, { transform: numberAttribute })
+  readonly alignOffset = input(4, { transform: numberAttribute })
   readonly sx = input<SxInput>()
   protected readonly menu = inject(MENU)
   protected readonly labelledBy = computed(

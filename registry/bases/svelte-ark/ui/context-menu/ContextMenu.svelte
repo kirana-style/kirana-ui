@@ -5,7 +5,7 @@
   import { MenuRoot, useLocaleContext } from "@ark-ui/svelte"
   import type { MenuRootProps } from "@ark-ui/svelte"
 
-  import { positioning as place } from "../../../../lib/placement"
+  import { pointPositioning } from "../../../../lib/placement"
   import type { PlacementProps } from "../../../../lib/placement"
   import { PLACEMENT } from "./placement"
 
@@ -27,7 +27,7 @@
   setContext(PLACEMENT, placement)
   const locale = useLocaleContext()
   const resolved = $derived.by(() => ({
-    ...place(placement, { rtl: locale?.()?.dir === "rtl" }),
+    ...pointPositioning(placement, { rtl: locale?.()?.dir === "rtl" }),
     ...positioning,
   }))
 </script>

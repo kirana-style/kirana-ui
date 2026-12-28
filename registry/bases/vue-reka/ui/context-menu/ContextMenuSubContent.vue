@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false })
 // `side` and `align` (Base UI's defaults): only the offsets reach it.
 const {
   sideOffset = 0,
-  alignOffset = -3,
+  alignOffset = 4,
   loop = true,
 } = defineProps<{
   // Declared here, not imported: Vue resolves an imported props type through TypeScript's
@@ -41,6 +41,7 @@ const { sx, attrs } = useSx()
       data-slot="context-menu-sub-content"
       :side-offset="sideOffset"
       :align-offset="alignOffset"
+      :collision-padding="5"
       v-bind="attrs"
       :sx="[
         popupMotion,

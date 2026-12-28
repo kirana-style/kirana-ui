@@ -41,10 +41,15 @@ const { sx, attrs } = useSx()
 </script>
 
 <template>
+  <!-- The pointer is an anchor with no size, and Reka UI's default `sticky`, "partial", keeps the
+       popup touching its anchor, which takes `alignOffset` back: "always" leaves the offset, and
+       still keeps the popup in the viewport, Base UI's 5px from its edges. -->
   <ContextMenuPortal>
     <ContextMenuContent
       :loop="loop"
       data-slot="context-menu-content"
+      sticky="always"
+      :collision-padding="5"
       v-bind="{ side: physical, sideOffset, align, ...attrs }"
       :align-offset="alignOffset"
       :sx="[popupMotion, menuSurface, contextMenu.content, sx]"

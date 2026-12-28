@@ -26,7 +26,7 @@
     side = "inline-end",
     sideOffset = 0,
     align = "start",
-    alignOffset = -3,
+    alignOffset = 4,
     class: className,
     children,
     ...rest
