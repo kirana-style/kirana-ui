@@ -19,7 +19,9 @@
     "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/oxanium": "catalog:",
     "@hugeicons/core-free-icons": "catalog:",
+    "@hugeicons/react": "catalog:",
     "@kirana-docs/core": "catalog:",
+    "@kirana-docs/react": "catalog:",
     "@kirana-style/core": "catalog:",
     "@kirana-style/preset-scales": "catalog:",
     "@kirana-style/states": "catalog:",
@@ -37,6 +39,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@kirana-style/registry": "catalog:",
     "@kirana-ui/angular": "0.4.10",
     "@kirana-ui/core": "0.4.10",
     "@kirana-ui/react": "0.4.10",

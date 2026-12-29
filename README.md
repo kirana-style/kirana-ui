@@ -108,7 +108,7 @@ other agents [`skills`](https://github.com/vercel-labs/skills) supports
 | `apps/shadcn-export`                     | shadcn/ui's export of the registry, a Worker of its own serving the site's `/r/shadcn/`                   |
 | `packages/builder`                       | The registry's JSON, every item checked with Kirana (`vp run registry`)                                   |
 | `packages/create`                        | What Get Code starts a project from: templates, monorepos, toolings (`vp run templates`)                  |
-| `packages/docs-ui`                       | The docs frame                                                                                            |
+| `packages/docs-ui`                       | The docs' Markdown components; the frame round them is installed from the Kirana Docs registry            |
 | `packages/shell`, `fonts`, `vite-config` | The site's shell and colour mode, the font families, the shared Vite config                               |
 | `upstream`, `conformance`                | What each item was ported from, and the reviewed differences from shadcn/ui's site                        |
 | `docs`, `benchmarks`                     | How the system is built and extended; the agent bridge, measured                                          |

@@ -1,15 +1,18 @@
 # The docs framework: design note
 
-The site's documentation runs on two packages: `@kirana-docs/core`, the published engine
-(https://github.com/kirana-style/kirana-docs), and this one, the frame. This note records how they divide it, the contract
-between them and an app, and the decisions that are not obvious from the code.
+The site's documentation runs on three parts: `@kirana-docs/core`, the published engine
+(https://github.com/kirana-style/kirana-docs), the docs frame installed from that project's registry
+(`apps/site/src/components/docs`, with its behaviour in `@kirana-docs/react`), and this package, what
+a page is written with. This note records how they divide it, the contract between this package and
+the app, and the decisions that are not obvious from the code.
 
 ## The split
 
 | Package               | Owns                                                                                                                                                                                                                                              | Knows about React? |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | `@kirana-docs/core`   | Content: frontmatter, the markdown parse and its build-time extensions, highlighting, the manifest (pages, nav, posts), the search index and scorer, `llms.txt`, `llms-full.txt` and a markdown twin per page, and `createPages` for lazy loading | No                 |
-| `@workspace/docs-ui`  | Presentation: the docs frame (the bar with its section tabs, sidebar, page, table of contents), search dialog, copy-page menu, markdown components, accents, the fields, brand icons                                                              | Yes                |
+| the docs frame        | Presentation round a page: the bar with its section tabs, the sidebar, the search, the breadcrumb, the page's menu, the pager, the table of contents. The app gives it Bloom's marks and colours (`apps/site/src/components/docs-frame.tsx`)      | Yes                |
+| `@workspace/docs-ui`  | Presentation in a page: the markdown components, accents, the fields, brand icons                                                                                                                                                                 | Yes                |
 | the app (`apps/site`) | The site: routes, the site header and footer, its own pages, the content itself, and the configuration that binds the two                                                                                                                         | —                  |
 
 The engine runs at build time (`generate()`), writes plain files into the app, and has no runtime of its own
@@ -18,22 +21,15 @@ beyond `createPages` and `search`. docs-ui never reads the file system; everythi
 
 ## The contract: `DocsConfig`
 
-An app renders `<DocsProvider value={config}>` once, near the root. docs-ui reads nothing else.
+An app renders `<DocsProvider value={config}>` once, near the root. docs-ui reads nothing else. The frame
+has a provider of its own (`@kirana-docs/react/provider`); `SiteDocsProvider` gives both the same data.
 
-| Field      | What the app supplies                                                                               |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| `Link`     | Its router's link, taking `href` and `sx`. docs-ui never imports a router.                          |
-| `nav`      | The generated nav groups, each with a `slug` so tabs can claim sections.                            |
-| `pages`    | The generated page list.                                                                            |
-| `tabs`     | Section tabs: `id`, `label`, `href`, the section slugs each owns, an accent name, an optional icon. |
-| `search`   | A function from query to hits — normally the engine's scorer over the generated index.              |
-| `navigate` | Client-side navigation to a docs href, hash included (search results use it).                       |
-| `siteUrl`  | Where the markdown twins are served, for the copy-page menu.                                        |
-| `siteName` | The product's name, used in the prompt the copy-page menu sends to an assistant.                    |
-| `pageIcon` | Optional: a logo for a page (a framework's), shown in the sidebar and beside links in table cells.  |
-
-Tabs map existing sections; they never change a URL. A page belongs to the tab whose `sections` list its
-section.
+| Field      | What the app supplies                                                           |
+| ---------- | ------------------------------------------------------------------------------- |
+| `Link`     | Its router's link, taking `href` and `sx`. docs-ui never imports a router.      |
+| `nav`      | The generated nav groups, for a section's pages as cards.                       |
+| `pages`    | The generated page list.                                                        |
+| `pageIcon` | Optional: a logo for a page (a framework's), shown beside links in table cells. |
 
 ## Markdown
 
@@ -51,21 +47,13 @@ section.
 
 - **Kirana throughout.** Components take `sx`; Base UI parts get `{...styleProps(…)}`, since
   installed components do not read `sx`.
-- **Accents are one variable token.** `accent.base` is assigned on a subtree (`sx={accents.forest}`); the
-  frame takes the active tab's accent, and every shade is mixed where it is used (`tint(percent)`), because
+- **Accents are one variable token.** `accent.base` is assigned on a subtree (`sx={accents.forest}`); every shade is mixed where it is used (`tint(percent)`), because
   a variable token's default is resolved on `:root` and cannot be pre-mixed per subtree. shadcn/ui's docs
   have no hues, so every accent is the design's foreground: the text reads in the ink of the design the
   reader chose.
-- **Colour lives in fields.** The frame is plain; colour comes only as a field (`kit/bloom.ts`: several
-  colours run into each other with film grain, nine colourways), small beside each tab, the sidebar's
-  current page, the breadcrumb's section and the pager's links, and as the rim of a callout.
-- **The chrome is one bar.** The bar holds the logo, the sections as tabs, the full-text search and the
-  actions, the active tab on a plate. The sidebar, the table of contents and every heading a link
-  scrolls to sit under it (`DOCS_CHROME` in `chrome.ts`). Below `lg` the tabs are in the menu sheet.
-- **The sidebar is flat.** Each section is a labelled group (mono, uppercase: the site's label voice),
-  with no collapsible sub-groups; a reference page carries a quiet mono tag (`api`, `cli`), the same on
-  every tab. The highlight follows the row under the pointer and returns to the current page as soon as
-  the pointer is between rows, so it never rests on a page you are not on.
+- **Colour lives in fields.** A page is plain; colour comes only as a field (`kit/bloom.ts`: several
+  colours run into each other with film grain, nine colourways), as the rim of a callout and behind a
+  primitive's demo, and small in the frame, which the app gives its marks.
 - **Callouts** are a card of the page's white in a rim of their kind's colourway, all round, never a
   stripe down one side; their role is `note`, not `alert`. **Steps** are a guide's numbered headings, drawn with the
   number in a marker, so no frontmatter is needed.
@@ -73,27 +61,7 @@ section.
   would vanish in one scheme (luminance below 0.08 or above 0.75), in which case they take the text colour.
   One rule, both schemes.
 
-## Motion
+## Where it goes
 
-Three things slide, each by a CSS transition on the `slide` curve (`tokens.ts`), measured from the
-DOM: the active tab's plate (from the last tab's box to its own), the sidebar's highlight (to the
-hovered row, back to the current page) and the table of contents' mark. Under `reduced`
-(`prefers-reduced-motion`) each is drawn in its place. Nothing animates on its own.
-
-## Accessibility
-
-- The sidebar is a `nav` with `aria-current="page"` on the current row. Doc links match their route
-  exactly, so `/docs` is not marked current on every page.
-- Search opens with ⌘K / Ctrl+K and is a dialog (the registry's Command).
-- Every Tab stop shows a focus ring; no CSS or Web Animation keeps running under reduced motion; nothing
-  overflows sideways at 390, 768 or 1280 px in either scheme. The section tabs move into the menu sheet
-  below 1024 px, where the tabs and the actions do not fit on one bar; there the current tab is one row
-  that unfolds the others in place, above a field that filters the pages by title.
-- Below 1024 px search opens from its own button in the bar, not from inside the sheet, so the dialog
-  never stacks on another modal.
-
-## Before it can be published
-
-- A package boundary with a build (both packages are consumed from source today).
-- `DocsConfig` for i18n and versioned docs, which the site does not need.
-- An RSS feed for posts; the blog does not claim one.
+The Markdown components become the Kirana Docs registry's next, as the frame has, and this package goes
+with them.

@@ -2,14 +2,22 @@ import { useEffect } from "react"
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
 import { Markdown } from "@tanstack/markdown/react"
 
-import { pageHeadings } from "@kirana-docs/core/pages"
+import { pageHeadings, updatedDay } from "@kirana-docs/core/pages"
 import {
   chooseCombination,
   rememberCombination,
 } from "@workspace/docs-ui/combination.ts"
-import { DocsPage } from "@workspace/docs-ui/docs-page.tsx"
+import { PageContext } from "@workspace/docs-ui/page-context.ts"
 
+import { DocsPage } from "@/components/docs/page"
+import {
+  ASSISTANTS,
+  pagerTile,
+  useDocsFrame,
+  widthToggleSx,
+} from "@/components/docs-frame"
 import { markdownComponents } from "@/components/markdown"
+import { UPDATED } from "@/generated/updated.gen"
 import { readerCombination } from "@/lib/reader-combination"
 import { neighbours } from "@/lib/pages"
 import type * as PageLookups from "@/lib/pages"
@@ -106,14 +114,26 @@ function Page() {
     else rememberCombination()
   }, [variant])
 
+  const frame = useDocsFrame(meta.href)
+
   return (
     <DocsPage
-      meta={meta}
+      page={meta}
       headings={pageHeadings(document)}
       previous={previous}
       next={next}
+      updated={updatedDay(UPDATED, meta)}
+      tabs={frame.tabs}
+      lead={<span sx={frame.crumbSx} aria-hidden="true" />}
+      assistants={ASSISTANTS}
+      pagerTile={pagerTile}
+      pagerTileSx={frame.pagerTileSx}
+      tocMarkSx={frame.tocMarkSx}
+      widthToggleSx={widthToggleSx}
     >
-      <Markdown components={markdownComponents}>{document}</Markdown>
+      <PageContext value={meta}>
+        <Markdown components={markdownComponents}>{document}</Markdown>
+      </PageContext>
     </DocsPage>
   )
 }

@@ -228,6 +228,9 @@ await generate({
   generatedBy: "scripts/generate-content.ts",
   regenerateCommand: "bun run generate:content",
   check: process.argv.includes("--check"),
+  // The day each page last changed, from git: `updated.gen.ts`. A shallow clone has none to give, so
+  // the deploy's checkout is a whole one (`.github/workflows/site.yml`).
+  lastModified: true,
   // As a sentence names them: "With the AI SDK:" heads a block in a page's twin.
   runtimes: RUNTIMES.map(({ id, label }) => ({
     id,

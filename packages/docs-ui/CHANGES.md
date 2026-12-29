@@ -1,12 +1,12 @@
 # Changes from the Kirana repository's copy
 
-`docs-ui` is the Kirana site's docs frame, copied from
+`docs-ui` is the Kirana site's Markdown components, copied from
 [kirana-style/kirana](https://github.com/kirana-style/kirana) (`packages/docs-ui`) at commit `412565b`
-(Kirana 0.3.4). That frame is now the registry of
-[kirana-docs](https://github.com/kirana-style/kirana-docs), and this copy goes once the site installs it
-from there. Until then, every change made here is listed below, so the two can be compared. Code is
-otherwise kept as it was, names included. The engine under it, `docs-core` below, is
-`@kirana-docs/core` from npm.
+(Kirana 0.3.4). The frame that came with them has left: the site installs it from the registry of
+[kirana-docs](https://github.com/kirana-style/kirana-docs), where that copy went, and these go the same
+way. Until then, every change made here is listed below, so the two can be compared. Code is otherwise
+kept as it was, names included. The engine under it, `docs-core` below, is `@kirana-docs/core` from
+npm.
 
 ## docs-ui
 
@@ -19,8 +19,8 @@ otherwise kept as it was, names included. The engine under it, `docs-core` below
   `@workspace/ui/theme/semantic`, so the frame follows the design the reader chooses. The type roles
   are Tailwind's sizes, untracked, not the Kirana site's fluid roles.
 - Components from the registry (`registry/bases/react-base/ui`): Button, Tabs, DropdownMenu,
-  Separator, Sheet, Collapsible, Kbd (`search.tsx`, `theme-toggle.tsx`), Table
-  (`markdown/index.tsx`), Alert (`markdown/callout.tsx`) and Command (`search-dialog.tsx`). `Sx`
+  Separator, Kbd (`theme-toggle.tsx`), Table (`markdown/index.tsx`) and Alert
+  (`markdown/callout.tsx`). `Sx`
   from `registry/lib/sx`.
 - The mechanism, not the look, from `@workspace/shell` (the Kirana copy's `@workspace/ui`): the
   `Icon` primitive (reading the registry's `ctx.iconSize`), `touchTarget`, the theme provider and
@@ -57,21 +57,14 @@ column, so the customizer changes them as before:
   radius of none. Every corner of this frame is one of the two, where the Kirana copy, whose radius
   never changes, writes lengths.
 - `kit/copy-mark.tsx` (new): one copy glyph for every copy control, which turns to a tick
-  (`CopyMark`, `useCopied`); the code block's, the copy-page menu's and the site's use it.
+  (`CopyMark`, `useCopied`); the code block's and the site's use it.
 - `kit/switch.tsx` (new): `SwitchList` and `SwitchTab`, the pill switch every choice of tabs in a
   page is drawn as (install tabs, frameworks, runtimes, component code, tabs blocks, the
   components matrix), in place of the Tabs' own list and triggers.
-- `chrome.ts`, `docs-layout.tsx`: the sections are tabs in the bar itself, 4rem tall, with no tab
-  row under it (`TABS` is `0rem`); each section a small field of its colourway.
-- `provider.tsx`: `wayOfTab` (a colourway a section, neighbours never sharing one) and
-  `SectionWay`; the breadcrumb, the sidebar's labels and current page and the contents' current
-  heading carry the section's field (`docs-page.tsx`, `sidebar.tsx`, `toc.tsx`).
 - `markdown/callout.tsx`: a white card in a rim of its kind's colourway (note azure, tip lagoon,
   important orchid, warning citrus, caution garnet), its title at the body's size.
-- `docs-page.tsx`: the pager's two links each a card with a small field for the page it leads to.
-- `markdown/code-block.tsx`, `install-tabs.tsx`, `installation.tsx`, `components-matrix.tsx`,
-  `search.tsx`, `search-dialog.tsx`, `copy-page.tsx`: code on a quiet tile, the pane's rim of glass
-  round the command palette, the matrix a framework at a time.
+- `markdown/code-block.tsx`, `install-tabs.tsx`, `installation.tsx`, `components-matrix.tsx`: code
+  on a quiet tile, the matrix a framework at a time.
 - `accent.ts` keeps every accent the design's foreground: the Kirana copy makes them the brand's
   blue, which here would stand against the design the reader chose.
 
@@ -107,27 +100,14 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   loads once, at its final address; the colour mode is not in the address (the framed page reads
   the site's mode and follows the theme provider's channel).
 
-- `search.tsx` and `search-dialog.tsx` (new): the dialog, with cmdk, is its own module, loaded on
-  the first open and fetched ahead when the pointer or the focus reaches a trigger, so a page no
-  longer loads it up front (about 20 KB gzip of every docs page). The first hit is selected as the
-  results arrive, so Enter opens it; cmdk selected nothing when the items came from our own filter,
-  and Enter did nothing until an arrow key moved. The empty states' copy is this site's.
-
-- `docs-layout.tsx`: `links` (new, optional), links after the last tab drawn as tabs and never
-  active (the site's New, to its editor). The collapsed sidebar is a rail holding the button that
-  opens it again, not the Kirana copy's column of the tabs' icons, which repeated the tabs in the bar.
-
+- `combination.ts`: a variant page's combination wins over the saved choice.
 - `markdown/frameworks.tsx` (new), registered as `frameworks`: under a variant page's title, a
   switch of the page's framework's bases the page has (siblings of the same framework only,
   labelled by their base), none where it has one; at the row's end, the chosen base's logo where it
   has an official one (`hasBaseLogo`; ui-sdk has none). Choosing a framework is the app's
-  (Kirana UI: a picker at the top of the Components and AI Elements sidebars, through
-  `sidebarHeader`, and a Frameworks menu in the header of its other pages), so the row does not
+  (Kirana UI: a picker at the top of the Components and AI Elements sidebars, over the frame's
+  pages, and a Frameworks menu in the header of its other pages), so the row does not
   name the framework; this row once listed every sibling as tabs.
-- `provider.tsx` and `sidebar.tsx`: `sidebarHeader(tab)`, content above the sidebar's list for the
-  active tab, outside its scroll (Kirana UI's framework picker). `combination.ts`: a
-  variant page's combination wins over the saved choice. `docs-layout.tsx`: the section of a
-  `current` that is a variant source's shared URL is its variants'.
 - `framework-logos.ts` (new): the frameworks' marks (React, Vue, Svelte, Solid, Angular), from
   `brands/`, which the row and the app draw.
 - `provider.tsx`: `DocsCombination` takes an optional `framework` (`{ id, label }`) and `base` (the
@@ -164,13 +144,6 @@ Candidates for the Kirana copy, which would serve any registry's docs:
 - `markdown/demo-code.tsx`: `rtl` (new) puts upstream's note over a right-to-left demo's code: it
   sets `dir` and its language itself because the site reads left to right, and links the guide,
   `DocsConfig.rtlGuide` (new, optional).
-- `docs-page.tsx`: `headings` (new, required) is the table of contents, from the page's own document
-  (`pageHeadings` in docs-core's `pages.ts`). The manifest's page entries no longer carry their
-  headings: every page of the site loaded every docs page's sections in its first chunk, which grew
-  with each page.
-- `docs-page.tsx`: shadcn/ui's neighbours. The previous and next pages' arrows sit beside "Copy page"
-  (secondary icon buttons), and the pager under the article is two secondary buttons, each the
-  page's title with an arrow, where it was two cards with "Previous" and "Next" over the titles.
 - `markdown/demo-code.tsx`: an expanded demo's code folds again (a button beside the copy button),
   which shadcn/ui's cannot.
 - `markdown/frameworks.tsx`: the chosen base's logo at the end of the variant tabs, as shadcn/ui's
@@ -216,12 +189,6 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   (a track with a hairline, the chosen one a muted pill), rounded as the code panel beneath them
   rather than round, where Kirana's are line tabs;
   below `sm` each pill is its logo alone, named by `aria-label` and `title`.
-- `provider.tsx`: `DocsConfig.tabGroups` (new, optional), tab sets apart from `tabs`, each a
-  `DocsTabGroup` with a `badge`; `useDocsChrome(section)` gives a page's tabs and badge, its
-  group's when one of the group's tabs owns the section, `tabs` and "Docs" otherwise.
-  `docs-layout.tsx` (the badge, the tab row, the sheet's section switch), `sidebar.tsx` and
-  `docs-page.tsx` (the breadcrumb) read it where they read `tabs`: a second product documented
-  under the same URLs has a chrome of its own, the layout the same.
 - **`::anatomy` and `::props`** (`markdown/anatomy.tsx`, `markdown/props-table.tsx`), for the
   primitives' component pages: a component's parts as an outline, a row each, indented under the
   part that holds it, with the parts the picture leaves out listed under it; and its props one to a row, the
@@ -289,12 +256,6 @@ Candidates for the Kirana copy, which would serve any registry's docs:
   `deno task lint`), and `run` and `exec` take several commands separated by `;`, one line each.
   A page writes no `npm` or `npx` line in a shell fence: every command a reader runs in a project
   of their own is this block, so it follows their package manager.
-- **No `motion`**: the active tab's plate, the sidebar's highlight and the table of contents' mark
-  slide by CSS transitions (`tokens.ts`' `slide` curve, none under `reduced`), measured from the
-  DOM: the contents' mark and the sidebar's highlight are one element each, placed by `translate`;
-  the tab's plate, drawn in each active tab so the server's page has it in place, slides from the
-  last one's box (`useSlidingPlate`). The sidebar's highlight no longer renders the sidebar on
-  every hover. 44 KB gzip off every docs page.
 - **`::section-cards` reads each page's description from `pages`**, the nav listing titles alone.
 - **`rewrite` in docs-core's config**: a variant's page, once narrowed, changed for that variant
   (here, its shared samples in its own language); what it throws is told for every page together.

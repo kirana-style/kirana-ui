@@ -7,7 +7,7 @@ different name.
 Everything the site draws is the registry (`registry/`): its design system (`core/`), each
 component's look in every style (`styles/`) and the markup per framework and base (`bases/`),
 with every block, chart and example upstream's site shows. The site's own chrome adds the docs
-framework (`packages/docs-ui`) and `packages/shell` (the colour mode, the head, the chrome's icon).
+frame (`apps/site/src/components/docs`), what a docs page is written with (`packages/docs-ui`) and `packages/shell` (the colour mode, the head, the chrome's icon).
 
 ## Where things live
 
@@ -607,9 +607,17 @@ resets, Ctrl/⌘ Z undoes, in the page and the frame. The `typeset` item install
 the `typeset` layer that `installConfig` lists after `reset`, and its `typeset` handle. The code views share
 `lib/installed-files.ts`: an item's registry document, its files for a combination and style, and
 the highlighter loaded on demand.
+The docs frame (the bar, the sidebar, the search, the page round its text) is the Kirana Docs
+registry's, installed as source with `bun scripts/frame.ts add @kirana-docs/<item>` in `apps/site`
+(`outdated` and `update` the same way): `kirana-style ui`, with `@kirana` answered by stand-ins that
+re-export this repository's own components and tokens (`src/components/ui`, `src/lib/kirana`), so the
+frame is drawn with them and follows the reader's design. Change `components/docs` as little as
+possible: Bloom's marks and colours go in through its props (`components/docs-frame.tsx`), and the
+tabs, the badge and the edit link are `components/docs-config.tsx`'s. A page's "Last updated" day is
+git's (`updated.gen.ts`), so the deploy checks out the whole history.
 The docs sidebar collapses (Ctrl+B) to a rail holding the button that opens it again. `/docs` is the docs engine
-(`@kirana-docs/core`, from npm) and the docs frame (`packages/docs-ui`, copied from the Kirana site's,
-`packages/docs-ui/CHANGES.md`) over
+(`@kirana-docs/core`, from npm), the docs frame (`apps/site/src/components/docs`, above) and the Markdown components (`packages/docs-ui`, copied from the
+Kirana site's, `packages/docs-ui/CHANGES.md`) over
 `apps/site/content/docs`: `generate:content` (the workspace's `content` task, before every check
 and build) parses it into `apps/site/src/generated`, not committed, with `llms.txt`, `llms-full.txt` and a
 markdown twin per page (`/docs/<slug>.md`, `/docs/index.md` for `/docs`): each page's text without
