@@ -27,10 +27,18 @@ updates:
     ignore:
       # The family's own packages move the day they are released, by hand, each family at one
       # version: `bun scripts/use-kirana.ts` for Kirana; for Kirana Primitives, the pages and the
-      # skill generated from them too.
+      # skill generated from them too; for Kirana Docs, the pages it generates.
       - dependency-name: "@kirana-style/*"
       - dependency-name: "kirana-style"
       - dependency-name: "@kirana-ui/*"
+      - dependency-name: "@kirana-docs/*"
+      # Fontsource 6 puts the arrows and key signs (→ ⌘ ⇧) in a file of their own, 106 KB for Inter,
+      # which a page showing one downloads: a docs page's fonts go from 62 KB to 168 KB. In 5 those
+      # few come from the reader's system font, as on shadcn/ui's site.
+      - dependency-name: "@fontsource-variable/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@fontsource/*"
+        update-types: ["version-update:semver-major"]
       # Vite+ fixes the versions of what it bundles: the `vite` alias to its core moves with
       # `vite-plus`, through its own upgrade (`vp migrate`), never one by one.
       - dependency-name: "vite-plus"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Which frameworks' browser tests a change needs, for ci.yml's browser jobs: the frameworks as a
 # JSON list (`frameworks=`), and the jobs as a matrix (`matrix=`, one per engine and framework, the
-# longest split: React, Svelte and Angular in WebKit, Vue in Firefox and WebKit), written
+# longest split: React and Angular in WebKit, Vue and Svelte in Firefox and WebKit), written
 # to $GITHUB_OUTPUT, with `demos=` (`true` or `false`): whether the primitives' demos are checked
 # (`vp run primitives:demos`), which a change to their app or to anything shared asks for.
 #
@@ -43,7 +43,8 @@ matrix() {
         jobs+=("{\"browser\":\"webkit\",\"framework\":\"vue\",\"bases\":\"ark|reka\"}")
         jobs+=("{\"browser\":\"webkit\",\"framework\":\"vue\",\"bases\":\"uisdk|kirana\"}")
         jobs+=("$(rest "$engine" "$framework")")
-      elif [ "$engine" = webkit ] && [ "$framework" = svelte ]; then
+      elif [ "$engine" != chromium ] && [ "$framework" = svelte ]; then
+        # Svelte's four bases in one Firefox page stopped answering now and then: two a job, as in WebKit.
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"ark|bits\"}")
         jobs+=("{\"browser\":\"$engine\",\"framework\":\"svelte\",\"bases\":\"uisdk|kirana\"}")
         jobs+=("$(rest "$engine" "$framework")")
