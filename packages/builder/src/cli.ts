@@ -64,6 +64,7 @@ import { importsFrom, withoutStates } from "./design-system"
 import type { Imported } from "./design-system"
 import { buildKiranaRegistry } from "./kirana-items"
 import { checkDependencyFrameworks, checkKiranaItems } from "./kirana-check"
+import { KIRANA_RANGE } from "./kirana-range"
 import { split } from "./markers"
 import { loadNames } from "./names"
 import {
@@ -322,8 +323,6 @@ try {
 const versions = versionsFrom(ROOT)
 
 // Kirana's format: one item for every framework and base, at the registry's root.
-const workspace = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))
-const kirana = workspace.workspaces.catalog["@kirana-style/compiler"] as string
 const registryVersion = JSON.parse(
   readFileSync(join(REGISTRY, "package.json"), "utf8")
 ).version as string
@@ -331,7 +330,7 @@ const own = buildKiranaRegistry(
   REGISTRY,
   versions,
   registryVersion,
-  kirana,
+  KIRANA_RANGE,
   (combination, module) => flattened.get(`${combination.id}/${module}`)
 )
 problems.push(...own.problems)

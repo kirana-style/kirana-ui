@@ -766,7 +766,10 @@ static files and not the site's.
   - Each item's version is the registry's (`registry/package.json`) and a hash of
     what installing it reads (`versionOf`): `kirana-style ui update` refuses files
     that changed under the version a project installed. Its title, its description
-    and the Kirana release it was built with are not in the hash.
+    and the Kirana releases it compiles on are not in the hash.
+  - Each item's `kirana` is a range that starts at the oldest Kirana release its
+    files compile on (`packages/builder/src/kirana-range.ts`), not the one this
+    repository uses ([when it moves](workflows.md#the-kirana-an-item-needs)).
   - A file names another installed file by its type and path, as the item lists
     it: `@/registry/<type>/<path>` (`@/registry/component/login-form`), which
     installation rewrites to the project's alias for the type.

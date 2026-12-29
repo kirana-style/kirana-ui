@@ -21,7 +21,7 @@ coverage
 *.lcov
 
 registry/.flat
-# the installed check's projects, if a run was killed (`vp run registry:installed`)
+# the installed check's projects, if a run was killed (`vp run registry:installed`, `registry:oldest`)
 registry/.kirana-installed-*
 
 # the upstream scan's report (`vp run upstream -- scan`)

@@ -1438,6 +1438,18 @@ The builder resolves every file with Kirana's resolver for every library and fai
 placeholder it cannot resolve. A file whose placeholders all resolve does not depend on the
 `icon-placeholder` item, so a project gets no icon data and no other library's package.
 
+### The Kirana an item needs
+
+`kirana-style ui` stops before it writes an item whose `kirana` range starts at a later release than
+the project's. So the range starts at the oldest release that compiles the registry's files, and
+taking a new Kirana here does not move it (`OLDEST_KIRANA` in `packages/builder/src/kirana-range.ts`).
+
+`vp run registry:oldest` compiles every item as `ui add` installs it, on every framework and base,
+with that release from npm; CI runs it beside the same check on this repository's own. When it
+fails, a file uses something newer. Either write the file so that the oldest release compiles it, or
+raise `OLDEST_KIRANA`, knowing that every project behind the new one must update Kirana before its
+next `ui add`.
+
 ### The audit
 
 `scripts/install-audit.ts` reads a project after it is installed, in the install test
