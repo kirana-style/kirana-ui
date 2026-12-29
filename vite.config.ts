@@ -236,6 +236,13 @@ export default defineConfig({
         dependsOn: ["registry"],
         cache: { input: SOURCES, output: [] },
       },
+      // The same on the oldest Kirana release the items say they compile on
+      // (`packages/builder/src/kirana-range.ts`), which it installs from npm.
+      "registry:oldest": {
+        command: "bun packages/builder/src/installed.ts --oldest",
+        dependsOn: ["registry"],
+        cache: { input: SOURCES, output: [] },
+      },
       // The project skeletons Get Code offers (`packages/create`, `scripts/templates.ts`): every
       // combination composed and packed into the site's static files, in `r/templates` beside
       // the registry's index, where `kirana-style ui init --template @kirana/<id>` reads them.

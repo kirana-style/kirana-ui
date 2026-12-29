@@ -294,12 +294,23 @@ jobs:
 
   # Every item of the registry the build job wrote, checked as `kirana-style ui add` installs it on
   # each framework and base (`packages/builder/src/installed.ts`): planned and compiled offline, so
-  # it covers every item, where the installs above add some to a project of each base.
+  # it covers every item, where the installs above add some to a project of each base. On this
+  # repository's Kirana and, beside it, on the oldest release the items' `kirana` names, which a
+  # project may still be on (`packages/builder/src/kirana-range.ts`).
   installed:
     runs-on: ubuntu-26.04
-    name: every item as installed
+    name: every item as installed (${{ matrix.kirana }} kirana)
     needs: build
     timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kirana: this
+            flag: ""
+          - kirana: oldest
+            flag: "--oldest"
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -316,7 +327,9 @@ jobs:
           path: ${{ env.SITE_STATIC }}/r
 
       - name: Every item as installed
-        run: bun packages/builder/src/installed.ts
+        env:
+          FLAG: ${{ matrix.flag }}
+        run: bun packages/builder/src/installed.ts $FLAG
 
   # The primitives' demos (`apps/preview-primitives`) in the runner's Chrome: each demo's three
   # stylings compute the same, and nothing moves when its first control is used

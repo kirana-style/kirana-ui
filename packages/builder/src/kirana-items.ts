@@ -340,8 +340,8 @@ const ordered = (value: unknown) =>
  * that installing the item reads (its files on every base, their flattened builds, what it depends
  * on). `kirana-style ui update` takes a change of files under a version it has already installed for
  * tampering and refuses it, so two builds that install something different never share a version.
- * Not in the hash: its words, and the Kirana release it was built with, whose packages a project
- * moves by itself.
+ * Not in the hash: its words, the Kirana releases it compiles on, and Kirana's packages, which a
+ * project moves by itself.
  */
 export function versionOf(item: KiranaItem, registry: string): string {
   const {
@@ -402,8 +402,8 @@ function common(lists: readonly Map<string, string>[]): Packages {
 
 /**
  * Every item in Kirana's format, and the index. `versions` gives each package's range, `version` the
- * registry's version, which each item's begins with (`versionOf`), and `kirana` the Kirana release
- * they were built and checked with.
+ * registry's version, which each item's begins with (`versionOf`), and `kirana` the Kirana
+ * releases their files compile on, as a range (`KIRANA_RANGE`).
  */
 export function buildKiranaRegistry(
   registry: string,
