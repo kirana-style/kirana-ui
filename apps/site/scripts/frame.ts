@@ -19,12 +19,18 @@ import { join } from "node:path"
 
 /** The components the docs are drawn with, on React's Base UI as the rest of the site is. */
 const COMPONENTS = [
+  "alert",
   "button",
   "collapsible",
   "dialog",
   "dropdown-menu",
   "kbd",
+  "select",
+  "separator",
   "sheet",
+  "table",
+  "tabs",
+  "tooltip",
 ]
 
 /** Modules of `registry/styles` that are items of their own. */

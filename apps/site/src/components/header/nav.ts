@@ -38,7 +38,7 @@ type IconData = typeof BookOpen01Icon
 
 /**
  * The places the site's pages stand in, named after the Kirana site's scenery: each gives its page
- * a colourway (`wayOf` in docs-ui's `kit/bloom.ts`, the field its hero and cards draw) and a hue
+ * a colourway (`wayOf` in `design/kit/bloom.ts`, the field its hero and cards draw) and a hue
  * (`page/hue.ts`), and each menu link the colourway of the page it leads to. No picture is drawn.
  */
 export type SceneId =

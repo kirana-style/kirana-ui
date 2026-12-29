@@ -6,8 +6,8 @@
 import { css } from "@kirana-style/core"
 
 import { ChartDisplay } from "@/components/charts/chart-display"
-import { useCombination } from "@workspace/docs-ui/combination.ts"
-import { CombinationPicker } from "@workspace/docs-ui/markdown/preview.tsx"
+import { useCombination } from "@kirana-docs/react/components"
+import { CombinationPicker } from "@/components/docs/preview"
 import type { ChartItem } from "@workspace/registry/charts"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { VARIANTS, defaultOf } from "@/lib/variants"
@@ -51,11 +51,13 @@ const styles = {
 
 /** The framework and base, in the types' row, as the blocks page has its link there. */
 export function ChartsCombination() {
-  const { available, current } = useCombination(COMBINATIONS)
+  const { available, current, choose } = useCombination(COMBINATIONS)
   return (
     <CombinationPicker
       available={available}
       current={current}
+      onChoose={choose}
+      label="Framework and base"
       sx={styles.picker}
     />
   )

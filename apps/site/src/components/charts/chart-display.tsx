@@ -16,15 +16,12 @@ import {
   Cursor02Icon,
   PieChartIcon,
 } from "@hugeicons/core-free-icons"
-import { corner, field, plate, wayOf } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner, field, plate, wayOf } from "@/design/kit/bloom"
 
 import { useInstalledFiles } from "@/lib/installed-files"
 import { CHART_TYPES } from "@workspace/registry/charts"
 import type { ChartItem } from "@workspace/registry/charts"
-import {
-  CodeBlock,
-  CopyButton,
-} from "@workspace/docs-ui/markdown/code-block.tsx"
+import { CodeBlock, CopyButton } from "@/components/docs/code-block"
 import {
   fontSize,
   fontWeight,

@@ -42,3 +42,9 @@ declare module "virtual:block-names" {
   const names: Record<string, readonly string[]>
   export default names
 }
+
+// Vite's asset URLs, for the brand logos (`design/brands/*.svg?url`).
+declare module "*.svg?url" {
+  const url: string
+  export default url
+}

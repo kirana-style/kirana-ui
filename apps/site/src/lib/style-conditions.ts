@@ -5,16 +5,13 @@
  * registry's markup and writes a condition in words. The generator evaluates the style modules
  * and flattens them; everything here is given what it reads.
  */
-import type {
-  Condition,
-  PartConditions,
-} from "@workspace/docs-ui/markdown/style-conditions-text.ts"
+import type { Condition, PartConditions } from "./style-conditions-text.ts"
 import {
   INTRO,
   alsoEnding,
   optionsText,
   titled,
-} from "@workspace/docs-ui/markdown/style-conditions-text.ts"
+} from "./style-conditions-text.ts"
 
 import { basename } from "node:path"
 

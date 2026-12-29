@@ -4,13 +4,13 @@
  * preview app's showcase page, `/preview/<framework>/<base>/showcase`; choosing one saves that
  * combination as the docs' shared choice.
  */
-import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
-import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
-import reactDark from "@workspace/docs-ui/brands/react_dark.svg?url"
-import reactLight from "@workspace/docs-ui/brands/react_light.svg?url"
-import solidLogo from "@workspace/docs-ui/brands/solidjs.svg?url"
-import svelteLogo from "@workspace/docs-ui/brands/svelte.svg?url"
-import vueLogo from "@workspace/docs-ui/brands/vue.svg?url"
+import type { SvglIcon } from "@/design/brand-icon"
+import angularLogo from "@/design/brands/angular.svg?url"
+import reactDark from "@/design/brands/react_dark.svg?url"
+import reactLight from "@/design/brands/react_light.svg?url"
+import solidLogo from "@/design/brands/solidjs.svg?url"
+import svelteLogo from "@/design/brands/svelte.svg?url"
+import vueLogo from "@/design/brands/vue.svg?url"
 
 export type ShowcaseFramework = {
   id: string

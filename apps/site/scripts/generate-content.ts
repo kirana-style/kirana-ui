@@ -21,7 +21,7 @@ import { inFramework } from "../src/lib/framework-code.ts"
 import type { Framework } from "../src/lib/framework-code.ts"
 import { describeGaps, previewGaps } from "../src/lib/preview-bases.ts"
 import { partsOf } from "../src/lib/registry-parts.ts"
-import { RUNTIMES, runtimePackages } from "@workspace/docs-ui/runtime.ts"
+import { RUNTIMES, runtimePackages } from "../src/lib/runtime.ts"
 
 import { FRAMEWORK_BASES, ITEMS } from "../../../packages/builder/src/items.ts"
 

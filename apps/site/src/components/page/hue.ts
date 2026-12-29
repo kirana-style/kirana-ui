@@ -11,7 +11,7 @@
 import { css, defineTokens } from "@kirana-style/core"
 import type { StyleHandle } from "@kirana-style/core"
 
-import { tone } from "@workspace/docs-ui/kit/bloom.ts"
+import { tone } from "@/design/kit/bloom"
 import { theme } from "@workspace/registry/core/tokens"
 import { schemeMarker } from "@workspace/shell/scheme-marker"
 

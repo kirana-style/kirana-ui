@@ -36,14 +36,7 @@ import {
   Tally,
   useTurn,
 } from "@/components/scenery/kit"
-import {
-  PANE,
-  RIM,
-  corner,
-  field,
-  pane,
-  tone,
-} from "@workspace/docs-ui/kit/bloom.ts"
+import { PANE, RIM, corner, field, pane, tone } from "@/design/kit/bloom"
 import {
   breakpoint,
   fontFamily,

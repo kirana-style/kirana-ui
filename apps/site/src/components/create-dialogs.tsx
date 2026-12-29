@@ -99,32 +99,24 @@ import {
   TabsList,
   TabsTrigger,
 } from "@workspace/registry/bases/react-base/ui/tabs"
-import { BaseLogo } from "@workspace/docs-ui/base-logos.tsx"
-import {
-  PackageManagerTabs,
-  usePackageManager,
-} from "@workspace/docs-ui/markdown/install-tabs.tsx"
-import {
-  ANGULAR,
-  REACT,
-  SOLID,
-  SVELTE,
-  VUE,
-} from "@workspace/docs-ui/framework-logos.ts"
-import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
-import type { SvglIcon } from "@workspace/docs-ui/brand-icon.tsx"
-import astroDark from "@workspace/docs-ui/brands/astro-icon-dark.svg?url"
-import astroLight from "@workspace/docs-ui/brands/astro-icon-light.svg?url"
-import biomeLogo from "@workspace/docs-ui/brands/biomejs.svg?url"
-import eslintLogo from "@workspace/docs-ui/brands/eslint-icon-dark.svg?url"
-import laravelLogo from "@workspace/docs-ui/brands/laravel.svg?url"
-import nextLogo from "@workspace/docs-ui/brands/nextjs_icon_dark.svg?url"
-import nuxtLogo from "@workspace/docs-ui/brands/nuxt.svg?url"
-import oxcLogo from "@workspace/docs-ui/brands/oxc.svg?url"
-import reactRouterLogo from "@workspace/docs-ui/brands/reactrouter.svg?url"
-import tanstackDark from "@workspace/docs-ui/brands/tanstack_dark.svg?url"
-import tanstackLight from "@workspace/docs-ui/brands/tanstack_light.svg?url"
-import viteLogo from "@workspace/docs-ui/brands/vite.svg?url"
+import { BaseLogo } from "@/design/base-logos"
+import { usePackageManager } from "@kirana-docs/react/package-manager"
+import { SiteManagerTabs } from "@/components/markdown/install-tabs"
+import { ANGULAR, REACT, SOLID, SVELTE, VUE } from "@/design/framework-logos"
+import { BrandIcon } from "@/design/brand-icon"
+import type { SvglIcon } from "@/design/brand-icon"
+import astroDark from "@/design/brands/astro-icon-dark.svg?url"
+import astroLight from "@/design/brands/astro-icon-light.svg?url"
+import biomeLogo from "@/design/brands/biomejs.svg?url"
+import eslintLogo from "@/design/brands/eslint-icon-dark.svg?url"
+import laravelLogo from "@/design/brands/laravel.svg?url"
+import nextLogo from "@/design/brands/nextjs_icon_dark.svg?url"
+import nuxtLogo from "@/design/brands/nuxt.svg?url"
+import oxcLogo from "@/design/brands/oxc.svg?url"
+import reactRouterLogo from "@/design/brands/reactrouter.svg?url"
+import tanstackDark from "@/design/brands/tanstack_dark.svg?url"
+import tanstackLight from "@/design/brands/tanstack_light.svg?url"
+import viteLogo from "@/design/brands/vite.svg?url"
 import { visuallyHidden } from "@workspace/registry/styles/visually-hidden.styles"
 import { Icon } from "@workspace/shell/icon"
 
@@ -542,9 +534,9 @@ function Command({
   runners?: readonly Runner[]
 }) {
   // The reader's package manager, as the docs' install blocks remember it.
-  const chosen = usePackageManager()
+  const [manager] = usePackageManager(runners)
   const [copied, setCopied] = React.useState(false)
-  const runner = runners.includes(chosen) ? chosen : runners[0]!
+  const runner = manager as Runner
   const command = text
     ? text(runner)
     : commandLines(steps?.(runner) ?? [], runner).join("\n")
@@ -557,7 +549,7 @@ function Command({
     <>
       <div sx={styles.command}>
         <div sx={styles.commandBar}>
-          <PackageManagerTabs managers={runners} value={runner} scheme="dark" />
+          <SiteManagerTabs managers={runners} />
           {runners.length === 1 ? (
             <span sx={styles.locked}>A Vite+ project runs with vp.</span>
           ) : null}

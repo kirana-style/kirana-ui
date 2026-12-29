@@ -10,7 +10,7 @@ import { css } from "@kirana-style/core"
 import { File01Icon, Folder01Icon } from "@hugeicons/core-free-icons"
 
 import { useInstalledFiles } from "@/lib/installed-files"
-import { CopyButton } from "@workspace/docs-ui/markdown/code-block.tsx"
+import { CopyButton } from "@/components/docs/code-block"
 import {
   fontFamily,
   fontSize,
@@ -20,7 +20,7 @@ import {
 } from "@workspace/registry/core/scales"
 import { alpha, theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
-import { corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner } from "@/design/kit/bloom"
 
 const styles = {
   // The docs' code frame (`code-block.tsx`): a muted frame, 3px of it round the inset panel.

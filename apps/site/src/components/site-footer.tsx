@@ -21,7 +21,7 @@ import {
   space,
 } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-import { ThemeToggle } from "@workspace/docs-ui/theme-toggle.tsx"
+import { ThemeToggle } from "@/design/theme-toggle"
 
 const styles = {
   // Ruled across the page, as every section is: the grid's last line.

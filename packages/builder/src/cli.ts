@@ -447,7 +447,7 @@ for (const item of demos) {
     }
   }
   // A combination whose code is an earlier one's, byte for byte (Vue's two bases share their demos'
-  // files), names it instead of repeating it (`same`, read by docs-ui's `withShared`).
+  // files), names it instead of repeating it (`same`, read by `@kirana-docs/react`'s `withShared`).
   for (const record of [code, parts] as Record<string, unknown>[]) {
     const seen = new Map<string, string>()
     for (const [id, entry] of Object.entries(record)) {

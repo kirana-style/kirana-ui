@@ -11,7 +11,7 @@ import { css, keyframes } from "@kirana-style/core"
 import { hue } from "@/components/page/hue"
 import { easing, fontFamily } from "@workspace/registry/core/scales"
 import { radius, theme } from "@workspace/registry/core/tokens"
-import { PANE, TILE_RIM, corner, tone } from "@workspace/docs-ui/kit/bloom.ts"
+import { PANE, TILE_RIM, corner, tone } from "@/design/kit/bloom"
 
 import type { Featured } from "./nav"
 

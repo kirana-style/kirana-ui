@@ -6,7 +6,7 @@
  *
  *   bun scripts/share-cards.ts [<name> …]
  *
- * The fields are docs-ui's (`kit/bloom.ts`), written out, since its styles exist only once an app is
+ * The fields are the site's (`apps/site/src/design/kit/bloom.ts`), written out, since its styles exist only once an app is
  * built.
  */
 import { mkdirSync, readFileSync } from "node:fs"

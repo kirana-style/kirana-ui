@@ -6,7 +6,7 @@
 import { css } from "@kirana-style/core"
 import { Task01Icon } from "@hugeicons/core-free-icons"
 
-import { useDocs } from "@workspace/docs-ui/provider.tsx"
+import { useDocs } from "@kirana-docs/react/provider"
 import {
   alpha,
   breakpoint,
@@ -16,7 +16,7 @@ import {
   radius,
   spacing,
   theme,
-} from "@workspace/docs-ui/tokens.ts"
+} from "@/design/tokens"
 import { Icon } from "@workspace/shell/icon"
 
 const TANSTACK =

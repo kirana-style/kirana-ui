@@ -1,7 +1,7 @@
 /**
  * A component's conditional properties on its pages (`style-conditions.ts` reads them from the
  * registry): the "Overriding styles" section the content task adds to each component's page, after
- * its API reference, as `<!-- ::style-conditions guide="…" parts="…" -->`, which docs-ui draws as
+ * its API reference, as `<!-- ::style-conditions guide="…" parts="…" -->`, which the site draws as
  * a table per part under a paragraph on overriding, and the markdown twin as markdown tables. The
  * paragraph is the component's, not the page's text, so search does not find it on every page.
  * The section and the twin are written by `src/lib/style-conditions.ts`.

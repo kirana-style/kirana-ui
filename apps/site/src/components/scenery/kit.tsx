@@ -11,14 +11,8 @@
 import { useEffect, useState } from "react"
 import { css } from "@kirana-style/core"
 
-import {
-  field,
-  PANE,
-  corner,
-  pane,
-  tone,
-} from "@workspace/docs-ui/kit/bloom.ts"
-import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, PANE, corner, pane, tone } from "@/design/kit/bloom"
+import type { Colourway } from "@/design/kit/bloom"
 import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
 import { font } from "@workspace/registry/core/tokens"
 import type { Sx } from "@workspace/registry/lib/sx"

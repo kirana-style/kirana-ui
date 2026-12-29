@@ -98,7 +98,7 @@ while IFS= read -r file; do
     registry/bases/angular-* | registry/lib/angular/* | apps/preview-angular/*) wanted[angular]=1 ;;
     # Read by no browser test.
     apps/site/* | docs/* | conformance/* | upstream/* | scripts/* | packages/create/* | \
-      packages/builder/* | packages/docs-ui/* | budgets.json | *.md | \
+      packages/builder/* | budgets.json | *.md | \
       .github/workflows/site.yml | .github/workflows/pr-title.yml) ;;
     *) every=1 ;;
   esac
