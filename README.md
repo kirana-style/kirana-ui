@@ -104,11 +104,12 @@ other agents [`skills`](https://github.com/vercel-labs/skills) supports
 | `registry/styles`                        | Each component's look, every style in one module                                                          |
 | `registry/bases`                         | Components, blocks and examples per framework and base, holding no style values                           |
 | `apps/site`                              | The site: docs, blocks, charts, `/create`; deployed as a Cloudflare Worker                                |
+| `apps/site/src/components/docs`          | The docs frame and Markdown parts, installed as source from the Kirana Docs registry                      |
+| `apps/site/src/design`                   | The site's own design: its tokens, fields of colour, logos and theme controls                             |
 | `apps/preview-*`                         | Each framework's preview app, built into the site's `/preview/<framework>/`, and Kirana Primitives' demos |
 | `apps/shadcn-export`                     | shadcn/ui's export of the registry, a Worker of its own serving the site's `/r/shadcn/`                   |
 | `packages/builder`                       | The registry's JSON, every item checked with Kirana (`vp run registry`)                                   |
 | `packages/create`                        | What Get Code starts a project from: templates, monorepos, toolings (`vp run templates`)                  |
-| `packages/docs-ui`                       | The docs' Markdown components; the frame round them is installed from the Kirana Docs registry            |
 | `packages/shell`, `fonts`, `vite-config` | The site's shell and colour mode, the font families, the shared Vite config                               |
 | `upstream`, `conformance`                | What each item was ported from, and the reviewed differences from shadcn/ui's site                        |
 | `docs`, `benchmarks`                     | How the system is built and extended; the agent bridge, measured                                          |

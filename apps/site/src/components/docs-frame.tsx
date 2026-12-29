@@ -14,15 +14,9 @@ import ClaudeIcon from "@hugeicons/core-free-icons/ClaudeIcon"
 import { sectionOf, tabFor } from "@kirana-docs/react/navigation"
 import type { LinkedTab } from "@kirana-docs/react/navigation"
 import { useDocs } from "@kirana-docs/react/provider"
-import { accent, accents, tint } from "@workspace/docs-ui/accent.ts"
-import {
-  PANE,
-  corner,
-  field,
-  inkSoft,
-  pane,
-} from "@workspace/docs-ui/kit/bloom.ts"
-import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
+import { accent, accents, tint } from "@/design/accent"
+import { PANE, corner, field, inkSoft, pane } from "@/design/kit/bloom"
+import type { Colourway } from "@/design/kit/bloom"
 import { fontWeight, space } from "@workspace/registry/core/scales"
 import { alpha, radius, theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"

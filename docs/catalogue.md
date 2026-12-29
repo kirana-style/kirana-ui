@@ -7,7 +7,7 @@ different name.
 Everything the site draws is the registry (`registry/`): its design system (`core/`), each
 component's look in every style (`styles/`) and the markup per framework and base (`bases/`),
 with every block, chart and example upstream's site shows. The site's own chrome adds the docs
-frame (`apps/site/src/components/docs`), what a docs page is written with (`packages/docs-ui`) and `packages/shell` (the colour mode, the head, the chrome's icon).
+frame (`apps/site/src/components/docs`), what a docs page is written with (the parts beside it, set in the site's design by `components/markdown`), the site's own design (`apps/site/src/design`) and `packages/shell` (the colour mode, the head, the chrome's icon).
 
 ## Where things live
 
@@ -60,7 +60,7 @@ The same system as the Kirana site's, wired once in the site's root route:
 | `ThemeProvider` with `cookie={THEME_COOKIE}` | `theme-provider.tsx`               | Writes the cookie on a change and tells the site's other tabs (a `BroadcastChannel`); `THEME_MODES` in `themes.ts`                        |
 | `themeDocumentProps(mode)`, `THEME_SCRIPT`   | `theme-document.ts`                | `<html>`'s classes and the scheme anchor; an inline script that applies the saved mode (or a frame's `?theme=`) before paint              |
 | `schemeMarker`                               | `scheme-marker.ts`                 | The mode on `<html>`, for what `light-dark()` cannot switch: a control's icon, an image per scheme                                        |
-| `ThemeMenu`, `ThemeToggle`, `useThemeHotkey` | `packages/docs-ui/src/theme-*.tsx` | The docs bar's menu and the footer's pill, stepping System, Light, Dark with the `D` key; one hotkey per page                             |
+| `ThemeMenu`, `ThemeToggle`, `useThemeHotkey` | `apps/site/src/design/theme-*.tsx` | The docs bar's menu and the footer's pill, stepping System, Light, Dark with the `D` key; one hotkey per page                             |
 | `headMeta`, `headLinks`, `siteTitle()`       | `head.tsx`                         | The Kirana mark as the icons, the manifest, `theme-color` per scheme, "Blocks · Kirana UI" titles                                         |
 | `Icon`, `touchTarget`                        | `icon.tsx`, `touch.ts`             | A Hugeicons glyph in the site's chrome, sized by the registry's `ctx.iconSize`; 44 × 44 px on a touch screen, never on a ported component |
 
@@ -494,13 +494,13 @@ the base does not run on among them: Solid on UI SDK and on Kirana Primitives ta
 that template no other base, the catalog's `RUNTIMES`); the pointer and
 right-to-left switches; the one command, `kirana-style ui init --template @kirana/<id>` from the
 registry package, for npm, pnpm, Yarn, Bun, Deno (not on a Turborepo) or `vp`, a Vite+ project locked to `vp`) and Existing
-Project (`kirana-style ui preset`). The bases' official marks are docs-ui's
+Project (`kirana-style ui preset`). The bases' official marks are the design's
 `base-logos.tsx`, shared with the docs' base switch; the frameworks' are its `framework-logos.ts`. A framed preview is created once the page
 has hydrated, so it loads once; it follows the colour mode through the theme provider's channel.
 `?theme=` is the colour mode when its value is `light`, `dark` or `system`, and the design's
 colour theme otherwise. The site's chrome is the Kirana site's, in its Bloom design: a plain
 page in one neutral sans, and colour only inside cards, each a field of several colours run into
-each other with film grain, drawn in CSS (docs-ui's `kit/bloom.ts`: `field.<colourway>`, `wayOf`,
+each other with film grain, drawn in CSS (`design/kit/bloom.ts`: `field.<colourway>`, `wayOf`,
 `pane`, `tone`; nine colourways, ember to night), what the product does standing on a white pane in
 front of a field. The header: the petal K in the brand's blue (cyan, blue and indigo, a gradient a
 part, as the favicon) and the name ("kirana ui" in Oxanium, "kirana" semibold and "ui" muted,
@@ -517,7 +517,7 @@ white card in a rim of its kind's colourway; the pager's two links each carry a 
 top of the Components and AI Elements sidebars, the reader's framework (`FrameworkMenu`,
 `components/frameworks.tsx`, a dropdown with the header menu's rows: choosing one saves it for the
 whole site and opens the page in it). Under a component page's title: its framework, and a switch of that
-framework's bases the page has (docs-ui's `markdown/frameworks.tsx`). Outside the docs and `/create`, the header, every section and the footer
+framework's bases the page has (`components/markdown/variants.tsx`). Outside the docs and `/create`, the header, every section and the footer
 stand in the page's rail (`components/page/rail.tsx`, Kirana's `Rail`: a centred column, 80rem at
 most, ruled on both sides from `md` up, each section's bottom border crossing the rules); the
 home page's showcase is the one band that runs across it, to the page's edges; the footer's top
@@ -545,9 +545,9 @@ colourway, a chart's card opens with a band of field, its words on a plate of fr
 the preview is a pane inset in a field (`components/stage.ts`, which gives the frame its width and
 height: an iframe has a size of its own, and `inset` does not stretch it). Under the hero, the "for agents" chapter (`components/home/agents.tsx`): a picture card per thing an agent does with Kirana UI (Build, Drive, Compose), in the Kirana site's picture card (`components/page/illustrated-card.tsx`: a field of its own colourway with a piece on it, inset in a quiet tile, concentric corners, then a number, a title with a mono note at its end, a line of text, pill links; with `row`, the picture beside the words between `md` and `xl`, and three in a row from `xl` share their rows by `subgrid`). The drawings are the kit's (`components/scenery/kit.tsx`): `Stage` is the field, `Piece` a pane with its rim of glass, headed by a name and a note or by the `command` it answers, `PieceRow` a name and its value on the pane's inner fill (the one followed raised, its `Chip` in ink), `Tally` the last line's two counts, and `useTurn` moves the one followed on, staying still without motion. Every command and call drawn is on the docs page its card links to, the diagnostic is what `kirana-style check --format json` prints for `padding: 5`, and the components named are the A2UI catalog's. Under the cards the bridge runs on a pane in front of a field, the registry's `agent-bridge-demo` framed (`registry/bases/react-kirana/examples`: a page of six controls, and beside it an agent asked for one thing at a time, each a fixed list of calls through the bridge: Read is `snapshot`, Act is `act` with a step the page refuses and one that goes on past it (`continueOnFailure`), Suggest is `stage`, Ask presses a button marked `data-agent-confirm`, Undo is `undoSource`, with the person's changes kept by `record()` and Stop through `onToolCall`). The dock across the field's lower edge plays it (`useDemo` in `home/agents.tsx`): each of its buttons presses the demo's own (`data-scene`), which the page hides in its frame, and follows its `data-busy`, with the chosen one's line under it and the way to its part of the bridge's page, which opens with the same demo and its own buttons. Below `lg` the dock comes before the form and stays in view under the header. Come into view, it plays Read and Act by itself, once, then rings the next button; not for a reader who asked for less motion, nor once they have touched the form. Those two take no focus (`agent-bridge.test.tsx`), so it never takes the reader's. The frame takes the demo's own height, which a design changes. A frame on the home page opens in the page's own colour while the reader has no design; one marked `data-plain-design` (its address from `frameQuery({ plain: true })`) stays in the default design, as this demo on its field does. A design the page's URL names is handed on to every frame by `frameQuery`, since a frame reads only the saved one itself. Beside it, `agent-bridge-form` is the plain settings screen the bridge is measured on (`benchmarks/agent`: the task, the prompts for a browser tool and for the bridge's three tools, `bridge.ts` and `check.ts`, every run in `results.json` and what the numbers do not show in its README). `scripts/agent-bridge-bases.ts` adds the bridge to each base's own demos in the built site and prints, per framework and base, whether each kind of control is found, named and acted on: the table on the bridge's page. The builder also writes the registry as an A2UI catalog (`registry/a2ui/manifest.ts`, the components an agent may compose with their real props and variants, each checked against the markup and the style modules; `packages/builder/src/a2ui.ts` writes `/r/a2ui/manifest.json` and `/r/a2ui/catalog.json`, validated by A2UI's own schema, loader and payload validator): a catalog only, no renderer. An agent's answer is drawn through `json-render` (an item for every framework and base): `registry/lib/json-render.ts` holds json-render's shadcn/ui catalog, its 36 components by the same names and props, as zod data the same on every framework; each base's `ui/json-render` implements them with the registry's own components (React's, Solid's and Angular's one file, Vue's and Svelte's a component each, through `defineRegistry`) and gives `JsonRender`, a spec drawn with them; json-render's own renderer draws it on React, Vue, Svelte and Solid 1, and the registry's (`lib/angular/json-render.ts`, `lib/solid2/json-render.tsx`, on `@json-render/core`, with the same API) on Angular and Solid 2; `styles/json-render.styles.ts` is the catalog's layout and text (Stack, Grid, Heading, Text, Link, Image). `json-render-demo` streams two screens through the AI SDK (`data-spec` parts) and its `-tanstack-ai` twin through TanStack AI (patch lines in the reply's text, split by `splitSpecText`); `json-render-example` draws every component. Copy Prompt (`components/copy-prompt.tsx`; `<!-- ::copy-prompt -->` in a docs page) is a button on the hero and in the docs that opens `CopyPromptDialog` (`create-dialogs.tsx`, loaded when first pressed): Get Code's choices, every one (the framework, its template and its base, the monorepo, what lints, formats and type-checks it, the pointer and right-to-left, drawn by the `ProjectOptions` both dialogs share), and under them the prompt for a coding agent, per package manager, from `@workspace/create/prompt.ts` (`agentPrompt`: the one `init --template` command, the skills by name (the primitives' skill too on its base), the project's own `AGENTS.md` to read (every skeleton has one, and a `README.md`, from `@workspace/create/guide.ts`), a first component, the base's own direction provider when the project reads right to left (`RTL_PROVIDERS` in the catalog), the checks, and to stop where a step fails). It takes the page's design and changes no page. Both it and Get Code offer the package managers as docs-ui's `PackageManagerTabs` (the install blocks' pills, with their logos) and follow `usePackageManager`, the choice the install blocks remember; the catalog's `RUNNERS` is `@kirana-docs/core`'s `PACKAGE_MANAGERS`. The chrome's corners are the design's:
 the pills keep the registry Button's corner, the menus derive theirs from the radius tokens, and
-the fields, panes, cards and tiles are `corner(rem)` (docs-ui's `kit/bloom.ts`: the length as the
+the fields, panes, cards and tiles are `corner(rem)` (`design/kit/bloom.ts`: the length as the
 default design draws it, scaled with the radius the reader chose) or `pill`, all square under
-Lyra, Sera and a radius of none; a length written out fails `packages/docs-ui/test/corners.test.ts`. The project pages, `/open-source`,
+Lyra, Sera and a radius of none; a length written out fails `apps/site/src/design/corners.test.ts`. The project pages, `/open-source`,
 `/license`, `/sponsor` and `/partners`, are Kirana's page layout (`components/page/`: a hero with
 its scene, numbered chapters, cards), not the docs layout; Contributing is a docs page, and the home, blocks, charts and
 colours pages end with Kirana's footer (`components/site-footer.tsx`: the brand, the licence, the
@@ -570,12 +570,12 @@ on `@ai-sdk/svelte`) and Solid's from Svelte's, on Solid 2 (`apps/preview-solid2
 `showcase-cards/`, the chat on `lib/solid2/chat.ts`), and Angular's from Vue's
 (`apps/preview-angular/src/showcase.ts`, `showcase-cards/`, the chat on `lib/angular/chat.ts`).
 Above it, the framework switch (`components/showcase/frameworks.ts`): React, Vue, Svelte, Solid
-and Angular. The choice is the docs' combination (docs-ui's `combination.ts`), the framework on
+and Angular. The choice is the docs' combination (`@kirana-docs/react/components`), the framework on
 Kirana Primitives, so a component page opens on what the showcase draws.
 `/blocks` and `/blocks/<category>` are upstream's blocks pages (`routes/blocks*.tsx`, the parts in
 `components/blocks/`): Kirana's page hero (`components/page/`, as the project pages; the charts and
 colours pages open with it too), the categories that have a block (Featured, then upstream's order), then each block in its viewer:
-Preview or Code, its description, the framework and base (docs-ui's shared choice), the frame's
+Preview or Code, its description, the framework and base (the docs' shared choice), the frame's
 width (desktop, tablet, phone, or dragged by its handle), open in a new tab, reload, and
 `kirana-style ui add`. The frame is the block's preview page, `/preview/<framework>/<base>/<name>`,
 the block alone at one combination (a block the chosen framework doesn't have shows on React's Kirana Primitives), so the blocks page needs no `/view` route of its own; the code
@@ -616,8 +616,8 @@ possible: Bloom's marks and colours go in through its props (`components/docs-fr
 tabs, the badge and the edit link are `components/docs-config.tsx`'s. A page's "Last updated" day is
 git's (`updated.gen.ts`), so the deploy checks out the whole history.
 The docs sidebar collapses (Ctrl+B) to a rail holding the button that opens it again. `/docs` is the docs engine
-(`@kirana-docs/core`, from npm), the docs frame (`apps/site/src/components/docs`, above) and the Markdown components (`packages/docs-ui`, copied from the
-Kirana site's, `packages/docs-ui/CHANGES.md`) over
+(`@kirana-docs/core`, from npm), the docs frame and the Markdown parts (`apps/site/src/components/docs`, installed from the Kirana Docs
+registry with `apps/site/scripts/frame.ts`) and this site's own on them (`components/markdown`) over
 `apps/site/content/docs`: `generate:content` (the workspace's `content` task, before every check
 and build) parses it into `apps/site/src/generated`, not committed, with `llms.txt`, `llms-full.txt` and a
 markdown twin per page (`/docs/<slug>.md`, `/docs/index.md` for `/docs`): each page's text without
@@ -660,7 +660,7 @@ React's page is the source, and each other framework has an override, `<pattern>
 Its demos are the registry's examples (`reasoning-demo` …), and its Installation names the
 components it is built from, `<!-- ::installation name="trace code-block" -->`: the command adds
 them all, Manual copies the first and lists the others. The index lists the patterns as cards,
-`<!-- ::section-cards section="ai-elements" -->` (docs-ui's `section-cards.tsx`, from the nav).
+`<!-- ::section-cards section="ai-elements" -->` (`components/docs/section-cards.tsx`, from the nav).
 A sample on these pages writes upstream's classes as `sx` with their `css()` above it, and an
 icon's style through `styleProps`, since an installed icon component reads no `sx`. The chat
 demos render a reply with `components/markdown.tsx` (upstream's `@/components/markdown`, on
@@ -680,7 +680,7 @@ React's controls keep their own props: Base UI's select reads its labels from
 `items`, React Aria's controls take `isSelected`, `onChange` and `isInvalid`, its select items
 an `id`. A sample built on a control is written once per base (`::only`), and a guide shows a
 finished form whole with `<!-- ::demo-source item="form-rhf-demo" title="form.tsx" -->`
-(docs-ui's `demo-source.tsx`, upstream's `ComponentSource`). The Utilities (`/docs/utils`) are
+(`components/docs/demo-source.tsx`, upstream's `ComponentSource`). The Utilities (`/docs/utils`) are
 the `scroll-fade` and `shimmer` style modules, each with its demos.
 
 A page whose demos upstream shows in one style frames them in it while the reader has chosen no

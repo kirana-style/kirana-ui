@@ -37,7 +37,7 @@ import {
 } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
-import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
+import { CopyMark, useCopied } from "@/design/kit/copy-mark"
 import { Icon } from "@workspace/shell/icon"
 
 /** A choice of the reader's kept in localStorage: the bar open or folded, every axis or the quick set. */

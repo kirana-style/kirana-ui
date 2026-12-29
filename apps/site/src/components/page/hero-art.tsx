@@ -5,7 +5,7 @@
  */
 import { css } from "@kirana-style/core"
 
-import { pane, tone, PANE, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { pane, tone, PANE, corner } from "@/design/kit/bloom"
 import { fontFamily, space } from "@workspace/registry/core/scales"
 
 import { PALETTES } from "@/lib/scale-colors"

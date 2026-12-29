@@ -15,7 +15,7 @@ import { FrameworkMenu } from "@/components/frameworks"
 import { NAV, PAGES } from "@/generated/content.gen"
 import { sharedPath } from "@/lib/variants"
 import docsCss from "@/styles/docs.css?url"
-import { ThemeMenu } from "@workspace/docs-ui/theme-menu.tsx"
+import { ThemeMenu } from "@/design/theme-menu"
 
 /**
  * The documentation chrome, for `/docs` and everything under it: the frame installed from

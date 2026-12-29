@@ -17,11 +17,11 @@ import {
   SmartPhone01Icon,
   Tablet01Icon,
 } from "@hugeicons/core-free-icons"
-import { field, RIM, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, RIM, wayOf, corner } from "@/design/kit/bloom"
 
 import { BlockCode } from "@/components/blocks/block-code"
-import { useCombination } from "@workspace/docs-ui/combination.ts"
-import { CombinationPicker } from "@workspace/docs-ui/markdown/preview.tsx"
+import { useCombination } from "@kirana-docs/react/components"
+import { CombinationPicker } from "@/components/docs/preview"
 import type { Block } from "@workspace/registry/blocks"
 import type { Sx } from "@workspace/registry/lib/sx"
 import {
@@ -39,7 +39,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@workspace/registry/bases/react-base/ui/tabs"
-import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
+import { CopyMark, useCopied } from "@/design/kit/copy-mark"
 import { Icon } from "@workspace/shell/icon"
 
 import blockNames from "virtual:block-names"
@@ -195,8 +195,16 @@ function CopyCommand({ name }: { name: string }) {
  * has it in its types' row.
  */
 export function BlocksCombination({ sx }: { sx?: Sx }) {
-  const { available, current } = useCombination(COMBINATIONS)
-  return <CombinationPicker available={available} current={current} sx={sx} />
+  const { available, current, choose } = useCombination(COMBINATIONS)
+  return (
+    <CombinationPicker
+      available={available}
+      current={current}
+      onChoose={choose}
+      label="Framework and base"
+      sx={sx}
+    />
+  )
 }
 
 export function BlockViewer({ block }: { block: Block }) {

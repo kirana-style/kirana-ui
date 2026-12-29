@@ -1,6 +1,6 @@
 /**
- * The site's docs, as their two halves need them: the frame's link, search, data and tabs
- * (`components/docs`), and for docs-ui's Markdown parts where an item's preview and code are served.
+ * The site's docs, as their parts (`components/docs`) need them: the frame's link, search, data and
+ * tabs, and for a component's pages where an item's preview and code are served.
  */
 import {
   AiBrain01Icon,
@@ -11,14 +11,14 @@ import {
   PaintBrush01Icon,
   SparklesIcon,
 } from "@hugeicons/core-free-icons"
+import { ComponentDocsProvider } from "@kirana-docs/react/components"
+import type { ComponentDocsConfig } from "@kirana-docs/react/components"
 import type { LinkedTab } from "@kirana-docs/react/navigation"
 import { DocsProvider } from "@kirana-docs/react/provider"
 import type { DocsConfig } from "@kirana-docs/react/provider"
 import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 
-import { DocsProvider as PartsProvider } from "@workspace/docs-ui/provider.tsx"
-import type { DocsConfig as PartsConfig } from "@workspace/docs-ui/provider.tsx"
 import type { IconProps } from "@workspace/shell/icon"
 
 import { DocsLink } from "@/components/docs-link"
@@ -193,10 +193,7 @@ export function SiteDocsProvider({
     editUrl,
     site: { url: SITE, name: "Kirana UI" },
   }
-  const parts: PartsConfig = {
-    Link: DocsLink,
-    nav,
-    pages,
+  const components: ComponentDocsConfig = {
     // An item's preview page for a combination, by default the one a reader who has chosen nothing
     // is shown (React's Kirana Primitives); it reads the reader's design from the cookie, and takes
     // a change from the customizer by message.
@@ -211,11 +208,12 @@ export function SiteDocsProvider({
     // A demo's code, as a project writes it, with the reader's icon library.
     demoCode: (item) => `/r/demos/${item}.json`,
     iconLibrary: design.system.iconLibrary,
-    rtlGuide: "/docs/design-system/rtl",
   }
   return (
     <DocsProvider value={frame}>
-      <PartsProvider value={parts}>{children}</PartsProvider>
+      <ComponentDocsProvider value={components}>
+        {children}
+      </ComponentDocsProvider>
     </DocsProvider>
   )
 }

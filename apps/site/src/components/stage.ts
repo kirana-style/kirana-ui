@@ -4,7 +4,7 @@
  */
 import { css } from "@kirana-style/core"
 
-import { RIM, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { RIM, corner } from "@/design/kit/bloom"
 import { breakpoint, space } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
 

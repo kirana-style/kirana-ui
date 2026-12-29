@@ -17,7 +17,7 @@ import {
   LinkSquare02Icon,
   Menu09Icon,
 } from "@hugeicons/core-free-icons"
-import { field } from "@workspace/docs-ui/kit/bloom.ts"
+import { field } from "@/design/kit/bloom"
 
 import { GetCodeDialog, OpenPresetDialog } from "@/components/create-dialogs"
 import { GLASS_EDGE } from "@/components/glass"
@@ -49,7 +49,7 @@ import {
 import { theme, radius } from "@workspace/registry/core/tokens"
 import previewNames from "virtual:preview-names"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
-import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
+import { CopyMark, useCopied } from "@/design/kit/copy-mark"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
 

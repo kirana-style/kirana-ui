@@ -9,7 +9,7 @@ import { getCookie } from "@tanstack/react-start/server"
 import {
   COMBINATION_COOKIE,
   savedCombination,
-} from "@workspace/docs-ui/combination.ts"
+} from "@kirana-docs/react/components"
 
 export const readerCombination = createIsomorphicFn()
   .server((): string | undefined => {

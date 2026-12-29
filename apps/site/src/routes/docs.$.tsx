@@ -1,13 +1,11 @@
 import { useEffect } from "react"
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
-import { Markdown } from "@tanstack/markdown/react"
 
 import { pageHeadings, updatedDay } from "@kirana-docs/core/pages"
 import {
   chooseCombination,
   rememberCombination,
-} from "@workspace/docs-ui/combination.ts"
-import { PageContext } from "@workspace/docs-ui/page-context.ts"
+} from "@kirana-docs/react/components"
 
 import { DocsPage } from "@/components/docs/page"
 import {
@@ -16,7 +14,7 @@ import {
   useDocsFrame,
   widthToggleSx,
 } from "@/components/docs-frame"
-import { markdownComponents } from "@/components/markdown"
+import { SiteDocument } from "@/components/markdown"
 import { UPDATED } from "@/generated/updated.gen"
 import { readerCombination } from "@/lib/reader-combination"
 import { neighbours } from "@/lib/pages"
@@ -131,9 +129,7 @@ function Page() {
       tocMarkSx={frame.tocMarkSx}
       widthToggleSx={widthToggleSx}
     >
-      <PageContext value={meta}>
-        <Markdown components={markdownComponents}>{document}</Markdown>
-      </PageContext>
+      <SiteDocument document={document} page={meta} />
     </DocsPage>
   )
 }

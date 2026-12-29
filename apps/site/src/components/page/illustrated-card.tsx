@@ -11,7 +11,7 @@ import { css } from "@kirana-style/core"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import { DocsLink } from "@/components/docs-link"
-import type { Colourway } from "@workspace/docs-ui/kit/bloom.ts"
+import type { Colourway } from "@/design/kit/bloom"
 
 import { Stage } from "@/components/scenery/kit"
 import {
@@ -25,7 +25,7 @@ import {
 import { theme } from "@workspace/registry/core/tokens"
 import { Icon } from "@workspace/shell/icon"
 import { hue } from "./hue"
-import { corner, pill, tone } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner, pill, tone } from "@/design/kit/bloom"
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 const COARSE = "@media (pointer: coarse)"

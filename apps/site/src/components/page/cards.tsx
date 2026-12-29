@@ -14,7 +14,7 @@ import {
   space,
 } from "@workspace/registry/core/scales"
 import { theme } from "@workspace/registry/core/tokens"
-import { pane, field, wayOf, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { pane, field, wayOf, corner } from "@/design/kit/bloom"
 import { Icon } from "@workspace/shell/icon"
 import type { IconProps } from "@workspace/shell/icon"
 

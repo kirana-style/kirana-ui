@@ -13,11 +13,11 @@
 import { useSyncExternalStore } from "react"
 import { css } from "@kirana-style/core"
 
-import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
+import { BrandIcon } from "@/design/brand-icon"
 import {
   chooseCombination,
   useSavedCombination,
-} from "@workspace/docs-ui/combination.ts"
+} from "@kirana-docs/react/components"
 import {
   Tabs,
   TabsList,
@@ -31,7 +31,7 @@ import { tab, when } from "@workspace/registry/core/states"
 
 import { frameQuery } from "@/lib/page-design"
 import { frameworkOf } from "@/lib/variants"
-import { pill } from "@workspace/docs-ui/kit/bloom.ts"
+import { pill } from "@/design/kit/bloom"
 
 const subscribeNever = () => () => {}
 const isClient = () => true

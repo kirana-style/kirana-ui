@@ -8,12 +8,12 @@ import { css } from "@kirana-style/core"
 import { useRouterState } from "@tanstack/react-router"
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
+import { BrandIcon } from "@/design/brand-icon"
 import {
   chooseCombination,
   useSavedCombination,
-} from "@workspace/docs-ui/combination.ts"
-import { FRAMEWORK_LOGOS } from "@workspace/docs-ui/framework-logos.ts"
+} from "@kirana-docs/react/components"
+import { FRAMEWORK_LOGOS } from "@/design/framework-logos"
 import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import {
   DropdownMenu,

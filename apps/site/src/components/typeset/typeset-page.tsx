@@ -19,7 +19,7 @@ import {
   TextFontIcon,
   TextSmallcapsIcon,
 } from "@hugeicons/core-free-icons"
-import { field } from "@workspace/docs-ui/kit/bloom.ts"
+import { field } from "@/design/kit/bloom"
 
 import { glass, GLASS_EDGE } from "@/components/glass"
 import {
@@ -78,7 +78,7 @@ import {
   TabsTrigger,
 } from "@workspace/registry/bases/react-base/ui/tabs"
 import { visuallyHidden } from "@workspace/registry/styles/visually-hidden.styles"
-import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
+import { CopyMark, useCopied } from "@/design/kit/copy-mark"
 import { Icon } from "@workspace/shell/icon"
 import { useTheme } from "@workspace/shell/theme-provider"
 import { SITE } from "@workspace/create/site.ts"

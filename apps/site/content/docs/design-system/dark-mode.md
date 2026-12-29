@@ -543,7 +543,7 @@ that way, since their pages are prerendered, with the script as `MODE_SCRIPT` fr
 
 ## How this site does it
 
-This site uses the same pieces, in `packages/shell` and `packages/docs-ui` of its repository:
+This site uses the same pieces, in `packages/shell` and `apps/site/src/design` of its repository:
 
 | Piece                                   | What it does                                                                                                                |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |

@@ -14,22 +14,15 @@ import { CopyPrompt } from "@/components/copy-prompt"
 import { CreateCta, SecondaryCta } from "@/components/cta"
 import { DISPLAY, SERIF } from "@/components/kirana-type"
 import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"
-import {
-  pane,
-  field,
-  tone,
-  PANE,
-  TILE_RIM,
-  corner,
-} from "@workspace/docs-ui/kit/bloom.ts"
-import { CopyMark, useCopied } from "@workspace/docs-ui/kit/copy-mark.tsx"
+import { pane, field, tone, PANE, TILE_RIM, corner } from "@/design/kit/bloom"
+import { CopyMark, useCopied } from "@/design/kit/copy-mark"
 import { font, theme } from "@workspace/registry/core/tokens"
-import angularLogo from "@workspace/docs-ui/brands/angular.svg?url"
-import reactDark from "@workspace/docs-ui/brands/react_dark.svg?url"
-import reactLight from "@workspace/docs-ui/brands/react_light.svg?url"
-import solidLogo from "@workspace/docs-ui/brands/solidjs.svg?url"
-import svelteLogo from "@workspace/docs-ui/brands/svelte.svg?url"
-import vueLogo from "@workspace/docs-ui/brands/vue.svg?url"
+import angularLogo from "@/design/brands/angular.svg?url"
+import reactDark from "@/design/brands/react_dark.svg?url"
+import reactLight from "@/design/brands/react_light.svg?url"
+import solidLogo from "@/design/brands/solidjs.svg?url"
+import svelteLogo from "@/design/brands/svelte.svg?url"
+import vueLogo from "@/design/brands/vue.svg?url"
 import { FRAMEWORKS as VARIANT_FRAMEWORKS } from "@/lib/variants"
 
 /** "Kirana Primitives, Base UI and React Aria": a list as the page reads it. */

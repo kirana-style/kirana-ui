@@ -5,7 +5,7 @@
  */
 import { css } from "@kirana-style/core"
 
-import { field, corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { field, corner } from "@/design/kit/bloom"
 
 import { DISPLAY, SERIF } from "@/components/kirana-type"
 import { breakpoint, fontFamily, space } from "@workspace/registry/core/scales"

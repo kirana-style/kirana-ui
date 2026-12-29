@@ -20,7 +20,7 @@ import { Chapter } from "./chapter"
 import { hues } from "./hue"
 import { Rail } from "./rail"
 import { SceneProvider, useScene } from "./scene-context"
-import { corner } from "@workspace/docs-ui/kit/bloom.ts"
+import { corner } from "@/design/kit/bloom"
 
 const styles = {
   // Only carries the hue: the header stays sticky against the page.
