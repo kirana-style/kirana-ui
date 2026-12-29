@@ -1,6 +1,6 @@
 /**
- * The site's docs, as docs-ui needs them: its link, its search, its data, its tabs and where an
- * item's preview is served.
+ * The site's docs, as their two halves need them: the frame's link, search, data and tabs
+ * (`components/docs`), and for docs-ui's Markdown parts where an item's preview and code are served.
  */
 import {
   AiBrain01Icon,
@@ -11,32 +11,34 @@ import {
   PaintBrush01Icon,
   SparklesIcon,
 } from "@hugeicons/core-free-icons"
+import type { LinkedTab } from "@kirana-docs/react/navigation"
+import { DocsProvider } from "@kirana-docs/react/provider"
+import type { DocsConfig } from "@kirana-docs/react/provider"
 import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
 
-import { DocsProvider } from "@workspace/docs-ui/provider.tsx"
-import type {
-  DocsConfig,
-  DocsTab,
-  DocsTabGroup,
-} from "@workspace/docs-ui/provider.tsx"
+import { DocsProvider as PartsProvider } from "@workspace/docs-ui/provider.tsx"
+import type { DocsConfig as PartsConfig } from "@workspace/docs-ui/provider.tsx"
+import type { IconProps } from "@workspace/shell/icon"
 
 import { DocsLink } from "@/components/docs-link"
-import { FrameworkMenu } from "@/components/frameworks"
+import { REPOSITORY } from "@/components/header/nav"
 import type { NavGroup, PageMeta } from "@/lib/content"
 import { FRAMEWORKS, VARIANTS, defaultOf, frameworkOf } from "@/lib/variants"
 import { frameQuery, usePageDesign } from "@/lib/page-design"
 import { loadSearch, search } from "@/lib/search"
 import { SITE } from "@workspace/create/site.ts"
 
+/** A tab with its glyph, drawn in the phone's menu. */
+export type DocsTab = LinkedTab & { readonly icon: IconProps["icon"] }
+
 /** Tabs group sections; a page's URL never depends on its tab. */
-export const TABS: readonly DocsTab[] = [
+const TABS: readonly DocsTab[] = [
   {
     id: "docs",
     label: "Docs",
     href: "/docs",
     sections: ["start", "design", "forms", "utils", "project"],
-    accent: "neutral",
     icon: BookOpen01Icon,
   },
   {
@@ -44,7 +46,6 @@ export const TABS: readonly DocsTab[] = [
     label: "Components",
     href: "/docs/components",
     sections: ["components"],
-    accent: "neutral",
     icon: DashboardSquare01Icon,
   },
   {
@@ -52,7 +53,6 @@ export const TABS: readonly DocsTab[] = [
     label: "AI Elements",
     href: "/docs/ai-elements",
     sections: ["ai-elements"],
-    accent: "neutral",
     icon: SparklesIcon,
   },
   {
@@ -60,7 +60,6 @@ export const TABS: readonly DocsTab[] = [
     label: "Kirana",
     href: "/docs/kirana/how-styles-are-built",
     sections: ["kirana"],
-    accent: "neutral",
     icon: PaintBrush01Icon,
   },
   {
@@ -68,7 +67,6 @@ export const TABS: readonly DocsTab[] = [
     label: "Registry",
     href: "/docs/registry",
     sections: ["registry"],
-    accent: "neutral",
     icon: PackageIcon,
   },
 ]
@@ -77,13 +75,12 @@ export const TABS: readonly DocsTab[] = [
  * Kirana Primitives' pages have a chrome of their own: these three tabs alone, and "Headless"
  * beside the logo where the other pages say "Docs".
  */
-export const HEADLESS_TABS: readonly DocsTab[] = [
+const HEADLESS_TABS: readonly DocsTab[] = [
   {
     id: "primitives",
     label: "Primitives",
     href: "/docs/primitives",
     sections: ["primitives"],
-    accent: "neutral",
     icon: CubeIcon,
   },
   {
@@ -91,7 +88,6 @@ export const HEADLESS_TABS: readonly DocsTab[] = [
     label: "Components",
     href: "/docs/primitives/components",
     sections: ["primitives-components"],
-    accent: "neutral",
     icon: DashboardSquare01Icon,
   },
   {
@@ -99,13 +95,20 @@ export const HEADLESS_TABS: readonly DocsTab[] = [
     label: "AI",
     href: "/docs/ai",
     sections: ["ai"],
-    accent: "neutral",
     icon: AiBrain01Icon,
   },
 ]
 
-export const TAB_GROUPS: readonly DocsTabGroup[] = [
-  { id: "headless", badge: "Headless", tabs: HEADLESS_TABS },
+/**
+ * What a page stands in, by its section: the tabs in the bar and the badge beside the logo. The
+ * first is for every page no other claims.
+ */
+export const CHROMES: readonly [
+  { badge: string; tabs: readonly DocsTab[] },
+  ...{ badge: string; tabs: readonly DocsTab[] }[],
+] = [
+  { badge: "Docs", tabs: TABS },
+  { badge: "Headless", tabs: HEADLESS_TABS },
 ]
 
 /** The frameworks and bases a component page can show, as the registry names them (`lib/variants.ts`). */
@@ -121,6 +124,15 @@ const COMBINATIONS = VARIANTS.map(({ id, label, base }) => {
 
 /** The combination a preview names none for: the variants' default. */
 const DEFAULT_COMBINATION = defaultOf(VARIANTS.map(({ id }) => id))!
+
+/** The primitives' pages the generator writes from their packages (`scripts/generate-primitives.ts`). */
+const WRITTEN = /^content\/docs\/primitives\/(components\/|frameworks\.md$)/
+
+/** Where a page's source is edited; nowhere for one nobody writes by hand. */
+function editUrl({ file }: PageMeta): string | undefined {
+  if (!file || WRITTEN.test(file)) return undefined
+  return `${REPOSITORY}/edit/main/apps/site/${file}`
+}
 
 /** The docs' manifest: their sections and every page. */
 export type DocsManifest = {
@@ -140,7 +152,7 @@ function loadManifest(): Promise<DocsManifest> {
 }
 
 /**
- * docs-ui's context. The docs pass their manifest (`routes/docs.tsx`). Outside them (the header's
+ * The docs' contexts. The docs pass their manifest (`routes/docs.tsx`). Outside them (the header's
  * search, the blocks and charts pages) there is none until search opens, which loads it with the
  * search records: the manifest is some 20 KB gzip that only the docs and search read.
  */
@@ -162,12 +174,12 @@ export function SiteDocsProvider({
       )
   )
   const docs = given ?? loaded
-  const value: DocsConfig = {
+  const nav = docs?.nav ?? []
+  const pages = docs?.pages ?? []
+  const frame: DocsConfig = {
     Link: DocsLink,
-    nav: docs?.nav ?? [],
-    pages: docs?.pages ?? [],
-    tabs: TABS,
-    tabGroups: TAB_GROUPS,
+    nav,
+    pages,
     search: (query) => search(query),
     loadSearch: given ? loadSearch : loadAll,
     navigate: (href) => {
@@ -178,13 +190,13 @@ export function SiteDocsProvider({
         hash,
       })
     },
-    siteUrl: SITE,
-    siteName: "Kirana UI",
-    // The reader's framework, where pages differ by it: Components and AI
-    // Elements; Docs, Kirana and Registry are the same for every framework, and the headless
-    // pages (Primitives, AI) have no framework menu.
-    sidebarHeader: (tab) =>
-      tab === "components" || tab === "ai-elements" ? <FrameworkMenu /> : null,
+    editUrl,
+    site: { url: SITE, name: "Kirana UI" },
+  }
+  const parts: PartsConfig = {
+    Link: DocsLink,
+    nav,
+    pages,
     // An item's preview page for a combination, by default the one a reader who has chosen nothing
     // is shown (React's Kirana Primitives); it reads the reader's design from the cookie, and takes
     // a change from the customizer by message.
@@ -201,5 +213,9 @@ export function SiteDocsProvider({
     iconLibrary: design.system.iconLibrary,
     rtlGuide: "/docs/design-system/rtl",
   }
-  return <DocsProvider value={value}>{children}</DocsProvider>
+  return (
+    <DocsProvider value={frame}>
+      <PartsProvider value={parts}>{children}</PartsProvider>
+    </DocsProvider>
+  )
 }

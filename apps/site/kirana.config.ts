@@ -9,4 +9,16 @@ export default defineConfig({
   // `typeset.css` (the typeset builder and its previews) sit below every Kirana rule, in
   // development and production alike.
   layers: { before: ["reset", "base", "typeset"] },
+  // The docs frame, installed as source from the Kirana Docs registry (`src/components/docs`,
+  // `kirana-style.lock.json`) with `scripts/frame.ts`, which writes what `@kirana` answers here:
+  // this repository's own components and design system, not a second copy of them.
+  ui: {
+    framework: "react",
+    base: "base",
+    iconLibrary: "hugeicons",
+    registries: {
+      "@kirana": "./node_modules/.frame/{name}.json",
+      "@kirana-docs": "https://docs.kirana-style.workers.dev/r/{name}.json",
+    },
+  },
 })

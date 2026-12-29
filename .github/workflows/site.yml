@@ -39,6 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The whole history: the day each docs page last changed is read from it.
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: ./.github/actions/setup
@@ -127,6 +129,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The whole history, as the deploy's, so an unchanged page's day does not rebuild the site.
+          fetch-depth: 0
           persist-credentials: false
 
       # This job never runs on `main`, where the task cache is saved, so it would build every app

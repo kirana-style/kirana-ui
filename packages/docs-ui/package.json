@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "private": true,
-  "description": "The layout of the docs framework, copied from the Kirana repository (CHANGES.md lists every change made here): docs shell with section tabs, sidebar, table of contents, copy-page menu, code blocks and markdown components, styled with Kirana and drawn with the registry's components.",
+  "description": "What a docs page is written with, copied from the Kirana repository (CHANGES.md lists every change made here): the Markdown components, the accents, the fields and the brand marks, styled with Kirana and drawn with the registry's components.",
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "catalog:",
     "@hugeicons/core-free-icons": "catalog:",

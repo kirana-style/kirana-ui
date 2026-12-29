@@ -14,7 +14,9 @@ import { FavouriteIcon, PlusSignIcon } from "@hugeicons/core-free-icons"
 
 import { CreateCta } from "@/components/cta"
 import { DocsLink } from "@/components/docs-link"
+import { Search } from "@/components/docs/search"
 import { SiteDocsProvider } from "@/components/docs-config"
+import { SEARCH_LOOK } from "@/components/docs-frame"
 import { KiranaMark, Wordmark } from "@/components/header/brand"
 import { Rail } from "@/components/page/rail"
 import { REPOSITORY, SPONSOR } from "@/components/header/nav"
@@ -25,7 +27,6 @@ import { Button } from "@workspace/registry/bases/react-base/ui/button"
 import { BrandIcon } from "@workspace/docs-ui/brand-icon.tsx"
 import githubDark from "@workspace/docs-ui/brands/github_dark.svg?url"
 import githubLight from "@workspace/docs-ui/brands/github_light.svg?url"
-import { DocsSearch } from "@workspace/docs-ui/search.tsx"
 import { useThemeHotkey } from "@workspace/docs-ui/theme-toggle.tsx"
 import { Icon } from "@workspace/shell/icon"
 
@@ -160,7 +161,7 @@ export function SiteHeader({
       <Brand />
       <DesktopNav />
       <div sx={styles.actions}>
-        <DocsSearch variant="icon" />
+        <Search variant="icon" {...SEARCH_LOOK} />
         <HeaderActions create={create} />
         <MobileNav extra={create ? [CREATE] : []} />
       </div>
