@@ -2,7 +2,7 @@ name: site
 
 # The `ui` Cloudflare Worker (apps/site/cloudflare.config.ts): deployed on every push to main, and
 # uploaded as a preview version, with its own URL, for every pull request from a branch of this
-# repository. With it on main, the `ui-shadcn` Worker (apps/shadcn-export/cloudflare.config.ts):
+# repository but Dependabot's. With it on main, the `ui-shadcn` Worker (apps/shadcn-export/cloudflare.config.ts):
 # shadcn/ui's export of the registry, files only, on the route `ui.kirana.style/r/shadcn/*`.
 #
 # Why here and not Cloudflare's Git integration (Workers Builds), which would also work now that the
@@ -108,9 +108,13 @@ jobs:
             exit 1
           fi
 
-  # A pull request from a fork gets no secrets, so it gets no preview.
+  # A pull request from a fork gets no secrets, nor does one of Dependabot's, so neither gets a
+  # preview.
   preview:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     concurrency:

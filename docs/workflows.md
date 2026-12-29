@@ -1609,7 +1609,7 @@ and WebKit, for the frameworks the change needs: `scripts/ci-changes.sh` picks
 those whose bases, helpers or preview app it touches, none for the docs alone,
 and every one for anything shared or on a push to `main`. The longest runs are split
 (`matrix` in `scripts/ci-changes.sh`): React's, Vue's, Svelte's and Angular's in WebKit, and
-Vue's in Firefox. Their example pages run by base, each job loading its bases' own
+Vue's and Svelte's in Firefox. Their example pages run by base, each job loading its bases' own
 `examples.<base>.` files, and every other test file runs in one more job (`rest`);
 `scripts/ci-changes.test.ts` fails on a test file no job runs. CI runs each through `scripts/ci-browser.sh`: when an
 engine's page crashes (Vitest ends with `VITEST_BROWSER_CONNECTION_CLOSED`, and
